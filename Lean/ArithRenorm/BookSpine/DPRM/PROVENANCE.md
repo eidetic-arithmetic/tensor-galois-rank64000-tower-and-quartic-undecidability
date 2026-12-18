@@ -1,0 +1,9 @@
+# Fixed universal quartic
+
+These sources are the import closure of Cameron Freer’s `Hilbert10.Universal` from the [Hilbert's tenth problem in Lean repository](https://github.com/cameronfreer/hilbert10), commit `53313aa90c6b75c43eb3b16b64ad32fce33042cf`. The upstream files are distributed under the accompanying Apache License 2.0. Their copyright, authorship, and license headers are preserved.
+
+The workspace replays the proof sources on Lean 4.36.0 and pure Mathlib v4.36.0. Upstream used Lean 4.35.0-rc4 and Mathlib commit `d3739f06187591e81887886ca767b6a2dc1416ea`. The Lean module paths moved from `Hilbert10.*` to `ArithRenorm.BookSpine.DPRM.*`. All sources now use Lean public imports and exposed public sections. Declaration namespaces retain the upstream `Hilbert10` prefix.
+
+The root import was narrowed from the package's general quartic-solvability endpoints to the actual quadratic-lowering dependency. The selector arithmetic proof has one type-inference clarification for the pinned Lean version. Both congruence calls in its zero-branch case name the target predicate explicitly. Visibility was adjusted for helpers named in public declarations. The arithmetic proof bodies otherwise retain the upstream arguments. The exact inventory and both sets of file digests are in [UPSTREAM-SOURCES.json](UPSTREAM-SOURCES.json).
+
+The fixed quartic theorem takes a natural program code, natural input, and natural output. Existence of natural witnesses to one degree-at-most-four equation is equivalent to the original evaluator returning that output. The equation and the witness count are chosen before all three parameters. The theorem works via the verified register-machine computation, packed-run selector system, arithmetic representation, and quartic lowering. Specialization to the native two-stage gate model is a separate ArithRenorm proof.

@@ -1,0 +1,76 @@
+import TensorGalois
+
+/-!
+# Kernel Axiom Audit for `TensorGalois`
+
+Verifies that every audited theorem in `TensorGaloisTowerAndQuartic` and
+`QuarticDPRMUnconditional` depends only on the standard Lean axioms
+(`propext`, `Classical.choice`, and `Quot.sound`) — with zero `sorryAx`,
+zero `native_decide`, and zero custom axioms.
+-/
+
+-- Pillar 1: Common-Multiplier Erasure Tower, Solvable All-Rank, Rank 64,000, & PSL₂(q) Exclusion
+#print axioms TensorGaloisTowerAndQuartic.ultrametric_price_from_tower
+#print axioms TensorGaloisTowerAndQuartic.joint_payment_max_from_tower
+#print axioms TensorGaloisTowerAndQuartic.odd_degree_descent_from_tower
+#print axioms TensorGaloisTowerAndQuartic.affine_average_fixed_point_coprime
+#print axioms TensorGaloisTowerAndQuartic.odd_prime_torsor_forces_divisible_degree
+#print axioms TensorGaloisTowerAndQuartic.normal_series_cocycle_lifting
+#print axioms TensorGaloisTowerAndQuartic.normal_series_inductive_torsor_vanishing
+#print axioms TensorGaloisTowerAndQuartic.tower_iff_odd_prime_torsor_vanishing
+#print axioms TensorGaloisTowerAndQuartic.raynaud_interval_width_no_blocks
+#print axioms TensorGaloisTowerAndQuartic.jordan_commutator_contraction
+#print axioms TensorGaloisTowerAndQuartic.two_slot_tensor_width_contradiction
+#print axioms TensorGaloisTowerAndQuartic.solvable_group_tower_all_ranks
+#print axioms TensorGaloisTowerAndQuartic.raynaud_triangle_det_vanishes
+#print axioms TensorGaloisTowerAndQuartic.pencil_union_card_lower_bound
+#print axioms TensorGaloisTowerAndQuartic.tame_power_distinct_eigenvalues
+#print axioms TensorGaloisTowerAndQuartic.cubic_bound_33619
+#print axioms TensorGaloisTowerAndQuartic.projective_line_pencil_rank_bound_64000
+#print axioms TensorGaloisTowerAndQuartic.affine_torsor_dichotomy
+#print axioms TensorGaloisTowerAndQuartic.minuscule_root_weight_disjoint
+#print axioms TensorGaloisTowerAndQuartic.alternating_square_conjugacy_span_bound
+#print axioms TensorGaloisTowerAndQuartic.alternatingGroup_fin5_not_isSolvable
+#print axioms TensorGaloisTowerAndQuartic.sporadic_class_count_exclusion
+#print axioms TensorGaloisTowerAndQuartic.two_idempotents_sq_commutes
+#print axioms TensorGaloisTowerAndQuartic.psl2_field_twist_order_contradiction
+#print axioms TensorGaloisTowerAndQuartic.psl2_socle_excluded
+#print axioms TensorGaloisTowerAndQuartic.psl2_field_twist_gcd_eq
+
+-- Pillar 2: Bare Associative-Table Recovery of Finite Group Actions
+#print axioms TensorGaloisTowerAndQuartic.equiv_semigroup_zero_square_injective
+#print axioms TensorGaloisTowerAndQuartic.prime_plane_X_zero_square_card_lower_bound
+#print axioms TensorGaloisTowerAndQuartic.prime_transitive_semigroup_is_proj
+#print axioms TensorGaloisTowerAndQuartic.cross_orbit_same_dir_no_both_second
+#print axioms TensorGaloisTowerAndQuartic.prime_plane_strict_separation_ge_five
+#print axioms TensorGaloisTowerAndQuartic.prime_plane_strict_separation_all_primes
+#print axioms TensorGaloisTowerAndQuartic.minimal_discrepancy_letter_lower_bound
+#print axioms TensorGaloisTowerAndQuartic.subspace_mobius_nonzero
+#print axioms TensorGaloisTowerAndQuartic.prod_subspace_mobius_nonzero
+#print axioms TensorGaloisTowerAndQuartic.entropy_bracket_separation
+#print axioms TensorGaloisTowerAndQuartic.nilpotent_action_recovery_with_additions
+#print axioms TensorGaloisTowerAndQuartic.sign_reversal_entropy_derivative_neg
+
+-- Pillar 3: Single-Ray Sum-of-Squares Quartic DPRM Undecidability & Completed-Square Residual
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_nonneg
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_zero_ray_iff
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_zero_ray_irrational
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_budget_one_iff
+#print axioms TensorGaloisTowerAndQuartic.pell_seq_properties
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_soluble_iff_diophantine
+#print axioms TensorGaloisTowerAndQuartic.universalQuartic_sqrt_slack_family
+#print axioms TensorGaloisTowerAndQuartic.single_ray_quartic_budget_one_undecidable
+#print axioms TensorGaloisTowerAndQuartic.homogQuad_one
+#print axioms TensorGaloisTowerAndQuartic.homogQuad_homog
+#print axioms TensorGaloisTowerAndQuartic.homogQuad_zero
+#print axioms TensorGaloisTowerAndQuartic.halting_zero_not_computable
+#print axioms TensorGaloisTowerAndQuartic.exists_universal_homog_quadratic_system
+#print axioms TensorGaloisTowerAndQuartic.single_ray_quartic_budget_one_undecidable_unconditional
+#print axioms TensorGaloisTowerAndQuartic.single_ray_quartic_infinitude_undecidable_unconditional
+#print axioms TensorGaloisTowerAndQuartic.pell_power_inv_irrational
+#print axioms TensorGaloisTowerAndQuartic.completed_square_identity
+#print axioms TensorGaloisTowerAndQuartic.completed_square_positive_bounded_distance
+#print axioms TensorGaloisTowerAndQuartic.nonneg_quintic_vanishes_fifth
+#print axioms TensorGaloisTowerAndQuartic.completed_square_zero_escape_one_third
+#print axioms TensorGaloisTowerAndQuartic.sharp_one_third_example_upper
+#print axioms TensorGaloisTowerAndQuartic.sharp_one_third_example_lower

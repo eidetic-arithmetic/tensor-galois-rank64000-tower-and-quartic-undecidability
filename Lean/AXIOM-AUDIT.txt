@@ -1,0 +1,106 @@
+'TensorGaloisTowerAndQuartic.ultrametric_price_from_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.joint_payment_max_from_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.odd_degree_descent_from_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.affine_average_fixed_point_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.odd_prime_torsor_forces_divisible_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.normal_series_cocycle_lifting' depends on axioms: [propext]
+'TensorGaloisTowerAndQuartic.normal_series_inductive_torsor_vanishing' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.tower_iff_odd_prime_torsor_vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.raynaud_interval_width_no_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.jordan_commutator_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.two_slot_tensor_width_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.solvable_group_tower_all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.raynaud_triangle_det_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.pencil_union_card_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.tame_power_distinct_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.cubic_bound_33619' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.projective_line_pencil_rank_bound_64000' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.affine_torsor_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.minuscule_root_weight_disjoint' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.alternating_square_conjugacy_span_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.alternatingGroup_fin5_not_isSolvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.sporadic_class_count_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.two_idempotents_sq_commutes' depends on axioms: [propext]
+'TensorGaloisTowerAndQuartic.psl2_field_twist_order_contradiction' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.psl2_socle_excluded' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.psl2_field_twist_gcd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.equiv_semigroup_zero_square_injective' depends on axioms: [propext]
+'TensorGaloisTowerAndQuartic.prime_plane_X_zero_square_card_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.prime_transitive_semigroup_is_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.cross_orbit_same_dir_no_both_second' does not depend on any axioms
+'TensorGaloisTowerAndQuartic.prime_plane_strict_separation_ge_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.prime_plane_strict_separation_all_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.minimal_discrepancy_letter_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.subspace_mobius_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.prod_subspace_mobius_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.entropy_bracket_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.nilpotent_action_recovery_with_additions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.sign_reversal_entropy_derivative_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_zero_ray_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_zero_ray_irrational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_budget_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.pell_seq_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_soluble_iff_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.universalQuartic_sqrt_slack_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.single_ray_quartic_budget_one_undecidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.homogQuad_one' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.homogQuad_homog' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.homogQuad_zero' depends on axioms: [propext, Quot.sound]
+'TensorGaloisTowerAndQuartic.halting_zero_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.exists_universal_homog_quadratic_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.single_ray_quartic_budget_one_undecidable_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.single_ray_quartic_infinitude_undecidable_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.pell_power_inv_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.completed_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.completed_square_positive_bounded_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.nonneg_quintic_vanishes_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.completed_square_zero_escape_one_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TensorGaloisTowerAndQuartic.sharp_one_third_example_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorGaloisTowerAndQuartic.sharp_one_third_example_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

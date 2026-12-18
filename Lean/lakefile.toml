@@ -1,0 +1,22 @@
+name = "TensorGaloisRank64000TowerAndQuartic"
+defaultTargets = ["TensorGalois", "TensorGaloisTowerAndQuartic", "QuarticDPRMUnconditional"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ArithRenorm"
+
+[[lean_lib]]
+name = "TensorGaloisTowerAndQuartic"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "QuarticDPRMUnconditional"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "TensorGalois"
+leanOptions = { autoImplicit = false }

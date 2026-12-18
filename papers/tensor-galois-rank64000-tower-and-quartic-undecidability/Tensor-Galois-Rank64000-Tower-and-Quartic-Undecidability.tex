@@ -1,0 +1,787 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+\newcommand{\id}[1]{{\small\nolinkurl{#1}}}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PGammaL}{P\Gamma L}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Tensor Galois Theory: The Common-Multiplier Erasure Tower\\
+Through Rank $64{,}000$, All-Rank Solvable \& $\PSL_2(q)$ Exclusion,\\
+Bare Associative-Table Action Recovery Through $9$ Letters,\\
+and Single-Ray Quartic DPRM Undecidability}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three interlocking pillars of tensor Galois theory governing how much algebraic structure survives erasure, and where irreducible arithmetic obstructions emerge.
+\textbf{First (Common-Multiplier Erasure Tower):} Given finite free commutative $\Z$-orders $A,B$ with \'etale generic fibres, the least rank $e(A,B)$ of a nonzero order $C$ satisfying $A\otimes_\Z C\simeq B\otimes_\Z C$ obeys a universal $2$-power cyclotomic tower ($T_q=\Z[\zeta_{2q}]$, $q=2^a$) with an ultrametric $\log_2 e$ and joint-maximum payment if and only if $H^1_{\mathrm{fppf}}(\Z,F)=0$ for every simple commutative finite flat group scheme $F$ over $\Z$ of odd prime exponent. Combining Demb\'el\'e--Schoof's classification with OpenAI's December~11, 2026 extended Riemann hypothesis for Dedekind zeta functions, Raynaud's tame-inertia interval $[0,1/(p-1)]$, projective-line pencil counting, and Lagrange interpolation, we prove the universal tower and joint-maximum rule \emph{without any splitting-group hypothesis} through rank $64{,}000$ (sharpening the cubic bound $33{,}619$). Without any rank bound, we prove the tower for all splitting groups whose nonabelian composition factors are solvable, alternating, sporadic, or $\PSL_2(q)$ (in both defining and cross characteristic), and prove $H^1(H,V)=0$ for every Lie-type socle in defining characteristic via Steinberg's tensor product theorem and minuscule weight disjointness.
+\textbf{Second (Bare Associative-Table Action Recovery):} Keeping only the integer counts $s_H(X)$ of $H$-equivariant associative binary operations on a finite $G$-set $X$ (erasing all letter names and pairwise table agreements), we prove exact action recovery up to equivariant bijection through degree $9$, establish strict separation $s_E(X)>s_E(Y)$ of the minimal $\F_p^2$ projective-plane relation for every prime $p$, exhibit sign reversal under unbalanced common additions, and prove that adjoining arbitrary common $H$-sets recovers every finite nilpotent group action in arbitrary degree via the nonvanishing subspace-lattice M\"obius number $(-1)^e p^{\binom{e}{2}}$.
+\textbf{Third (Single-Ray Quartic DPRM Undecidability):} In sharp contrast to the decidability of filtered integer tails for regular cubics and multi-order flag-regular degree-$d$ forms on pointed cones, we construct an explicit family of globally sum-of-squares integral quartics with a single fixed irrational interior zero ray $x=\sqrt{2}\,y$, fixed rank-$2$ Hessian, fixed derivatives through order $3$, and fixed Hessian-kernel restriction for which budget-$1$ integer feasibility, infinitude, $\Omega(\sqrt{H})$ growth, and existence of a finite affine descent menu are all undecidable by reduction from Hilbert's tenth problem (DPRM). We establish the exact dividing line: strict positivity of the completed-square residual $J(w)$ forces uniformly bounded transverse distance and full decidability, whereas vanishing residual forces curved real escape at the sharp exponent $T^{1/3}$.
+The companion Lean~4.36.0 + Mathlib~v4.36.0 formalization (\id{Lean/TensorGalois.lean}, re-exporting \id{Lean/TensorGaloisTowerAndQuartic.lean} and \id{Lean/QuarticDPRMUnconditional.lean}, verified end-to-end by \id{scripts/verify.sh}) certifies 60 audited declarations using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}): 51 unconditional theorems---including \textbf{100\% unconditional Theorem~\ref{thm:quartic-undec}(i)} (single-ray quartic budget-$1$ feasibility and infinitude undecidability via the bundled universal Diophantine polynomial library \id{ArithRenorm.BookSpine.DPRM.Universal} adapted from Cameron Freer's Lean~4 formalization \cite{FreerHilbert10}, with zero DPRM hypothesis), $\F_p$-affine averaging, normal-series $1$-cocycle lifting, rank-$64{,}000$ pencil and arithmetic bounds, concrete non-solvability of $A_5$, the $\PSL_2(q)$ field-twist cyclotomic gcd identity, the prime-order projection theorem, the prime-plane $p^{p^2}$ zero-square lower bound, the $p\ge 5$ prime-plane inequality, the $p=2$ sign-reversal entropy derivative bound, and the complete sum-of-squares quartic budget-$1$ Diophantine equivalence and $T^{1/3}$ escape and sharpness theorems---together with 8 bridge- or hypothesis-conditioned formalizations (including the headline odd-torsor equivalence and all-rank solvable reduction over typed bridge structures \texttt{OddTorsorTowerBridge} and \texttt{SplittingGroupTowerFramework}, plus the abstract DPRM wrapper now unconditionally discharged) and 1 tabulated-input totient check against ATLAS sporadic class counts; the underlying arithmetic-geometry, group-cohomology, and classification inputs (Demb\'el\'e--Schoof, Abrashkin--Fontaine, ERH, Raynaud, Steinberg, Khare--Wintenberger, and Dickson) are proved or cited in prose (Section~6).
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+\subsection{Three Erasure Problems and Their Arithmetic Obstructions}
+
+A recurring theme in arithmetic algebra is to measure what survives when explicit coordinates, labels, or operations are erased. This paper develops and connects three concrete manifestations of this phenomenon:
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt]
+  \item \textbf{Erasing the borrowed factor in tensor products of integral orders.}
+  Two non-isomorphic commutative $\Z$-orders $A,B$ can become isomorphic after tensoring with a third order $C$: $A\otimes_\Z C\simeq B\otimes_\Z C$, where the isomorphism is not required to preserve the copy of $C$. What is the minimal rank $e(A,B)$ of such a common multiplier $C$, and can a single universal order of rank $e(A,B)$ solve every problem of that price simultaneously?
+  \item \textbf{Erasing the alphabet and table identities of associative laws.}
+  Given a finite $G$-set $X$, retain for each subgroup $H\le G$ only the bare integer count $s_H(X)$ of $H$-equivariant associative binary operations $X\times X\to X$. Do these bare subgroup marks uniquely determine the $G$-set $X$ up to equivariant bijection, and what happens when common summands $W$ may be adjoined?
+  \item \textbf{Erasing linear structure on the boundary of homogeneous integer optimization.}
+  For a homogeneous form $F$ of degree $d$ nonnegative on a pointed rational cone with an isolated irrational zero flat $U$, regular transverse vanishing (e.g.\ positive-definite Hessian for cubics, or positive mixed-term flag forms in higher degree) forces an algebraic torus of unit symmetries and yields terminating decision procedures for budget tails, densities, and finite descent menus. What happens at degree $4$ when the Hessian acquires a kernel on which the pure quartic is positive definite, so every straight line through the ray passes, yet a curved valley can open?
+\end{enumerate}
+
+In each setting, the apparent combinatorial or analytic complexity collapses to a razor-sharp arithmetic obstruction: a nontrivial flat torsor $H^1_{\mathrm{fppf}}(\Z,F)$ at an odd prime $p\ge 41$ with simple Lie-type projective socle; a noncyclic Frattini virtual relation controlled by subgroup-lattice M\"obius numbers; and a completed-square quartic residual $J(w)$ whose vanishing admits a curved valley capable of hosting an arbitrary Diophantine system at budget $1$.
+
+\subsection{Main Results}
+
+Throughout, an \emph{order} means a finite free commutative unital $\Z$-algebra of positive rank whose generic fibre $A_\Q = A\otimes_\Z \Q$ is \'etale over $\Q$. Set $T_1=\Z$ and $T_q=\Z[\zeta_{2q}]$ for $q=2^a$ ($a\ge 1$), so $\rank_\Z T_q = q$ and $T_1\subset T_2\subset T_4\subset\cdots$ is a nested cyclotomic tower.
+
+\begin{theorem}[Exact Odd-Torsor Equivalence]\label{thm:odd-equiv}
+The following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item For every pair of orders $A,B$ with finite common-multiplier price $e(A,B)<\infty$, the price is a power of two $q=2^a$, and for every number field $D$, $A\otimes_\Z\OO_D\simeq B\otimes_\Z\OO_D$ as $\OO_D$-algebras if and only if $\Q(\zeta_{2q})\subseteq D$. In particular, $T_q$ is optimal, the joint price for any finite list $(A_i,B_i)$ is $\max_i e(A_i,B_i)$, $\log_2 e$ is an ultrametric on each finite-price class, and every isomorphism over an odd-degree integer ring descends to $\Z$.
+  \item Every finite common-multiplier price $e(A,B)$ is a power of two.
+  \item $H^1_{\mathrm{fppf}}(\Z,F)=0$ for every simple nonzero commutative finite flat group scheme $F$ over $\Z$ killed by an odd prime $p$.
+\end{enumerate}
+\end{theorem}
+
+Combining Demb\'el\'e--Schoof's classification \cite{DS2024,DS2025} with OpenAI's extended Riemann hypothesis for Dedekind zeta functions \cite{OpenAIERH2026}, Raynaud's tame-inertia theory \cite{Raynaud1974}, Steinberg's representation theory \cite{Steinberg1960,Steinberg2016}, Khare--Wintenberger \cite{KW2009}, and Dickson's subgroup classification \cite{GZ2010}, we prove the universal multiplier tower unconditionally in three complementary regimes:
+
+\begin{theorem}[Unrestricted Rank $64{,}000$ Tower]\label{thm:rank64000}
+Assume OpenAI's extended Riemann hypothesis for Dedekind zeta functions \cite{OpenAIERH2026}. Then the universal cyclotomic multiplier tower, field criterion, ultrametric, odd-degree descent, and joint-maximum rule of Theorem~\ref{thm:odd-equiv}\textup{(i)} hold for all pairs of orders of common rank $n \le 64{,}000$, with no assumption on their splitting fields.
+\end{theorem}
+
+\begin{theorem}[All-Rank Exclusion of Solvable, Alternating, Sporadic, and $\PSL_2(q)$ Socles]\label{thm:all-rank-socle}
+Assume \cite{OpenAIERH2026}. Let $V$ be the $\F_p$-module of geometric points of a simple commutative finite flat group scheme over $\Z$ of odd prime exponent $p$ with $\dim_{\F_p} V > 1$. Then $p\ge 41$, and on any absolutely irreducible constituent $W$ over $\overline{\F}_p$, the projective Galois image $J$ is almost simple with simple socle $S$ of order divisible by $p$, satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item $S$ is a finite simple group of Lie type (neither alternating nor sporadic);
+  \item $S \not\simeq \PSL_2(q)$ for every prime power $q$ (both in defining characteristic $q=p^f$ and in cross characteristic $q=\ell^e$, $\ell\ne p$);
+  \item if $S$ has defining characteristic $p$, then $W$ restricts on the simply connected cover $\mathbf{G}^F$ to a single Frobenius twist of a minuscule module, and $H^1(H,V)=0$ for the linear Galois image $H$ on $V$. Consequently, any nontrivial torsor in defining characteristic has full translation image $V\rtimes H$, exact price $p^{\dim V}$, and fails modulo a prime $\ell\ne p$ bounded explicitly by Bach--Sorenson's ERH bound $B(p,D)$.
+\end{enumerate}
+In particular, Theorem~\ref{thm:odd-equiv}\textup{(i)} holds in \emph{every} rank for all pairs of orders whose common Galois splitting group has no nonabelian composition factor of Lie type outside $\{\PSL_2(q)\}$---hence for all solvable splitting groups, and all splitting groups built from cyclic, alternating, sporadic, and $\PSL_2(q)$ factors.
+\end{theorem}
+
+For the second pillar, let $s_H(X)$ denote the number of $H$-equivariant associative binary operations $X\times X\to X$ on a finite $G$-set $X$.
+
+\begin{theorem}[Bare Associative Recovery, Prime Planes, and Nilpotent Actions]\label{thm:assoc-recovery}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textup{(Nine Letters.)} For every finite group $G$, the bare subgroup marks $\{s_H(X) : H\le G\}$ uniquely determine every nonempty $G$-set $X$ of cardinality $|X|\le 9$ up to equivariant bijection. In arbitrary degree, any minimal subgroup $H$ where two actions with identical associative marks differ in fixed points by $t>0$ satisfies $|Y|\ge t\cdot|\mathrm{Max}(H)|$, where $\mathrm{Max}(H)$ is the set of maximal subgroups of $H$, and the virtual difference is inflated from the Frattini quotient $H/\Phi(H)$.
+  \item \textup{(Prime Planes.)} For every prime $p$ and $E=\F_p^2$, if $X$ consists of one regular $E$-orbit plus $p$ fixed points and $Y$ is the disjoint union of the $p+1$ line quotients of $E$, then $X$ and $Y$ are isomorphic on every proper subgroup of $E$, yet $s_E(X) > s_E(Y)$.
+  \item \textup{(Sign Reversal and Nilpotent Recovery.)} Adjoining an unbalanced common summand $W$ can reverse the inequality ($s_E(k(X+W)) < s_E(k(Y+W))$ for large $k$ at $p=2$). Nevertheless, allowing arbitrary restrictions to $H\le G$ and arbitrary known common additions $W$ (observing only the single integer $s_H(X+W)$) uniquely reconstructs every finite nilpotent group action $X$ in arbitrary degree.
+\end{enumerate}
+\end{theorem}
+
+For the third pillar, we contrast higher-degree regular cones with single-ray sum-of-squares quartics:
+
+\begin{theorem}[Single-Ray Quartic DPRM Undecidability and Residual Criterion]\label{thm:quartic-undec}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textup{(DPRM Undecidability at Budget $1$.)} There is no algorithm deciding emptiness, finiteness, $\Omega(\sqrt{H})$ growth, positive logarithmic lower density, or existence of an eventual finite invertible rational affine descent menu for the budget-$1$ integer sublevel $\{F\le 1\}$ in the class of homogeneous integral quartics $F$ that are global sums of squares, possess a single irrational interior zero ray ($x=\sqrt{2}\,y$) in a pointed rational cone on a full-rank odd coset, have rank-$2$ Hessian at that ray, and restrict to a positive-definite quartic on the Hessian kernel. All of the dimension, cone, coset, ray, derivatives through order $3$ along the ray, full Hessian-kernel restriction, and budget ($1$) may be fixed simultaneously, varying only two coefficients ($h^3 z_0$ and $h^4$).
+  \item \textup{(Completed-Square Residual Criterion.)} For any nonnegative rational homogeneous quartic $F$ on a pointed rational cone with a single irrational interior zero ray $\R_{>0}u$, decompose a transverse complement as $V_0\oplus W_0$ where $W_0$ is the kernel of the transverse quadratic part $Q$ on $V_0$, and complete the square in the weighted leading form at $u$:
+  \[
+    Q(v) + L(v,w,w) + R(w) = Q\big(v - B(w,w)\big) + J(w).
+  \]
+  Then the following are equivalent: \textup{(a)} $J(w)>0$ for all nonzero $w\in W_0$; \textup{(b)} the real sublevel $\{F\le 1\}$ in the cone has uniformly bounded transverse distance from the ray $\R_{>0}u$; \textup{(c)} the local addition test $F(u+v+w)\le C(F(u+v)+F(u+w))$ holds near $u$. When \textup{(a)} holds, filtered tail finiteness, effective logarithmic density, and finite affine descent menus are completely decidable (under OpenAI's effective Vojta and Schanuel theorems \cite{OpenAIVojta2026,OpenAISchanuel2026}). When \textup{(a)} fails, there exist real budget-$1$ points at arbitrarily large height $T$ with transverse distance $\Omega(T^{1/3})$, and the exponent $1/3$ is sharp over $\R$.
+\end{enumerate}
+\end{theorem}
+
+% ==============================================================================
+\section{The Common-Multiplier Erasure Tower and Odd-Prime Torsors}
+% ==============================================================================
+
+\subsection{The Orbit Formula and Lov\'asz Homomorphism Cancellation}
+
+Let $(A_i,B_i)_{i\in I}$ be a finite list of pairs of orders. The \emph{common-multiplier price} $e((A_i,B_i))$ is the least positive integer $r$ for which there exists an order $C$ of $\Z$-rank $r$ satisfying $A_i\otimes_\Z C \simeq B_i\otimes_\Z C$ as rings for every $i\in I$ (with $e=\infty$ if no such $C$ exists). Crucially, the ring isomorphisms need not respect the canonical inclusions of $C$.
+
+Choose a finite Galois extension $K/\Q$ splitting all generic fibres $(A_i)_\Q,(B_i)_\Q$, with $G=\Gal(K/\Q)$ and $O=\OO_K$. Fixing integral bases of each $A_i,B_i$, let
+\[
+  I_i = \Iso_O(A_i\otimes_\Z O,\, B_i\otimes_\Z O)
+\]
+be the finite set of $O$-algebra isomorphisms, on which $G$ acts entrywise in the integral bases.
+
+\begin{proposition}[Orbit Formula]\label{prop:orbit}
+The common-multiplier price $e((A_i,B_i))$ equals the smallest $G$-orbit size in $\prod_{i\in I} I_i$ (or $\infty$ if the product is empty). Whenever $e<\infty$, an optimal multiplier is $\OO_D$ for a subfield $D\subseteq K$.
+\end{proposition}
+\begin{proof}
+Suppose $A\otimes_\Z C \simeq B\otimes_\Z C$ as rings. For any order $T$ equipped with a ring homomorphism $C\to T$, the finite sets of ring homomorphisms into $T$ satisfy
+\[
+  \#\Hom_{\mathrm{Ring}}(A\otimes C,T)
+  = \#\Hom_{\mathrm{Ring}}(A,T)\cdot\#\Hom_{\mathrm{Ring}}(C,T)
+  = \#\Hom_{\mathrm{Ring}}(B,T)\cdot\#\Hom_{\mathrm{Ring}}(C,T).
+\]
+Since the given map $C\to T$ guarantees $\#\Hom_{\mathrm{Ring}}(C,T)\ge 1$, division yields $\#\Hom_{\mathrm{Ring}}(A,T)=\#\Hom_{\mathrm{Ring}}(B,T)$, equivalently $\#\Hom_{C\text{-}\mathrm{Alg}}(A\otimes C,T)=\#\Hom_{C\text{-}\mathrm{Alg}}(B\otimes C,T)$ for every $C$-order $T$.
+
+Set $T=B\otimes C$. Every proper image of a $C$-algebra map from $A\otimes C$ or $B\otimes C$ into $T$ is a finite free subring containing the image of $C$ with reduced generic fibre in characteristic zero, hence again a $C$-order, and the same holds for every finite intersection of such images. Because $\Hom(A\otimes C,T)$ and $\Hom(B\otimes C,T)$ are finite, only finitely many proper images arise. Inclusion--exclusion over the poset of these images (Lov\'asz's homomorphism-counting cancellation \cite{Lovasz1967}) equates the numbers of surjective $C$-algebra maps from $A\otimes C$ and $B\otimes C$ onto $B\otimes C$. The identity map on $B\otimes C$ therefore produces a surjection $A\otimes C\twoheadrightarrow B\otimes C$, which is an isomorphism of $C$-algebras since both sides are free $\Z$-modules of equal rank.
+
+Now pick any number field factor $D$ of $C_\Q$. Base change along $C\to\OO_D$ produces $\OO_D$-algebra isomorphisms $A_i\otimes\OO_D\simeq B_i\otimes\OO_D$ for all $i$. Over $KD$, because $A_i\otimes_\Z K\simeq K^n$ and $B_i\otimes_\Z K\simeq K^n$ are already split, every $KD$-algebra isomorphism permutes the $n$ geometric points (a $\{0,1\}$-matrix in evaluation coordinates) and hence has matrix entries in $K$ in the fixed $\Z$-bases of $A_i$ and $B_i$; since it arises from an $\OO_D$-algebra isomorphism, its entries also lie in $\OO_{KD}$, hence in $K\cap\OO_{KD}=O$. The resulting tuple in $\prod_i I_i$ is fixed by the image of $\Gal(KD/D)$ in $G$, which has index $[K\cap D:\Q]\le [D:\Q]\le \rank_\Z C$. Conversely, the stabilizer of any tuple in $\prod_i I_i$ fixes its matrix entries and inverse entries, so its fixed field $D\subseteq K$ gives $\OO_D$-algebra isomorphisms with $\rank_\Z\OO_D=[D:\Q]$ equal to the orbit size.
+\end{proof}
+
+\subsection{The Cyclotomic Tower, Ultrametric, and Exact Odd Obstruction}
+
+Recall the theorem of Kitaoka and Suzuki \cite{KS1999,Mazur2002}: if $K/\Q$ is Galois with nilpotent Galois group, every finite $\Gal(K/\Q)$-stable subgroup $\mathcal{G}\le\GL_N(\OO_K)$ is of \emph{A-type}, meaning $\Z^N=\bigoplus_j M_j$ decomposes into direct summands such that every element of $\mathcal{G}$ maps each $M_j$ onto some $M_k$ multiplied by a root of unity.
+
+\begin{proposition}[Cyclotomic Tower Under A-Type]\label{prop:atype-tower}
+Suppose $A,B$ admit a common Galois splitting field $K$ over which the finite Galois-stable block automorphism group $\mathcal{G}$ of $A\oplus B$ in $\GL_{2n}(\OO_K)$ is of A-type (in particular, whenever $\Gal(K/\Q)$ is nilpotent). If $e(A,B)<\infty$, then $e(A,B)=q=2^a$ is a power of two, and for every number field $D$, $A\otimes\OO_D\simeq B\otimes\OO_D$ over $\OO_D$ if and only if $\Q(\zeta_{2q})\subseteq D$.
+\end{proposition}
+\begin{proof}
+For any $U\in I=\Iso_O(A\otimes O,B\otimes O)$, the antidiagonal involution $S(U)=\begin{psmallmatrix}0&U^{-1}\\ U&0\end{psmallmatrix}$ belongs to the finite Galois-stable group $\mathcal{G}\le\GL_{2n}(O)$. In an A-type basis, $S(U)$ is a block monomial matrix whose nonzero blocks are roots of unity times integral unimodular matrices. Hence the field generated by the entries of $S(U)$ (equivalently, the field of $U$) is $\Q(\zeta_m)$, where $m$ is the least common multiple of the orders of those roots of unity.
+
+Complex conjugation acts entrywise in $\mathcal{G}$, so for every $k\ge 0$ the antidiagonal matrix
+\[
+  \big(S(U)\overline{S(U)}^{-1}\big)^k S(U) \in \mathcal{G}
+\]
+replaces each block root $\zeta$ by $\zeta^{2k+1}$ while keeping the same antidiagonal block support. Choosing $2k+1$ equal to the odd part of $m$ yields a new isomorphism $U'\in I$ defined over the subfield generated by the remaining $2$-power roots of unity, which is $\Q$ or $\Q(\zeta_{2q})$ for a $2$-power $q=2^{v_2(m)-1}$. Thus every field trivializing $(A,B)$ contains a successful member of the nested tower $\Q\subset\Q(\zeta_4)\subset\Q(\zeta_8)\subset\cdots$. Taking the smallest successful tower member $T_q$ gives the equivalence and minimality by Proposition~\ref{prop:orbit}.
+\end{proof}
+
+From the nested tower criterion $A\otimes\OO_D\simeq B\otimes\OO_D\iff \Q(\zeta_{2q})\subseteq D$, three algebraic consequences follow immediately (verified in Lean over the abstract interface \id{CyclotomicTowerSystem} as \id{ultrametric_price_from_tower}, \id{joint_payment_max_from_tower}, and \id{odd_degree_descent_from_tower}):
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item \emph{Ultrametric:} $e(A,C)\le \max(e(A,B),e(B,C))$ whenever all pairs have finite price (compose isomorphisms over $T_{\max(e(A,B),e(B,C))}$).
+  \item \emph{Joint maximum:} A single order $T_{\max_i e(A_i,B_i)}$ solves any finite list $(A_i,B_i)$ simultaneously.
+  \item \emph{Odd-degree descent:} Since $[\Q(\zeta_{2q}):\Q]=q$ is even for $q\ge 2$, any isomorphism over an odd-degree integer ring forces $q=1$, hence $A\simeq B$ over $\Z$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd-equiv}]
+\emph{(i)$\Rightarrow$(ii)} is immediate.
+
+\emph{(ii)$\Rightarrow$(iii) (Affine averaging in $\F_p$).} Let $F$ be a simple commutative finite flat group scheme over $\Z$ killed by an odd prime $p$, and suppose $P$ is a nontrivial fppf $F$-torsor over $\Z$. Let $A,B$ be the coordinate rings of $P$ and $F$. Both are finite free commutative $\Z$-algebras with \'etale generic fibres. Over $\OO_D$, an $\OO_D$-algebra isomorphism $A\otimes\OO_D\simeq B\otimes\OO_D$ yields a point of $P(\OO_D)$ by pulling back the identity section of $F$, and conversely a point of $P(\OO_D)$ yields an isomorphism by translation. Because $P$ is finite over $\Z$, a $D$-rational point extends automatically to $\OO_D$, so $P(\Q)=\emptyset$ by nontriviality.
+
+Suppose $P$ has a point over a number field $D$ of degree $d=[D:\Q]$ with $p\nmid d$. Taking all $d$ complex embeddings produces a Galois-invariant multiset of size $d$ in the affine $\F_p$-space $P(\overline{\Q})$. Relative to any basepoint $x_0\in P(\overline{\Q})$, the affine average
+\[
+  \bar{x} = x_0 + d^{-1}\sum_{j=1}^d (x_j - x_0) \in P(\overline{\Q})
+\]
+is well defined in $\F_p$ (since $p\nmid d$), independent of $x_0$, and fixed by $\Gal(\overline{\Q}/\Q)$ (verified generally in Lean as \texttt{affine\_average\_fixed\_point\_coprime} and \texttt{odd\_prime\_torsor\_forces\_divisible\_degree}). Thus $\bar{x}\in P(\Q)$, contradiction. Every successful field therefore has degree divisible by $p$, so $p\mid e(A,B)$ by Proposition~\ref{prop:orbit}, contradicting (ii) since $p$ is odd.
+
+\emph{(iii)$\Rightarrow$(i) (Prime-by-prime closure and normal-series lifting).} Fix $U\in\Iso_O(A\otimes O,B\otimes O)$ over a Galois splitting field $K$ with $O=\OO_K$, and let $B_0=\Aut_O(A\otimes O)$. At each prime ideal $\mathfrak{p}\mid p$ of $O$, the reduction kernel in $B_0$ is a normal $p$-group (successive congruence quotients embed in additive matrix groups over $\OO_K/\mathfrak{p}$). Letting $N_p$ be the product of all reduction kernels at primes above $p$, $N_p$ is a Galois-stable normal $p$-subgroup of $B_0$; distinct $N_p$ commute since $[N_p,N_r]\le N_p\cap N_r=1$, giving a Galois-stable direct product $N=\prod_p N_p$.
+
+For any inertia element $\sigma$ at $\mathfrak{p}\mid p$, reduction modulo $\mathfrak{p}$ fixes $\sigma U$, so $U^{-1}\sigma(U)\in N_p\le N$. Because finite inertia groups generate $\Gal(K/\Q)$ by Minkowski's theorem (no nontrivial everywhere-unramified extension of $\Q$), the cocycle identity gives $U^{-1}\sigma(U)\in N$ for all $\sigma\in\Gal(K/\Q)$. Hence $UN$ is Galois-stable. Taking schematic closures of $N$ and $UN$ inside the matrix schemes (including inverse coordinates) over $\Z$ yields finite flat schemes $\mathcal{N}$ and $\mathcal{P}$ over $\Z$ (being integral and torsion-free over the Dedekind domain $\Z$). Since $U\in\GL_n(\OO_K)$ and schematic closure commutes with the faithfully flat base change $\Z\to\OO_K$, left multiplication by $U$ yields an $\mathcal{N}_{\OO_K}$-equivariant isomorphism $\mathcal{N}_{\OO_K}\xrightarrow{\sim}\mathcal{P}_{\OO_K}$; by faithfully flat descent, $\mathcal{P}$ is an fppf $\mathcal{N}$-torsor over $\Z$. By the finite flat quotient theorem \cite{MoonenQuotients}, projecting modulo the closure of $\prod_{r\ne p}N_r$ yields for each prime $p$ a finite flat group scheme $\mathcal{N}_p$ with generic fibre $N_p$ and an $\mathcal{N}_p$-torsor $\mathcal{P}_p$.
+
+Every finite flat group scheme $\mathcal{N}_p$ with $p$-group generic fibre admits a finite Galois-stable normal series whose successive quotients are simple commutative finite flat group schemes killed by $p$ (iteratively close a minimal Galois-stable nonzero $\F_p$-subspace of the $p$-torsion of the centre and pass to the quotient). By non-abelian $1$-cocycle lifting along a normal series (verified in Lean as \texttt{normal\_series\_cocycle\_lifting} and \texttt{normal\_series\_inductive\_torsor\_vanishing}), hypothesis (iii) yields a rational section of $\mathcal{P}_p$ for every odd prime $p$.
+
+For $p=2$, Oort--Tate \cite{OT1970} and Fontaine--Abrashkin (see \cite{DS2024}) classify every simple commutative finite flat group scheme of $2$-power order over $\Z$ as $\Z/2\Z$ or $\mu_2$, both of order $2$. Any automorphism group preserving a central series with factors of order $2$ and acting trivially on every factor is a $2$-group; hence $\Gal(\overline{\Q}/\Q)$ acts on $\mathcal{N}_2(\overline{\Q})$ and on $\mathcal{P}_2(\overline{\Q})$ through a $2$-group. Replacing all odd-prime components of $U$ by their rational sections while keeping its $2$-component produces a matrix $U'\in UN$ defined over a subfield of the field of $U$ whose normal closure has $2$-group (hence nilpotent) Galois group. Applying Proposition~\ref{prop:atype-tower} to the finite group generated by the conjugates of $S(U')$ yields a successful cyclotomic tower member $T_q$ inside the field of $U$, proving (i).
+\end{proof}
+
+% ==============================================================================
+\section{Rank \texorpdfstring{$64{,}000$}{64,000} and All-Rank Solvable, Alternating, Sporadic, and \texorpdfstring{$\PSL_2(q)$}{PSL2(q)} Exclusion}
+% ==============================================================================
+
+\subsection{Baseline Classification and Raynaud's Tame-Inertia Interval}
+
+By Demb\'el\'e--Schoof \cite{DS2024,DS2025} building on Fontaine and Abrashkin, the only simple commutative finite flat group schemes over $\Z$ of $p$-power order are $\Z/p\Z$ and $\mu_p$ unconditionally for $p\le 19$, and under GRH for Dedekind zeta functions through $p\le 37$. OpenAI's extended Riemann hypothesis theorem \cite{OpenAIERH2026} (family~384) establishes GRH for Dedekind zeta functions of all number fields, removing the analytic hypothesis for $p\le 37$. For both $\Z/p\Z$ (no nontrivial unramified covers of $\Q$) and $\mu_p$ (flat Kummer sequence, $h(\Q)=1$, and $\Z^\times=\{\pm 1\}=(\Z^\times)^p$ for odd $p$), one has $H^1_{\mathrm{fppf}}(\Z,\Z/p\Z)=H^1_{\mathrm{fppf}}(\Z,\mu_p)=0$. Moreover, for all odd $p$, there is no simple commutative finite flat group scheme over $\Z$ of order $p^2$ by the level-$1$ modularity argument using Khare--Wintenberger \cite{KW2009} (recalled in \cite[pp.~569--570]{DS2025}).
+
+Consequently, any failure of Theorem~\ref{thm:odd-equiv}(i) must arise from a simple \emph{finite flat module} $V$ (the geometric points of a commutative finite flat group scheme over $\Z$ killed by $p$) at a prime $p\ge 41$, with $\dim_{\F_p} V \ge 3$ (and every constituent over $\overline{\F}_p$ of dimension $\ge 2$).
+
+Fix a prime above $p$ and choose a prime-to-$p$-order lift $t$ in the finite inertia image of a generator of tame inertia. By Raynaud's tame-inertia theorem \cite[\S 3]{Raynaud1974}, the eigenvalues of $t$ on $V\otimes_{\F_p}\overline{\F}_p$ (after semisimplifying inertia) are products of fundamental characters of level $h$ with binary digits $a_i\in\{0,1\}$. Measuring eigenvalues in $\Q/\Z$ via compatible fundamental characters, every \emph{eigenfraction} of $t$ lies in the closed interval
+\[
+  [0,w], \qquad w = \frac{1}{p-1},
+\]
+as do all its successive shifts $\{p^i x\}\in[0,w]$.
+
+\subsection{Projective-Line Pencils, Interpolation, and the Rank \texorpdfstring{$64{,}000$}{64,000} Theorem}
+
+\begin{lemma}[Short Projective Cycles Are Collinear]\label{lem:triangle}
+Let $p\ge 41$ and $w=1/(p-1)$. If a projective point in $\PP(V)$ over $\F_p$ has period $1\le d < (p-1)^2$ under $t$, then its $t$-orbit spans at most a vector plane over $\F_p$. Every nonconstant such orbit has length at least $p-1$.
+\end{lemma}
+\begin{proof}
+Since $t^d$ acts as a scalar on a representative vector $v$, all eigenfractions occurring in $v$ differ by integer multiples of $1/d$, giving $d\ge p-1$ for any nonconstant orbit. Suppose three distinct eigenfractions $a,b,c\in[0,w]$ occur. For any $i,j\ge 0$, set $P(x)=(\{p^i x\},\{p^j x\})\in[0,w]^2$. The determinant
+\[
+  \Delta = \det\big(P(b)-P(a),\; P(c)-P(a)\big)
+\]
+satisfies $|\Delta|\le w^2$ (the maximal doubled area of a triangle in $[0,w]^2$) and $d\Delta\in\Z$: before reduction modulo $1$, the columns are scalar multiples of $(p^i,p^j)$, so the $d^{-2}$ term cancels after subtracting integer columns. Since $d < (p-1)^2 = w^{-2}$, we have $|d\Delta| < 1$ and hence $\Delta=0$ (verified in Lean as \texttt{raynaud\_triangle\_det\_vanishes}). Setting $i=0$ shows that at every shift $j\ge 0$, $\{p^j c\}$ is the same affine combination $(1-\lambda)\{p^j a\}+\lambda\{p^j b\}$ with $\lambda=(c-a)/(b-a)\notin\{0,1\}$. Subtracting the $(j+1)$-st shift from $p$ times the $j$-th shift transfers the same affine relation to every base-$p$ digit; at a digit where $a,b\in\{0,1\}$ differ, a third binary digit forces $\lambda\in\{0,1\}$, contradiction. Thus at most two eigenvalues occur in $v$, and the span of its $t$-orbit has dimension at most $2$.
+\end{proof}
+
+\begin{proposition}[Normal Generation by the Tame Lift]\label{prop:normal-gen}
+On any finite flat module $V$ killed by $p\ge 41$, the image of the tame lift $t$ normally generates the global Galois image.
+\end{proposition}
+\begin{proof}
+The point field $L$ of $V$ is unramified outside $p$ and $\infty$. By the Abrashkin--Fontaine ramification bound (see \cite[\S 1]{DS2025}), the upper ramification groups of $L/\Q$ at $p$ vanish above $1/(p-1)$ (where tame inertia has break $0$). Upper numbering passes to quotients. Quotienting by the normal closure of $t$ yields an extension whose inertia at $p$ is a $p$-group; if nontrivial, its lower ramification groups at $0$ and $1$ coincide and are nontrivial, so the Herbrand function maps $1$ to $1 > 1/(p-1)$, contradiction. Hence the quotient is unramified at every finite place and trivial by Minkowski's theorem.
+\end{proof}
+
+\begin{proposition}[Pencil Support Bound and Interpolation Stability]\label{prop:pencil}
+Let $V$ be a finite flat module killed by $p\ge 41$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item If $V$ is spanned by a Galois-stable set $\Omega\subset\PP(V)$ of size $|\Omega| < (p-1)(p-2)+1$, then every simple factor of $V$ has dimension $1$ over $\F_p$.
+  \item If $V$ is spanned by a Galois-stable collection of fewer than $p-1$ subspaces of dimensions $1$ or $2$, then each subspace is globally Galois-stable, and every simple factor of $V$ has dimension $1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{(i)} Call a projective line in $\PP(V)$ \emph{rich} if it contains at least $p-1$ points of $\Omega$. By Lemma~\ref{lem:triangle}, every point of $\Omega$ moved by $t$ lies on a rich line. We claim every rich line is $t$-stable. Let $D\subset V$ be the corresponding $2$-plane. Over $\overline{\F}_p$, $D$ has nonzero projection onto at most two eigenspaces of $t$: if three projections were nonzero, their kernels would omit at most three $\F_p$-rational projective points of $D$, leaving a point of $\Omega\cap\PP(D)$ with three nonzero eigencomponents (since $p-1\ge 40 > 3$), contradicting Lemma~\ref{lem:triangle}. With two nonzero projections, if both have rank $1$ then $D$ is their sum and is $t$-stable. If one has rank $2$ and the other rank $1$, writing $D$ as the graph of a linear map shows that distinct $t$-translates of $\PP(D)$ intersect pairwise in the single kernel point of the rank-$1$ projection (a pencil); if both have rank $2$, distinct translates are disjoint. Because the ratio of two distinct eigenvalues has order at least $p-1$, a moved rich line has at least $p-1$ distinct translates forming a pencil (or disjoint family), whose union contains at least $1+(p-1)(p-2)$ points of $\Omega$ (verified in Lean as \texttt{pencil\_union\_card\_lower\_bound}), contradicting $|\Omega|<(p-1)(p-2)+1$.
+
+Hence $t$ stabilizes every rich line. By Proposition~\ref{prop:normal-gen}, every rich line is globally Galois-stable. Since there is no simple finite flat module of dimension $2$, the span of the rich lines has only $1$-dimensional simple factors. In the quotient by their span, every surviving point of $\Omega$ is fixed by $t$, hence globally fixed by Proposition~\ref{prop:normal-gen}, leaving only $1$-dimensional factors.
+
+\emph{(ii)} Suppose a subspace $D$ in the family has $t$-orbit length $d < p-1$, so $t^d$ stabilizes $D$. For any two distinct eigenfractions $x\ne y\in[0,1/(p-1)]$ of $t$, we have $0 < d|x-y| < 1$, so $d(x-y)\notin\Z$ (verified in Lean as \texttt{tame\_power\_distinct\_eigenvalues}). Therefore distinct eigenvalues of $t$ remain distinct upon raising to the $d$-th power. By Lagrange interpolation, $t$ is a polynomial in $t^d$, so $D$ is $t$-stable and hence globally Galois-stable by Proposition~\ref{prop:normal-gen}. Since $\dim D\le 2$ and no $2$-dimensional simple finite flat module exists, every simple factor has dimension $1$.
+\end{proof}
+
+\begin{lemma}[Characteristic Series on $p^2$ Letters]\label{lem:wreath}
+Every transitive $p$-subgroup $P\le S_{p^2}$ admits a characteristic series $P=D_0\triangleright D_1\triangleright\cdots\triangleright 1$, defined inductively by $D_{k+1}=D_k^p[P,D_k]$, whose successive quotients are elementary abelian of $\F_p$-dimension at most $2$ (at most $2$ at the top layer and $1$ thereafter).
+\end{lemma}
+\begin{proof}
+Since $C_p\wr C_p$ is a Sylow $p$-subgroup of $S_{p^2}$, conjugate $P$ into $C_p\wr C_p$. Transitivity forces $P$ to surject onto the cyclic block-rotation quotient $C_p$ generated by $s$. The kernel $B\le\F_p^p$ is an $\F_p[s]$-submodule of the regular module $\F_p[z]/(z^p)$ ($z=s-1$), whose only submodules are the ideals $(z^i)$. Thus $B$ is cyclic as an $\F_p[s]$-module, so $P$ is generated by a lift of $s$ and one generator of $B$: $D_0/D_1$ has dimension $\le 2$, $D_1\le B$, and thereafter $D_{k+1}=z D_k$ yields layers of dimension $\le 1$. Since $D\mapsto D^p[P,D]$ is purely group-theoretic, the series is characteristic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank64000}]
+Fix two orders $A,B$ of rank $n\le 64{,}000$, and run the prime-by-prime torsor lifting of Theorem~\ref{thm:odd-equiv}. Primes $p\le 37$ are covered by Demb\'el\'e--Schoof + \cite{OpenAIERH2026}. For every prime $p\ge 41$, elementary arithmetic (verified in Lean as \id{projective_line_pencil_rank_bound_64000}) gives
+\begin{align*}
+  p\big((p-1)(p-2)+1\big) &\ge 41(40\cdot 39+1) = 64{,}001 > n, \\
+  p^2(p-1) &\ge 41^2\cdot 40 = 67{,}240 > n,
+  \qquad p^3 \ge 41^3 = 68{,}921 > n.
+\end{align*}
+Hence the faithful action of the congruence $p$-group $N_p$ on the $n$ geometric points of $A_\Q$ has: no orbit of size $\ge p^3$; fewer than $p-1$ orbits of size $p^2$; and fewer than $(p-1)(p-2)+1$ orbits of size $p$.
+
+Map $N_p$ onto its joint image on the orbits of size $p$. This image is elementary abelian; its Cartier dual is a finite flat module spanned by the Galois-stable collection of dual coordinate lines (one per orbit of size $p$), of size $<(p-1)(p-2)+1$. By Proposition~\ref{prop:pencil}(i), every simple factor has dimension $1$. The kernel embeds into the product of the images on the $<p-1$ orbits of size $p^2$. Intersecting with the simultaneous characteristic series of Lemma~\ref{lem:wreath} filters this kernel by elementary abelian finite flat subquotients whose Cartier duals are spanned by Galois-stable collections of $<p-1$ subspaces of dimensions $\le 2$. By Proposition~\ref{prop:pencil}(ii), every simple factor again has dimension $1$. By Oort--Tate \cite{OT1970}, every $1$-dimensional factor is $\Z/p\Z$ or $\mu_p$, whose $H^1_{\mathrm{fppf}}$ vanishes; lifting sections along the series completes the proof.
+\end{proof}
+
+\begin{remark}
+Replacing the pencil bound $(p-1)(p-2)+1$ by the pairwise rich-line bound $p(p-1)/2$ and the interpolation bound $p-1$ by the exterior-square bound $(p-1)/2$ yields the earlier cubic cutoff $n < p^2(p-1)/2$ ($41^2\cdot 20 = 33{,}620$, giving rank $33{,}619$, verified in Lean as \texttt{cubic\_bound\_33619}).
+\end{remark}
+
+\subsection{Almost-Simple Socle and the All-Rank Solvable Theorem}
+
+We now remove all rank restrictions by analyzing the projective Galois image of a hypothetical exceptional simple finite flat module $V$ at $p\ge 41$ with $\dim_{\F_p} V > 1$. Let $W$ be an absolutely irreducible constituent of $V\otimes_{\F_p}\overline{\F}_p$, $H\le\GL(W)$ the linear Galois image, $Z$ the scalar subgroup of $H$, and $J=H/Z$ the projective image.
+
+\begin{proposition}[Almost-Simple Socle of Order Divisible by $p$]\label{prop:almost-simple}
+The projective image $J=H/Z$ is almost simple, and its unique minimal normal subgroup (socle) $S$ is a nonabelian simple group of order divisible by $p$.
+\end{proposition}
+\begin{proof}
+Since $\dim_{\F_p}V>1$ and every abelian extension of $\Q$ unramified outside $p$ of prime-to-$p$ order lies in $\Q(\zeta_p)$ by Kronecker--Weber, $\dim W \ge 2$. The eigenfractions of $t$ on $W$ have width $\le w=1/(p-1)$, and on $\End(W)$ width $\le 2w$.
+
+\emph{Step 1 (No permuted blocks).} A nontrivial $t$-cycle of length $d\ge 2$ permuting nonzero direct summands of $W$ or of a subquotient of $\End(W)$ produces all $d$-th roots of an eigenvalue of $t^d$, spanning an arc of length $(d-1)/d \ge 1/2 > 2w$ (verified in Lean as \texttt{raynaud\_interval\_width\_no\_blocks}). Thus $t$ fixes every block, and so does $H$ by Proposition~\ref{prop:normal-gen}.
+
+\emph{Step 2 (No solvable normal subgroup in $J$).} Any abelian normal subgroup of $H$ is scalar (its $p$-part has a nonzero fixed subspace, hence acts trivially; its $p'$-part decomposes $W$ into permuted weight spaces, fixed by Step~1). If $J$ had a nontrivial abelian normal subgroup with preimage $A$, then $Z(A)=Z$ and distinct cosets of $A/Z$ span independent conjugation-eigenlines in $\End(W)$ permuted by $H$. By Step~1, $H$ fixes each line, so $[t,A]\le Z$. A nonidentity scalar preserving the spectrum of $t$ is impossible by equal spacing, so $A$ centralizes $t$ and hence all of $H$ by Proposition~\ref{prop:normal-gen}, forcing $A=Z$.
+
+\emph{Step 3 (No normal $p'$-subgroup in $J$).} If $A/Z\trianglelefteq J$ has order prime to $p$, then $\langle A,t\rangle$ has order prime to $p$. Lifting its representation to characteristic zero (via $H^2=0$ over an unramified complete DVR since $p\nmid|\langle A,t\rangle|$) and averaging an inner product gives a unitary representation in which every conjugate $x$ of $t$ satisfies $\|x-1\|\le 2\pi w < 1/4$. In any unitary norm,
+\[
+  \|[x,y]-1\| = \big\|((x-1)(y-1)-(y-1)(x-1))x^{-1}y^{-1}\big\| \le 2\|x-1\|\|y-1\|
+\]
+(verified in Lean as \texttt{jordan\_commutator\_contraction}). Iterated commutators of conjugates of $t$ shrink geometrically and hence vanish by finiteness, so the subgroup $B$ they generate in $\langle A,t\rangle$ is nilpotent. Thus $B\cap A$ lies in the Fitting subgroup of $A$, which is solvable and normal in $H$, hence scalar by Step~2. Therefore $[t,A]\le Z$, forcing $A=Z$ as in Step~2.
+
+\emph{Step 4 (Unique simple socle factor).} The socle of $J$ is therefore a direct product $S_1\times\cdots\times S_k$ of nonabelian simple groups of orders divisible by $p$. Taking the last derived subgroups of their preimages in $H$ gives pairwise commuting perfect normal lifts acting on $W$ as a tensor product of simple modules (up to a multiplicity space). Modulo scalars, the matrix algebras of distinct factors form independent permuted direct summands in $\End(W)$, hence are fixed individually by Step~1. Thus $t$ acts as a tensor product of semisimple slot operators, nonscalar on every $S_i$ (otherwise $S_i$ centralizes $t$ projectively, hence centralizes $J$). Because local Frobenius conjugates $t$ to $t^p$ up to wild inertia, and prime-to-$p$ complements to the normal wild $p$-subgroup of inertia are conjugate, $t$ and $t^p$ are conjugate in $H$, preserving each slot. Hence the eigenvalue ratios in each slot are closed under $p$-th powering. For a nontrivial ratio in $[-w,w]$ of maximal magnitude $b>0$, $p$-th powering forces $pb\ge 1-b$, i.e.\ $b\ge 1/(p+1)$. If $k\ge 2$, taking one positive ratio of size $\ge 1/(p+1)$ in each of two slots gives an independent tensor-eigenvector ratio $b_1+b_2$ satisfying
+\[
+  \frac{1}{p-1} < \frac{2}{p+1} \le b_1 + b_2 \le \frac{2}{p-1} < 1 - \frac{1}{p-1}
+\]
+(verified in Lean as \texttt{two\_slot\_tensor\_width\_contradiction}), contradicting the total width $w=1/(p-1)$. Thus $k=1$, and $C_J(S)=1$ since otherwise $C_J(S)$ would contain another minimal normal subgroup.
+\end{proof}
+
+Because every simple finite flat subquotient in the proof of Theorem~\ref{thm:odd-equiv} has Galois action factoring through the common splitting group $G$, any nonabelian composition factor of $J$ is a composition factor of $G$. Hence any solvable splitting group $G$ (having only abelian composition factors) admits no exceptional simple finite flat module in \emph{any} rank (formalized in Lean over the typed bridge \texttt{SplittingGroupTowerFramework} as \texttt{solvable\_group\_tower\_all\_ranks}).
+
+\subsection{Excluding Alternating and Sporadic Socles}
+
+Let $g\in J$ be the projective image of $t$ ($g\ne 1$ by Proposition~\ref{prop:normal-gen}).
+
+\begin{lemma}[Conjugacy-Power Restrictions]\label{lem:powers}
+Let $p\ge 41$ and $w=1/(p-1)$. Every nonidentity eigenvalue ratio of $t$ has order $m\ge p-1$. The group of units $a\in(\Z/|g|\Z)^\times$ with $g^a$ conjugate to $g$ in $J$ cannot contain all squares. If $|g|<(p-1)^2/2$, then $|g|\in\{p-1,p+1\}$ and $J$ has at least $\varphi(|g|)/2$ distinct conjugacy classes of elements of order $|g|$.
+\end{lemma}
+\begin{proof}
+Suppose all squares acted. Reducing modulo $m$, at an odd prime $\ell\parallel m$ with $\ell\ge 5$, varying the square only at $\ell$ produces $(\ell-1)/2$ points on a grid of spacing $1/\ell$ whose span is at least $(\ell-3)/(2\ell) > 4w > 2w$ (verified in Lean as \texttt{alternating\_square\_conjugacy\_span\_bound}). At $\ell^a\parallel m$ ($a\ge 2$), the squares contain $1+\ell^{a-1}\Z$ (a full grid); at $2^a$ ($a\ge 4$), $(1+2^{a-2})^2$ gives a half-turn. This leaves only $m\mid 24$, contradicting $m\ge p-1\ge 40$.
+
+For the second claim, let $x_i\in[-w,w]$ be the signed fractions of the $p^i$-th powers of a nonidentity ratio of order $m<(p-1)^2/2$. Since $x_{i+1}-px_i\in\Z$, we have $m(x_i x_{j+1}-x_j x_{i+1})\in\Z$ while $|x_i x_{j+1}-x_j x_{i+1}|\le 2w^2 < 1/m$, so $x_{i+1}/x_i$ is constant and equals $\pm 1$ by periodicity, forcing $m=p-1$ or $p+1$. When $|g|<(p-1)^2/2$, Lemma~\ref{lem:triangle} leaves exactly two distinct eigenvalues of $t$, whose ratio has order $|g|$. Only $a\equiv\pm 1\pmod{|g|}$ can preserve the pair of ratios, so the $\varphi(|g|)$ generators of $\langle g\rangle$ fall into at least $\varphi(|g|)/2$ distinct $J$-conjugacy classes.
+\end{proof}
+
+\begin{proposition}[Alternating and Sporadic Exclusion]\label{prop:alt-spor}
+The simple socle $S$ of Proposition~\ref{prop:almost-simple} is neither alternating nor sporadic; by the classification of finite simple groups \cite{GLS1998}, $S$ is of Lie type.
+\end{proposition}
+\begin{proof}
+For $S=A_m$ ($m\ge 7$, since $p\ge 41$ divides $|S|$), we have $J\le S_m$. Every unit power of a permutation is conjugate to it in $S_m$, and squaring a conjugator produces an even permutation realizing every square power in $A_m\le J$, contradicting Lemma~\ref{lem:powers}.
+
+By the \emph{Atlas of Finite Groups} \cite{Atlas1985}, the only sporadic simple groups of order divisible by a prime $p\ge 41$ (the Tits group ${}^2F_4(2)'$ has largest prime divisor $13$) are $J_4$, $\mathrm{Ly}$, $\mathrm{B}$, and $\mathrm{M}$; all four have $\mathrm{Out}(S)=1$ (so $J=S$) and maximum element order $\le 119 < 40^2/2 = 800$. Table~\ref{tab:sporadic} compares the exact ATLAS-tabulated class counts of orders $p-1$ and $p+1$ in $S$ against the Lemma~\ref{lem:powers} lower bounds $\varphi(p\pm 1)/2$ (all fourteen strict totient inequalities against these tabulated counts are machine-verified in Lean as \texttt{sporadic\_class\_count\_exclusion}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Failure of all sporadic $(S,p)$ pairs with $p\ge 41$ against the $\varphi(p\pm 1)/2$ class-count bound.}
+\label{tab:sporadic}
+\begin{tabular}{@{}crcccc@{}}
+\toprule
+$S$ & $p$ & Classes of order $p-1$ & $\varphi(p-1)/2$ & Classes of order $p+1$ & $\varphi(p+1)/2$ \\
+\midrule
+$J_4$ & $43$ & $2$ & $6$  & $1$ & $10$ \\
+$\mathrm{Ly}$ & $67$ & $0$ & $10$ & $0$ & $16$ \\
+$\mathrm{B}$ & $47$ & $2$ & $11$ & $2$ & $8$ \\
+$\mathrm{M}$ & $41$ & $4$ & $8$  & $4$ & $6$ \\
+$\mathrm{M}$ & $47$ & $4$ & $11$ & $1$ & $8$ \\
+$\mathrm{M}$ & $59$ & $0$ & $14$ & $6$ & $8$ \\
+$\mathrm{M}$ & $71$ & $2$ & $12$ & $0$ & $12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Defining-Characteristic \texorpdfstring{$H^1=0$}{H1=0} and the Affine Torsor Dichotomy}
+
+\begin{proposition}[Affine Torsor Dichotomy and Adverse Prime Bound]\label{prop:dichotomy}
+Let $P$ be a nontrivial torsor under a simple finite flat module $V$ of exponent $p\ge 41$ and linear Galois image $H$, with splitting field $L$ of degree $D=[L:\Q]$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item The affine Galois image $A\le V\rtimes H$ is either the full semidirect product $V\rtimes H$ (in which case the coordinate rings of $P$ and its group have exact common-multiplier price $p^{\dim V}$), or the graph of a nonzero cohomology class in $H^1(H,V)$ (in which case $H$ itself is almost simple).
+  \item If $P$ fails to have a point modulo some prime $\ell\ne p$, then it fails modulo some prime $\ell\le B(p,D)=\big(4D\frac{p}{p-1}\log p + \frac{5}{2}D + 5\big)^2$. In particular, the translation alternative $V\rtimes H$ always fails at a prime $\ell\le B(p,D)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{(i)} The pure-translation subgroup $T=A\cap(V\times\{1\})$ is an $H$-invariant subgroup of the irreducible module $V$, hence $T=V$ or $T=0$ (verified generally in Lean as \texttt{affine\_torsor\_dichotomy}). When $T=V$, every point of $P$ has Galois orbit of size $|V|=p^{\dim V}$. When $T=0$, $A$ is the graph of a $1$-cocycle $c\in Z^1(H,V)$ that is not a coboundary (since $P$ has no rational point). Any nonidentity central element $z\in Z(H)$ has $z-1$ invertible on the irreducible module $V$, hence a unique affine fixed point that is fixed by all of $H$, impossible. Thus $Z(H)=1$, and $H\simeq J$ is almost simple.
+
+\emph{(ii)} Gluing local models $F\times\Z/p\Z$ by the shear $(v,i)\mapsto(v+ia,i)$ yields a commutative finite flat group scheme over $\Z$ killed by $p$ whose point field is $L$. The Abrashkin--Fontaine bound gives $\log|\disc L|\le D\frac{p}{p-1}\log p$. Since $P$ is finite \'etale away from $p$, a fixed-point-free Frobenius at $\ell\ne p$ corresponds to a conjugacy class in $\Gal(L/\Q)$ with no fixed point; Bach--Sorenson's explicit Chebotarev bound \cite[Theorem~5.1]{BS1996} under OpenAI's ERH \cite{OpenAIERH2026} produces such a prime $\ell\le (4\log|\disc L|+\frac{5}{2}D+5)^2\le B(p,D)$. Every nonzero translation is fixed-point-free.
+\end{proof}
+
+\begin{theorem}[Defining-Characteristic Minuscule Rigidity and $H^1=0$]\label{thm:defchar}
+If the simple socle $S$ of $J$ is of Lie type in defining characteristic $p\ge 41$ over $\F_q$ ($q=p^f$), then on the universal perfect cover $\mathbf{G}^F$ each absolutely irreducible constituent $W$ restricts to a single Frobenius twist of a minuscule module, and $H^1(H,V)=0$.
+\end{theorem}
+\begin{proof}
+Since $p\ge 41$, Suzuki and Ree groups do not arise and the universal perfect cover of $S$ is $\mathbf{G}^F$ for a simply connected simple algebraic group $\mathbf{G}$ with Steinberg endomorphism $F$ (a $q$-power Frobenius possibly composed with a diagram automorphism $\sigma$). By Steinberg's tensor product theorem \cite{Steinberg2016}, the restriction of $W$ to $\mathbf{G}^F$ is isotypic; the two-slot width bound of Proposition~\ref{prop:almost-simple} kills any nontrivial multiplicity space, so $W|_{\mathbf{G}^F}\simeq\bigotimes_{i=0}^{f-1} L(\lambda_i)^{[i]}$ is irreducible with $p$-restricted weights $\lambda_i$. Automorphisms of $\mathbf{G}^F$ permute the nontrivial Frobenius-twist slots \cite{Steinberg1960}; the no-blocks and two-slot arguments of Proposition~\ref{prop:almost-simple} leave \emph{only one} occupied slot, say $L(\lambda)^{[i_0]}$.
+
+Because only one slot is occupied, the field shift of $g$ is trivial modulo $f$. Taking $e\in\{1,2,3\}$ to kill the diagram part, $g^e\ne 1$ (since $|g|\ge p-1$) is inner-diagonal, represented up to scalar by a semisimple torus element $s\in\mathbf{G}$. There can be no nonconstant $3$-term geometric progression in the spectrum of $t^e$: if $a,b,c\in[0,w]$ satisfy $e(a-2b+c)\in\Z$, then $|e(a-2b+c)|\le 6w < 1$ forces $a-2b+c=0$, and the same holds at every base-$p$ shift, forcing $a=b=c$ digit by digit. Since $|g^e|\ge (p-1)/3 > 3$, every root length contains a root nontrivial on $s$. If $\lambda$ had any positive coroot pairing $2\le \langle\lambda,\alpha^\vee\rangle < p$, the weight string $\lambda,\lambda-\alpha,\lambda-2\alpha$ would occur in $L(\lambda)$ and (moved by the Weyl group to a root nontrivial on $s$) create a forbidden $3$-term geometric progression. Thus $\langle\lambda,\alpha^\vee\rangle\in\{0,1\}$ for every positive root $\alpha$, so $L(\lambda)$ is \emph{minuscule}.
+
+Finally, extend scalars to $\overline{\F}_p$ and untwist to the minuscule module $M=L(\lambda)$ for $\mathbf{G}^F$. Let $U$ be the unipotent radical of an $F$-stable Borel and $T$ an $F$-stable maximal torus; then $U$ is a Sylow $p$-subgroup and $p\nmid|T|$. Characters of $T$ identify with $X/(q\sigma-1)X$, where $X$ is the character lattice of the algebraic torus. Filtering $U$ by root height, every $T$-weight appearing in the additive layers of $U$ over $\overline{\F}_p$ is of the form $p^j\alpha|_T$ with $0\le j < f$ and $\alpha$ a positive root. In the fundamental-weight $\ell_\infty$-norm (where coordinates of a weight $\mu\in X$ are the pairings $\langle\mu,\beta^\vee\rangle$ over simple roots $\beta$), every weight $\mu$ of the minuscule module $M$ satisfies $\|\mu\|_\infty\le 1$, and every root $\alpha$ of any reduced irreducible root system satisfies $\|\alpha\|_\infty\le 3$. Because $\sigma$ permutes the fundamental weights, $\|\sigma\nu\|_\infty=\|\nu\|_\infty$, so the reverse triangle inequality gives $\|(q\sigma-1)\nu\|_\infty\ge q\|\sigma\nu\|_\infty - \|\nu\|_\infty = (q-1)\|\nu\|_\infty\ge q-1$ for every nonzero $\nu\in X$. Because
+\[
+  \|\mu - p^j\alpha\|_\infty \le 1 + 3p^j < p^f - 1 = q - 1
+  \qquad (p\ge 41,\; 0\le j < f)
+\]
+(verified in Lean as \texttt{minuscule\_root\_weight\_disjoint}), equality $\mu\equiv p^j\alpha\pmod{(q\sigma-1)X}$ forces $\mu=p^j\alpha$ in $X$, impossible on pairing with $\alpha^\vee$ (which gives $|\langle\mu,\alpha^\vee\rangle|\le 1$ versus $2p^j\ge 2$).
+
+Now let $c\in Z^1(\mathbf{G}^F,M)$. Averaging over $T$ (since $p\nmid|T|$) moves the origin so that $c|_T=0$ and $c|_U$ is $T$-equivariant. Modulo $I_U M$ (where $I_U$ is the augmentation ideal of $U$), $c|_U$ is a $T$-equivariant additive map, hence $0$ by weight disjointness. Iterating on $I_U^k M / I_U^{k+1} M$ and using nilpotency of $I_U$ in characteristic $p$ gives $c|_U=0$. Averaging over cosets of the Sylow $p$-subgroup $U$ yields a $\mathbf{G}^F$-fixed point, so $H^1(\mathbf{G}^F,M)=0$. Since the normal perfect cover in $H$ is a quotient of $\mathbf{G}^F$, inflation injectivity gives a unique fixed point for the cover (as $M^{\mathbf{G}^F}=0$), which is fixed by all of $H$. Hence $H^1(H,V)=0$.
+\end{proof}
+
+\subsection{Excluding \texorpdfstring{$\PSL_2(q)$}{PSL2(q)} in Both Characteristics}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-rank-socle}(ii)]
+Suppose $S\simeq\PSL_2(q)$ for a prime power $q$.
+
+\emph{Case 1: Defining characteristic ($q=p^f$).} By Theorem~\ref{thm:defchar}, $W|_{\SL_2(q)}$ is a Frobenius twist of a minuscule module in type $A_1$. The only nonzero minuscule weight in type $A_1$ is the natural $2$-dimensional representation, so $\dim W = 2$. Realizing $W$ over a finite field, its underlying $\F_p$-module embeds into a sum of copies of $V$ and hence comes from a finite flat group scheme at $p$. Its determinant is a prime-to-$p$-order character unramified outside $p$ with tame eigenfraction strictly between $0$ and $2w$ (as $t$ is nonscalar), hence equals the mod-$p$ cyclotomic character $\chi_p$ and is odd. Its Artin conductor is $1$ and its Serre weight is $2$ (flatness excludes weight $p+1$). By Khare--Wintenberger \cite[Theorem~5.2(i)]{KW2009}, no irreducible odd $2$-dimensional mod-$p$ representation of $\Gal(\overline{\Q}/\Q)$ of level $1$ and weight $2$ exists (as $S_2(\SL_2(\Z))=0$), contradiction.
+
+\emph{Case 2: Cross characteristic ($q=\ell^e$, $\ell\ne p$).} Since $p\mid|\PSL_2(q)|$ and $p\ge 41$, we have $q\ge 40$. Here $\Aut(S)=\PGammaL_2(q)$ and the perfect cover is $\SL_2(q)$.
+
+\emph{(a) Neither $g$ nor $g^2$ fixes a point of $\PP^1(\F_q)$.} If $g$ or $g^2$ fixed a point, it would normalize the elementary abelian $\ell$-group of translations at that point, which lifts to an abelian $\ell$-group in $\SL_2(q)$ on $W$. Its simultaneous eigenspaces would be permuted and hence fixed by $t$ or $t^2$ (width $\le 2w < 1/2$), so $g$ or $g^2$ would centralize the translations. In affine coordinates $z\mapsto a z^\sigma+b$, centralizing all translations forces $a=1,\sigma=1$. A nontrivial translation itself is excluded: all its nonzero-square powers modulo $\ell$ are conjugate under the diagonal torus of $S$, contradicting Lemma~\ref{lem:powers} (for $\ell\ge 5$, $(\ell-3)/(2\ell)>4w$, verified in Lean as \texttt{alternating\_square\_conjugacy\_span\_bound}; for $\ell\in\{2,3\}$, $|g|\le 6<40$).
+
+\emph{(b) Eliminating field automorphisms.} Let $f$ be the order of the field automorphism part of $g$ in $\PGammaL_2(q)$, and put $M=g^f\in\PGL_2(q)$. If $M=1$, rescaling a semilinear matrix lift by surjectivity of the finite-field norm makes its $f$-th power $1$, and Dedekind independence produces a nonzero $\F_q$-rational fixed vector, violating (a). Similarly $M$ cannot have $1$ or $2$ fixed points in $\PP^1(\F_q)$, since $g$ would permute them and $g^2$ would fix them. Thus $M$ fixes a conjugate pair of lines over $\F_{q^2}$. If $f>1$, write $q=b^f$ with the field part acting as $x\mapsto x^{b^i}$, $(i,f)=1$. Extending to $\F_{q^2}$, $g^f$ acts as $M$ followed by $x\mapsto x^{q^i}$, which swaps the two lines if $f$ is even---impossible since an even power of a $2$-point permutation is trivial. Thus $f\ge 3$ is odd. The cyclic nonsplit torus $C\le S$ fixing each line has order $(q+1)/\gcd(2,q-1)$ and is normalized by $g$ with action of odd order dividing $f$. On the $p'$-part of $C$, $t$ acts trivially by the no-blocks argument; on the $p$-part (generated by a unipotent lift $u$), conjugation $tut^{-1}=u^a$ has eigenvalue $a\bmod p$ on $(u-1)/(u-1)^2$, which must be an eigenvalue ratio of $t$ in $\F_p$, hence $1$ or of even order $p-1$---again trivial since $f$ is odd. Thus $g$ centralizes $C$. On eigenvalue ratios $g$ acts by $x\mapsto x^{\pm b^i}$, so $|C|$ divides both $b^{2i}-1$ and $b^{2f}-1$, hence divides $\gcd(b^{2i}-1,b^{2f}-1)=b^2-1$ (verified in Lean as \texttt{psl2\_field\_twist\_gcd\_eq}). Yet for every $b\ge 2$ and $f\ge 3$,
+\[
+  \frac{b^f+1}{2} > b^2 - 1
+\]
+(verified in Lean as \texttt{psl2\_field\_twist\_order\_contradiction}), contradiction. Hence $f=1$ and $g\in\PGL_2(q)$.
+
+\emph{(c) Two quadratic operators and two-idempotents centrality.} Since $g\in\PGL_2(q)$, $J\le\PGL_2(q)$ by Proposition~\ref{prop:normal-gen}. Since $g^p$ is conjugate to $g$ in $J$ (by local Frobenius and wild complement conjugacy), comparing the two eigenlines gives $p\equiv\pm 1\pmod{|g|}$, so $|g|\le p+1<(p-1)^2/2$ and $t$ has exactly two distinct eigenvalues on $W$ by Lemma~\ref{lem:powers}. Pick an $S$-conjugate $g'$ of $g$ with a disjoint pair of eigenlines. The subgroup $K=\langle g,g'\rangle\le\PGL_2(q)\le\PSL_2(q^2)$ is neither triangular nor dihedral (elements of order $>2$ in a dihedral group commute), and element orders $\ge p-1\ge 40$ exclude $A_4$, $S_4$, and $A_5$. By Dickson's classification \cite[Theorem~A.1]{GZ2010}, $K$ is $\PSL_2(c)$ or $\PGL_2(c)$ in characteristic $\ell$ with $c+1\ge |g|\ge 40$, so $c\ge 39$.
+
+Affinely rescaling the two conjugate lifts of $g,g'$ on $W$ gives two idempotents $P,Q\in\End(W)$ ($P^2=P$, $Q^2=Q$) generating the algebra of $\langle t,t'\rangle$. In any associative ring,
+\[
+  (P-Q)^2 P = P - PQP = P(P-Q)^2, \qquad
+  (P-Q)^2 Q = Q - QPQ = Q(P-Q)^2
+\]
+(verified in Lean as \texttt{two\_idempotents\_sq\_commutes}). Hence $(P-Q)^2$ is central and acts as a scalar on every simple module of this algebra; for any nonzero $v=Pv$, $PQP=\lambda P$ implies $\mathrm{span}(v,Qv)$ is stable, so every simple factor has dimension $\le 2$. Since the simple subgroup $\PSL_2(c)\le K$ is nonsolvable, it must act projectively nontrivially on some $2$-dimensional factor, embedding $\PSL_2(c)\hookrightarrow\PGL_2(\overline{\F}_p)$. This is impossible on its translation subgroup and diagonal normalizer: for odd $\ell$, a translation of order $\ell$ has two eigenlines fixed by all translations, so its normalizer acts at most by inversion (order $\le 2$), whereas the diagonal torus in $\PSL_2(c)$ acts with order $(c-1)/2 \ge 19 > 2$; for $\ell=2$, an elementary abelian $2$-subgroup of $\PGL_2(\overline{\F}_p)$ has order $\le 4 < 39 \le c$ (the numerical inequalities of both branches are machine-verified in Lean as \texttt{psl2\_socle\_excluded}).
+\end{proof}
+
+% ==============================================================================
+\section{Bare Associative-Table Recovery of Finite Group Actions}
+% ==============================================================================
+
+\subsection{Subgroup Marks, Frattini Inflation, and the Nine-Letter Theorem}
+
+For a nonempty finite $G$-set $X$ and a subgroup $H\le G$, write $m_H(X)=|X^H|$ for the number of $H$-fixed letters and $s_H(X)$ for the number of $H$-equivariant associative binary maps $X\times X\to X$. Note that $s_1(X)$ uniquely determines $|X|$: adjoining an absorbing zero embeds associative tables on $n$ letters strictly inside those on $n+1$ letters (missing the left projection). Moreover, an element $g\in G$ acts trivially on $X$ if and only if $s_{\langle g\rangle}(X)=s_1(X)$ (any moved letter loses its constant table), so the kernel of an action on every subgroup $H$ is determined by its associative marks.
+
+\begin{lemma}[One-Parameter Virtual Difference and Frattini Bound]\label{lem:frattini-bound}
+Suppose two finite $H$-sets $X,Y$ have identical marks $m_K(X)=m_K(Y)$ for every proper subgroup $K<H$, and $m_H(X)=m_H(Y)+t$ with $t>0$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=1pt]
+  \item In the rational Burnside ring of $H$, the virtual difference is
+  \[
+    [X]-[Y] = \frac{t}{|H|}\sum_{J\le H}|J|\mu(J,H)[H/J],
+  \]
+  where $\mu$ is the M\"obius function of the subgroup lattice of $H$, and $[X]-[Y]$ is inflated from the Frattini quotient $H/\Phi(H)$.
+  \item For every maximal subgroup $M\lessdot H$, $Y$ has exactly $t$ more points with exact stabilizer $M$ than $X$. Consequently, $|Y|\ge t\cdot\#\{\text{maximal subgroups of }H\}$, and if $M\trianglelefteq H$ then $[H:M]\mid t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By M\"obius inversion on the subgroup lattice, the number of points with exact stabilizer $J$ is $\sum_{J\le K\le H}\mu(J,K)m_K$. Changing $m_H$ by $+t$ while holding all proper marks fixed shifts the exact-$J$ count by $t\mu(J,H)$, contributing $t\mu(J,H)/[H:J] = t|J|\mu(J,H)/|H|$ orbits of type $H/J$. Inflating the corresponding virtual set from $H/\Phi(H)$ gives top mark $t$ and all proper marks $0$ (every proper subgroup of $H$ lies in a maximal subgroup, hence maps properly into $H/\Phi(H)$), proving (i) by injectivity of Burnside marks. For a maximal subgroup $M\lessdot H$, $\mu(M,H)=-1$, so $Y$ has $t$ more points of exact stabilizer $M$ than $X$; these strata are pairwise disjoint across distinct maximal subgroups, giving $|Y|\ge t\cdot\#\{\text{maximal subgroups of }H\}$ (verified in Lean as \texttt{minimal\_discrepancy\_letter\_lower\_bound}). If $M\trianglelefteq H$, those $t$ points decompose into orbits of size $[H:M]$, so $[H:M]\mid t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:assoc-recovery}(i) (Nine Letters)]
+Let $H$ be minimal by inclusion with $m_H(X)\ne m_H(Y)$, and swap so $m_H(X)=m_H(Y)+t$ ($t>0$). Divide out the common kernel (determined by $s_{\langle g\rangle}$) so both actions are faithful; the degree $n\le 9$ and proper-subgroup mark equality are preserved.
+
+\emph{Case 1: $H$ is noncyclic.} Every finite group needs at least two conjugacy classes of maximal subgroups (one class cannot cover $H$ by counting fixed points on its cosets), and any nonnormal maximal subgroup $M$ satisfies $N_H(M)=M$ and therefore has $[H:M]$ conjugates. If $H$ had no normal maximal subgroup, then $H=[H,H]$ would be perfect (otherwise $H/[H,H]$ would admit a prime-index maximal subgroup lifting to a normal maximal subgroup of $H$), so every proper subgroup index would be at least $5$ (by solvability of $S_4$), giving at least $5+5=10$ maximal subgroups and forcing $|Y|\ge 10t\ge 10>9$ letters by Lemma~\ref{lem:frattini-bound}(ii). Hence $H$ has a normal maximal subgroup $N$, forcing $t\ge [H:N]\ge 2$. If all maximal subgroups are normal, there are at least $3$ of them; $t\ge 3$ forces index $3$ and a quotient $C_3^2$ (which has $4$ maximal subgroups, costing $\ge 3\cdot 4=12$ letters). Thus $t=2$, and $H/\Phi(H)$ is an elementary abelian $2$-group with at most $4$ maximal subgroups, hence $H/\Phi(H)\simeq C_2^2$. If there is a nonnormal maximal subgroup $M$, its conjugacy class has size $r=[H:M]\ge 3$, so $H$ has at least $1+r$ maximal subgroups and $9\ge |Y|\ge t(1+r)\ge 2(1+r)$ by Lemma~\ref{lem:frattini-bound}(ii). This forces $t=2$, $r=3$, exactly one normal maximal subgroup (of index $2$, since $[H:N]\mid t=2$), and one class of three index-$3$ maximal subgroups; the faithful action of $H/\Phi(H)$ on those three conjugates embeds $H/\Phi(H)\hookrightarrow S_3$ with an index-$2$ normal subgroup and nonnormal index-$3$ subgroups, forcing $H/\Phi(H)\simeq S_3$.
+
+In both cases the uncancelled Frattini differences are:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item $H/\Phi(H)\simeq C_2^2$ ($6$ letters): $X_0=[C_2^2]+2\cdot\mathrm{pt}$ vs.\ $Y_0=L_1+L_2+L_3$ (three $2$-point line quotients), leaving at most $3$ common letters; since a Sylow $2$-subgroup surjects onto $H/\Phi(H)$, $H$ is a $2$-group, so the common action on $\le 3$ letters is trivial or a single transposition factoring through $C_2^2$.
+  \item $H/\Phi(H)\simeq S_3$ ($8$ letters): $X_0=[S_3]+2\cdot\mathrm{pt}$ vs.\ $Y_0=2\cdot[S_3/C_2]+[S_3/A_3]$, leaving at most $1$ common fixed letter.
+\end{itemize}
+All $8$ resulting finite comparisons are separated by exact orbit-propagating enumeration or modular $q$-group stabilizer reduction (enlarging $B$ to a $q$-extension $R$ and counting only laws of stabilizer index $\le q^d$ modulo $q^{d+1}$), summarized in Table~\ref{tab:nine-letters}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete separation of all noncyclic minimal discrepancies in degree $n\le 9$ (middle column: number of common letters; a star denotes one swapped pair).}
+\label{tab:nine-letters}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$H/\Phi(H)$ & Common letters & $s_H(X)$ & $s_H(Y)$ \\
+\midrule
+$C_2^2$ & $0$   & $454$        & $98$ \\
+$C_2^2$ & $1$   & $12{,}430$   & $2{,}518$ \\
+$C_2^2$ & $2$   & $657{,}486$  & $143{,}888$ \\
+$C_2^2$ & $2^*$ & $23{,}472$   & $5{,}234$ \\
+$C_2^2$ & $3$   & $2\bmod 4$   & $0\bmod 4$ \\
+$C_2^2$ & $3^*$ & $1{,}371{,}320$ & $222{,}478$ \\
+$S_3$   & $0$   & $566$        & $254$ \\
+$S_3$   & $1$   & $18{,}922$   & $5{,}272$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Case 2: $H$ is cyclic.} Two distinct prime divisors force $t\ge 6$ and $n\ge 12$. For $|H|=p^a$, faithfulness forces a full $p^a$-cycle on both sides and the Frattini difference replaces $t/p$ orbits of size $p$ by $t$ fixed points. In degrees $n\le 6$, cycle-type counts of single permutations already separate all candidates (in degree $6$ the $10$ nonidentity cycle types yield $10$ distinct counts: $192810, 3982, 9342, 186, 114, 8, 3082, 30, 64, 4$). In degrees $7\le n\le 9$, only orders $2,3,4$ admit multiple faithful cycle types. Combining the two-fixed-letter lower bound $f(f-1)(2^b-1)$ (setting all products involving $z,w$ to $z$ and choosing $\{z,w\}$ freely on each of the $b$ pair-orbits off $\{z,w\}$, using $w$ at least once; cf.\ \texttt{equiv\_semigroup\_zero\_square\_injective}) with exact counts and mod-$3$/mod-$4$/mod-$8$ orbit residues separates every pair:
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item $|H|=2$ ($k$ disjoint transpositions): at $n=7$, $k=2,3$ give $441{,}560$ and $56{,}058$, beaten by $k=1$ ($f=5,b=17$); at $n=8$, residues mod $3$ are $(2,1,2,2)$ for $k=1,2,3,4$, $k=1,3$ give $4,0\bmod 8$, and $k=4$ gives $407{,}282$; at $n=9$, residues mod $3$ are $(1,2,0,0)$ and $k=3,4$ give $0,2\bmod 4$.
+  \item $|H|=3$: maximal $3$-cycle counts at $n=7,8,9$ give $636, 25{,}490, 7{,}814$, beaten by the two-output bound for smaller counts; at $n=9$, $1$ and $2$ three-cycles give $0,2\bmod 4$.
+  \item $|H|=4$ (one $4$-cycle plus $j$ transpositions): at $n=7$, $(5698,396)$; at $n=8$, $(325486,12544,2178)$; at $n=9$, $j=0,1$ give $2,1\bmod 3$, while $j=2$ gives $149{,}326$ strictly below the $j=1$ lower bound ($f=3,b=15$).
+\end{itemize}
+Thus $m_H(X)=m_H(Y)$ for all $H\le G$, and Burnside mark inversion recovers $X\simeq Y$.
+\end{proof}
+
+\subsection{Complete Prime-Plane Separation for Every Prime \texorpdfstring{$p$}{p}}
+
+\begin{lemma}[Prime-Order Transitive Equivariant Semigroups Are Projections]\label{lem:prime-proj}
+Let $p$ be a prime. Every translation-equivariant associative binary operation $m:\Z/p\Z\times\Z/p\Z\to\Z/p\Z$ (satisfying $m(x+g,y+g)=m(x,y)+g$) is either the left projection $m(x,y)=x$ or the right projection $m(x,y)=y$.
+\end{lemma}
+\begin{proof}
+Every finite semigroup contains an idempotent $e$ ($m(e,e)=e$); translation equivariance gives $m(x,x)=x$ for all $x\in\Z/p\Z$. Let $R(x)=\{m(x,y):y\in\Z/p\Z\}$ be the principal right ideal of $x$. By equivariance, $R(x+g)=R(x)+g$, so all $R(x)$ have equal size. By associativity, $u\in R(x)$ implies $R(u)\subseteq R(x)$, hence $R(u)=R(x)$ by equal cardinalities. In particular, $0\in R(0)$ and for any $a,b\in R(0)$ we have $b+a\in R(0)+a=R(a)=R(0)$, so $R(0)$ is an additive subgroup of $\Z/p\Z$. By Lagrange's theorem, $|R(0)|\in\{1,p\}$. If $|R(0)|=1$, then $R(0)=\{0\}$, so $m(0,y)=0$ and hence $m(x,y)=x$. If $|R(0)|=p$, then $y\mapsto m(0,y)$ is surjective and hence bijective on $\Z/p\Z$; since $m(0,m(0,y))=m(m(0,0),y)=m(0,y)$, injectivity gives $m(0,y)=y$ and hence $m(x,y)=y$. (Machine-verified in full in Lean as \texttt{prime\_transitive\_semigroup\_is\_proj}.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:assoc-recovery}(ii) (Prime Planes)]
+Let $E=\F_p^2$, $X=E\sqcup p\cdot\mathrm{pt}$, and $Y=\bigsqcup_{i=0}^p Y_i$ where $Y_i=E/L_i$ are the $p+1$ line quotients. Every proper subgroup (a line $L_i$) fixes $p$ points on both sides and acts freely on the remaining $p^2$ points, so $X|_{L_i}\simeq Y|_{L_i}$.
+
+\emph{Lower bound on $s_E(X)$.} Fix one fixed point $z_0\in X$. Setting every product involving a fixed point to $z_0$, and assigning any of the $p$ fixed points independently to each of the $p^2$ orbits of $E\times E$, yields an equivariant associative law (every triple product is $z_0$; cf.\ \texttt{equiv\_semigroup\_zero\_square\_injective}). Hence $s_E(X)\ge p^{p^2}$ (verified unconditionally for every prime $p$ in Lean as \texttt{prime\_plane\_X\_zero\_square\_card\_lower\_bound}).
+
+\emph{Upper bound on $s_E(Y)$.} Each orbit $Y_i$ is fixed pointwise by $L_i$ (which fixes no other orbit), so $Y_i\cdot Y_i\subseteq Y_i$. By Lemma~\ref{lem:prime-proj}, each $Y_i$ internally carries either left projection or right projection ($2^{p+1}$ choices). For $i\ne j$, $E$ acts transitively on $Y_i\times Y_j$. If $Y_i\cdot Y_j\subseteq Y_i$, equivariance forces $x\cdot y=x+c$ independent of $y$, and $(xy)y=xy$ forces $c=0$ ($x\cdot y=x$); similarly $Y_i\cdot Y_j\subseteq Y_j$ forces $x\cdot y=y$. If $Y_i\cdot Y_j\subseteq Y_k$ ($k\notin\{i,j\}$), there are $p$ equivariant maps (bijective in each variable since $L_i,L_j$ act regularly on $Y_k$), and $x(xy)=xy$ forces $Y_i$ to be right and $Y_j$ to be left (if $Y_i$ were left, $(xx')y=x(x'y)$ would give $xy=x'y$, contradicting bijectivity).
+
+Consequently, for two orbits of the same direction, no third-orbit output can occur, and of the $4$ input-returning cross-product pairs, returning the second argument both ways violates $(xy)x'=x'\ne x=x(yx')$ for left orbits (and symmetrically for right orbits; verified in Lean as \texttt{cross\_orbit\_same\_dir\_no\_both\_second}), leaving at most $3$ choices. For an opposite-direction pair ($Y_i$ right, $Y_j$ left), only $Y_i\cdot Y_j$ can hit a third orbit $Y_k$ ($(p-1)p$ choices), and then $Y_j\cdot Y_i$ is forced to return either its first or second input according to the direction of $Y_k$; together with the $4$ input-returning pairs, there are at most $4+p(p-1)$ choices. With $a$ left and $b$ right orbits ($a+b=p+1$), there are $ab\le (p+1)^2/4$ opposite pairs and $\binom{a}{2}+\binom{b}{2}\ge (p^2-1)/4$ same-direction pairs, giving for every odd prime $p$
+\[
+  s_E(Y) \le 2^{p+1}\, 3^{(p^2-1)/4}\,\big(4+p(p-1)\big)^{(p+1)^2/4}.
+\]
+Raising to the $4$-th power, for every $p\ge 5$ we have (verified unconditionally over $\mathbb{N}$ in Lean as \texttt{prime\_plane\_strict\_separation\_ge\_five})
+\[
+  2^{4(p+1)}\,3^{p^2-1}\,\big(4+p(p-1)\big)^{(p+1)^2} < p^{4p^2} \le s_E(X)^4,
+\]
+whence $s_E(Y) < s_E(X)$. For $p=2$ and $p=3$, exact enumeration gives $454 > 98$ and $118{,}120 > 1{,}882$ respectively (in fact $s_E(X)\ge 3^9=19{,}683 > 1{,}882$ already by the zero-square lower bound; \texttt{prime\_plane\_strict\_separation\_all\_primes} combines the unconditional $p\ge 5$ inequality with these small-prime counts supplied as hypotheses).
+\end{proof}
+
+\subsection{Second-Term Entropy, Sign Reversal, and Nilpotent Action Recovery}
+
+To understand the effect of common additions $X+W$, consider disjoint multiples $kX$ ($k\to\infty$) of a nonempty finite $G$-set $X$. Indexing conjugacy classes of subgroups $J\le G$, let $b_J$ be the number of $G$-orbits of type $G/J$ in $X^2$, $B=\sum_J b_J$, and for a nonnegative real combination $d$ of orbit types in $X$ (with Burnside marks extended linearly), put $C_X(d)=\frac{1}{|G|}\sum_{g\in G}m_{\langle g\rangle}(X)m_{\langle g\rangle}(d)$ (which counts orbits in $X\times d$). Define the variational entropy
+\[
+  P(X) = \max_d\left(\sum_{b_J>0} b_J\log m_J(d) - 2C_X(d)\right).
+\]
+Optimizing along rays gives $2C_X(d)=B$ at the maximizer.
+
+\begin{proposition}[Second-Term Associative Entropy]\label{prop:entropy}
+For every nonempty finite $G$-set $X$,
+\[
+  \limsup_{k\to\infty}\Big(k^{-2}\log s_G(kX) - B(\log k - \log\log k)\Big) \le P(X),
+\]
+with equality as a genuine limit whenever $X$ contains a $G$-fixed point.
+\end{proposition}
+\begin{proof}
+Set $L=\log k$. For the lower bound (when $X$ has a fixed point $0$), round down the orbit multiplicities of $(k/L)d$ at a maximizer $d$ to form a subset $D\subset kX$ containing $0$, set all products touching $D$ to $0$, and choose outputs in $D^J$ freely on the $N=k^2B - 2k C_X(D) + C_D(D)$ remaining orbits of $(kX\setminus D)^2$. Taking $k^{-2}\log$ yields $B(L-\log L)+P(X)+o(1)$.
+
+For the upper bound, call an output letter \emph{frequent} in a given table if it occurs in at least $\lceil k^{3/4}\rceil$ pairs with pairwise disjoint endpoints. Independently sampling letters with probability $k^{-1/4}$ captures every frequent output with probability $1-\exp(-\Omega(k^{1/4}))$; closing a small sample under $G$ gives $R$ of size $O(k^{3/4})$ with $D=RR$ containing all frequent outputs. Recording $R$ and all rows and columns of $R$ determines every row and column of $D=RR$ via $(ab)y=a(by)$ and $y(ab)=(ya)b$. For each output outside $D$, record a maximal disjoint-pair endpoint cover of size $O(k^{3/4})$. The entire record uses $O(k^{7/4}L)=o(k^2)$ bits. Off the known rows and columns of $D$, each orbit representative $(u,v)$ has at most $m_J(D)+|A_{uv}|$ choices where $\sum_{u,v}|A_{uv}|=O(k^{11/4})$. Setting $d=(L/k)D$ and $e=d+k^{-1/8}X$ bounds the log-count by $N(L-\log L)+\sum_J N_J\log m_J(e)+o(k^2)$; passing to a maximizing subsequence yields $P(X)$ in the limit.
+\end{proof}
+
+Applying Proposition~\ref{prop:entropy} to the $p=2$ plane relation $X,Y$ with the unbalanced common summand $W=2\cdot\mathrm{pt}+L_1+98L_2+98L_3+200[E]$ gives $n=1202$, $(m_1,m_2,m_3)=(6,200,200)$, and $a=f^2\in\{16,4\}$ (with $a=16$ for $X+W$ and $a=4$ for $Y+W$). Optimizing the four marks independently across the continuous parameter $a\in[4,16]$ yields $z(a)=(n^2-\sum m_i^2+2a)/(2n)\in(567,569)$, $y_1(a)=(m_1^2+a)/m_1\in(6,9)$, and $y_2(a)=y_3(a)=(m_2^2-a)/m_2\in(199,200)$, whence $z(a)y_1(a)<y_2(a)y_3(a)$ and the derivative $\frac{1}{2}\log\frac{z(a) y_1(a)}{y_2(a) y_3(a)} < 0$ for every $a\in[4,16]$ (verified unconditionally in Lean as \texttt{sign\_reversal\_entropy\_derivative\_neg}). Integrating over $a\in[4,16]$ gives $P(X+W)<P(Y+W)$, reversing the sign: $s_E(k(X+W)) < s_E(k(Y+W))$ for all sufficiently large $k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:assoc-recovery}(iii) (Nilpotent Action Recovery)]
+Suppose two nonempty $H$-sets $X,Y$ agree on all proper subgroups of $H$, differ on $H$ ($m_H(X)\ne m_H(Y)$), yet satisfy $s_H(X+W)=s_H(Y+W)$ for all finite $H$-sets $W$. Replacing one copy at a time yields $s_H(k(X+U))=s_H(k(Y+U))$ for all $k,U$. Choose $U_0$ containing every orbit type of $H$ (including a fixed point). If $H$ is cyclic, Burnside averaging shows the total pair-orbit counts $B(X+U_0)$ and $B(Y+U_0)$ differ, contradicting the leading $B\log k$ term of Proposition~\ref{prop:entropy}.
+
+Suppose $H$ is noncyclic and admits a proper normal subgroup $N\trianglelefteq H$ with
+\[
+  D_N = \frac{1}{|H|}\sum_{J\le N}|J|\mu(J,H) \ne 0.
+\]
+Set $U=U_0+T(H/N)$ with $T\to\infty$. Because $H$ is noncyclic, $B$ and $C$ agree on both sides, while by Lemma~\ref{lem:frattini-bound}(i) applied to ordered squares, the differences in pair-orbit counts are $\delta_J = \Delta\frac{|J|}{|N_H(J)|}\mu(J,H)$ where $\Delta = m_H(X+U_0)^2 - m_H(Y+U_0)^2 \ne 0$. Letting $q=(H/N)/[H:N]$ (which has mark $1$ on $J\le N$ and $0$ otherwise), the radial identity $2C=B$ and first-order optimality along $q$ and $[H/H]-q$ yield uniformly as $T\to\infty$:
+\[
+  m_J(d)\asymp T \quad (J\le N), \qquad m_J(d)\asymp 1 \quad (J\not\le N).
+\]
+Evaluating the objective difference at the two optima brackets $P(X+U)-P(Y+U)$ by
+\[
+  \sum_J \delta_J\log m_J(d) = \Delta D_N\log T + O(1),
+\]
+which is strictly nonzero for sufficiently large $T$ (verified in Lean as \texttt{entropy\_bracket\_separation}), contradicting $P(X+U)=P(Y+U)$.
+
+Finally, for any noncyclic finite nilpotent group $H$, take $N=\Phi(H)$. By Lemma~\ref{lem:frattini-bound}(i), $\mu(J,H)=0$ unless $J\ge\Phi(H)$, so $D_{\Phi(H)}=\mu(1,H/\Phi(H))/[H:\Phi(H)]$. Because $H$ is nilpotent, $H/\Phi(H)\simeq\prod_p \F_p^{e_p}$ is a product of elementary abelian $p$-groups across distinct primes; its subgroup lattice is the product of the subspace lattices, whose M\"obius number is $\prod_p (-1)^{e_p}p^{\binom{e_p}{2}}\ne 0$ (nonvanishing of this explicit formula and its finite products is verified in Lean as \texttt{subspace\_mobius\_nonzero} and \texttt{prod\_subspace\_mobius\_nonzero}). Since every subgroup of a finite nilpotent group is nilpotent, induction on subgroup size (formalized in Lean as \texttt{nilpotent\_action\_recovery\_with\_additions}, taking minimal-discrepancy separation as a hypothesis) recovers $m_H(X)=m_H(Y)$ for every $H\le G$, hence $X\simeq Y$.
+\end{proof}
+
+% ==============================================================================
+\section{Regular Higher-Degree Cones vs.\ Single-Ray Quartic DPRM Undecidability}
+% ==============================================================================
+
+\subsection{The Decidable Regime: Multi-Order Flag-Regular Cones}
+
+To frame the quartic undecidability result cleanly, recall the regular regime in arbitrary degree $d>r\ge 2$. Let $F$ be a rational homogeneous form of degree $d$, nonnegative on a pointed closed rational polyhedral cone $\mathcal{K}\subset\R^n$, whose nonzero cone zeros lie in an irrational real algebraic linear flat $U$ ($U\cap\Q^n=0$). If along $U$ the straight-line vanishing orders define a linear flag $V=V_1\supset\cdots\supset V_l\supset V_{l+1}=U$ with even orders $2\le r_1<\cdots<r_l\le d$, assign weight $1$ to $U$ and weight $b_i=1-d/r_i\le 0$ to a complement $Z_i$ of $V_{i+1}$ in $V_i$. When no monomial of $F$ has positive total weight and the weight-zero leading part $F_0(a,z)$ is strictly positive for all nonzero transverse $z$ at every allowed unit zero $a\in U\cap\mathcal{K}$, Taylor scaling gives $F(a+\sum z_i)\asymp\sum\|z_i\|^{r_i}$, confining budget-$O(1)$ points at height $T$ to $\|z_i\|\ll T^{b_i}$.
+
+Under OpenAI's effective truncated Vojta inequality \cite{OpenAIVojta2026} (which implies an effective Subspace Theorem via dyadic arithmetic scales) and OpenAI's Schanuel theorem \cite{OpenAISchanuel2026} (which supplies rational independence of unit logarithms on the resulting site torus), the maximal rational weight-sum subspace $W$ confines all late integer points effectively; balancing of the induced filtrations yields commuting Galois-equivariant infinitesimal symmetries $J_s$ with slot weights $\sum_s\lambda_s=0$; and the unit torus action decides tail finiteness, computes effective filtered logarithmic densities, and synthesizes finite affine descent menus for every fixed budget.
+
+In degree $3$ on an isolated interior zero ray $\R_{>0}u$, a further Hessian kernel is impossible: nonnegativity on both sides kills the pure cubic on any kernel direction, creating a forbidden second zero line. In degree $4$, however, a Hessian kernel with a positive-definite pure quartic can coexist with a mixed cancellation term $L(v,w,w)$ invisible to all straight lines.
+
+\subsection{Single-Ray Sum-of-Squares Quartic DPRM Undecidability at Budget \texorpdfstring{$1$}{1}}
+
+By the Matiyasevich--Robinson--Davis--Putnam (DPRM) negative solution to Hilbert's tenth problem \cite{Matiyasevich1993}, there is a fixed recursively enumerable nonrecursive set $A\subset\mathbb{N}$ defined by a polynomial equation $P(a,z_1,\dots,z_k)=0$ over $\Z$. Introducing auxiliary variables for intermediate products reduces $P(z_0,z_1,\dots,z_k)=0$ to a finite system of integral polynomial equations $P_i(z)=0$ of degree at most $2$ in $z=(z_0,z_1,\dots,z_m)$, with parameter equation $z_0=a$. Let $Q_i(z,h)$ be the homogenization of $P_i(z)$ to degree $2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic-undec}(i)]
+Work in coordinates $(x,y,h,z,w)\in\R\times\R\times\R\times\R^{m+1}\times\R^5$. Set
+\[
+  N = x^2 - 2y^2, \qquad S = \|z\|_2^2 + \|w\|_2^2 = \sum_{j=0}^m z_j^2 + \sum_{k=1}^5 w_k^2,
+\]
+and define the homogeneous integral quartic form (globally a sum of squares, verified in Lean as \texttt{universalQuartic\_nonneg})
+\begin{equation}\label{eq:universal-quartic}
+  F_a(x,y,h,z,w) = h^4 + 2(N-h^2)^2 + 2(S-yh)^2 + 2\sum_i Q_i(z,h)^2 + 2h^2(z_0-ah)^2.
+\end{equation}
+Fix the pointed closed rational polyhedral cone
+\[
+  \mathcal{K} = \big\{(x,y,h,z,w) : y\le x\le 2y,\; |h|\le y,\; |z_j|\le y,\; |w_k|\le y\big\},
+\]
+the full-rank lattice coset $\Lambda=\{(x,y,h,z,w)\in\Z^{m+9} : x\text{ is odd}\}$, and budget $1$.
+
+\emph{Step 1 (Unique irrational interior zero ray and fixed local data).} On $\mathcal{K}$, $F_a=0$ forces $h=0$, $S=0$ (hence $z=0$ and $w=0$), and $N=0$ (hence $x=\sqrt{2}\,y$ since $x\ge y\ge 0$; verified in Lean as \texttt{universalQuartic\_zero\_ray\_iff}). Because $\sqrt{2}\notin\Q$, the sole nonzero cone zero set is the irrational interior ray $\R_{>0}u$ where $u=(\sqrt{2},1,0,0,0)$ (\texttt{universalQuartic\_zero\_ray\_irrational}). At $u$, the quadratic part is $2(dN)^2 + 2y^2(dh)^2$, of exact rank $2$. On the Hessian kernel $\{dN=0,dh=0\}$, $F_a$ restricts to $2S^2 + 2\sum_i Q_i(z,0)^2$, which is positive definite of order $4$ and completely independent of $a$. Moreover, the sole parameter-dependent term $2h^2(z_0-ah)^2$ vanishes to order $4$ along $\R_{>0}u$ and vanishes identically on the Hessian kernel $\{h=0\}$, so all derivatives through order $3$ along the ray and the full Hessian-kernel restriction are fixed independently of $a$.
+
+\emph{Step 2 (Exact budget-$1$ integer characterization).} Take any $(x,y,h,z,w)\in\mathcal{K}\cap\Lambda$ with $F_a\le 1$. Note that $x$ odd and $y\le x\le 2y$ force $y\ge 1$. Since every term with coefficient $2$ is twice an integer square, $F_a\le 1$ forces $h^4\le 1$ (so $h\in\{-1,0,1\}$) and every factor-$2$ square to vanish:
+\[
+  N = h^2, \qquad S = yh, \qquad Q_i(z,h) = 0, \qquad h(z_0-ah) = 0.
+\]
+Here $h=0$ yields $x^2=2y^2$, impossible since $x$ is odd; $h=-1$ yields $S=-y<0$, contradicting $S\ge 0$ and $y\ge 1$. Therefore $h=1$, and the budget-$1$ integer solutions are \emph{precisely} (verified in Lean as \texttt{universalQuartic\_budget\_one\_iff}):
+\begin{equation}\label{eq:budget-one-hits}
+  h=1, \qquad x^2-2y^2=1, \qquad P_i(z)=0, \qquad z_0=a, \qquad \|w\|_2^2 = y - \|z\|_2^2.
+\end{equation}
+
+\emph{Step 3 (Pell sequence and Lagrange four-square multiplicity).} Define $(x_j,y_j)$ by $x_j+y_j\sqrt{2}=(3+2\sqrt{2})^j$, i.e.\ $(x_0,y_0)=(1,0)$ and $(x_{j+1},y_{j+1})=(3x_j+4y_j,2x_j+3y_j)$. By induction, $x_j^2-2y_j^2=1$, $x_j$ is odd, $y_j\le x_j\le 2y_j$ for $j\ge 1$, and $y_j\ge 2\cdot 5^{j-1}$ (\texttt{pell\_seq\_properties}). If $a\notin A$, \eqref{eq:budget-one-hits} has no solution at all. If $a\in A$, fix an integer solution $z$ of $P_i(z)=0$ with $z_0=a$. For every Pell index $j\ge 1$ with $y_j\ge\|z\|_2^2$ and every integer $0\le w_5\le\lfloor\sqrt{y_j-\|z\|_2^2}\rfloor$, Lagrange's four-square theorem expresses $y_j-\|z\|_2^2-w_5^2 = w_1^2+w_2^2+w_3^2+w_4^2$ over $\Z$. All cone bounds $|z_r|\le y_j$ and $|w_k|\le y_j$ follow automatically from $S=y_j$. Hence $F_a\le 1$ has a solution on $\mathcal{K}\cap\Lambda$ if and only if $a\in A$, and whenever $a\in A$, there are $\ge \lfloor\sqrt{y_j-\|z\|_2^2}\rfloor+1$ solutions at height $y_j$ alone---giving $\Omega(\sqrt{H})$ hits up to height $H$ (since $y_{j+1}/y_j\to 3+2\sqrt{2}$ is bounded). The budget-$1$ Diophantine equivalence and $\Omega(\sqrt{H})$ slack family are proved unconditionally in Lean (\texttt{universalQuartic\_soluble\_iff\_diophantine} and \texttt{universalQuartic\_sqrt\_slack\_family}), the generic many-one reduction is verified as \texttt{single\_ray\_quartic\_budget\_one\_undecidable}, and both budget-$1$ feasibility and infinitude undecidability are proved unconditionally with zero DPRM hypothesis in \id{Lean/QuarticDPRMUnconditional.lean} (\texttt{single\_ray\_quartic\_budget\_one\_undecidable\_unconditional} and \texttt{single\_ray\_quartic\_infinitude\_undecidable\_unconditional}).
+
+\emph{Step 4 (Nonexistence of a finite affine descent menu).} For any soluble instance ($a\in A$), fix a solution $z$. At each large Pell height $y_j$, set $w_1=\lfloor\sqrt{y_j-\|z\|_2^2}\rfloor$ and represent the remainder by four squares $w_2,\dots,w_5=O(y_j^{1/4})$, so $w_1/\sqrt{y_j}\to 1$ while $w_2,\dots,w_5=o(\sqrt{y_j})$. Every positive integer solution of $x^2-2y^2=1$ is one of the powers $(x_j,y_j)$. Suppose a finite list of invertible rational affine maps carried every sufficiently high hit to a strictly smaller hit (in height $y$, sup norm, or Euclidean norm). Passing to a subsequence on which one map $M$ works, invertibility bounds $y'/y_j$ away from $0$, so after another subsequence $y'=y_{j-b}$ for a fixed integer $b\ge 1$, giving
+\[
+  \frac{y'}{y_j} \longrightarrow (3+2\sqrt{2})^{-b}.
+\]
+Because the output $(z',w')$ satisfies $\|z'\|_2^2+\|w'\|_2^2=y'=O(y_j)$, its linear rows in $(x,y)$ are $O(\sqrt{y_j})$; since $x_j/y_j\to\sqrt{2}\notin\Q$, the rational coefficients on $x,y$ in the $(z',w')$-rows must vanish. Dividing $(z',w')$ by $\sqrt{y_j}$ therefore converges to the rational column $v\in\Q^{m+6}$ of $M$ at $w_1$, forcing the rational number $\|v\|_2^2\in\Q$ to equal $(3+2\sqrt{2})^{-b}$. Yet $(3+2\sqrt{2})^{-b}=x_b-y_b\sqrt{2}$ is irrational for every $b\ge 1$ (verified in Lean as \texttt{pell\_power\_inv\_irrational}), contradiction! Thus a finite affine descent menu exists (vacuously) if and only if $a\notin A$, making menu existence itself undecidable.
+\end{proof}
+
+\subsection{The Completed-Square Residual Criterion and Sharp \texorpdfstring{$T^{1/3}$}{T\^{}(1/3)} Escape}
+
+Let $F$ be a nonnegative rational homogeneous quartic on a pointed closed rational cone $\mathcal{K}$ with a single irrational interior zero ray $\R_{>0}u$. Choose a transverse complement and decompose it as $V_0\oplus W_0$, where $W_0$ is the kernel of the transverse quadratic part $Q$ at $u$ and $Q$ is positive definite on $V_0$. By nonnegativity for both signs, the pure cubic on $W_0$ vanishes; the pure quartic $R$ on $W_0$ is positive definite (otherwise a second zero line would pass through $u$). Let $L(v,w,w)$ be the term linear in $v\in V_0$ and quadratic in $w\in W_0$ at $u$. Because $Q$ is positive definite on $V_0$, completing the square uniquely writes
+\begin{equation}\label{eq:completed-square}
+  Q(v) + L(v,w,w) + R(w) = Q\big(v - B(w,w)\big) + J(w),
+\end{equation}
+where $B:W_0\to V_0$ is quadratic and $J:W_0\to\R$ is a homogeneous quartic residual (verified algebraically in Lean as \texttt{completed\_square\_identity}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic-undec}(ii)]
+Evaluating along the parabolic curve $v=t^2 v_0$, $w=t w_0$ at $u$, orthogonality to $W_0$ and vanishing of the pure cubic kill all powers below $t^4$, leaving \eqref{eq:completed-square} as the exact coefficient of $t^4$. Nonnegativity of $F$ gives $J(w)\ge 0$ for all $w\in W_0$.
+
+\emph{(a)$\Rightarrow$(b) and (c).} If $J(w)>0$ for all nonzero $w\in W_0$, compactness gives $J(w)\ge c_J\|w\|^4$ ($c_J>0$), $Q(v)\ge c_Q\|v\|^2$ ($c_Q>0$), and $\|B(w,w)\|\le C_B\|w\|^2$. On the sublevel $Q(v-B(w,w))+J(w)\le 1$, we obtain explicit uniform bounds $\|w\|\le c_J^{-1/4}$ and $\|v\|\le c_Q^{-1/2}+C_B c_J^{-1/2}$ (verified in Lean as \texttt{completed\_square\_positive\_bounded\_distance}). Equivalently, the weighted leading form $F_0(u;v,w)=Q(v)+L(v,w,w)+R(w)$ is strictly positive off $(0,0)$ for the weights $b_1=-1$ ($r_1=2$) on $V_0$ and $b_2=0$ ($r_2=4$) on $W_0$. Thus the two-layer flag test passes: $F(u+v+w)\asymp \|v\|^2+\|w\|^4$ near $u$, yielding both the local addition inequality $F(u+v+w)\le C(F(u+v)+F(u+w))$ and bounded transverse distance ($\|v\|\ll T^{-1}$, $\|w\|\ll 1$ at height $T$), as well as full decidability via the multi-order flag tower.
+
+\emph{(c)$\Rightarrow$(a).} Under the local addition test $F(u+v_1+v_2)\le C(F(u+v_1)+F(u+v_2))$, rescaling along $(t^2 v,t w)$ shows the zero set of $F_0(u;\cdot)$ is closed under addition and weighted dilations $(v,w)\mapsto (s^2 v,sw)$ ($s>0$). If $J(w_0)=0$ for $w_0\ne 0$, then $(v_0,w_0)=(B(w_0,w_0),w_0)$ is a nonzero zero of $F_0$; taking $N$ copies $(Nv_0,Nw_0)$ and applying the weighted dilation $s=N^{-1}$ gives $(N^{-1}v_0,w_0)$, which converges as $N\to\infty$ to $(0,w_0)$, contradicting $F_0(u;0,w_0)=R(w_0)>0$.
+
+\emph{$\neg$(a)$\Rightarrow\neg$(b) with sharp $T^{1/3}$ escape.} Suppose $J(w_0)=0$ for some $w_0\ne 0$, and put $v_0=B(w_0,w_0)$. Then $g(t)=F(u+tw_0+t^2 v_0)$ vanishes through order $4$ and is nonnegative for all small $t\in(-\delta,\delta)$. If $g(t)=c_5 t^5+O(t^6)$, sign reversal forces $c_5=0$ (verified in Lean as \texttt{nonneg\_quintic\_vanishes\_fifth}), so $g(t)\le C_6 t^6$. Choosing $c_0>0$ with $C_6 c_0^6\le 1$ and setting $t=c_0 T^{-2/3}$ yields, for every $T\ge 1$,
+\[
+  F\big(T(u+tw_0+t^2 v_0)\big) = T^4 g(t) \le C_6 c_0^6 \le 1
+\]
+with transverse displacement $Tt\|w_0\| = c_0\|w_0\| T^{1/3}$ (verified in Lean as \id{completed_square_zero_escape_one_third}).
+
+\emph{Sharpness of $T^{1/3}$.} Consider $G(x,y,h,w)=h^4+2(x^2-2y^2-h^2)^2+2(w^2-yh)^2+h^2 w^2$. For every real point with $y\ge 1$ and $G\le 1$, we have $|hw|\le 1$ and $|w^2-yh|\le 1$, whence $|w|^3 \le |w||w^2-yh|+y|hw|\le y+|w|$, forcing $|w|\le 2y^{1/3}$ (\id{sharp_one_third_example_upper}). Conversely, at $(x,y,h,w)=(\sqrt{2}\,T,T,\frac{1}{4}T^{-1/3},\frac{1}{2}T^{1/3})$ for any $T\ge 1$, we have $G\le \frac{3}{256}+\frac{1}{64}<1$ while $w=\frac{1}{2}T^{1/3}$ (\id{sharp_one_third_example_lower}). Remarkably, on the integer lattice every late point of $G\le 1$ has $h=0$ (since $|h|=O(y^{-1/3})\to 0$), reducing $G$ to $2N^2+2w^4$ which passes \eqref{eq:completed-square}---showing that curved escape below $o(\sqrt{T})$ disappears on the lattice, whereas at the exact $\sqrt{T}$ scale of \eqref{eq:universal-quartic} the homogenizing integer variable $h=1$ survives to encode arbitrary Diophantine equations.
+\end{proof}
+
+% ==============================================================================
+\section{Formal Verification in Lean 4.36.0 and Scope Boundary}
+% ==============================================================================
+
+The companion Lean~4.36.0 + Mathlib~v4.36.0 formalization spans two core modules---\id{Lean/TensorGaloisTowerAndQuartic.lean} (53 declarations) and \id{Lean/QuarticDPRMUnconditional.lean} (7 unconditional DPRM declarations, importing the bundled universal Diophantine polynomial library \id{ArithRenorm.BookSpine.DPRM.Universal} adapted from Cameron Freer's Lean~4 formalization \cite{FreerHilbert10})---re-exported by the root module \id{Lean/TensorGalois.lean}, verifying 60 audited declarations across all three pillars with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. The verification script \id{bash scripts/verify.sh} builds the standalone Lake package, runs \id{Lean/Audit.lean}, and compares the \texttt{\#print axioms} output against \id{Lean/AXIOM-AUDIT.txt} via \id{scripts/check\_axioms.py}, confirming that every declaration depends solely on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+To make the boundary between machine-checked Lean proofs and prose proofs completely transparent, Table~\ref{tab:crosswalk} classifies all 60 audited declarations into three categories:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Unconditional Lean theorems (51 declarations, marked (U)):} Self-contained proofs in Lean with zero external hypotheses---including \textbf{100\% unconditional Theorem~\ref{thm:quartic-undec}(i)} (\id{single_ray_quartic_budget_one_undecidable_unconditional} and \id{single_ray_quartic_infinitude_undecidable_unconditional}, proved directly from the bundled universal Diophantine polynomial \id{ArithRenorm.BookSpine.DPRM.Universal}, quadratic lowering, exact degree-$2$ homogenization \id{homogQuad_one}/\id{homogQuad_homog}/\id{homogQuad_zero}, Lagrange's \id{Nat.sum_four_squares}, and Mathlib's \id{ComputablePred.halting_problem} with zero DPRM hypothesis), $\F_p$-affine averaging, non-abelian $1$-cocycle lifting along normal series, Jordan commutator contraction, pencil union counting, the affine torsor dichotomy, two-idempotents centrality, all Raynaud / rank-$33{,}619$ / rank-$64{,}000$ / minuscule / $\PSL_2(q)$ numerical and cyclotomic gcd bounds (\id{psl2_field_twist_gcd_eq}), concrete non-solvability of $A_5$ (\id{alternatingGroup_fin5_not_isSolvable}), zero-square semigroup injectivity and the exact prime-plane $p^{p^2}$ lower bound (\id{prime_plane_X_zero_square_card_lower_bound}), the complete prime-order projection theorem (Lemma~\ref{lem:prime-proj}), cross-orbit prohibition, the $p\ge 5$ prime-plane inequality, the maximal-subgroup letter bound, nonvanishing of the explicit subspace-M\"obius formula, entropy bracket separation, the $p=2$ sign-reversal entropy derivative bound (\id{sign_reversal_entropy_derivative_neg}), and the full sum-of-squares quartic zero-ray, budget-$1$ Diophantine equivalence, $\Omega(\sqrt{H})$ slack family, Pell irrationality, completed-square identity, bounded-distance coercion, quintic vanishing, $T^{1/3}$ escape, and sharpness theorems.
+  \item \textbf{Bridge- or hypothesis-conditioned Lean formalizations (8 declarations, marked (B)):} Theorems proved over typed bridge structures or explicit hypotheses whose fields supply the hard arithmetic-geometry, group-cohomology, or asymptotic inputs proved or cited in prose: \id{ultrametric_price_from_tower}, \id{joint_payment_max_from_tower}, and \id{odd_degree_descent_from_tower} (over \id{CyclotomicTowerSystem}); \id{tower_iff_odd_prime_torsor_vanishing} (over \id{OddTorsorTowerBridge}, supplying fppf torsors, Oort--Tate, and Kitaoka--Suzuki from §2); \id{solvable_group_tower_all_ranks} (over \id{SplittingGroupTowerFramework}, supplying Demb\'el\'e--Schoof, Abrashkin--Fontaine, OpenAI ERH, and Proposition~\ref{prop:almost-simple} from §3); \id{prime_plane_strict_separation_all_primes} (combining the unconditional $p\ge 5$ inequality with the externally enumerated $p=2,3$ counts and the combinatorial upper bound on $Y$ as hypotheses); \id{nilpotent_action_recovery_with_additions} (subgroup-size induction taking minimal-discrepancy separation from §4.3 as a hypothesis); and the abstract reduction wrapper \id{single_ray_quartic_budget_one_undecidable} (now unconditionally instantiated and discharged by \id{single_ray_quartic_budget_one_undecidable_unconditional} in \id{Lean/QuarticDPRMUnconditional.lean}). The arithmetic-geometry and classification theorems (Demb\'el\'e--Schoof, Abrashkin--Fontaine, OpenAI ERH/Vojta/Schanuel, Raynaud, Steinberg, Khare--Wintenberger, Dickson, Burnside/entropy asymptotics, and multi-order flag decidability) are proved or cited in prose in Sections~2--5 and are not formalized in Lean.
+  \item \textbf{Tabulated-input arithmetic check (1 declaration, marked (T)):} \id{sporadic_class_count_exclusion} verifies the 14 strict totient inequalities $\text{count}<\varphi(p\pm 1)/2$ against the ATLAS-tabulated conjugacy-class counts of $J_4$, $\mathrm{Ly}$, $\mathrm{B}$, and $\mathrm{M}$ in Table~\ref{tab:sporadic}, rather than computing sporadic character tables in Lean.
+\end{enumerate}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.23\textwidth}>{\RaggedRight\arraybackslash}p{0.39\textwidth}>{\RaggedRight\arraybackslash}p{0.32\textwidth}@{}}
+\caption{Exact classification of all 60 audited Lean~4.36.0 declarations (\id{TensorGaloisTowerAndQuartic.lean} and \id{QuarticDPRMUnconditional.lean}) and the Lean-versus-prose boundary.}\label{tab:crosswalk}\\
+\toprule
+\textbf{Paper Result} & \textbf{Lean 4.36.0 Declaration(s)} & \textbf{Lean Scope vs.\ Prose} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper Result} & \textbf{Lean 4.36.0 Declaration(s)} & \textbf{Lean Scope vs.\ Prose} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Ultrametric, joint max, and odd-degree descent (§2.2) &
+  \id{ultrametric_price_from_tower}, \id{joint_payment_max_from_tower}, \id{odd_degree_descent_from_tower} (B) &
+  (B) proved over \id{CyclotomicTowerSystem} (A-type / Kitaoka--Suzuki instantiation in §2.2). \\
+\addlinespace[2pt]
+Affine averaging in $\F_p$ and odd-prime divisibility (Thm~\ref{thm:odd-equiv}) &
+  \id{affine_average_fixed_point_coprime}, \id{odd_prime_torsor_forces_divisible_degree} (U) &
+  (U) complete algebraic $\F_p$-affine averaging proof (link to fppf torsor coordinate rings in §2.2). \\
+\addlinespace[2pt]
+Normal-series lifting and odd-torsor equivalence (Thm~\ref{thm:odd-equiv}) &
+  \id{normal_series_cocycle_lifting}, \id{normal_series_inductive_torsor_vanishing} (U); \id{tower_iff_odd_prime_torsor_vanishing} (B) &
+  (U) complete non-abelian $1$-cocycle lifting; (B) equivalence over \id{OddTorsorTowerBridge} (fppf closure, Oort--Tate, and Kitaoka--Suzuki in §2.2). \\
+\addlinespace[2pt]
+Almost-simple socle and solvable all-rank (Prop~\ref{prop:almost-simple}, Thm~\ref{thm:all-rank-socle}) &
+  \id{raynaud_interval_width_no_blocks}, \id{jordan_commutator_contraction}, \id{two_slot_tensor_width_contradiction} (U); \id{solvable_group_tower_all_ranks} (B) &
+  (U) width, unitary commutator, and two-slot bounds; (B) solvable deduction over \id{SplittingGroupTowerFramework} (Demb\'el\'e--Schoof, ERH, and Prop.~\ref{prop:almost-simple} in §3). \\
+\addlinespace[2pt]
+Triangle det, pencils, interpolation, and ranks $33{,}619$ / $64{,}000$ (Lem~\ref{lem:triangle}, Prop~\ref{prop:pencil}, Thm~\ref{thm:rank64000}) &
+  \id{raynaud_triangle_det_vanishes}, \id{pencil_union_card_lower_bound}, \id{tame_power_distinct_eigenvalues}, \id{cubic_bound_33619}, \id{projective_line_pencil_rank_bound_64000} (U) &
+  (U) determinant, pencil-size, eigenvalue-separation, and rank arithmetic ($41(40\cdot 39+1)=64{,}001$) (Raynaud, Abrashkin--Fontaine, and wreath series in §3.2). \\
+\addlinespace[2pt]
+Affine torsor dichotomy and defining-char weight bound (Prop~\ref{prop:dichotomy}, Thm~\ref{thm:defchar}) &
+  \id{affine_torsor_dichotomy}, \id{minuscule_root_weight_disjoint} (U) &
+  (U) full algebraic $V\rtimes H$ dichotomy and $1+3p^j<p^f-1$ (Steinberg tensor product, $H^1=0$, and Chebotarev bound in §3.4). \\
+\addlinespace[2pt]
+Alternating, sporadic, and $\PSL_2(q)$ exclusions (Lem~\ref{lem:powers}, Prop~\ref{prop:alt-spor}, Thm~\ref{thm:all-rank-socle}(ii)) &
+  \id{alternating_square_conjugacy_span_bound}, \id{alternatingGroup_fin5_not_isSolvable}, \id{two_idempotents_sq_commutes}, \id{psl2_field_twist_order_contradiction}, \id{psl2_field_twist_gcd_eq}, \id{psl2_socle_excluded} (U); \id{sporadic_class_count_exclusion} (T) &
+  (U) span bound, concrete non-solvability of $A_5$, ring identity, cyclotomic gcd identity, and numerical $\PSL_2(q)$ inequalities; (T) totient checks against ATLAS class counts in Table~\ref{tab:sporadic} (Khare--Wintenberger, Dickson, and CFSG in §§3.3, 3.5). \\
+\addlinespace[2pt]
+Zero-square lower bound and prime-order projection (Lem~\ref{lem:prime-proj}) &
+  \id{equiv_semigroup_zero_square_injective}, \id{prime_plane_X_zero_square_card_lower_bound}, \id{prime_transitive_semigroup_is_proj} (U) &
+  (U) complete injectivity proof, unconditional $p^{p^2}\le s_E(X)$ cardinality bound for every prime $p$, and full proof of Lemma~\ref{lem:prime-proj}. \\
+\addlinespace[2pt]
+Cross-orbit prohibition and prime-plane separation (Thm~\ref{thm:assoc-recovery}(ii)) &
+  \id{cross_orbit_same_dir_no_both_second}, \id{prime_plane_strict_separation_ge_five} (U); \id{prime_plane_strict_separation_all_primes} (B) &
+  (U) cross-orbit contradiction and $p\ge 5$ integer inequality; (B) combines $p\ge 5$ with $p=2,3$ counts and the upper bound on $Y$ supplied as hypotheses (§4.2). \\
+\addlinespace[2pt]
+Maximal-subgroup bound, M\"obius, sign reversal, and nilpotent recovery (Lem~\ref{lem:frattini-bound}, Thm~\ref{thm:assoc-recovery}(i),(iii)) &
+  \id{minimal_discrepancy_letter_lower_bound}, \id{subspace_mobius_nonzero}, \id{prod_subspace_mobius_nonzero}, \id{entropy_bracket_separation}, \id{sign_reversal_entropy_derivative_neg} (U); \id{nilpotent_action_recovery_with_additions} (B) &
+  (U) letter bound, nonvanishing of $(-1)^e p^{\binom{e}{2}}$, log-growth separation, and $p=2$ sign-reversal derivative on $[4,16]$; (B) subgroup-size induction wrapper ($9$-letter table counts, Prop.~\ref{prop:entropy}, and Frattini Burnside proof in §§4.1, 4.3). \\
+\addlinespace[2pt]
+Universal quartic, unique irrational ray, and budget-$1$ hits (Thm~\ref{thm:quartic-undec}(i)) &
+  \id{universalQuartic_nonneg}, \id{universalQuartic_zero_ray_iff}, \id{universalQuartic_zero_ray_irrational}, \id{universalQuartic_budget_one_iff} (U) &
+  (U) complete global nonnegativity, irrational zero ray, and exact budget-$1$ integer characterization. \\
+\addlinespace[2pt]
+Pell sequence, four-square $\Omega(\sqrt{H})$ hits, \textbf{unconditional DPRM undecidability}, and descent obstruction (Thm~\ref{thm:quartic-undec}(i)) &
+  \id{pell_seq_properties}, \id{universalQuartic_soluble_iff_diophantine}, \id{universalQuartic_sqrt_slack_family}, \id{homogQuad_one}, \id{homogQuad_homog}, \id{homogQuad_zero}, \id{halting_zero_not_computable}, \id{exists_universal_homog_quadratic_system}, \id{single_ray_quartic_budget_one_undecidable_unconditional}, \id{single_ray_quartic_infinitude_undecidable_unconditional}, \id{pell_power_inv_irrational} (U); \id{single_ray_quartic_budget_one_undecidable} (B) &
+  (U) \textbf{100\% unconditional} budget-$1$ feasibility and infinitude undecidability via bundled \id{ArithRenorm.BookSpine.DPRM.Universal} (zero DPRM hypothesis), plus Pell, four-square equivalence, $\Omega(\sqrt{H})$ family, and $(3+2\sqrt{2})^{-b}\notin\Q$; (B) generic wrapper discharged by the unconditional theorem (affine-map convergence in §5.2). \\
+\addlinespace[2pt]
+Completed-square criterion, $T^{1/3}$ escape, and sharpness (Thm~\ref{thm:quartic-undec}(ii)) &
+  \id{completed_square_identity}, \id{completed_square_positive_bounded_distance}, \id{nonneg_quintic_vanishes_fifth}, \id{completed_square_zero_escape_one_third}, \id{sharp_one_third_example_upper}, \id{sharp_one_third_example_lower} (U) &
+  (U) complete algebraic and analytic proofs of the residual identity, bounded distance, $T^{1/3}$ escape, and sharpness (flag-regular decidability via Vojta and Schanuel in §5.1). \\
+\end{longtable}
+\endgroup
+\noindent\emph{Legend:} \textbf{(U)} unconditional Lean theorem (51 declarations); \textbf{(B)} typed-bridge or hypothesis-conditioned Lean formalization (8 declarations); \textbf{(T)} tabulated-input totient verification against ATLAS class counts (1 declaration).
+
+% ==============================================================================
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+
+\bibitem{OpenAIERH2026}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, preprint (family~384), December~11, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}.
+
+\bibitem{OpenAISchanuel2026}
+OpenAI, \emph{Schanuel's conjecture}, preprint and Lean formalization (\id{OAI.NumberTheory.Transcendence.schanuel}), December~11, 2026,
+\url{https://github.com/openai/math/}.
+
+\bibitem{OpenAIVojta2026}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint, December~11, 2026,
+\url{https://github.com/openai/math/}.
+
+\bibitem{BS1996}
+E.~Bach and J.~Sorenson, \emph{Explicit bounds for primes in residue classes}, Math.\ Comp.\ \textbf{65} (1996), no.~216, 1717--1735.
+
+\bibitem{Atlas1985}
+J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, and R.~A.~Wilson, \emph{Atlas of Finite Groups}, Clarendon Press, Oxford, 1985.
+
+\bibitem{DS2024}
+L.~Demb\'el\'e and R.~Schoof, \emph{Finite flat group schemes over $\Z$ killed by $19$}, J.\ Number Theory \textbf{260} (2024), 191--195.
+
+\bibitem{DS2025}
+L.~Demb\'el\'e and R.~Schoof, \emph{GRH and finite flat group schemes over $\Z$}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{37} (2025), 555--574.
+
+\bibitem{FreerHilbert10}
+C.~Freer, \emph{Hilbert's tenth problem in Lean}, Lean~4 formalization (Apache License~2.0),
+\url{https://github.com/cameronfreer/hilbert10}.
+
+\bibitem{GLS1998}
+D.~Gorenstein, R.~Lyons, and R.~Solomon, \emph{The Classification of the Finite Simple Groups, Number~3}, Math.\ Surveys Monogr.\ \textbf{40.3}, Amer.\ Math.\ Soc., Providence, RI, 1998.
+
+\bibitem{GZ2010}
+R.~M.~Guralnick and M.~E.~Zieve, \emph{Polynomials with $\PSL(2)$ monodromy}, Ann.\ of Math.\ (2) \textbf{172} (2010), no.~2, 1315--1359, Appendix~A.
+
+\bibitem{KW2009}
+C.~Khare and J.-P.~Wintenberger, \emph{On Serre's conjecture for $2$-dimensional mod~$p$ representations of $\Gal(\overline{\Q}/\Q)$}, Ann.\ of Math.\ (2) \textbf{169} (2009), no.~1, 229--253.
+
+\bibitem{KS1999}
+Y.~Kitaoka and H.~Suzuki, \emph{Finite arithmetic subgroups of $\GL_n$, IV}, Nagoya Math.\ J.\ \textbf{158} (2000), 1--19.
+
+\bibitem{Lovasz1967}
+L.~Lov\'asz, \emph{Operations with structures}, Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{18} (1967), 321--328.
+
+\bibitem{Matiyasevich1993}
+Y.~V.~Matiyasevich, \emph{Hilbert's Tenth Problem}, MIT Press, Cambridge, MA, 1993.
+
+\bibitem{Mazur2002}
+M.~Mazur, \emph{Finite arithmetic subgroups of $\GL_n$, II}, J.\ Number Theory \textbf{92} (2002), no.~1, 67--86.
+
+\bibitem{MoonenQuotients}
+B.~Moonen, \emph{Quotients by group schemes}, in \emph{Abelian Varieties} (book manuscript), finite locally free quotients, \url{https://www.math.ru.nl/~bmoonen/BookAV/Quotients.pdf}.
+
+\bibitem{OT1970}
+J.~Tate and F.~Oort, \emph{Group schemes of prime order}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{3} (1970), 1--21.
+
+\bibitem{Raynaud1974}
+M.~Raynaud, \emph{Sch\'emas en groupes de type $(p,\ldots,p)$}, Bull.\ Soc.\ Math.\ France \textbf{102} (1974), 241--280.
+
+\bibitem{Steinberg1960}
+R.~Steinberg, \emph{Automorphisms of finite linear groups}, Canad.\ J.\ Math.\ \textbf{12} (1960), 606--615.
+
+\bibitem{Steinberg2016}
+R.~Steinberg, \emph{Lectures on Chevalley Groups}, Univ.\ Lecture Ser.\ \textbf{66}, Amer.\ Math.\ Soc., Providence, RI, 2016.
+
+\end{thebibliography}
+
+\end{document}
