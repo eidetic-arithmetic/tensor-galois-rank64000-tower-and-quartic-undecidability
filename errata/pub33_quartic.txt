@@ -1,0 +1,10 @@
+(i)  F(u) = 0 | gradient zero: True
+     Hessian rank at u: 2
+     radial direction in Hessian kernel: True
+     F(u + s u) = 0
+     F on u + kernel vector depends on t or a: False
+     ... and vanishes when (Z, W) = 0: True
+(ii) G(u+v) = 3*t**8 + 2*t**4 | G(u+w) = 2*t**4 | G(u+v+w) = 3*t**8 + t**6
+     split test with C=1 holds for 0<t<=1: t**4*(4 - t**2)
+     G(u+2e) = 48*t**8 + 16*t**6 + 8*t**4  vs  2*G(u+e) = 6*t**8 + 2*t**6
+     ratio G(u+2e)/(2 G(u+e)) as t->0: oo
