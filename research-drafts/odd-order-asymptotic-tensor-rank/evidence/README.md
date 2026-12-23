@@ -1,0 +1,1 @@
+The exact arithmetic script writes its table in this directory. It tests the displayed rational inequalities, not the geometric arguments or asymptotic rank.

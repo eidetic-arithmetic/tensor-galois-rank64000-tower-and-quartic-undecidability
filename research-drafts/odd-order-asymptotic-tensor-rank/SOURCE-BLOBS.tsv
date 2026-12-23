@@ -1,0 +1,4 @@
+source_revision	original_path	destination	original_git_blob	transfer
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	research/forced-computation/odd-rank.md	odd-rank.md	e38055522fee675de76c7aba1958ac9ebbb513a6	exact
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	research/forced-computation/unbalanced-rank.md	unbalanced-rank.md	c16dabe909a9a463640b9518ddedb3393ab1bbd9	exact
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/odd_tensor.py	odd_tensor.py	c832fead49dfd24a78e7592fdb7a189b9cad2c10	exact

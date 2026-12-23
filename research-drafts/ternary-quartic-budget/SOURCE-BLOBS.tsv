@@ -1,0 +1,6 @@
+source_revision	original_path	destination	original_git_blob	transfer
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/dossiers/ternary-budget.md	paper.md	3abfe7a075f023f816f2e2414f690af2bbb859d5	adapted excerpt
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/dossiers/quadratic-tail.md	paper.md; quadratic-example.md	43245586a2e333a7e7c849fa6e673fa6a667e23c	adapted excerpt
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/ternary_checks.py	ternary_checks.py	e7723eaadc3a57007a4cfdbb165276b6cecc204f	exact
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/ternary.gp	ternary.gp	db2e277ee8407c97d660fb6ba1ef6f683f90770e	exact
+875255dc2e08c39fcf55c6a598bc08be4efe71f1	ops/repo-map-2026-12/literature-and-priority/QuadraticTail.lean	QuadraticTail.lean	f954913cbd7a17b65315cd0f169e7147ee0e90c7	exact
