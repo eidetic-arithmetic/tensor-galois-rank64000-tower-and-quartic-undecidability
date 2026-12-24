@@ -77,3 +77,7 @@ Part of the `eidetic-arithmetic` release series.
 
 - [Ternary quartic budget decisions](research-drafts/ternary-quartic-budget/README.md): three-variable classification, exact example checks and scope of the effective argument.
 - [Odd-order asymptotic tensor rank](research-drafts/odd-order-asymptotic-tensor-rank/README.md): the original December 13 research manuscripts, with explicit notice of the stronger public December 22 exact formula.
+
+## Related research draft — December 2026
+
+[What Does an Obstruction Tell You to Invent?](research-drafts/obstruction-to-operation/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.

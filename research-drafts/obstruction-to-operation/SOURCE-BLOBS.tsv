@@ -1,0 +1,5 @@
+source_commit	source_path	git_blob_sha	public_file
+5f55c4b58c4c184373ffebab660592a9c71a0adb	research/tensor-galois/obstruction-to-operation/Obstruction-to-Operation.pdf	fa546892c9681411d5f638e20a21f8ce1435184e	Obstruction-to-Operation.pdf
+5f55c4b58c4c184373ffebab660592a9c71a0adb	research/tensor-galois/obstruction-to-operation/Obstruction-to-Operation.tex	6b4e057df73d5a54c93abbb529c2682b8890424b	Obstruction-to-Operation.tex
+5f55c4b58c4c184373ffebab660592a9c71a0adb	research/tensor-galois/obstruction-to-operation/check.py	5486b19b3e7966c4379f31765eaeb4c2d6c63eec	check.py
+5f55c4b58c4c184373ffebab660592a9c71a0adb	research/tensor-galois/obstruction-to-operation/checks.txt	17b868666c3f0d3c2fb1c0f2293f6ce53f69041e	checks.txt
