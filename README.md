@@ -81,3 +81,5 @@ Part of the `eidetic-arithmetic` release series.
 ## Related research draft — December 2026
 
 [What Does an Obstruction Tell You to Invent?](research-drafts/obstruction-to-operation/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.
+
+- [Obstruction to Operation, December 26 continuation](research-drafts/obstruction-to-operation/continuation-2026-12-26/README.md): below-square-root quartic descent, minimum hidden-readout and menu classifications, and adaptive encodings; exact manuscript and fresh finite replay.

@@ -76,7 +76,6 @@ a607a00688487dbab0e8264b0d28c1240c79c842b222aba6d29c0b6931f83082  ./Lean/TensorG
 ad207d5ad1502a73395371e2bfbfccbd0a277c4b1ee271d4f4fc24a66d51e104  ./Lean/lake-manifest.json
 e584a2bee34f26d47e24a704eacef765b77ef5edfdacf14b9cd07f8db955e442  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-41ebdf96902b10ca067e035b5d259cb8ae5078a042b4651b1afc920aac75876a  ./README.md
 186bb3486440eab17734b4ba79fd4f195bfb2243aeb4501d66f2185d3b9f74b5  ./errata/pub33_quartic.py
 2dd06ac4b19088b270f704521428a8f96427e44b0a9819cc0ac96cfc4ff38f49  ./errata/pub33_quartic.txt
 8a003ac177853485a4d25f7c322b8474d411439ea635c7225cc7c43215a73974  ./papers/tensor-galois-rank64000-tower-and-quartic-undecidability/PROOF-AUDIT.md
@@ -107,3 +106,11 @@ a3d28cf8e7aaa553f9d8ae6ca1231643a3b22ba7a59d74b7514b7bd0a9e5b0bd  ./research-dra
 ac4ffd5f9964537aee62b225ecf553206e928a6b94ef4a72767a13b0b4b03a17  ./research-drafts/obstruction-to-operation/SOURCE-BLOBS.tsv
 d93ba46e08b8da87915b478b68568b1e0ed6e518dbbb796d68e673dd45bc76a4  ./research-drafts/obstruction-to-operation/check.py
 70c1341d900ca4fa0e14b008fde52ec5aa64242b9a004cc841fa15b0160f43a2  ./research-drafts/obstruction-to-operation/checks.txt
+05485d5c34ce0748a8e33ef8c0da9a29324d9b0b0d5b7e56abb40c48f1731f88  ./README.md
+739e0697326493885fbf7c35122f45a617974bdfa96e014838c4b275b3e3af41  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/Obstruction-to-Operation.pdf
+80b4daa6dbb0d797c9a6739f5615df6df016af72deeb9bcb6d74d6b9c0bc6dab  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/Obstruction-to-Operation.tex
+cea983241ab316839f8eb9cee4030a644dfd463b17f9a62395a64b25c3893196  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/check.py
+121c88a6645c318f1736e00037c59de57c21c7f70aa7d9b9923b061dc92a8164  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/checks.txt
+e62c56a21c32fcb51d7bd0606a8c01b26dbcd5cb96434b4cef55f5b4a1ba7e65  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SOURCE-BLOBS.tsv
+14c23a18faf4fdff4a84cbc14b8dedd1bdd6286a2ea6cef7f1a79c4765daf1b9  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/README.md
+29b61305f1473bae5f919f94920c3f3031d8a2038ed44e2a7a11d8d129067051  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SHA256SUMS

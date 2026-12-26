@@ -1,0 +1,40 @@
+gradient quotient: 3 readings, basis [1, y, z] quadratic kernel 3 operator dimension 3
+gradient quotient: 5 readings, basis [1, y, z, w, h, w*y, h*y, w*z, h*z] quadratic kernel 6 operator dimension 1
+static proof degrees 4,6,...,20 and square identity checked
+unit from coefficient enumeration: 2 (1, 1, 1)
+unit from coefficient enumeration: 3 (4, 3, 2)
+coupled cubic: gradient, normal rank 6, invariance, mod 13, minimum witness
+two inverse moves: {'+': (2, 1), '-': (13, 7)} with strict rational margins
+marked alternatives and primitive unipotent shear checked
+site ranks: complementary triple, two grids, strict normal defect checked
+common switches: six independent score-two points, 16 exact steps
+fixed spaces: added normals, cubic plus quintic, pure quintic
+quadratic compression, three kernels and simultaneous response transport
+three-axis ternary cubic restriction: rank 9 of 10
+shear repair: 9 nonzero errors, 32 recovered coefficients each, 36 commuting pairs
+moving singular component: determinant preserved while a second site moves
+fundamental positive units verified in both orders, Hessian factors verified
+rotation: 5000 certified letters, n+1 factors through n=80
+period pairs at powers 1..5 of 2 [(4, 3), (8, 6), (16, 12), (32, 24), (64, 48)]
+period pairs at powers 1..5 of 3 [(3, 3), (9, 9), (27, 27), (81, 81), (243, 243)]
+period pairs at powers 1..5 of 5 [(8, 24), (40, 120), (200, 600), (1000, 3000), (5000, 15000)]
+q, records, first replay index, completion index: 2 12 103 88
+q, records, first replay index, completion index: 4 48 311 354
+q, records, first replay index, completion index: 8 192 727 830
+q, records, first replay index, completion index: 16 768 1671 8514
+marked clock and negative exchange bases through nine positions
+Laurent identities and the two surviving highest-weight terms
+sheared height derivative and 686 integral norms
+box order signatures through seven clocks, optimal all-pairs covers through ten
+degree six, contact four: one shear removes two wrong transverse degrees
+quartic jets through degree 3, Hessian rank 2, curved orders 8 and 6
+Pell levels 1..9: 34 exact completions with a prescribed first slack
+quartic field: relative norm, cone, unit, 50 powers verified
+flag correction: all five unknown entries uniquely recovered
+one free direction: residual order 6, Laurent identity, five descent tests
+coupled quartic: 120 exact steps, off-curve score changes from 6 to 1158
+two normal curves: 5 speed patterns, minimum price 2, common dimension 5
+folded quartic: 120 exact inverse steps, all 4 hits through y=10000, lost pair
+common descendants: 126 invertible fixed-gap matrices
+bounded register: 1/s restores rank, finite label fails, binary fixes translates
+signed decoding: two generators at degree 2 cover 1..6, base 3 through degree 4
