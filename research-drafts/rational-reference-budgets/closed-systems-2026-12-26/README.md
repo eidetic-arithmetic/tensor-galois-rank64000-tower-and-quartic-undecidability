@@ -1,5 +1,7 @@
 # References after tensor closure
 
+> **Superseded by the [sharp rational weight edition](../closed-systems-sharp-2026-12-26/README.md)** (26 December 2026, 07:53 UTC). The new flag witness settles the previously open unrestricted even-dimensional case, with sharp weight $n-1$. This earlier dated source is preserved unchanged.
+
 **Research draft — 26 December 2026 UTC.** Jason Gray (assisted by OpenAI Astra, as credited in the paper). Exact [TeX source](Closed-References.tex), original source snapshot `191b2824f37144f0df3b63ff707944ffa0c1eb50`. The source was first committed at 06:28:33 UTC and extended at 06:30:35, 06:37:43 and 06:41:14 UTC.
 
 This is a companion to [Tensor Galois VII](../Tensor-Galois-VII.pdf). Its cited Part VII [TeX](../Tensor-Galois-VII.tex) matches the stated source revision byte for byte; the present manuscript changes the experiment to operation spaces closed under tensor products, permutations and contractions, rather than the arbitrary-subspace model of Part VII's earlier rank-allocation results.

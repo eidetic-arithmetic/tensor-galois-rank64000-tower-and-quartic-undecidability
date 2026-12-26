@@ -1,0 +1,4 @@
+Flag and list configurations: 204788
+Pairing matrices m=3..33, two-column equations m=3..9, trace Gram l=1..5 passed
+Local scaling identities: 13500
+Flag witness pivot pairs: 8568

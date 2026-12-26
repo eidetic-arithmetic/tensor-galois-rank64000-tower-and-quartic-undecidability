@@ -1,0 +1,22 @@
+$ python3 -B check_radical_lift.py
+Ordered fourth powers from traceless pairs: all 81 basis words.
+Full tensor squares: 2401 tests, 7 available including zero.
+Dimension in four ordered slots: 2359 of 2401.
+Coefficient normalizations and power identities for d = 2 through 16.
+
+$ python3 -B check_mixed_crossing.py
+Checked 81000 mixed-prime arithmetic identities.
+Checked all 450 nonzero binary tensors in the specified family.
+Minimum product over cuts 13 and 14 was 900.
+
+$ python3 -B check_crossing_orders.py
+p= 2  block= 105  moving= 2, 7  slack= 29
+p= 3  block=  70  moving=15, 7  slack= 19
+p= 5  block=  42  moving=15, 7  slack= 11
+p= 7  block=  30  moving= 7,15  slack=  7
+p= 2  block=1155  moving= 2,21  slack=500
+p= 3  block= 770  moving=21,55  slack=333
+p= 5  block= 462  moving=55,21  slack=199
+p= 7  block= 330  moving=21,55  slack=142
+p=11  block= 210  moving=55,21  slack= 90
+192 split triples passed both flattening identities

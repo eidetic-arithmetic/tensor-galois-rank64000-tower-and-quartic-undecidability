@@ -1,0 +1,2524 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.13in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,lmodern,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdftitle={Galois Theory for Tensor Extensions},pdfauthor={Jason Gray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Galois theory for tensor extensions}
+\fancyhead[R]{\small Jason Gray}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{ident}{Expository identification}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Lin}{span}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathcal T}\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathsf C}
+\title{\color{MidnightBlue}\LARGE Galois Theory for Tensor Extensions\\[5pt]
+\large The cost of adjoining a relation}
+\author{Jason Gray\thanks{Developed by Astra 6.3.}}
+\date{\small 15 December 2026 \quad$\cdot$\quad Research manuscript in progress}
+\begin{document}
+\maketitle
+\begin{abstract}
+A metric need not distinguish a volume form even over an algebraically
+closed field. We study extensions
+in which the new elements are multilinear maps and every scalar is already
+available. For compact linear symmetries we determine the least branching
+of finite splitting constructions and the least dimension of successive
+unitary frame roots. Both bounds allow arbitrary auxiliary adjunctions.
+We then optimize over all generating families. Irreducible paths describe the span of
+all generators within simultaneous tree-rank or Euclidean line budgets.
+For orthogonal groups the prices recover quadratic forms up to scale
+from marked widths at one finite place. Binary codes give exact
+tradeoffs between arity, rank and auxiliary information and show that
+pricing even a quadratic extension can be NP-complete.
+For a central simple algebra $A$ of degree $n$, the minimum rank
+at a specified $k$-cut in the shortest positive reduced norm word is
+$\binom nk\operatorname{ind}(k[A])$. If the cut is chosen after the
+generator, the sharp cost becomes $\binom nk\operatorname{ind}(A)$,
+even allowing longer words. The proof uses rational instability and
+strong subadditivity. Finally, the minimum width of a new determinant
+tensor under base change determines any finite separable field.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\section*{The problem}
+
+Suppose that all complex numbers are available, that one can take
+tensor products and contract indices, and that one has been given a
+metric. What must one adjoin to recover a volume form? Its square is
+already known. Yet in dimension $n$ every possible first new relation
+obtained by a finite choice requires at least $n$ slots, and along a
+line of slots a matrix of rank of order $2^n/\sqrt n$ must occur.
+The ambiguity consists of one sign. Why should the cost of resolving
+a sign have this size?
+
+One can ask the reverse question. If an observer reports only the least
+cost of obtaining a relation, what can be inferred about the object
+on which the relation lives? Consider the algebra of two by two
+matrices over a quaternion division algebra. Its degree is four and
+its Brauer class has order two. A reduced norm generator can have
+rank six on a prescribed middle cut. Every generating family, however
+long its tensors, must offer some two-letter cut of rank at least twelve.
+Both prices are exact. The difference detects arithmetic that disappears
+on squaring the class.
+
+These questions require three choices. We specify the relations that
+are already known, the tensors in which an unknown may be presented,
+and the cost of a presentation. A large tensor can always be called one
+vector by changing the list of basic spaces. We keep that list fixed.
+We also separate the cost of acquiring generators from the cost of
+evaluating a formula once the generators are known. Here evaluation
+by the allowed operations is free.
+
+\paragraph{How to read the results.}
+Sections~\ref{sec:base}--\ref{sec:towers} set up the correspondence
+and solve the tower problem. Sections~\ref{sec:fusion}--\ref{sec:line}
+explain why continuous families of possible generators can be replaced,
+for the specified costs, by paths through irreducible representations.
+The orthogonal case in Sections~\ref{sec:orientation}--\ref{sec:adelic}
+gives inverse theorems, complexity results and a bound with simultaneous
+errors at different places. Sections~\ref{sec:brauer}--\ref{sec:etale}
+can also be read starting with the example above. Only the spectral price
+claims there need the wire argument of Section~\ref{sec:line}.
+
+\paragraph{What is classical and what is being claimed.}
+Fixed-tensor reconstruction is classical invariant theory. There is
+also a Galois theory relating tensor spaces and operator ideals
+\cite{FMW}. We study intermediate systems on fixed letters and minimize
+over their presentations. The labels on the edges of an invariant
+tensor network are familiar in representation theory. The questions
+here concern how their costs behave under changes of generators,
+additional choices and descent. The Euclidean price results use the
+existence theorem of \cite{Euclidean} as an external input. Their proofs
+apply to any spectral point with the stated wire values. The rank,
+branching and reconstruction results based on ranks are independent of
+this existence input. We include the arithmetic minor argument in full.
+This is a research draft. Its mathematical claims are presented with
+proofs for review, without a claim of formal verification or priority.
+
+\section{What is adjoined?}\label{sec:base}
+
+Fix a nonzero finite-dimensional complex Hilbert space $V$ and a compact
+$K\le U(V)$. A word $W$ is a tensor product of copies of $V$ and $V^*$,
+including the empty word $\C$. We sometimes use a finite direct sum of
+words, called a packet, with its summands named. For a closed $H\le K$ put
+\[
+                  \T(H)_W=W^H .
+\]
+These spaces are the available constants. Inputs are dual factors.
+The operations are complex linear combination, tensor product, permutation,
+evaluation, insertion of identities and Hermitian adjoint. A packet can be
+assembled or read componentwise. No cost is assigned to the use of known
+constants or to the number of these operations. We price the unknowns.
+In particular a bound on their arities imposes no such bound on coefficients.
+
+\begin{ident}[Fixed tensors]
+The intermediate systems closed under these operations between $\T(K)$
+and the full tensor system are precisely $\T(H)$ for closed $H\le K$.
+Adjoining $x$ replaces $K$ by $K_x=\Stab_K(x)$. Intersections of groups
+give generated systems, and closed generated groups give intersections
+of systems. This is the unitary fixed-tensor theorem of Schrijver
+\cite{Schrijver}, in compact form.
+\end{ident}
+
+Here are details of the particular reconstruction used throughout.
+Mixed matrix coefficients separate points and form a self-adjoint algebra.
+By Stone--Weierstrass and averaging on the right over $H$ they separate
+cosets in $K/H$. Thus $H$ is the pointwise stabilizer of its fixed tensors.
+For the converse take a tuple $x$ with stabilizer $H$. Each $y\in W^H$
+gives a continuous function $kx\mapsto ky$ on $Kx$. Approximate it by
+polynomials in the entries and conjugate entries, then average the maps
+to be equivariant. Their homogeneous coefficient maps are $K$-intertwiners
+on tensor powers of the packet and its conjugate, hence available constants.
+Their values at $x$ lie in a linear subspace of $W$, already closed by finite
+dimension. This proves exact generation. Even for an infinite family a finite
+tuple suffices. Closed subgroups of a compact Lie group satisfy the descending
+chain condition, since dimensions eventually agree, then identity components
+agree and only finitely many components remain.
+
+For a target $\T(H)$ set
+\[
+       N=\bigcap_{k\in K} kHk^{-1},\qquad Q=K/N .
+\]
+The conjugates of the target generate $\T(N)$, its normal closure.
+For a generating packet $x$ the possible conjugates are $Kx\simeq K/H$.
+All invariant real polynomial equations of $x$ cut out exactly this orbit.
+Indeed two distinct compact orbits are separated by a continuous invariant
+function, then by polynomial approximation on their union and averaging.
+A finite subsystem suffices by Noetherianity in real coordinates.
+Consequently a collection of proposed observations on several new tensors
+must come from \emph{one} point of the joint orbit. For $K=\{I,-I\}$ two copies of the same nonzero vector can separately
+be assigned opposite signs, an impossible joint answer. Once the joint packet has been read, arbitrary continuations by known
+operations distinguish exactly its cosets. This specifies both the information
+lost and the obstruction to realizing locally admissible answers.
+
+\subsection{Automorphisms, roots and the finite part}
+
+A morphism over the base preserves types, linear operations, identities,
+tensor products, permutations, contractions and adjoints, and fixes every
+base tensor. It acts on a packet componentwise.
+
+\begin{ident}[Embeddings and fixed systems]
+Every embedding of $\T(H)$ into the full system over $\T(K)$ is induced
+by a member of $K$. In particular
+\[
+ \operatorname{Emb}_{\T(K)}(\T(H),\T(1))=K/H,\qquad
+ \operatorname{Aut}_{\T(K)}\T(H)=N_K(H)/H .
+\]
+For a normal target, the intermediate systems are in order-reversing
+bijection with the closed subgroups of the automorphism group.
+\end{ident}
+\begin{proof}
+Take a finite generating packet $x$. A $K$-invariant real polynomial
+on its ambient space is a sum of contractions with base tensors, by
+polarizing in the entries and their conjugates and averaging the
+coefficients. An embedding must therefore send $x$ to a point of the
+same orbit. Its value there determines it everywhere. Two elements
+give the same embedding exactly when they lie in the same right-$H$
+orbit. Returning the system onto itself requires exactly normalization
+of its pointwise stabilizer. For $H$ normal use the closed subgroup
+correspondence above $H$.
+\end{proof}
+
+Call a packet finite over the base if it lies in a finite solution set
+of tensor polynomial equations with base coefficients, including adjoints.
+This is equivalent to having finite $K$-orbit, by the orbit equations
+above. The system of all such packets is exactly $\T(K^\circ)$.
+Indeed a connected group cannot move a point in a finite orbit, and
+the component group is finite. Inside a target the finite part is
+therefore $\T(HK^\circ)$. This distinguishes finite adjunction from
+an orbit of positive dimension even when both can be specified by
+finitely many equations.
+
+For a finite orbit $X$ there is a concrete resolvent for every
+intermediate system. Identify $X$ with $K/H$ and let $H\le L\le K$.
+The block $Y=L/H\subset X$ has setwise stabilizer $L$. Form the packet of
+coefficients of $\prod_{y\in Y}(z-y)$ in the symmetric algebra of the
+ambient packet. Unique factorization makes the stabilizer of these
+coefficients exactly $L$. They are a primitive packet for $\T(L)$.
+The orbit polynomial of that packet has degree $[K:L]$. This
+construction can be costly in tensor order, an issue the bare
+correspondence leaves open.
+
+\section{Solving equations by towers}\label{sec:towers}
+
+A construction succeeds if its terminal group is contained in $H$.
+We allow it to learn more than requested. At a stage with group $U$ the
+coefficients may be any $U$-fixed tensors. All representations are
+continuous. Every finite-dimensional unitary $U$-module embeds isometrically
+in a packet. Indeed mixed coefficients are dense on $U$, so by Schur
+orthogonality no irreducible can be missing. Use separate summands for
+multiplicities. This fact supplies actual tensor solutions in the proofs below.
+
+\subsection{An exhaustion principle}
+
+Let $\mathcal D(U)$ be the allowed unknowns. Assume conjugacy covariance
+under $K$ and persistence, meaning $\mathcal D(U)\subseteq\mathcal D(L)$
+for $L\le U$. For instance restrict the cost of each unknown by any
+$K$-invariant bound and require that its $U$-orbit have size at most $d$.
+A round can adjoin finitely many currently allowed unknowns in parallel.
+Define
+\[
+       B(U)=U\cap\bigcap_{x\in\mathcal D(U)}\Stab_K(x),\qquad
+       U_0=K,\quad U_{i+1}=B(U_i).
+\]
+\begin{prop}[Optimal rounds]\label{prop:round}
+The least number of rounds is the first $i$ with $U_i\le N$, or infinity.
+Failure is equivalent to the existence of a closed normal $L\triangleleft K$
+with $L\not\le N$ fixing all of $\mathcal D(L)$.
+\end{prop}
+\begin{proof}
+Each intersection is realized by a finite family by the descending chain
+condition. Persistence gives $B(L)\le B(U)$ for $L\le U$.
+Thus $U_i$ is contained in the residual group of every depth-$i$ transcript,
+including adaptive ones. Covariance makes $U_i$ normal in $K$, so containment
+in $H$ implies containment in $N$. The sequence stabilizes. Its final term
+is an obstruction in case of failure, and any such obstruction survives by
+monotonicity.
+\end{proof}
+
+\subsection{Finite splitting and radicals}
+
+A choice of degree at most $d$ adjoins a root of
+\[
+                   \prod_{j=1}^a(z-x_j),\qquad a\le d,
+\]
+with $x_j$ in a common packet $W$, coefficients in $\Sym(W)^U$ and $z$
+a formal variable. This is an equation in the polynomial algebra $\Sym(W)$,
+so evaluation at $x$ gives zero exactly at the listed vectors. Unique
+factorization says their multiset is stable. Conversely the orbit polynomial
+permits precisely any desired choice with $|Ux|\le d$.
+When $[K:H]$ is finite the orbit polynomial of a generating packet has
+splitting system $\T(N)$.
+
+For a nontrivial finite simple group $S$ write $\mu(S)$ for the least index
+of a proper subgroup, equivalently its least faithful permutation degree.
+\begin{thm}[Peak branching]\label{thm:branch}
+A nontrivial target admits a finite tower of finite choices exactly when
+$Q$ is finite. Its least possible peak degree is
+\[
+                   \max_{S\text{ composition factor of }Q}\mu(S).
+\]
+\end{thm}
+\begin{proof}
+The residual subgroups $K=K_0\ge\cdots\ge K_t\le H$ have successive
+indices at most $d$ after serializing each round. Left translation on the
+tree with levels $K/K_i$ has kernel the core of $K_t$, contained in $N$.
+Its finite image maps onto $Q$ and embeds in an iterated wreath product
+of symmetric groups of degrees at most $d$.
+
+A simple quotient of a subgroup of an extension is a section of its kernel
+or quotient, by taking the image of the intersection with the kernel.
+Thus each composition factor in question is a section of $\mathfrak S_d$.
+Choose a subgroup $P\le\mathfrak S_d$ of least order surjecting onto that
+simple group. The stabilizer of a moved point is proper, so by minimality
+its image is proper and has index at most $d$. Conversely descend a
+composition series of $Q$. For each simple quotient fix the points of a
+least faithful action successively until its kernel is reached. Each choice
+is a basis vector in the corresponding permutation module, realized in a
+packet for the current group. Lifting the chain to $K$ ends at $N$.
+\end{proof}
+
+A radical of exponent dividing $m$ adjoins a nonzero $x$ with $x^{\otimes m}$
+known. A phase root adjoins $x$ with the rank-one operator $xx^*$ known.
+Their residual subgroups are kernels of characters with image in $\mu_m$
+or $U(1)$, respectively, by the equality criterion for proportional pure
+powers. Conversely every such character occurs on a line in a packet.
+
+\begin{cor}[Parallel radical depth]\label{cor:rad}
+With unrestricted finite exponents, finite depth is possible exactly for
+finite solvable $Q$ and equals its derived length. With fixed exponent $m$
+it is the first trivial term of $D_0=Q$, $D_{i+1}=[D_i,D_i]D_i^m$ for
+finite $Q$. With phase roots it is the length of the closed derived series
+of $Q$, also for infinite $Q$. A nonterminating series means infinite depth.
+\end{cor}
+\begin{proof}
+Finite roots require finite $Q$ by Theorem~\ref{thm:branch}. For finite
+$Q$, every round contains the indicated commutators and, when applicable,
+powers of the preceding group in its residual kernel. Conversely all
+characters of the indicated abelian quotient are available simultaneously
+and separate points. The same proof for phases uses separation by
+characters of compact abelian Lie groups and closed commutators.
+For necessity the iterated verbal subgroups of $K$ are normal and must
+end inside $N$ by Proposition~\ref{prop:round}. Their images in $Q$ are
+the indicated subgroups since the quotient map is closed and onto.
+\end{proof}
+
+\subsection{Noncommutative roots}
+
+For a known orthogonal projection $P$ of rank $j$ in a packet, solve
+\[
+                  XX^*=P,\qquad X:\C^j\longrightarrow W .
+\]
+The domain has a named orthonormal basis and trivial action. A solution is
+an ordered orthonormal frame of $\im P$ and costs width $j$. Write $m(L)$
+for the smallest dimension of a nontrivial unitary representation of $L$.
+\begin{thm}[Frame obstruction]\label{thm:frame}
+For a nontrivial target the minimum peak width is
+\[
+         \max_{\substack{L\triangleleft K\ \mathrm{closed}\\L\not\le N}}
+         m(L)
+       = \max_{\substack{L\le K\ \mathrm{closed}\\L\not\le H}}m(L).
+\]
+For connected $K$, the first maximum reduces to $1$ and the connected
+products of simple normal factors whose product is not contained in $N$.
+Individual factors in the product may lie in $N$. Keep the actual central
+identifications.
+\end{thm}
+\begin{proof}
+A frame's stabilizer is the kernel of the action on $\im P$. Every finite-dimensional unitary representation
+of the current group is available by packet embedding. Hence a group
+$L$ with $m(L)>j$ survives every sequence of widths at most $j$ as long
+as it is present. This gives the second maximum as lower bound. At a
+stationary term of Proposition~\ref{prop:round} every representation of
+allowed width is trivial, proving the first maximum sufficient. Both
+maxima are bounded by $\dim V$.
+
+If $K$ is connected and $m(L)>1$ for normal $L$, then $L/L^\circ$ is a
+finite normal subgroup of the connected $K/L^\circ$, hence central.
+If nontrivial it gives a character, impossible. Now $L$ is connected
+with trivial abelianization, hence semisimple. Its Lie algebra is a sum
+of simple ideals of the ambient compact Lie algebra, as claimed.
+\end{proof}
+
+For a connected semisimple product $J_A$ of the normal factors $J_i$
+indexed by $A$, one can compute
+\[
+        m(J_A)=\min_{i\in A}m\bigl(J_i/(J_i\cap J_{A\setminus\{i\}})\bigr).
+\]
+Indeed pull a smallest nontrivial irreducible to the simply connected
+product. If two factors act nontrivially and the smallest active dimension
+is $r$, the dimension is at least $r^2$. The adjoint on the corresponding
+simple ideal descends and has dimension at most $r^2-1$ by injection into
+$\mathfrak{su}(r)$. Thus just one factor acts. For instance the two
+$SU(2)$ factors in $SO(4)$ individually allow dimension two, but their
+shared central sign forces the full group's minimum up to three.
+
+\section{Choosing the generators}\label{sec:fusion}
+
+We now measure the tensors actually adjoined. A fixed target is presented
+by a finite family in $\T(H)$, with no auxiliary enlargement unless stated.
+Costs of members are bounded separately. Words can have arbitrary length,
+but each original letter counts. Naming a large subrepresentation a new
+letter for free would change the question. Several named spaces are
+allowed by using a block diagonal faithful action, with the block projections
+known. A flattening at a bipartition is the matrix obtained by grouping
+the indices on its two sides. Write $r_e$ for its rank and call the largest
+rank over a specified set of cuts the width there. A chain uses all proper
+prefixes. A binary tree uses the cuts of its edges, including leaf edges.
+In each case we can also minimize over the order or the tree.
+
+\subsection{Simple channels}
+
+Choose a rooted binary tree on the letters. At each leaf decompose the letter
+orthogonally into irreducible $H$-modules. Given two child types, decompose
+their tensor product in the same fashion, using isometric copies with
+orthogonal images. At the root keep only the trivial type. A full set of
+choices, including multiplicities, gives a unit invariant tensor by composing
+the inclusions starting at the root. For a chain, combine the letters from
+the left. Only its nested prefix types $\pi_i$ are charged. We call the
+resulting basis vectors paths, also on trees.
+
+\begin{prop}[Simultaneous ranks]\label{prop:paths}
+These vectors form an orthonormal basis of the invariants. For every
+nonzero coefficient of $T\in W^H$ on a path $b$, simultaneously at all
+charged edges,
+\[
+               r_e(T)\ \ge\ \dim\pi_e(b)=r_e(b).
+\]
+Consequently for any coordinatewise downward closed set of rank profiles,
+the span of its admissible invariant tensors has a basis consisting of the
+admissible paths.
+\end{prop}
+\begin{proof}
+The orthogonal decompositions compose. Projection on the indicated
+irreducible copy in the subtree preserves the coefficient. Its nonzero
+image of the flattening support is an $H$-submodule of that copy and
+therefore the whole copy. Conversely a single path factors through exactly
+that space.
+\end{proof}
+
+The symmetry-adapted network construction and the absence of an exact
+bond penalty on trees are classical \cite{Singh,SV,Oseledets}. What we
+need is a consequence for the minimization across all presentations.
+For each allowed word and tree take its affordable paths. If $\B$ is
+their union, then the largest intermediate system obtainable by such
+adjunctions from the target is
+\[
+          \T\left(\bigcap_{b\in\B}\Stab_K(b)\right).
+\]
+Indeed fixing the paths fixes their span, and each path is admissible.
+Finite intersection makes this an attained system even for unbounded
+arity. Equivalently, at a fixed budget one need only separate each
+$g\in K\setminus H$ by some affordable path. This statement concerns a
+family. Its sum need not be affordable.
+
+This reduction also applies inside the choice towers of
+Proposition~\ref{prop:round}. For an unknown $x$ of permitted orbit size at
+$U$, take paths for $U_x$. Each component path has stabilizer containing
+$U_x$, so it respects the degree bound, and together they recover $x$.
+In particular the optimal round need not search continuous multiplicity
+parameters of the admissible tensors once the candidate stabilizer is fixed.
+
+\begin{thm}[A uniform error bound]\label{thm:error}
+On a fixed tree prescribe positive integer thresholds $d_e$ and let $P$
+be orthogonal projection on the span of invariant paths with
+$\dim\pi_e<d_e$ at every tested edge. For arbitrary $A$ of ranks
+$r_e(A)\le\alpha d_e$ there, $0\le\alpha\le1$, and invariant $T$,
+\[
+        \|T-A\|_F^2\ \ge\ (1-\alpha)\|(1-P)T\|_F^2.
+\]
+No equivariance of $A$ is assumed.
+\end{thm}
+\begin{proof}
+Scan tested subtrees in postorder. The isotype projections for nested
+subtrees commute, since a smaller projection intertwines the larger
+group action on its containing subtree and hence preserves each larger
+isotypic component. Disjoint ones commute as well. In the ambient space split the sum of failing isotypes by the first
+failing edge $e$. On invariant tensors the resulting projections sum
+to $1-P$. Each such projection on the whole
+ambient tensor product factors across $e$ because every earlier subtree
+lies on one side. Thus the projected $A$ still has rank at most $\alpha d_e$
+there. For the projected $T$, the positive matrix obtained by multiplying
+the flattening by its adjoint commutes with $H$ on the subtree. Each
+nonzero eigenvalue has multiplicity at least $d_e$ by the failed test.
+Its largest eigenvalue is at most the trace divided by $d_e$.
+A rank-$r$ approximation captures at most $r$ times that eigenvalue.
+Sum the squared errors over these mutually orthogonal projections.
+\end{proof}
+
+\subsection{Removing the arity cutoff}
+
+For width $r$ draw the graph of irreducibles of dimension at most $r$.
+Use an arrow $\pi\to\sigma$ for each copy of $\sigma$ in $\pi\otimes L$
+for an allowed letter $L$, using whole letters here. Include dual letters.
+Follow paths from $\one$. For chains it is equivalent to use whole letters
+and decompose at the successive prefixes.
+
+\begin{thm}[Finite chain tests]\label{thm:finite}
+If the reachable graph has $a$ vertices, words of length at most $2a-1$
+suffice to determine the width-$r$ system at all arities. For every
+connected compact $H$ there is a finite test even if the reachable graph
+is infinite. It uses a finite quotient graph and integer relations of
+characters.
+\end{thm}
+\begin{proof}
+Choose a shortest path from $\one$ to each $\pi$, giving an isometry
+$E_\pi:\pi\to W_\pi$ of length at most $a-1$ with $E_{\one}=1$.
+For each edge inclusion $M:\sigma\to\pi\otimes L$ take
+\[
+                  A_M=(E_\pi\otimes I_L)M E_\sigma^* .
+\]
+As a tensor this uses the letters of $W_\pi$, then $L$, then the duals
+of $W_\sigma$ in reverse. Its chain ranks are at most $r$ by the displayed
+factorization and the two paths. Contracting consecutive tests cancels
+$E_\sigma^*E_\sigma$. All closed paths are therefore generated.
+
+For connected $H$ identify vertices differing by a character twist.
+There are finitely many classes in bounded dimension. Indeed $H$ is a
+central quotient of a torus times a simply connected compact semisimple
+group by a finite subgroup. Weyl's dimension formula bounds the semisimple
+highest weights, and two torus weights for the same semisimple type differ
+by a character descending to $H$. Twisting is free by taking determinants
+and using connectedness. Choose actual path representatives by lifting a
+shortest path tree in the finite quotient. An arrow now has the form
+$M:\sigma\otimes\chi_M\to\pi\otimes L$. Identify the character line
+with $\C$ by a unit vector. The same $A_M$ has weight $\chi_M$.
+
+Use the invariant tensors $A_M\otimes\overline{A_M}$ and, for a lattice
+basis of the kernel of $(z_M)\mapsto\prod_M\chi_M^{z_M}$, take concatenated
+products of $A_M$ and their conjugates according to the signed exponents.
+Conjugates are expressed in dual letters. Every concatenation respects
+width $r$, since junctions have rank one. Fixing the first tests forces
+the action on each $A_M$ to be a phase, and the basis tests force their
+products to be one on the whole kernel. A lifted closed path uses the same
+arrows with accumulated character twists. In unit bases these twists do
+not change their matrices, and the final twist is trivial. Its contraction
+is fixed. This proves sufficiency. Only finitely many arrows per vertex
+are needed since the alphabet is finite.
+\end{proof}
+
+In particular the first test applies to finite groups and connected
+semisimple groups. A related finite test works on binary trees when the
+set of types realizable at bounded width is finite. For $r$ at least the
+largest letter dimension, start with the leaf types and close under
+constituents of products of two available types of output dimension at
+most $r$. Choose a first realizing tree for each type, with the empty
+tree for $\one$. For every binary inclusion use the two realizing trees
+as outputs and the dual of the parent's realizing tree as input. Include
+leaf inclusions with the same input convention. These tests have width
+at most $r$ by cutting their three branches, and contraction again cancels
+the reference isometries. This gives a finite certificate without a bound
+on the number of vertices of the original presentations.
+
+
+
+\section{The exact price on a line}\label{sec:line}
+
+A cut rank prices the transmission of a tensor through one gap. Many gaps
+pose a different problem. One can trade a loss at one gap for a saving at
+another, and different summands may make different trades. We show that
+symmetry forces a single lower bound through all the gaps at once.
+
+Place the $s$ letters of a word in order on a line with successive lengths
+$\ell_i>0$, $1\le i<s$. Use any Euclidean price $\cost_\ell$ of
+\cite[Theorem 1.1]{Euclidean}. For $D=\sum_i\ell_i>0$ this is $D\log_2 F$,
+where $F$ is multiplicative on tensor products, additive on direct sums,
+monotone under local linear maps and gives a wire
+$\sum_{a=1}^q e_a\otimes e_a$ between two sites at distance $d$ the value
+$q^{d/D}$. For at most one site take price zero on nonzero tensors.
+We charge a packet the maximum of the prices of its nonzero members,
+with empty maximum zero. The price concerns the tensor in its specified
+letters, before any free operations on acquired constants.
+
+\begin{thm}[The price filtration]\label{thm:line}
+In any $H$-path basis of Proposition~\ref{prop:paths} assign a path $b$
+through internal types $\pi_i$ the length
+\[
+             c_\ell(b)=\sum_{i=1}^{s-1}\ell_i\log_2\dim\pi_i .
+\]
+For $0\ne T=\sum_b t_b b$ fixed by $H$ one has
+\[
+     \cost_\ell(T)\ \ge\ \max_{t_b\ne0}c_\ell(b),
+     \qquad \cost_\ell(b)=c_\ell(b).
+\]
+Thus the span of the tensors affordable at budget $B$ is precisely the
+span of paths of length at most $B$. In particular the least price of a
+witness against $g\in K$ is the least length of a path moved by $g$, with
+the value $+\infty$ if none exists.
+\end{thm}
+
+The span assertion allows different generators. It does not assign the
+maximum path length as the price of their sum. For an extension the joint
+stabilizer of all affordable paths decides whether a packet at that budget
+suffices, by the finite intersection argument of Section~\ref{sec:base}.
+
+\subsection{Sending one wire through the entire word}
+
+We supply the linear algebra from \cite[\S6, Lemma 3]{GrayLine} to specify
+the dependence on noncommutative rank. Read a chain of gap spaces
+$E_1,\ldots,E_m$ in transmission order. At each interior site the
+physical index selects a matrix $E_{j-1}\to E_j$ from a list spanning
+$\A_j$, $2\le j\le m$. The tensor records all products of these matrices
+with free end indices in $E_1^*$ and $E_m$. Write $\A X$ for the span of
+the images of $X$ under a matrix space $\A$. For positive integers $a_j$ put
+\[
+ M=\min_{X_j\le E_j,\ X_m=0}
+     \left\{a_1\operatorname{codim}_{E_1} X_1+
+     \sum_{j=2}^m a_j\bigl(\dim(\A_j X_{j-1}+X_j)-\dim X_j\bigr)\right\}.
+\]
+
+\begin{lem}[Wire extraction]\label{lem:wire}
+For some positive integer $t$, appending one wire of size $t a_j$ across
+each gap $j$ and applying local covectors at the interior sites gives
+an end matrix of rank at least $tM$.
+\end{lem}
+\begin{proof}
+For $m=1$ the chain is the identity. Otherwise use the classical equality
+for a matrix space $\mathcal M$ on domain $U$,
+\[
+ \min_{Z\le U}\bigl(\dim U-\dim Z+\dim\mathcal M Z\bigr)
+ =\max_{t\ge1}\max_{A\in\mathcal M\otimes\operatorname{Mat}_t(\C)}
+                      \frac{\rk A}{t}.
+\]
+See \cite[Theorem 7]{IQS}. The theorem gives matching rank and
+shrunk-subspace certificates over $\C$. Zero padding reduces rectangular
+spaces to square ones, since extra domain coordinates may all be put in $Z$.
+
+Set $U_j=E_j\otimes\C^{a_j}$ and
+$\mathcal B_j=\A_j\otimes\Hom(\C^{a_{j-1}},\C^{a_j})$.
+Take rows $U_2,\ldots,U_m$, columns $U_1,\ldots,U_{m-1}$,
+independent blocks $\mathcal B_j$ at $(j,j-1)$ and independent scalar
+identities at $(j,j)$ for $2\le j<m$, zero elsewhere.
+A trial $Z$ may be enlarged to the direct sum of its projections $Z_j$
+without changing its image span. Subtracting
+$D_0=\sum_{j=2}^{m-1}\dim U_j$ leaves the objective
+\[
+   \dim U_1-\dim Z_1+
+   \sum_{j=2}^m\bigl(\dim(\mathcal B_j Z_{j-1}+Z_j)-\dim Z_j\bigr),
+   \qquad Z_m=0.
+\]
+Enlarge each $Z_j$ to $X_j\otimes\C^{a_j}$ using its coefficient
+support $X_j$ in $E_j$. This can only decrease its local charge, and
+the full rectangular matrices preserve its outgoing image span. Thus
+the minimum before subtraction is $D_0+M$.
+
+In a maximizing blowup choose all identity multipliers invertible, since
+this and maximum rank are nonempty open conditions in an affine space.
+Absorb their inverses into adjacent blocks. Eliminating the identity
+blocks leaves the product of the other blocks up to sign and removes
+$tD_0$ from the rank. Each remaining factor before multiplication
+is a linear combination of the listed physical matrices with arbitrary
+$ta_j$ by $ta_{j-1}$ coefficient matrices. These coefficients are exactly
+a covector on the physical index and two adjoining wire indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+A path is obtained by local maps from wires of sizes $\dim\pi_i$ on its
+gaps. This gives the upper bound for a single path. For the lower bound
+take $s\ge2$ and a path with nonzero coefficient. Use for each gap the
+support of $T$ in its prefix, the image of contracting the remaining
+letters. These are $H$-modules. Each successive prefix support embeds in
+the preceding one tensored with the next letter. Reading these inclusions
+from right to left gives the chain above, with end supports identified
+using the last and first letters. Restricting to those supports is
+reversible by local maps. Reindex the gaps, lengths and types in this
+transmission order, $m=s-1$, and put $d_j=\dim\pi_j$.
+
+Inserting the orthogonal $\pi_j$-isotype projection at every gap leaves
+a nonzero product for some physical labels. Indeed the prefix isotype
+projections act on the tensor by these insertions, preserve its pairing
+with the chosen path, and are compatible with the supports because
+these are submodules. Take $L$ a common multiple of the $d_j$ and
+$a_j=L/d_j$. We claim $M\ge L$.
+
+The minimum defining $M$ has a largest minimizing tuple. Each positive
+image-dimension term is submodular under componentwise sum and intersection,
+since the image of a sum is the sum and that of an intersection is contained
+in the intersection. The remaining dimension terms are modular. Thus
+minimizers are closed under sums, and finite dimension gives the claim.
+The spaces $\A_j$ are stable under the induced $H$-action, so the largest
+minimizer is $H$-invariant. Set $Y_1=E_1$, then successively set
+$Y_j=\A_j X_{j-1}$ and replace $X_j$ by $X_j\cap Y_j$. This keeps the
+charge there and cannot increase any later charge. All spaces remain
+invariant. If $M<L$, each $\dim(Y_j/X_j)<d_j$. Thus the entire
+$\pi_j$-part of $Y_j$ lies in $X_j$. Inductively the projected product
+lands in $X_m=0$, a contradiction.
+
+Writing $w_j=\ell_j/D$, Lemma~\ref{lem:wire} now gives
+\[
+          F(T)\prod_j(ta_j)^{w_j}\ge tL ,
+          \qquad F(T)\ge\prod_j d_j^{w_j}.
+\]
+Here an end matrix has value its rank by reversible local reduction to
+a wire. This proves the bound and hence both assertions about spans and
+witnesses.
+\end{proof}
+
+\subsection{A length on the irreducibles of the quotient}
+
+Suppose $H\triangleleft K$. For $\pi\in\Irr K$ let $\delta_H(\pi)$ be the
+common degree of the irreducible constituents of $\pi|_H$. Indeed $K$
+permutes the $H$-isotypic summands transitively by irreducibility. For
+$\rho\in\Irr(K/H)$ let $L_H(\rho)$ be the minimum over all mixed words
+and all $K$-paths from $\one$ to $\rho$ of
+\[
+                     \sum_{i=1}^{s-1}\log_2\delta_H(\pi_i).
+\]
+We use unit gaps. Paths exist by the packet embedding argument, and the
+lengths are logarithms of positive integers. For finite $K$ this is an
+ordinary shortest path problem on $\Irr K$, charging each arrival its
+logarithmic degree on restriction. The final charge is zero.
+
+\begin{thm}[Normal extensions]\label{thm:normalprice}
+The joint stabilizer in $K/H$ of the affordable $H$-fixed tensors is
+\[
+                      \bigcap_{L_H(\rho)\le B}\ker\rho .
+\]
+Moreover $L_H(\rho^*)=L_H(\rho)$ and
+$L_H(\tau)\le L_H(\rho)+L_H(\sigma)$ for every irreducible
+$\tau$ in $\rho\otimes\sigma$.
+\end{thm}
+\begin{proof}
+Each $K$-path ending in $\rho$ embeds its whole space into the word.
+On restricting to $H$, insert complete irreducible decompositions at
+every internal bond. The resulting vectors on evaluation at any endpoint
+vector are $H$-fixed chains with bond sizes $\delta_H(\pi_i)$. Hence each
+is affordable if the path is, and their span contains the copy of $\rho$.
+Conversely decompose an affordable invariant into $K$-paths. Only endpoints
+trivial on $H$ contribute by normality. For any nonzero component choose a
+vector in that copy with nonzero pairing. The same insertions expand it
+into $H$-paths of the indicated degrees, possibly with different choices
+of multiplicity maps. Expanding those maps in the chosen intertwiner
+bases preserves all types. Some such path pairs nontrivially, so the
+price bound forces the endpoint to be affordable.
+
+Dualizing gives symmetry. To prove the inequality concatenate minimizing
+paths, tensoring the second with $\rho$ throughout and starting the
+inclusions at $\tau\subseteq\rho\otimes\sigma$. Decompose the intermediate
+$\rho\otimes\pi_i$ into $K$-irreducibles. Every summand has the same
+restricted degree as $\pi_i$ since $H$ fixes $\rho$. Some resulting
+path is nonzero, and the intervening $\rho$ costs zero.
+\end{proof}
+
+\subsection{Removing every arity cutoff}
+
+Here is a finite procedure for the full budget stabilizer even for
+nonnormal $H$, given exact compact representation data. Let $U\subseteq V$
+be the sum of the isotypic spaces $V_\chi$ for characters of $H$.
+First impose all zero-length paths. Their stabilizer in $K$ is
+\[
+                  H K_{(U)},\qquad
+       K_{(U)}=\{k\in K:k|_U=I\}.
+\]
+Indeed zero-length paths are products of character vectors with trivial
+total character. Fixing the matrix units in each $V_\chi\otimes V_\chi^*$
+forces scalar action there, say $z_\chi$. Each integer relation among the
+characters is a word using the corresponding factors or duals, imposing
+the same relation on the $z_\chi$. A lattice basis suffices. By character
+separation on the torus modulo the compact image of $H$, these scalars
+are realized simultaneously by an element of $H$. This proves the formula.
+
+Split a path at every one-dimensional bond. It factors into tensors
+transforming by characters, with product character trivial. An interval
+of $r>1$ letters costs at least $r-1$ bits, hence all such intervals
+together use at most $2\lfloor B\rfloor$ letters. Enumerate their possible
+lists, retaining only those of total cost at most $B$. Start each interval
+at $\one$ by twisting away its initial character, which preserves dimensions.
+There are finitely many types and basis maps in these bounded words.
+If the inverse product of the terminal characters lies in the group
+generated by the characters of $U$, append one representative product
+of single letters realizing it. Otherwise discard the list. This test
+and the initial relation basis use integer relations in the character
+group. Every retained tensor is affordable by concatenation. Conversely,
+after multiplication by an element of $H$ a candidate stabilizer fixes
+$U$ pointwise. It then fixes every possible compensation exactly when
+it fixes the nontrivial intervals jointly. Permuting the single letters
+back has no effect on this test. Thus the finite list suffices. This
+reduction presupposes effective decompositions, intertwiner bases and
+character arithmetic. It asserts no complexity bound.
+
+\begin{cor}[Bounded choice and price together]\label{cor:joint}
+Given exact representation and subgroup data, existence and optimal parallel
+depth for degree at most $d$ and unit-gap price at most $B$ reduce to
+finitely many tests, allowing auxiliary choices and unbounded arity.
+\end{cor}
+\begin{proof}
+At a group $U$ enumerate the subgroups $L$ of index at most $d$. They
+contain $U^\circ$ and are read from the finite component group.
+The admissible tensors are exactly the union over $L$ of the affordable
+$L$-invariants. Apply the preceding test to each $L$, intersect the
+resulting stabilizers in $U$, and iterate Proposition~\ref{prop:round}.
+Every step contains $K^\circ$, so only the original finite component
+group is required for the subgroup iteration.
+\end{proof}
+
+\section{The cost of orientation}\label{sec:orientation}
+
+Use the standard metric on $\C^n$, $K=O(n)$ the real compact group
+and $H=\SO(n)$. We identify duals by the metric. Let $\omega$ be the
+determinant form. The equation
+\[
+         \omega(v_1,\ldots,v_n)\omega(w_1,\ldots,w_n)
+                    =\det\bigl(g(v_i,w_j)\bigr)_{i,j}
+\]
+has exactly the two solutions $\pm\omega$ in an orthonormal basis.
+It adjoins orientation. This identification is classical
+\cite{Schrijver}. The problem is to minimize over \emph{every} tensor
+that adjoins orientation. Write $T=T^++T^-$ for its even and odd
+parts under a reflection. One needs $T^-\ne0$. This one condition is
+sufficient since the index is two. Furthermore any finite-choice tower
+that reaches the target has a first nontrivial choice, and every finite
+orbit is fixed by the connected $H$. Thus auxiliary finite choices in the
+same letters do not lower the optimum.
+
+For $n\ge 2$ put
+\[
+ c_j=\binom nj,\qquad f_j=c_j/2^{[2j=n]},\qquad
+ p=\lceil n/3\rceil,\qquad q=\lceil n/4\rceil .
+\]
+Here brackets are truth indicators. The flattening ranks $c_j$ of the
+determinant itself are familiar from the Slater determinant \cite{Slater}.
+\begin{thm}[Optimal orientation costs]\label{thm:orientation}
+For $n\ge3$, with arbitrary arity and free order, the minimum arity, chain width and
+unit-gap line price are respectively
+\[
+               n,\qquad \max_{1\le j<n}f_j,\qquad
+                        \sum_{j=1}^{n-1}\log_2 f_j .
+\]
+The minimum binary tree width is $c_p$ for odd $n$ and
+$\max\{c_q,\min(c_p,c_{n/2}/2)\}$ for even $n$. The minimum over generators
+of the largest rank over \emph{all} cuts is $c_{\lfloor n/2\rfloor}$.
+\end{thm}
+
+\begin{proof}
+Diagonal sign changes show that the nonzero words of $T^-$ have each
+letter occurring oddly, and those of $T^+$ have all counts even.
+Select a nonzero odd word. Its prefix sets of odd letters grow or shrink
+by one, from the empty to the full set. At a cut with row set of size $j$
+the column set is complementary. Independent of the cut order, signed
+permutations of determinant one transport the row character through
+$f_j$ distinct characters of the even sign subgroup. Indeed restriction
+identifies just complementary subsets. Thus a nonzero irreducible
+signed-permutation path contributing to this coefficient has dimension
+at least $f_j$ on that edge. Proposition~\ref{prop:paths} and
+Theorem~\ref{thm:line} give both chain bounds since every level is visited.
+The determinant attains both for odd $n$. For $n=2m$, as a map on
+$\bigwedge^m\C^n$ take either spectral projector for Hodge star,
+viewed as a tensor alternating in each half. The middle rank is $c_m/2$
+since star pairs complementary subsets. Its odd part is nonzero, and
+every shorter prefix or suffix has rank at most $c_j$ by alternation.
+
+For the tree root it on an edge and scan in postorder until the number
+of odd letters in a subtree reaches at least $p$. If $p>1$ the first
+such size is at most $2p-2\le n-p$ by symmetric difference. If $p=1$
+use a leaf. Thus one pays at least $c_p$ except possibly at the middle,
+where one pays at least $c_{n/2}/2$. Repeating with $q$ for even $n$
+gives a cut strictly below the middle of cost at least $c_q$.
+For upper bounds put the determinant on three branches as equal as possible,
+or use the middle projector with each half split as evenly as possible.
+In the latter case every edge except the middle cuts off at most $q$
+letters within one alternating half. This proves the tree formula.
+The all-cuts assertion follows from Theorem~\ref{thm:code} below with
+one type.
+\end{proof}
+
+For $T^-\ne0$ the chain and tree lower bounds survive fixed error.
+For either the chain
+or tree let $b$ be the corresponding optimum. Every invariant path for
+the determinant-one signed permutation group with widths strictly below
+$b$ has no
+all-odd coefficient by the same argument. In Theorem~\ref{thm:error}
+take $d_e=b$ for all tested edges and use that subgroup. An approximant
+of error at most $\epsilon\|T^-\|_F$ must have width at least
+$(1-\epsilon^2)b$. This normalization matters since arbitrarily small
+nonzero perturbations of a known tensor can already generate the extension.
+
+\subsection{The ground field is audible}
+
+For the arithmetic results we use rational points of invariant spaces
+for algebraic groups in characteristic zero. Over a field $F$ a fixed
+tensor means an $F$-tensor fixed after scalar extension to an algebraic
+closure. We use duals of representations and the given metric. All
+generation assertions below will be justified directly.
+Let $g$ be a nondegenerate symmetric form of dimension $n=2m$ over $F$ and
+put $\Delta=(-1)^m\det g$ modulo squares. A nonzero top form $\nu$ defined
+over $F$ has known tensor square, a scalar multiple of the metric determinant.
+
+\begin{thm}[Descent of the optimal chain]\label{thm:descent}
+For $O(g)$ to $\SO(g)$, including $n=2$, the least generator width over
+$F$, allowing arbitrary arity, is
+\[
+       \begin{cases}
+       \max\{c_{m-1},c_m/2\}&\Delta\in F^{\times 2},\\
+       c_m&\Delta\notin F^{\times 2}.
+       \end{cases}
+\]
+\end{thm}
+\begin{proof}
+Any invariant splits over $F$ into its two components, using a rational
+reflection. A nonzero odd component can be converted to $\nu$ by a
+known equivariant linear map on the original word. Indeed the determinant
+isotypic part is a sum of copies of this line, with an equivariant
+projection by complete reducibility. Conversely $\nu$ generates every
+odd component by such maps. Equivariant maps are available as fixed
+mixed tensors. This also explains generation over $F$ without a choice
+of orthonormal basis there.
+
+Diagonalize $g$ with entries $d_i$ and use the orthonormal vectors
+$e_i/\sqrt{d_i}$ over a splitting field. On covariant tensors all-even
+coefficients lie in $F$, and all-odd coefficients lie in
+$(\prod_i d_i)^{-1/2}F$. The earlier parity argument applies after scalar
+extension. At a middle hit of the chosen word, for every complementary
+pair of $m$-sets use the transported prefix and suffix and those obtained
+by swapping the sets by $m$ matched transpositions. In the column order
+starting with the complementary suffix the submatrix is
+\[
+                   \begin{pmatrix}a&b\\ b&(-1)^m a\end{pmatrix},
+     \qquad 0\ne a\in(\det g)^{-1/2}F,\quad b\in F .
+\]
+Indeed the odd entries transform by sign and the even ones by the trivial
+character. The pairs are in disjoint diagonal blocks. Singularity would
+imply $\Delta$ square. This forces the full bound in the nonsplit case.
+The volume realizes it. In the split case the operator defined by the
+volume and induced metric on the middle exterior power has square a
+scalar of squareclass $\Delta$, by evaluation in a diagonal basis.
+The two projectors therefore exist over $F$ and the earlier construction
+works, also for $m=1$.
+\end{proof}
+
+For a number field and a list of even-dimensional forms, record a one for
+each high width at a finite place. Away from the primes above two and
+the finitely many primes of nonunit discriminants, these bit vectors
+are the Frobenius evaluations on the discriminant classes. If the classes
+span dimension $r$ over $\mathbb F_2$, every vector annihilating their
+linear relations has density $2^{-r}$ and no other vector occurs there,
+by Kummer theory and Chebotarev \cite{Cheb}. Thus the distribution
+recovers all the labelled squareclass relations.
+
+\section{Recovering a tensor from the prices of its extensions}\label{sec:recover}
+
+Suppose we can mark a few vectors and ask for the minimum path width
+of an orientation generator on the remaining orthogonal space. We see
+neither a generator nor any entry of the metric. Two possible prices
+suffice to determine the metric up to scale, using a single finite place.
+Varying a contraction then gives the same conclusion for higher tensors.
+
+Let $K$ be a number field, $F=K_{\mathfrak p}$ a completion of odd
+residue characteristic, and $V=K^n$, $n\ge3$. Write $g(v)=g(v,v)$ for
+a nonsingular symmetric form. Mark a rational subspace $U$ of dimension
+one for odd $n$ and two for even $n$. For $g|_U$ nonsingular, record
+the low or high path width over $F$ on $U^{\perp_g}$. By
+Theorem~\ref{thm:descent} the low answer occurs precisely when
+\begin{equation}\label{eq:markedtest}
+      (-1)^{(n-\dim U)/2}\det g\,/\det(g|_U)\ \in F^{\times 2}.
+\end{equation}
+Indeed the determinant of an orthogonal sum is the product, modulo
+squares from the choice of bases. Scaling $g$ preserves every answer.
+
+\begin{thm}[One-place reconstruction]\label{thm:marked}
+Suppose $g$ is unimodular on the coordinate lattice over the valuation
+ring of $F$. Let $h$ be any nonsingular symmetric form over $K$. If the
+answers agree on all rational marks nonsingular for both forms, then
+$h=cg$ for some $c\in K^\times$. The conclusion holds even if marks
+are confined to a fixed nonempty Zariski open subset of the Grassmannian.
+\end{thm}
+
+\begin{proof}
+First let $n$ be odd. The reduction of $g$ has a nonzero isotropic
+vector. Indeed a nondegenerate diagonal ternary subform represents zero
+with last coordinate one, since two translates of scaled square sets
+each occupy more than half the residue field. Its gradient is nonzero,
+so Hensel lifting gives a smooth isotropic point over $F$. The isotropic
+cone has Zariski dense smooth $F$-points, as is seen by writing it in
+hyperbolic coordinates $xy+Q(z)=0$ and taking $x\ne0$.
+
+If $h$ is not proportional to $g$, there is such a point $v_0$ with
+$h(v_0)\ne0$, by irreducibility of the quadratic of rank at least three.
+Choose an isotropic mate $w$ with $2g(v_0,w)=1$. Then
+$g(v_0+tw)=t$ while $h(v_0+tw)$ stays in one squareclass for all
+sufficiently small $t$. The two tests therefore disagree on a nonempty
+local open set. Rational vectors in any specified dense Zariski open
+meet this set. The argument works with arbitrary fixed nonzero
+multipliers in the two square tests.
+
+For even $n$ take a locally integral rational $u$ with $g(u)$ a unit
+and $h(u)\ne0$. For generic such $u$ the allowed planes through $u$
+are dense among all planes through $u$, by pulling back the open
+condition to independent pairs $(u,v)$. Put
+\[
+ g_u(\bar v)=g(v)-g(u,v)^2/g(u)\quad\text{on } V/Ku .
+\]
+The induced lattice is unimodular for $g_u$, by splitting off the unit
+line. Since $\det(g|_{\langle u,v\rangle})=g(u)g_u(\bar v)$ in this
+basis, the odd-dimensional argument makes $h_u$ proportional to $g_u$.
+Their inverse forms are the restrictions of $h^{-1}$ and $g^{-1}$
+to $\operatorname{Ann}(u)$, by orthogonal splitting. Any two such
+hyperplanes meet in dimension at least $n-2>(n-1)/2$, so their
+intersection cannot be totally isotropic in either nonsingular
+restriction of $g^{-1}$. Thus the ratios agree. A quadratic vanishing
+on infinitely many distinct hyperplanes is zero. Finally the ratio
+descends to $K$ by comparing any nonzero entry.
+\end{proof}
+
+\subsection{Finite precision}
+
+Let $\pi$ be a uniformizer, $q$ the residue cardinality, and
+$R_j=\mathcal O_F/(\pi^j)$. The next statement gives an explicit
+finite measurement scheme. Even the answers at singular marks can
+be filled in arbitrarily.
+
+\begin{thm}[Finite reconstruction]\label{thm:digits}
+Assume $q\ge5$. For every $l\ge1$, among unimodular forms, the answers on a common grid
+of rational vector representatives modulo $\pi^{l+2}$ determine $g$ over
+$R_l$ up to a unit. Use all primitive vectors in odd dimension and
+all pairs independent modulo $\pi$ in even dimension.
+\end{thm}
+
+\begin{proof}
+In odd dimension the test is whether $a/g(v)$ is square for a fixed
+unit $a$. For every primitive residue vector modulo $\pi^j$, $1\le j\le l$,
+answers among its grid lifts vary exactly when $g(v)=0$ in $R_j$.
+Indeed any smaller valuation freezes the squareclass. Otherwise the
+gradient is primitive, so successive corrections in a single coordinate
+give any desired next two digits. Prescribe valuation $j$ or $j+1$,
+whichever is even, and leading units of opposite squareclasses. These
+two lifts are nonsingular regardless of later digits.
+
+The resulting zero sets determine the quadratic. Over the residue field,
+write the form as $xy+Q(z)$ with $Q\ne0$. For $q\ge5$ any quadratic
+vanishing on its nonzero zeros vanishes identically after substitution
+$(1,-Q(z),z)$, since the degree is at most four in each variable.
+Homogeneity and irreducibility give proportionality.
+If a second form satisfies $h=cg+\pi^jD$ modulo $\pi^{j+1}$ with
+$j<l$, lift every nonzero isotropic residue vector of $g$ to a zero
+modulo $\pi^{j+1}$. Equality of zero sets forces $D$ to vanish on
+the residue cone. Hence $D$ is proportional to $g$ modulo $\pi$,
+which improves $c$ by one digit.
+
+In even dimension take three vectors $u$ on distinct residue lines
+on which both forms are units. Such lines exist since at least
+$q^n-4q^{n-1}$ vectors avoid the zero set of the product, by the
+polynomial zero bound. Fix their grid representatives, taking the
+grid of pairs from a common grid of vectors. Varying the second
+vector covers every primitive class on the quotient. Apply the
+odd case to $g_u,h_u$, then invert on $\operatorname{Ann}(u)$.
+The three ratios agree modulo $\pi^l$ since each intersection
+contains a vector of unit inverse norm by the dimension argument
+over the residue field. The difference of the scaled inverse forms
+vanishes on the three hyperplanes modulo $\pi^l$. Reducing modulo
+$\pi$ forces the quadratic to have three distinct linear factors,
+hence to vanish identically. Divide by $\pi$ and repeat.
+\end{proof}
+
+\begin{prop}[The cost of additional digits]\label{prop:digits}
+Under the hypotheses of Theorem~\ref{thm:digits}, after the initial grid at $l=1$, each further digit of the projective
+form can be determined adaptively using at most
+$3q^3\bigl(\binom{n+1}{2}-1\bigr)$ additional answers.
+\end{prop}
+\begin{proof}
+In odd dimension put $D=\binom{n+1}{2}$. Evaluations on the nonzero
+isotropic residue vectors span the hyperplane in the dual of the
+space of quadratics annihilating the residue form, by the cone
+argument above. Fix $D-1$ evaluations forming a basis.
+Given a representative of the projective form modulo $\pi^j$, lift
+each of those vectors to a zero $v$ at that precision and choose
+a direction $y$ of unit derivative. Probe
+\[
+          v+\pi^j(s+\pi t+\pi^2 r)y,
+       \qquad s,t,r\text{ ranging over residue representatives}.
+\]
+Take rational lifts throughout. For precisely one $s$ the answers
+vary with $t,r$, since this is exactly the condition that
+$v+\pi^j s y$ be a zero modulo $\pi^{j+1}$. The proof of the
+variation test used only a single direction of unit derivative.
+Thus each evaluation supplies one linear equation on the unknown
+next digit of the form. Explicitly, for a fixed lift $G$ of the
+known form, write the true form up to a unit as
+$G+\pi^j D'$ modulo $\pi^{j+1}$. The required value of $D'(\bar v)$ is
+$-G(v+\pi^j s y)/\pi^j$ modulo $\pi$. These equations determine $D'$
+modulo the residue form, exactly the freedom of unit scaling.
+
+In even dimension the initial grid supplies three fixed unit lines
+as in the proof of Theorem~\ref{thm:digits}. Apply the same procedure
+on the three quotients. Their inverse restrictions determine the
+next digit uniquely up to a unit by the hyperplane argument.
+\end{proof}
+
+\subsection{Recovering a family of interactions}
+
+\begin{cor}\label{cor:pencil}
+Let $A,B:W\to\Sym^2 V^*$ be linear over $K$, with
+$\rk A\ge2$. Suppose $A$ has a unimodular slice at the chosen
+place and $B$ has a nonsingular slice. If all the marked widths agree
+for generic rational slices $w$ and common nonsingular marks, then
+$B=cA$ over $K$. Here generic means on a dense Zariski open set.
+\end{cor}
+\begin{proof}
+The rational $w$ for which $A(w)$ is unimodular are Zariski dense,
+even after imposing the open conditions. By Theorem~\ref{thm:marked},
+$A(w)\wedge B(w)=0$ there and hence identically. Pick $x,y$ with
+independent images under $A$. Testing $x+y$ equates their two
+ratios. Comparing each remaining nonzero image with an independent
+one gives the same ratio, and adding a kernel vector to $x$ and
+$y$ shows that $B$ kills $\ker A$.
+\end{proof}
+
+One may take $W$ to be a tensor product of any number of spaces.
+The probes then allow general linear combinations of contractions
+in those slots. The independent-image condition matters. If all
+slices lie on one line, varying the scalar functional along that
+line is invisible on common nonsingular slices.
+
+\subsection{Arbitrary tensors from a near-optimal number of bits}
+
+There is a stronger result if a known metric is allowed to carry the
+unknown coefficients. It removes symmetry, nonsingularity and the need
+to probe dense linear combinations of tensor entries. Its cost is the
+number of one-bit answers. It does not bound the search time or the
+precision of the marks.
+
+Let $T$ be an arbitrary $k$-linear form over $K$ with $k\ge2$. Flatten it
+between two nonempty groups of arguments to get a bilinear form
+$T:E\times D\to K$. Use the \emph{same} ambient quadratic form throughout
+the interrogation,
+\[
+       g_T(x,y,\xi,\eta,u,v)
+        =T(x,y)+\xi(x)+\eta(y)+uv
+\]
+on $E\oplus D\oplus E^*\oplus D^*\oplus K^2$. The coefficients outside
+the indicated block are fixed. A shear of $\xi$ by $T(\cdot,y)$ shows
+that $g_T$ is hyperbolic of dimension $2m$. Allow only planes spanned
+by a vector in the final hyperbolic plane and one in the other summands,
+with $x,y$ nonzero decomposable tensors in the latter. The oracle gives
+the low or high width on the perpendicular space, with an arbitrary bit
+on degenerate marks.
+
+\begin{thm}[Finite identification]\label{thm:identify}
+For any known finite list of $M\ge2$ distinct $k$-linear forms and a
+fixed finite place of odd residue cardinality $q$, one can identify
+the unknown member with at most
+\[
+             \left\lceil 64(1-1/q)^{-k}\log M\right\rceil
+\]
+adaptive width queries, where $\log$ is natural. This is within a constant
+factor of the information bound for fixed $k$, uniformly in precision,
+dimensions and list size.
+\end{thm}
+\begin{proof}
+Choose a vector of value $-b$ in the final plane and a second vector
+of value $T(x,y)-a$ by choosing $\xi(x)=-a$ and $\eta=0$. Since
+$\det g_T$ has class $(-1)^m$, \eqref{eq:markedtest} is precisely
+\[
+                      (T(x,y)-a)/b\in F^{\times2}.
+\]
+All four local squareclasses for $b$ have rational representatives.
+A separating test below counts only pairs for which both numerators
+are nonzero.
+
+Put $\delta=(1-1/q)^k$. On a current list of $N\ge2$ survivors choose
+each original argument uniformly from nonzero residue vectors and take
+fixed rational lifts. For any distinct pair divide their difference by
+a coefficient of least valuation. The reduced multilinear form is nonzero.
+A random first argument leaves it nonzero with probability at least
+$1-1/q$ since the exceptional set is a proper linear subspace. Iterate.
+Thus some product evaluation separates at least a fraction $\delta$
+of the ordered distinct pairs. If the largest scalar fiber has mass $p$
+under the uniform list distribution, at most $2(1-p)N^2$ ordered pairs
+are separated. Therefore $p\le1-\delta/4$.
+
+Among local balls containing more than $1-\delta/4$ of the mass take one
+of smallest radius, say $a_0+\pi^j\mathcal O_F$. Such a ball exists by
+finiteness and the fiber bound. Each of its $q$ children has mass at most
+$1-\delta/4$. For two independent draws, the first lies in the ball
+and the second outside the first's child with probability at least
+$(1-\delta/4)\delta/4$. Take $a=a_0+\pi^j c$ for a uniform residue
+representative $c$, choosing a rational center and uniformizer.
+
+If the second value is outside the ball, its difference from $a$ has
+fixed squareclass. The first difference has valuation $j$ and either
+specified unit class with probability $(q-1)/(2q)$ each. If the values
+are in different children with residues $r,s$, the ratio
+$(r-c)/(s-c)$ runs once over the nonzero elements other than one as
+$c$ avoids $r,s$. Thus in either case the two differences are nonzero
+of distinct classes with probability at least $(q-1)/(2q)\ge1/3$.
+Choosing the class of $b$ uniformly then separates them with probability
+$1/2$. Some test separates at least $\delta/32$ of all ordered pairs,
+since $(1-\delta/4)/24\ge1/32$.
+
+If the fractions giving forced low and forced high answers are $u,v$,
+then $2uv\ge\delta/32$, so either answer discards at least $\delta/64$.
+Iterating reduces the list to one after the claimed number of queries,
+since $1-x<\exp(-x)$ for $x>0$. The bound counts only forced
+disagreements, so arbitrary singular replies cannot defeat it.
+\end{proof}
+
+For example, take all distinct tensors formed by summing $r$ products
+of $k$ vectors with entries in a known finite alphabet of size $h$ and
+dimensions $n_1,\dots,n_k$. The query count is at most
+$\lceil64(1-1/q)^{-k}r(\sum_i n_i)\log h\rceil$ for a nontrivial list.
+It counts the description length of the factors even when the array
+has $\prod_i n_i$ entries. This conclusion assumes access to the marked
+widths of the displayed family of forms. Computing those widths from an
+unknown array would itself require an observation model.
+
+\section{The cost of a system of orientations}\label{sec:code}
+
+An elementary abelian extension can encode a hard optimization problem.
+Take named spaces $V_i=\C^{n_i}$ with $n_i\ge3$, acted on separately by
+$K=\prod_{i=1}^s O(n_i)$ in their standard orthogonal bases. We use
+typed legs, equivalently the named summands of $\bigoplus_i V_i$.
+Identify dual legs by the metrics. For a binary linear code
+$C\le\mathbb F_2^s$ put
+\[
+ \chi_D(g)=\prod_{i\in D}\det g_i,\quad
+ H_C=\bigcap_{D\in C}\ker\chi_D,\qquad
+ b(n)=\binom{n}{\lfloor n/2\rfloor},\quad b_D=\prod_{i\in D} b(n_i).
+\]
+We identify a word $D$ with its support. The price of a tensor is
+the largest rank of any flattening into two groups of legs. Price a
+packet by its most expensive component. We seek to generate
+$\T(H_C)$ exactly over $\T(K)$, with no bound on arity.
+
+\begin{thm}[Exact price of all cuts]\label{thm:code}
+For $C\ne0$ the minimum peak price is
+\[
+                    \min_{\mathcal B\text{ a basis of }C}
+                              \ \max_{D\in\mathcal B} b_D .
+\]
+In fact every $\prod_i\SO(n_i)$-fixed tensor containing a nonzero $\chi_D$ component costs
+at least $b_D$, even if all other characters are allowed to occur.
+\end{thm}
+
+The issue is cancellation. A determinant and an invariant metric tensor
+can cancel half of a middle flattening. We will average over ways of
+splitting the legs. Keeping the unused indices as matrices in this
+argument is what makes the bound multiply.
+
+\begin{lem}[A balanced split with matrix coefficients]\label{lem:split}
+Let a tensor on $n\ge3$ legs of dimension $n$ have rectangular matrix
+coefficients. Suppose it is invariant under simultaneous signed permutation
+matrices of determinant one on those legs. Let $A$ be the coefficient
+of $(1,\dots,n)$. Split the legs uniformly into $\lfloor n/2\rfloor$
+row legs and the remaining column legs, keeping the matrix row and column
+indices on their respective sides. The mean flattening rank is at least
+$b(n)\rk A$.
+\end{lem}
+\begin{proof}
+Changing two coordinate signs shows that a nonzero entry has multiplicities
+either all odd or all even. The former entries are permutations of
+$(1,\dots,n)$ with coefficient the permutation sign times $A$.
+The latter depend only on the equality pattern of labels. Indeed a
+coordinate permutation of negative determinant is corrected by one sign.
+Keep only rows and columns with distinct labels on each side. Their
+label sets must be complementary or equal. For odd $n$ only complements
+are possible, giving $b(n)$ disjoint blocks each containing $\pm A$.
+
+Let $n=2m$. Each complementary pair of $m$-sets $S,S^c$ now gives one
+block, involving both label sets on both sides. Choose four distinguished
+positions and pair the remaining positions, placing one member of each
+pair on each side. Complete the split in three ways by dividing the four
+positions into two pairs, one on each side, ignoring their order of sides
+for the moment. Let $X_1,X_2,X_3$ be the even coefficients obtained by
+the three matchings on the four positions together with the fixed pairs,
+using a different label for every pair.
+
+For each split exactly two matchings $j,k$ cross it. On each of $S,S^c$
+choose two row orders differing by a swap of the distinguished row
+positions. Do the same for columns, ordering labels so matching $j$
+aligns the first row and first column orders. The diagonal subblocks are
+$\left(\begin{smallmatrix}X_j&X_k\\X_k&X_j\end{smallmatrix}\right)$.
+The off-diagonal ones are
+$\pm\left(\begin{smallmatrix}A&-A\\-A&A\end{smallmatrix}\right)$,
+with relative sign $(-1)^m$ because exchanging the two label lists
+requires $m$ transpositions. Taking sums and differences of orders, then
+diagonalizing the two-by-two scalar matrix on the difference spaces,
+gives for this submatrix the rank
+\[
+  2\rk(X_j+X_k)+\rk(X_j-X_k+\lambda A)+\rk(X_j-X_k-\lambda A),
+                  \qquad \lambda^2=4(-1)^m .
+\]
+For any $Y$ the last two terms with $Y$ in place of $X_j-X_k$ sum to
+at least $2\rk A-\rk Y$. Restrict to an invertible minor of $A$ of
+maximal size and normalize it to the identity. The two kernels are
+eigenspaces of the resulting $Y$ for distinct nonzero eigenvalues, so
+their direct sum lies in its image. Now for the third matching $l$,
+\[
+       \rk(X_j-X_k)\le\rk(X_j+X_l)+\rk(X_k+X_l).
+\]
+On summing over the three splits the positive terms cover these losses.
+Thus each complementary pair contributes at least $2\rk A$ on average.
+There are $b(n)/2$ pairs. Randomly permuting the positions in this
+experiment gives the uniform balanced split, with $A$ changed at most
+by sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:code}]
+Every $H_C$-fixed tensor decomposes into characters $\chi_D$ with $D\in C$
+since $K/H_C$ is dual to $C$. Each nonzero basis coefficient of a
+$\chi_D$ component uses every label of type $i$ an odd number of times
+for $i\in D$, and an even number otherwise, by individual sign changes.
+Thus components have disjoint supports.
+
+Fix such a coefficient. Freeze the indices outside $D$ at its entries.
+Within each active type bundle together the positions of each label in
+the chosen word. On a bundle of size $a$ send $e_j^{\otimes a}$ to $e_j$
+for each $j$ and all other basis words to zero. Since $a$ is odd this
+map respects signed permutations. The resulting tensor has $n_i$ legs
+of each active type, with a nonzero coefficient on the ordered lists
+$(1,\ldots,n_i)$ simultaneously. Every cut of it comes from an original
+cut followed by local maps. Split the types independently and uniformly
+as in Lemma~\ref{lem:split}. Conditional on the other splits, the lemma
+removes one type at the price of a factor $b(n_i)$ in the mean rank.
+Iteration leaves the chosen nonzero scalar, proving the lower bound.
+
+The occurring characters must span $C$, or their common kernel exceeds
+$H_C$. Conversely for each word of a basis adjoin the tensor product of
+the corresponding volume forms. Its stabilizer is $\ker\chi_D$ and its
+peak price is $b_D$, since the flattening of a volume form across $k$
+legs has one rank-one block per $k$-subset of labels. This proves equality.
+\end{proof}
+
+\begin{cor}[Complexity of exact generation]\label{cor:codehard}
+Given a parity-check matrix and a binary integer bound, deciding whether
+the price is at most the bound is NP-complete even for $n_i=3$ throughout.
+\end{cor}
+\begin{proof}
+A basis certifies the bound. Reduce binary syndrome decoding \cite{BMvT},
+which asks whether $Mx=y$ has a solution of weight at most $k$, with $M$
+having $N$ columns and $0\le k\le N$. If $y$ is outside the image use the
+repetition code of length $N+k+1$. Otherwise use the code
+\[
+             \{(x,t\one_N):Mx=ty,\ t\in\mathbb F_2\}.
+\]
+Its zero-tail subspace is generated at weight at most $N$. A basis of
+weight at most $N+k$ per word exists precisely when one admissible word
+has $t=1$. The price threshold is $3^{N+k}$. Repeating each coordinate
+$L$ times gives a gap of at least $3^L$ between the new threshold and
+every negative instance, at linear cost in code length.
+\end{proof}
+
+\subsection{The exact saving from auxiliary information}
+
+The same argument over the base $\T(H_{C_0})$ for $C_0\le C$ replaces
+a basis by lifts of a basis of $C/C_0$. For $n_i=3$ and
+$C=C_0+\langle y\rangle$ with $y\notin C_0$ the answer is
+$3^{\operatorname{dist}(y,C_0)}$, with Hamming distance. Thus even
+a single quadratic adjunction has the decoding obstruction at
+unrestricted arity in a representation of dimension $3s$.
+
+For a different optimization take $s$ equal dimensions $n\ge3$ and
+request only the product of all orientation signs. Permit finite choices
+with terminal index at most $2^{1+t}$ over $K$, so at most $t$ extra
+independent signs can be learned. The exact optimum peak all-cut rank is
+\[
+                         b(n)^{\lceil s/(t+1)\rceil}.
+\]
+Indeed every finite-index closed subgroup contains $K^\circ$. The terminal
+group is therefore some $H_{C'}$ with $\dim C'\le t+1$, where $C'$ contains
+the all-ones word. The tensors adjoined on any successful branch generate
+this terminal system, by reconstruction. A basis of $C'$ must cover all
+$s$ coordinates, giving the lower bound by Theorem~\ref{thm:code}.
+Partition the coordinates into at most $t+1$ nearly equal blocks and
+adjoin the product of the volumes on each block. These are actual
+quadratic radicals. The combined answers give the requested product.
+
+\section{Several orientations on one tensor leg}\label{sec:sync}
+
+The group of an extension can have two elements while the search for
+its cheapest generator encodes an arbitrary instance of binary decoding.
+The distinction that makes this possible is which objects count as
+single inputs. We must keep that choice fixed during the comparison.
+
+Let $n\ge4$ be even. Take $G=O(n)^d$ acting on the \emph{single} space
+$V=(\C^n)^{\otimes d}$. The $d$ coordinates of a leg always cross a cut
+together. The metric identifies dual legs with ordinary ones.
+Write $\delta(g)\in\mathbb F_2^d$ for the determinant signs, with $1$
+denoting a negative sign. For a binary linear code $C\le\mathbb F_2^d$ put
+\[
+ H_C=\delta^{-1}(C^\perp),\qquad
+ \chi_a(g)=(-1)^{a\cdot\delta(g)}.
+\]
+The action kernel consists of scalar signs with product one, and has
+trivial $\delta$. We may thus take images throughout. The $H_C$-fixed
+space is the direct sum of the $\chi_a$-spaces for $a\in C$. A tensor
+\emph{exposes} $a$ if its component there is nonzero. Over $\T(H_{C_0})$,
+where $C_0\le C$, a family in $\T(H_C)$ generates the full target exactly
+when its exposed words together with $C_0$ span $C$. This follows by
+intersecting the character kernels. Every $a\in C$ occurs already at
+arity $n$, by taking volumes on its support and metric pairings elsewhere.
+
+\subsection{An exact walk formula}
+
+Fix a nonzero $a\in C$ and an ordered list of $L$ legs. Consider walks
+$w(0)=0,\ w(L)=na$ in $\{0,\ldots,n\}^d$ with every coordinate changing
+by $+1$ or $-1$ at every step. The endpoint uses integer representatives.
+For a vertex $w$ define
+\[
+ S(w)=\{i:w_i=n/2\},\qquad
+ C_S=\{c\in C:\operatorname{supp}c\subseteq S\},\qquad
+ b(w)=2^{-\dim C_{S(w)}}\prod_{i=1}^d\binom n{w_i}.
+\]
+\begin{thm}[Simultaneous cuts]\label{thm:sync}
+Every $H_C$-fixed tensor exposing $a$ admits one such walk along which
+its prefix ranks are at least $b(w(t))$ simultaneously. Its line price
+in bits is at least $\sum_{t=1}^{L-1}\ell_t\log_2 b(w(t))$ for every
+choice of positive gaps $\ell_t$, on the same walk. Conversely each
+walk gives a tensor exposing $a$ with the indicated ranks and price as
+upper bounds. Thus the two separate optima are
+\[
+ \min_w\max_{0<t<L} b(w(t)),\qquad
+ \min_w\sum_{t=1}^{L-1}\ell_t\log_2 b(w(t)).
+\]
+An empty minimum is infinite. With either budget the accessible
+intermediate system is given by adjoining to $C_0$ the span of the
+reachable words in $C$.
+\end{thm}
+\begin{proof}
+In the standard basis a word on $L$ legs has, at any prefix, a tuple
+of $d$ subsets of $\{1,\ldots,n\}$. Each subset records the symbols
+occurring oddly in that coordinate. Their sizes evolve by unit steps.
+For the full group of diagonal signs these subsets specify the character
+of the basis vector. Select a nonzero coefficient of the $\chi_a$
+component. Its final subsets must be full for $a_i=1$ and empty otherwise.
+The other components have disjoint supports, so this coefficient survives
+in the original tensor.
+
+Let $J$ be the signed permutation subgroup of $H_C$, and $D$ its normal
+subgroup of diagonal signs. Two subset tuples give the same character
+on $D$ precisely when one is obtained from the other by complementing
+coordinates in the support of a codeword of $C$. This is the annihilator
+of $\delta^{-1}(C^\perp)$ inside the full diagonal sign group.
+The permutation parts of $J$ run through all $d$ independent permutations,
+since signs correct their determinants. The orbit of a $D$-character
+represented at sizes $w$ has cardinality $b(w)$. Indeed every tuple at
+these sizes occurs, and the equivalence classes within these sizes are
+the free orbits of $C_{S(w)}$. Any $J$-module containing that character
+has dimension at least $b(w)$, since the whole orbit occurs.
+
+Expand the tensor in the invariant path basis for $J$. At least one
+active path contributes to the selected coefficient. At each cut its
+prefix representation contains the $D$-character of that prefix, by
+equivariance of the prefix embedding and the nonzero coefficient.
+The active path bounds in Proposition~\ref{prop:paths} and Theorem~\ref{thm:line} now apply to $J$. In
+particular the argument uses a common path for all the cuts.
+
+Conversely run the exterior spaces
+$E_t=\bigotimes_i\bigwedge^{w_i(t)}\C^n$ along a walk. At each step use
+exterior multiplication for an increase and metric interior multiplication
+for a decrease. The endpoints are lines, the last transforming by
+$\chi_a$. The resulting multilinear form is nonzero. In each coordinate
+choose a new basis symbol for each insertion and a currently present
+one for each deletion, obtaining a final coefficient $\pm1$.
+
+At bond $t$, normalize the middle-degree Hodge operators on the coordinates
+of $S(w(t))$ by phases to be involutions. They commute. Their products
+indexed by $c\in C_{S(w(t))}$ commute with $H_C$, since conjugation
+introduces $\chi_c$. Each nonidentity product has trace zero, as it
+complements a nonempty collection of subset labels. Thus the simultaneous
+character projections for this elementary abelian group all have rank
+$b(w(t))$. Insert their sum, the identity, on every bond and expand.
+All terms are $H_C$-invariant and at least one retains a nonzero
+$\chi_a$ component. Its bonds have the asserted dimensions, giving the
+rank bounds and the line upper bound by preparing the corresponding
+wires. The claim about intermediate systems follows from the character
+criterion.
+\end{proof}
+
+\subsection{The entire price curve of a quadratic extension}
+
+Take $n=8$, $y\notin C_0$, $C=C_0+\langle y\rangle$ and put
+$s=\min_{a\in y+C_0}|\operatorname{supp}a|$. The relative group has order
+two. Write $W_L$ for the least peak prefix rank of a direct generator at
+arity $L$. It suffices to expose any one word of the coset.
+\begin{thm}[Exact tradeoff]\label{thm:trade}
+The minimum arity is eight, and
+\[
+                 W_8=\max\{8^d7^s,\ 70^s/2\}.
+\]
+At arity eight the same generator minimizes every positive line price.
+With gaps $\ell_t$ the minimum in bits is
+\[
+ 3d\sum_{t\ {\rm odd}}\ell_t+
+ s\left((\ell_3+\ell_5)\log_2 7+
+         (\ell_2+\ell_6)\log_2 28+\ell_4\log_2 70\right)-\ell_4 .
+\]
+For every even $L\ge8$, the minimum line price with unit gaps is
+\[
+             3dL/2+s\log_2(7^2\,28^2\,70)-1 .
+\]
+Put $B_L=\lfloor(L-4)/4\rfloor$, $q=\lceil s/B_L\rceil$ and
+$P_L=8^d7^q$. Then $W_L=\max\{P_L,E_L\}$, where
+\[
+ E_{10}=\min\{70^s/2,70^{\lceil s/2\rceil}28^{\lfloor s/2\rfloor}\},
+ \qquad E_{12}=28^s,\qquad E_L=1\quad(L\ge14).
+\]
+Here $L$ is even and at least ten. Odd arities are impossible.
+The unrestricted minimum $7\cdot8^d$ first occurs at $L=4s+4$,
+except when $s=d=2$, where it first occurs at fourteen.
+\end{thm}
+\begin{proof}
+In eight steps every coordinate of the exposed support $A$ must
+increase throughout. Put $u=|A|\ge s$. At time three each active
+coordinate contributes $56$, and every other one at least $8$.
+Time five gives the same bound. At times one and seven every
+coordinate contributes $8$, and at times two and six the active
+coordinates contribute $28$ each.
+At time four each active coordinate contributes $70$. Extra middle
+coordinates each multiply the numerator by $70$ while increasing
+the shortened dimension by at most one each. Moreover
+$\dim C_A\le u-s+1$. Indeed $C_A\cap C_0$ has codimension one in $C_A$,
+and by adding its words we can clear its pivot positions in the given
+coset word. Consequently the central bound is at least
+$70^u/2^{u-s+1}\ge70^s/2$. For a closest word take adjacent metric
+pairings on the inactive coordinates, walking alternately between zero
+and one. All bounds are attained together by the walk theorem,
+since $\dim C_A=1$ in this case.
+
+For arbitrary even $L$, charge a baseline $8$ per coordinate per odd
+time, accounting for $3dL/2$ bits. Each active coordinate must visit
+every weight from one through seven. Beyond the baseline these visits
+supply factors $7^2\,28^2\,70$ per active coordinate before central
+discounts. Mark one visit to four in each active coordinate. The
+subcodes shortened to the sets marked at different times have disjoint
+supports, so their dimensions sum to at most $\dim C_A$. Each unmarked
+visit to four, including visits outside $A$, increases the sum of
+discount dimensions by at most one and itself supplies a factor $70$.
+Thus the lower bound follows again from $\dim C_A\le u-s+1$.
+Append adjacent pairings to the eight-leg construction for equality.
+
+For the peak rank, each active coordinate first reaches five via
+$3,4,5$. The two odd times in this passage form an edge of the chain
+of slots $3,5,\ldots,L-3$. Choosing every second slot starting with
+the second covers all edges, with $B_L$ chosen slots. Some chosen
+time therefore sees at least $\lceil s/B_L\rceil$ coordinates of
+weight three or five. All other weights are odd. This proves the
+lower bound with no central discount.
+
+For $s=1$ extend the eight-leg optimum by adjacent pairs. This
+leaves the width unchanged, since each appended pair costs $8^d$.
+Suppose $s\ge2$. A batch of active coordinates starts at an odd
+leg $r$ and runs a volume on legs $r$ through $r+7$. All unused
+positions in each coordinate are paired consecutively on each side.
+On odd cuts a batch pays the extra factor $7$ per coordinate only
+at $r+2,r+4$. On even cuts its nontrivial factors are $28,70,28$
+at $r+1,r+3,r+5$.
+
+For $L=10$, every active coordinate is at four at time four or six,
+and between two and six at both times. One of the two cuts therefore
+costs at least
+\[
+  70^{\lceil u/2\rceil}28^{\lfloor u/2\rfloor}/2^{u-s+1}
+\]
+by the same shortened dimension bound as before. If $u>s$ this is
+at least $E_{10}$. If $u=s$, no proper subset of $A$ supports a
+nonzero codeword. Thus either all are central at one cut costing
+at least $70^s/2$, or the displayed bound holds without its
+denominator. To attain the two alternatives append a pairing to
+the eight-leg optimum or start two nearly equal batches at $1,3$.
+
+For $L=12$ every active coordinate is between two and six at time
+six, costing at least $28$ even after central discounts, as
+$70/2>28$. Two nearly equal batches starting at $1,5$ attain $P_L$
+on odd cuts and cost at most $\max\{28^s,70^q\}$ on even ones.
+Here and below $70^q\le P_L$, since $q\le\lceil s/2\rceil\le 2s/3$
+and $10^{2/3}<8$.
+
+For $L\ge14$ with $B_L=2$ use starts $1,7$ to avoid any even
+overlap. For $B_L\ge3$ take $B_L$ batches starting at $1,5,9,\ldots$,
+which fit since $4B_L+4\le L$. Put $q$ coordinates in each end
+batch and distribute the rest with sizes at most $q$, possible since
+$2q\le s\le B_Lq$. Odd peaks never coincide. At an even overlap
+only two adjacent batches contribute, each with factor $28$ per
+coordinate. They miss at least one end batch. Consequently the
+cost there is at most
+\[
+                 28^{\min(2q,s-q)}\le8^s7^q\le P_L .
+\]
+For the first inequality the ratio of the left side to the middle
+is largest at $s=3q$, where $28^2<8^3\cdot7$. This proves the formula.
+\end{proof}
+
+\begin{cor}[Succinct complexity]\label{cor:decode}
+For input a generator matrix of $C_0$, a vector $y\notin C_0$ and
+a binary integer threshold, deciding whether $W_8$ is at most the
+threshold is NP-complete. So is the corresponding decision for two
+raised to the optimal line price at arity eight with unit gaps.
+\end{cor}
+\begin{proof}
+Binary coset weight is NP-complete \cite{BMvT}. In the syndrome
+formulation solve the linear system once to obtain $y$ and use its
+kernel for $C_0$. Inconsistent systems and zero syndromes are decided
+directly. The two thresholds
+\[
+  \max\{8^d7^s,70^s/2\},\qquad
+  8^{4d}(7^2\,28^2\,70)^s/2
+\]
+are strictly increasing in $s$ and have polynomial bit length. Evaluating
+either expression at the tested distance gives the reduction. Conversely
+a coset word certifies either upper bound by substituting its weight.
+\end{proof}
+
+This complexity statement uses the compact description by the code.
+The dimension of the single input is $8^d$. The comparison with
+longer constructions is within precisely that same representation.
+Allowing longer generators can reduce peak rank by an exponential
+factor while increasing the optimal unit-gap price by $3d/2$ bits per
+added leg. In particular deciding the minimum unit-gap price over
+\emph{all} arities has the same hardness in this family.
+
+There is a further distinction between exact generation and permission
+to overshoot. Allow any finite choices, requiring only eventual recovery
+of the requested tensors. The optimal peak width at arity eight then
+drops to $7\cdot8^d$ for every nonzero coset. Indeed the first new
+choice is fixed by the connected component $\SO(8)^d$ of the initial
+group. Apply the third-cut bound with the full code $\mathbb F_2^d$
+to any nontrivial character it exposes. Conversely one can choose
+single-coordinate orientations separately with spectator pairings.
+Use the eight-leg construction with support one, including the central
+projection when needed. Each choice has at most two conjugates.
+
+\begin{cor}[Arity, auxiliary information and price]\label{cor:triple}
+For $C_0\subsetneq C$ replace $s$ in Theorem~\ref{thm:trade} by the
+least $h$ such that words in $C$ of weight at most $h$, together with
+$C_0$, span $C$. This gives the exact price of a generating family
+at each stated arity. For a quadratic target with at most $t$ extra
+independent signs in a finite-choice tower, the same formulas hold
+with $s$ replaced by $\lceil s/(t+1)\rceil$.
+\end{cor}
+\begin{proof}
+Choose a hyperplane in $C$ containing $C_0$ and every word lighter than
+$h$. Its complementary coset in $C$ has minimum weight $h$ and must be
+exposed. Conversely choose generating words of weight at most $h$ and
+apply the quadratic construction separately over $C_0$. Each resulting
+cost is bounded by the formula at $h$, by monotonicity.
+
+With extra signs, the terminal code modulo $C_0$ has dimension at most
+$t+1$, since the identity component persists. Its basis lifts of weight
+at most $h$ must sum on some subset to a word in the requested coset.
+Thus $s\le(t+1)h$. Splitting a closest word into at most $t+1$ equal
+or nearly equal pieces attains the bound. Each piece is obtainable by
+a binary choice, since its generator lies in a quadratic system over
+the original base. The zero coset requires no choice.
+\end{proof}
+
+The accompanying script \texttt{check\_prices.py} compares the walk
+recurrence with the two closed formulas for all codimension-one intervals
+of binary codes in dimensions one through four and even lengths eight
+through twenty-two. The 2,256 comparisons use exact integers. They check
+the optimization of the recurrence only.
+
+\subsection{Arithmetic of simultaneous cuts}\label{sec:syncarith}
+
+Two middle Hodge operators can jointly give a saving over the ground
+field even when neither can do so alone. The precise correction involves
+the relations among the discriminants on the coordinates at the middle
+\emph{at that cut}.
+
+\begin{thm}[Descent of the walk formula]\label{thm:syncarith}
+Let $F\subset\C$ be a number field. Replace the $d$ orthogonal spaces
+by nonsingular symmetric forms $g_i$ of the same even dimension $n=2m$
+over $F$. Set $\Delta_i=(-1)^m\det g_i$ and
+\[
+ C^{\rm sp}=\left\{c\in C:\prod_i\Delta_i^{c_i}\in F^{\times2}\right\}.
+\]
+For generators defined over $F$, measuring the line price after
+extension to $\C$, Theorem~\ref{thm:sync} holds with $b(w)$ replaced by
+\[
+              b_F(w)=2^{-\dim (C^{\rm sp})_{S(w)}}
+                         \prod_i\binom n{w_i}.
+\]
+The endpoint words still belong to $C$.
+\end{thm}
+\begin{proof}
+Character projectors are defined over $F$, using rational reflections.
+A nonzero character vector gives every vector of that character by
+equivariant linear maps, by complete reducibility as in
+Theorem~\ref{thm:descent}. Tensor products add characters. For the
+upper bound use exterior multiplication and metric contraction over $F$.
+The middle Hodge operators before normalization are rational with
+squares of classes $\Delta_i$. Their products for $c\in(C^{\rm sp})_S$
+can be normalized over $F$. Choose individual square roots in a
+splitting field and multiply the resulting involutions, so the group
+law is preserved. Each such product is rational. The same joint
+projections now have rank $b_F(w)$.
+
+For necessity diagonalize over $F$ and orthonormalize over $\C$.
+In these bases each $\sigma\in\operatorname{Aut}(\C/F)$ acts on each
+leg by coefficient substitution followed by diagonal signs from the
+square roots of the diagonal entries. It normalizes $J$ and fixes
+the $D$-character labels. Consider a subquotient of a prefix stable
+under $J$ and these semilinear actions. In the block of a character
+represented by subsets $I_i$ of sizes $w_i$, fix for each $i\in S(w)$
+a rotation $R_i$ pairing $I_i$ with its complement by quarter turns.
+It acts in coordinate $i$ on every prefix leg. Its square is $(-1)^m$
+since the prefix length has parity $m$. Thus the products of
+$\mathrm i^{-m}R_i$ indexed by $c\in C_{S(w)}$ are commuting involutions
+preserving the block. Here $\mathrm i^2=-1$.
+
+Conjugation by $\sigma$ multiplies such a product on this block by
+$\prod_i(\sigma\sqrt{\Delta_i}/\sqrt{\Delta_i})^{c_i}$.
+Indeed the diagonal signs on a subset and its complement differ by
+their total product, and the phase supplies the sign for $(-1)^m$.
+Every representative of the block has the same ratio, so the identity
+passes to subquotients. By Kummer theory the joint eigenspaces are
+permuted in orbits of size $2^{\dim C_S-\dim(C^{\rm sp})_S}$.
+Multiplying by the $b(w)$ distinct blocks proves the dimension bound
+$b_F(w)$ whenever the character occurs.
+
+Apply this first to the prefix supports for the rank bound. For the
+line bound repeat the proof of Theorem~\ref{thm:line}, using at every
+gap the projection onto the $J$-orbit of the selected prefix character
+in place of the isotype projection and $d_j=b_F(w)$ at that gap.
+The projections are diagonal and retain the selected coefficient.
+The chain supports and matrix spaces are stable under both actions
+because the tensor descends. Uniqueness makes the largest minimizing
+tuple stable under both, as are the subsequent images and intersections.
+Thus a quotient $Y_j/X_j$ of dimension less than $d_j$ has none of
+the selected orbit by the bound just proved. The same contradiction
+and wire extraction give the asserted price.
+\end{proof}
+
+For example, query $C=\langle a\rangle$ for each nonzero mask $a$ in
+dimension eight per coordinate, $C_0=0$, with eight legs at unit gaps.
+The active coordinates must advance every step and spectators can use
+adjacent pairs. The minimum is
+\[
+ 12d+|\operatorname{supp}a|\log_2(7^2\,28^2\,70)
+ -\left[\prod_i\Delta_i^{a_i}\in F^{\times 2}\right].
+\]
+These prices recover the labelled squareclass relations directly over
+the ground field.
+
+\section{Approximation at unrelated places}\label{sec:adelic}
+
+Would the price disappear if one were allowed different auxiliaries at
+every prime and a small error at infinity? We give a uniform result for
+the codes of Section~\ref{sec:sync}. We adapt the minor method of
+OpenAI \cite[Theorem 2.1]{Arithmetic}. The key change is that the
+decisive cut may depend on the particular nonzero entry, and even the
+amount of information to be protected can be a small part of the tensor.
+
+Fix a quadratic interval $C_0\subset C$ as there, and a feasible order
+$L$. Write $w_*$ for its optimal chain width from the walk formula.
+Let $T$ be a target tensor of that order and $T_{\rm new}$ the sum of
+its components in $C\setminus C_0$. We use the standard signed basis.
+For this section invariance under the corresponding signed permutations
+in $H_C$ suffices. The new component means the entries with parity in
+$C\setminus C_0$.
+
+\begin{lem}[Disjoint minors at moving cuts]\label{lem:blocks}
+There is a family of square submatrices, taken from possibly different
+prefix flattenings, with disjoint sets of original tensor entries.
+Each has size $r\ge w_*$ and is a scalar times a diagonal matrix of signs.
+Their diagonal positions partition all positions of new parity.
+\end{lem}
+\begin{proof}
+Use $J,D$ from Theorem~\ref{thm:sync}. For each word of new parity stop
+at the first proper prefix whose $D$-character has orbit size at least
+$w_*$. This exists by the walk minimum. For each orbit choose a reference
+character $\alpha_0$ and signed permutations $g_\alpha\in J$ transporting
+it to each $\alpha$ of the orbit, taking the identity at $\alpha_0$.
+
+For every stopped word $uv$ with prefix character $\alpha_0$, take rows
+$g_\alpha u$ and columns $g_\beta v$, ignoring the scalar signs on
+basis vectors. The characters of these pieces are $\alpha$ and
+$\beta^{-1}$. Distinct characters force a zero off the diagonal, and
+invariance gives the claimed signs on it. Simultaneous relabelling preserves
+the final parity and the stopping time, so every new word appears on a
+diagonal. For disjointness, even a cross entry recovers the stopping
+time from its row, since every earlier test and the test there are
+preserved by its single row relabelling. The prefix and suffix characters
+then recover the two permutations and hence the original word.
+\end{proof}
+
+For a number field $F$ of degree $d_F$, let $\|A\|_{\rm av}^2$ be the
+mean over all embeddings into $\C$ of $\|\sigma A\|_F^2$, using the
+Frobenius norm and counting conjugates separately. For scalars use the
+same convention. Let $B$ be an $F$-tensor integral outside a finite set
+$P$ of finite places. For each $\mathfrak p\in P$ suppose, independently,
+\[
+ B=Z_{\mathfrak p}+G_{\mathfrak p}\quad\text{over }F_{\mathfrak p},
+ \quad v_{\mathfrak p}(Z_{\mathfrak p})\ge-b_{\mathfrak p},
+ \quad v_{\mathfrak p}(G_{\mathfrak p})\ge q_{\mathfrak p}
+\]
+entrywise, with integral nonnegative allowances, valuations normalized
+by a uniformizer, and $R_{\mathfrak p}$ the chain width of $Z_{\mathfrak p}$
+in the common order. Put
+$\lambda_{\mathfrak p}=\log_2 N\mathfrak p/d_F$ and
+$Q=\sum_{\mathfrak p\in P}\lambda_{\mathfrak p}q_{\mathfrak p}$.
+\begin{thm}[Simultaneous local approximation]\label{thm:adelic}
+Suppose $T$ is defined over $F$, $T_{\rm new}\ne0$, each new entry has
+averaged norm at most $M\ge1$, and
+$\|B-T\|_{\rm av}\le\epsilon\|T_{\rm new}\|_{\rm av}$, $0\le\epsilon<1$.
+Then
+\begin{align*}
+ \sum_{\mathfrak p\in P}\lambda_{\mathfrak p}
+ (q_{\mathfrak p}+b_{\mathfrak p})R_{\mathfrak p}
+ &\ge (1-\epsilon^2)w_*
+ \left[ Q-\log_2 M-
+    \log_2\left(1+\frac{\epsilon}{\sqrt{1-\epsilon^2}}\right)\right]_+ .
+\end{align*}
+Here $[x]_+=\max(x,0)$. Neither the archimedean approximant nor the
+local tensors need respect the symmetry.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{lem:blocks} a block of size $r$ with nonzero diagonal
+amplitude $a$ has error $E$ of averaged norm at most
+$\epsilon\sqrt r\,\|a\|_{\rm av}$. At some embedding the same relative
+bound holds. Therefore the rank $j$ of the corresponding block of $B$
+is at least $(1-\epsilon^2)r$ by its distance from a scaled isometry.
+Take a nonzero $j$-minor $D'$ there. Expanding by rows at $\mathfrak p$,
+more than $R_{\mathfrak p}$ rows from $Z_{\mathfrak p}$ give zero. Thus
+\[
+ v_{\mathfrak p}(D')\ge j q_{\mathfrak p}
+                  -(q_{\mathfrak p}+b_{\mathfrak p})R_{\mathfrak p}.
+\]
+At every embedding the geometric mean bound for singular values gives
+$|\sigma D'|^{1/j}\le|\sigma a|+\|\sigma E\|_F/\sqrt j$.
+The geometric mean over embeddings is bounded by the root mean square,
+at most $M(1+\epsilon/\sqrt{1-\epsilon^2})$. Apply the product formula
+using integrality elsewhere, rearrange and use $j\ge(1-\epsilon^2)w_*$
+when the bracket is positive.
+\end{proof}
+
+The common global $B$ is essential to this proof. Without a compatibility
+condition one could choose an arbitrary real answer and zero at every
+finite place. The theorem permits independent local decompositions of
+the same global data. For bounded $M$, negligible weighted denominator
+allowance and increasing precision, their weighted mean rank must approach
+at least $(1-\epsilon^2)w_*$ in the limit inferior for fixed target.
+
+\section{Reading the Brauer group in the cost of a tensor}\label{sec:brauer}
+
+Determinants over a nonsplit algebra separate two questions. How small
+can we make the ranks at the cuts of a prescribed tree? How small can
+we make them if the cuts will be chosen \emph{after} we exhibit the
+generator? The first answer involves a different division algebra at
+each edge. The second can force the full original index even at cuts
+where the first answer detects a split algebra.
+
+We use the algebraic convention of Section~\ref{sec:orientation} over a
+field $F$ of characteristic zero. Take central simple $F$-algebras
+$A_1,\ldots,A_t$ of degrees $n_i\ge2$, with Brauer classes
+$\alpha_i=[A_i]$. The index $\operatorname{ind}(\alpha)$ is the degree
+of the division algebra representing $\alpha$. The index of zero is one.
+Recall that $n_i\alpha_i=0$. Write
+\[
+ K=\prod_i\mathrm{GL}_1(A_i),\qquad
+ \chi=\prod_i\operatorname{Nrd}_{A_i},\qquad
+ H=\ker\chi,\qquad H_{\rm der}=\prod_i\mathrm{SL}_1(A_i).
+\]
+Here $\mathrm{GL}_1$ denotes the group of units, the reduced norm becomes
+the determinant over a splitting field, and $\mathrm{SL}_1$ is its kernel.
+The letters of color $i$ are $V_i=A_i$ with the left action and its
+linear dual. The costs use these letters throughout. Replacing a long
+word by an abstract one-dimensional subrepresentation before measuring
+it would discard the problem.
+
+The \emph{charge} of a word is the vector $a$ of numbers of positive
+letters minus dual letters, by color. A nonzero $H$-fixed tensor transforms
+under $K$ by $\chi^b$ for some $b\in\Z$, and $a_i=bn_i$ for every $i$.
+Indeed $K/H$ is the split multiplicative group and scalar matrices
+determine its characters. A packet generating $\T(H)$ over $\T(K)$ must
+contain a word with $b\ne0$. Conversely any nonzero pair of fixed tensors
+of weights $\chi,\chi^{-1}$ suffices. Their powers supply the character
+of any desired output. An equivariant linear map sending the resulting
+vector to that output exists by complete reducibility, since the vectors
+span isomorphic character lines. The map is a known mixed tensor. The
+two witnesses need not be dual under a preassigned pairing.
+
+\subsection{A prescribed tree}
+
+For integers $a_i$ let $k_i$ be their residues in $[0,n_i-1]$ and put
+\[
+ D(a)=\operatorname{ind}\Bigl(\sum_i a_i\alpha_i\Bigr),\qquad
+ B(a)=D(a)\prod_i\binom{n_i}{k_i}.
+\]
+In particular $B(-a)=B(a)$. The shortest positive word has $n_i$
+copies of each $V_i$. Write $\rk_S$ for flattening across the cut
+separating the leaves in $S$ from their complement.
+
+\begin{thm}[Prescribed cuts and the index]\label{thm:brauer}
+In every nonzero $H$-fixed word and at every cut, the rank is at least
+$B(a)$, where $a$ is the charge on one side. On the shortest positive
+word, for every prescribed binary tree there exists a single rational
+tensor of character $\chi$ attaining equality on every edge of the tree.
+The dual assertion holds for $\chi^{-1}$.
+\end{thm}
+
+We give the descent argument to explain why an index appears even
+when the ranks are evaluated after extending scalars. This is the
+type A calculation of Tits algebras \cite{TitsRep,QM}, in a form that
+also controls all subquotients of a cut.
+
+\begin{lem}\label{lem:charge}
+Every nonzero rational $H_{\rm der}$-subquotient of a word of charge $a$ has
+dimension at least $B(a)$. For $0\le a_i\le n_i$ there is a simple rational
+$K$-module $W_a$ of that dimension which over a splitting field is
+$D(a)$ copies of
+\[
+                   \bigotimes_i\bigwedge^{a_i} E_i,\qquad
+                   E_i=F_{\rm sp}^{\,n_i},
+\]
+where $E_i$ is the standard module of the split $i$-th group.
+\end{lem}
+\begin{proof}
+Use a common finite Galois splitting field $L=F_{\rm sp}$, enlarged as
+needed. Choose lifts $g_{i,\sigma}$ of the projective matrices giving
+the descent of $A_i=\operatorname{End}(E_i)$ after splitting. Write
+\[
+ g_{i,\sigma}\,\sigma(g_{i,\tau})=c_{i,\sigma,\tau}g_{i,\sigma\tau}.
+\]
+The scalar cocycles represent $\alpha_i$ up to a common sign convention.
+The split subquotient is stable under $\prod_i\mathrm{GL}(E_i)$ since
+it is stable under the special linear factors and the center acts
+by the prescribed charge. Denote the action by $\rho$ and the semilinear
+descent by $P_\sigma$. Then
+\[
+ Q_\sigma=\rho(g_\sigma)^{-1}P_\sigma,\qquad
+ Q_\sigma Q_\tau=\left(\prod_i c_{i,\sigma,\tau}^{-a_i}\right)
+ Q_{\sigma\tau}.
+\]
+Indeed $P_\sigma$ intertwines the action with entrywise conjugation
+by $\sigma$ followed by the inner automorphism of $g_\sigma$.
+Consequently $Q_\sigma$ preserves every individual weight space for the
+split diagonal torus. On any nonzero such space its conjugation action
+descends the endomorphism algebra to a central simple algebra of index
+$D(a)$. Thus each nonzero weight multiplicity is divisible by $D(a)$.
+
+Starting with any weight, whenever two entries in a factor differ by at
+least two, move a unit from the larger to the smaller. The result is a
+weight by the root $\mathfrak{sl}_2$ string, since the lowering operator
+is injective in positive weight. The sum of squares decreases. The final
+weight in each factor has entries differing by at most one, of sum
+$a_i$. Its orbit under independent coordinate permutations has size
+$\prod_i\binom{n_i}{k_i}$. This proves the lower bound.
+
+For existence take the indicated tensor of exterior powers and tensor it
+with a multiplicity space of dimension $D(a)$. On this last space choose
+projective descent with scalar cocycle $\prod_i c_i^{-a_i}$. Such matrices
+are lifts for the division algebra of the corresponding class, rescaled
+by a scalar cochain to give the specified cocycle \cite[Ch.~2]{GSbrauer}.
+Together with the exterior powers of the $g_{i,\sigma}$ this is honest
+descent. The resulting module is simple since a nonzero proper submodule
+would violate the weight multiplicity bound just proved. That argument
+uses only the scalar action and descent, so applies also to this module.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:brauer}]
+The image of the flattening into the chosen side is a nonzero rational
+$H_{\rm der}$-submodule. Apply the lemma. To attain the bounds label each subtree
+by its color counts $a$. At a leaf of color $i$ embed $W_{e_i}$ into $V_i$.
+At a fork with children labelled $a,b$ embed
+\[
+                    W_{a+b}\longrightarrow W_a\otimes W_b .
+\]
+These maps exist over $F$. After splitting, the leaf maps exist since
+$V_i$ is $n_i$ copies of $E_i$, and the fork maps exist by exterior
+comultiplication. Equivariant Hom commutes with scalar extension, and any
+nonzero map is injective by simplicity of its source. The root carries
+the character $\chi$. Evaluating the composite on any nonzero root vector
+bounds every edge rank above by its indicated dimension, hence gives
+equality. Using dual letters gives the opposite character by the same
+argument.
+\end{proof}
+
+\subsection{What the costs determine}
+
+Every specified cut belongs to a binary tree. Hence the minimum at each
+cut, divided by the product of binomial coefficients, gives exactly the
+index of the indicated sum. In particular the cuts with quotient one
+give the full labelled relation subgroup
+\[
+    \ker\left(\bigoplus_i\Z/n_i\Z\longrightarrow\operatorname{Br}(F),
+                \quad a\longmapsto\sum_i a_i\alpha_i\right).
+\]
+With two colors the test $(1,n_2-1)$ detects equality of the two classes.
+One may therefore compare against a known class without identifying
+either algebra by coordinates.
+
+\begin{cor}[Inverse theorem]\label{cor:brauer}
+For two lists of the same degrees with classes $\alpha_i$ and $\beta_i$,
+their prescribed-tree optima agree over every field extension of $F$ if
+and only if, for every $a$, the classes $\sum a_i\alpha_i$ and
+$\sum a_i\beta_i$ generate the same cyclic subgroup of $\operatorname{Br}(F)$.
+For one algebra even the first cut over all extensions suffices.
+\end{cor}
+\begin{proof}
+For the two sums $u,v$ the hypothesis gives the same splitting test over
+each extension. Use the function field of the Severi--Brauer variety of
+an algebra representing $u$. The kernel on Brauer groups is precisely
+$\langle u\rangle$ by Amitsur's theorem \cite[Thm.~5.4.1]{GSbrauer}.
+Thus $v\in\langle u\rangle$, and conversely. In the reverse direction,
+the equality of cyclic subgroups survives every extension, hence gives
+the same finite splitting fields there. Their degrees have greatest common
+divisor equal to the index. Each degree is divisible by the index and a
+maximal subfield of the division representative attains it. In the
+one-color case equality for the original classes implies equality for
+every corresponding multiple.
+\end{proof}
+
+\subsection{When the observer chooses the cut last}
+
+Take one algebra $A$ of degree $n$ and index $d$. Write $V=A$ and
+$c_k=\binom nk$. For a generating packet $\mathcal P$ let $R_k(\mathcal P)$
+be the largest rank across all cuts with $k$ letters on one side, over
+all its words admitting such a cut. Words of arbitrary lengths and
+either sign are allowed.
+
+\begin{thm}[Crossing cuts and the full index]\label{thm:cross}
+For every $1\le k<n$,
+\[
+                  \min_{\mathcal P} R_k(\mathcal P)=c_k d.
+\]
+A single pair of length $n$ attains the entire profile and the optimal
+maximum $c_{\lfloor n/2\rfloor}d$ over all cuts of all sizes. In fact for
+every nonzero fixed tensor $T$ in the shortest positive word, and any
+$k$-subsets $S,S'$ differing by replacement of one element,
+\[
+                 \rk_S(T)\rk_{S'}(T)\ \ge\ (c_k d)^2 .
+\]
+Thus the geometric mean over all $k$-subsets also has sharp minimum $c_k d$.
+\end{thm}
+
+The following proof uses rational instability and quantum entropy. Its
+point is that a division algebra can force a single tensor to be expensive
+on a family of cuts even when the relevant power of its Brauer class
+vanishes.
+
+\begin{proof}
+Over a splitting field, $V=E\otimes E^*$, with the left group acting only
+on $E$. Consequently
+\[
+                T=\varepsilon\otimes U,\qquad
+      \varepsilon\in\bigwedge^n E\smallsetminus\{0\},\qquad
+                 U\in(E^*)^{\otimes n}.
+\]
+Here and below regroup the factors by their original letters. The first
+factor is forced since the determinant occurs once in $E^{\otimes n}$
+by Schur--Weyl duality. Its flattening rank is $c_k$, so the remaining
+problem concerns the ranks of $U$.
+
+Write $A=M_{n/d}(D)$ with $D$ division. In each letter independently
+multiply on the right by a primitive diagonal idempotent. Some choice
+leaves a nonzero tensor since these idempotents sum to one. The resulting
+rational tensor $T'$ belongs to a product of spaces $Ae_j$. In split
+coordinates it is $\varepsilon\otimes U'$ with each multiplicity space
+of dimension $d$. Every cut rank has weakly decreased. Each $Ae_j$ has
+a commuting action by the norm-one group of $e_jAe_j\simeq D$ via
+inverse right multiplication. Let $J$ be the product of these $n$ groups,
+acting independently.
+
+No nontrivial one-parameter subgroup of $J$ is defined over $F$.
+Indeed a rational split one-parameter subgroup in $\mathrm{SL}_1(D)$
+decomposes the left regular module $D$ into weight spaces stable under
+right multiplication. As $D$ is division, only one weight occurs,
+and norm one forces that weight to vanish. By Kempf's rational
+instability theorem \cite[Thm.~7(c)]{KempfBrauer}, zero is therefore
+absent from the geometric orbit closure of the nonzero rational vector
+$T'$ under $J$. This invocation concerns the rational vector $T'$,
+not the separately written split factors.
+
+We may perform the following argument over $\C$. Indeed all the algebra,
+tensor and group data descend to a finitely generated subfield of $F$
+which embeds in $\C$. Orbit-closure ideals commute with field extension,
+being kernels of the pullbacks along the orbit maps. Over $\C$ the
+multiplicity tensor $U'$ thus has zero outside its orbit closure under
+$\prod_{j=1}^n\mathrm{SL}_d$. Choose a point of minimum Euclidean norm in
+the Euclidean closure of this orbit. It exists by compactness in a
+bounded ball and is nonzero. Normalize it to a unit vector $u$.
+For each factor $j$, differentiating squared norm along $\exp(tX)$ for
+traceless Hermitian $X$ gives $\operatorname{tr}(X\rho_j)=0$, with
+$\rho_j$ the reduced density matrix of $u$ on that factor. Hence
+$\rho_j=I/d$ for all $j$. Cut ranks can only drop on passage to the
+limit, by the minor equations.
+
+Write $S=R\cup\{i\}$ and $S'=R\cup\{j\}$, with remaining factors $B$.
+For the pure state $u$ let $s$ denote von Neumann entropy in bits.
+Strong subadditivity \cite{LiebRuskaiBrauer} gives
+\[
+          s(Ri)+s(iB)\ge s(i)+s(RiB).
+\]
+Purity turns the second term into $s(Rj)$ and the last into $s(j)$.
+The right side is $2\log_2 d$. Since entropy is at most logarithmic
+rank, the asserted product inequality follows. Multiplying over the
+edges of the regular graph on $k$-sets joined by one replacement proves
+the geometric mean assertion as a lower bound.
+
+To attain it, use the same primitive idempotent in all letters and a
+maximal separable subfield of $D$ of degree $d$. Over a finite Galois
+splitting field its right action decomposes the multiplicity space
+into $d$ eigenlines, each occurring once. Denote them by $L_1,\ldots,L_d$.
+In the split fixed space consider
+\[
+        \bigwedge^n E\ \otimes\
+                  \bigoplus_{j=1}^d L_j^{\otimes n}.
+\]
+This subspace descends. Indeed its summands are exactly the simultaneous
+eigenspaces in the fixed space with the \emph{same} embedding of the
+subfield acting at all letters. Galois conjugation permutes these
+summands. Since $F$ is infinite, its rational points are Zariski dense
+after splitting. Choose one with all $d$ coordinates nonzero. Its
+multiplicity tensor has rank $d$ across every proper nonempty cut, by
+linear independence on both sides. The construction for dual letters
+uses the dual projected spaces and inverse characters on the multiplicity
+lines. These two tensors generate.
+
+It remains to rule out cheaper generators in longer words. Select a
+nonzero member with charge $bn$, $b\ne0$, and suppose first that $b>0$.
+Some $n$ of its positive letters admit a nonzero contraction onto their
+shortest word by a rational $\mathrm{SL}_1(A)$-fixed covector on the
+remaining letters. To see this, split the algebra and pair the member
+nontrivially with an invariant covector, possible by complete reducibility.
+On the left indices the latter has determinant weight $-b$. It is a sum
+of products of evaluation pairings and $b$ determinant covectors on
+disjoint positive blocks, with arbitrary multiplicity covectors. Indeed
+multiply it by $b$ determinant vectors to obtain an ordinary general
+linear invariant, expand in permutations by Schur--Weyl duality, then
+contract the added blocks with normalized determinant covectors.
+Expand the multiplicity covectors into simple tensors. A term pairing
+nontrivially isolates the required block. Nonvanishing of the contraction
+map on the invariant covector space descends by linear base change.
+
+For every $k$-subset of that block the contraction acts on its complement
+alone. The lower bound for the largest rank on the block therefore
+holds for the original word. For $b<0$ interchange positive and dual
+letters. This concludes the proof.
+\end{proof}
+
+\begin{cor}[Simultaneous attainment on every cut]\label{cor:allbrauer}
+In the shortest positive word for one color, the individual minima of
+Theorem~\ref{thm:brauer} are attained by a common tensor on every cut
+if and only if $A$ is split or $n$ is prime. For several colors the
+corresponding criterion is this same condition for each $A_i$ together
+with
+\[
+          D(a)=\prod_{i:\,0<a_i<n_i}\operatorname{ind}(\alpha_i)
+          \qquad (0\le a_i\le n_i).
+\]
+\end{cor}
+\begin{proof}
+In one color the necessary condition is
+$\operatorname{ind}(k[A])=d$ for every $0<k<n$, by
+Theorem~\ref{thm:cross} and the fact that a splitting field for $A$
+splits every power. It suffices by the same theorem. For $d>1$ the
+order of $[A]$ must then be $n$, hence $d=n$ since the order divides
+the index. If $n$ is composite take a proper prime divisor $p$. The index
+of $p[A]$ divides $\binom np$, by the descent on the endomorphism
+algebra of $\bigwedge^p E$. But
+$\binom np=(n/p)\binom{n-1}{p-1}$ and
+$\binom{n-1}{p-1}\equiv1\bmod p$, so $n$ does not divide $\binom np$.
+For prime $n$ every nonzero residue gives the same cyclic subgroup,
+hence the same index.
+
+For several colors the cut separating one entire color from all others
+has individual minimum one. Equality for these cuts forces a tensor
+product over colors. Its lines descend over $F$ by taking the images
+of these flattenings. Each factor is fixed by its special linear group.
+All cut ranks now multiply, giving exactly the criterion stated.
+\end{proof}
+
+\section{A quantitative correspondence for reduced norms}\label{sec:lattice}
+
+We now allow the extension itself to vary. The prescribed-tree result,
+the wire argument and the character lattice give an exact calculation
+for all intermediate norm systems at once. We keep the original letters,
+including duals. A subgroup of a lattice need not be saturated here.
+In particular this calculation retains the finite torsion quotients.
+
+Keep $K,H_{\rm der},V_i,n_i,\alpha_i,B(a)$ of Section~\ref{sec:brauer}. For a
+lattice $\Lambda\le\Z^t$ let
+\[
+ \chi_z=\prod_i\operatorname{Nrd}_{A_i}^{z_i},\qquad
+ H_\Lambda=\bigcap_{z\in\Lambda}\ker\chi_z,\qquad
+ \mathcal N_\Lambda=\T(H_\Lambda).
+\]
+Take $\Lambda_0\le\Lambda$. A nonzero $H_{\rm der}$-invariant in a word has
+charge $a=(n_i z_i)_i$ and character $\chi_z$. It is in $\mathcal N_\Lambda$
+exactly for $z\in\Lambda$ by the character duality for a split torus.
+This follows also by Smith normal form, retaining all roots of unity over
+the algebraic closure. Over $\mathcal N_{\Lambda_0}$, adjoining members
+with characters $z$ and $-z$ therefore adds $\Z z$ to the lattice.
+All tensors with the resulting characters are obtained by equivariant
+linear maps, as in Section~\ref{sec:brauer}. Distinct lattices give
+distinct systems. We always allow both signs as separate members at
+the same peak budget. No inverse operation on a scalar-valued evaluation
+of a tensor is needed.
+
+\begin{thm}[Every word, every tree]\label{thm:anyword}
+Fix any word of total charge $(n_i z_i)_i$. On every prescribed binary
+tree a nonzero rational tensor of character $\chi_z$ simultaneously
+attains the minima $B(a_e)$ on all edges, where $a_e$ is the charge below
+the edge. For $F\subseteq\C$ and any positive lengths the exact minimum
+line price after extension to $\C$ is
+\[
+                 \sum_{j=1}^{s-1}\ell_j\log_2 B(a_j)
+\]
+where $a_j$ is the charge after $j$ letters. One tensor works for all
+lengths in this order.
+\end{thm}
+\begin{proof}
+Extend the modules in Lemma~\ref{lem:charge} to arbitrary charges by writing
+$a_i=n_i u_i+k_i$ and twisting the module of the residues by $\chi_u$.
+In split coordinates the factor at $i$ is
+$\det^{u_i}\otimes\bigwedge^{k_i}E_i$, with the joint multiplicity $D(a)$.
+At every fork $W_{a+b}$ still embeds in $W_a\otimes W_b$. When residues
+$r,s$ sum to more than $n_i$, dualize exterior multiplication in complementary
+degrees $n_i-r,n_i-s$ and use the determinant pairings, obtaining
+\[
+       \det E_i\otimes\bigwedge^{r+s-n_i}E_i
+                 \ \hookrightarrow\ 
+                \bigwedge^r E_i\otimes\bigwedge^s E_i .
+\]
+Explicitly, dualize the map from
+$\bigwedge^{n_i-r}E_i\otimes\bigwedge^{n_i-s}E_i$ onto
+$\bigwedge^{2n_i-r-s}E_i$ and twist by $(\det E_i)^2$.
+At a negative leaf the required type is the dual standard type.
+Nonzero Hom and simplicity descend as before. This proves the assertion
+for all trees, and the chain gives the line upper bound.
+
+For the line lower bound repeat the wire proof of Theorem~\ref{thm:line}
+with $d_j=B(a_j)$ in the corresponding gap order. All support spaces are
+defined over $F$ and stable under $H_{\rm der}$. The largest minimizing tuple
+over $\C$ is unique, so it is invariant under $H_{\rm der}(\C)$ and under
+$\operatorname{Aut}(\C/F)$. It descends to $F$ since its reduced row
+echelon matrices are fixed, and the fixed field is $F$ in characteristic
+zero. The same holds after the successive images and intersections in
+the proof. If $M<L$ in that notation, each $Y_j/X_j$ would be a rational
+subquotient of dimension strictly below $B(a_j)$. Lemma~\ref{lem:charge}
+makes every one zero. Since $Y_1=E_1$ this would force every chain
+product to vanish, contrary to the nonzero tensor. Lemma~\ref{lem:wire}
+now gives the stated sum. The argument is needed even when the
+price is measured over $\C$, where the simple rational channels may split.
+\end{proof}
+
+\subsection{Finite algorithms for unbounded constructions}
+
+Let $\Gamma=\bigoplus_i\Z/n_i\Z$. Regard $B$ as a function on this finite
+group. Below, a line budget $P$ bounds $2^{\cost}$ at unit gaps, and
+a width budget $r$ bounds integral ranks. Both are at least one.
+Use the full lattice of integers for charges and $\Gamma$ only for
+testing prices. A walk on $\Gamma$ keeps the signed color of each step,
+even if opposite steps have the same residue.
+
+\begin{thm}[Affordable intermediate systems]\label{thm:lattice}
+The largest system obtainable inside $\mathcal N_\Lambda$ from
+$\mathcal N_{\Lambda_0}$ under each of the following separate budgets
+is $\mathcal N_{\Lambda'}$. Its lattice is computed by the finite
+procedures below, given the index table on $\Gamma$ and exact price
+comparisons.
+\end{thm}
+\begin{proof}
+\emph{Line price.} An excursion leaves $0$ by steps $\pm e_i$ and returns
+to $0$ without an intermediate return. Each nonzero residue costs a
+factor at least two. Thus under budget $P$ a walk uses at most
+$\lfloor\log_2 P\rfloor$ nonzero visits, and at most twice that many steps,
+since no step goes directly from zero to zero. Enumerate the walks under
+this length bound with product of visited $B$'s at most $P$. Divide
+their total integer charges componentwise by $n_i$ and retain the
+resulting vectors lying in $\Lambda$. Add their integer span to
+$\Lambda_0$. Theorem~\ref{thm:anyword} proves necessity and sufficiency.
+The empty walk adds nothing.
+
+\emph{Chain width.} Retain the component of $0$ among vertices with
+$B\le r$ and edges $\pm e_i$. The possible total charges are precisely
+the integer displacements of closed walks based at $0$. They form a
+subgroup by reversal and concatenation. A spanning tree gives a finite
+list of generators by following tree paths to and from each directed
+edge. In a walk the tree displacements telescope. Divide this subgroup
+componentwise by $n_i$, \emph{then} intersect it with $\Lambda$ and
+add $\Lambda_0$. Intermediate returns can have characters outside the
+target, since only the final tensor is adjoined.
+
+\emph{Tree width.} Start with residue zero and the allowed leaves
+$\pm e_i$ of cost at most $r$. Repeatedly join any two reached residues
+$x,y$ if $B(x+y)\le r$. For every reached $x$ keep one actual integer
+lift $u_x$ given by a realizing tree, with $u_0=0$ from the empty tree.
+The process closes in at most $|\Gamma|$ additions. Form the subgroup
+$L$ generated by
+\[
+   a-u_{\bar a}\quad(a=\pm e_i\text{ allowed}),\qquad
+   u_x+u_y-u_{x+y}\quad(x,y\text{ reached},\ B(x+y)\le r).
+\]
+Every such difference is realized at residue zero by joining the
+indicated trees with a sign-reversed reference tree. Reversal preserves
+all costs. Conversely induction over any realizing tree gives total
+charge congruent to its reference lift modulo $L$. Thus $L$ is precisely
+the set of attainable charges at zero, since zero trees can be joined.
+Divide, intersect and add as for chains. The root adds no artificial
+constraint since $B(0)=1$, and the formula for every tree applies.
+\end{proof}
+
+This gives a quantitative version of the lattice correspondence.
+A list of admissible costs determines a subgroup of characters that can
+actually be supplied. A requested normal extension is obtainable exactly
+when its character lattice is reached. The certificates are tensors over
+the original field even for the price measured over its complex extension.
+
+\begin{cor}[The unrestricted norm price]\label{cor:normprice}
+In one color of degree $n$ the least unit-gap line price to generate the
+full norm system, with arbitrary words, is
+\[
+                \sum_{k=1}^{n-1}\log_2
+                     \left(\binom nk\operatorname{ind}(k[A])\right).
+\]
+The corresponding chain width is the largest quantity inside a logarithm.
+\end{cor}
+\begin{proof}
+A nonzero multiple of $n$ must be reached on at least one walk. Its
+unit steps visit every nonzero residue. Monotone walks of length $n$
+of the two signs attain both bounds.
+\end{proof}
+
+In particular a single optimized number, queried after scalar extensions
+admitting complex embeddings, detects whether $A$ splits by comparison
+with the split price. Over a number field this recovers the cyclic
+subgroup of $[A]$ by the function-field test of Corollary~\ref{cor:brauer},
+since the two function fields used there embed in $\C$ over the chosen
+number field. A designated chain, a freely chosen cut and a scalar
+extension thus give different probes of the same algebra.
+
+\section{Recovering an ordinary Galois extension}\label{sec:etale}
+
+We finish by running the construction backwards. A general finite
+separable field can be recognized, up to isomorphism, by the price of
+adjoining multilinear forms after changing scalars. The proof needs a
+lower bound against generators of \emph{all} orders. A tensor obtained
+by multiplying conjugates might be rational even though its separate
+factors are very far from rational.
+
+Let $E$ be a finite \'etale algebra of positive degree $d$ over a field
+$F$ of characteristic zero, and fix $n\ge2$. Regard $V=E^n$ as one
+$F$-space. Take
+\[
+ K=\operatorname{Res}_{E/F}\mathrm{GL}_n,\qquad
+ H=\operatorname{Res}_{E/F}\mathrm{SL}_n .
+\]
+Restriction of scalars here simply means acting $E$-linearly on $V$.
+Over a splitting field there are $d$ independent standard spaces
+$V_\omega$ in direct sum, one for each embedding in the finite Galois
+set $\Omega=\Hom_{F\text{-alg}}(E,\overline F)$. After any field change
+use the corresponding decomposition over that field. The orbits $O$
+on the geometric labels correspond to the field factors, and
+$f_O=|O|$ is the degree of the factor. Write
+\[
+ b_n=\binom n{\lfloor n/2\rfloor},\qquad
+ P_n=\prod_{k=1}^{n-1}\binom nk .
+\]
+In the next result a budget applies to individual members of a family.
+For each selected orbit the indicated intermediate system replaces the
+general linear groups on that orbit by special linear groups, leaving
+the other factors untouched.
+
+\begin{thm}[Factor degrees from prices]\label{thm:etale}
+Over the current ground field the largest system obtainable inside
+$\T(H)$ under chain width $r$ consists precisely of the orbits satisfying
+$f_O b_n\le r$. The same holds for the maximum over all cuts. For a
+subfield of $\C$ and unit-gap spectral price at most $\log_2 P$ after
+complexification, the test is $f_O^{\,n-1}P_n\le P$.
+In all cases the filtered systems are attained using words of length $n$.
+\end{thm}
+\begin{proof}
+Over a splitting field sum the standard volume tensors on $V_\omega$
+for $\omega\in O$, using the named $E$-basis, and take the analogous
+sum on the duals. These descend. On any proper cut the nonzero blocks
+have mutually disjoint row and column supports, of rank $\binom nk$
+each for side size $k$. This proves the width upper bounds, and the
+chain preparation gives the price upper bound. Over the splitting field
+the projections to each summand are known equivariant maps. The two
+sums supply each determinant and its inverse, so generate the asserted
+system there. Generation descends because each expression is a linear
+combination of contractions of the acquired tensors and invariant
+coefficient tensors, and spaces of coefficients commute with extension.
+More explicitly, expand each coefficient in a rational basis. If a
+rational output lies in the extended span of the resulting expressions,
+it already lies in their rational span by linear algebra.
+
+Now decompose any rational $H$-fixed tensor into split summands by assigning
+a label $\omega$ to each letter. Each nonzero assignment has final charge
+at every label divisible by $n$, as in Lemma~\ref{lem:charge}.
+To change the system at $O$ some such summand must have nonzero charge
+at some $\omega\in O$, since charge zero at all those labels leaves
+the entire corresponding general linear factors unbroken.
+Follow that assignment through the prefixes. Its charge at $\omega$
+passes through each nonzero residue $k$ modulo $n$.
+
+Here is the cost of any one such passage. Label a prefix by its vector
+of residues $a\in(\Z/n\Z)^\Omega$, the character of the center of the
+split special linear product. Let $j$ count the nonzero coordinates
+of $a$ on $O$, including the designated coordinate of residue $k$.
+A nonzero rational subquotient of the prefix containing this central
+type must contain its whole Galois orbit. The orbit has size at least
+$f_O/j$ by counting the union of the supports on $O$. On each type the
+dimension is at least $\prod_{\eta\in\Omega}\binom n{a_\eta}$, using
+least nonnegative representatives. Indeed on a split simple constituent
+lift to a general linear highest weight in each factor and apply the
+balancing argument of Lemma~\ref{lem:charge}. Conjugation permutes the
+labels and preserves this product. The dimension is therefore at least
+\[
+                 \frac{f_O}{j}\binom nk n^{j-1}
+                      \ \ge\ f_O\binom nk .
+\]
+The flattening support contains the type since its projected tensor
+retains the selected assignment. This proves the chain lower bound.
+
+For clarity, the simultaneous line estimate does not follow by summing
+separate flattening bounds. At each chosen passage use the projection
+to the Galois orbit of its central type. These projections are rational
+and diagonal in the split assignment decomposition. All together they
+preserve the selected summand. In the proof of Theorem~\ref{thm:line}
+put $d_j=f_O\binom nk$ at the chosen passages, one per residue, and
+$d_j=1$ elsewhere, reindexing the gaps as there. The largest minimizer
+descends as in Theorem~\ref{thm:anyword}. A rational loss quotient
+of dimension below $d_j$ has none of the selected orbit, so the
+projected product survives. Wire extraction gives the required product
+of the $d_j$. This rules out every cheaper member, including those with
+many interacting assignments.
+\end{proof}
+
+\begin{cor}[A field from a minimum]\label{cor:field}
+For a finite separable field $E/F$, the function on finite extensions
+$L/F$ giving the cheapest width of \emph{any new tensor} after base
+change determines $E$ up to $F$-isomorphism. For obtaining the whole
+special linear system, the smallest possible width occurs precisely
+over fields containing a splitting field of $E$. Thus this second
+function determines the normal closure.
+\end{cor}
+\begin{proof}
+The first function divided by $b_n$ is the smallest factor degree of
+$E\otimes_F L$. It equals one exactly when $E$ embeds into $L$. Two
+fields giving identical functions therefore embed into one another.
+
+The full width divided by $b_n$ is the largest factor degree, so value one
+detects complete splitting. Inside a common algebraic closure the smallest
+finite field giving this value is the compositum of the conjugate fields.
+\end{proof}
+
+\begin{cor}[Finite \'etale algebras]\label{cor:marks}
+The dimension of the acquired
+determinant torus at width $b_n$, over finite extensions of $F$, determines
+an arbitrary finite \'etale algebra up to isomorphism. To distinguish two
+given candidates it suffices to use their individual field factors as
+test extensions.
+\end{cor}
+\begin{proof}
+Here the dimension means the dimension of the quotient of the initial
+group by the affordable stabilizer. At this width it counts exactly the
+linear factors after base change. In a common finite Galois splitting
+field with group $G$, probing at the field fixed by $U$ counts fixed
+points $|\Omega^U|$. This is the classical table of marks argument
+\cite{Burnside}. Subtract the two permutation sets formally. If the
+difference is nonzero choose a remaining transitive type $G/U$ with
+$|U|$ maximal. Its $U$-fixed points number $|N_G(U)/U|$, while no other
+remaining type contributes, by the subgroup containment test for a fixed
+coset. This contradicts equality at the corresponding field factor.
+The Galois set determines the algebra by finite \'etale descent.
+\end{proof}
+
+\begin{thm}[Reducing the price by scalar towers]\label{thm:scalar}
+Let $E/F$ have nontrivial normal closure with group $G$. The least
+possible maximum degree of a tower of finite field extensions that
+reduces the full width to $b_n$ is
+\[
+                   \max_{S\text{ composition factor of }G}\mu(S).
+\]
+If $F$ contains all roots of unity, reduction to this width by a finite
+tower of scalar radicals is possible exactly for solvable $G$.
+\end{thm}
+\begin{proof}
+The terminal field must contain the normal closure. Take a common
+Galois closure of the tower and the prescribed field. The subgroup
+chain has the same indices as the scalar steps, and its last term is
+contained in the kernel of restriction to $G$. The coset-tree proof
+of Theorem~\ref{thm:branch} gives the lower bound. Its construction inside
+$G$ gives the upper bound by the ordinary fixed-field correspondence.
+For radicals use the classical solvability theorem, or note that in
+the presence of all roots of unity a radical step is cyclic and a cyclic
+step is generated by an eigenvector of a faithful character by the
+normal basis theorem. Such a vector has a power in the preceding field.
+\end{proof}
+
+There is also an exact answer for every intermediate price target.
+Fix a scalar step bound $a$. In $G$ put $G_0=G$ and let $G_{j+1}$ be
+the intersection of all subgroups of $G_j$ of index at most $a$. Stop
+at the stationary subgroup $G_\infty$. The smallest achievable full
+width is
+\[
+                    b_n\max_{\omega\in\Omega}|G_\infty\omega|.
+\]
+Indeed the images of the successive absolute Galois groups of any
+scalar tower in $G$ drop by indices at most $a$, since passing to an
+image cannot increase an index. Every such chain contains $G_\infty$
+throughout, by intersecting each finite-index test with the subgroup
+already present. Conversely each intersection in the construction
+can be reached by a succession of steps of index at most $a$, using
+the subgroups in any order and intersecting with the current subgroup.
+Take their fixed fields in the normal closure and apply
+Theorem~\ref{thm:etale}. Thus the entire degree versus width curve is
+read from one finite permutation action.
+
+This is a precise meeting point of the two kinds of adjunction. A
+scalar splitting problem can be posed as the problem of reducing the
+cost of a higher-order adjunction. The scalar coefficients of the
+ambient theory have been allowed to change in this last theorem. In
+Theorem~\ref{thm:branch} they stayed fixed.
+
+%NEXT
+\begin{thebibliography}{99}
+\bibitem{Schrijver} A. Schrijver, Tensor subalgebras and First Fundamental
+Theorems in invariant theory, \emph{J. Algebra} 319 (2008), 1305--1319,
+Theorem 1 and Section 4.
+\bibitem{Euclidean} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors},
+preprint, 24 November 2026, Theorem 1.1.
+\bibitem{GrayLine} J. Gray research programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/forced-computation/line-prices.tex}{The price of a tensor on a line},
+research draft, 13 December 2026, \S6, Lemma 3.
+\bibitem{IQS} G. Ivanyos, Y. Qiao and K. V. Subrahmanyam,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.55}{Constructive non-commutative rank computation is in deterministic polynomial time},
+ITCS 2017, LIPIcs 67, article 55, Theorem 7.
+
+\bibitem{Singh} S. Singh, R. N. C. Pfeifer and G. Vidal, Tensor network decompositions in the presence of a global symmetry, \emph{Phys. Rev. A} 82 (2010), 050301(R).
+\bibitem{SV} S. Singh and G. Vidal, Global symmetries in tensor network states: Symmetric tensors versus minimal bond dimension, \emph{Phys. Rev. B} 88 (2013), 115147.
+\bibitem{Oseledets} I. V. Oseledets, Tensor-train decomposition, \emph{SIAM J. Sci. Comput.} 33 (2011), 2295--2317.
+\bibitem{Slater} S. Iblisdir, J. I. Latorre and R. Or\'us, Entropy and exact matrix-product representation of the Laughlin wave function, \emph{Phys. Rev. Lett.} 98 (2007), 060402.
+\bibitem{Cheb} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes25.pdf}{The Chebotarev density theorem}, MIT 18.785, Lecture 25 (2015).
+\bibitem{BMvT} E. R. Berlekamp, R. J. McEliece and H. C. A. van Tilborg, On the inherent intractability of certain coding problems, \emph{IEEE Trans. Inform. Theory} 24 (1978), 384--386.
+\bibitem{TitsRep} J. Tits, Repr\'esentations lin\'eaires irr\'eductibles d'un groupe r\'eductif sur un corps quelconque, \emph{J. Reine Angew. Math.} 247 (1971), 196--220.
+\bibitem{QM} A. Qu\'eguiner-Mathieu, \href{https://www.math.univ-paris13.fr/~queguin/fichiers/Tits-algebras.pdf}{Tits Algebras}, lecture notes, \S7, especially Example 7.5(i).
+\bibitem{GSbrauer} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, Cambridge University Press, 2006, especially \href{https://doi.org/10.1017/CBO9780511607219.006}{Chapter 5}, Theorem 5.4.1.
+\bibitem{KempfBrauer} G. R. Kempf, \href{https://arxiv.org/abs/1807.02890}{Instability in invariant theory}, original manuscript, transcribed by I. Morrison, arXiv:1807.02890, Theorem 7.
+\bibitem{LiebRuskaiBrauer} E. H. Lieb and M. B. Ruskai, \href{https://doi.org/10.1063/1.1666274}{Proof of the strong subadditivity of quantum-mechanical entropy}, \emph{J. Math. Phys.} 14 (1973), 1938--1941.
+
+\bibitem{Arithmetic} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}, preprint, 11 December 2026, Theorem 2.1.
+\bibitem{Burnside} W. Burnside, \emph{Theory of Groups of Finite Order}, second ed., Cambridge University Press, 1911. See the table of marks.
+\bibitem{FMW} U. A. First, J. Maglione and J. B. Wilson, \href{https://arxiv.org/abs/1911.02518}{A spectral theory for transverse tensor operators}, preprint.
+
+\end{thebibliography}
+\end{document}
