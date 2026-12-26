@@ -1,0 +1,4 @@
+Common 12-path graph: [(1,), (2,), (3,), (6,), (2, 3)] with 24 common active primes
+Repeated and unequal axis lengths: 4 additional exact enumerations
+Quaternion triangle: nonsplit square root, split square, forbidden quotient
+Transport intersections over Q from matrix-unit equations: 33

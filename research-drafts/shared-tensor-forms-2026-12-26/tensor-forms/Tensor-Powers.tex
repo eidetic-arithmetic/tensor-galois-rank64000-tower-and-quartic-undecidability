@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Cancellation and equal powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Cancellation and equal powers}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\title{Cancellation and equal powers\\[4pt]\large Arithmetic tests for forms of shared tensors}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For forms of products of shared indices we prove a gcd law for equality of powers, with a sharp bound on the first collision in terms of the periods of the two classes. We use counts of diagram maps weighted by pullbacks of their descent classes. Over a number field, for a multiplier built geometrically from pairs and triples we give a finite criterion for cancellation against \emph{arbitrary} concise tensors. It tests characters of finite groups of Brauer classes. Whenever it fails, witnesses already exist using only pairs and triples. This separates the role of a rational label from the role of the algebra that the label selects.
+\end{abstract}
+
+\section{An arithmetic of comparisons}\label{intro}
+Use the category of \cite{Forms}. Fix a finite ordered site set $V$, $|V|\ge2$, and a characteristic-zero field $k$. Products group legs at the same site. Isomorphism uses independent invertible linear changes at the sites over $k$. Every tensor considered is nonzero, finite-dimensional and concise, meaning that each singleton flattening has full rank. Call a tensor a \emph{form} here if over $\kk$ it is a product of independent diagonal labels $D_H(a_H)=\sum_{j=1}^{a_H}\bigotimes_{i\in H}e_j$ on $|H|\ge2$ with trivial legs elsewhere. The sizes are intrinsic by \cite[\S\S2--3]{Div}. Write $\Gamma=\Gal(\kk/k)$.
+
+Recall the complete invariant of \cite[Theorem 1.1]{Forms}. In addition to the sizes take a finite $\Gamma$-diagram $P$, with sets
+\[
+                   P_F=\prod_{H\supseteq F,\ |H|\ge3}[a_H]
+                       \qquad(F\subseteq V)
+\]
+and all coordinate-forgetting maps, together with a class $\xi\in H^2(k,Z_2(P))$. The group $Z_2$ consists geometrically of assignments of nonzero scalars to every pair value, with signed product one at each incident site value. At one endpoint use the scalar, at the other its inverse. This is the kernel of $d_2:T_2(P)\to T_1(P)$ in the alternating incidence complex of \cite[\S2]{Forms}. Here $T_j$ is the product of the groups of nonzero functions on the sets indexed by $j$-subsets. The image of $\xi$ in $H^2(k,T_2(P))$ has Brauer indices dividing the corresponding pair sizes. These are the only bounds. Equivalence of data uses one equivariant diagram isomorphism carrying the classes across. Multiplication takes $P\times P'$ and adds the two pulled-back classes. We use continuous cohomology of geometric points throughout.
+
+The usual subgroup marks determine a finite group action, and for a Frobenius action multiplication cancels precisely when the multiplier has a fixed point \cite{Stupid,Fixed}. To use a similar test when a label can change the algebra carried by a pair, we have to count comparisons together with what is pulled back along them.
+
+\section{Marks for a whole diagram}\label{marks}
+Allow a test $Q$ to be \emph{any} diagram of finite continuous $\Gamma$-sets on the same subset poset, including diagrams not arising from tensors. Each arrow still goes from the smaller subset to the larger. Define $Z_2(Q)$ as the same kernel on geometric points, without any assumption on its connectedness or on exactness elsewhere. Every equivariant natural map $f:Q\to P$ induces a pullback on this kernel because the squares commute. In the integral group ring of the abelian group $H^2(k,Z_2(Q))$ form
+\[
+                   M_Q(P,\xi)=\sum_{f:Q\to P}[f^*\xi],
+                      \qquad [a][b]=[a+b].
+\]
+These elements multiply under products, since the maps into a Cartesian product are pairs of maps. The trivial class gives the ordinary count at the identity of the group ring.
+\begin{lem}[Separation]\label{sep}
+The sizes and all the $M_Q$ determine the form. For comparison one only needs the two source diagrams and their equivariant quotients.
+\end{lem}
+\begin{proof}
+For a fixed test partition the maps by their exact componentwise kernel equivalences. Each kernel is a compatible system of invariant equivalence relations. Its maps are precisely the componentwise injections from the quotient followed in pullback by the quotient map. Recursively subtract the contributions of all nonidentity kernels, pushing the group-ring counts along the corresponding pullback homomorphisms. Every proper quotient reduces total cardinality. This gives the counts of componentwise injections with each class. Use $Q=P$ and the identity map. Another tensor with identical counts and sizes has a componentwise injection from $P$ pulling its class back to $\xi$. Equal sizes make this an isomorphism.
+\end{proof}
+This is a finite comparison of mathematical invariants. The statement does not assume that a group-ring coefficient can be read as a single anonymous minimum rank.
+
+\begin{lem}[Period bound]\label{period}
+If a finite Galois extension $L/k$ trivializes the diagram action, then the class has order dividing $[L:k]\operatorname{lcm}_{i<j}a_{\{i,j\}}$.
+\end{lem}
+\begin{proof}
+Over $L$ the map from $H^2(Z_2)$ to the pair classes is injective by the split lattice decomposition of \cite[\S2]{Forms}. The period of each component divides its degree. Apply restriction followed by corestriction on the original module.
+\end{proof}
+
+\section{Exactly when can powers meet?}\label{power}
+Put $b(e)=\operatorname{lcm}(2,e)$ for $e>1$, and $b(1)=1$.
+\begin{thm}[Equal powers]\label{collision}
+Let $X,Y$ be forms, and let $e$ be any common multiple of the two class orders. The positive integers $n$ with $X^n\iso Y^n$ are either absent or exactly the multiples of some $d\mid b(e)$. In fact an equality at $n$ implies equality at $\gcd(n,b(e))$. Equality at any power forces isomorphism of the underlying finite diagrams.
+\end{thm}
+\begin{proof}
+Equality forces the original geometric sizes to agree by taking positive integer roots. For each $Q$ work in the subgroup generated by the finitely many entries in the two marks. It is finite abelian of exponent dividing $e$. Characters separate the complex group algebra by finite Fourier inversion. For a character let $u,v$ be the evaluations of the two marks. Then $u^n=v^n$. Both are zero or their ratio is a root of unity in $\Q(\zeta_e)$, of order dividing $\operatorname{lcm}(2,e)$ \cite{Washington}. For $e=1$ the counts are nonnegative integers. This proves equality after replacing $n$ by $\gcd(n,b(e))$ in every character, and hence in all marks. Apply Lemma \ref{sep} to those powers. The same argument for two successful exponents proves closure under gcd, including characters where both values vanish. The least successful exponent therefore divides every successful one. For the finite diagrams simply augment every mark and take nonnegative integer roots, then use the unweighted proof of Lemma \ref{sep}.
+\end{proof}
+
+\paragraph{Sharpness.}
+Use three sites over $\Q$ and a Brauer class of exact order $e>1$, available by assigning opposite invariants $1/e$ and $-1/e$ at two primes \cite{Class}. For each multiple of this class take the triangle tensor of \cite[\S2]{Div} with degree $e$ on each edge and the indicated cyclic circulation. Use a split full label to form direct sums of such triangles. The full-site algebra splits the sum into primitive components, so the invariant is exactly a multiset of classes. Multiplication convolves multisets. For even $e$ two singletons at zero and at a generator already give first equality at $e$. For odd $e$, write $C=\Z/e$, $J=\sum_{c\in C}[c]$, and let $g$ generate $C$. Take
+\[
+             A=(e-1)J+e[0],\qquad B=[g]\big((e+1)J-e[0]\big).
+\]
+Both lists are nonnegative of size $e^2$. On nontrivial characters their values are $e$ and $-e\chi(g)$. A faithful character forces $2e$ and every character allows it. Thus the factor two for odd periods cannot be dropped.
+
+\section{A finite cancellation test}\label{criterion}
+For the remainder let $k$ be a number field. The multiplier $A$ is geometrically built from pairs and triples, with all larger label sizes one. The other tensors will be unrestricted. A triple $F$ carries a finite $\Gamma$-set $P_F$. There is no conditioning on higher nontrivial labels. The remaining diagram is their product on the incident subsets.
+
+Write $\xi_A$ as the image of a list
+\[
+                  c=(c_F)_F\in\prod_{|F|=3}\Br(k[P_F])
+\]
+under the triple boundary. Here $k[P_F]$ is the finite étale algebra of equivariant functions. Such a lift always exists: in the incidence complex $Z_3$ is split, being the image of the split $T_4$ with constant coordinates, and $H^3(k,\Gm)=0$ for number fields \cite[I, Corollary 4.21]{Milne}. Any two lifts differ by the image of $H^2(k,Z_3)$, so on each triple they differ by the same ground-field class restricted to every orbit field. Indeed the inclusion of $Z_3$ into $T_3$ factors through constant functions, and the split torus $T_4$ surjects onto $Z_3$ with split kernel. For fewer than three sites the entire list is empty.
+
+For a finite extension $E/k$ in $\kk$ define the colored mark
+\[
+                 m_{F,E}(A)=\sum_{x\in P_F(E)}[c_F(x)]\in\Z[\Br(E)].
+\]
+Here $x$ is a geometric label fixed by $\Gal(\kk/E)$, and $c_F(x)$ is the pullback of the corresponding class along its field embedding into $E$. Call a mark regular if it is nonzero at every complex character of the finite subgroup generated by its support. The empty sum fails. This is exactly invertibility over the rational group algebra of that finite subgroup, by diagonalization over $\C$ and rational linear equations. Translating all entries preserves regularity, so the choice of lift does not matter.
+
+\begin{thm}[Universal cancellation with a three-site support bound on the multiplier]\label{cancel}
+Let $L/k$ be a finite Galois extension trivializing the finite label actions of $A$. The following are equivalent.
+\begin{enumerate}
+\item $AR\iso AS$ implies $R\iso S$ for all nonzero concise tensors.
+\item The same implication holds when $R,S$ are forms built geometrically from pairs and triples.
+\item Every $m_{F,E}(A)$ is regular for every triple and every intermediate field $k\subseteq E\subseteq L$.
+\end{enumerate}
+The third condition is a finite test in finite abelian groups after the indicated Brauer classes are supplied. In particular the presence of a rational label on each triple is necessary.
+\end{thm}
+
+For any finite $E'/k$, the points over $E'$ are exactly the points over $E'\cap L$ since all labels are defined over $L$. The mark over $E'$ is the image of the mark over $E'\cap L$ under the homomorphism induced by restriction. Regularity persists under every group homomorphism: an inverse in the finite rational group algebra maps to an inverse. It also persists on enlarging the coefficient group. Hence the finite list tests every finite extension.
+
+\section{Why the test suffices against unknown tensors}\label{sufficient}
+We give the details that permit completely arbitrary other factors. Fix a triple $F$. For a colored finite $\Gamma$-set $(P,c)$ choose one positive integer $D$ divisible by every index of its colors. On the three sites form the tensor $B(P,c;D)$ by taking one cyclic triangle of edge degrees $D$ for each label, with the circulation given by its color and a fixed orientation matching the triple boundary. A label orbit of field $E$ means the following. Take a triangle over $E$, restrict each space to $k$ and sum its conjugate tensors on the matching embedding blocks after scalar extension. This sum is rational by descent. Finally take the direct sum over orbits along all three sites. Exterior sites are trivial.
+
+In the notation of \cite{Forms} its class comes from precisely $c$ on that triple. Indeed on each embedding block the common projective lifts on the three cyclic edges have the Brauer defect of that block, with the boundary signs. Equivalently for three sites $T_3\to Z_2$ is an isomorphism and projection to a single pair detects the class, which is the block algebra in \cite{Div}. Adding trivial sites inserts those same matrices on the three edges and identities on all other edges, giving the asserted boundary.
+
+\begin{lem}[Absolute blocks with fixed exterior]\label{absolute}
+Let $T$ be concise on the three sites with all remaining legs held in a fixed coefficient space $W$. Allow changes only at the three sites. Over $\kk$ take the primitive idempotents of the commutative transport algebra $C_F(T)$ of \cite[\S2]{Div}. Over each finite extension $E/k$ record the multiset of $E$-isomorphism classes of the blocks whose geometric primitive idempotent is individually fixed over $E$, keeping $W_E$ fixed. These records determine $T$ over $k$ up to the allowed changes.
+\end{lem}
+\begin{proof}
+The primitive idempotents are canonical even for a nonreduced commutative finite algebra. They decompose each site and split the tensor along $F$ by transport. A fixed idempotent gives a block over its field of definition. For two records being compared, choose a finite Galois extension splitting both idempotent sets. Remove their orbits in decreasing order of stabilizer size. At the fixed field of a subgroup $H$, after the orbits with larger stabilizers have been accounted for, each remaining fixed point has stabilizer exactly $H$. An equality of one recorded block class matches that point with one on the other side. The comparison over the fixed field transports to all conjugates without ambiguity. This matches the whole orbit, so all its contributions at other fields may be removed. Continuing gives a bijection with compatible block maps, assembling by direct sum and Galois descent to a comparison fixing the exterior. This argument uses the size of the stabilizer, not the size of the orbit, in decreasing order.
+\end{proof}
+
+\begin{prop}\label{blockcancel}
+If the marks of $(P,c)$ are regular at every finite extension then $B(P,c;D)$ cancels against arbitrary tensors.
+\end{prop}
+\begin{proof}
+In a comparison absorb the exterior changes into one input, so that $W$ is held fixed. By \cite[Lemma 2.1]{Div}, the primitive geometric idempotents on the product are the pairs of a label and a primitive idempotent of the other factor: a single cyclic triangle has scalar three-site transport. Fixed points are precisely pairs of fixed points. Thus the block record over $E$ is multiplied by the sum of the operators adjoining each of its available colored triangles.
+
+To justify division of this record, use the free rational vector space on $E$-isomorphism classes of blocks with fixed exterior. Let $H$ be the finite group generated by the colors of the $E$-points. All its elements have index dividing $D$ by period equal to index over a number field. Let $L_a$ adjoin the degree-$D$ triangle of class $a\in H$. The multiplication law of \cite[Theorem 1.1]{Div} gives
+\[
+                         L_a L_b=L_0 L_{a+b}.
+\]
+Extend $L$ rationally to the group algebra. For the mark $m$ take its inverse $u$. Then $L_u L_m=L_0^2$. The split operator $L_0$ is injective even with the exterior fixed. For each split pair this is Krull--Schmidt for the tuple of matrices with the other legs treated as coefficients \cite[Theorem 5.1]{Div}. Hence equality of product records forces equality of the original records. Apply Lemma \ref{absolute} and restore the exterior changes.
+\end{proof}
+
+Choose $D$ large enough for all the colors and all pair sizes of $A$. The product over triples of $B(P_F,c_F;D)$ has the required label diagram, the same class as $A$ by the boundary description, and pair degrees $D^{|V|-2}$ for $|V|\ge3$. Indeed over the algebraic closure one elementary factor is a full triple diagonal of size $|P_F|$ times a single degree-$D$ triangle. The conjugate blocks are summed along the triple, so only one degree $D$ contributes per incident triple. Thus the product equals $A$ times an ordinary split pair product, by the classification. If $AR\iso AS$, multiply by that split product and cancel the elementary tensors by Proposition \ref{blockcancel}. With two sites ordinary pair cancellation suffices. This proves (3) implies (1).
+
+\section{Building witnesses from a failed test}\label{necessary}
+A colored finite set over $k$ means a finite $\Gamma$-set with a Brauer class over the field of each orbit, or equivalently a compatible class at each geometric point over its field of definition. Isomorphisms preserve the classes by field transport. Disjoint union gives addition, and the Cartesian product with the sum of the two restricted colors gives multiplication. The additive group of formal differences is free on colored orbits. For a finite extension $E/k$ use restriction and induction of these sets, carrying the colors by the corresponding embeddings. We use
+\[
+              X\cdot\operatorname{Ind}_{E/k}Y
+            =\operatorname{Ind}_{E/k}((X|_E)\cdot Y),
+\]
+the canonical identification over the embeddings of $E$, with identical colors on both sides.
+
+Assume a mark fails on triple $F$ at $E\subseteq L$. Write $X=(P_F,c_F)$, $H=\Gal(L/E)$. In the rational Burnside ring of $H$ take the element $e_H$ whose fixed counts are one at $H$ and zero at every proper subgroup. It exists by the triangular mark table \cite{Fixed} and restricts to zero at every proper subgroup. Regard it as uncolored, i.e. all colors zero. In the product $e_H(X|_E)$ every nonfixed orbit is annihilated, by the displayed induction rule and restriction to its proper stabilizer. This remains valid even if its Brauer class is not split by $L$. Hence
+\[
+                       e_H(X|_E)=e_H\,m_{F,E}(A)
+\]
+where the group ring on the right consists of colored fixed points.
+
+If this mark $m$ is nonempty and singular take a nonzero rational group-ring element $q$ annihilated by $m$, invariant under $\Aut_k(E)$. Indeed the support group is finite and preserved by $\Aut_k(E)$, as is $m$. Use the idempotent projecting to exactly the character factors where $m$ vanishes. Its Fourier coefficients in the group basis are rational by Galois invariance, and the indicated field automorphisms preserve it. Its augmentation is zero because the trivial character does not vanish on $m$. If the mark is empty then $P_F(k)$ is empty. In this case return to $E=k$, take $q=[0]$ and note $H\ne1$, so $e_H$ already has augmentation zero.
+
+Now form
+\[
+                        D=\operatorname{Ind}_{E/k}(e_H q).
+\]
+This is killed by $X$, has cardinality zero, and is nonzero. In fact its $E$-point mark is $|\Aut_k(E)|q$: an $E$-fixed embedding of $E$ into $\kk$ has image in $E$, hence is a $k$-automorphism of $E$. Each such conjugate contributes $q$. Clear denominators and write the result as $B-C$ with $B,C$ genuine distinct colored sets of the same positive size. Thus $XB=XC$ as actual colored sets by free additive cancellation.
+
+Build the elementary triangle tensors for $B,C$ with one common degree clearing the indices. They are inequivalent since their three-site primitive blocks with the edge classes recover the colored sets. Their products with $A$ agree: on triple $F$ use the color-preserving bijection of the products, and leave all other triple sets alone. This identifies the lifted triple data, hence their boundaries, and the pair sizes match. These witnesses disprove (2). The implication (1) to (2) is immediate, completing Theorem \ref{cancel}.
+
+\section{Two consequences and a limit}\label{consequences}
+\begin{cor}[Only triple labels]\label{pure}
+For a form with only triple labels and no nontrivial pair sizes, cancellation against all concise tensors holds exactly when each triple label set has a rational point.
+\end{cor}
+\begin{proof}
+Necessity follows from the empty mark. Choose a rational base value on every triple. At a pair the alternating sum of the incident triple classes vanishes over every assignment because its degree is one. Evaluate first at the base assignment and then, over any orbit field, vary just one incident label. Subtracting shows that its color equals the restriction of its base color. Every nonempty mark is thus a positive multiple of one monomial and is regular.
+\end{proof}
+
+In contrast, a full triple label with two rational values carrying colors zero and a nonzero quaternion class fails the test even though \emph{every} value is rational. Its mark $[0]+[c]$ kills $[0]-[c]$. Explicitly, multiplying by either the split triangle or the quaternion triangle of degree two gives the same two blocks in opposite orders.
+
+Finally, the largest cancellative quotient of the monoid of all forms on fixed sites is the monoid of geometric sizes. Equality of sizes permits a common field trace multiplier by \cite[Theorem 7.1]{Forms}. Conversely, equality after multiplication by any form implies equality of sizes by ordinary integer cancellation. Thus every multiplicative map to a cancellative monoid factors through the size list. This statement concerns unrestricted choice of multiplier. The fixed-multiplier criterion above is more discriminating. Its extension to general higher labels with conditional permutations remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, \S\S1--4 and 7.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, \S\S1--5.
+\bibitem{Stupid} J. Gray, \href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/stupid-questions/Stupid-Questions.tex}{Stupid Questions}, \S\S8, 11.
+\bibitem{Fixed} J. Gray, \href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/stupid-questions/Fixed-Letters.tex}{Fixed Letters}, subgroup marks.
+\bibitem{Milne} J. S. Milne, \emph{Arithmetic Duality Theorems}, second edition, 2006.
+\bibitem{Class} J. S. Milne, \emph{Class Field Theory}, Ch.~VIII.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, second edition, Springer, 1997, Ch.~2.
+\end{thebibliography}
+\end{document}

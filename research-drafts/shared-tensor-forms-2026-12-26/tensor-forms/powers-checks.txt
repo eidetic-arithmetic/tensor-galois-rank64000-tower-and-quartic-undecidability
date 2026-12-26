@@ -1,0 +1,3 @@
+Sharp exponents, cyclic groups of orders 2 through 21
+Direct convolution powers: 15236 pairs meeting: 2012
+Singular colored marks with distinct matching products: 46

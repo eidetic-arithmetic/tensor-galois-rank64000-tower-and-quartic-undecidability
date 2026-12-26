@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Divisors of shared tensors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Divisors of shared tensors}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\title{Divisors of shared tensors\\[5pt]\large Local changes of basis, Brauer classes and factorization}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two unknown tensors multiply to a product of independent shared indices. What can the factors be? Over a field the complete answer consists of ordinary higher labels and central simple algebras on pairs, subject to one Brauer equation per site. Over the integers with unimodular equivalence the factors split. We derive a cancellative arithmetic with explicit divisibility, atoms, saturation and a failure of unique factorization. Over the rationals one geometric orbit can realize any prescribed finite list of admissible factorization length multisets, with even the local tensors at every completion agreeing after place-dependent permutations of the sites.
+\end{abstract}
+
+\section{The divisibility question}\label{result}
+Fix a finite set $V$ of named sites, $|V|\ge2$, and a field $k$. Use finite-dimensional nonzero spaces. A tensor is concise when its flattening at every site has full rank there. Work with nonzero concise tensors up to independent linear isomorphisms at the sites. Multiply by taking tensor products and grouping the two factors at each site. The unit has every space of dimension one. Conciseness of a product is equivalent to conciseness of both factors by the rank formula.
+
+Write $D_E(a)=\sum_{j=1}^a\bigotimes_{i\in E}e_j$ with trivial legs elsewhere, $E\subseteq V$, $|E|\ge2$. Put $Y(a)=\prod_E D_E(a_E)$, combining parallel indices multiplicatively. Call these products split. Let $\D_k(V)$ be the monoid of all divisors of split products. Thus $T$ belongs if there is \emph{some} tensor $S$ such that $TS$ is split. Neither factor is promised to have any particular form.
+
+\begin{thm}[All divisors]\label{main}
+There is a canonical parametrization of $\D_k(V)$ by
+\begin{equation}\label{data}
+ \left(a_E\in\Z_{\ge1},\ \alpha_{ij}\in\Br(k):
+ \quad\alpha_{ji}=-\alpha_{ij},\quad
+ \ind(\alpha_{ij})\mid a_{\{i,j\}},\quad
+ \sum_{j\ne i}\alpha_{ij}=0\ \text{for each }i\right).
+\end{equation}
+Multiplication multiplies the sizes and adds the classes. Scalar extension applies restriction to the classes. The split products are exactly the zero classes. For a particular split product of sizes $b_E$, a datum divides it exactly when $a_E\mid b_E$ for all $E$ and $\ind(\alpha_{ij})$ divides $b_{\{i,j\}}/a_{\{i,j\}}$ on every pair.
+\end{thm}
+
+The distinction between an edge degree and its index is essential. Over the reals orient a triangle and put the quaternion class on all three edges of degree two. This tensor is nonsplit, but its square is the product of three shared indices of size four. Nothing about ordinary cut ranks detects the twist.
+
+The Brauer balance law already appears as the local descent condition on a supplied network in \cite[Theorem 10.1]{V} and \cite{VI}. The transport tools are from \cite[\S9]{VIII} and \cite[\S13]{XI}. The problem here is to force the entire network, including its independent higher labels and the absence of additional scalar data, from one product identity.
+
+\section{A model and its joint transports}\label{transport}
+For \eqref{data}, choose a central simple algebra $A_{ij}$ of degree $a_{\{i,j\}}$ and class $\alpha_{ij}$ on one end of each pair, with $A_{ji}=A_{ij}^{\op}$ at the other. Put
+\[
+                      \bigotimes_{j\ne i} A_{ij}=\End(W_i)
+\]
+via a chosen isomorphism, possible by balance. In $\bigotimes W_i$ impose for every pair and every $u\in A_{ij}$ the linear equations
+\begin{equation}\label{eq:edge}
+                         u_iT=u_j^{\op}T .
+\end{equation}
+After splitting, changes of basis at the sites identify the algebras with matrix factors, paired by transpose. Diagonal matrix units force the two indices to agree, and off-diagonal units force equal coefficients as each common index varies. Thus there is exactly one solution line, already over $k$ by linear descent. It is concise. The isomorphism type is independent of choices by uniqueness of central simple algebras of given degree and class, innerness of matrix algebra automorphisms, and absorption of a nonzero scalar at a site \cite{CSA}. Multiply by the ordinary $D_E(a_E)$ for $|E|\ge3$. Denote the result by $T(a,\alpha)$.
+
+These models multiply by the stated rule. On a pair use the tensor product of algebras. Equation \eqref{eq:edge} for elementary products follows by applying the two equations on separate factors. Higher indices regroup. In particular $T(a,\alpha)T(a,-\alpha)$ is split. This proves the existence part without making any assumption on the splitting field being a field of definition for a chosen basis.
+
+For any concise $T$ on $U_i$ put $L_i(T)=\End(U_i)T$ inside the ambient tensor space and
+\[
+                         C_F(T)=\bigcap_{i\in F} L_i(T),\qquad |F|\ge2.
+\]
+We use $T$ as identity. Conciseness uniquely recovers the operator at each participating site. With multiplication read at one site, passage to another reverses products because different sites commute. In detail, if $u_i T=u_j T$ and $v_i T=v_j T$, then $u_iv_iT=v_ju_jT$. For three or more sites the reversals force commutativity. At a common site, actions for pairs with different partners commute by moving the two operations to the two partners. Thus $C_F$ for $F\supseteq\{i,j\}$, $|F|\ge3$, acts centrally in $C_{ij}$.
+
+\begin{lem}[The entire incidence diagram multiplies]\label{multiply}
+Under the canonical regrouping,
+\[
+                  C_F(RS)=C_F(R)\otimes C_F(S).
+\]
+This is an algebra identification at the same chosen site, compatible with all inclusions $C_G\hookrightarrow C_F$ for $F\subseteq G$ and the opposite actions at other sites.
+\end{lem}
+\begin{proof}
+$L_i(RS)=L_i(R)\otimes L_i(S)$ since all endomorphisms are spanned by products. For subspaces $D_i\subset D$, $E_i\subset E$ use
+\[
+ \bigcap_i(D_i\otimes E_i)=
+ \bigcap_i(D_i\otimes E)\ \cap\ \bigcap_i(D\otimes E_i)
+ =(\bigcap_iD_i)\otimes(\bigcap_iE_i).
+\]
+The first identity uses an adapted basis for each individual pair. The second follows by exactness over a field and the same two-subspace identity. All inclusions are literal inclusions of intersection spaces. Multiplication and passage between sites agree on elementary tensors.
+\end{proof}
+
+\begin{lem}[The split diagram]\label{split}
+For $Y(a)$, with $[a]=\{1,\ldots,a\}$, let
+\[
+              P_F=\prod_{H\supseteq F,\, |H|\ge3}[a_H].
+\]
+For $|F|\ge3$, $C_F=k^{P_F}$, the function algebra. For pairs $C_{ij}$ is the product over $P_{ij}$ of matrix algebras of degree $a_{\{i,j\}}$. Inclusions on centers come from forgetting coordinates. At site $i$ the simultaneous central blocks are indexed by the independent higher labels incident to $i$ and have dimension $\prod_{j\ne i}a_{\{i,j\}}$.
+\end{lem}
+\begin{proof}
+By Lemma \ref{multiply} compute one label. If $F$ meets its exterior, intersection with the action at a one-dimensional site leaves scalars. For a pair on its own support the full matrix algebra transports by transpose. For a label on at least three sites, acting at two of them must give the same tensor. Fixing the value at a third shows both actions are diagonal with matching entries. This also gives the claims on centers and blocks.
+\end{proof}
+
+\section{Why a factor must have independent labels}\label{descent}
+Suppose $RS\simeq Y(b)$. Write $T$ for either factor. For $|F|\ge3$, $C_F(T)$ is split commutative since it embeds by $u\mapsto u\otimes1$ in a product of copies of $k$ (interchange factors when needed). Such a subalgebra is the function algebra on the classes of coordinates it separates, by interpolation. Write $P_F(T)$ for its finite set of characters. For pairs use the characters of the center instead. Centers multiply, as seen by expanding in a basis of the other algebra and commuting first with each factor separately. Each pair algebra therefore has split center. Its central blocks are central simple: the product of any block on one side with any block on the other is a full matrix algebra by Lemmas \ref{multiply}--\ref{split}. A nontrivial proper ideal would persist upon tensoring.
+
+It follows already that the degrees at a pair are constant across its blocks in each factor, with product $b_{\{i,j\}}$. Call them $a_{ij}^R,a_{ij}^S$. The same holds for the classes, with sum zero, since
+\[
+            [C_{ij}(R)_u]+[C_{ij}(S)_v]=0
+               \quad\text{for every }(u,v)\in P_{ij}(R)\times P_{ij}(S).
+\]
+Use the site $i$ convention for both classes. The opposite at $j$ gives antisymmetry. It matters here that \emph{every} pair of blocks occurs.
+
+\begin{lem}[Splitting the labels]\label{digits}
+For $T=R,S$ one can identify the sets $P_F(T)$ with the sets of Lemma \ref{split} for sizes $a_H^T$, compatibly with every incidence map, where $a_H^R a_H^S=b_H$ for $|H|\ge3$. At each site the joint blocks consist of all independent incident higher-label assignments. Every full assignment occurs with nonzero tensor component.
+\end{lem}
+\begin{proof}
+For $F\subset G$ use restriction of characters to the smaller algebra, giving $P_F\to P_G$. All squares commute. For each $F$ let $Q_F$ be the set of compatible tuples on all strict supersets of $F$ (a singleton for an empty diagram). Both the map $P_F\to Q_F$ and its target split as Cartesian products for $R,S$, by Lemma \ref{multiply}. In the split model $Q_F$ records exactly the labels on those strict supersets: a repeated coordinate at $H$ is compared by projecting to $P_H$. Thus the product map is onto with constant fiber size $b_F$ for $|F|\ge3$ and one for pairs. Both factor maps are onto with constant nonzero fiber sizes, by fixing the other argument. Choose a numbering of each fiber independently. Descending in $|F|$ gives a new coordinate at each $F$ with $|F|\ge3$ and no new one at pairs. Because a point consists of its whole compatible tuple and its new coordinate, every projection is now ordinary forgetting. There is no choice of unrelated bijections around incidence squares.
+
+At a site the central projectors commute. Incompatible assignments have zero product by the inclusions. A compatible assignment prescribes exactly the higher coordinates on sets containing the site. Its joint projector in the product is the tensor product of the two individual projectors. Every compatible pair is nonzero in the split model, hence every such individual block occurs. For global components project at all sites. Compatibility across sites is necessary by transport of the idempotents. The full tuple set again splits as a Cartesian product, and in the split model every compatible component is nonzero. This proves the last assertion.
+\end{proof}
+
+On each incident block at $i$ the commuting pair actions give a unital action of the tensor product of the corresponding simple algebras. It is injective by simplicity. The block dimension is therefore at least $\prod_{j\ne i}a^T_{ij}$. In the product these inequalities are equalities by Lemma \ref{split}, so both factors attain equality. The action gives the full endomorphism algebra. Consequently the sum of the incident classes vanishes \emph{at every vertex}.
+
+\section{Removing the last coefficient array}\label{array}
+Choose for each pair a standard algebra of the common degree and class in the factor. Identify its copies at each central value by algebra isomorphisms, using the opposite identification at the other end. At every vertex, identify each joint block with the same $W_i$ of \S\ref{transport}, intertwining its full endomorphism algebra. In these bases, each compatible global assignment $u$ has tensor component
+\[
+                    \lambda_T(u)\,G_T,\qquad \lambda_T(u)\in k^\times,
+\]
+where $G_T$ is the single graph solution of \eqref{eq:edge}. Indeed the edge equations project to each component and their joint solution is a line. No other components occur.
+
+\begin{lem}[Site scalars]\label{unit}
+For a split tensor, in any above coordinate choices the coefficient array is a product of functions on the individual incident tuples.
+\end{lem}
+\begin{proof}
+Compare with standard product coordinates. Relabeling spectra by compatible bijections sends an incident tuple to another incident tuple. Permuting the direct-sum blocks at a site accordingly is a local change. For a given pair and central value, two identifications of the matrix algebra differ by conjugation. Implement this on the pair space at one end and by inverse transpose at the other. This is possible separately for each central value, which both ends know. The paired diagonal vector is unchanged. After performing these changes for all pairs, any remaining change on an incident block intertwines its full matrix algebra and hence is scalar. This proves the assertion, as in the unit-array step of \cite[\S13]{XI}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{main}]
+Use the product coordinate choices just made for $R$ and $S$. The two graph tensors together are split and can be standardized by fixed site maps independent of the labels. Thus, up to a constant, the product coefficient array is $\lambda_R(u)\lambda_S(v)$. Apply Lemma \ref{unit} to $RS$. Fix one complete assignment $v$ of $S$. Each factor on the right now depends only on the incident tuple of $R$ at that site. This factors $\lambda_R$, and similarly $\lambda_S$. Rescale the blocks. The result in each factor is precisely $T(a,\alpha)$.
+
+Finally in the constructed models the diagram has these same sizes and classes. For the graph part this follows by extending scalars to a splitting field, where the dimensions are those in Lemma \ref{split}. The given algebra injects by \eqref{eq:edge} and has the required dimension already over $k$. The ordinary higher labels contribute by Lemma \ref{multiply}. Thus the data are intrinsic. The quotient test follows by the multiplication rule and the fact that a further factor of a divisor is still a divisor.
+\end{proof}
+
+\section{Cancellation and integral lattices}\label{cancel}
+\begin{thm}[Cancellation against arbitrary tensors]\label{cancelthm}
+If $A\in\D_k(V)$ and $AR\simeq AS$, then $R\simeq S$, with no splitting hypothesis on $R,S$.
+\end{thm}
+\begin{proof}
+Multiply by a complement and cancel one $D_F(a)$ at a time. Absorb the given changes on sites outside $F$ into $S$, so these sites are now a fixed coefficient space on which the comparison acts by the identity. Multiplication by $D_F(a)$ forms the simultaneous direct sum of $a$ copies along $F$.
+
+For two sites of $F$, choose a basis of the coefficient space and view the resulting matrices as maps from the dual of one site to the other. They form one representation of the quiver with two vertices and one parallel arrow per coefficient. The comparison is isomorphism of $a$-fold direct sums. Krull--Schmidt cancels the multiplicities \cite{KS}.
+
+For $|F|\ge3$ use the primitive idempotents of the commutative finite algebra $C_F$. They decompose each site in $F$ and split the tensor as a direct sum along $F$: unequal idempotents at two sites kill a component by transport. The decomposition is intrinsic up to permutation. By Lemma \ref{multiply}, multiplication by $D_F(a)$ repeats its list of blocks $a$ times. The given comparison matches the blocks with the coefficient space fixed. Cancel the multiplicities of each isomorphism type, then assemble the matched isomorphisms by direct sums. Restore the exterior changes.
+\end{proof}
+
+\begin{thm}[Unimodular divisors]\label{integral}
+Over finite free $\Z$-modules with unimodular equivalence, every factor of a split product is split. Thus the divisor monoid there is free on the prime-size labels $D_E(p)$.
+\end{thm}
+\begin{proof}
+Suppose $RS$ is integrally split. Each site flattening of the product has full rank modulo every prime. The same is therefore true in each factor, and the endomorphism-to-action maps at each site are split injections over $\Z$ by Smith form. The integral $C_F$ are the intersections in the ambient tensor lattice, hence saturated. The product identity of Lemma \ref{multiply} holds integrally: both sublattices are saturated (a tensor product of direct summands is a direct summand), and agree rationally.
+
+Over $\Q$ apply Theorem \ref{main}. Each rational central primitive projector of a pair in $R$, tensored with identity on $S$, is a sum of primitive central projectors in the split product and hence integral. Evaluating the second lattice factor against a linear functional taking its identity to one recovers integrality in $R$. Such a functional exists since the identity is primitive in its operator lattice. The same holds in $S$.
+
+For any paired central blocks the two integral orders have tensor product a full integral matrix algebra. Modulo every prime both orders are central simple, since their product is and a proper nonzero ideal or larger center would persist. The generic fibers are central simple too. Thus both orders are Azumaya over $\Z$: the multiplication map from the order tensored with its opposite to its endomorphisms is an isomorphism on every fiber and hence integrally. The standard vanishing $\Br(\Z)=0$ \cite{Brauer} and freeness of projective $\Z$-modules make them full matrix rings. Equivalently the generic classes are split at every finite place by unramifiedness and the finite residue fields, hence also at infinity by reciprocity, and the split Azumaya orders are endomorphism rings of lattices.
+
+The joint site projectors are now integral. Each nonzero joint component of $RS$ has content one, as is seen in split coordinates. These components are products of the corresponding joint components by Lemma \ref{digits}. Contents multiply in tensor products of free lattices, so all nonzero components of each factor have content one. The rational classification provides the geometric promise. Apply the integral split criterion of \cite[\S13]{XI}, or use matrix units in each block and the site-scalar test there. Uniqueness of the sizes follows over $\Q$.
+\end{proof}
+
+\section{Arithmetic of the resulting monoid}\label{arith}
+Put $a_{E,p}=v_p(a_E)$. Let $\mathcal B$ be the group of antisymmetric arrays of Brauer classes with zero sum at each site, without index constraints. Choosing a spanning tree identifies it with one copy of $\Br(k)$ per off-tree edge of the complete graph, since tree coefficients are forced by successive leaf removal. Write $\mathcal N$ for the free commutative monoid of finitely supported nonnegative valuation arrays, and $\mathcal Z$ for its group completion.
+
+\begin{thm}[Group, saturation and roots]\label{roots}
+The group completion of $\D_k(V)$ is $\mathcal Z\times\mathcal B$. Its saturation in this group, the elements with some positive multiple in the monoid, is $\mathcal N\times\mathcal B$. Its seminormalization, the elements whose sufficiently large multiples all belong, only requires $a_{\{i,h\},p}>0$ wherever the $p$-primary component of $\alpha_{ih}$ is nonzero. With at least three sites the monoid is seminormal exactly when every Brauer index over $k$ is squarefree. In full, for $x=(a,\alpha)$ in the saturation, the allowable powers $j\ge1$ are exactly those satisfying
+\[
+       j a_{\{i,h\},p}\ \ge\ v_p\big(\ind(j\alpha_{ih})\big)
+        \qquad\text{for every pair and prime}.
+\]
+\end{thm}
+\begin{proof}
+All split valuations occur. Pay the indices of any circulation and subtract the resulting split valuations in the group. This gives the group claim by cancellation. No negative valuation can be repaired by multiplication, while every finite array of classes is torsion. The displayed test is Theorem \ref{main}. An index divides the original index on taking any multiple of a class: use a splitting field of degree the original index. An absent prime on an edge therefore requires the corresponding primary component to vanish if all sufficiently large powers are allowed, by choosing powers coprime to the period. At positive valuations the left side grows without bound. This gives the seminormalization, since index and period have the same prime divisors \cite{CSA}. If all indices are squarefree the support test suffices. Conversely place a class of nonsquarefree index on an oriented triangle, paying each distinct prime only once on each edge. This passes the support test but fails the actual index test.
+\end{proof}
+
+For example over $\Q$ take a class of order four on a triangle, with proposed size two on each edge. The first power fails, the second and third both work. Taking size one instead permits precisely the multiples of four. In particular the missing roots are not described just by clearing denominators of geometric prices.
+
+\begin{thm}[All atoms over a number field]\label{atoms}
+An atom is a nonunit admitting no product of two nonunits. Over a number field the atoms in $\D_k(V)$ are as follows.
+\begin{enumerate}
+\item One prime-size split label on any support.
+\item A nonzero $p$-primary circulation on pairs, with size at each edge exactly the order of its class, which has no proper nonempty balanced subset of its nonzero edges.
+\end{enumerate}
+Call a datum tight if every pair size equals the order of its class. For a tight datum every factorization into atoms is obtained by separating all higher labels and partitioning the nonzero edges for each prime into minimal balanced subsets. The class on each piece is the restriction of the original primary array.
+\end{thm}
+\begin{proof}
+Over a number field period equals index \cite{Brauer}. Separate prime parts of the classes and degrees, and remove the higher and surplus labels. For a tight primary datum on one edge of degree $p^h$, two factors of exponents $b,c$ have $b+c=h$. The order exponent of the sum of their classes is at most $\max(b,c)$. Hence one of $b,c$ is zero. This proves the atom criterion on tight data, and the converse by restriction.
+
+There is a subtlety for a general nontight product: two nonzero classes on the same edge may add with a drop of order. The preceding partition argument applies to the tight part after splitting off surplus, but it cannot prescribe every factorization in the presence of such overlaps.
+\end{proof}
+
+For instance the split product on a triangle with edge sizes four has its six obvious prime factors. It also has infinitely many factorizations of length two over $\Q$: place any nonzero quaternion class on the cycle twice. The two copies cancel in the Brauer group. Distinct ramification sets give distinct factors. Factor lengths for any fixed datum are bounded by $\sum_{E,p}a_{E,p}$, since each nonunit spends at least one prime.
+
+\section{Prescribing all factorizations at once}\label{lengths}
+Count factorizations up to permutation of the factors, retaining named sites. Thus the multiset of lengths includes repeated lengths for distinct factorizations. Call a finite nonempty multiset admissible if it is $\{1\}$ or all its entries are at least two. The first case means an atom. The second case excludes the unit.
+
+\begin{thm}[One geometric orbit, one local orbit at each place]\label{global}
+Given any finite list of admissible multisets, there are rational tensors on the same named sites realizing those exact factorization multisets. Over $\overline\Q$ they are all the product of size-three pairs on the same graph $K_{2,N}$. At every completion they are equivalent after a permutation of the $N$ degree-two sites, allowed to depend on the place. One can require every local tensor to be reducible, even for a global atom.
+\end{thm}
+
+There are two different losses here. Every price from the Euclidean shared-index formula is identical after scalar extension. Even the local orbit at every place, when the middle sites have no common names across places, misses the global factorization law. With consistent edge names the local Brauer invariants would recover the classes by reciprocity. The theorem does not assert failure of that labeled local-global principle.
+
+\begin{lem}[Slices from rectangles]\label{slices}
+Let $X=\prod_{i=1}^r [l_i]$, $r\ge1$, all $l_i\ge2$. Replace each cell by the same even number $t\ge2$ of copies, forming a set $\Omega$ of size $N$. Inside $\F_3^\Omega$ let $U$ consist of functions constant on copies of each cell and of the form $\sum_i u_i(x_i)$. For the atom case take one cell with $N$ even copies and let $U$ be the constants.
+\begin{enumerate}
+\item The minimal nonempty sets whose indicators lie in $U$ are the individual slices $x_i=c$, including all their copies. In the atom case the whole set is the only one.
+\item The orthogonal complement of $U$ is spanned by rows with exactly $N/2$ entries $+1$ and $N/2$ entries $-1$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+If two summands vary, select two values in each giving nonzero differences $a,b$. The four sums on this rectangle are translates of $0,a,b,a+b$ and attain all three residues. This is impossible for a characteristic function. Thus an indicator depends on at most one coordinate, proving the first assertion.
+
+Rows with equal numbers of the two signs within each cell belong to $U^\perp$. Swapping opposite signs within one cell and subtracting gives a nonzero multiple of any desired difference of two copies. These span the kernel of summation over copies. The remaining problem is to generate the arrays on $X$ with zero sums on every slice. They are spanned by the alternating rectangles on two coordinates with all other coordinates fixed. Indeed any function perpendicular to these rectangles has differences in each coordinate independent of every other coordinate, and is a sum of one-coordinate functions by changing the coordinates in turn from a base cell. Taking orthogonal complements proves the assertion, including the one-axis case when the array space of zero slice sums is zero. For each such rectangle start with half of each sign in every cell. Flip one negative sign to positive in the two positive cells and the reverse in the other two. Global counts stay equal, and the cell sums are twice the desired rectangle. This proves the span. The atom case needs only the swaps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{global}]
+For each requested multiset use its entries, including repetitions, as the axis lengths in Lemma \ref{slices}. Use the one-cell prescription for $\{1\}$. Take a common $N\ge6$ divisible by twice every cell count. Choose a spanning list of balanced sign rows for each $U^\perp$, repeating rows to a common length $h$.
+
+Fix $h$ disjoint pairs of finite rational primes, the same for all examples. At the two primes of pair $j$ assign to path $\omega$ local invariants $s_{j\omega}/3$ and $-s_{j\omega}/3$ in $\Q/\Z$, where $s$ is the chosen sign matrix. Use zero elsewhere. By the Brauer exact sequence of a number field \cite{Brauer} these are classes $g_\omega$ of order three over $\Q$. They sum to zero because each row is balanced. Orient the paths from one hub to the other through the middle sites $\omega$. Give both edges on path $\omega$ the class $g_\omega$ in that direction and degree three. The result is tight and balanced. At an active place exactly half the paths have each of the two invariants. At other places all split. This proves the local equivalences by matching paths and using Theorem \ref{main}. Locally an opposite-sign pair of paths is a proper balanced subset at active places, and elsewhere the product is split.
+
+Globally any balanced subset must take each path in full or omit it, by the middle vertex equation. A path subset is balanced exactly when its indicator lies in $U$, by the spanning property and injectivity into all completions. Thus the atoms occurring in a factorization are precisely the slices, by Theorem \ref{atoms}. Slices from two different axes intersect. A partition into slices must therefore take all slices of one axis. For each axis there is exactly one such partition, of length $l_i$. In the atom case there is just the single piece. This gives the asserted multisets.
+\end{proof}
+
+\paragraph{A small instance.}
+For lengths two and three take a two-by-three grid, with two copies per cell. The twelve paths have just the row partition and the column partition. Use six balanced rows that are $(+,-)$ within each cell, varying by swaps to span all six within-cell differences (or use a base row and all six swaps). Two more rows lifting a basis of rectangles suffice. A one-cell construction on the same twelve paths with the same number of prime pairs after repetition gives a global atom locally indistinguishable with anonymous paths. Compare the classical realization of sets of lengths for Krull monoids with infinite class group \cite{Kainrath}. Here the exact number of factorizations, the tensor support and the common local forms are controlled together.
+
+\section{What still needs classification}\label{scope}
+The divisor condition is stronger than geometric splitting. For example a cubic field trace tensor on three sites splits over the algebraic closure, but its three-site transport algebra is a field. It cannot be a divisor by Lemma \ref{multiply}, since that algebra would have to embed in a product of copies of the ground field. More generally one must allow permutation of higher labels, variation of the central simple algebras with the labels and descent of the coefficient array. Can one compute the arithmetic of all these forms? On the integral side an extension to rings of integers needs to account for projective modules and unramified Brauer classes. In the local comparison, how much common labeling between different places forces a global factorization type?
+
+The accompanying finite experiments check the prescribed partitions, local sign rows, graph balances and transport dimensions. They use explicit matrices of local invariants rather than numerical approximations to division algebras. The structural inputs are classical and cited at the steps that need them. No priority claim is intended.
+
+\begin{thebibliography}{9}
+\bibitem{V} J. Gray, \TG{V}, \S10.
+\bibitem{VI} J. Gray, \TG{VI}, network optimization.
+\bibitem{VIII} J. Gray, \TG{VIII}, \S9.
+\bibitem{XI} J. Gray, \TG{XI}, \S13.
+\bibitem{CSA} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017, Chs.~2, 4.
+\bibitem{Brauer} I. Reiner, \emph{Maximal Orders}, Academic Press, 1975, local and global theory. See also J. S. Milne, \emph{Class Field Theory}, Ch.~VIII, for the Brauer exact sequence.
+\bibitem{KS} M. Auslander, I. Reiten and S. Smal{\o}, \emph{Representation Theory of Artin Algebras}, Cambridge University Press, 1995, Ch.~I.
+\bibitem{Kainrath} F. Kainrath, \href{https://doi.org/10.4064/cm-80-1-23-30}{Factorization in Krull monoids with infinite class group}, Colloq. Math. 80 (1999), 23--30.
+\end{thebibliography}
+\end{document}

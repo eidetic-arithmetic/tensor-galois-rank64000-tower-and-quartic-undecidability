@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Forms of shared tensors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Forms of shared tensors}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kb}{\overline k}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Forms of shared tensors\\[5pt]\large The incidence complex and a coefficient invisible on every pair}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify forms of products of shared indices over a characteristic-zero field. The finite datum is an action on a diagram of label sets. For each such action one second cohomology class, subject to index bounds on the pairs, gives the remaining datum. We give the product and base-change laws. For linear triple systems with no pair wires the answer reduces to circulations in relative Brauer groups. Three quadratic labels on six sites already give a norm obstruction with no matrix-algebra obstruction. We write out the eight coefficients and solve the equivalence problem directly.
+\end{abstract}
+
+\section{Which hidden choices descend together?}\label{intro}
+Fix ordered sites $V$, $|V|\ge2$, and sizes $a_H\ge1$ on all subsets of size at least two. Let $k$ have characteristic zero, $\Gamma=\operatorname{Gal}(\kb/k)$. Consider
+\[
+ Y=\bigotimes_{|H|\ge2}\left(\sum_{j=1}^{a_H}\bigotimes_{i\in H} e_{i,H,j}\right)
+\]
+with legs grouped at the sites. A form is a $k$-tensor isomorphic to $Y$ over $\kb$ by invertible maps at the individual sites, up to such maps over $k$. Site permutations are excluded. For split recognition see \cite[\S13]{XI}. Divisors of split products are classified in \cite{Div}. A divisor has split higher-label sets and one constant algebra class on each pair. Here no divisor assumption is made.
+
+For every $F\subseteq V$, including the empty set, form
+\[
+ P_F=\prod_{H\supseteq F,\,|H|\ge3}[a_H],\qquad [a]=\{1,\ldots,a\}.
+\]
+Thus $P_\varnothing=\Omega$ is the set of full assignments. The maps $P_F\to P_G$ for $F\subseteq G$ forget coordinates. Let $W$ be the group of automorphisms of this entire diagram, fixing the subsets. It allows permutations of a digit depending on the digits on its strict supersets. A finite datum is a continuous homomorphism $\rho:\Gamma\to W$, considered up to conjugacy. For now keep an identification of the diagram, called a marking.
+
+For a finite $\Gamma$-set $P$ use $k[P]$ for its algebra of equivariant scalar functions into $\kb$, a finite product of finite separable extensions. Let $T(P)=\Res_{k[P]/k}\Gm$. All sets below have the $\rho$ action. Put
+\[
+ T_j=\prod_{|F|=j} T(P_F),\qquad
+ d_j:T_j\longrightarrow T_{j-1},\qquad Z_j=\ker d_j \quad(j\ge1).
+\]
+A function on $P_F$ contributes to each $P_{F\setminus\{i\}}$ by pullback, with exponent $(-1)^s$ when $i$ has position $s$ in the increasing list of $F$, counting from zero. Multiply the contributions. In particular $d_1$ multiplies incident functions on $\Omega$. The two ways of removing a pair cancel. These are commutative algebraic groups and all their cohomology below is ordinary continuous Galois cohomology of geometric points.
+
+\begin{thm}[Classification]\label{forms}
+For a fixed marked diagram the classes of forms are exactly
+\begin{equation}\label{answer}
+ \{\xi\in H^2(k,Z_2):\ \ind(\beta_{ij,u})\mid a_{\{i,j\}}
+    \text{ on every orbit }u\text{ of each }P_{\{i,j\}}\}.
+\end{equation}
+Here $\beta$ is the image in $H^2(k,T_2)=\prod_{i<j}\Br(k[P_{ij}])$, componentwise by Shapiro's lemma. To remove the marking, for each representative $\rho$ take the orbits of its centralizer in $W$. Equivalently identify pairs $(\rho,\xi)$ by simultaneous transport by $W$.
+\end{thm}
+
+\section{The complex is integrally exact in positive degrees}\label{complex}
+\begin{lem}\label{exact}
+Each $Z_j$ is a torus and $d_{j+1}$ has image $Z_j$ for $j\ge1$. Here an out-of-range term is trivial. These statements hold for the descended tori even when the geometric choice of a base assignment does not descend.
+\end{lem}
+\begin{proof}
+Over $\kb$ choose a base value for each higher label. The cocharacter lattice of $T(P_F)$ has the following integral basis. For each subset $B$ of the higher labels containing $F$ and each assignment of nonbase values to $B$, use the indicator specifying those entries, free elsewhere. Include the constant for $B=\varnothing$. Indeed in one digit the constant and the nonbase singleton indicators form a unimodular basis. Take tensor products. Pullback takes a named basis vector to the identically named one.
+
+Fix one such $B$ and its values. Its copies occur precisely at $F\subseteq I_B=\bigcap_{H\in B}H$, using $I_\varnothing=V$. The complex on them is the augmented simplex chain complex on $I_B$, with the empty face in degree zero. For nonempty $I_B$ coning to any vertex gives an integral contraction, and for empty $I_B$ only the degree-zero term occurs. This proves split exactness in positive degrees over $\Z$ on geometric lattices, including saturated images. Thus the torus maps have connected kernels and the stated images geometrically. The maps are equivariant, and these kernel and image identities descend. We used no exactness of the functor of taking rational points.
+\end{proof}
+
+\section{The actual stabilizer}\label{stab}
+Let $G$ denote the stabilizer of the \emph{tensor}, rather than its span, in the product of general linear groups at the sites. At first consider the untwisted diagram. There is a split exact sequence
+\[
+               1\longrightarrow G_0\longrightarrow G
+                       \longrightarrow W\longrightarrow1 .
+\]
+Indeed for each $F$ of size at least two, intersect the images of acting by single-site endomorphisms on $Y$ at the sites in $F$. The center of the resulting algebra is the function algebra on $P_F$ by \cite[Lemmas 2.1--2.2]{Div}. Inclusions for nested sets induce the displayed forgetting maps. The joint primitive blocks at a site are the compatible tuples of pair-center readings at the site. These identify $P_i$, and full compatible assignments identify $\Omega$. In detail, every higher coordinate is read at its own support and agreement with this reading is forced at each incident pair by the inclusions. Conversely independent higher coordinates give all compatible tuples. Thus a stabilizer element acts on the entire diagram. Conversely a diagram permutation acts by permuting the incident summands at every site while keeping the pair indices fixed. The sum over assignments with equal coefficients is preserved. This is a section over $k$.
+
+\begin{lem}[Central presentation]\label{central}
+After twisting by $\rho$ via this section, there is an exact sequence
+\[
+ 1\longrightarrow Z_2\longrightarrow
+ M=\prod_{i<j}\Res_{k[P_{ij}]/k}\GL_{a_{\{i,j\}}}
+ \longrightarrow {}_\rho G_0\longrightarrow1.
+\]
+The first map is the inclusion in the center $T_2$ of $M$.
+\end{lem}
+\begin{proof}
+Work geometrically. At each pair value apply an invertible matrix at the positive endpoint in the boundary convention and its inverse transpose at the other. Both ends know the pair value. The two actions preserve the shared diagonal tensor. A stabilizer element fixing the diagram acts on every pair matrix algebra by an inner automorphism, and the opposite actions are matched by transpose transport \cite[\S13]{XI}. Remove those actions by the displayed matrices. On each incident summand the remaining operation commutes with the full tensor product of the pair matrix algebras and hence is scalar. The scalar tuple lies in $Z_1$ since each full assignment has nonzero component and is fixed. By Lemma \ref{exact} all these tuples are obtained from pair scalars. A kernel element must be scalar on each pair by its conjugation action, and these scalars lie precisely in $\ker d_2$. The construction commutes with the diagram permutations, giving the twisted assertion.
+\end{proof}
+
+\section{Proof of the classification and its arithmetic}\label{proof}
+\begin{proof}[Proof of Theorem \ref{forms}]
+Galois descent gives $H^1(k,G)$ since the ambient product of general linear groups has trivial $H^1$ by Hilbert 90 \cite{Serre}. Explicitly a geometric comparison with the model gives a cocycle, and trivializing a stabilizer cocycle in the ambient product gives a rational tensor. In the split sequence for $G$, a cocycle with prescribed projection $\rho$ consists of its section lift times a cocycle in the corresponding twisted kernel (write the kernel component on the left). With the marking this gives $H^1(k,{}_\rho G_0)$. Changing the marking acts by $W$, with only the centralizer left for a fixed $\rho$.
+
+Lift such a kernel cocycle to a continuous cochain $m_\sigma$ in $M(\kb)$, possible by geometric surjectivity and finite image. Its defect
+\[
+                  m_\sigma\,\sigma(m_\tau)\,m_{\sigma\tau}^{-1}
+\]
+is a two-cocycle in $Z_2$ for the indicated twisted actions. This gives $\xi$. In $T_2$ it is exactly the Brauer defect of the projected projective matrices, hence has the required index divisibilities by the classification of central simple algebras \cite{CSA}. We use the connecting-map sign convention for all classes.
+
+Conversely take a representing cocycle $z$ for $\xi$. Over each orbit field choose a central simple algebra of the specified degree and image class. Its projective cocycle gives by Shapiro a cocycle in $M/T_2$. Lift to $M$. The resulting defect agrees in $H^2(k,T_2)$ with the image of $z$, so multiplying the lifts by a $T_2$-cochain makes the defects equal as cocycles. Projecting to $M/Z_2$ now gives the required form.
+
+Finally suppose two classes give the same $\xi$. Choose lifts $m,m'$ with the same actual defect by changing a $Z_2$-cochain. Then $m'_\sigma m_\sigma^{-1}$ is a cocycle for the action $\sigma*x=m_\sigma\sigma(x)m_\sigma^{-1}$. This action is genuine because the defect is central. The twisted group is a product of restrictions of unit groups of central simple algebras. Its $H^1$ is trivial by noncommutative Hilbert 90 and Shapiro. Thus the two projected cocycles are cohomologous. This proves injectivity as well as the precise image.
+\end{proof}
+
+\begin{prop}[Products and extensions]\label{product}
+For products take the Cartesian product of the diagrams with diagonal action. On it the class is the sum of the pullbacks of the two classes to $H^2(k,Z_2^{\rm new})$. Scalar extension restricts both the finite action and the class. A field extension splits a form exactly when it trivializes the finite action and kills the restricted class.
+\end{prop}
+\begin{proof}
+At every pair the two conditional matrices act by their tensor product, evaluated at the two projected labels. Its scalar defect is the product of the defects. The projection pullbacks commute with every $d_j$ so land in the asserted kernel. The permutation section respects the product when labels are identified as pairs. Restriction follows from the cocycle construction, and the trivial form is characterized by the trivial action and zero class.
+\end{proof}
+
+When the finite action is trivial, the integral splitting in Lemma \ref{exact} is rational. Thus $H^2(k,Z_2)$ injects into the pair classes with image exactly the tuples whose signed vertex sums vanish at every incident assignment. Higher labels may still change a pair class. Requiring the class to be constant at each pair recovers exactly the divisor case \cite{Div}.
+
+\begin{cor}[A triple presentation]\label{cd}
+If $k$ has cohomological dimension at most two, then
+\[
+ H^2(k,Z_2)\simeq
+ \operatorname{coker}\left(\prod_{|F|=4}\Br(k[P_F])
+                 \xrightarrow{d_4}\prod_{|F|=3}\Br(k[P_F])\right).
+\]
+The index test uses $d_3$ of a representative in the right-hand group.
+\end{cor}
+\begin{proof}
+For any torus $D$, the geometric points modulo torsion form a discrete rational vector space, with no positive continuous cohomology by averaging on finite quotients. Thus $H^j(k,D)=0$ for $j\ge3$ under the stated hypothesis. Use $1\to Z_{j+1}\to T_{j+1}\to Z_j\to1$ for $j=2,3$ and Shapiro. The maps are the indicated alternating restrictions.
+\end{proof}
+In particular the cokernel need not be used over a number field with real places. The next calculation works in every characteristic-zero field directly.
+
+\section{Linear triple systems}\label{linear}
+Assume the only sizes greater than one are on a family $\mathcal H$ of triples, no two sharing a pair. Then the finite action is just an action on each individual label set $P_H$. Write
+\[
+                    B_H=\ker(\Br(k)\to\Br(k[P_H])).
+\]
+In the ordinary graph of all pairs, remove one chosen edge $e_H$ of each triple. Call the remaining graph $G$. The other two edges in each active triple form a path. Let $G_*$ consist of the union of those paths.
+
+\begin{thm}[Relative Brauer classes on paths]\label{path}
+For the fixed finite action the unmarked forms correspond bijectively to circulations on $G_*$ with each path edge taking values in its own $B_H$. That is, orient the edges once and require the signed sum at each vertex to vanish. If all $B_H=B$, the group is $B^{b_1(G_*)}$, where $b_1$ denotes cycle rank. The choice of the removed edges gives coordinates for the same invariant.
+\end{thm}
+\begin{proof}
+The following description is on tori, before taking cohomology. For every active triple there is a map $T(P_H)\to Z_2$ given by the oriented triangle boundary, with the sign chosen to have coefficient $+1$ at $e_H$. The three pair sets of this triple identify with $P_H$. Projecting to the removed edges splits off the product of these maps. In the kernel of projection all remaining edge functions are constant. Indeed $Z_2$ is generated geometrically by triple boundaries by Lemma \ref{exact}. Every inactive triple has just constant coefficients. Subtracting the removed-edge values times the active boundaries leaves only constant entries, since no active pair belongs to two active triples. The remaining condition is ordinary incidence balance on $G$. Hence
+\[
+                 Z_2 \simeq \prod_{H\in\mathcal H}T(P_H)
+                              \times \Gm^{b_1(G)} .
+\]
+For the second factor one may solve on a spanning forest integrally. All these identifications are equivariant.
+
+Every pair degree is one, so its Brauer image must vanish. On the removed edges this sets the first factor of $H^2$ to zero. On an edge in no triple the remaining class must vanish in $\Br(k)$. On a retained triple edge it must restrict to zero on $P_H$, giving exactly the stated group. The diagram centralizer acts trivially on this group because its representative uses constant edge functions. If all relative groups agree, solve on a spanning forest of $G_*$.
+\end{proof}
+
+For common quadratic $L/k$ with every label a transitive two-point set for $L$, we have $B_H\simeq k^\times/\Nm_{L/k}L^\times$ by cyclic algebra theory. The incidence graph with a node for each site and each triple has the same cycle rank as $G_*$: contract at each triple the incidence with the site common to its two retained edges. A forest therefore gives uniqueness while each independent cycle gives one norm class.
+
+\begin{cor}[Copies can forget a class]\label{powers}
+For a fixed linear triple system with pair sizes one, two forms with the same finite diagram have isomorphic $n$th powers exactly when $n$ kills their difference in the circulation group.
+\end{cor}
+\begin{proof}
+The label set becomes $P_H^n$. The relative kernel stays $B_H$, by projection onto one factor and the equivariant diagonal in the opposite direction. The classes on retained edges are constant, so the product law multiplies them by $n$. The unmarked classification now applies.
+\end{proof}
+Thus over a nonsplit diagram tensor powers need not cancel, even when all the edge algebras are commutative. In fact two different forms can become equal after multiplication by a fixed third tensor, as we will see below.
+
+\section{Eight coefficients, checked without cohomology}\label{norm}
+Take the triples $124,235,316$, with respective labels $x,y,z\in\{0,1\}$. Let a quadratic field $L/k$ interchange the two values of all three simultaneously. Over $L$, use at each site the basis of its incident labels. The tensor with coefficient $\lambda_{xyz}$ on each consistent tuple and zero elsewhere is rational in the descended spaces when complementary entries are conjugate. Each of the three outer sites sees one bit and each of the central sites sees two. In any pair of conjugate basis vectors $e,e'$ an explicit $k$-basis is $e+e',\,s(e-e')$ with $0\ne s\in L$ of trace zero.
+
+Write the entries at $000,001,010,100$ as $u,v,w,z_0$ in $L^\times$. The entries at the other corners are forced. Then
+\begin{equation}\label{oct}
+                        r=v w z_0/u .
+\end{equation}
+\begin{thm}[The norm test]\label{normthm}
+Such an array is geometrically of the given shared form exactly when $r\in k^\times$. Two such arrays are equivalent over $k$ exactly when their values of $r$ agree modulo $\Nm_{L/k}L^\times$. Every class occurs, with entries $1$ at $000,111$ and $a$ elsewhere for $a\in k^\times$ representing the class.
+\end{thm}
+\begin{proof}
+First justify that the coefficient problem is the whole problem. The three higher centers and the joint site projectors are intrinsic by \S\ref{stab}. Over $L$ they cut all site spaces into lines. For a form with this diagram the lines at every site occur in conjugate pairs. Choose bases on one from each pair and use their conjugates. This gives exactly the arrays above, with nonzero coefficients on all consistent assignments. Conversely their evident projectors transport, and the eight components make the tensor concise. A comparison with the split model has to respect those projectors up to flips: for each triple its two independent projectors already fill the dimension two of the split transport algebra. Thus the only remaining operations are site scalings and independent flips. One-bit scalings can be absorbed into the two-bit ones.
+
+Geometrically an array factors as a product of three two-bit functions exactly when the alternating product on the cube is one. Necessity follows by cancellation. For sufficiency normalize at $000$ and successively at the three one-bit corners and the three two-bit corners by functions on the indicated subsets, keeping earlier corners fixed. The last corner is forced. This test is exactly $r=\bar r$.
+
+A conjugation-compatible pair function with entries $p,q,\bar q,\bar p$ in order $00,01,10,11$ changes $r$ by $\Nm(q)$. A flip of the first bit replaces $r$ by $\Nm(vw)/r$, and the other flips behave in the same way. The quotient has exponent at most two. This proves necessity even with unmarked coordinates.
+
+For sufficiency take the ratio of two arrays and use a pair function to normalize $u$ to one with off-diagonal entries one. Write the resulting other entries as $v,w,z_0$. We must realize them with pair functions on $xy,yz,zx$ having diagonal entries one and $01$ entries $f,g,h$. The equations are
+\[
+                v=g\bar h,\qquad w=f\bar g,\qquad z_0=\bar f h .
+\]
+Choose $f$ with $\Nm(f)=wz_0/\bar v$, possible because $vwz_0$ is a norm. Put $h=z_0/\bar f$ and $g=vf/\bar z_0$. These solve the equations. Finally the stated representative gives $a^3$, in the class of $a$.
+\end{proof}
+For $k=\Q$, $L=\Q(\sqrt{-1})$, take $a=1$ and $3$. The second is not a rational norm, since $3$ divides a sum of two integer squares only if it divides both terms, so the valuation of a nonzero rational norm at $3$ is even. These forms have identical finite diagrams and pair algebras and are inequivalent. Their tensor squares agree by Corollary \ref{powers}. The obstruction is a coefficient on a cycle, even though no pair carries a nontrivial matrix factor.
+
+\section{Paying for a common extension}\label{trace}
+Let $E/k$ be finite separable. Write $D_V(E)$ for the multilinear trace form $(x_i)\mapsto\operatorname{Tr}_{E/k}(\prod_i x_i)$, using trace duality to regard it as a tensor. It becomes one shared label of size $[E:k]$ after splitting.
+
+\begin{thm}[An exact field test by tensor multiplication]\label{cat}
+For any two nonzero concise tensors $R,S$ at the same sites, there is a finite extension $E/k$ with $R D_V(E)\simeq S D_V(E)$ over $k$ exactly when $R$ and $S$ are geometrically equivalent. For a prescribed $E$, equivalence over $E$ suffices. It is also necessary when $|V|\ge3$ and the common transport algebras $C_V(R),C_V(S)$ of \cite{Div} are both $k$.
+\end{thm}
+\begin{proof}
+An $E$-linear comparison gives $k$-linear maps on the enlarged site spaces. Over $\kb$ the trace tensor is the sum of the diagonals indexed by embeddings of $E$. The maps just constructed apply the corresponding conjugate comparison in each block. This proves sufficiency. Any geometric comparison is defined over some finite extension. Conversely go to $\kb$ and cancel the split shared label by \cite[Theorem 5.1]{Div}.
+
+For the prescribed-field converse, $C_V(D_V(E))=E$ by multiplication and dimension after splitting. Lemma 2.1 of \cite{Div} recovers this same algebra from each enlarged tensor. A comparison intertwines the actions of $E$ at every site up to the same $k$-automorphism of $E$. Acting by its inverse on the trace factors preserves the target and makes the maps $E$-linear. In one embedding block they are an equivalence over $E$, as claimed.
+\end{proof}
+
+For \S\ref{norm} the all-site transport is scalar since there is no all-site higher label. Thus the least degree of a common trace factor equating the two rational examples is two. A split bit on precisely the same sites could never do it. This is exact multiplication by a returned tensor, with invertible changes of basis on the enlarged sites.
+
+\section{Four sites and the exact local-global kernel}\label{hasse}
+Fix the entire finite diagram and its marking over a number field. Local comparisons in this section respect that marking. This removes a separate failure coming from different finite algebras that are locally isomorphic, as in \cite[\S18]{XI}. The remaining obstruction can be nonzero even with the very same diagram over the ground field.
+
+For each field component $K$ of $k[P_V]$ take the field factors $L_i/K$ of the four triple algebras over it, listing all components of all four. Define
+\[
+ g=\gcd_i[L_i:K],\quad
+ C_v=\ker\left(\Br(K_v)\longrightarrow
+          \prod_{i,w\mid v}\Br((L_i)_w)\right),\quad
+ h=\operatorname{lcm}_{v}|C_v|.
+\]
+At finite places $|C_v|$ is the gcd of the listed local degrees. At a real place it is two if all factors are complex and one otherwise, and at a complex place it is one. Hence $h\mid g$.
+\begin{thm}[Marked Hasse kernel]\label{hasseThm}
+On four sites the group of differences invisible over every completion is the product, over these $K$, of cyclic groups of order $g/h$. It acts freely and transitively on each nonempty fiber of the marked localization map. It is zero on fewer sites. For a four-site failure every triple size must therefore be at least two, and every site dimension is at least eight.
+\end{thm}
+\begin{proof}
+For at most two sites $Z_2=1$. On three sites $d_3$ identifies $T_3$ with $Z_2$ and the Brauer local-global injection applies. On four sites
+\[
+              1\longrightarrow T_4\longrightarrow T_3
+                           \longrightarrow Z_2\longrightarrow1.
+\]
+By Shapiro and $H^3(K,\Gm)=0$ for number fields and their completions \cite{ClassField}, the $H^2$ in question is the cokernel on Brauer groups. Invert the entries with negative incidence sign. On each component this gives diagonal restriction $\Br(K)\to\prod_i\Br(L_i)$. A class vanishing locally has representatives $b_i$ with local invariants
+\[
+                \operatorname{inv}_w b_i=[(L_i)_w:K_v]\,c_v
+\]
+for a finite-support list $c_v\in\operatorname{inv}_v\Br(K_v)\subset\Q/\Z$. The list exists by the local cokernel description and may be chosen zero where all the data vanish. Reciprocity in each $L_i$ says $[L_i:K]\sum_v c_v=0$. Thus $\sum_v c_v$ lies in $(\Q/\Z)[g]$. Changing local lifts changes the sum by the subgroup generated by the $C_v$, namely $(\Q/\Z)[h]$. Subtracting a global class changes it by zero.
+
+If the sum vanishes modulo this subgroup, adjust finitely many lifts so the sum is zero. Reciprocity over $K$ supplies one global class giving the $b_i$. Conversely prescribe any element killed by $g$ at one finite place and put zero elsewhere. The resulting local lists over each $L_i$ satisfy reciprocity and hence come from global $b_i$. This proves the group calculation. Every locally trivial difference maps to zero in the pair Brauer groups by their local-global injections, so adding it preserves all index bounds in \eqref{answer}. If some triple has size one, its projection to the all-site set is a bijection, so each $g=1$. Otherwise each site sees three labels of size at least two.
+\end{proof}
+
+\section{Two explicit rational tensors of format \texorpdfstring{$8^4$}{8 by 8 by 8 by 8}}\label{explicit}
+Use $K=\Q(\sqrt{13},\sqrt{17})$ with commuting involutions $\sigma,\tau$ changing the first and second radicals respectively. Label the four triples by their missing vertex. Put a bit $x_i$ on triple $V\setminus\{i\}$, with the action of $\sigma^s\tau^t$ adding
+\[
+                            (s,t,s+t,s)
+\]
+over $\F_2$. Use no other nontrivial labels. This reuses the locally cyclic field of \cite[\S18]{XI}. The four label fields are the quadratic fields of $13,17,221,13$. Every decomposition group is cyclic: 17 is a square at 13, 13 is a square at 17, 17 is a square at 2, and the other finite places are unramified. At infinity all embeddings are real. At every place one of the three quadratic characters is trivial on the decomposition group. Thus $g=2,h=1$ over the base field $\Q$ in \S\ref{hasse}.
+
+In the descended site spaces, define $Y_q$ by assigning the following coefficient to each consistent tuple, all others zero:
+\begin{equation}\label{example}
+  U=x_1+x_2+x_3,\quad V'=x_1+x_4\quad\text{in }\F_2,\qquad
+  \lambda(x)=
+   \begin{cases}q&(U,V')=(1,1),\\1&\text{otherwise}.\end{cases}
+\end{equation}
+Both bits are invariant. For an explicit rational basis at each site use the two orbits of its three-bit tuples. Choose a representative $o$ in each. With $a,b\in\{0,1\}$ put
+\[
+ v_{o,a,b}=\frac{1}{4(\sqrt{13})^a(\sqrt{17})^b}
+         \sum_{s,t=0}^1 (-1)^{as+bt}e_{\sigma^s\tau^t o}.
+\]
+These vectors are fixed under semilinear descent and form a basis by character orthogonality. The inverse has coefficients $(-1)^{as+bt}(\sqrt{13})^a(\sqrt{17})^b$.
+
+\begin{thm}[Same marked tensor at every place]\label{eight}
+$Y_1$ and $Y_5$ are isomorphic over every completion of $\Q$ respecting the diagram. They are inequivalent over $\Q$ even without the marking. Thus the site and dimension lower bounds of Theorem \ref{hasseThm} are simultaneously attained for marked failure.
+\end{thm}
+\begin{proof}
+We compute the entire gauge test. A compatible array on the four orbits is specified by $A_{uv}\in K^\times$ at representatives $(0,0,u,v)$. Other coefficients are their conjugates. The alternating product on the four-cube is the only obstruction to geometric site factorization, by the same successive normalization as in \S\ref{norm}. For
+\[
+                \delta=A_{00}A_{11}/(A_{01}A_{10})
+\]
+the product is $\delta\,\tau\delta/(\sigma\delta\,\sigma\tau\delta)$ because translation by $(s,t,s+t,s)$ changes parity by $s$. Thus the geometric condition is $\delta\tau\delta\in\Q^\times$. This holds for \eqref{example} since $\delta=q$. All coefficients are nonzero. As in \S\ref{norm} the intrinsic lines force every marked isomorphism to be a product of site scalars.
+
+A scalar function at site $i$ is unchanged by flipping the missing bit $x_i$. The last two sites therefore give arbitrary functions on the rows and columns of $A$, eliminating everything except $\delta$. Flipping $x_2$ sends $(u,v)$ to $(1-u,v)$ with conjugation $\tau$ upon returning to a representative. Its possible contributions to $\delta$ are $b/\tau b$. Flipping $x_1$ sends $(u,v)$ to $(1-u,1-v)$ with conjugation $\sigma$. Its contributions are $c\,\sigma c$. All such contributions occur by choosing one pair of entries and putting ones on the other. Consequently the marked array is equivalent to the all-ones array exactly when
+\begin{equation}\label{norm4}
+                         \delta\,\tau\delta\in\Nm_{K/\Q}K^\times .
+\end{equation}
+For sufficiency divide by $c\,\sigma c$ with the prescribed total norm and apply quadratic Hilbert 90 to the remainder. The calculation works over each completion with $K$ replaced by its finite étale base change, including split factors.
+
+Locally $K$ is either four copies of the base or a product of two copies of a quadratic extension. Every square is a norm. Globally $25$ is not a norm, as the following Hilbert symbol calculation shows. Put $L=\Q(\sqrt{17})$. If $\Nm_{K/\Q}c=25$, then $z=\Nm_{K/L}c$ has norm $25$ over $\Q$, so $z=5u/\tau u$ for $u\in L^\times$. For each place $w$ of $L$ put $\epsilon_w=(u,13)_w$. At places of $\Q$ not split in $L$, the element 13 is a square over the unique completion of $L$ above that place by local cyclicity of $K$. Thus $\epsilon_w=1$ there. At a split place $v$ with places $w,w'$ of $L$, the norm condition $(z,13)_w=1$ yields
+\[
+                          \epsilon_w\epsilon_{w'}=(5,13)_v .
+\]
+The rational symbol on the right is negative exactly at 5 and 13. Both odd-prime tests are nonsquares, the symbol at 2 is positive since both units are one modulo four, and the real symbol is positive. Of these two negative places only 13 splits in $L$. Multiplication now contradicts Hilbert reciprocity over $L$ \cite{ClassField}. This proves marked inequivalence. Finally the all-ones array is preserved by every compatible diagram permutation, so its orbit cannot acquire a new marked class on forgetting the marking.
+\end{proof}
+
+The construction uses the biquadratic norm obstruction as an input to tensor equivalence. Its force here is that all local comparisons can keep the same marking, and the price in site dimension is minimal under that requirement. It also explains why even knowing every pair algebra and every higher-label projection can miss a scalar relation.
+
+
+\paragraph{Local maps without solving any norm equation.}
+There is a three-factor certificate for each completion. View the sixteen bit strings as the vertices of a cube. The four strings with coefficient $q$ form the orbit of $x=(0,0,1,1)$. Let a subgroup of order two containing the local decomposition group be generated by $g$. Choose $h$ from the two weight-three translations $\sigma,\sigma\tau$ outside this subgroup. Take the length-three path from $x$ to $x+h$ flipping the coordinates of $h$ in increasing order. On each edge in turn put exponent $+1,-1,+1$ and do the same on its translate by $g$. An edge flipping coordinate $i$ specifies one basis value at site $i$, so this means multiplying that basis vector by $q$ to the indicated power. These local maps are invariant under $g$. Internal vertex contributions cancel, leaving exponent one exactly at the four endpoints. This proves local equivalence by explicit diagonal matrices in the split bases. The script \texttt{hasse.py} writes the two rational arrays and checks all three certificates.
+
+\section{The least splitting degree over number fields}\label{degree}
+\begin{prop}
+Let $k$ be a number field. Let $k_0$ be the fixed field of $\ker\rho$. After passing to $k_0$ let $m$ be the least common multiple of the indices of all components of the pair classes, taking $m=1$ for an empty list. The least splitting degree of the form is $[k_0:k]m$. When $|V|\ge3$ and $a_V=1$, this is also the least degree of a field whose trace tensor makes the form equivalent to the split model under multiplication.
+\end{prop}
+\begin{proof}
+Any splitting extension must contain $k_0$, and its relative degree is divisible by all the indices. Over $k_0$ the diagram is constant and the pair map on $H^2$ is injective. Choose an extension of degree $m$ having local degree $m$ at every finite place with a nonzero invariant, and totally imaginary above each obstructed real place (then $m$ is even). For $m>1$ use a monic polynomial of degree $m$ with irreducible separable reduction at the specified finite places and at one additional place. Require no real roots at the specified real places, an open condition attained for example near a product of positive quadratics. Weak approximation supplies the coefficients. The local invariants vanish by the local degree rule and reciprocity gives splitting. The case $m=1$ is immediate. Apply Theorem \ref{cat} since the all-site transport is scalar.
+\end{proof}
+
+\section{Limits and further questions}
+The classification is by isomorphisms. It does not classify degenerations or approximate tensor restrictions. The examples use the classical cohomology of tori and central simple algebras. The marked kernel in \S\ref{hasse} concerns a fixed finite diagram. Without the marking one must compare the orbits of a single global centralizer against many local centralizers, and even distinguish locally isomorphic finite diagrams. In higher dimensions the positive-degree complex remains exact, but more than one boundary group intervenes in localization. How far can the gcd calculation be extended? Which multipliers cancel against \emph{all} tensors when the multiplier itself carries nonsplit higher labels?
+
+\begin{thebibliography}{9}
+\bibitem{XI} J. Gray, \TG{XI}, \S\S13, 18.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, \S\S2--5, 26 December 2026.
+\bibitem{Serre} J.-P. Serre, \emph{Galois Cohomology}, Springer, 2002, Chs.~I, III.
+\bibitem{CSA} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017, Chs.~2, 4.
+\bibitem{ClassField} J. S. Milne, \emph{Class Field Theory}, local and global reciprocity, and J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, Ch.~VIII.
+\end{thebibliography}
+\end{document}

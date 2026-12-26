@@ -1,0 +1,5 @@
+Three-site realizations of 75 cosets: 3875 points vs independent Hermite reduction
+Relative powers: 18048 comparisons and 73 repeated meeting patterns
+320 repeated multipliers have identical kernels at all tested powers
+Four sites: 64 product entries matched by equivariant site permutations of sizes 64,64,16,16
+Nested binary trees with three rational roots: 4680 conditional choice lists

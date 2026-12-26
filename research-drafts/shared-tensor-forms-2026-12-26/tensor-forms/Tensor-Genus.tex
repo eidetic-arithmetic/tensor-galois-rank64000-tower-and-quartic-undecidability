@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The unmarked genus}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The unmarked genus}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\title{The unmarked genus of a shared tensor\\[4pt]\large A finite reciprocity calculation and two dimension thresholds}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which global tensors become isomorphic to a given one over every completion, with independent changes of labels allowed at different places? For forms of products of shared indices we compute the whole genus over a number field. One integral presentation in the triple and quadruple labels retains the action on every fiber, including real places. If each site meets at most two nontrivial indices, the size of the genus depends only on the finite label action. The least possible maximum site dimension for a nontrivial genus is six. For unbounded genus at fixed format the threshold is eight. Both thresholds occur on three sites over the rationals.
+\end{abstract}
+
+\section{Comparisons with independent local choices}\label{genus}
+Let $k$ be a number field. Fix ordered sites $V$ and an integer $a_H\ge1$ on each subset of size at least two. Work with the $k$-forms of
+\[
+                 \bigotimes_{H}\left(\sum_{j=1}^{a_H}\bigotimes_{i\in H}e_{i,H,j}\right)
+\]
+with legs at each site grouped together. Isomorphisms are independent invertible linear maps at the sites, which are fixed throughout. The \emph{genus} of a form $X$ consists of the global isomorphism classes isomorphic to $X$ over every $k_v$. Each completion may use its own isomorphism.
+
+We recall the exact inputs from \cite[Theorem 1.1]{Forms}. For every subset $F$ let
+\[
+ P_F=\prod_{H\supseteq F,\ |H|\ge3}[a_H].
+\]
+Let $W$ consist of all permutations of this diagram commuting with the forgetful projections and fixing each subset of sites. An action $\rho$ of the absolute Galois group $\Gamma$ on the diagram factors through the finite Galois group $G=\Gal(L/k)$ of its splitting field. Put $C_j=\bigoplus_{|F|=j}\Z[P_F]$. The integral coboundary $\partial:C_3\to C_4$ sends $[x]$ at $F$ to the sum of its images at $J=F\cup\{i\}$ with signs $(-1)^s$ for the position $s$ of $i$ in $J$, starting at zero. Put $C=C_3$ and $M=\ker\partial$.
+
+Let $T_j$ denote the torus of invertible functions at level $j$, with character group $C_j$. Its signed boundary $d_j$ multiplies pullbacks with the same incidence signs. For $Z_j=\ker d_j$ the image of $d_{j+1}$ is $Z_j$ for $j\ge1$, and $M=X^*(Z_2)$ by geometric integral exactness \cite[Lemma 2.1]{Forms}. For a fixed marking the second datum is
+\[
+ \xi\in H^2(k,Z_2),\qquad
+ \ind(\beta_{ij,u})\mid a_{\{i,j\}} .
+\]
+Here $\beta$ is its image in $H^2(k,T_2)$ and $u$ runs over the orbits of each pair set. Each component is a Brauer class over the corresponding orbit field. Unmarked isomorphism is simultaneous transport of $(\rho,\xi)$ by $W$. All this applies over the completions as well.
+
+Choose a finite set $\Sigma$ including the infinite places, the ramified places of $L/k$, the support of the localized class of $X$, and one finite place per conjugacy class of cyclic subgroups of $G$, including the trivial subgroup. Such places exist by Chebotarev. Choose decomposition groups $D_v\le G$. Omit complex places from the tuples below. At a real place put $N_v=1+\tau_v$ on $M$, where $\tau_v$ is the image of complex conjugation, possibly the identity.
+
+\begin{thm}[The full comparison]\label{decision}
+The following finite prescription enumerates the genus exactly.
+\begin{enumerate}
+\item Up to $W$-conjugacy take all homomorphisms $\rho':G\to W$ conjugate to $\rho$ on each $D_v$ for $v\in\Sigma$. For each use the new actions on $C,M$ in the next steps.
+\item Present the finitely generated group
+\begin{equation}\label{lattice}
+ \lat_\Sigma=
+ \frac{\{(y_v)\in\bigoplus_{v\in\Sigma,\ v\ {\rm noncomplex}} C^{D_v}:
+                 \partial y_v\text{ is independent of }v\}}
+      {\Delta C^G+\bigoplus_{v\ {\rm real}} N_v M}.
+\end{equation}
+The notation $\Delta$ means diagonal insertion. For finite $v$ insert $M^{D_v}$ at its own position. For real $v$ insert $M^{D_v}/N_vM$.
+\item Let $e$ be the least common multiple of the orders of the given local classes, taking one for zero. Take all characters of $\lat_\Sigma$ with values in $(\Q/\Z)[e|G|]$. Retain a character precisely when at every position its restriction is a transport of the given local character by \emph{some} diagram isomorphism for $D_v$.
+\item Take the orbits of the retained characters by the \emph{global} centralizer $C_W(\rho'(G))$. Combine these orbit lists over the representatives of step 1.
+\end{enumerate}
+\end{thm}
+The data required are the finite diagram action, decomposition groups and the local invariants of the given form. The theorem enumerates arithmetic isomorphism classes from these data. It makes no complexity claim about extracting the data from a dense array. The presentation keeps the lifts of the local choices, so an automorphism permuting these lifts is accounted for even if it acts trivially on their differences.
+
+\section{A presentation for arbitrary number-field tori}\label{torus}
+For an abelian group $B$ write $B^\vee=\Hom(B,\Q/\Z)$. The following statement also applies when the action on the character lattice is not faithful.
+\begin{thm}[Supported classes]\label{support}
+Let $T$ be a torus split by $L$ and let its character lattice $M$ be embedded in a permutation $G$-lattice $C$. Form \eqref{lattice} using equality in $C/M$ for the condition on the $y_v$. Assume $\Sigma$ contains the infinite and ramified places and the finite cyclic representatives. Then, naturally,
+\[
+ \ker\left(H^2(k,T)\to\prod_{v\notin\Sigma}H^2(k_v,T)\right)
+                    \simeq (\lat_\Sigma)^\vee .
+\]
+Localization at a place of $\Sigma$ is dual to the insertion of that local group in step 2. For finite $v$ the pairing uses evaluation of invariant characters and the local Brauer invariant. At real places it uses the same pairing modulo $N_v M$.
+\end{thm}
+
+\subsection{A permutation presentation including real places}
+Let $N=\Hom(M,\Z)$. Choose a permutation lattice $P\to N$ onto invariants for \emph{every} subgroup $D\le G$. This is possible by taking a copy of $\Z[G/D]$ for each member of an integral basis of $N^D$ and sending the identity coset to that member. Do the same for the kernel to get
+\[
+                 P'\xrightarrow{A}P\longrightarrow N\longrightarrow0 .
+\]
+Write $T_B$ for the torus with cocharacter lattice $B$ in this subsection. Both successive kernel lattices $K$ have $H^1(D,K)=0$ by the invariant surjections and Shapiro's lemma. Consequently
+\[
+ H^2(k,T)=\cok\big(H^2(k,T_{P'})\longrightarrow H^2(k,T_P)\big),
+ \tag{2}\label{coker}
+\]
+and likewise locally. Here are the details of the vanishing used twice. For a torus the geometric points modulo torsion form a discrete rational vector space, whose higher cohomology vanishes by finite averaging. For torsion modules, restriction in degrees at least three is an isomorphism to the product over real places \cite[I, Theorem 4.10(c)]{Milne}, taking the set of all places as allowed there (see also the application immediately after I, Theorem 4.10), then passing to filtered unions of finite submodules. Over a nonarchimedean completion use cohomological dimension two. At a real place $H^3(\mathbb R,T_K)=H^1(\mathbb R,T_K)=0$. Indeed the equivariant exponential sequence identifies the latter with $H^2(C_2,K\otimes\Z(1))$, which is $\ker(1+\tau:K\to K)/(\tau-1)K$ for the original action. This vanishes by the kernel property, also for trivial action since $K$ is torsion free. These vanishings give \eqref{coker} by the two long exact sequences.
+
+For a permutation lattice $P=\Z[Y]$ put
+\[
+ B_v(P)=
+ \begin{cases}
+  P_{D_v}\otimes\Q/\Z&v\text{ finite},\\
+  P^{D_v}/N_vP&v\text{ real},\\
+  0&v\text{ complex}.
+ \end{cases}
+\]
+Here subscripts denote coinvariants. At a finite place use one invariant per orbit of $Y$, represented on any one basis element of the orbit. At a real place only fixed points contribute, by multiples of $1/2$. For this formula and below $N_v$ always uses the order-two group at a real place, even when its image has order one. Define
+\[
+ L_\Sigma(P)=\ker\left(\bigoplus_{v\in\Sigma}B_v(P)
+                       \xrightarrow{\ \sum\ } P_G\otimes\Q/\Z\right),
+\]
+where finite terms project to coinvariants and the real map takes the projected vector divided by two. By Shapiro and the Brauer exact sequence for each orbit field this is precisely the group of classes supported on $\Sigma$ for $T_P$. All global classes have finite support. These identifications are functorial in maps of permutation lattices. Indeed a matrix constant on the orbits of $Y'\times Y$ is a sum of orbit correspondences. A correspondence first pulls back to the orbit of pairs and then takes a norm. On finite local Brauer invariants restriction multiplies by the local degree and corestriction keeps the invariant. This is exactly the matrix on coinvariants. At real places use the fixed points modulo two. The same argument, or the Tate pairing for the order-two group, identifies the dual real lattice with $(P^*)^{D_v}/N_vP^*$, where $P^*=\Hom(P,\Z)$.
+
+The supported version of \eqref{coker} is
+\begin{equation}\label{finite}
+             H^2_\Sigma(k,T)=\cok\big(L_\Sigma(P')\to L_\Sigma(P)\big).
+\end{equation}
+For surjectivity lift a supported class by \eqref{coker}. Outside $\Sigma$ its lift is locally an $A$-image. Choose preimages of finite support there, then balance their invariant totals by adding a term at one finite place inside $\Sigma$, possible by surjectivity on coinvariants. Subtract the resulting global image. For injectivity on the cokernel, a global preimage of a supported image has entries outside $\Sigma$ in the local kernels of $A$. Move each of those entries to a chosen finite representative of its cyclic decomposition group, using conjugacy. This preserves both its zero image and its contribution to global totals. The resulting supported preimage proves \eqref{finite}.
+
+\subsection{Eliminating the two auxiliary lattices}
+Define
+\[
+ E(P^*)=\left(\bigoplus_{v\ {\rm finite\ in}\ \Sigma} (P^*)^{D_v}
+ \ \oplus\!\!\bigoplus_{v\ {\rm real}} (P^*)^{D_v}/N_vP^*\right)
+                   \big/\Delta(P^*)^G .
+\]
+Thus $L_\Sigma(P)=E(P^*)^\vee$. Since $\Q/\Z$ is injective, \eqref{finite} is the dual of
+\[
+                 \ker\big(E(P^*)\xrightarrow{A^*} E(P'^*)\big).
+\]
+To identify this kernel use a common intermediate description. Write $\delta x(g)=gx-x$. Take tuples
+\[
+        z\in Z^1(G,M),\qquad x_v\in M,\qquad
+                   \delta x_v=z|_{D_v}
+\]
+modulo $(\delta m,(m)_v)$ for $m\in M$ and the real norm terms in $x_v$. The tuple has no complex coordinates. This group is exactly $\lat_\Sigma$. In fact $H^1(G,C)=0$, so write $z=\delta y$ for $y\in C$ and set $y_v=y-x_v$. The choice changes these entries by an invariant diagonal. Conversely choose $y$ to be any one of the $y_v$, and use $x_v=y-y_v$. Their common image in $C/M$ is $G$-fixed. Indeed its stabilizer contains the chosen cyclic representatives and thereby meets every conjugacy class of elements. A proper subgroup cannot do this, since the average number of fixed cosets in a transitive action is one and the identity fixes more than one coset. Thus $\delta y$ takes values in $M$, and the change of $y$ in its coset is among the stated relations.
+
+Use $M\subset P^*$ in place of $M\subset C$ to send this intermediate description into $E(P^*)$ by the same rule $y_v=y-x_v$. Its image is in the kernel because $A^*y$ is invariant. We check that it is the whole kernel. For real places we use the exactness at the first two terms of
+\[
+  0\longrightarrow M^{D_v}/N_vM
+    \longrightarrow (P^*)^{D_v}/N_vP^*
+    \longrightarrow (P'^*)^{D_v}/N_vP'^* .
+\]
+Indeed the degree-zero Tate groups of a lattice and its dual for the order-two group pair perfectly by evaluation divided by two. To see this, if an invariant vector pairs evenly with all invariant covectors, halving its functional on the primitive sublattice of invariant covectors gives an integral functional. Extend it to the whole dual lattice. The norm of this extension recovers the vector because invariant covectors separate invariant vectors over $\Q$. Apply this argument on both sides. The maps $P\to N$ and $P'\to\ker(P\to N)$ are surjective on invariants. Hence the dual injections hold on degree-zero Tate groups. Exactness in the middle follows by the Tate exact sequence for $0\to M\to P^*\to\ker(P\to N)^*\to0$.
+
+Now take a tuple $u_v$ in the kernel, with $A^*u_v$ given by the diagonal of $b\in(P'^*)^G$ (interpreted modulo norms at real places). At a finite place with trivial decomposition group take $y=u_v$. Then $A^*y=b$ and $z=\delta y$ is $M$-valued. At each finite place $x_v=y-u_v$ works. At each real place the restriction of $z$ is a coboundary in $M$ because its decomposition group is conjugate to that at a selected finite place. Choose a solution $x_v$. The discrepancy between $y-x_v$ and $u_v$ is in the real kernel just computed, so correct $x_v$ by an invariant in $M$. This proves surjectivity. If the resulting tuple $y-x_v$ is diagonal in $E(P^*)$, subtract that invariant diagonal from $y$. A finite position now gives $y\in M$, and the real injections give $x_v=y$ modulo norms there. This proves injectivity.
+
+All comparisons respect local insertion. In particular adding $m$ to $y_v$ is achieved by subtracting $m$ from $x_v$. The identifications are natural. For a map of cocharacter lattices lift it between the two presentations generator by generator using the surjections on stabilizer invariants, then lift the induced map of kernels the same way. The common cocycle description gives the induced map independently of those choices. Theorem \ref{support} follows.
+
+\subsection{Proof of Theorem \ref{decision}}
+If another action is conjugate to the original at every place, take a common finite Galois quotient for the two actions. Every element occurs as a Frobenius up to conjugacy, so the actions have the same kernel. Thus the second one factors faithfully through $G$. Conversely the tests in step 1 cover every decomposition group up to conjugacy. At unlisted places the given class is zero, and the only class equivalent to zero is zero. Theorem \ref{support} therefore applies to each candidate diagram.
+
+Quotienting $\lat_\Sigma$ by all the inserted local groups leaves a subgroup of $H^1(G,M)$ by the description using $z$. Indeed the kernel of the map to this cohomology consists precisely of tuples with $z$ reduced to zero. Thus the remaining quotient is killed by $|G|$. Every character with the specified local restrictions is consequently killed by $e|G|$. This justifies the finite search. The index conditions hold globally because they hold at every place after transport, and the index over an orbit number field is the least common multiple of the local indices. Finally the global equivalence is exactly the action in step 4 by \cite[Theorem 1.1]{Forms}. This proves the theorem.
+
+For computation, use orbit sums to obtain the local fixed lattices. Take an integral kernel of the differences of their boundary matrices, then express the denominator in that basis. Smith reduction gives the characters of bounded order. An alternative is to start with a basis of all local insertions, prescribe their values from the local orbits and solve the resulting congruences. The remaining ambiguity is exactly the dual of the lattice intersection in \cite[Theorem 1.1]{Loc}. Comparing two nonzero lifts may require the action on \eqref{lattice} itself.
+
+\section{A permutation translating a nonzero fiber}\label{translation}
+Here is an example where dividing the kernel itself by the centralizer gives an incorrect count. Work over $\Q$ with $L=\Q(\sqrt{13},\sqrt{17})$ and the four quadratic triple labels of \cite[\S9]{Forms}, given by the characters $s,t,s+t,s$ of the biquadratic group. Every decomposition group is cyclic, and one label splits at each place. Use pair sizes two. The diagram group is $W=(C_2)^4$ with independent flips. The finite action is uniquely determined by the local actions because $W$ is abelian.
+
+Choose a completely split finite place $v_0$. On the two places above $v_0$ in each quadratic field put Brauer invariants $(0,1/2)$. For each field add $1/2$ at a place above an auxiliary rational prime inert in that field and zero elsewhere, choosing the four auxiliary primes distinct. For instance take $v_0=43$ and auxiliary primes $19,3,23,5$ respectively, as in the accompanying calculation. These are global Brauer classes $b_i$ by reciprocity. On four sites $H^2(k,Z_2)$ is the quotient of the four Brauer groups by signed diagonal restriction \cite[Theorem 8.1]{Forms}. The signs have no effect on elements killed by two. The tuple $b$ is admissible because all pair images have order dividing two.
+
+Let $w$ flip all four labels. Outside $v_0$ all local representatives are unchanged. The difference $wb-b$ at $v_0$ is restriction of $1/2$ to all four fields. Locally the two classes therefore agree. Globally the required correcting list of diagonal invariants is uniquely determined, since some field splits at each place. It sums to $1/2$, which is impossible for a global diagonal. Thus $w$ interchanges the two distinct elements of that marked fiber, whose size is two by \cite[Theorem 8.1]{Forms}. At $v_0$ the orbit of the local class has size eight, since exactly the identity and the simultaneous flip stabilize it. At the other places the local class is fixed by every flip. Every permitted local tuple is consequently a global translate of this one, and its two lifts are exchanged by $w$. The unmarked genus has size one. In contrast the zero tuple for the same diagram has two inequivalent lifts, since every automorphism fixes zero.
+
+\section{At most two indices at each site}\label{sparse}
+Call $H$ active if $a_H>1$, including pairs. In this section suppose each site belongs to at most two active supports. A \emph{higher label} means an active support of size at least three.
+
+\begin{thm}[Reduction to the action]\label{two}
+Under this incidence hypothesis the genus maps bijectively to the conjugacy classes of diagram actions locally conjugate to the given one. In particular for a fixed diagram the local classes determine the global form even with arbitrary local changes of marking.
+\end{thm}
+\begin{proof}
+We construct an injection into constant Brauer coordinates which is independent of the action, and then check that it suffices for lifting to every candidate action.
+
+First there is a diagram-equivariant exact sequence
+\begin{equation}\label{site}
+                 1\to S\to U\to Z_1\to1
+\end{equation}
+where $S$ is split with trivial $W$-action, $U$ is quasi-trivial for every twist, and the subgroup of constant site scalars of product one has a $W$-equivariant lift to $U$. We give the construction over the algebraic closure. Write an element of $Z_1$ as a list of functions on the sets of higher labels at each site, whose product on all assignments is one.
+
+If several sites see the very same set of labels, multiply their functions, retaining the other functions as free coordinates after choosing one representative. This splits off factors of a quasi-trivial torus, since the original remaining function is recovered by division. For a label $H$ properly contained in another $J$, all sites seeing $H$ see precisely $H,J$. After the preceding operation only one function involves $H$. It must be independent of $H$ and thus descends to $J$. This is equivariant even for permutations of $H$ depending on $J$. Apply this to all contained labels and again combine repeated sets. What remain are empty, singleton and two-label sets in independent maximal digits. No pair of these digits occurs at two remaining sites.
+
+At a site with two digits the function factors as a product of two one-digit functions. Indeed in the total product relation vary these two digits in a rectangle. The other factors cancel, giving vanishing of every two-by-two minor. For each digit $H$, the product of its one-digit functions over its occurrences is constant. Rescale one occurrence to make this product one, putting the lost scalar at that site. The site scalars now have total product one. Thus we have a surjection from the product of the torus of such scalars and, for each $H$, the tuples of functions of $H$ of product one. These tuples form a power of the permutation torus on $H$ by solving for one occurrence. In the kernel each one-digit function must be constant by varying that digit alone. The only relations are product one per digit, with the site scalars determined. This is a split torus fixed by every diagram permutation. Reinsert the free factors set aside earlier. Constant site scalars lift through these operations by using constant functions for the free factors and the remaining scalar coordinates. The construction uses only choices of sites, which $W$ fixes. It uses no preferred value of a digit. Hence all maps descend for every twist, and the factors of $U$ described by solving for one occurrence are still permutation tori. This proves \eqref{site}.
+
+Let $E$ consist of the active pairs with no common higher label. Write $T_E$ for their factor of $T_2$, a split torus with trivial diagram action. Every admissible class has zero pair image away from $E$. This is forced by index one at inactive pairs. For an active pair with a common higher label, each endpoint sees only that pair and that label. At the endpoint the pair value set maps identically to the site value set in coordinates. The vanishing of the signed boundary of the pair classes therefore kills its only possibly nonzero summand.
+
+Form the pullback $R=T_2\times_{Z_1}U$ using $d_2$. The map $R\to U$ has kernel $Z_2$ and is onto. Thus $H^2(Z_2)\to H^2(R)$ is injective by Hilbert 90. Here and in the next paragraph the notation works globally and at each completion. The inverse image $R_E$ of $T_E$ in $R$ is $S\times T_E$ by the lift of constant scalars in \eqref{site}. The quotient $R/R_E=T_2/T_E$ is quasi-trivial. Consequently $H^2(R_E)$ injects into $H^2(R)$ with image the kernel of the projection to $H^2(T_2/T_E)$. We have obtained unique coordinates
+\[
+                       \gamma\in H^2(S\times T_E)
+\]
+for every admissible class. They are preserved by all transports of the diagram. In particular equality everywhere implies equality globally by the injectivity of Brauer localization.
+
+For a locally conjugate action use the very same global $\gamma$. Its image in $H^2(U)$ for the new action is locally zero since all the transported local classes lift. It is zero globally by the Brauer injection on the orbit fields of $U$. Thus its image in $H^2(R)$ comes from $H^2(Z_2)$ for the new action, uniquely. The index bounds hold by localization. This proves both directions of the assertion.
+\end{proof}
+
+\section{Sharp dimension thresholds}\label{sharp}
+The site dimension is the product of the sizes of the incident supports.
+\begin{lem}\label{small}
+Two actions of a finite group on sets of size at most five with equal fixed point counts on every element are isomorphic.
+\end{lem}
+\begin{proof}
+First suppose one action has a global fixed point and the other has none. Every element fixes a point in the latter. A transitive action of degree greater than one has a derangement by averaging. Two orbits of size two cannot work since a group is not the union of two proper subgroups. The only remaining possibility is $2+3$. The image in $S_2\times S_3$ projects transitively on both factors and has no element acting as a flip and a three-cycle. If the kernel of projection to $S_3$ were nontrivial, one could arrange just such an element. Hence the image embeds into $S_3$. The two actions have the same kernel by counting fixed points and the same orbit count by averaging. The other partition must be $1+4$, impossible for a group whose order divides six.
+
+In the transitive case restrict to a point stabilizer. The preceding paragraph gives it a fixed point in the other set, so the transitive sets are isomorphic. In the intransitive case remove common fixed points. Two two-point orbits are determined by their two sign characters with multiplicity. In the $2+3$ case the augmentation character of the three-point action is either two characters of order three or an irreducible character of degree two. Thus one recovers the order-two character and the three-point character separately. The latter determines the kernel, and the transitive image is cyclic of order three or $S_3$, in either of which all subgroups of index three are conjugate.
+\end{proof}
+
+\begin{lem}\label{wreath}
+For an abelian group $A$, elementwise conjugate homomorphisms to $(A\times A)\rtimes C_2$, where the involution exchanges the two coordinates, are conjugate.
+\end{lem}
+\begin{proof}
+The homomorphisms have the same projection to $C_2$. On its kernel they are two ordered pairs of homomorphisms into $A$, pointwise equal up to exchange. The subgroups on which the two pairs agree in the given order and in reverse order cover the kernel. One must be the whole kernel, since two proper subgroups cannot cover a group. Exchange once if necessary. If the projection is nontrivial, choose one element mapping to the exchange. Its two images have the same coordinate sum by conjugacy. Conjugation by $(a,0)$ changes the coordinates by $(a,-a)$ and fixes the entire base subgroup, so one can match the remaining generator.
+\end{proof}
+
+\begin{thm}[Six and eight]\label{six}
+Among forms of shared tensors over number fields the following bounds are sharp.
+\begin{enumerate}
+\item If all site dimensions are at most five the genus is a singleton. A genus of size two occurs over $\Q$ in format $6\times6\times6$.
+\item If all site dimensions are at most seven the genus size is bounded in terms of the format alone. Over $\Q$ the sizes are unbounded in format $8\times8\times8$ even with a fixed split diagram.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Up to dimension seven there are at most two active supports incident to each site, so Theorem \ref{two} applies. For a fixed action its genus is bounded by the number of homomorphisms from its image into $W$, at most $|W|^{|W|}$. There are only finitely many factorizations of the given site sizes.
+
+Up to dimension five, nested active higher labels must both be binary. Each contained label can have just one active strict superset. A maximal binary label with $r$ contained active labels gives the factor $(A\times A)\rtimes C_2$ with $A=(C_2)^r$, because the $r$ flips at each value of the maximal label are independent. Other maximal labels without descendants give symmetric groups of degree at most five. These are independent factors of $W$ even when the supports intersect, since only containment permits dependence. Local conjugacy gives elementwise conjugacy by Chebotarev. Lemmas \ref{small} and \ref{wreath} applied to the factors give a single conjugacy.
+
+For the degree-six example take the locally cyclic extension of \S\ref{translation}, with $G=C_2^2$ and order-two subgroups $H_i$. Give one triple either of the two label sets
+\[
+                 X=\coprod_{i=1}^3G/H_i,\qquad
+                 Y=2(G/G)\amalg G/1 .
+\]
+Use no other active support. On every nontrivial cyclic subgroup there are two fixed letters and two free orbits. Globally the sets have different orbit sizes. More generally the genus of $nX$ consists exactly of $(n-j)X\amalg jY$ for $0\le j\le n$. Indeed for multiplicities $(a,b_1,b_2,b_3,c)$ of the five transitive sets in order of increasing degree, fixed counts give $a+2b_i=2n$ and the degree gives $a+2\sum b_i+4c=6n$. Thus $a=2j$, $b_i=n-j$ and $c=j$. Theorem \ref{two} applies. These tensors can be written as the trace forms $(x,y,z)\mapsto\operatorname{Tr}_{B/\Q}(xyz)$ on the corresponding finite \'etale algebras $B$.
+
+Finally take three sites with all three pair sizes two and a split triple of size two. Since $Z_2=T_3$ via $d_3$, the global datum is an unordered pair of Brauer classes killed by two. Put unordered local invariants $\{0,1/2\}$ at $r$ distinct finite primes, with $r\ge2$ even, and zero elsewhere. The action must remain split. Each prime can be assigned to either of the two classes. Reciprocity requires an even number assigned to the first, which forces the same for the second. Every assignment satisfying this condition occurs and is admissible. The global exchange acts freely, so the genus size is exactly $2^{r-2}$. The site dimensions are $2\cdot2\cdot2=8$.
+\end{proof}
+
+\paragraph{Three different sources of ambiguity.}
+The degree-six example uses the finite diagram alone. The dimension-eight example uses global reciprocity for locally unordered Brauer invariants and has trivial marked kernel. Section \ref{translation} shows a third effect, an action on the choices left after reciprocity. In particular the sharp thresholds here concern the maximum site dimension under unmarked comparisons. For failure with a common marking on four sites see \cite[Theorems 8.1 and 9.1]{Forms}.
+
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Loc} \href{https://github.com/Jason1649/Math/blob/14dda8c97c9d54d0f6120af1f16e0eca31e5a121/research/tensor-galois/tensor-forms/Tensor-Localization.tex}{The local-global kernel of a shared tensor}, 26 December 2026.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems}, 2nd ed., 2006, I, \S4. See Theorem 4.10(c) with all primes.
+\bibitem{Class} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008. We use the local invariant, the global Brauer exact sequence, Chebotarev and the number-field index theorem.
+\end{thebibliography}
+\end{document}

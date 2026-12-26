@@ -1,0 +1,8 @@
+175 Smith congruence systems agree with exhaustive search
+Unordered invariants at 2 through 8 primes, with odd totals rejected: [1, 0, 4, 0, 16, 0, 64]
+All globally inequivalent actions with the six specified letters: [[1, 1, 4], [2, 2, 2]]
+Four-face test at 43 with auxiliary 19,3,23,5 and both ramified primes:
+  zero local tuple gives two global singletons
+  nonzero local orbit gives one global orbit of 16 marked forms
+128 real and finite local tuples for a quadratic field, including real norm relations
+Conditional flip, dihedral order 8: one compatible action, trivial marked kernel
