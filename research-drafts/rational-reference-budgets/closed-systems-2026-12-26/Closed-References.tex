@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.14in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape References after tensor closure}
+\fancyhead[R]{\small Jason Gray}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\K}{\overline{\mathbb Q}}
+\newcommand{\G}{\mathrm{GL}}\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\OO}{\mathrm O}
+\newcommand{\SO}{\mathrm{SO}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\VII}{\textup{VII}}
+\title{References after tensor closure\\[4pt]\large A companion to Galois Theory for Tensor Extensions VII}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A tensor experiment can borrow a map of rank $h$ for the duration of one question. We give it a single nonzero Jordan block. This fixes $h$ vectors and $h$ covectors up to one common scalar in the descent problem. We show how to use both sets through an invariant flag. Closure enters through a branching inequality which removes a large special linear factor even in the presence of a unipotent radical. We also examine how much information can be put into one minimum.
+\end{abstract}
+\section{The experiment}
+Let $V$ have dimension $n$ over $\Q$. Use precisely \VII, \S2 \cite{VII}. In each mixed word in $V,V^*$ the available operations form a rational subspace. Here they contain the structural tensors and are closed under tensor products, permutations and contractions. Questions can reuse a choice, take rational linear combinations and form block matrices. The price is the minimum positive rank, with infinity for an empty minimum. Each question has its own choice of $b$ vector references and endomorphisms of ranks at most $h_i$. Put
+\[
+ s=\sum_i\min(n,h_i),\qquad w=b+2s.
+\]
+Sufficiency means that agreement of the bits for price one on \emph{all} questions forces rational conjugacy of the systems.
+
+\begin{thm}[One missing dimension]\label{main}
+For $n\ge3$, $w\ge n-1$ suffices. For $w\ge n$ the proof works over any characteristic zero field. For odd $n\ge3$ the threshold $n-1$ is sharp over $\Q$, for every allocation. In dimension two the threshold is two, and in dimension one it is zero.
+\end{thm}
+
+We recall the descent statement used throughout. Let $H$ fix all operations pointwise and $N$ preserve each operation space. These are algebraic groups over the ground field. Write $K=\mathbb G_m H\subset N$. By \VII, Theorem 3.1, equal bits give, for every rational choice of references, a geometric map $g$ carrying the spaces across, rational on their rational elements, carrying the references to rational references. Thus
+\[
+                   g^{-1}\sigma(g)\in H
+\]
+and this element fixes the chosen references. Conversely such transports in both directions suffice. This uses arbitrary subspaces in \VII\ and so applies here. A transport without references can always be used to compare intrinsic geometric flags and groups. In particular it conjugates $H$ and $K$ to their counterparts.
+
+\begin{lem}[Two lists from one map]\label{pins}
+Take $p=s+b,\ q=s$ with $p\le n$, or decrease the allowed numbers first. For a general pair of rational lists of $p$ vectors and $q$ rows one can force the cocycle, after scalar correction, into a rational subgroup of $K$ whose semisimple elements fix both lists pointwise. It suffices that the lists are independently linearly independent, the first $q$ vectors pair invertibly with the rows and, for $q>0$, every extra vector projects nontrivially along the common kernel onto the first $q$ vectors.
+\end{lem}
+\begin{proof}
+For $q>0$ take image $E$ the span of the first $q$ vectors and kernel the common kernel of the rows. On $E$ use a single Jordan block with eigenvalue one. A commuting element restricts to a polynomial in this block with constant coefficient $c$ in the nilpotent parameter. Its semisimple part acts on $E$ by $c$ and on the rows by $c^{-1}$. The unipotent part can still act on the Jordan flag. Split the map into rank-one columns and group them within the slots. Supply the remaining $b$ vectors as references, each with nonzero projection to $E$. Their fixation forces $c=1$ since the projection commutes with the element. For $q=0$ use just the given vectors and $c=1$.
+\end{proof}
+We use the following convention below. The group $J$ consists of elements of $K$ centralizing the sum map with $c=1$ and fixing the extra vectors (just their stabilizer for $q=0$). Its \emph{semisimple} elements fix the lists. Dividing the cocycle by $c$ gives a cocycle in $J$, since $c$ is a rational character and scalar division is a homomorphism here when there are no extra vectors. Scalar cocycles are harmless by Hilbert 90. If every semisimple element is trivial, $J$ is unipotent and descent follows as in \VII, Lemma 18.1. More generally we may correct in any rational subgroup of $N$ containing $J$ with trivial first cohomology. All generic choices below impose finitely many nonempty open conditions on the same affine parameter space. Rational choices are dense.
+
+\section{What closure adds}
+The original lower bound in \VII, (13), puts a power of a volume and a power of a vector on one line. Alternation separates them. The following gives a much wider reason that a determinant may disappear.
+
+\begin{lem}[Free coordinates and the determinant]\label{branch}
+Write geometrically
+\[
+                     V=A\oplus D\oplus B\oplus F,
+           \qquad \dim D=d,\quad \dim F=f .
+\]
+Suppose $H$ contains the full upper block unipotent group on $A,D,B$, trivial on $F$, and contains $\SL(D)$ acting on $D$ alone. Empty end blocks are permitted. If $d>f$, then $N$ contains $\G(D)$ acting on $D$ alone. If $f=0$, even without the special linear hypothesis, $N$ contains the scalars on each block separately.
+\end{lem}
+\begin{proof}
+An operation space in a word is stable under the whole commutant of $\G(V)$ on that word. Indeed bending an equivariant endomorphism gives an invariant tensor expressed by pairings by the first fundamental theorem. All these wirings are allowed. In particular we may project onto ambient isotypic summands. In highest weight $\lambda$ restrict first to $\G(A+D+B)$, where sums in group arguments denote direct sums. The possible highest weights satisfy
+\[
+                      \lambda_i\ge\mu_i\ge\lambda_{i+f}
+\]
+by $f$ successive interlacings \cite{GW}. This includes negative weights by determinant shifts. In each such irreducible the upper block unipotent invariants are the irreducible Levi module with the three successive segments of $\mu$ as highest weights. Indeed in the invariant space every Levi highest vector is highest for the whole group, and the Levi span of the highest line is invariant under the radical. If $a=\dim A$, the middle segment must be constant $t$ to have special linear invariants. Hence
+\[
+                    \lambda_{a+1+f}\le t\le\lambda_{a+d}.
+\]
+For $d>f$ this forces a unique $t$ whenever the space is nonzero. The entire fixed part in this ambient type therefore transforms by the same determinant character. The last assertion follows directly from $\mu=\lambda$.
+\end{proof}
+
+\begin{lem}[Removing a split block]\label{remove}
+Take a rational Levi splitting of $K$ with a summand $D$ on which $\SL(D)$ acts independently. Suppose the radical has off-diagonal blocks from $D$ exactly in $\Hom(D,A)$ and into $D$ exactly in $\Hom(B,D)$, both present as pure blocks, with $A,B$ in the complement and with the upper block structure of Lemma~\ref{branch}. Suppose $d>f$. If the semisimple elements of $J$ act trivially on all graded pieces outside $D$ in a compatible composition flag, then descent holds.
+\end{lem}
+\begin{proof}
+The radical $U$ of $K$ lies in $H$, since $K/H$ is of multiplicative type. The Levi projection of $J$ acts trivially on the complementary summands up to a unipotent image there. One can work in the group generated by $U$, $\G(D)$ and this complementary unipotent image. Indeed $\G(D)\subset N$ by Lemma~\ref{branch}, using brackets for the block from $B$ to $A$. It normalizes $U$ by the block description. Remove the $D$-component of each projected element using $\G(D)$. What remains commutes with $\G(D)$ and normalizes $U$. This gives a rational group in $N$ with unipotent kernel and quotient a product of a general linear and a unipotent group. Its first cohomology is trivial by Hilbert 90 and unipotent descent.
+\end{proof}
+
+\section{A flag with at most one missing dimension}\label{flag}
+We prove the upper bound. Decrease the budget to $p+q=n-\delta$ with $\delta=0$ or $1$ and $p\ge q$ as in Lemma~\ref{pins}. If $s$ alone is large use $\lceil n/2\rceil$ ranks in even dimension or $\lfloor n/2\rfloor$ in odd dimension when the one-missing version is wanted. For the assertion over arbitrary fields with odd $n$ and $2s\ge n+1$, one may instead use $p=q=(n+1)/2$ throughout with $\delta=-1$.
+
+Choose a rational composition flag for $K$ and a Levi splitting respecting it, using Levi decomposition in characteristic zero, including for disconnected groups \cite{Mostow}. On a factor $D$ with $a$ dimensions earlier and $b'$ later, a semisimple element of $J$ fixes at least
+\[
+       u=\min(d,(p-b')_+),\qquad v=\min(d,(q-a)_+)
+                                                               \tag{1}
+\]
+general vectors and rows, respectively. Intersect the vector span with the flag step ending in $D$ and project to $D$. Do the dual construction on the rows. Maximal ranks hold on an open set, and the induced spaces are independently general by changes of basis on $D$ in the two lists separately. All factors with $u=d$ or $v=d$ are fixed. There is at most one other factor: its interval of indices strictly crosses the cut at $q$ for $\delta=0$, contains position $q+1$ for $\delta=1$, or crosses both cuts for $\delta=-1$. In that factor $u+v=d-\delta$.
+
+Let $P\le\G(D)$ be the image of $K$. It acts irreducibly over the ground field, so $P^\circ$ is reductive by the fixed space of its unipotent radical. We use the two Lie algebra results of \VII, \S17.
+
+\subsection{A small moving space}
+Assume first that $\Lie P$ contains no geometric rank-one nilpotent. For a semisimple element moving $t$ dimensions from the eigenvalue one, the family of ordered eigenspace decompositions has dimension at most
+\[
+           \tfrac12\big(d^2-(d-t)^2-t+t\big)=dt-t^2/2
+\]
+by \VII, Lemma 17.1, since the other multiplicities have squares summing to at least $t$. The lists impose codimension $(u+v)t$ for a fixed decomposition. For $\delta\le0$ this excludes every $t>0$. For $\delta=1$ and $t=2$ equality would require two distinct moving eigenvalues. For the pins only the decomposition into the fixed and moving spaces matters. We give the extra argument excluding this equality.
+
+If equality holds in the bound for $t=2$, the loss $l$ on the character space of the stable torus in \VII, (19), must be two. In the proof there, every cycle of moved weights must have multiplicity one and contribute its length minus one, with one fixed eigenvector per cycle. Hence either there is a three-cycle or two transpositions. Two transpositions would both have moving eigenvalue $-1$. In the three-cycle, the two nontrivial eigenvalues are the primitive cube roots. In the simultaneous weight count of \VII, the zero weight for the fixed torus already uses \emph{six} off-diagonal units in an eigenbasis of the cycle, since its three lines have the same restricted weight. The two moving torus directions were counted only twice. No root has zero restricted weight. This contradicts equality.
+
+For $t=1$ the bound is $d-1$ after rounding. When $d>1$ equality forces an orthogonal group, as follows. In a splitting into a moving line and its fixed hyperplane, the moving part of $\Lie P$ has dimension $d-1$ by the tangent argument of \VII, Lemma 17.1. Neither projection to an off-diagonal rectangle has a kernel, since pure rectangles here have rank at most one. Thus the moving eigenvalue is $-1$ (the two rectangles have inverse characters) and the moving space consists of
+\[
+                       X_z=\begin{pmatrix}0&z^t C\\z&0\end{pmatrix}
+\]
+for an invertible matrix $C$. The block diagonal Lie algebra normalizes this graph. A diagonal pair $(c,M)$ therefore satisfies
+$(M-cI)^t C+C(M-cI)=0$, in particular $\operatorname{tr}M=(d-1)c$. Applying this to brackets $[X_z,X_w]$, which have trace zero, gives $z^t Cw=w^t Cz$. The graph and its brackets now span $\mathfrak{so}(\operatorname{diag}(-1,C))$. The block diagonal calculation gives the reverse inclusion up to scalars. Thus $P$ normalizes this orthogonal Lie algebra and preserves its unique invariant symmetric form line (also in dimension two, by the two opposite weights). The line descends rationally.
+
+\subsection{When a reflection can lift}
+In the surviving case $\delta=1$, a semisimple element moving only one dimension in $D$ moves only one in $V$. This includes $d=1$, where the moving eigenvalue may be arbitrary. Its decompositions on $V$ must have dimension at least $n-1$ to meet general lists. With a Levi splitting, every such element is conjugate by $U=R_u(K)$ to its Levi projection: a semisimple element generates a diagonalizable group, and complements over that group are conjugate by the unipotent kernel (successive vector quotients and linear reductivity). There are at most $d-1$ parameters for its decomposition on $D$, and the radical contributes at most $n-d$ more, one off-diagonal rectangle against each other factor, in the direction allowed by the flag. For $d=1$ the eigenvalue adds no parameter to the decomposition or its radical orbit.
+
+Consequently both maxima are attained. For a maximizing decomposition the Lie algebra of $U$ contains all the pure blocks between the moving line and the earlier and later factors in the allowed directions. Indeed the tangent to the orbit has dimension the dimension of the nonfixed part under conjugation, and that part is contained in exactly these rectangles. Conjugating by the Levi and taking spans supplies the whole rectangles for $D$: the moving lines and their dual lines span, by rational irreducibility after including Galois conjugates. Brackets supply the rectangle across $D$. Thus we have the full radical of the three-block flag with $f=0$. For $d=1$ Lemma~\ref{remove} applies. For $d>1$ we also have $\OO(D)$ independently for the rational form just obtained. Indeed the Levi contains a reflection trivial elsewhere and its conjugates. The dimension $d-1$ family of reflections in the Levi kernel on the other factors is dense in the irreducible variety of nonisotropic lines. All reflections therefore belong, and they generate the orthogonal group.
+
+\subsection{The rank-one alternative}
+Suppose $\Lie P$ contains a rank-one nilpotent. The geometric isotypic summands for $P^\circ$ have equal dimension $e$ by rational irreducibility. If there is more than one, the larger of $u,v$ is at least $e$. Work with vectors by duality. If $u>e$, the kernels of the projections from the list's coefficient space to the summands distinguish them generically. If $u=e$ and $v>0$, a pairing of the first row and first vector through each summand distinguishes them. The case $u=e,v=0$ would force $d=2,e=1$, impossible for a rank-one nilpotent in a torus. Thus all summands are preserved and fixed pointwise by spanning. With one isotypic summand the multiplicity is one by rank divisibility. By \VII, Lemma 17.3, $P$ contains $\SL(D)$ or lies between $\Sp(D)$ and its similitudes.
+
+In the symplectic case with $d\ge4$ one list has at least two entries with nonzero mutual pairing, so the multiplier is one. The resulting fixed vectors, including rows raised by the form, span at least $d-1$ dimensions. A semisimple symplectic element fixing them is trivial. The binary case belongs to the special linear alternative.
+
+In that alternative a surviving nonidentity semisimple element on $D$ is nonscalar since $u+v\ge d-1>0$. The kernel in the Levi acting trivially on the other factors therefore contains $\SL(D)$ independently: its projection is normal in $P$ and the commutators with $\SL(D)$ generate $\SL(D)$ by simplicity modulo the center. For $d=2$ a surviving element has determinant different from one since it fixes a line pointwise.
+
+Here are details of how much of the radical this forces us to consider. For $d\ge3$ the two off-diagonal rectangles against the complement are sums of copies of the inequivalent standard module and its dual for this independent group. The diagonal complement is trivial, and the $D,D$ block of $\Lie U$ vanishes. For $d=2$ the extra determinant just found distinguishes the two modules as well (the element acts trivially on the complement). Complete reducibility therefore splits off the pure blocks
+\[
+                 \Hom(D,A),\qquad \Hom(B,D)
+\]
+where $A$ is a subspace of the earlier factors and $B$ denotes a quotient of the later ones. These spaces are rational, being the full coefficient spaces of the rectangles. Choose rational splittings. The complement-to-complement block of the radical preserves $A$ and the kernel of the projection onto $B$ by brackets. Consequently the same restrictions on the rectangles hold in $U$ itself by exponentiation.
+
+Write $\alpha=\dim A,\ \beta=\dim B$. Any semisimple element under consideration is $U$-conjugate to a matrix acting only on $D$. Pulling the pinned vectors back under that conjugation and projecting to $D$ retains at least $\min(d,(p-\beta)_+)$ general fixed vectors: use linear combinations killing the $B$ projection, so the $D$ component is unchanged. Likewise there are $\min(d,(q-\alpha)_+)$ fixed rows. If neither spans then
+\[
+                    f=n-d-\alpha-\beta\le d+\delta-2<d .
+\]
+Lemma~\ref{remove} finishes this case. This is the step which would fail for the operation line before closure.
+
+\section{Arithmetic of the remaining reflection}\label{forms}
+In the orthogonal case just reached let $A,D,B$ denote the three blocks. Both cuts are intrinsic for transports: at either cut there is a unique $K$-stable subspace of that dimension, since any vector reaching a later block generates all earlier blocks under differences with its unipotent translates. The form line on the middle quotient is intrinsic by the Lie algebra calculation. Thus on the other side we have rational cuts and a rational form line. All transports induce similitudes between the two middle forms.
+
+If $d<n$ we can test similarity directly. Use at most the allowed budget supported in a rational splitting of $D$, taking $q'=\min(s,d)$ map ranks and up to $b$ extra vectors there. Use the Jordan construction with $q'$ vectors and rows which, after raising indices, together with the extra vectors span $D$, possible since $2s+b\ge d$. The transported sum induces a rational map on the quotient, and the extra vectors give rational classes. Choose a nonisotropic vector in the image or among the extra vectors. The scalar-normalized semisimple parts on $D$ fix it, hence have multiplier one and fix the raised rows too. The projective cocycle on $D$ is unipotent by the same semisimple-part argument. Thus the form lines are rationally similar by projective descent. This second experiment only identifies the similarity class.
+
+Return to the original transport. After the scalar correction its cocycle acts unipotently on the outer graded pieces, and on $D$ it acts by isometries: its semisimple parts are identities or reflections and unipotents have multiplier one. The block scalars belong to $N$ by Lemma~\ref{branch}. One needs to control the multiplier when correcting the middle block. In fact one may correct by the entire similitude group, contained in $N$ on this block by the independent orthogonal group and block scalars. Replace the induced transport by the rational similarity just obtained. Their ratio on the source is such a similitude. On the two outer blocks correct their unipotent images as well: after deleting the middle component from the projected $J$, the joint outer image is a rational unipotent group inside $N$. After these corrections the residual cocycle is in the full upper block radical, and unipotent descent finishes.
+
+For $d=n$ we give the arithmetic detail. We use the local classification of quadratic forms, Hasse--Minkowski and Hilbert reciprocity in their standard forms \cite{Serre,Lam}. Write $\Delta(R)=(-1)^{m(m-1)/2}\det R$ modulo squares in dimension $m$. In even dimension scaling by $c$ changes the Hasse sign by $(c,\Delta(R))$, by multiplying the diagonal Hilbert symbols. Two rational forms locally similar everywhere are similar. For odd dimension normalize the determinants. For even dimension their signed determinants agree globally by local squares. The ratios of the Hasse signs have product one and are trivial wherever the common $\Delta$ splits. They can be realized by $(c,\Delta)$ simultaneously, with the sign of $c$ chosen for the signature. To recall the elementary construction, prescribe local multipliers at infinity, at 2, at the primes dividing a representative of $\Delta$ and at all bad places. Take the prescribed sign times the required prime valuation parities times one positive prime in an appropriate reduced progression, by the Chinese remainder theorem and Dirichlet. Outside the chosen set the only possible new sign is at that prime, where reciprocity forces it to be trivial.
+
+\begin{lem}[Hyperplanes]\label{hyper}
+In dimension $n\ge3$ nonsimilar rational forms have, in one direction, a nonempty local open set of nondegenerate hyperplanes whose forms up to scale do not occur on the other side.
+\end{lem}
+\begin{proof}
+At infinity different unordered signatures are separated by the larger possible definite dimension, which is visible inside a hyperplane unless the comparison is definite against index one. In that case use an indefinite hyperplane in the latter. At a finite prime, for odd $n$ rescale to equal determinants. In dimension at least five both forms represent every nonzero value locally. Choose the omitted line so the remaining even form has square signed determinant. Any similarity of this hyperplane into the other form is then an isometry on the hyperplane up to changing basis, by the scaling formula. The remaining line is determined by the determinant, a contradiction at a place of nonsimilarity. In dimension three the two local similarity classes are distinguished by containing a hyperbolic plane.
+
+For even $n$ with equal signed determinant a local failure can occur only where it is square, by nondegeneracy of the Hilbert pairing. All scalings there preserve the isometry class. An embedded similar hyperplane would give an isometry of the ambient spaces after scaling, by the remaining line. If the signed determinants differ, choose a finite odd prime outside the bad set splitting one and not the other by quadratic characters and Dirichlet. On the square side there is just one hyperplane similarity class: scale to match omitted lines and apply cancellation. On the nonsquare side there are at least two: the space represents all nonzero values, and two omitted values with ratio pairing negatively with the discriminant give nonsimilar hyperplanes. Indeed a similarity between them would have multiplier in that ratio class by determinants and extend across the lines, contradicting the scaling formula. All the local conditions used are open by diagonalization and openness of square classes.
+\end{proof}
+
+Choose the lists in the whole orthogonal space so that their joint span after raising rows is such a hyperplane. The choice is compatible with all generic requirements by local density and weak approximation. The span is rationally transported: the image and row space of the map are rational on the other side, and the target form raises the rows up to one common scalar. Require one of the chosen vectors to be nonisotropic. The semisimple parts after scalar normalization fix it, so have multiplier one and fix the raised rows as well. Hence the normalized group acts unipotently on the span (the image, rows and their sum are stable). The resulting projective map of the span descends up to an isometry: the normalized cocycle acts by isometries there since its multiplier is one, and its unipotent image has trivial first cohomology. This gives the required rational similarity on the span. Consequently the forms are similar. Since $N$ contains all similitudes the systems are rationally conjugate. This proves the upper bound.
+
+\section{The price of a positive form}\label{lower}
+Use every invariant tensor of $\OO(R)$ for a positive definite rational form $R$. The form itself is an operation, its type is a line, and the pointwise group is $\OO(R)$. Rational conjugacy is precisely rational similarity.
+
+\begin{prop}[Subforms]\label{sub}
+Two such laboratories have equal bits at weight $w$ exactly when they have the same rational similarity classes of subforms of dimension $\min(w,n)$.
+\end{prop}
+\begin{proof}
+For a reference take the span of its vectors, the images of its maps and the rows raised by the form. Extend to the indicated dimension. A rational similarity there extends geometrically with the same multiplier to the ambient spaces. Its cocycle is isometric and all transported references are rational by rank factorization. Conversely fit any subspace of the indicated dimension by the Jordan construction and extra vectors, reducing the lists or allowing overlap to span it. For a nonzero block make all extra vectors have nonzero projection onto the image. The descent argument on the span at the end of \S\ref{forms} applies verbatim. Positivity ensures that the span is nondegenerate.
+\end{proof}
+
+All positive forms agree through $w=n-3$. Indeed every positive form of dimension at most $n-3$ embeds isometrically: over each finite completion split the required lines successively while the remaining dimension is at least four (every form of dimension four represents every nonzero value, by isotropy in dimension five and cancellation or a hyperbolic plane). Do this globally by Hasse--Minkowski one line at a time.
+
+For odd $n$ the agreement continues through $n-2$. Let $S$ be any positive form of this odd dimension. At finitely many places, including 2 and all bad primes of $S,R$, choose a positive rational scale $c$ by weak approximation so the required binary complement to $cS$ has nonsquare signed determinant locally. This is possible since $\det(cS)$ changes by $c$ modulo squares. Both Hasse signs are then possible for the complement by the Hilbert pairing. At every remaining prime where the valuation of $c$ is odd the same nonsquare condition holds. At the other odd good primes unit diagonalizations already give the required embedding by appending a unit binary form of the right determinant. Thus $cS$ embeds everywhere and globally. There are nonsimilar positive forms: in odd dimension at least three compare the identity with $\langle3,3,1,\ldots,1\rangle$ at 3, using equal determinant classes and $(3,3)_3=-1$. In even dimension change one diagonal unit to 2 to change the determinant class. This proves sharpness in odd dimension. For $n=2$ every positive line is similar, and the upper bound follows by a basis or \VII, Theorem 4.1. Dimension one is immediate.
+
+
+\begin{thm}[Even positive forms]\label{even}
+In dimension four the universal threshold for closed systems is three. In even dimension $n\ge6$ every two nonsimilar positive forms have first distinguishing weight exactly $n-2$.
+\end{thm}
+\begin{proof}
+In dimension four use $\langle1,1,1,2\rangle$ and $\langle1,1,1,3\rangle$. Each is isotropic at every finite prime: the signed determinant is nonsquare at 2 and at any odd prime dividing it, and elsewhere a unit ternary subform is isotropic by reduction and lifting. Anisotropic local quaternary forms have square determinant. Over any imaginary quadratic field both become everywhere isotropic and hence isotropic globally. An isotropic vector $x+\sqrt{-a}\,y$ for $a>0$ gives orthogonal rational vectors with $R(x)=aR(y)$, both nonzero by positivity. Every positive binary similarity class occurs. The determinant classes differ, proving the claim by Proposition~\ref{sub} and Theorem~\ref{main}.
+
+Now suppose $n\ge6$. For different signed determinants take an odd good prime splitting one and not the other as in Lemma~\ref{hyper}. The split side is hyperbolic. In dimension $n-2$ take a local form of square signed determinant with anisotropic kernel of dimension four, by adjoining hyperbolic planes to an anisotropic quaternary form. It cannot occur up to scale on the split side: the complementary binary form would have to be hyperbolic, violating cancellation. On the other side the required binary complement has nonsquare signed determinant and can supply either Hasse sign.
+
+For equal signed determinants choose a place of nonsimilarity. It is finite by positivity and the signed determinant is square there. The two local forms are hyperbolic and of anisotropic dimension four, respectively. Split off a hyperbolic plane from the latter, possible since $n\ge6$, and use the same obstruction. In either case approximate the chosen local basis inside the appropriate rational space. Its span gives a rational test. The previous codimension-three result finishes the proof.
+\end{proof}
+
+\section{Two missing dimensions in reductive systems}\label{red}
+\begin{thm}\label{redthm}
+Let $n=2m\ge6$. In the class of closed laboratories with reductive pointwise group the sharp threshold is $w=n-2$, for every allocation. For sufficiency it is enough that the pointwise group on one side be reductive.
+\end{thm}
+This includes every system consisting of all invariant tensors of a reductive group: the pointwise group is that group by the usual invariant tensor theorem, or by embedding the affine quotient in a representation and then in a sum of words. The proof applies to subcategories with the stated stabilizer hypothesis as well.
+
+Use $p+q=n-2,\ p\ge q$ throughout, so $p\ge m-1$. We give the auxiliary arguments in some detail. The hypothesis on the radical matters when projecting vectors onto direct summands.
+
+\subsection{Two equal halves}
+Suppose $V$ geometrically splits into two $m$-spaces with the unordered pair defined over $\Q$ and preserved by $K$. If $p>m$, general lists project onto both, with distinct relation kernels, so no swap is possible. For $p=m$ use the different two projected pairings of one row and one vector, since $q=m-2>0$. Suppose $p=q=m-1$. Use on both halves independent projections of the vectors and of the rows, but require the two $(m-1)$-square pairing matrices to be \emph{singular}, distinct, of corank one, and with invertible sum. Indeed the common row kernel in either half is now a line in the span of the projected vectors. An element fixing the projections differs from the identity by a square-zero matrix. Distinctness prohibits exchange.
+
+Here and below singularity is imposed over the field of the summand. In split coordinates take diagonal matrices with one zero at different places and ones elsewhere. To realize any such corank-one matrix take the vectors to be the first $m-1$ basis elements and add one column to the specified row matrix to give full row rank. In the quadratic nonsplit case the second matrix is the conjugate of the first. Products of rectangular matrices of inner dimension $m-2$ parametrize the first one. After scalar extension the two parameter lists are independent, so the open requirements just verified hold at rational points of the restriction of scalars by density. Choose a basis on the first summand over its quadratic field and take conjugates on the other. This proves rational realizability, including invertibility for Lemma~\ref{pins}.
+
+\subsection{A proper invariant summand}
+Split into rational irreducibles. If all have dimension at most $p$ the vectors suffice by projection onto each summand. Two equal halves have already been treated. Otherwise the only factor needing attention has dimension $d>m$; if there are several smaller summands and the largest has size exactly $m$, group the others to make the second half. All complementary summands are fixed by the semisimple parts. On $D$ the lists project independently, of total size $n-2\ge d-1$. Apply the argument of \S\ref{flag} on that factor. In the special linear alternative the independent special linear group on $D$ gives the general linear group in $N$ since $d>n-d$. The only remaining case is an independent orthogonal group on $D$ of dimension $d=n-1$, with complementary line $C$. Indeed in the reflection case the full family in the kernel on $C$ is required by the dimension argument.
+
+The two summands are intrinsic (the derived connected group acts irreducibly on $D$ and trivially on $C$). Fix rational generators on the two complementary lines and normalize each transport by a scalar to identify them. On $D$ write
+\[
+                         R'(g x)=c R(x).
+\]
+The normalized cocycle fixes $C$, and its semisimple parts are isometries on $D$ for general lists by the reflection argument. Hence $c$ is rational. The possible geometric multipliers of space-carrying maps identifying the generators are a coset of an algebraic subgroup of $\mathbb G_m$, by composition and the intrinsic form lines. In the full-group case a second question supported on $D$ detects rational similarity by Lemma~\ref{hyper}, since $p+q=d-1$; any such similarity can be used with the chosen generator because the independent orthogonal group is available.
+
+In the finite case discard nonrational multipliers. For any remaining $c$ with $cR$ not isometric to $R'$, general projected lists can be required to rule out $c$. Indeed the projected hyperplane spanned by the vectors and raised rows would embed \emph{isometrically} for these two forms by unipotent descent on the hyperplane. With equal determinant classes this is impossible by cancellation. Otherwise choose a fresh odd good prime at which the determinant ratio $a$ is nonsquare. If a line of value $x$ is omitted from $cR$, the line on the other side must have class $ax$. The Hasse signs of the ambient unit forms agree, so the Hilbert symbol of $a$ against $\det(cR)/x$ must be one. Choose $x$ to violate this, possible by local universality in dimension $d\ge5$. Impose these finitely many open conditions at distinct primes by weak approximation. The projected lists are unconstrained apart from open conditions. At least one multiplier must survive, giving a rational isometry for that multiplier. It carries the systems across by the independent orthogonal group.
+
+\subsection{Small ranks in a reductive Lie algebra}
+We record two useful refinements of \VII, \S17. Work geometrically. For a reductive group in dimension $d$, with no nonzero nilpotent of rank less than $j$ in its Lie algebra, write $D_0=d^2-\sum n_i^2$ for a semisimple element's off-diagonal dimension and $l$ for the moving torus dimension of \VII, (19). The dimension $M$ of its family of ordered eigenspace decompositions satisfies
+\[
+                     jM\le D_0+(j-2)l\qquad(j\ge2).             \tag{2}
+\]
+In fact in the simultaneous weight count of \VII\ each moving nonzero restricted-root direction uses at least $j$ matrix units. For the zero restricted weight, a cycle of $b$ torus weights contributes at least $b(b-1)$ moving matrix units: select a cyclic string of $b$ vectors by diagonalizing the return map on the first weight space. Its eigenvalues are distinct and all vectors have the same restricted weight. These disjoint strings together account for at least $2l$ units by the permutation bound on $l$. This proves (2). In particular if $j=3$, $d\ge6$ and $t$ dimensions move from one, then
+\[
+              3M\le 2dt-t^2<3(d-2)t\qquad(t>0).
+\]
+Thus general lists of total size $d-2$ suffice.
+
+Suppose now that the connected group acts irreducibly, and a nilpotent of rank at most two exists. A long root operator on some simple factor then has rank at most two. Indeed the projectivized closed rank locus in the Lie algebra of the derived group meets a Borel fixed line by the fixed point theorem. Such a line is a highest root line in one of the simple ideals. Equivalently take a weight component by torus degeneration and raise to a highest line. Nilpotents lie in the derived algebra here because the center acts by scalars.
+
+If there are several simple factors, their irreducible modules occur as a tensor product. All dimensions other than that of the selected factor multiply to at most two. Thus the space is a tensor product of dimensions $2,e$ with $e\ge3$, with the decomposition preserved by the full group: the two ideals cannot be exchanged on this module since their constituent dimensions differ. A normalizer preserves the two full matrix factor algebras by irreducibility on each factor, and hence acts by tensor products by innerness of matrix algebra automorphisms. General $e-1$ vectors have trivial effective pointwise stabilizer there. In matrix notation use the two-column matrices $(e_i,e_{i+1})$, $1\le i<e$, in a basis of the larger factor. The linear equations $A X_i=X_i B$ force $A,B$ equal scalars by comparing the overlapping columns. Maximal rank is open.
+
+For one simple factor, either the module is self-dual or it is the standard module of a special linear group or its dual. Here are the small-rank details, using the ordinary root tables \cite{Bou}. Only $A_{r-1}$, $D_r$ for odd $r\ge5$, and $E_6$ can fail self-duality, by opposition of the Dynkin diagram. In the Weyl orbit of the highest weight, each weight pairing positively with the selected root coroot contributes a distinct independent image under the lowering operator, by the root strings.
+In type $A$ use the first two coordinates. A two-valued weight of multiplicities $k,r-k$ contributes $\binom{r-2}{k-1}$; for $2\le k\le r-2$ this exceeds two except for $r=4,k=2$, which is self-dual. Three or more distinct values give at least three by placing any decreasing pair first. A multiple $a\ge2$ of an end weight gives a symmetric power or its dual, with root rank $\binom{a+r-2}{r-1}\ge3$ for $r\ge3$, by counting monomials. In type $D$ a nonselfdual weight has no zero coordinate. For the root $e_1+e_2$ the even sign changes alone give at least $2^{r-3}$ positive pairings. In $E_6$ a nonzero dominant weight has orbit at least $51840/1920=27$ and its perpendicular subsystem has at most 40 roots, since its stabilizer is a proper standard parabolic of the Weyl group, largest of type $D_5$. Averaging over the 72 roots gives at least $27(72-40)/144=6$ positive pairings for each root. This proves the assertion.
+
+\subsection{Finishing the irreducible case}
+If $K$ acts rationally irreducibly, its geometric connected isotypic summands have equal sizes. For three or more of them $p$ exceeds their common dimension except possibly at $n=6,p=2$ with three planes. Project and distinguish them by kernels or pairings as above. For two use the equal-halves argument. For one isotypic summand with multiplicity greater than one and a Lie nilpotent of rank at most two, the multiplicity is two and the preceding two-column argument applies to the matrix algebra of the connected group and its commutant. In all cases without such a nilpotent use (2).
+
+It remains to deal with a connected irreducible action in the single-factor case. The special linear case is immediate. For a self-dual module the full group preserves a rational symmetric or alternating form line by uniqueness. In the alternating case the multiplier is one on the semisimple stabilizer by the pairing of two vectors. Choose their joint span to be the perpendicular of a rational totally isotropic plane.
+
+The restriction has rank $n-4\ge q$ and at least two, so spanning, invertible cross pairing and a nonzero pairing of vectors are simultaneous open conditions on lists there. Such a choice forces every semisimple part to be trivial: its moving space is nondegenerate and contained in a totally isotropic plane.
+
+For a symmetric form, use general lists spanning a nondegenerate $(n-2)$-space after raising the rows. The multiplier is one since some vector has nonzero norm. Every surviving semisimple element is an isometry supported on the perpendicular plane. A reflection in the group already forces the full connected special orthogonal group. Indeed take its line $L$ and decompose the Lie algebra into the two signs of conjugation. The negative space consists of skew operators between $L$ and a subspace $W$ of $L^\perp$. The positive space preserves $W$ by brackets. Thus $L+W$ is invariant under the connected group, so $W=L^\perp$, and brackets give all skew operators.
+
+Otherwise all the surviving nonidentity elements are rotations moving the whole plane. If these occur on a dense family of planes, the group again contains $\SO$. To see this, work over $\mathbb C$ and take the constructible incidence of planes and their nonidentity rotations in the group. On each such plane the intersection with the rotation torus either contains the torus or contains the subgroup of order some prime. For each prime the latter condition is closed on the nondegenerate Grassmannian: locally in the étale topology choose orthonormal frames and test the fixed finite subgroup, independent of the frame. A dense constructible set contains an open set, which cannot be covered by countably many proper closed sets over $\mathbb C$ (or use Baire on a coordinate ball). Thus a single prime works for all planes. The group contains a whole noncentral $\SO$-conjugacy class, and $\mathfrak{so}_n$ is simple for $n\ge6$. The positive-dimensional normal subgroup generated by this class gives the assertion. If the incidence is not dense general lists already suffice.
+
+When $\SO$ is present, $N$ contains all similitudes. To justify the possible reflection, each ambient irreducible has at most a line of $\SO$ invariants: the Borel has an open orbit on $\G(V)/\SO$, since upper triangular and skew Lie algebras span all matrices in orthonormal coordinates. Pair translates of two fixed vectors with a highest covector. The resulting functions are proportional on that orbit by the same Borel character, hence everywhere, and the covector orbit spans. Now apply the commutant projections of Lemma~\ref{branch}. The form line is intrinsic. The even-dimensional local proof of Theorem~\ref{even} applies to arbitrary signatures at finite primes. At infinity a codimension-two subspace also detects unequal unordered signatures. Indeed the smaller index $i$ determines the largest definite dimension $n-i$. Indices $i\ge2$ are distinguished by this maximum truncated at $n-2$, and $i=0,1,2$ are distinguished by the largest smaller index attainable on an $(n-2)$-space, equal to $i$ in these cases. Thus nonsimilarity would give an open local obstruction on the joint span, and the hyperplane descent of \S\ref{forms} works unchanged there. This proves Theorem~\ref{redthm}.
+
+
+\section{A restriction on any exceptional system}\label{ext}
+\begin{thm}\label{norn}
+For even $n\ge6$ the weight $n-2$ also suffices whenever $\Lie K$ has no geometric rank-one nilpotent. In particular a failure of the lower threshold requires \emph{both} a nontrivial unipotent radical and a rank-one nilpotent in the Lie algebra.
+\end{thm}
+\begin{proof}
+Assume $U\ne1$ and choose a rational composition flag with Levi splitting as in \S\ref{flag}. Write $t>0$ for the rank of $z-I$ for a surviving semisimple element $z$, and conjugate it into the Levi for the following dimension count. Let $D_{\rm in}$ count matrix units between unequal eigenvalues within diagonal blocks, $D_{\rm up}$ those strictly above the block diagonal. The dimension of the family of decompositions is bounded by
+\[
+              \tfrac12 D_{\rm in}+D_{\rm up}-c
+                  \ \le\ nt-t(t+1)/2-c,                       \tag{3}
+\]
+where $c$ is the codimension of the moving part of $\Lie U$ in the upper unequal-eigenvalue rectangles. Take the smallest such codimension on a given pattern if necessary. Indeed apply (2) with $j=2$ to the Levi using only block diagonal units. Its proof is unchanged: the root matrices lie in those blocks, the stable torus cycles can be counted separately within each block, and the tangent argument takes place in the product of general linear groups. The radical orbit adds the dimension of its moving part, independently of the eigenvalue parameters, since the orbit of an ordered decomposition only depends on the decomposition. Finally $D_{\rm in}+2D_{\rm up}\le n^2-(n-t)^2-t$.
+
+A general pair of lists requires dimension at least $(n-2)t$. Thus $t\le3$, with $c=0$ for $t=3$ and $c\le1$ otherwise. A single row or column of $l$ eligible upper units requires $c\ge l$, since every nonzero combination in it is a rank-one nilpotent. There is at least one eligible unit whenever two eigenvalues occur and there is more than one block. This rules out three. For $t=2$ fix one moving coordinate. At least $n-4\ge2$ fixed coordinates must be in its own block, since at most one fixed coordinate can occur on either side. Both moving coordinates must therefore be in the same block: if they were in different blocks, the fixed coordinates in either would violate the bound for the other. A fixed coordinate outside that block now gives two eligible units in a row or column. This excludes two.
+
+For $t=1$ there is at most one coordinate on either side of the moving block. A single outer line would make every element of $\Lie U$ have rank at most one. We are left with dimensions $1,d,1$ for $d=n-2$, and equality in the diagonal estimate of (3). The Levi elements acting trivially on the two lines must supply a family of reflections of dimension $d-1$ on the middle block, since the radical contributes at most one. Their kernel group on the outside has no Lie rank-one nilpotent, being supported on the middle block. It is reductive as a normal subgroup of the Levi. The graph and bracket argument of \S\ref{flag} therefore gives an independent $\OO(R)$ there. The form line is rational and preserved by the full Levi, by normality.
+
+Write the outer lines as $A,B$ in flag order. In rational coordinates the radical Lie algebra consists of the matrices
+\[
+                   \begin{pmatrix}
+                    0&\lambda R(v,-)&0\\0&0&v\\0&0&0
+                   \end{pmatrix},\qquad v\in D,                \tag{4}
+\]
+with fixed $\lambda\ne0$, writing $R$ also for the bilinear form. Indeed the pure corner is forbidden and the corner projection vanishes by the two signs of the independent central $-I_D$. Neither adjacent projection can have a kernel. Irreducibility and uniqueness of the invariant pairing now give (4). The common kernel of the radical Lie algebra and the sum of its images recover the cuts $A$ and $A+D$. In coordinates with chosen generators of $A,B$, (4) specifies an actual nonsingular symmetric pairing $S=\lambda R$. Every transport on graded spaces has maps $(a,G,b_0)$ satisfying
+\[
+                            G^t S'G=a b_0 S,                   \tag{5}
+\]
+by conjugating (4). Normalize the transport by a scalar so $b_0=1$. The original generic experiment has trivial cocycle on both outer lines, so $a$ is rational. All normalized geometric space-carrying maps have their possible $a$ in one multiplicative coset, finite or full. Indeed they form a torsor under the normalized spacewise group, which preserves the cuts because it normalizes $K$.
+
+If this coset is full, test similarity on $D$ with all $d$ available vector and row positions there, as in \S\ref{forms}. A rational similarity gives an allowed value of $a$ by (5). For a finite coset we show that some rational $a$ allows a rational isometry from $aS$ to $S'$. Use one vector with nonzero projection onto $B$ and $p-1$ vectors in $D$, and use $q$ rows annihilating $A$, with prescribed restrictions on $D$. If $q>0$ use the outside vector among the first $q$. The free values of the rows on $B$ give invertible cross pairing for general restrictions since the other $q-1$ columns have full rank. Extra vectors may be chosen with nonzero projection as before. If $q=0$ just take the vectors. The induced $(p-1)+q=d-1$ positions on $D$ can be made to span any general local hyperplane after raising rows.
+
+On this experiment the normalized cocycle has trivial semisimple parts on $B$ and the indicated vector and row positions on $D$. Since $p\ge2$, a nonisotropic vector in $D$ forces trivial multiplier, so (5) gives trivial action on $A$ too. Hence $a$ is rational and the hyperplane descends isometrically from $aS$ into $S'$. The finite multiplier exclusion in \S\ref{red} works here as well: dimension four already represents all nonzero local values at finite primes. Thus a rational graded map exists for some allowed multiplier in either case.
+
+Finally choose a geometric space-carrying map with those outer factors, correcting the middle by the independent orthogonal group to the rational graded map. Its remaining cocycle is in the intersection of $N$ with the strictly upper block unipotent group, since the graded maps are rational. This is a rational unipotent group. Descent finishes the proof.
+\end{proof}
+
+
+\section{What can a single anonymous minimum say?}\label{single}
+Fix the input convention for computation. The finitely many operation spaces used by the question are given to the evaluator by rational bases. The question itself cannot name any of these basis elements. One can instead fix the laboratory in advance whenever the bases are computable. No representation of arbitrary infinite sequences of subspaces is implicit.
+
+\begin{thm}[One operation, one bit]\label{h10}
+Computing a minimum over $\Q$ is Turing equivalent to rational polynomial feasibility. The rank-one bit alone is many-one equivalent to that problem. Hardness already holds simultaneously with the following restrictions: the fixed closed laboratory consists only of structural operations on $\Q^2$ and their linear tensor closure, there are no references, there is one anonymous variable, and the output is a symmetric affine linear pencil with a constant entry one. Alternatively the output can be two by two, of degree at most four, with price promised to be one or two.
+\end{thm}
+\begin{proof}
+For the upper reduction introduce rational coordinates of the choices. Rank conditions on the references and outputs are minor conditions, nonvanishing can be expressed by an inverse variable, and finite conjunctions can be combined by sums of squares. To compute the price one may binary search the existence of a positive rank at most a given bound, after testing the largest bound. No monotonicity of exact ranks is required.
+
+Here is how to obtain $m$ unrestricted rationals from \emph{one} choice. In $V^{\otimes 2l}$ take the $2^l$ permutations $P_I$ which independently interchange the two positions of each of $l$ disjoint pairs. They are independent even in dimension two: apply them to $(e_1\otimes e_2)^{\otimes l}$. For one anonymous endomorphism $X$ of that tensor power use the scalar readings
+\[
+                         z_I=\operatorname{tr}(P_I X).
+\]
+The Gram matrix on these very permutations is the $l$th tensor power of $\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)$. Hence the readings range jointly over the full rational space already on their span. This works in \emph{every} closed laboratory in dimension two. Take $2^l\ge m$, so the required word has logarithmic length.
+
+Replace a polynomial computation by linear equations and gates $z_k=z_i z_j$, introducing a fresh variable at each gate and imposing zero on the final value. If the residuals are $R_i$, the output $\operatorname{diag}(1,\sum R_i^2)$ gives the promised quartic dichotomy. For the affine version first use distinct copies for the two inputs to each product and fresh copies for every occurrence, with linear tie equations. Use the pencil
+\[
+                         \begin{pmatrix}1&z^t\\z&Y\end{pmatrix}.
+\]
+Put the output variable at the symmetric pair of positions of each gate's two fresh inputs. Fill every other upper triangular position of $Y$ freely with new readings and reflect them below the diagonal. Append the linear residuals as separate scalar diagonal blocks. Rank one is equivalent to $Y=zz^t$ and all linear ties and other linear constraints. All free entries come from the same $X$ by the trace construction. The sizes are polynomial in arithmetic circuit size. This proves the equivalences without assuming a resolution of Hilbert's tenth problem over $\Q$.
+\end{proof}
+
+\begin{cor}[Every finite cost profile]
+Given rational polynomial systems $S_1,\ldots,S_m$ one question in the same laboratory, with one variable and degree at most four, has price
+\[
+                   1+\#\{i:S_i(\Q)=\varnothing\}.
+\]
+\end{cor}
+\begin{proof}
+Use disjoint readings for the gate variables, one constant block $1$ and one sum-of-squares block per system. Joint surjectivity makes the choices independent. A failed system costs exactly one regardless of its residuals.
+\end{proof}
+
+There is a sharp elementary contrast for a single anonymous scalar. For a rational polynomial matrix in one scalar, compute the generic rank $r$. If it is zero the answer is infinite. Otherwise choose a nonzero $r$-minor. Away from its finitely many rational roots the rank is $r$. Factor the minor and test those roots individually, dropping zero outputs. This is also a decision procedure for a single variable ranging on any known rational operation line. The number of anonymous names alone says little about computability.
+
+\begin{thebibliography}{9}
+\bibitem{VII} J. Gray, \href{https://github.com/Jason1649/Math/blob/0a5d0d23ff06b955d4c2b1e022e4074b94dc47c4/research/tensor-galois/Tensor-Galois-VII.tex}{Galois Theory for Tensor Extensions VII}, revision of 26 December 2026, especially \S\S2--3, 14--18.
+\bibitem{GW} R. Goodman and N. Wallach, \emph{Symmetry, Representations, and Invariants}, Springer, 2009, Ch.~8.
+\bibitem{Mostow} G. D. Mostow, Fully reducible subgroups of algebraic groups, \emph{Amer. J. Math.} 78 (1956), 200--221.
+\bibitem{Serre} J.-P. Serre, \emph{A Course in Arithmetic}, Springer, 1973, Chs.~III--VI.
+\bibitem{Lam} T. Y. Lam, \emph{Introduction to Quadratic Forms over Fields}, AMS, 2005, Ch.~VI.
+\bibitem{Bou} N. Bourbaki, \emph{Lie Groups and Lie Algebras}, Chs.~4--6, Springer, 2002, plates I, IV, V and the tables of Weyl groups.
+\end{thebibliography}
+\end{document}

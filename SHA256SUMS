@@ -113,7 +113,6 @@ cea983241ab316839f8eb9cee4030a644dfd463b17f9a62395a64b25c3893196  ./research-dra
 e62c56a21c32fcb51d7bd0606a8c01b26dbcd5cb96434b4cef55f5b4a1ba7e65  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SOURCE-BLOBS.tsv
 14c23a18faf4fdff4a84cbc14b8dedd1bdd6286a2ea6cef7f1a79c4765daf1b9  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/README.md
 29b61305f1473bae5f919f94920c3f3031d8a2038ed44e2a7a11d8d129067051  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SHA256SUMS
-85832f5f8c74de1e3f90676ff2ea7b405ff9e46e0bfb9e449594526178767096  ./README.md
 d2967446caa1115e9b476a9dc2febab5eb57a568369535bd9edc189864ac7b4c  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/Obstruction-to-Operation.pdf
 981f11e264f5821ff2af6679d3cb7b9fd5e54309e9599b7b4e457d2e2d27be19  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/Obstruction-to-Operation.tex
 3308bf9f860ec7463c2b14f64f269186f0f48f0cdac0379ae73c3609ff63314a  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/check.py
@@ -126,5 +125,10 @@ d2967446caa1115e9b476a9dc2febab5eb57a568369535bd9edc189864ac7b4c  ./research-dra
 14035015a5e1283062dc15fd86fafe4e0eae712e59fb7bd5ff4abb8e2e879f3b  ./research-drafts/rational-reference-budgets/check_part_vii.py
 25adcf12d1948e96c938d4b1aeb7426a892526fe266c3e02b506f85d023237eb  ./research-drafts/rational-reference-budgets/checks-vii.txt
 48fd1f3d9151d38b03dad3fd2357398216666f61138589ac7724dc1b25d0f5de  ./research-drafts/rational-reference-budgets/SOURCE-BLOBS.tsv
-1cb81b44147fa391ae8ac04de1b0e9cf0ad28595b0ac283744270ec50de1a084  ./research-drafts/rational-reference-budgets/README.md
-90906f1139323fe3e4e77713ee4d5ecbec81bf07b6a6db934f7310019448ca1d  ./research-drafts/rational-reference-budgets/SHA256SUMS
+fb2679c4679391fdf258e9d4d786c3ef0d8268298195ee44facf7a0fb4c47fe6  ./README.md
+d3a410a2e38e8cc3d15c011f128225a3df7b45643d1d979b115a02cc928d4a2d  ./research-drafts/rational-reference-budgets/README.md
+7fea77c5dfa15b48c58c6929bb75aa1b8f95c0afc94cc735cddf71d79d0f4c94  ./research-drafts/rational-reference-budgets/closed-systems-2026-12-26/Closed-References.tex
+12b9d4b4eab02b7d042b383013571e8144f21e9d59072be3b0be7cd509eea1f7  ./research-drafts/rational-reference-budgets/closed-systems-2026-12-26/SOURCE-BLOBS.tsv
+833f1c2331bff0206ef1c35a9a9e7f9d06ddbdff143f72e3bb6cca2e40878c5e  ./research-drafts/rational-reference-budgets/closed-systems-2026-12-26/README.md
+d3112f348bacf9054eb0361ac5b4791dbffea22422e1310c9d0b14be89e4218d  ./research-drafts/rational-reference-budgets/closed-systems-2026-12-26/SHA256SUMS
+b5bc31e8db1071c7b3af5f82072e49788e4f9dc3d0ce36f9df50044bb186f262  ./research-drafts/rational-reference-budgets/SHA256SUMS

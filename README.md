@@ -89,3 +89,4 @@ Part of the `eidetic-arithmetic` release series.
 - [Square-root boundary for quartic descent](research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
 
 - [Rational reference budgets and possible methods](research-drafts/rational-reference-budgets/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
+- [References after tensor closure](research-drafts/rational-reference-budgets/closed-systems-2026-12-26/README.md): source-only dated companion, sharp odd and reductive-even reference budgets in the closed model and one-anonymous-operation feasibility reduction, with open-case and review boundaries.
