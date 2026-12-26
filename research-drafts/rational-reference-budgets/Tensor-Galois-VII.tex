@@ -1,0 +1,2243 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.13in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,lmodern,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdftitle={Galois Theory for Tensor Extensions VII},pdfauthor={Jason Gray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Galois theory for tensor extensions VII}
+\fancyhead[R]{\small Jason Gray}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{ident}{Expository identification}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Lin}{span}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathcal T}\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathsf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ka}{\overline{k}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Span}{\mathrm{span}}
+\newcommand{\id}{\mathrm{id}}
+\title{\color{MidnightBlue}\LARGE Galois Theory for Tensor Extensions VII\\[6pt]
+\large The Galois theory of possible methods}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra 6.3 in the research and preparation of this manuscript.}}
+\date{\small 15 December 2026 \quad$\cdot$\quad Extended 26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An experiment asks for the cheapest nonzero result of a tensor
+calculation. The experimenter specifies how to compose the operations.
+The laboratory chooses the operations themselves, from spaces whose
+elements have no names. We prove an exact criterion for equality of
+all these prices over a field of characteristic zero. Even the bit
+asking if rank one can be attained suffices. The criterion recovers
+the rules for composition and identifies the missing rational
+structure by a Galois descent condition. One freely chosen regular
+nilpotent endomorphism restores the rational realization. We also
+construct complete invariant categories on $8s$ coordinates that
+require exactly $2s$ freely chosen vectors, or exactly rank $s$ in
+one endomorphism. The first differing invariant space is in order
+$8s$. The example also gives an exact price for sharing a reference
+among calculations. For finite separable algebras we recover the
+permutation group from minimum ranks of idempotents on distinct
+tuples. Finally we reduce the sharp comparison delays of VI to
+single bits and obtain bijectivity on geometric points in positive
+characteristic. The alternating trace requests of a degree-$n$ field have exact price $n-1+\lceil n/b\rceil$ at rank bound $2b$. Only the application to numerical periods requires a comparison input. Sections~14--18 solve the universal reference problem over $\Q$ for arbitrary operation spaces. In dimension $n\ge2$ one map needs rank $n-\lfloor\sqrt n\rfloor$, several maps need total rank $\lceil n/2\rceil$, and vectors alone need a basis. A positive root test decides every allocation of ranks.
+\end{abstract}
+\begingroup\setcounter{tocdepth}{1}\small\setlength{\parskip}{0pt}\renewcommand{\addvspace}[1]{\vskip 2pt}\tableofcontents\endgroup
+
+\section{What is a method obliged to remember?}
+
+In I--VI \cite{Gray} we charged for tensors that extend a given system.
+Suppose a laboratory is capable of making a multiplication, a
+pairing and some further operations that we have never seen. I can
+send it a parenthesized expression. I can insist that the two
+multiplications in the expression be the same. I cannot ask that
+the multiplication it chose yesterday be used again today.
+The laboratory returns a number. It tells me the least rank at
+which the expression can give a nonzero answer.
+
+How much of its mathematics have I been given?
+
+There is a reason to let the laboratory choose. The work on necessary
+methods \cite{methods,forced} studies calculations that must acquire
+additional information although the choice of that information varies
+from one calculation to another. Intersecting the acquisitions loses
+the choice. Taking the union loses which acquisitions could have
+been made together. Here the way to register a choice is to let it
+occur again in a second calculation and ask for a \emph{single}
+price for the two.
+
+The distinction will have a numerical consequence. There will be two
+laboratories that answer alike even if we give each of them $199$
+arbitrary vectors to help with a calculation. Release the vectors,
+start again and make a million such experiments. Their answers
+still agree. Keep the vectors and let one more arrive. There is
+a question on which the laboratories must now disagree. A different
+way of supplying a reference costs a single linear operation of
+rank $100$. The ambient dimension in this example is $800$.
+
+We begin with the exact experiment. The question of which freedoms
+it needs will occupy much of the paper.
+
+\section{An experiment without a list of generators}\label{sec:experiment}
+
+Until Section~\ref{sec:delay}, $k$ has characteristic zero. The
+reader may take $k=\Q$ throughout. Fix finitely many sorts of vector
+spaces $V_i$ of known positive dimensions. A word is a tensor
+product of these spaces and their duals. The empty word is $k$.
+A map is presented by bending its inputs to the other side using
+duality. Its type then is a word.
+
+A laboratory $L$ has, for each type $W$ under consideration, a
+$k$-linear subspace
+\[
+                       L_W\subset W(V).
+\]
+There is at most one space per type and an absent space means zero.
+The type of a request is public. No member, spanning family or
+dimension of $L_W$ is public. Infinitely many types are allowed.
+The main case is the collection of \emph{all} maps of a concrete
+linear symmetric rigid tensor category on the words. Equivalently
+one has subspaces containing the structural tensors and closed
+under the indicated operations. We will also work with a collection
+before taking that closure.
+
+A question has finitely many variables. A variable of type $W$
+can stand for any member of $L_W$. Distinct variables may coincide.
+One may reuse the same variable any finite number of times. The
+instructions are tensor products, permutations, contractions,
+identity tensors, sums with coefficients in $k$, and ordinary block
+matrices between finite direct sums of words. Any choice of input
+and output legs is allowed. All structural maps of the direct sums
+are known. There are no coordinate vectors or covectors in a hidden
+space. The output is a matrix $M$ with the prescribed division of
+its legs. Return
+\[
+        p_L(M)=\min\{\rk M(a): a\text{ is a joint choice},\
+                              M(a)\ne0\},\qquad \min\varnothing=\infty.
+\]
+The weaker answer is the bit $[p_L(M)=1]$. Free linear combinations
+are over the specified ground field. With coefficients restricted
+to a smaller field the conclusions about descent need modification.
+We classify exact oracles. We make no assumption of an algorithm for
+finding their answers.
+
+On some days the laboratory may borrow a reference. Its possible
+values form a specified set $P$ of rational tuples in further words,
+stable under rational changes of bases. For instance $P=V^b$ gives
+$b$ arbitrary vectors in one sort. A rank limit on a borrowed map
+is a different experiment. There is one joint choice from $P$ per
+question. It too can be reused. No reference means the singleton
+empty tuple. The rules for $P$ are the same in both laboratories.
+
+\begin{lem}[A single bill]\label{lem:bill}
+The rank-one bits decide simultaneous feasibility of any finite
+list of tensor equations and inequations in the allowed variables,
+including the reference. Conversely these feasibility answers
+determine every minimum rank.
+\end{lem}
+\begin{proof}
+Write the equations as $E_j=0$ and the inequations as $D_i\ne0$.
+Flatten each tensor to a column. Put $D=\bigotimes_i D_i$, using
+$1$ for no factors. Take a block diagonal matrix with the column
+$D$ once and each column $E_j$ twice, in separate blocks.
+Its rank at a choice is
+\[
+               [D\ne0]+2\sum_j[E_j\ne0].
+\]
+It has rank one exactly at the desired choices. Conversely a
+rank of exactly $h>0$ says that the $h$th exterior power is
+nonzero and the next one zero. Alternation of tensor powers
+implements the exterior tests, also for block matrices.
+\end{proof}
+
+In particular $b$ independent choices in a space can be required
+by antisymmetrizing their product as \emph{whole} tensors.
+The greatest possible $b$ is its dimension. We will always know
+when a tuple chosen within a question is a basis. There is no way
+to pass that basis to the next question under these rules.
+
+\begin{remark}
+This freedom of composition matters. If a variable could be used
+only once, the doubled blocks and the exterior tests in the proof
+would require justification. If unrelated outputs could be priced
+only separately, conjunction would be missing. Nor is a test of
+nonzero attainability the usual minimum when zero is allowed.
+\end{remark}
+
+\section{Recovering a whole method from separate minima}\label{sec:recovery}
+
+Let $G=\prod_i\GL(V_i)$, temporarily identifying spaces of equal
+dimension in the two laboratories. Write $g_W$ for the action on
+a word. We distinguish the following two groups.
+\[
+ N_L=\{g:g_W L_W=L_W\ \forall W\},\qquad
+ H_L=\{g:g_W|_{L_W}=\id\ \forall W\}.
+\]
+We understand scalar extension when the argument is geometric.
+Thus $H_L$ is normal in $N_L$. Fixing a space can be much cheaper
+than fixing what was chosen in it.
+
+Call $g\in G(\ka)$ a transport from $L$ to $L'$ if
+\[
+                g_W(L_W(k))=L'_W(k)\qquad\text{for all }W.       \tag{1}
+\]
+It need not be rational on $V_i$. Equivalently it takes the
+geometric spaces onto one another and
+\[
+            g^{-1}\sigma(g)\in H_L(\ka)
+                       \qquad(\sigma\in\Gal(\ka/k)).             \tag{2}
+\]
+Indeed (2) makes the images of rational bases rational, and the
+dimensions agree. Transport of references also requires $gp=p'$.
+
+\begin{thm}[Anonymous reconstruction]\label{thm:anonymous}
+For any choice set $P$, the following conditions are equivalent.
+\begin{enumerate}
+\item The rank-one bits agree for every question.
+\item The complete minimum ranks agree for every question.
+\item For every $p\in P$ on either side there is a $p'\in P$ on the
+other side and a transport in that direction taking $p$ to $p'$.
+\end{enumerate}
+In particular, without a reference a single transport works
+simultaneously in \emph{all} types. This requires neither finite
+generation of the laboratory nor closedness of the orbits of its tensors.
+\end{thm}
+
+\begin{lem}[Isolating a chosen tuple]\label{lem:isolate}
+For a finite rational tuple $a$ in words there is a finite list
+of tensor equations and inequations over $k$ on a variable tuple $b$
+of the same format which holds exactly on $Ga$ over $\ka$.
+It uses no constants in the hidden spaces.
+\end{lem}
+\begin{proof}
+The orbit is open in its closure $X$. Indeed the constructible
+image of $G$ contains a relatively open dense part of $X$ and
+the translates cover the orbit. The boundary $Y=X\setminus Ga$
+is closed. Both $X,Y$ are defined over $k$ by Galois stability,
+or by descent of their degree-bounded ideals. For each choose a
+degree bound containing polynomial ideal generators. The part
+of its ideal up to this degree is a finite rational $G$-module
+$U$. Evaluation gives an equivariant polynomial map into $U^*$,
+zero precisely on the closed set.
+
+As in VI, Section 10, this map can be tested with words.
+The bounded polynomial space is a summand of a sum of words by
+symmetrization. Complete reducibility in characteristic zero embeds
+$U^*$ into a sum of words. Polarization and the first fundamental
+theorem for the general linear groups express each component by
+the permitted wiring \cite{Weyl}. Linear systems for equivariant
+splittings and coefficients descend to $k$. Require vanishing of
+all components for $X$ and nonvanishing of the combined column for
+$Y$. The empty boundary allows the constant $1$ for its test.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anonymous}]
+Empty $P$ gives the vacuous assertion. Otherwise the dimensions
+of all the spaces agree by Section~\ref{sec:experiment}. Fix $p$
+on the left. For a finite set of types $F$, choose bases in those
+types on the left and append $p$. Apply Lemma~\ref{lem:isolate}
+to this tuple. In the actual question all basis entries are
+variables from the indicated spaces. Impose independence as well.
+By Lemma~\ref{lem:bill} a single rank-one bit forces a solution
+on the right. Thus one $g$ works for $F$ and sends $p$ to an
+allowed rational $p'$.
+
+There is a trap in passing to infinitely many types. A descending
+sequence of nonempty sets of rational choices need not have a
+common member. Instead choose a finite $F$ for which \emph{two}
+systems of geometric equations have already stabilized. These are
+\[
+          g_W L_W=L'_W,\qquad\text{and separately}\qquad
+          h_W|_{L_W}=\id .
+\]
+The first system is closed by inclusion and equality of dimensions.
+Both stabilize on finite subfamilies by Noetherianity of $G$.
+Use their union for $F$. The transport obtained above now takes
+all the geometric spaces across. For every $\sigma$, the element
+$g^{-1}\sigma(g)$ fixes the chosen rational bases for $F$, hence all
+the spaces pointwise by the second stabilization. This proves (1)
+with the same $p'$. Reverse the two laboratories for the other
+direction.
+
+Finally a joint choice, together with its reference, transports
+to a rational joint choice on the other side. Every output differs
+only by invertible changes on its two sides over $\ka$. Ranks are
+unchanged. Transporting in both directions proves equality even
+of the sets of attainable ranks.
+\end{proof}
+
+\begin{cor}[What the prices determine]\label{cor:category}
+For laboratories closed under composition the unassisted prices
+determine the $k$-linear symmetric rigid category on the typed words
+up to an isomorphism preserving types. They determine its additive
+and idempotent completions up to equivalence. The concrete
+realizations become identified over $\ka$. Over $k$ the exact
+residual ambiguity is (1)--(2).
+\end{cor}
+\begin{proof}
+Apply $g_W$ to each map in bent form. The wires commute with
+change of frame. The maps are $k$-linear by (1) and respect
+identities, composition, products, symmetries and duality.
+Apply them entry by entry to matrices and to idempotents.
+\end{proof}
+
+We kept the sorts and the syntax of the operations. We removed
+every name of a generator. In the one-sort case there is only
+a dimension and the distinction between input and output legs
+to keep. From a realization the group $H_L$ is the tensor
+automorphism group of its forgetful functor on these words.
+Naturality says exactly that each operation is fixed. This
+identification and the torsor language for neutral Tannakian
+categories are classical \cite{DM}. The work here is to recover
+a simultaneous transport from independently optimized numbers.
+
+\subsection{Which putative answers can coexist?}
+
+There is a finite consistency test in the sense of reduction to
+a sentence over $k$. Fix a finite menu, ambient dimensions and
+dimensions of the requested spaces. Write one common matrix
+of independent basis columns per type. Use private coefficient
+columns for each question. Impose the reference conditions, taken
+here to be polynomial equalities and inequations. For an asserted
+finite price $h$, require a choice of rank $h$ and forbid every
+choice of ranks $1,\ldots,h-1$. For $\infty$ forbid every positive
+rank. These conditions use existential and universal quantifiers
+over $k$, because minors test ranks. This is exact for unrestricted
+subspace laboratories. Closure requirements must be added when
+imposed. It gives no decision procedure over $\Q$.
+
+For example let a line $L\subset\End(k^2)$ be required to contain
+a nonzero nilpotent in one experiment and an invertible matrix in
+another. Each answer occurs on its own. No common line realizes
+both. Section~\ref{sec:sharp} gives entire laboratories that agree
+on every restricted experiment, yet admit no common rational frame.
+
+\section{A single borrowed operation}\label{sec:clock}
+
+A reference can be chosen afresh on every question. The laboratory
+can make that choice in whatever way gives the lowest price.
+Can such help eliminate the ambiguity of (2)?
+
+\begin{thm}[One chain suffices]\label{thm:chain}
+Allow one freely chosen endomorphism per basic space, with repeated
+uses. Equality of the rank-one bits is now equivalent to one
+simultaneous rational change of frame. It suffices to permit
+only regular nilpotents, or to require only rank at most
+$\dim V_i-1$ on the borrowed endomorphisms.
+\end{thm}
+\begin{proof}
+In Theorem~\ref{thm:anonymous} fix a rational single Jordan chain
+$J_i$ in every sort. Its image under the transport is rational
+and regular nilpotent. A rational change on the right puts it
+back into the same Jordan form. Hence $g$ now commutes with each
+$J_i$. A commuting map is determined by its value on a cyclic
+vector, so
+\[
+              g_i=a_i(1+c_{i1}J_i+\cdots+c_{i,n_i-1}J_i^{n_i-1}),
+                         \quad a_i\ne0 .
+\]
+Omit the scalar factors. This may change the maps on individual
+operations but preserves each geometric space, since every word
+has a single scalar weight. We must descend the remaining tuple
+$u$ of unipotent polynomials.
+
+Its group $U$ is commutative. Finite logarithm and exponential
+identify it over $k$ with an additive vector group. The set of
+$u$ carrying the geometric spaces across is a nonempty coset
+of $U\cap N_L$. Its logarithm is an affine space. Indeed a closed
+additive subgroup in characteristic zero contains the line
+through any of its points by density of the integer multiples.
+The coset is Galois stable. Average the conjugates of $\log u$
+in a finite normal extension and exponentiate. This gives a
+rational change of frame carrying all spaces across. The reverse
+implication follows by transporting every choice rationally.
+\end{proof}
+
+The restriction to one weight per request matters. A prescribed
+line in a direct sum of different weights can retain a scalar
+that the proof discards. Direct sums used to assemble bills cause
+no such problem. They are formed after making the choices.
+
+\begin{cor}[One extra leg for a field]\label{cor:etale}
+Consider a finite separable commutative algebra $E$ of dimension
+$n$ with its multiplication available as an anonymous line of
+maps, and with any additional types supplied. One borrowed vector
+suffices for rational recovery.
+\end{cor}
+\begin{proof}
+Choose a generator $x$ of the finite \'etale algebra. Such a choice
+avoids the finitely many equalities between distinct geometric
+coordinates, since $k$ is infinite. A transport taking $x$ to a
+rational vector takes multiplication to a nonzero rational
+multiple of multiplication. Its unit is rational by uniqueness.
+It therefore takes the basis $1,x,\ldots,x^{n-1}$ to rational
+vectors by successive products with the transported multiplication.
+Hence $g$ itself is rational.
+\end{proof}
+
+For $k=\Q$ the multiplication lines of $\Q\times\Q$ and
+$\Q(\sqrt2)$ have identical unaided prices, since a geometric
+algebra isomorphism carries their rational multiples across. Any
+rational transport of the lines could be rescaled to an algebra
+isomorphism, impossible by the idempotents. Thus one vector is
+sometimes necessary. In a larger space of multiplications the
+argument would have to force the correct multiplication.
+
+\section{The exact cost of sharing a reference}\label{sec:sharp}
+
+We now let the laboratory use \emph{every} invariant operation of
+its group, in every order. The unknown object is the concrete
+realization of this entire system. The construction gives a
+family of exact prices for revealing it.
+
+Let $r=4s$, $s\ge1$, let $U=k^r$ and put $V=U\oplus U^*$.
+Let $B$ be the symmetric pairing
+$B((x,f),(y,h))=f(y)+h(x)$ and $J$ the involution with signs
+$+,-$ on the two summands. Write $e,f$ for the two dual volume
+\emph{vectors} in $\bigwedge^r U,\bigwedge^r U^*$. For $a\in k^*$
+put
+\[
+ t_a=e+a f,\qquad
+ H_a=\Stab_{\GL(V)}(B,J\otimes J,t_a\otimes t_a).
+\]
+Use alternating tensors for the volumes. Let $L(a)$ consist of
+all invariant tensors in all mixed words, taken over $k$ for the
+algebraic group $H_a$. They form a rigid category by contraction.
+Its pointwise group is exactly $H_a$, since the displayed defining
+tensors are among its operations. Although we use them in the
+proof, no variable in a question is forced by name to equal any
+of them.
+
+\begin{thm}[The price of a rational distinction]\label{thm:price}
+If either $a'/a$ or $-a'/a$ is a square, the two laboratories are rationally
+conjugate. Otherwise the following assertions hold.
+\begin{enumerate}
+\item All spaces of order less than $2r$ coincide in the given
+coordinates. The order $2r$ spaces differ. With no reference even
+the full attainable ranks agree in every order.
+\item Allow $b$ vector references and any finite list of endomorphisms
+of respective ranks at most $h_1,\ldots,h_l$. Put
+$w=b+2\sum_i h_i$. The rank-one bits separate the laboratories
+exactly when $w\ge r/2$. The positive result can use square-zero
+endomorphisms. The negative result allows arbitrary contents of the
+references within the given rank bounds.
+\item In particular, for dimension $8s$ the least number of vectors
+is $2s$ and the least rank of a single borrowed endomorphism is $s$.
+\end{enumerate}
+\end{thm}
+
+\subsection{Reading the normalizer from the whole category}
+
+For $A\in\GL(U)$ write $d(A)=\diag(A,A^{-t})$. Preservation of
+$J\otimes J$ permits either keeping or interchanging the two
+summands. In the first case preservation of $B$ forces $d(A)$,
+and the last equation says $\det A=\pm1$. In the second case
+the map from $U$ to $U^*$ is a matrix $C$ and the reverse map
+is $C^{-t}$ in dual bases. On $t_a$ this gives
+$(\det C) f+a(\det C)^{-1}e$, so $\det C=\pm a$.
+Both cases occur over $k$. The identity component is $d(\SL_r)$.
+In particular the swap with off-diagonal identity matrices takes
+$L(a)$ onto $L(1/a)$.
+
+If $g$ carries the geometric spaces across, it conjugates the
+pointwise groups and therefore the identity components. The
+only simple summands for the latter are $U,U^*$, inequivalent
+for $r\ge3$ (already their central characters differ). After the
+rational swap on the right if necessary, $g$ is block diagonal.
+The $d(\SL_r)$-invariant pairing between the summands is unique
+up to scalar. Consequently
+\[
+                 g=\diag(A,c A^{-t}),\qquad
+                 c\in\ka^*,\quad A\in\GL_r(\ka).
+\]
+If $g$ is a transport, $c$ is rational, because it takes $B$ to
+$c^{-1}B$. Conjugating an interchanging element shows that
+\[
+           c^r a/(\det A)^2=\pm a'',\qquad
+                 a''\in\{a',1/a'\}.                            \tag{3}
+\]
+Indeed the new off-diagonal determinant is
+$c^r\det C/(\det A)^2$. The groups for $a'$ and $-a'$ coincide. 
+
+Since $r$ is even, (3) precludes rational conjugacy if neither
+sign of $a'/a$ is a square. Conversely if $\delta^2=\pm a/a'$
+in $k$, take $d(A)$ with determinant of $A$ equal to $\delta$.
+It conjugates the groups and hence transports their entire
+invariant spaces. The parameter is thus read in
+$k^*/(\{\pm1\}k^{*2})$. In the numerical examples of this paper
+we take $k=\Q$, $a=1$, $a'=2$.
+
+To see where the spaces first differ, use $B$ to turn all
+legs into vectors. In a word of length $j$ split the factors
+between $U$ and $U^*$. An invariant under $d(\SL_r)$ in such a
+summand transforms under $d(\GL_r)$ by determinant to the
+power $(\#U-\#U^*)/r$. This follows by taking an $r$th root of
+the determinant and using the scalar matrices. Nonintegral
+exponents give no invariants by the center. Determinant $-1$
+requires an even exponent. For $j<2r$ only exponent zero
+remains. On that part every swap has the same action, since
+two swaps differ by a $d(A)$. At $2r$, $t_a\otimes t_a$ fails
+the swap test for $a'$ unless $a'=\pm a$.
+
+\subsection{Hiding the difference from every small reference}
+
+Put $\delta^2=a/a'$ over $\ka$. For any $A$ of determinant
+$\delta$, $d(A)$ carries the geometric spaces across. Moreover
+$d(A)^{-1}\sigma(d(A))$ is block preserving with first determinant
+$\pm1$, so lies in $H_a$. Thus this is a transport, however
+irrational the entries of $A$ may be.
+
+We can arrange that it fix any specified $w<r/2$ rational vectors
+$(x_i,f_i)$ in $V$. Let $E$ be the span of the $x_i$ and let
+$F$ be the common kernel of the $f_i$. Then
+$\dim F\ge r-w>w\ge\dim E$. Choose $u\in F\setminus E$ and a
+rational functional $\lambda$ killing $E$ with $\lambda(u)=1$.
+Set
+\[
+                    A=I+(\delta-1)u\lambda .
+\]
+It has the required determinant, fixes the $x_i$ and fixes the
+$f_i$ contragrediently. An endomorphism of rank at most $h$ is
+a sum of $h$ maps $vB(v',-)$ with rational $v,v'$ (zeros allowed).
+Fixing those $2h$ vectors fixes the endomorphism as $d(A)$
+preserves $B$. Apply the same argument in reverse.
+Theorem~\ref{thm:anonymous} proves the entire negative assertion.
+
+\subsection{Forcing the determinant with half a flag}
+
+Let $m=r/2=2s$. Choose basis vectors and their duals and put
+\[
+ x_i=(e_i,e^{m+i})\in V,\quad 1\le i\le m,\qquad
+                         X=x_1\wedge\cdots\wedge x_m .
+\]
+These vectors are totally isotropic for $B$. The essential fact
+is that \emph{the rationality of $gX$ alone forces $\det A$ to
+be rational} for a transport in block diagonal form.
+
+To prove it, put $u_i=Ae_i$ and $f_i=cA^{-t} e^{m+i}$.
+The two extreme projections of $gX$ show that
+$\bigwedge_i u_i$ and $\bigwedge_i f_i$ are rational nonzero
+exterior vectors. Contraction of the second with the fixed
+rational volume $e$ gives
+\[
+       \iota_{f_1\wedge\cdots\wedge f_m}e
+           =\pm\frac{c^m}{\det A}\,u_1\wedge\cdots\wedge u_m .
+\]
+This follows by applying $A$ to the coordinate identity.
+The two sides force the scalar to be rational, and $c$ is
+rational. Equation (3) is now impossible. A preliminary rational
+swap does not affect rationality of the transported exterior vector.
+
+It remains to force the same exterior vector from the allowed
+budget. Use an even number of the vector slots and choose
+integers $0\le q_j\le h_j$ so that the number of vector slots used
+plus $2\sum q_j$ equals $m$. This is possible by parity and the
+inequality on $w$. Partition the ordered $x_i$ accordingly.
+Keep the vector slots as they are. For a group of $2q$ vectors
+in their given order, renamed $y_i$, supply the single map
+\[
+                      T=\sum_{i=1}^q y_i B(y_{q+i},-).
+\]
+Its rank is $q$ and its square vanishes. If $gTg^{-1}$ is rational,
+then so is the tensor $\sum gy_i\otimes gy_{q+i}$ by raising the last
+index with the transported rational form $gB$. Take its $q$th
+power, group the first and second legs separately and wedge all
+$2q$ entries in that order. The result is
+$q!\,gy_1\wedge\cdots\wedge gy_{2q}$. Thus rational transported
+references give rational $gX$. Theorem~\ref{thm:anonymous}
+proves separation by a single rank-one bit. This completes
+Theorem~\ref{thm:price}. \qed
+
+\begin{cor}[Independent resets and persistent choices]
+With $k=\Q$ and the above pair, any number of successive questions
+each using fewer than $2s$ freely chosen vectors and resetting
+between questions gives identical answers, including adaptive
+questions. Binding $2s$ vectors across a joint calculation suffices.
+This remains true with every invariant operation available.
+\end{cor}
+\begin{proof}
+At each stage with a common history the next price agrees by
+Theorem~\ref{thm:price}. For the joint question use the exterior
+vector in the proof and the finite test of Section~\ref{sec:recovery}.
+\end{proof}
+
+Here the passage from $2s-1$ to $2s$ is not a claim about how
+many vectors a physical observer can hold. It counts
+the independent references over which one optimization is made.
+The proof gives a way of writing a separating question without
+having to write down the entire invariant category. In fact
+it suffices to demand bases of its invariant spaces of orders
+$2,4,2r$ in the types of $B,J\otimes J,t_a\otimes t_a$.
+The joint pointwise stabilizer of these bases is exactly $H_a$.
+Consequently a transport of these three spaces alone already
+satisfies the normalizer argument. Use Lemma~\ref{lem:isolate}
+on the three bases with the reference in the proof. Its finite
+tests can be large. The theorem counts reference size rather than
+the length of the test.
+
+\section{The geometry of compulsory choices}\label{sec:choices}
+
+The preceding obstruction was carried by an exterior vector.
+We can calculate a related price at every deadline without
+using a period comparison theorem. This gives a model for the
+loss incurred by retaining only what all optimal methods share.
+
+Let $M$ have dimension $2n$ over $k$, and fix a nonsingular
+alternating bivector $\omega$. One operation buys a simple
+bivector $u\wedge v$. A method presents $\omega$ as their sum.
+Its early result after $i$ purchases is the sum $\alpha$ of
+the first $i$. Write $\mathrm{supp}(\alpha)$ for the image of
+the contraction map $M^*\to M$. The inverse alternating form
+of $\omega$ gives orthogonal complements.
+
+\begin{ident}[The elementary price]
+The minimum number of purchases for any bivector is half its
+rank by subadditivity and the alternating normal form. Thus the
+least cost of continuing from $\alpha$ is
+$\rk(\omega-\alpha)/2$.
+\end{ident}
+
+\begin{prop}[All deadlines at the minimum]\label{prop:planes}
+At price $n$, the viable early results after $i$ purchases
+are in bijection with the nondegenerate $2i$-planes $E\subset M$.
+The result is the bivector $\omega_E$ on $E$ inverse to the
+restriction of the form. Two such results can occur at deadlines
+$i\le j$ of the same optimal calculation exactly when their planes
+are nested. More generally the entire space of optimal chains is
+the space of the corresponding nondegenerate flags. For
+$0<i<n$ the common support of all viable results is zero.
+\end{prop}
+\begin{proof}
+Write $\omega=\alpha+\beta$. The inequalities
+$\rk\alpha\le2i,\ \rk\beta\le2(n-i)$ are tight and their supports
+are complementary since their sum contains $M$. In this splitting
+the bivector is block diagonal. Inversion gives orthogonality
+and the asserted formula. A longer optimal decomposition has
+the same property for every division into successive blocks.
+Conversely split a nondegenerate flag into its successive
+orthogonal differences and use alternating normal form on
+each. Any nonzero vector can be excluded by choosing a symplectic
+basis with that vector in the last pair.
+\end{proof}
+
+There is a short numerical experiment recovering incidence even
+when the planes are unnamed but particular earlier results may
+be held for a common experiment. For results at $i\le j$ the
+price of supplying their difference is at least $j-i$.
+Equality is equivalent to nesting by inserting an optimal
+decomposition of the difference between the earlier method
+and a completion of the later one. Thus the matrix of prices of
+differences recovers the full ordered incidence relation. One
+must retain the two results for this measurement. Reoptimizing
+them separately gives only $j-i$.
+
+\subsection{A shared obstruction for several requests}
+
+For a linear space $S\subset\bigwedge^2 M$ let $c(S)$ be the
+least number of simple bivectors whose span contains $S$. A single
+purchase can be used with different coefficients on all requests.
+Let $D$ be the projective variety of simple bivectors. A library
+of price $\dim S$ exists precisely when the $k$-points of
+$D\cap\mathbb P(S)$ span $\mathbb P(S)$. This follows by equality
+of dimensions. The following calculation shows how costly joint
+choice can be even on a pencil.
+
+\begin{prop}[A quadratic pencil]\label{prop:pencil}
+In dimension four let $e_{ij}=e_i\wedge e_j$ and take
+\[
+    S_a=\Span\{e_{12}+e_{34},\ e_{13}+a e_{24}\},\qquad a\in k^*.
+\]
+Then $c(S_a)=2$ for a square $a$ and $3$ otherwise. More
+precisely if $a$ is nonsquare every nonzero rational member has
+individual price two, and every optimal shared library has
+one extra dimension. The intersection of its possible
+three-dimensional spans is exactly $S_a$.
+\end{prop}
+\begin{proof}
+The Pfaffian on the pencil is $x^2-a y^2$, so the two simple
+directions span it exactly in the split case. In the other case
+adjoin $e_{12}$. The resulting space contains $e_{34}$ and the
+simple vector $e_{13}+a e_{24}+e_{12}+a e_{34}$.
+These together with $e_{12}$ span it. Alternatively adjoin
+$e_{13}$, obtaining $e_{24}$ and the simple vector
+$e_{12}+e_{34}+e_{13}+e_{24}$. The two enlargements intersect
+in the pencil.
+\end{proof}
+
+\section{When sharing across fields is allowed}\label{sec:fields}
+
+The last example might suggest adding its costs across disjoint
+blocks. A purchase $(u+u')\wedge(v+v')$ contributes to two
+blocks at once. The cross terms could disappear when one forms the
+answers. A lower bound must allow this.
+
+\begin{thm}[Separation of all optimal purchases]\label{thm:blocks}
+Let $M=\bigoplus_{i=1}^t M_i$, $\dim M_i=2n_i>0$. Let
+$S_i\subset\bigwedge^2 M_i$ have dimension $d_i>0$ and suppose
+\emph{every nonzero rational member} has rank $2n_i$. Put
+$S=\bigoplus_i S_i$. Then
+\[
+                     c(S)\ \ge\ \sum_i(n_i+d_i-1).             \tag{4}
+\]
+At equality every optimal library is a disjoint union of optimal
+libraries inside the separate $\bigwedge^2 M_i$. In particular if
+the individual bounds are tight then their sum is tight and no
+optimal purchase mixes blocks.
+\end{thm}
+\begin{proof}
+Let $D=\sum d_i$, $N=\sum n_i$. In a minimal library the $q$
+simple vectors $z_j$ are independent. Write the inclusion of $S$
+as $x=\sum_j l_j(x)z_j$. The $l_j$ span $S^*$. Take \emph{any}
+basis of $D$ of them and let $x_1,\ldots,x_D$ be the dual basis
+of $S$. Select $h\le t$ of these $x$'s whose block supports cover
+all blocks, choosing one per uncovered block. A general rational
+combination of these $h$ vectors has every component nonzero,
+since $k$ is infinite. It has rank $2N$. Only $q-D+h$ purchases
+can occur in it. Hence $q\ge N+D-h$, proving (4).
+
+At equality no dual basis vector can meet two blocks, as that
+would give a cover of size at most $t-1$. A basis supported on
+individual blocks restricts to a basis in each. Its dual also
+has this property. Every $l_j$ is nonzero by minimality and can
+be included in the selected basis, so each $l_j$ is supported
+on just one block.
+
+Partition the purchases by that block. The group for $i$ must
+have at least $n_i+d_i-1$ members. Kill $d_i-1$ independent
+coefficient functions on $S_i$ and use the rank of a surviving
+nonzero member. Thus each size is exact. To test any particular
+purchase, include its coefficient in a basis of $S_i^*$ and kill
+the others in that basis. Exactly $n_i$ purchases remain available
+for a rank $2n_i$ member, so all participate and their two-planes
+together span $M_i$. Each lies inside $M_i$. This proves the
+assertion even though the original purchases were unrestricted.
+\end{proof}
+
+\subsection{A trace form and every one of its optimal enlargements}
+
+For a finite \'etale $k$-algebra $E$ of dimension $n$ use two
+copies of $E$ and let $M=(E\oplus E)^*$. Form the $n$-plane
+$S(E)\subset\bigwedge^2 M$ of alternating forms
+\[
+  \omega_a((x,y),(x',y'))=\operatorname{Tr}_{E/k}
+                  \big(a(xy'-x'y)\big),\qquad a\in E .
+\]
+Charges allow arbitrary simple alternating forms including those
+with both legs meeting both copies. A calculation is allowed to
+share them across \emph{all} $a$ simultaneously.
+
+\begin{thm}[What all cheapest libraries share]\label{thm:trace}
+Write $E=\prod_{i=1}^t K_i$ as a product of fields. Then
+\[
+ c(S(E))=2n-t,\qquad
+ \bigcap_{\mathcal L\ \mathrm{optimal}}\Span(\mathcal L)=S(E).
+                                                               \tag{5}
+\]
+Every optimal library splits along the field factors. These
+assertions hold after any field extension, with $t$ recomputed
+over the new field.
+\end{thm}
+\begin{proof}
+The trace pairing is perfect. On a field factor multiplication by
+each nonzero $a$ is invertible. Thus the blocks satisfy
+Theorem~\ref{thm:blocks} with $d_i=n_i=[K_i:k]$.
+For the upper bound take a primitive element of a degree $d$
+field $K$ and represent inputs by polynomials of degree $<d$.
+Evaluate both copies at the same $2d-1$ distinct points of $k$.
+At a point $\lambda$ buy the wedge of evaluation on the first
+copy with evaluation on the second. Interpolation recovers
+$xy'-x'y$ before reduction modulo the defining polynomial.
+Reduction and trace finish the calculation. This is the classical
+polynomial multiplication algorithm. The lower bound applies
+even outside its rectangular format.
+
+To compute the intersection on a field block, use this particular
+optimal span $R$. Its elements have only cross terms, written
+$F(x,y')-F(x',y)$ for a bilinear $F$ on $K$. Every such $F$
+in $R$ is symmetric under identification of the two copies.
+Pull the library back by multiplying the first input by any
+$b\in K^*$. This preserves $S(K)$ and therefore gives another
+optimal library. Membership in all these translates implies
+\[
+                       F(bx,y)=F(by,x)=F(x,by)
+\]
+for every $b$ (use also the inverse translates). Hence
+$F(x,y)=F(1,xy)$, which comes from the trace pairing. Conversely
+every library spans the requested space. Apply these variations
+independently in each field factor. The argument works over
+every extension in characteristic zero.
+\end{proof}
+
+For a single degree $n$ field the excess is $n-1$. There is
+no common extra direction, even allowing the most general
+alternating purchases. In the proof one can use just two
+optimal spans, $R$ and its translate by a primitive element. Balance for that element implies balance for every polynomial
+in it. For a product choose such multipliers simultaneously
+(take $1$ on a trivial factor). This also shows exactly how
+the intersection loses track of the bill.
+
+\begin{remark}[Relation to multiplication complexity]
+The numerical expression $2n-t$ is familiar from the
+Alder--Strassen bound on the bilinear complexity of multiplication
+\cite{AS}. Here a simple alternating purchase can have cross
+matrix of rank two. Restricting to the cross matrix and quoting a
+rank-one lower bound would lose a factor. The support argument
+proves the stated bound and rigidity directly in the alternating
+model. We make no priority claim for direct sum results.
+\end{remark}
+
+\subsection{Recovering a population of quadratic fields}
+
+Take $t$ quadratic factors, including split pairs, of which $u$
+are fields. Then $n=2t$ and the price is $2t+u$.
+Over $k(\sqrt b)$ for nonsquare $b$ the drop is exactly the
+multiplicity of that squareclass. Thus the unlabelled base change
+prices recover this entire population, even with repetitions.
+For arbitrary products such recovery fails in a precise way.
+
+\begin{prop}[Exactly the permutation character]\label{prop:character}
+For two \'etale algebras the prices (5) over all finite extensions
+of $k$ agree if and only if their geometric point sets have
+the same permutation character of the absolute Galois group.
+\end{prop}
+\begin{proof}
+Pass to a common finite Galois splitting field with group $G$.
+The price over the splitting field recovers $n$. For every
+subgroup $H$, the price over its fixed field recovers the number
+of $H$-orbits. Conversely every finite extension produces such
+an image $H$. By the orbit counting formula this number is
+$|H|^{-1}\sum_{h\in H}\chi(h)$. For cyclic subgroups, subtract
+the contributions of the proper subgroups by induction on order,
+grouping elements by the subgroup they generate. The remaining
+generators have identical fixed points. This recovers $\chi$
+element by element.
+\end{proof}
+
+For instance take $K=\Q(\sqrt2,\sqrt3)$ and compare
+\[
+   K\times\Q\times\Q,\qquad
+   \Q(\sqrt2)\times\Q(\sqrt3)\times\Q(\sqrt6).
+\]
+Both characters have value six at the identity and two at each
+of the three other elements. The orbit sizes are $4,1,1$ and
+$2,2,2$. Even all finite base changes of the optimal total
+price miss the difference. By Theorem~\ref{thm:trace} the
+partitions of purchases in optimal methods have sizes $7,1,1$
+and $3,3,3$. A method has retained something the minimum forgot.
+
+\section{Every width on a field}\label{sec:width}
+
+Suppose now that a purchase may have rank at most $2b$.
+Write $q_b(S)$ for the least dimension of a space containing
+$S$ and spanned by such purchases. This is the invariant in
+\cite{width}. Of course $q_1=c$. A temptation is to group
+the $2n-1$ interpolation purchases. That can lose requests,
+since their coefficients in different answers are different.
+
+\begin{thm}[The entire width function]\label{thm:width}
+Let $K/k$ be any separable field extension of degree $n$ and
+$b\ge1$. Then
+\[
+       \boxed{\displaystyle q_b(S(K))=n-1+\left\lceil n/b\right\rceil.}
+                                                               \tag{6}
+\]
+The intersection of all optimal spans is exactly $S(K)$, for
+each $b$. The upper bound works with purchases having only
+cross terms. The lower bound allows arbitrary alternating forms.
+\end{thm}
+\begin{proof}
+In an optimal basis kill $n-1$ independent coefficient functions
+on $S(K)$. Some nonzero answer survives. Its rank is $2n$,
+so at least $m=\lceil n/b\rceil$ purchases remain. This is the
+lower bound. For $m=1$ the result is immediate. For $n>1$ take
+a primitive element $z$ such that $z^m$ is primitive as well.
+Indeed after translating a primitive element by a scalar only
+finitely many choices can identify the $m$th powers of two
+distinct conjugates.
+
+Identify an operator $T:K\to K$ with the alternating form
+$\operatorname{Tr}(T(x)y'-T(x')y)$. Its rank doubles, and the
+requested operators are the multiplications $M_a$. In the
+power basis of $z$ collect exponents by residues modulo $m$.
+\[
+ x=\sum_{i=0}^{m-1} z^i u_i(x),\quad
+ u_i(x)\in U=\Span\{1,z^m,\ldots,z^{(b'-1)m}\},
+ \qquad b'=\lceil n/m\rceil\le b .
+\]
+Only powers below $n$ enter $x$. For each $t\in k$ purchase
+\[
+                 T_t(x)=\frac{\sum_i t^i u_i(x)}{z-t}.
+\]
+It has rank at most $b'$. Dividing each $z^i-t^i$ by $z-t$
+gives the operator identity
+\[
+  T_t=M_{1/(z-t)}-\sum_{j=0}^{m-2} t^j R_j,\qquad
+  R_j(x)=\sum_{i=j+1}^{m-1} z^{i-1-j} u_i(x).                 \tag{7}
+\]
+All the correction operators kill $U$. To check that these
+purchases give every multiplication, consider the coefficient
+vectors
+\[
+                \big(1/(z-t),1,t,\ldots,t^{m-2}\big)
+                   \in K\oplus k^{m-1}.
+\]
+Any $n+m-1$ distinct values of $t$ give a basis. A functional
+annihilating them gives a rational function
+$\ell(1/(z-t))+P(t)$ with $\deg P\le m-2$. Multiplication by
+the minimal polynomial of $z$ gives a polynomial of degree
+at most $n+m-2$ with $n+m-1$ roots. It is zero. At infinity
+the proper fraction has no polynomial part, so $P=0$, and
+expanding there gives $\ell(z^i)=0$ for $0\le i<n$. This proves
+the basis assertion, and (7) proves equality in (6).
+
+Write $R$ for this optimal operator span. On $U$ each member
+$T$ acts as multiplication by $T(1)$. Precomposition by $M_y$
+for any nonzero $y$ preserves the request space and optimality.
+If $T$ belongs to every such translate, then
+$T(yu)=T(y)u$ for all $y\in K$ and $u\in U$. When $b'\ge2$
+this gives commutation with $M_{z^m}$, hence with every
+multiplication. Thus $T=M_{T(1)}$. When $b'=1$ and $m>1$ we
+have $m=n$ and $b=1$, already treated in Theorem~\ref{thm:trace}.
+All these spans were permissible among the general alternating
+competitors, proving the full intersection claim.
+\end{proof}
+
+For degree seven the prices for $b=1,2,3,4,5,6,7$ are
+$13,10,9,8,8,8,7$. The corrections in (7) are shared across
+the entire field. In particular two purchases of rank at most
+eight would suffice for any \emph{one} prescribed alternating
+answer at $b=4$. Eight are required for the seven-dimensional
+request. No prescribed eighth direction is compulsory.
+
+\begin{cor}[Products at some widths]
+For the product of degrees $n_i$ in Theorem~\ref{thm:trace},
+\[
+ n-t+\lceil n/b\rceil\ \le\ q_b(S(E))\
+            \le\ n-t+\sum_i\lceil n_i/b\rceil .
+\]
+One also has the lower bound $n$. The two displayed bounds agree
+whenever the ceilings add, in particular if $b$ divides all but
+at most one of the degrees.
+\end{cor}
+\begin{proof}
+Repeat the support-cover argument of Theorem~\ref{thm:blocks}
+with rank contribution at most $2b$ and take separate libraries
+from (6) for the upper bound.
+\end{proof}
+
+\begin{prop}[No saving of one by mixing]\label{prop:round}
+If $\sum_i\lceil n_i/b\rceil-\lceil n/b\rceil=1$ the upper bound
+is exact as well. In particular the separate purchases are
+optimal for every product of two fields at every width.
+\end{prop}
+\begin{proof}
+An improvement would attain the lower bound. In the proof of
+Theorem~\ref{thm:blocks} the support cover would then have to
+use $t$ dual vectors for every selected basis, since even one
+fewer would raise that lower bound by one. Thus every coefficient
+function is supported on one block. Killing $n_i-1$ independent
+coefficients there forces at least $n_i-1+\lceil n_i/b\rceil$
+members of that group by the rank bound. Summing contradicts
+the improvement.
+\end{proof}
+
+\subsection{An arithmetic consequence with the comparison input exposed}
+
+The calculation so far is unconditional. To use it for actual
+periods one needs an additional assertion. The width manuscript
+\cite{width} allows complete comparison matrices in its specified
+joint geometric class, with pure periods and algebraic postprocessing
+free. Its comparison formula, under the inputs of that manuscript,
+is $p_d=\dim V+q_{d-2}(L)$ for the alternating symbol space $L$
+after quotienting by the common radical. Here $d\ge3$ is a bound
+on matrix dimension and the price counts joint transcendence
+degree over the algebraic closure of the pure base. Substitution
+gives the following conditional consequence.
+
+\begin{cor}[A family of scalar prices, conditional on the width formula]
+For an antisymmetric dilogarithm combination with rational symbol
+space equivalent to $S(K)$ of degree $n$ over $\Q$, the prices are
+\[
+          p_d=3n-1+\lceil n/(d-2)\rceil,\qquad p_\infty=3n .
+\]
+The first width with no excess is $n+2$. In particular the
+three-row price is $4n-1$.
+\end{cor}
+\begin{proof}
+Every nonzero form is nondegenerate on the $2n$-space, so the
+common radical there is zero. Apply (6) and $\dim S(K)=n$.
+\end{proof}
+
+Here are elementary details ensuring that these symbol spaces can
+actually be written down. Write $[x]$ for the vector of valuations
+of a positive rational number in the rational prime space.
+The elements $[t]\wedge[1-t]$, $0<t<1$ rational, span the entire
+second exterior power. To see this, work modulo these elements,
+induct on the larger prime $p$ and put
+$h(a)=[p]\wedge[a]$ for $1\le a<p$. For $a,b<p$ positive let
+$r$ be the least positive residue of $ab$ modulo $p$. If $ab=r$
+then $h(a)+h(b)=h(r)$. Otherwise write $ab=r+cp$, $0<c<p$.
+Expand the vanishing symbol of $t=r/(ab)$. All terms away from
+$p$ use smaller primes, giving the same identity. Thus $h$ is a
+homomorphism from the finite multiplicative group modulo $p$ into
+a rational vector space and vanishes. The induction begins at two.
+
+Place $2n$ coordinates at distinct primes. Express each basis
+form as a rational combination of these symbols, then weight
+the basis forms by linearly independent real algebraic numbers
+and use the same coefficients on
+$\operatorname{Li}_2(1-t)-\operatorname{Li}_2(t)$. Independence
+of the forms makes the coefficient matrix have full row rank,
+so the rational symbol construction recovers the specified
+space. Extra prime coordinates cancel or lie in the common
+radical. The symbol construction and (6) require no numerical
+independence assertion. The passage to $p_d$ does.
+
+\section{Reading the group from simultaneous reorderings}\label{sec:group}
+
+The two degree-six examples show why the total bill for a space
+of requests can miss a group action. We now permit a different
+purchase, internal to a tensor power of the given algebra. This
+section changes the permitted resource explicitly. In Section
+\ref{sec:experiment} one could only choose from available operation
+spaces. Here one may buy a rational idempotent that was not
+previously available.
+
+Let $E$ be finite \'etale of degree $n>0$ and $X$ its geometric
+points. On $E^{\otimes n}$ keep the factor $D$ of pairwise distinct
+tuples. For clarity, multiplication $E\otimes E\to E$ is projection
+to the diagonal factor. Its diagonal idempotent is the sum
+of tensor products of trace-dual bases, as is seen in geometric
+coordinates. Multiply the complements of all pair diagonals
+to get the unit of $D$. Thus the construction uses the tensor
+multiplication, its trace duality and permutations. The points
+of $D$ are the enumerations of $X$.
+
+An instruction is a list of permutations of the $n$ positions.
+Buy a nonzero rational idempotent in $D$ unchanged by every
+listed reordering. Charge the rank of its multiplication operator.
+Write $\mu(H)$ for the minimum, where $H\le S_n$ is generated
+by the list. The positions are public. No point of $X$ has
+been named.
+
+\begin{thm}[The permutation group from prices]\label{thm:marks}
+Let $G\le S_n$ be the Galois image after any enumeration. Then
+\[
+           \mu(H)=\frac{|G|\,|H|}
+             {\max_{\sigma\in S_n}|G\cap\sigma H\sigma^{-1}|}.
+                                                               \tag{8}
+\]
+Even the bits $[\mu(H)=\mu(1)]$ recover the conjugacy class of
+$G$ as a permutation group. They also determine the degrees
+of all intermediate fields of the splitting extension and the
+entire subgroup lattice up to the choice of an identification
+of $G$. They do not identify the extension over $k$.
+\end{thm}
+\begin{proof}
+Identify the enumerations with $S_n$. Descent is left $G$-invariance
+of a subset. The instruction adds right $H$-invariance.
+Idempotents are exactly characteristic functions and their
+ranks count their supports. The smallest double coset gives (8).
+Since $\mu(1)=|G|$, equality tests whether a conjugate of $H$
+lies in $G$. The maximal positive subgroup is $G$ up to conjugacy.
+Use ordinary Galois correspondence for the intermediate fields
+inside the splitting extension. Distinct quadratic fields have
+the same action, proving the last assertion.
+\end{proof}
+
+Subgroup containment by conjugation is the classical information
+in the support of a table of marks \cite{marks}. Here it arises
+from the price of keeping one rational component through a list
+of continuations. The formula also gives a precise obstruction to
+putting separately feasible answers together. A list keeps the
+original price exactly when the generators fit inside \emph{one}
+conjugate. Individual fits are insufficient.
+
+\begin{prop}[Even arbitrarily many separate tests of one reordering fail]
+On the two degree-six examples all prices $\mu(H)$ for cyclic $H$
+agree. A pair of reorderings gives prices four and eight.
+\end{prop}
+\begin{proof}
+In both groups the three nonidentity elements are double
+transpositions. A cyclic subgroup meets a conjugate of one of
+these groups in order at most two and realizes two precisely
+when it has an involution and that involution is a double transposition. Take for
+$H$ the four-group regular on the first four letters and fixing
+the last two. It is generated by two double transpositions.
+It fits the first group. It meets a conjugate of the second
+in order two but cannot fit it, by the different orbit sizes.
+Apply (8).
+\end{proof}
+
+\subsection{An arbitrarily long delay in binding reorderings}
+
+There is more than a gap between one and two. Let
+$A=(\Z/2)^d$, $d\ge2$, written additively. We give two faithful
+actions of equal degree for which all commuting instructions on at most
+$d-1$ generators cost the same, yet $d$ suffice to distinguish
+them. The groups themselves will be abstractly the same.
+
+For each subspace $B\le A$ use the integer
+\[
+          m_B=(-1)^j2^{j(j-1)/2},\qquad j=\dim A-\dim B .
+\]
+Consider the formal difference of finite $A$-sets
+\[
+                    \Delta=\sum_{B\le A}|B|m_B[A/B].
+\]
+For each $C\le A$ its number of fixed points is
+$|A|\sum_{B\supset C}m_B$, equal to zero for $C<A$ and to
+$|A|$ for $C=A$. Indeed for codimension $h$ the sum is the
+value at $T=1$ of $\prod_{i=0}^{h-1}(1-2^i T)$.
+The coefficient of $(-T)^j$ is the number of codimension-$j$
+subspaces in dimension $h$ times $2^{j(j-1)/2}$, by the
+Gaussian binomial recurrence (partition subspaces according to
+containment in a fixed hyperplane).
+
+Take the positive and negative parts and add a free orbit to
+both. They have equal size by the calculation for $C=0$, are
+faithful, and differ in number of global fixed points. On every
+proper $C$ their restrictions are isomorphic as $C$-sets. The fixed counts on all subgroups of $C$ agree, and downward
+subtraction recovers the orbit multiplicities since $C$ is
+abelian. These actions occur over $\Q$ using independent
+quadratic extensions, for instance square roots of distinct
+primes, and products of the corresponding fixed fields.
+
+\begin{thm}[Arbitrary number of simultaneous instructions]\label{thm:delay}
+
+For the two actions above, all bits $[\mu(H)=\mu(1)]$ agree
+for lists of fewer than $d$ permutations. For commuting lists
+of that length the exact prices also agree. A commuting list of
+length $d$ gives prices $2^d$ and $2^{d+1}$.
+\end{thm}
+\begin{proof}
+If a shorter list fits in the first group, it generates a proper
+subspace there, and its entire action transfers to the second
+up to one conjugation. Reverse the argument for the bits. For
+commuting permutations every elementary abelian 2-subgroup of
+the generated group has rank at most the length of the list,
+by the structure theorem for finite abelian groups. Hence each
+intersection in (8) is a proper subspace of the corresponding
+image. Transfer a maximizing intersection in each direction.
+For the last assertion take a basis of the first image. The
+images are not conjugate and a hyperplane transfers, so the
+largest intersection has size $2^{d-1}$. A subgroup of a
+noncommutative group can require more generators than the
+group. This is why the full-price assertion was restricted.
+\end{proof}
+
+There is an exact size refinement for this construction. Among
+pairs with identical restrictions to every proper subgroup under
+the given identification of $A$ and different global fixed counts,
+the least degree is
+\[
+                         \prod_{i=0}^{d-1}(1+2^i).
+\]
+Indeed the triangular fixed-count system forces the difference
+to be a rational multiple of $\Delta$. The greatest common divisor
+of its coefficients is $2^{d-1}$, by minimizing
+$d-j+j(j-1)/2$ for $0\le j\le d$. Divide by this divisor and
+remove the common free orbit. The two parts remain faithful. The negative part includes all hyperplane quotients and the
+positive part all codimension-two quotients. Each part has
+half the absolute total degree, giving the product above by
+$T=-1$. Any common orbits only increase the size. This proves
+minimality under the stated restriction hypothesis, not among
+all possible pairs producing the same bits.
+
+\section{A single bit can cost the last copy}\label{sec:delay}
+
+We return to Parts V and VI. Here a copy is an occurrence of the
+ambient ring in a derived comparison. We change the available
+evidence explicitly. A copy is neither a freely selected vector
+nor a gate in Section~\ref{sec:experiment}.
+
+For connected graded $A\subset D$ let $P_j(A,D)$ on the nonempty
+subsets $S$ of $[j]$ have value $\bigotimes^{\mathbf L}_{A,i\in S}D$,
+with maps inserting units. Use derived commutative rings and retain
+the singleton identifications, with internal grading separate.
+Write
+\[
+         F_j(A,D)=\im(\pi_0\operatorname{holim} P_j(A,D)\to D).
+\]
+The input omits the empty vertex. For a polynomial ambient ring
+with standard grading the upper bound of V recovers the degree
+$d$ piece from $m+1$ copies, where $m=\lfloor(d+1)/2\rfloor$
+over a field and $m=d$ over $\Z$. VI proves equivalence of the
+whole marked diagrams through $m$ for the following pairs.
+We use those results, including their choices of coherent lifts,
+as inputs.
+
+\begin{thm}[Sharp one-bit delay]\label{thm:onebit}
+Over any field, for $d\ge3$, the worst number of copies needed
+to decide whether the linear forms whose $d$th powers belong to
+the acquisition span the entire degree-one ambient space is
+$\lfloor(d+1)/2\rfloor+1$. Over $\Z$ for $d\ge2$ deciding
+whether \emph{any} primitive linear form has its $d$th power
+acquired requires $d+1$ copies in the worst case.
+Both lower bounds hold for finite birational inclusions with
+the same polynomial normalization.
+\end{thm}
+\begin{proof}
+The upper bounds follow at once from the acquired degree-$d$
+space. We count information, allowing unrestricted inspection
+of the space.
+
+For a field put $b=d-m+1$, $D=k[x,z]$,
+$A=k[x,xz]+z^{b+1}D$, $w=x^{m-1}z^b$. VI, Section 2, gives
+in $D[y]$ the pair
+\[
+               C_\epsilon=A[y^d+\epsilon w,x^L y],
+                      \qquad\epsilon=0,1 ,
+\]
+with equivalent marked diagrams through $m$. Take $L$ sufficiently
+large there and at least $d$. In degree $d$ the last generator
+does not occur. Since $b+1\le d$, $x,z$ have their powers
+available on both sides and $y$ does on the first.
+
+On the second side a form involving $y$ can be scaled to $y+u$
+with $u$ linear in $x,z$. Membership would imply that every
+intermediate power of $y$ in $(y+u)^d$ has zero coefficient
+and $u^d-w\in A$. If $u\ne0$ the first condition forces
+all intermediate binomial coefficients to vanish in $k$.
+Then $u^d$ has no mixed monomial in $x,z$. This also holds
+for $u=0$. But $w$ is mixed and missing from the monomial
+space $A$, a contradiction. This argument includes small
+positive characteristics.
+
+Over the integers take $D=\Z[z]$, $A=\Z[2z]+z^{d+1}D$,
+$w=2^{d-1}z^d$ and $C_\epsilon=A[y^d+\epsilon w,2^L y]$
+with $L$ sufficiently large as in VI. The first side admits
+$y$. In the second, comparing pure powers in $(ay+cz)^d$
+gives
+\[
+                   c^d\equiv 2^{d-1}a^d\pmod {2^d}.
+\]
+Indeed the extra generator contributes a multiple of $2^{Ld}$
+to the pure $y^d$ coefficient and nothing to the pure $z^d$
+coefficient. Thus $c$ is even, and substitution forces $a$
+even. This excludes every primitive form.
+\end{proof}
+
+The root tests here ask about polynomial powers of a linear
+form. They do not assume the mixed tensor root operations of III.
+They are invariant under a change of ambient linear coordinates.
+
+\section{Removing even the exceptional geometric alternatives}\label{sec:radicial}
+
+The birational example of VI can leave several geometric points
+at an exceptional fiber. In positive characteristic the following
+modification removes them, including when the characteristic
+divides the disputed degree.
+
+\begin{lem}[Killing a discrepancy on a finite diagram]\label{lem:kill}
+In $\pi_0\operatorname{holim}P_j$ the ideal of elements restricting
+to zero at all vertices has $j$th power zero.
+\end{lem}
+\begin{proof}
+Use the filtration by cochain degree of the cosimplicial replacement
+computing the homotopy limit on underlying complexes. Normalized
+terms use strict chains of nonempty subsets, hence have degrees
+$0,\ldots,j-1$. The kernel of restriction on degree-zero homology
+has filtration at least one. In filtration zero the quotient
+complex is the product of the vertex complexes. Products add
+filtration by the Alexander--Whitney cup product, which splits
+a chain into its initial and terminal segments, transporting
+to the final vertex. This computes the product on the limit. One can use the cosimplicial replacement of a strict simplicial
+ring diagram and the usual normalized chain shuffle in the
+internal direction. Equivalently use the multiplicative skeletal
+filtration of totalization. There is no convergence issue since
+the outer filtration is finite. Filtration $j$ vanishes.
+\end{proof}
+
+\begin{thm}[Sharpness with bijective geometric fibers]\label{thm:radicial}
+For any field $k$ of characteristic $p>0$ and any $d\ge2$ the
+field bound $m+1$ is sharp for recovering the degree-$d$ space
+even for two finite birational inclusions into $k[x,z,y]$
+whose normalization maps are bijections on geometric points.
+For fixed $p$ the acquisitions can be generated in degree $O_p(d)$.
+\end{thm}
+\begin{proof}
+Use the field data $D,A,w,b,m$ of the preceding proof (also for
+$d=2$). By V, Section 3, choose a coherent lift
+$\xi\in\pi_0\operatorname{holim}P_m(A,D)$ of $w$. All its
+vertex restrictions agree with the images of $w$. We have
+$w^p\in A$ since $pb\ge b+1$. Let $q$ be the smallest power
+of $p$ greater than $d$ with $q/p\ge m$. By the lemma and
+Frobenius,
+\[
+                    \xi^q=w^q
+          \quad\text{in }\pi_0\operatorname{holim}P_m(A,D).    \tag{9}
+\]
+In fact raise $\xi^p-w^p$ to $q/p$.
+
+Put $v=y^d+x^{d-1}y$, $h=y^q$ and
+$C_\epsilon=A[v+\epsilon w,h]$. Over the fraction field of
+$D$, adjoining $h$ leaves a purely inseparable extension to
+$y$. The polynomial $Y^d+x^{d-1}Y-v$ has nonzero derivative
+at $y$ because $x,y$ are independent, including when $p\mid d$.
+Thus adjoining $v$ as well gives $y$. More explicitly, the
+minimal polynomial of $y$ over the field containing both
+has nonzero derivative since it divides this polynomial and
+$y$ is a simple root. Also $z=(xz)/x$ in the fraction field.
+This proves birationality. Finiteness follows from the powers
+of $y$ and $z$. The ambient ring is normal. At every geometric
+point $h$ determines $y$ uniquely, $x$ is given, and the
+consecutive powers $z^{b+1},z^{b+2}$ determine $z$, including
+zero. Integrality gives surjectivity.
+
+Writing $V$ for the translated variable and $H$ for $h$, we have
+\[
+ C_\epsilon=A[V,H]/
+    (H^d+x^{q(d-1)}H-V^q+\epsilon w^q).
+                                                               \tag{10}
+\]
+Indeed $y$ has degree $d$ over $\operatorname{Frac}(D)(v)$. The monomials $y^i v^j$ for $0\le i<d$ have distinct leading
+degrees $i+dj$ in $y$ and division by the monic polynomial
+spans. Since $h$ generates that same degree-$d$ extension,
+the monic relation (10) is exact. Reduction in $H$ shows
+freeness over $A$ and gives the common base change
+$B=D[v,h]=D\otimes_A^{\mathbf L} C_\epsilon$.
+
+For precision, first compare $C_\epsilon\subset B$.
+The diagrams have entries $P_m(A,D)_S\otimes_A^{\mathbf L} C_\epsilon$.
+Present (10) by a homotopy pushout killing its monic relation.
+The ordinary quotient computes this pushout by regularity,
+or directly by freeness over $A[V]$ in the basis $1,\ldots,H^{d-1}$.
+Translate the first $V$ to the second $V-\xi$ and fix $H$.
+In the polynomial diagrams the translation is invertible.
+Equation (9) carries the first relation to the second up to
+coherent homotopy. Indeed maps out of the free variable for
+the relation are classified up to homotopy by the corresponding
+component of the diagram limit, exactly as in VI, Section 2.
+Taking the pushouts gives an equivalence, inducing the identity
+of $B$ at each singleton. Base change along the singleton
+maps $B\to D[y]$ gives the desired marked equivalence by
+associativity of derived pushouts. All smaller diagrams follow
+by restriction.
+
+Finally $q>d$ and $w\notin A$. Comparing coefficients of $y^d$
+shows the degree-$d$ spaces differ. The generators of $A$ have
+degrees at most $2b+1$ by using consecutive powers from $b+1$
+through $2b+1$, along with $x,xz$. The displayed choice of
+$q$ is at most $p\max(d+1,pm)$, sufficient for the assertion.
+\end{proof}
+
+\begin{prop}[A fixed degree bound]\label{prop:bounded}
+If each acquisition is generated inside the given standard
+polynomial ring in degrees at most $D_0$, the entire acquisition
+is determined by $\lfloor(D_0+1)/2\rfloor+1$ copies over a
+field and $D_0+1$ over $\Z$.
+\end{prop}
+\begin{proof}
+Recover every piece up to $D_0$ by V and generate the algebra.
+\end{proof}
+
+This resolves the uniform-bound question in VI for literal graded
+generators. Bounding the order of an initial packet which later
+undergoes root extraction, saturation or elimination is different.
+The Frobenius step does not settle the corresponding bijectivity
+question in characteristic zero.
+
+\section{What was assumed and what can be tested}
+
+The first four arguments to audit are the two stabilizations in
+Theorem~\ref{thm:anonymous}, the rational determinant in
+Theorem~\ref{thm:price}, the freedom to use arbitrary alternating
+purchases in Theorem~\ref{thm:width}, and the coherent equality
+(9) before taking the pushouts. Only the scalar period consequence
+in Section~\ref{sec:width} needs the comparison formula of the
+other manuscript. Sections~\ref{sec:delay}--\ref{sec:radicial}
+use the derived comparison results and conventions of V and VI.
+The group and field price arguments are independent of those
+results. No assertion about the decidability of the rational
+point problem is used.
+
+The companion script \texttt{check\_part\_vii.py} checks finite
+instances of the interpolation identities and their spans,
+the two degree-six actions, the subspace multiplicities for
+simultaneous instructions, the sign and exterior-vector
+calculations, and the power congruences. It does not certify
+general theorems, orbit isolation or derived equivalences.
+
+\section{Questions from the first edition}\label{sec:open}
+
+\subsection*{How small a reference determines rational structure?}
+For one sort of dimension $N$, let $r(N)$ be the least rank
+allowed for one freely chosen endomorphism that always suffices
+for rational recovery over $\Q$. We have
+\[
+                         s\le r(8s)\le8s-1 .
+\]
+For vectors the corresponding bounds are $2s$ and $8s$, by
+transporting a basis. Determine both exact functions. Can several
+low-rank maps beat one map of the same total rank? Can the test
+be written with a controlled number of wires, without building
+the whole orbit ideal? What changes in positive characteristic,
+where polarization, complements and logarithms can fail?
+
+\emph{Added 26 December.} Sections~\ref{sec:allranks}--\ref{sec:descent}
+answer the first three questions and decide the sufficiency
+of every list of endomorphism ranks. The test concerns
+the full experiment of Section~2. For subsequent work
+on products, observations and networks in the questions
+below see the accompanying research guide.
+
+\subsection*{Remove more of the language}
+We kept types, rational linear arithmetic, the possibility of
+reusing choices and the ability to compose block matrices. Which
+of these can itself be inferred? Find a numerical experiment
+that recognizes the tensor product and duality when even the
+indexing of the queries by words has been lost. Determine the
+additional information required to recover a distinguished
+period comparison inside the rational realization. A rational
+fiber functor by itself supplies no embedding of its abstract
+period field into $\C$.
+
+\subsection*{An arithmetic of simultaneous bills}
+Determine $q_b$ on products of fields when $\sum_i\lceil n_i/b\rceil-\lceil n/b\rceil\ge2$. Classify the optimal spans
+on a single field at intermediate widths. Does their incidence
+with the transported spans recover the field even when the
+widths alone give only its degree? In Section~\ref{sec:group}
+what is the least tensor order for recovering the permutation
+action? Can the exact prices of two arbitrary, possibly
+noncommuting, reorderings ever determine every higher price?
+
+\subsection*{What survives a finite comparison?}
+Settle bijective geometric sharpness in characteristic zero.
+Determine a minimal fragment of the coherent coproduct on the
+pair in VI that recovers a prescribed degree. The network gap
+for a single prime with unrestricted powers and the optimal
+degree-nine cubic carrier problem of VI also remain open here.
+
+\subsection*{The order in which a choice is lost}
+In the arithmetic dynamics calculation \cite{physics}, distinguishing
+a completion before counting changes which prefixes have positive
+price. Here the laboratory can distinguish a rational form by
+retaining several choices for a common continuation. The two
+models charge different things. Construct an explicit translation
+that preserves both admissible continuations and the price of a
+reference, or prove an obstruction. A theorem about reversible
+storage would still leave the question why a physical process
+makes some continuations available. The task is to derive which
+questions can be asked together.
+
+\clearpage
+\section{Which ranks suffice for rational recovery?}\label{sec:allranks}
+
+Return to the first question of Section~\ref{sec:open}.
+Take a single space $V$ of dimension $n$ and the entire
+experiment of Section~2, including the option of specifying
+subspaces before closure. Give the laboratory a finite number
+of endomorphism slots. Slot $i$ permits rank at most $h_i$,
+with unlimited reuse in the same question. The ranks need
+not be equal. Call the budget sufficient if agreement of
+all the rank-one bits forces a single rational change of
+basis carrying all operation spaces across. The relevant
+numbers are
+\[
+ \begin{array}{ll}
+ r(n)&\text{least sufficient rank with one slot},\\
+ p(n)&\text{least sufficient sum of ranks with any number
+ of slots},\\
+ v(n)&\text{least sufficient number of vector slots alone}.
+ \end{array}
+\]
+The answer for the whole budget uses a finite descent on
+dimensions. Its lower bound has just one operation line.
+Its upper bound has to handle every algebraic stabilizer of
+every family of operation spaces.
+
+\subsection*{The test on a list of integers}
+For a list of actual ranks $0\le r_i\le n$, put $s=\sum_i r_i$.
+Ignore zero entries. Use these rules.
+\begin{enumerate}
+\item Accept if $n=1$ or $s\ge n$.
+\item Otherwise set $m=2s+1-n$. Reject if $m\le0$ or
+any $r_i>2m$.
+\item Replace $n$ by $m$ and simultaneously replace every
+entry by
+\[
+                    r_i'=\min(r_i,2m-r_i).                    \tag{11}
+\]
+Repeat. The new ambient dimension is strictly smaller.
+\end{enumerate}
+For a budget test whether \emph{some} list with
+$0\le r_i\le\min(h_i,n)$ is accepted. The empty list is allowed.
+
+\begin{thm}[All endomorphism budgets]\label{thm:budget}
+Over $\Q$ a budget suffices exactly when it passes the test.
+For $n\ge2$,
+\[
+       r(n)=n-\lfloor\sqrt n\rfloor,\qquad
+       p(n)=\lceil n/2\rceil,\qquad v(n)=n.                  \tag{12}
+\]
+At the minimum total rank $p(n)$ the \emph{complete} list
+of sufficient allocations is as follows, ignoring empty slots.
+\begin{itemize}
+\item In even dimension all entries must be at most two.
+\item In odd dimension all entries must be at most four,
+and at least one must be less than four.
+\end{itemize}
+In dimension one all three costs are zero. The sufficient
+conditions hold over every field $k$ of characteristic zero.
+For $n\ge2$ the lower bounds and the necessity of the
+budget test hold whenever $k^\times$ contains an element
+which is not an $n$th power.
+\end{thm}
+
+For example in dimension fifteen one endomorphism costs
+twelve. Two maps of rank four each still fail, whereas
+ranks $4,3,1$ suffice. In dimension eight two maps of
+rank two suffice and ranks $3,1$ fail. The strict advantage
+in total rank starts at $n=6$ and persists thereafter.
+
+The test has an equivalent geometric meaning. Take one
+additional line $k x$ and ask for endomorphisms of the
+given ranks such that no simultaneous invariant direct
+sum decomposition over $\ka$ has $x$ in a proper summand.
+The line is a tool of the proof. It is not supplied with
+the references. In Sections~\ref{sec:mark}--\ref{sec:inflate}
+we prove equivalence to the test and show that a positive
+answer controls every proper rational invariant subspace,
+of every dimension. In Sections~\ref{sec:avoid}--\ref{sec:descent}
+we treat the case in which the stabilizer has no such
+subspace.
+
+\section{One line witnessing all failures}\label{sec:mark}
+
+Fix $n\ge2$, $0\ne x\in V(k)$ and
+$0\ne\omega\in\bigwedge^n V(k)$, realized as an alternating
+tensor. In a single type use the operation line
+\[
+    L(a)=k t_a,\qquad
+    t_a=\omega^{\otimes n}+a x^{\otimes n^2}\in V^{\otimes n^2}.
+                                                               \tag{13}
+\]
+Take $a=1$, $a'=u^{n-1}$ with $u\in k^\times$ not an
+$n$th power. All other operation spaces can be zero.
+A rational change $g$ with $g t_a=c t_{a'}$ would give
+$c=(\det g)^n$ by alternating the first $n$ legs. The
+remaining pure power forces $g x=w x$ and
+$a'/a=(w^n/\det g)^n$, impossible since $u^n/u^{n-1}=u$.
+
+Any $n-1$ borrowed vectors lie in a rational hyperplane $D$.
+If $x\in D$, fix $D$ pointwise and scale a complement by
+$\delta$ with $\delta^n=a/a'$. This takes $t_a$ to
+$(a/a')t_{a'}$. Otherwise fix $D$ pointwise and multiply
+$x$ by $\delta$ with $\delta^n=u$. This takes $t_a$ to
+$u t_{a'}$. Both are transports and their inverses work
+with the same references. By Theorem~\ref{thm:anonymous}
+all the bits agree. A borrowed basis forces the transport
+to be rational, proving the vector answer. The same
+calculation explains why this witness needs the permission
+to give operation spaces before closure. Under closure
+the two terms in (13) are recovered separately.
+
+\begin{defn}
+A tuple of endomorphisms $T_i$ and a nonzero vector $x$ is
+\emph{indecomposable with its mark} if in every simultaneous
+invariant direct sum $V_{\ka}=A\oplus B$ with $x\in A$ one
+has $B=0$. Equivalently every invertible matrix commuting
+with the tuple and preserving the line $\ka x$ has just
+one eigenvalue. Use generalized eigenspaces in one direction
+and distinct scalars on the summands in the other.
+\end{defn}
+
+If a given tuple fails this test, fix $A$ and scale the
+nonzero summand $B$ by a scalar chosen so that
+$(\det g)^n=a/a'$. This $g$ commutes with the entire tuple,
+fixes $x$ and takes $t_a$ to $(a/a')t_{a'}$. Again the
+inverse works. Thus a budget for which every tuple fails
+allows the same answers on (13) in both directions.
+The simultaneous invariant summands here may be geometric.
+The references have not changed and the operation images
+are rational.
+
+\subsection*{Why the recursion is necessary}
+
+Write each actual map in a rank factorization
+\[
+               V\xrightarrow{F_i} W_i\xrightarrow{U_i} V,
+       \qquad \dim W_i=r_i,\qquad T_i=U_i F_i .
+\]
+Consider the quiver with these two arrows for each $i$ and
+one more arrow $k\to V$ sending $1$ to $x$. A decomposition
+of this diagram would have the marked line at just one
+summand. Every nonzero summand has nonzero central space
+by injectivity of each $U_i$ and of the mark. Thus an
+indecomposable marked tuple gives an indecomposable diagram.
+Conversely a projection commuting with $T_i$ preserves
+$\im U_i$ and induces on $W_i$ a projection intertwining
+both arrows, so any splitting of the tuple with its mark
+splits the diagram.
+
+The dimension vector has central entry $n$, one neighbor
+of size one and twice-counted neighbors of sizes $r_i$.
+The first reduction in (11) is reflection at the central
+vertex. It is followed by reflection at each twice-counted
+neighbor whose dimension now exceeds the central one.
+The following special case of the reflection argument in
+Kac's theorem \cite{Kac,CB} explains why oriented cycles
+in the diagram cause no problem.
+
+\begin{lem}[Reflection as a necessary test]\label{lem:reflect}
+Given a geometrically indecomposable finite-dimensional
+diagram on a finite quiver without loops, one may test
+dimensions by any finite sequence of the following
+reflections. At a vertex replace its dimension by the
+sum of the neighboring dimensions counted with edge
+multiplicity, less its own dimension. As long as the
+input to each reflection is not the simple vector at
+that vertex, the new dimensions must be nonnegative with
+connected nonempty support.
+\end{lem}
+\begin{proof}
+Here is a proof needing only ordinary indecomposability
+over a finite field. Existence of a geometrically
+indecomposable diagram in characteristic zero implies
+existence over some finite field after forgetting absolute
+indecomposability. Indeed exclude a family of commuting
+idempotents other than the zero and identity families.
+This is a constructible condition over $\Z$ by elimination.
+Its image in $\operatorname{Spec}\Z$ contains the generic
+point, hence contains an open set. Take a geometric point
+in a finite characteristic and a finite field containing
+all its entries. In positive characteristic start directly
+with a point over the algebraic closure of the prime field
+by constructibility.
+
+Over a finite field the number of isomorphism classes of
+diagrams of any dimension vector is independent of the
+orientation. In the orbit count a fixed change of bases
+at the vertices contributes the product over arrows of
+the numbers of intertwining matrices. These counts are
+symmetric in the two ends by transposition and similarity
+of a matrix to its transpose. By Krull--Schmidt, subtracting
+the multisets of smaller indecomposables gives orientation
+independence for the number of indecomposable classes too.
+
+Consequently before each reflection we may arrange that
+all incident arrows enter the vertex. Their sum from the
+direct sum of neighboring spaces must be onto, since a
+complement in the target would split off a simple summand.
+Replace the target by the kernel and use the components
+of its inclusion as arrows in the reverse direction. This
+gives the indicated dimension. Taking the cokernel reverses
+the construction. A nontrivial direct sum after the change
+would give one before it, since the inclusion is injective
+on each summand and a summand supported only at that vertex
+is impossible. Thus indecomposability persists. Connected
+nonempty support follows at each step.
+\end{proof}
+
+At every central step here the one-dimensional mark is
+still present. A new central dimension zero with a positive
+slot would disconnect the support, and a zero with all
+slots empty could arise only from $n=1$ before the step.
+At a slot step the centre is present. Thus
+Lemma~\ref{lem:reflect} proves that the actual ranks of
+any indecomposable marked tuple must be accepted.
+By (13) this proves necessity for the whole budget.
+
+
+\section{Rebuilding the maps from smaller ones}\label{sec:inflate}
+
+Reflection supplies necessary conditions for a quiver
+dimension vector. We need actual rational maps of the
+right ranks and control of a whole subspace when the
+line is replaced by a larger observation. We give the
+inverse construction explicitly.
+
+\begin{thm}[A rational realization with full arrow ranks]\label{thm:inflate}
+If the actual list $(n;r_i)$ is accepted, there are rational
+maps of exactly the stated ranks indecomposable with a
+rational mark. More generally, given any nonzero proper
+rational subspace $D\subset V$ one can choose maps within
+the rank bounds such that every geometric invertible
+matrix commuting with all of them and preserving $D$ has
+one eigenvalue.
+\end{thm}
+\begin{proof}
+First construct the marked tuple by induction on $n$.
+In dimension one take the identity for each positive rank.
+For $s\ge n$ take diagonal matrices with exactly $r_i$
+nonzero entries each, using supports covering all coordinates
+and arranging distinct diagonal entries for their sum.
+A vector with every coordinate nonzero supplies the mark.
+
+Now $s<n$, with the smaller accepted instance (11).
+Let $R$ have dimension $m$ and let $S_i$ be the maps of
+ranks $r'_i$ given by induction, with mark $y\in R$.
+Restore a discarded zero slot by taking $S_i=0$.
+Take spaces $W_i$ of dimensions $r_i$ and write
+\[
+                   R\xrightarrow{a_i} W_i\xrightarrow{b_i}R,
+                         \qquad b_i a_i=S_i .                 \tag{14}
+\]
+For $r_i\le m$ use a rank factorization. For $r_i>m$
+use $W_i=R\oplus C_i$, with $C_i$ a complement to $\im S_i$
+in $R$. Its dimension is $m-r_i'=r_i-m$. Set
+$a_i v=(v,0)$, $b_i(v,c)=S_i v+c$. Then $a_i$ is injective,
+$b_i$ is surjective and $\ker b_i\subset\im a_i$.
+
+Write $W=\bigoplus_i W_i$, $a:R\to W$ for the column of
+the $a_i$ and $b:W\to R$ for the row of the $b_i$.
+We may require $a$ injective and $b$ onto. One large
+slot $r_i>m$ already ensures both. If there is none,
+$m\le s=\sum_i r_i'$ and we use the diagonal construction
+on $R$ with covering supports and with invertible sum.
+In either case (14) has the following property. A block
+diagonal automorphism $C$ of $W$ and an automorphism $L$
+of $R$ satisfying
+\[
+                   Ca=aL,\qquad bC=Lb,\qquad Ly=c y           \tag{15}
+\]
+for a scalar $c$ have only the eigenvalue $c$ on both spaces.
+Indeed $L$ commutes with every $S_i$ and preserves the
+mark. On small slots use the surjection $a_i$. On a large
+slot use the injection $a_i$ and $\ker b_i\subset\im a_i$,
+since the quotient by $\im a_i$ is then a quotient of $R$
+under $b_i$.
+
+Embed $W\oplus k$ into $V$ by $(w,t)\mapsto Uw+t x$.
+This is possible since $s+1\le n$. Define
+\[
+                   F(Uw+t x)=a(bw+t y).
+\]
+Its rank on this subspace is $m$. Extend $F:V\to W$ by
+mapping a complement isomorphically to a complement of
+$\im a$ in $W$, possible since $n-s-1=s-m$. Thus $F$ is
+onto and
+\[
+ I=\im U,\quad K_0=\ker F,\qquad
+  K_0\subset I+kx,\quad F(I)=\im a,\quad 0\ne Fx=a y .        \tag{16}
+\]
+The required maps are $T_i=U_i F_i$ with $U_i$ the
+restriction to $W_i$ and $F_i$ the corresponding component.
+They have ranks exactly $r_i$.
+
+Suppose $g$ commutes with all the maps. By their rank
+factorizations
+\[
+                gU=UC,\qquad Fg=CF
+\]
+for a block diagonal $C$ on $W$. Thus $C$ commutes with
+$FU=ab$, preserves $\im a$ and induces $L$ there satisfying
+the first two equations in (15). If $g x=c x$, then
+$C F x=c F x$ gives the third. The only eigenvalue on
+$I+kx$ is $c$, and the quotient injects via $F$ into
+$W/\im a$. This proves the marked assertion.
+
+\emph{Enlarging the mark.}
+By duality it suffices to treat $d=\dim D\le n/2$.
+Indeed on the dual use the annihilator, then transpose
+the maps. In the construction for $s<n$, if $d\le n-s$
+put
+\[
+           D=kx\oplus D_0,\qquad D_0\subset K_0\cap I,
+                                 \qquad \dim D_0=d-1 .
+\]
+This can be arranged by rational conjugation since
+$\dim(K_0\cap I)=s-m=n-s-1$. If $gD=D$, then
+$g x=c x+w$ with $0\ne c$ and $w\in D_0$, since $gI=I$.
+We again have $C F x=c F x$ and the proof is unchanged.
+
+For $d>n-s$ take a single diagonal operator with
+$l=n-d+1\le s$ distinct nonzero rational eigenvalues
+and zero space $K_1$ of dimension $d-1$. Split its simple
+diagonal terms among the slots respecting their bounds.
+A common centralizer commutes with their sum. Project $D$
+injectively to the simple coordinate space $E$ of dimension
+$l>d$, with all maximal minors nonzero, and onto $K_1$.
+For instance take the graph of an onto map from the column
+space of a Vandermonde matrix. Every diagonal transformation
+preserving the projection to $E$ is scalar, since all
+products on $d$ distinct coordinates must agree by the
+exterior power. It then acts by that scalar on $D$ by
+injectivity and on $K_1$ by surjectivity. This also covers
+$s\ge n$.
+\end{proof}
+
+Here the extra line in the diagram has a concrete purpose.
+For a laboratory whose pointwise group preserves any proper
+nonzero rational subspace, that subspace itself supplies
+the missing mark. In (16) one can lose its line inside
+a larger subspace, yet retain the line after one reading $F$.
+
+\subsection*{Evaluating the test}
+
+For one slot of rank $h<n$ the quantity
+\[
+                          (n-h)^2+1-n                         \tag{17}
+\]
+is unchanged by either reflection, by expansion. At an
+acceptance with $n=1$ it is at most one. For a single slot
+the only other acceptance has $h=n$, so $n-h\le\sqrt n$
+is necessary. Conversely if $b=n-h$ and $b^2\le n$,
+the next dimension $m=n-2b+1$ is at least $(b-1)^2$
+and is positive for $n>1$. Since $h=m+b-1$, the new
+rank is $m-(b-1)$, nonnegative. Induction proves sufficiency.
+
+For $n\ge2$ the first step needs $2s\ge n$. At
+$s=\lceil n/2\rceil$ use all slots to capacity. In even
+dimension $m=1$, giving precisely the cutoff two. In odd
+dimension $m=2$, leaving entries at most two after the
+cutoff four. In dimension two every nonempty positive
+list passes and the empty list fails. Exactly the entries
+equal to four disappeared. This proves the numerical
+statements of (12) once we show sufficiency for groups
+without a proper rational invariant subspace.
+
+
+\section{A rank bound for breaking irreducible symmetries}\label{sec:avoid}
+
+We now prove a general position result for linear algebraic
+groups. All algebraic groups in the remaining argument
+are in characteristic zero. A semisimple element in a
+disconnected group need not belong to a torus in the
+identity component. We account for this explicitly.
+
+\begin{lem}[Cost of moving eigenspaces]\label{lem:moving}
+Let $H\le\GL(V)$ have reductive identity component and
+suppose $\mathfrak h=\operatorname{Lie}H$ contains no
+geometric rank-one nilpotent. Let $s\in H(\ka)$ be
+semisimple with eigenspace dimensions $n_i$, let $M$ be
+the space of matrices off the diagonal blocks of these
+eigenspaces and write $D=\dim M=n^2-\sum_i n_i^2$.
+For any eigenvalue $\lambda$,
+\[
+            2\dim(\mathfrak h\cap M)\le D+\rk(s-\lambda I).
+                                                               \tag{18}
+\]
+The family of ordered eigenspace decompositions arising
+from $H$ at the given dimensions has dimension at most
+the maximum of $\dim(\mathfrak h\cap M)$ there.
+\end{lem}
+
+\begin{proof}
+Work geometrically. By Steinberg's fixed-pair theorem
+\cite{Steinberg}, conjugation by $s$ preserves a maximal
+torus $T$ and a Borel containing it in $H^\circ$. Write
+$T_0=(T^s)^\circ$ and $l=\dim T-\dim T_0$.
+We prove
+\[
+                  2\dim(\mathfrak h\cap M)\le D+l,\qquad
+                        l\le\rk(s-\lambda I).                 \tag{19}
+\]
+For the second inequality, the distinct weights of $T$
+on $V$ span the rational character space by faithfulness.
+The permutation module on these weights maps onto it,
+intertwining $s$. On a cycle of length $b$ the loss of
+fixed dimension on the permutation module is $b-1$.
+On the corresponding weight spaces of common dimension
+$e$, a $\lambda$-eigenvector is determined by one
+component, giving rank loss from the scalar at least
+$(b-1)e$. Sum over the cycles.
+
+We recall a root system fact used in the first inequality.
+The action permutes the simple roots. No root restricts
+to zero on $T_0$, and two roots with equal restriction
+are in one orbit. Indeed restriction is measured by the
+average under the finite action on characters. The action
+has finite order since it permutes the spanning weights.
+An average of positive roots is nonzero. Use an invariant
+inner product on the real root space. For two positive
+roots with equal average choose a simple-root orbit $J$
+whose sum pairs positively with that average, possible
+by expanding the average in simple roots. The longest
+element of the Weyl group on $J$ commutes with the diagram
+action. On the invariant subspace it acts by reflection
+in the hyperplane perpendicular to the sum of $J$.
+It fixes that hyperplane pointwise and negates the sum.
+Thus it lowers the height of both roots, since averaging
+preserves height. If both stay positive, use induction
+and invert the longest element. Otherwise the roots are
+both supported on $J$, by their equal coefficient sums on
+each orbit. The Dynkin subdiagram on $J$ is a forest
+of constant valency, hence consists of isolated vertices
+or disjoint edges between roots of equal length. In this
+subsystem positive roots of equal height are in one orbit.
+This proves the fact, including negative roots by negation.
+
+Decompose $\mathfrak h$ and $\End(V)$ simultaneously for
+$T_0$ and $\operatorname{Ad}s$. Each nonzero $T_0$-weight
+in $\mathfrak h$ consists of one cycle of root lines,
+permuted up to scalars, so its simultaneous eigenspaces
+have dimension one. Any matrix there is nilpotent because
+it shifts the weights on $V$ by a fixed nonzero character.
+A nonzero one thus has rank at least two by hypothesis.
+In a common eigenbasis for $T_0,s$ on $V$, at least two
+matrix units in $\End(V)$ must have the same simultaneous
+weight as this matrix. Count these units for all eigenvalues
+of $\operatorname{Ad}s$ different from one. They lie in $M$.
+The zero $T_0$-weight in $\mathfrak h$ is $\operatorname{Lie}T$,
+with $l$ moving directions, counted at least once each
+in $M$. This gives the first inequality of (19).
+
+Finally form the incidence of decompositions with projectors
+$P_i$ and distinct nonzero scalars $z_i$ such that
+$s=\sum_i z_iP_i$ belongs to $H$. A tangent $X\in M$ to
+the decomposition satisfies
+\[
+            (1-\operatorname{Ad}s)X+\sum_i(\dot z_i/z_i)P_i
+                                               \in\mathfrak h .
+\]
+Project off the fixed space of $\operatorname{Ad}s$ and
+invert $1-\operatorname{Ad}s$ on $M$. These operations
+respect the invariant space $\mathfrak h$, so $X\in
+\mathfrak h\cap M$. Apply generic differential rank
+in characteristic zero to each incidence component.
+\end{proof}
+
+\begin{prop}[Half the dimension in simple eigenlines]\label{prop:halfmap}
+Under the hypotheses of Lemma~\ref{lem:moving}, in
+dimension $n\ge2$ put $h=\lceil n/2\rceil$. Take an
+operator with $h$ simple distinct nonzero rational eigenvalues
+and a complementary nullspace. A general rational conjugate
+has only scalar semisimple elements of $H$ in its centralizer.
+\end{prop}
+\begin{proof}
+Put $q=n-h$. Fix an ordered decomposition into eigenspaces
+of a nonscalar semisimple centralizing matrix. If $a_i$
+simple lines and $b_i$ nullspace dimensions belong to its
+$i$th eigenspace, then $n_i=a_i+b_i$. The assignments of
+simple lines are discrete. The family of decompositions
+in this centralizer has dimension $D_C=q^2-\sum b_i^2$.
+In the notation of (18),
+\[
+ D-2D_C=2\big(h^2-\sum a_i^2\big)-(h-q)^2+\sum(b_i-a_i)^2 .
+\]
+If at least two $a_i$ are positive, the right side is at
+least $4(h-1)$, since $\sum(b_i-a_i)^2\ge h-q$. This
+is greater than $n-1$ in the case at hand. Otherwise
+$a_1=h$ after reordering. Put $r=q-b_1>0$. The right
+side is $2(h-q)r+r^2+\sum_{i>1}b_i^2>r$. Use (18) with
+the eigenvalue on the first space in this case.
+In both cases the dimensions of the two decomposition
+families sum to less than $D$.
+
+The full space of ordered decompositions of the given
+dimensions is homogeneous of dimension $D$. For any two
+members the set of frame changes taking the first to the
+second has dimension $n^2-D$. Thus the bad changes have
+dimension less than $n^2$. There are finitely many patterns,
+and rational frames are dense over an infinite field.
+\end{proof}
+
+We give the other possibility for the Lie algebra, including
+the identification of the one alternating form that may
+have to descend.
+
+\begin{lem}[A rank-one infinitesimal symmetry]\label{lem:onebracket}
+Suppose $H^\circ$ acts geometrically irreducibly and
+$\mathfrak h$ contains a nonzero rank-one nilpotent.
+Then $H$ contains $\SL(V)$ or, for a rational nondegenerate
+alternating form $B$,
+\[
+                   \mathrm{Sp}(B)\subset H\subset
+                                      \mathrm{GSp}(B).
+\]
+\end{lem}
+\begin{proof}
+Work geometrically and set
+\[
+       A_x=\{\alpha\in V^*:\alpha(x)=0,\ x\alpha\in\mathfrak h\}
+                  \qquad (x\ne0).
+\]
+On an $H^\circ$-orbit $O$ with $A_x\ne0$ these spaces
+transform equivariantly and have constant dimension $a$.
+The orbit is irreducible and spans $V$, and the $A_x$
+together span $V^*$. For generic $x,y\in O$,
+\[
+                     A_y\cap x^\perp=A_x\cap y^\perp .
+\]
+Indeed take $\alpha\in A_x$ nonzero on $y$ and
+$\beta\in A_y$ vanishing on $x$. The bracket is
+$[x\alpha,y\beta]=\alpha(y)x\beta$. Reverse the argument.
+
+If $a\ge2$, for a generic triple the hyperplanes of $A_z$
+annihilating $x$ and $y$ are distinct, since $O$ spans.
+Their sum and the equality give $A_z\subset A_x+A_y$.
+For fixed generic $x,y$ this holds on a dense set of $z$,
+hence on the orbit by the constant-rank kernel description.
+Thus $n=\dim(A_x+A_y)=a+1$. Now $A_x=x^\perp$ on $O$.
+The trace annihilator of all these $x\alpha$ consists of
+operators preserving every line through a member of $O$.
+A nonscalar operator has only finitely many proper
+eigenspaces, which cannot cover an irreducible spanning
+orbit. Hence $\mathfrak{sl}(V)\subset\mathfrak h$,
+giving the first conclusion.
+
+Otherwise we may assume $\dim A_x\le1$ for every nonzero
+$x$, applying the preceding argument to any counterexample.
+For $x,y\in O$ and generators $\alpha,\beta$ one has
+$\alpha(y)=0$ if and only if $\beta(x)=0$. A mismatch
+would give a second independent covector by the bracket.
+For a generic triple $x,y,z$ normalize the generators
+$\alpha,\beta,\gamma$ so that
+$\alpha(y)=-\beta(x)$ and $\beta(z)=-\gamma(y)$.
+The transvections $I+t y\beta$ belong to $H^\circ$.
+Indeed their additive group intersects $H$ with full
+tangent space, and algebraic groups in characteristic
+zero are smooth. Acting on $(x,\alpha)$ gives
+$(x+s y,\alpha+s\beta)$ for all $s$, where $s=t\beta(x)$.
+Choose $s$ so that $(\alpha+s\beta)(z)=0$.
+Then $\gamma(x+s y)=0$, proving $\alpha(z)=-\gamma(x)$.
+
+Choose a basis $x_i$ from $O$ with all distinct mutual
+evaluations nonzero and normalize $\alpha_i$ against
+$\alpha_1$. The triple identity makes $B(x_i,-)=\alpha_i$
+alternating. Applied to generic $y\in O$ it gives
+$A_y=\langle B(y,-)\rangle$. The form is nondegenerate
+by the spanning assertion, still valid on a dense set.
+The matrices $x_i B(x_i,-)$ and their pairwise brackets
+span $\mathfrak{sp}(B)$, since the brackets give the
+mixed symmetric generators times nonzero pairings.
+This yields $\mathrm{Sp}(B)\subset H$ by connectedness
+and the Lie algebra inclusion as above. Thus every
+$A_v$ for $v\ne0$ is the line of $B(v,-)$. The form
+line is intrinsic, since two isomorphisms with the same
+projectivization are proportional. The line is therefore
+Galois stable and $H$-stable. Choose a rational
+representative to finish.
+\end{proof}
+
+
+\section{From the marked test to an unmarked transport}\label{sec:descent}
+
+Let $H=H_L$ be the pointwise group in (2) and $N=N_L$
+the spacewise group. Every scalar belongs to $N$ since
+each type is a single word. Here is the descent step
+we shall apply repeatedly.
+
+\begin{lem}[A common eigenvalue is enough]\label{lem:projective}
+Suppose an allowed rational tuple $T$ has the property that
+all geometric semisimple elements of $H\cap C(T)$ are scalar,
+where $C(T)$ is its simultaneous centralizer.
+Then agreement of all bits implies rational equivalence.
+\end{lem}
+\begin{proof}
+Choose the transport $g$ for this particular reference by
+Theorem~\ref{thm:anonymous}. Its cocycle $g^{-1}\sigma(g)$
+lies in $H\cap C(T)$ since the image reference is rational.
+The projective image of this algebraic group is unipotent
+by Jordan decomposition. In characteristic zero a unipotent
+group has trivial first Galois cohomology, by a rational
+series with additive quotients and additive Hilbert 90.
+Correct $[g]$ on the right by an element of this projective
+image to obtain a rational projective transformation.
+Lift it to a rational matrix by scalar Hilbert 90.
+The correction in $\GL(V)$ belongs to $H$ times scalars,
+hence to $N$. The rational matrix therefore carries all
+the spaces across.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:budget}]
+Dimension one is immediate. If $H$ preserves a proper
+nonzero rational subspace, Theorem~\ref{thm:inflate}
+gives the references for Lemma~\ref{lem:projective}.
+Suppose now that $H$ acts irreducibly over $k$.
+Its unipotent radical is trivial, since its fixed space
+is rational, nonzero and $H$-invariant. Thus $H^\circ$
+is reductive.
+
+The budget has total at least $h=\lceil n/2\rceil$.
+Whenever we seek one operator with $h$ simple nonzero
+rational eigenvalues and complementary nullspace, split
+its $h$ diagonal terms in a rational eigenbasis among
+the given slots. Any common centralizer commutes with
+their sum. Thus if $\mathfrak h$ has no rank-one nilpotent,
+Proposition~\ref{prop:halfmap} and Lemma~\ref{lem:projective}
+finish the proof.
+
+Suppose $\mathfrak h$ does contain a geometric rank-one
+nilpotent. Decompose $V_{\ka}$ into isotypic components
+for $H^\circ$. They are permuted by $H$. They have equal
+dimensions, since the sum of those of any given dimension
+is Galois stable as well as $H$-stable. If there are
+several, let $P_i$ be their projectors. Use a generic
+rational frame for the preceding operator with simple
+eigenvectors $v_1,\ldots,v_h$ and dual rows $f_1,\ldots,f_h$.
+In that frame
+\[
+        B_i=(f_a P_i v_b)_{a,b=1}^h
+\]
+has all entries nonzero, the $(1,1)$ entries are distinct
+across the $i$, and the $P_i v_b$ span their component.
+Indeed these are finitely many nonempty open conditions.
+For a diagonal or two-component distinction put the
+selected vector in one component. For an off-diagonal
+entry take $v_a=u$, $v_b=u+w$ with $u$ in the component
+and $w$ outside. Spanning is possible since each dimension
+is at most $h$.
+
+An element of $H$ centralizing the operator acts by a
+diagonal matrix $D$ on the simple lines. For its permutation
+$\pi$ of the components we have
+$B_{\pi i}=D B_i D^{-1}$. The first diagonal entries force
+$\pi=1$. Nonzero entries then make $D$ scalar and the
+spanning condition gives the same scalar on every component.
+This proves descent in the case of several components.
+
+With a single isotypic component, multiplicity greater than
+one would make every Lie algebra rank divisible by that
+multiplicity. Thus Lemma~\ref{lem:onebracket} applies.
+If $H$ contains $\SL(V)$, then $N$ contains all of $\GL(V)$
+geometrically and the geometric spaces already agree.
+In the alternating case $N$ contains
+$\mathrm{GSp}(B)=\ka^\times\mathrm{Sp}(B)$ geometrically.
+Any transport takes the line of $B$ to a rational line by (2).
+Choose a rational representative there. By the symplectic
+basis theorem a rational frame takes $B$ to this representative.
+The new frame differs from the transport on the right by
+a similitude, so it carries all the spaces across.
+This proves the theorem.
+\end{proof}
+
+\subsection*{One pass at full capacity}
+
+The existential test over the allowed ranks can be shortened
+to a single run of (11). The following version identifies the
+classical object responsible for this monotonicity.
+
+\begin{cor}[The positive root test]\label{cor:root}
+Draw the star with the marked edge and the doubled edges of
+Section~\ref{sec:mark}. Cap each slot at $n$. Over $\Q$
+a budget is sufficient precisely when
+\[
+                       (n;h_1,\ldots,h_j;1)
+\]
+is a positive root of the symmetric Kac--Moody root system
+of this graph. Equivalently it suffices to test the full
+capped list by (11).
+\end{cor}
+\begin{proof}
+For actual ranks, acceptance gives an indecomposable
+geometric diagram by Theorem~\ref{thm:inflate}.
+Conversely even an arbitrary indecomposable diagram
+of those dimensions suffices for acceptance by
+Lemma~\ref{lem:reflect}, independently of any arrow
+ranks. Thus acceptance is equivalent to being a positive
+root by Kac's theorem \cite{Kac,CB}. Include zero
+coordinates for unused slots. At a doubled leaf with
+entry $r_i<n$ the simple coroot pairing is $2r_i-2n<0$.
+One can increase that entry by one and still have a root.
+Indeed the simple raising operator is injective on a
+negative weight in the integrable adjoint action of the
+simple $\mathfrak{sl}_2$, by the ordinary weight strings.
+Increase entries to the caps in succession. This proves
+the assertion.
+\end{proof}
+
+The number of dimension reductions is at most $n-1$,
+each using one sum and one simultaneous pass over the
+slots. This decides the universal information question.
+The theorem does not assume that an individual anonymous
+minimum over $\Q$ can be found algorithmically. Nor does
+the lower-bound line (13) determine the optimal prices
+when the competitors are required to be tensor closed.
+A test for tensor-closed competitors must account for which
+projections onto isotypic summands can already be wired.
+
+
+
+\subsection*{A linear certificate for the construction}
+
+For fixed rational matrices and mark there is a small
+independent test for the conclusion of Theorem~\ref{thm:inflate}.
+Over a field of characteristic zero it suffices to check
+the single linear implication
+\[
+    M T_i=T_i M\ \ (\text{all }i),\qquad Mx=0
+                      \quad\Longrightarrow\quad \operatorname{tr} M=0.
+                                                               \tag{20}
+\]
+In fact it is necessary and sufficient. An implication
+of linear equations extends to $\ka$ by row reduction.
+A nontrivial decomposition with the mark on one side
+violates it using projection onto the other side.
+Conversely if the mark cannot be so separated, every
+$M$ in (20) has only the eigenvalue zero by generalized
+eigenspaces, proving (20). Alternatively the equations
+on the left are closed under positive powers. Thus (20)
+forces nilpotence by Newton's identities, and the same
+argument applied to $g-cI$ whenever $gx=cx$ proves the
+one-eigenvalue assertion directly.
+
+The accompanying \texttt{check\_part\_vii.py} constructs
+the rank factorizations recursively, then checks the ranks
+and the row-space membership of the trace in (20) on 240
+examples. They include the one-slot equality case
+$(16;12)$ and the tight allocation $(15;4,3,1)$.
+The script separately checks the one-slot formula through
+dimension 300 and all partitions of the minimum total
+through dimension 48.
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Gray} J. Gray, \href{https://github.com/Jason1649/Math/tree/ba18e1f0185bd9ee2ada71b85432cad8774e49c9/research/tensor-galois}{Galois Theory for Tensor Extensions I--VI},
+research manuscripts, 2026. Especially V, Sections 2--4,
+and VI, Sections 2 and 10.
+\bibitem{methods} J. Gray, \href{https://github.com/Jason1649/Math/tree/d2c59365c677fb9a5399392657e24d5669c9a1c8/research/necessary-methods}{What every adequate method must recover},
+research collection, 2026. See the work on projections, flags
+and continuation costs.
+\bibitem{forced} J. Gray, \href{https://github.com/Jason1649/Math/tree/d2c59365c677fb9a5399392657e24d5669c9a1c8/research/forced-closure}{What one period forces},
+research collection, 2026. In particular the finite extension,
+subspace and three-row problems.
+\bibitem{width} J. Gray, \href{https://github.com/Jason1649/Math/blob/d2c59365c677fb9a5399392657e24d5669c9a1c8/research/forced-closure/width.tex}{Width manuscript},
+Theorem 1.1 and the joint comparison assumptions there, 2026.
+\bibitem{physics} J. Gray, \href{https://github.com/Jason1649/Math/blob/56aa504900b7d8460e34609cac362a9a2fe2cb3c/research/arithmetic-to-physics/sections/persistence.tex}{Can a surviving register distinguish the other completion?},
+arithmetic-to-physics manuscript, 2026.
+\bibitem{Weyl} H. Weyl, \emph{The Classical Groups},
+2nd ed., Princeton University Press, 1946. Invariant theory
+of the general linear group.
+\bibitem{DM} P. Deligne and J. S. Milne,
+\href{https://www.jmilne.org/math/xnotes/tc.pdf}{Tannakian Categories},
+especially Theorems 2.11 and 3.2.
+\bibitem{AS} A. Alder and V. Strassen,
+\href{https://doi.org/10.1016/0304-3975(81)90070-0}{On the algorithmic complexity of associative algebras},
+\emph{Theoretical Computer Science} 15 (1981), 201--211.
+\bibitem{marks} The GAP Group,
+\href{https://docs.gap-system.org/doc/ref/chap70.html}{GAP Reference Manual, Chapter 70},
+Tables of Marks.
+\bibitem{Kac} V. G. Kac,
+\emph{Infinite root systems, representations of graphs and
+invariant theory}, Invent. Math. 56 (1980), 57--92.
+See also \href{https://doi.org/10.1016/0021-8693(82)90105-3}{Part II},
+J. Algebra 78 (1982), 141--162.
+\bibitem{CB} W. Crawley-Boevey,
+\href{https://www.math.uni-bielefeld.de/~wcrawley/geomreps.pdf\#page=28}{Geometry of representations of algebras},
+Section~6, especially the reflection and counting argument
+for Lemma B.
+\bibitem{Steinberg} R. Steinberg,
+\emph{Endomorphisms of linear algebraic groups}, Memoirs
+Amer. Math. Soc. 80 (1968), Theorem 7.5. See also
+G. J. McNinch and E. Sommers,
+\href{https://arxiv.org/abs/math/0204275}{Proposition 18}.
+\end{thebibliography}
+\endgroup
+\end{document}

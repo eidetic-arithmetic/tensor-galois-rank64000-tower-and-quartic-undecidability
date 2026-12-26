@@ -1,0 +1,7 @@
+44 exact rational libraries in degrees 2 through 9, all widths through full rank
+720 separate reordering instructions agree, joint prices 4 and 8
+Binary subspaces through dimension 5, equal restrictions and minimal degrees 6, 30, 270, 4590
+240 complementary-minor identities and signed volume tests
+Primitive power obstruction through degree 9
+One-map ranks through n=300, all minimum-total allocations through n=48
+240 exact marked realizations with full ranks and verified trace identities

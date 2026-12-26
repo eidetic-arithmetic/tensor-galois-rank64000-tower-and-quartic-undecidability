@@ -1,0 +1,5 @@
+source_commit	source_path	source_blob_sha1	destination
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/obstruction-to-operation/Obstruction-to-Operation.pdf	899b07f5d427a17f9c4c1d8ec64905a56bbf4ba5	Obstruction-to-Operation.pdf
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/obstruction-to-operation/Obstruction-to-Operation.tex	e079937a39fe884bbe64d15c496d783577a22a4d	Obstruction-to-Operation.tex
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/obstruction-to-operation/check.py	356f8cce486c3dea07f339b5f1ce786b4ea6b0cb	check.py
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/obstruction-to-operation/checks.txt	97f825108e4c10d253dcbb142301c3abfc9d2d28	checks.txt

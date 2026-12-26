@@ -106,7 +106,6 @@ a3d28cf8e7aaa553f9d8ae6ca1231643a3b22ba7a59d74b7514b7bd0a9e5b0bd  ./research-dra
 ac4ffd5f9964537aee62b225ecf553206e928a6b94ef4a72767a13b0b4b03a17  ./research-drafts/obstruction-to-operation/SOURCE-BLOBS.tsv
 d93ba46e08b8da87915b478b68568b1e0ed6e518dbbb796d68e673dd45bc76a4  ./research-drafts/obstruction-to-operation/check.py
 70c1341d900ca4fa0e14b008fde52ec5aa64242b9a004cc841fa15b0160f43a2  ./research-drafts/obstruction-to-operation/checks.txt
-05485d5c34ce0748a8e33ef8c0da9a29324d9b0b0d5b7e56abb40c48f1731f88  ./README.md
 739e0697326493885fbf7c35122f45a617974bdfa96e014838c4b275b3e3af41  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/Obstruction-to-Operation.pdf
 80b4daa6dbb0d797c9a6739f5615df6df016af72deeb9bcb6d74d6b9c0bc6dab  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/Obstruction-to-Operation.tex
 cea983241ab316839f8eb9cee4030a644dfd463b17f9a62395a64b25c3893196  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/check.py
@@ -114,3 +113,18 @@ cea983241ab316839f8eb9cee4030a644dfd463b17f9a62395a64b25c3893196  ./research-dra
 e62c56a21c32fcb51d7bd0606a8c01b26dbcd5cb96434b4cef55f5b4a1ba7e65  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SOURCE-BLOBS.tsv
 14c23a18faf4fdff4a84cbc14b8dedd1bdd6286a2ea6cef7f1a79c4765daf1b9  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/README.md
 29b61305f1473bae5f919f94920c3f3031d8a2038ed44e2a7a11d8d129067051  ./research-drafts/obstruction-to-operation/continuation-2026-12-26/SHA256SUMS
+85832f5f8c74de1e3f90676ff2ea7b405ff9e46e0bfb9e449594526178767096  ./README.md
+d2967446caa1115e9b476a9dc2febab5eb57a568369535bd9edc189864ac7b4c  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/Obstruction-to-Operation.pdf
+981f11e264f5821ff2af6679d3cb7b9fd5e54309e9599b7b4e457d2e2d27be19  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/Obstruction-to-Operation.tex
+3308bf9f860ec7463c2b14f64f269186f0f48f0cdac0379ae73c3609ff63314a  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/check.py
+6631d4cf86648bdfe04bf50d85c3e90ab67c5011c76575f34daf41e427fdebb1  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/checks.txt
+33465bd1b47c6d71bc944234170ce9baa88ceac62c8af67cdc1ec4c8283cf7cf  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/SOURCE-BLOBS.tsv
+9072e4cca76c9c15f01e6736c1b29edad56c7f0bd6fb215cd0e88813dae23c75  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/README.md
+528261603b235092afb3e16ecb5cd1ce19229e38d9185f059b30093514f1e344  ./research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/SHA256SUMS
+1e21704c8801e9be5ab638641585e249c806707ecf4821cc1b4a9120fa38c0e1  ./research-drafts/rational-reference-budgets/Tensor-Galois-VII.pdf
+67d987601ae29f61972704f06d1feb56f1e8a910c5c6e917f1baf7f406897f20  ./research-drafts/rational-reference-budgets/Tensor-Galois-VII.tex
+14035015a5e1283062dc15fd86fafe4e0eae712e59fb7bd5ff4abb8e2e879f3b  ./research-drafts/rational-reference-budgets/check_part_vii.py
+25adcf12d1948e96c938d4b1aeb7426a892526fe266c3e02b506f85d023237eb  ./research-drafts/rational-reference-budgets/checks-vii.txt
+48fd1f3d9151d38b03dad3fd2357398216666f61138589ac7724dc1b25d0f5de  ./research-drafts/rational-reference-budgets/SOURCE-BLOBS.tsv
+1cb81b44147fa391ae8ac04de1b0e9cf0ad28595b0ac283744270ec50de1a084  ./research-drafts/rational-reference-budgets/README.md
+90906f1139323fe3e4e77713ee4d5ecbec81bf07b6a6db934f7310019448ca1d  ./research-drafts/rational-reference-budgets/SHA256SUMS

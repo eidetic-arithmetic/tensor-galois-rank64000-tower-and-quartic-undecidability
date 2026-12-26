@@ -1,0 +1,9 @@
+# What does an obstruction tell you to invent? — square-root boundary
+
+Research draft by Jason Gray, assisted by OpenAI Astra. Original December 15, 2026 manuscript; new research **26 December 2026, 01:05:11 UTC** ([checkpoint](https://github.com/Jason1649/Math/commit/0894e7814ed8d1ed45cfe22c46893bf8ade3c37a)). Public release **26 December 2026 UTC**; exact source snapshot 14d4cf83792073c86fa94f1c0b28b3d5bb182447.
+
+[Updated PDF](Obstruction-to-Operation.pdf) · [TeX](Obstruction-to-Operation.tex) · [Checker](check.py) · [Recorded output](checks.txt)
+
+Eleventh investigation, sections 56–59: under the specified one-free-direction quartic hypotheses, the decision result extends through minimized order eight (or any prescribed square-root-width cut). Four extra rational readings suffice for a finite adaptive reversible affine menu and can be necessary even with arbitrary real encoding. The asymptotic rates on tails include bounded distance, T^(1/3), T^(3/7) and T^(1/2); examples attain the intermediate rate and the register lower bound. The unrestricted one-free-direction budget, including the order-ten case at two quadratic conjugates, remains open. See the companion [arithmetic scales half-speed manuscript](https://github.com/eidetic-arithmetic/arithmetic-scales-and-forced-operations/tree/main/research-drafts/forced-operations/half-speed-2026-12-26) for the effective curved-approximation inputs. Retains the stated effective Vojta/Subspace and other arithmetic assumptions, and [the consolidated theorem 1.5 erratum](../../../ERRATA.md).
+
+Fresh original Python/SymPy check.py output exactly matched the recorded checks, including determinant, exceptional-rank, positive order-eight and conjugation identities, both constant-score and rank examples. Exact manuscript bytes; no new typesetting, Lean or full independent analytic audit. [Prior edition](../continuation-2026-12-26/README.md) retained. See SOURCE-BLOBS.tsv and SHA256SUMS.

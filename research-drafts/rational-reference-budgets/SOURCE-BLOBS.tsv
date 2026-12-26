@@ -1,0 +1,5 @@
+source_commit	source_path	source_blob_sha1	destination
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/Tensor-Galois-VII.pdf	3b8ae35597624c94efaf4995f448c30c5eff10a8	Tensor-Galois-VII.pdf
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/Tensor-Galois-VII.tex	f76e5df3d1ce4fb02c29a242c9c61a3e2578507c	Tensor-Galois-VII.tex
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/check_part_vii.py	6b9b18b58b650ec5f5f237472c4a485e55facc46	check_part_vii.py
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/tensor-galois/checks-vii.txt	fba0d9394c0de6ca18f9c809b251c01dcb1de426	checks-vii.txt

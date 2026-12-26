@@ -83,3 +83,9 @@ Part of the `eidetic-arithmetic` release series.
 [What Does an Obstruction Tell You to Invent?](research-drafts/obstruction-to-operation/README.md): original working manuscript and exact example-check artifacts, preserved separately for review. See the draft guide for scope, arithmetic assumptions, and verification boundaries.
 
 - [Obstruction to Operation, December 26 continuation](research-drafts/obstruction-to-operation/continuation-2026-12-26/README.md): below-square-root quartic descent, minimum hidden-readout and menu classifications, and adaptive encodings; exact manuscript and fresh finite replay.
+
+## Additional dated drafts — 26 December 2026
+
+- [Square-root boundary for quartic descent](research-drafts/obstruction-to-operation/square-root-boundary-2026-12-26/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
+
+- [Rational reference budgets and possible methods](research-drafts/rational-reference-budgets/README.md): dated research manuscript, exact source and checker material with explicit verification scope.
