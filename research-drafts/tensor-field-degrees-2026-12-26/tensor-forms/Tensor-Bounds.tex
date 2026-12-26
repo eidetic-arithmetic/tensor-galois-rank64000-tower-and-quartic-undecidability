@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={A uniform bound for field comparisons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small A uniform bound for field comparisons}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\nt}{\mathcal N}
+\newcommand{\Fix}{\mathcal F}
+\newcommand{\cl}{\overline{\F}_p}
+\newcommand{\jj}{\mathcal J}
+\title{A uniform bound for field comparisons\\[4pt]\large Several fields, arbitrary complements and a finite subgroup reduction}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a list of fields in one elementary abelian translation extension, we bound the number of divisibility-minimal degrees of simultaneous isomorphism. The bound depends only on the list length and the exponent of the field degree over the common intersection. It is independent of the prime, the size of the common field and the order of the complementary group, which can be any group of order prime to the translation prime. We give sharp counts for abelian complements when the prime is at least the list length. We characterize the first small-prime exception by a pencil of subspaces and count all minimal witness fields up to isomorphism. The general bound follows from a subgroup reduction preserving fixed-space tests and common summands for finite lists of representations in coprime characteristic.
+\end{abstract}
+
+\section{Comparing several fields over the same extension}\label{main}
+Fix a number field $k$ and a finite Galois extension $L/k$ with group $V\rtimes C$. Here $V$ is a vector space over $\F_p$ and $p\nmid |C|$. In the dual $V^*$ take $s\ge2$ submodules $A_i$ of the same dimension $a$. Compare the fields
+\[
+      F_i=L^{A_i^\perp\rtimes C},\qquad
+      \E=\{[E:k]:F_1\otimes_k E\simeq\cdots\simeq F_s\otimes_k E\},
+\]
+with $E/k$ a single finite field extension. Equivalently the three-site trace tensors $D(F_i)$ all become isomorphic, by \cite[\S7]{Traces}. Write
+\[
+ I=\bigcap_i A_i,\quad h=a-\dim I,\quad
+ n=\dim\left(\sum_i A_i\right)-\dim I .
+\]
+Each $F_i$ has degree $p^h$ over $\bigcap_i F_i$, and the compositum has degree $p^n$ over that intersection, by Galois correspondence. We have $h\le n\le sh$. Call a degree minimal if it belongs to $\E$ but none of its proper divisors do. The case $h=0$ gives all positive integers. Assume $h>0$.
+
+\begin{thm}[Uniformity]\label{bound}
+There is an explicit function $B(s,h)$ such that $\E$ has at most $B(s,h)$ minimal degrees. Neither $p$ nor $|C|$ enters the bound.
+\end{thm}
+
+\begin{thm}[Sharp counts for abelian complements]\label{sharp}
+Suppose $C$ is abelian and $p\ge s$. The number of minimal degrees with $p$-valuation $n-j$, for each $0\le j\le h$, is at most
+\[
+                   \binom hj (h!)^{s-1}.
+\]
+If every character in the $A_i/I$ over $\cl$ is faithful, the upper bound improves to
+\[
+                   \binom hj^s(j!)^{s-1}.
+\]
+In each family all bounds are attained together with $a=h$, $n=sh$ and cyclic complement, allowing the prime to vary, over $\Q$. For independent coordinate summands of dimension $h$ the upper bounds hold for every prime.
+\end{thm}
+
+The first theorem covers noncommuting linear actions. The projection argument extends the affine calculation of \cite[\S4]{Lattices}. The second recovers the two-field bounds of \cite[Theorem 1.1]{Filters}. The issue for more fields is whether the common submodule can be used at all inputs \emph{simultaneously}. A separate answer for each pair can miss this constraint.
+
+\section{The projection constraint}\label{projection}
+Replace $V$ by the dual of $\sum_i A_i$, through which the joint affine action factors. Choose a $C$-stable complement to $I$ in the sum. Its dual is $X$ of dimension $n$. We have
+\[
+              V=I^*\oplus X,\qquad A_i^*=I^*\oplus U_i
+\]
+with $U_i=(A_i/I)^*$, and the projections are identity on $I^*$ and given by surjections $\pi_i:X\to U_i$. For $D\le C$ call $D$ admissible when the sets of vectors of the $U_i$ are isomorphic as $D$-sets. Equivalently, $\dim U_i^J$ is independent of $i$ for every $J\le D$. This uses the fixed counts $p^{\dim U_i^J}$ and the triangular table of fixed counts of transitive sets.
+
+\begin{prop}[Exact formula]\label{exact}
+Let $b_D$ be the largest dimension of a $D$-submodule of $X$ on which every $\pi_i$ is injective. Then
+\begin{equation}\label{degree}
+             \E=\bigcup_{D\ {\rm admissible}}
+                  p^{n-b_D}[C:D]\pos .
+\end{equation}
+If $p\ge s$, or if $X=\bigoplus_i U_i$ with the coordinate projections, $b_D$ equals the largest common summand dimension $r_D$ of the $U_i|_D$.
+\end{prop}
+
+\begin{proof}
+A comparison over $E$ restricts the joint action to a subgroup of index dividing $[E:k]$. Conversely a comparison for that subgroup works over its fixed field and all multiples of its index. Any subgroup of $V\rtimes C$ has, after a translation of the origin, the form $S\rtimes D$ with $S\le V$ a $D$-submodule. Indeed its action modulo $S$ has a fixed point by averaging over $D$.
+
+For the restricted affine sets to agree, $S$ must project injectively to every $A_i^*$. A translation fixing one of the sets pointwise has to fix them all, and the joint projection is injective. The $D$-sets must agree as well, which is precisely admissibility after cancelling the positive fixed counts of $I^*$. Conversely, if these tests hold, split the image of $S$ off each $A_i^*$ as a $D$-module. The complements have the same fixed counts since the common factor $S$ has positive fixed counts. Match their underlying $D$-sets and use the identity on the common translation coordinate. This gives an isomorphism of the affine sets.
+
+Intersecting $S$ with $X$ shows $\dim S\le \dim I+b_D$, and the direct sum with $I^*$ attains equality. This proves \eqref{degree}. An injective projection into every $U_i$ gives $b_D\le r_D$. The reverse inequality for independent coordinates uses the diagonal embedding of a common submodule.
+
+For the general case fix a simple $\F_p[D]$-module. Its multiplicity spaces have scalars in the finite division ring of module endomorphisms, a field of order $q\ge p$. The maps on multiplicity spaces are surjective by semisimplicity. We need a subspace of dimension the smallest of the target dimensions mapping injectively to all targets. Choose basis vectors successively. Until that minimum is reached, the inverse images of the spans already chosen are $s$ proper subspaces. At most $q$ proper subspaces cannot cover the ambient space, since each has at most a $1/q$ fraction of the vectors and all contain zero. Choose the next vector outside the union. Sum over the simple modules.
+\end{proof}
+
+\paragraph{Sharpness of the prime condition.}
+For $s=p+1$ take $C=1$, $X=\F_p^2$, and all one-dimensional quotients with distinct kernels. Every pair admits a simultaneous injective line. There is no such line for the list, because the kernels exhaust all lines. Thus $r_1=1$, $b_1=0$, and the required degrees are the multiples of $p^2$. Realize the group over $\Q$ by two independent cyclic extensions of degree $p$, for instance from distinct prime cyclotomic fields. At $p=2$ these are the three quadratic subfields of a biquadratic field. All three pairs agree in degree two, but all three fields cannot agree over the same quadratic extension.
+
+\subsection*{The first exceptional list length}
+The preceding example accounts for every loss at $s=p+1$, even in high dimension. The needed finite geometry statement concerns arbitrary kernels.
+
+\begin{lem}[Common avoidance]\label{pencil}
+Let $K_1,\ldots,K_{q+1}$ be subspaces of a $v$-dimensional vector space $Y$ over $\F_q$, with smallest codimension $m>0$. There is a subspace of dimension $m$ meeting every $K_i$ in zero unless the $K_i$ are exactly the pencil
+\[
+           Z<K_i<P,\qquad
+             \dim Z=v-m-1,\qquad \dim P=v-m+1
+\]
+of all intermediate hyperplanes of $P$ through $Z$. In the exceptional case the largest avoiding dimension is $m-1$.
+\end{lem}
+\begin{proof}
+First, $q+1$ proper subspaces covering a vector space must be the hyperplanes through a common codimension-two subspace. Enlarge each to a hyperplane. In dimension one a cover is impossible. Outside the first hyperplane, the other $q$ cover at most $q(q^{v-1}-q^{v-2})$ points, so equality is required. The hyperplanes are distinct and intersections between the others lie in the first. Thus all intersections coincide by dimension. Each original space must contain the part of its hyperplane outside the common intersection, forcing equality. This proves the lemma for $m=1$.
+
+For all $m$ the greedy argument reaches dimension $m-1$, as before the last step each forbidden span has codimension at least two and $(q+1)/q^2<1$. If extension fails the cover assertion at the last step forces all codimensions equal to $m$. Conversely the indicated pencil covers $P$, so no $m$-space can avoid it by dimension.
+
+Assume $m\ge2$ and no avoiding $m$-space exists. Write $r=v-m$. For every $x$ outside the union of the kernels, their images in $Y/\langle x\rangle$ have dimension $r$ and admit no avoiding $(m-1)$-space, since its full inverse image would work upstairs. By induction those images form a pencil. In particular they are distinct and any two span dimension $r+1$. The original kernels are therefore distinct as well.
+
+If $K_i+K_j$ has dimension $r+1$, this sum must be covered by the kernels. Otherwise an $x$ in the sum outside the union would make the two images equal. The cover assertion applied inside this sum forces exactly the required pencil, since every kernel has dimension $r$. Now suppose no such pair exists. Then every pair must span $Y$. Indeed if its sum were proper we could choose $x$ outside that sum and all other kernels, as
+\[
+                   q^{v-1}+(q-1)q^{v-2}<q^v .
+\]
+The dimension of the pair sum would survive the projection, exceeding $r+1$. When every pair spans $Y$, projection gives $v-1=r+1$, so $m=2$.
+
+It remains to exclude this last case. The planes $M_i=K_i^\perp$ in $Y^*$ are pairwise disjoint away from zero. For $x$ outside all kernels, the lines $M_i\cap x^\perp$ lie in a common plane by the dual of the projected pencil assertion. Among the $(q+1)^2$ pairs of lines in $M_1,M_2$, at most $q+1$ span a plane meeting $M_3$ nontrivially. Indeed any line of $M_3$ inside $M_1\oplus M_2$ has two nonzero projections and determines the pair. Each pair occurs as the first two lines for $(q-1)^2 q^{v-4}$ vectors $x$, by independent evaluation on $M_1\oplus M_2$. Hence at least
+\[
+          q(q+1)(q-1)^2 q^{v-4}>(q-1)q^{v-2}
+\]
+vectors outside the first two kernels fail the plane condition. The other $q-1$ kernels cannot contain them all. This is a contradiction.
+\end{proof}
+
+\begin{cor}[Exact correction at $p+1$]\label{correction}
+Let $s=p+1$. Start with $r_D$. For every simple $\F_p[D]$-module $S$ with endomorphism field $\F_p$ and multiplicity two in $X$, inspect the $p+1$ maps on its multiplicity plane. If their kernels are exactly the $p+1$ lines of that plane, subtract $\dim_{\F_p} S$ once. The result is $b_D$.
+\end{cor}
+\begin{proof}
+Use the multiplicity spaces in Proposition \ref{exact}. If the endomorphism field has order greater than $p$, greedy extension still reaches the minimum. Over $\F_p$, a zero target multiplicity contributes zero. Otherwise apply Lemma \ref{pencil}. The intersection of all projection kernels is zero and their sum is $X$, since the $A_i/I$ span the dual and have zero intersection. Both facts hold on each multiplicity space by semisimplicity. Thus in the exceptional pencil $Z=0$ and $P$ is the whole space. This forces the plane of the statement. Its loss of one multiplicity costs exactly $\dim S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{sharp}]
+Over $\cl$ list the $h$ characters of each $U_i$. Equal dimensions of fixed spaces on every subgroup of $D$ are equivalent by M\"obius inversion to equal multisets of restricted character kernels. Match the characters of each list to the first by a permutation, requiring kernel agreement on all $h$ rows. Require in addition exact character agreement on a subset of $j$ rows. The largest possible $j$ equals $r_D$. Indeed take the minimum multiplicity in each character across all lists, then complete the permutations inside the remaining kernel classes. The minima are constant on Frobenius orbits, so this count descends to $\F_p$.
+
+For fixed permutations and subset, the conditions separate on each primary subgroup of $C$. Taking a largest feasible subgroup on each part gives an index dividing all feasible indices. By \eqref{degree} one degree $p^{n-j}$ times this index therefore suffices. Every minimal degree with the stated valuation is reached by one of these choices. There are $\binom hj(h!)^{s-1}$ choices, or only $\binom hj^s(j!)^{s-1}$ partial matchings if all characters are faithful.
+
+To attain the bounds, take distinct odd primes for each possible $s$-tuple of labels, one label per list, and one extra prime per row in the first list. Use the cyclic group of order their product $m$ and a prime $p\equiv1\bmod m$, $p\ge s$. At the prime for a tuple assign exponent residue $\eta$ to its $s$ labels and $1$ to all others. At an extra prime assign $2$ to its one row and $1$ everywhere else. Take independent coordinate summands as in \cite[\S2]{Filters}.
+
+For $\eta=0$ the index is missing a tuple prime exactly when the full matching contains that tuple. Indeed the only trivial label in each list at that prime is its indicated member. These $s$ trivial labels must be in a single common row, even if that row was not prescribed to match exactly. Thus divisibility of indices forces reverse inclusion of the sets of tuples in the two full matchings. Both have $h$ tuples, forcing equality. The extra prime of row $i$ is present exactly when that row is prescribed to match exactly, since all its labels are units there and the first and second labels differ. The chosen row sets must therefore be nested. For $\eta=2$, divisibility is equivalent to inclusion of partial matchings. Indeed if a tuple of the first matching is absent from the second, use the extra prime of its first row when the latter is unused, and otherwise the prime of the second matching's tuple in that row. This prime divides the first index alone. In either case the $p$-exponents force equality whenever one proposed degree divides another. This proves simultaneous sharpness.
+\end{proof}
+
+\section{Counting the successful fields themselves}\label{members}
+There is more information in the projection test than a list of possible degrees. In this section use the full translation space $V=I^*\oplus X$ after the joint quotient of \S\ref{projection}, with $v=\dim V$ and maps $\rho_i:V\to A_i^*$. Denote the corresponding Galois extension by $L_0/k$, so $\Gal(L_0/k)=V\rtimes C$. All $F_i$ lie in $L_0$.
+
+For $D\le C$, write
+\[
+      P_D(z,y)=\sum_S z^{\dim S}y^{\dim S^D}
+\]
+where $S$ runs through the $D$-submodules of $V$ on which every $\rho_i$ is injective. This definition is used even for nonadmissible $D$.
+
+\begin{lem}[A finite polynomial for every prime]\label{poly}
+For a simple module $T$ of $\F_p[D]$ let $q_T$ be the order of its endomorphism field, $Y_T$ the multiplicity space in $V$ of dimension $d_T$ over that field, and $K_{i,T}$ the kernels of the induced maps from $Y_T$. Write
+\[
+ c_{T,r}=\sum_{B_i\le K_{i,T}}
+     \left(\prod_i(-1)^{b_i}q_T^{\binom{b_i}2}\right)
+            \genfrac{[}{]}{0pt}{}{d_T-b}{r-b}_{q_T},\qquad
+    b_i=\dim B_i,\quad b=\dim\sum_i B_i .
+\]
+The Gaussian coefficient is zero for $r<b$. Then
+\[
+       P_D(z,y)=\prod_T\left(\sum_{r=0}^{d_T}
+            c_{T,r} z^{r\dim_{\F_p}T} y^{r\,{\bf1}_{T\ {\rm trivial}}}\right),
+\]
+using one representative per simple type in $V$. In particular $b_D=\deg_z P_D-\dim I$ without any lower bound on $p$.
+\end{lem}
+\begin{proof}
+An $r$-space $U$ in $Y_T$ is allowed when every intersection $U\cap K_{i,T}$ is zero. Insert for each such condition the sum of the subspace M\"obius function over $B_i\le U\cap K_{i,T}$. Its value at dimension $b_i$ is $(-1)^{b_i}q_T^{\binom{b_i}2}$ by expanding $\prod_{j=0}^{b_i-1}(1-q_T^j x)$ at $x=1$ with the Gaussian binomial formula. For each tuple the number of $U$ containing its span is the displayed Gaussian coefficient. Take the independent choices across simple types and use Proposition \ref{exact}.
+\end{proof}
+
+\begin{thm}[Embedded fields and isomorphism classes]\label{number}
+For a degree $d$ let $t=v-v_p(d)$. Consider the admissible $D\le C$ with $[C:D]p^{v-t}=d$, taking empty sums if $t\notin[0,v]$. The number of successful degree-$d$ subfields of $L_0$ containing $k$ is
+\begin{equation}\label{embedded}
+              \sum_D p^{v-t-\dim V^D}[z^t]P_D(z,p).
+\end{equation}
+The number of their $k$-isomorphism classes is
+\begin{equation}\label{abstract}
+      \sum_{[D]}\frac1{|N_C(D)|}\sum_{c\in N_C(D)}
+                   [z^t]P_{\langle D,c\rangle}(z,1),
+\end{equation}
+where $[D]$ runs through conjugacy classes under $C$. If $d$ is divisibility-minimal in $\E$, these count \emph{all} successful fields of degree $d$ in a fixed algebraic closure and all abstract classes.
+\end{thm}
+\begin{proof}
+Every subgroup with projection $D$ and translation part $S$ is translation-conjugate to $S\rtimes D$. The number of conjugates by translations is the size of $V/S$ divided by the size of $(V/S)^D$, since a shift preserves the subgroup exactly when its image in the quotient is fixed. Semisimplicity gives $\dim(V/S)^D=\dim V^D-\dim S^D$. This proves \eqref{embedded}.
+
+Abstract field isomorphism is conjugacy of subgroups. After projection to $C$ and quotienting by translations, this is exactly the action of $N_C(D)$ on the allowed $S$ for a representative $D$. Fixed subspaces for $c$ in this action are precisely the allowed $\langle D,c\rangle$-submodules of the same dimension. Admissibility is required only of $D$. Orbit counting proves \eqref{abstract}.
+
+If an arbitrary extension $E/k$ is successful then $E\cap L_0$ is successful, since it has the same image on the finite sets. Its degree divides $[E:k]$. Minimality forces $E=E\cap L_0$.
+\end{proof}
+
+\paragraph{Every minimal witness in the quintic example.}
+In \cite[Proposition 3.1]{Filters} one has $V=\F_5^2$, the two coordinate maps and $C=C_4$ acting by $2,-2$. At degree ten $D=C_2$ and $S$ is one of four nonaxis lines. The action of $D$ is by minus one, so each line gives five embedded fields. The generator of $C$ negates the slope, leaving two abstract classes. At degree $25$ we have $D=C$, $S=0$, giving $25$ fields of one class.
+
+With $x^5=2$, $t_0^5=b=(3+\sqrt5)/2$, convenient representatives of the degree-ten classes are generated by $z_i=x/t_0^i$ for $i=1,2$. Their polynomials are
+\[
+                Z^{10}-6Z^5+4,\qquad Z^{10}-14Z^5+4 .
+\]
+Indeed $b^i+b^{-i}=3,7$ respectively, and $z_i^5$ generates $\Q(\sqrt5)$. The valuation above two gives relative degree five. The stabilizer in the translation group is the line of pairs $(u,w)$ with $u=iw$, proving these are the two different slope orbits. For the second field $b=(16-z_2^5)/6$. The image of $x$ as a polynomial in the right generator $Y$ is
+\[
+            z_2\left(\frac{b+Y^3-2Y}{Y^4-3Y^2+1}\right)^2 .
+\]
+It sends the letter $\zeta_5^j t_0+\zeta_5^{-j}t_0^{-1}$ to $\zeta_5^{2j}x$ by the same recurrence as the first map. The supplemental certificate verifies the second map on both arrays. Together with the first and the degree-$25$ map from \cite[\S3]{Filters}, this gives a certificate in every minimal isomorphism class.
+
+\section{A subgroup theorem in coprime characteristic}\label{reduction}
+Let $C$ be any finite group of order prime to $p$, acting on a list of $\F_p$-spaces $U_1,\ldots,U_s$ of total dimension $d>0$. Write $M=\bigoplus_i U_i$ and for $D\le C$ put
+\[
+       \Fix_D=\{(\dim U_1^J,\ldots,\dim U_s^J):J\le D\}.
+\]
+We use the set of vectors without their multiplicities. The following result bounds the size of a sufficient list of subgroups uniformly in $C$. We work with $\cl$ for endomorphism algebras and write $\overline M=M\otimes\cl$.
+
+\begin{thm}[Bounded list of subgroups]\label{short}
+There is a list of at most $b(d)$ subgroups of $C$ such that for every $D\le C$ some member $D'$ satisfies
+\begin{enumerate}
+\item $[C:D']\mid[C:D]$ and $\Fix_{D'}\subseteq\Fix_D$,
+\item there is an isomorphism $P$ of $\overline M$ preserving each summand $\overline U_i$ and satisfying
+\[
+          P\End_D(\overline M)P^{-1}
+                    \ \subseteq\ \End_{D'}(\overline M).
+\]
+\end{enumerate}
+For example one may use
+\begin{align}
+ j&=(1+8d)^{2d^2},\nonumber\\
+ b(d)&=2^{\,j+d^2+d2^d+j(d^2+2^j 2^{d+jd^2})}
+                         (1+dj)^{d j^2+d j} .\label{huge}
+\end{align}
+\end{thm}
+
+The estimate is deliberately generous. Its point is independence of field size and group order. We first prove that it gives the desired tensor statement.
+
+\begin{proof}[Deduction of Theorem \ref{bound}]
+Take $d=sh$ and the modules in \S\ref{projection}. The first conclusion of Theorem \ref{short} preserves admissibility. The second can only increase the largest common summand dimension. To see this, over $\cl$ take a common summand in the first module and partial isomorphisms to copies in all the others, including inverse maps on those copies extended by zero. All the corresponding projections and partial isomorphisms belong to the endomorphism algebra. Conjugation preserves their equations, summands and ranks.
+
+This common dimension is unchanged by extension from $\F_p$ to $\cl$. Indeed $\F_p[D]$ is a product of matrix algebras over finite fields by semisimplicity and the finite division ring theorem. Each factor splits into matrix algebras indexed by the embeddings of its center, and a simple module splits into one copy for each such embedding. Taking the minimum multiplicity across the modules and adding the dimensions therefore commutes with scalar extension.
+
+For $p\ge s$ use $b_D=r_D$ in \eqref{degree}. Each term is divisible by a term from the bounded list, proving the result. For $p<s$, replace $C$ by its image on $X$. Indeed the projections to all $U_i$ are jointly injective, so the common action kernel changes neither the constraints nor the maximum dimension. Taking full inverse images only decreases indices by divisibility. In the image, all indices are at most $|\GL_n(\F_p)|\le s^{d^2}$, and there are at most $h+1$ values of $b_D$. Thus one may take
+\[
+               B(s,h)=\max\bigl(b(sh),(h+1)s^{(sh)^2}\bigr).
+\]
+\end{proof}
+
+\paragraph{Why passing to an abelian subgroup alone falls short.}
+For $A\triangleleft C$ abelian of bounded index, $D\cap A$ is admissible whenever $D$ is. But optimizing $D\cap A$ inside $A$ can lose the action of $D/(D\cap A)$. Also $[C:D\cap A]$ is usually a multiple of the original index. We retain the quotient action throughout. Primes outside its order will be optimized by kernel implications. At the remaining primes we remember the tests on all subgroups together with the action on the multiplicity spaces.
+
+\section{The quotient and the other primes}\label{good}
+We can assume $C$ acts faithfully on $M$, by passing to its image and taking full inverse images as before. For clarity we include an elementary bound in the form of Jordan's theorem we need.
+
+\begin{lem}[An abelian normal subgroup]\label{jordan}
+There is an abelian normal $A\triangleleft C$ with $[C:A]\le j$ as in \eqref{huge}.
+\end{lem}
+\begin{proof}
+First lift the representation to $\Z_p$. If it has been lifted modulo $p^r$, lift each matrix arbitrarily one step further and write
+\[
+        X_u X_v X_{uv}^{-1}=1+p^r c(u,v)\pmod{p^{r+1}}.
+\]
+Associativity gives $c(u,v)+c(uv,w)=u c(v,w)+c(u,vw)$, with conjugation action on matrices over $\F_p$. Average over $w$ and let $f(u)$ be the average of $c(u,w)$. Since $|C|$ is invertible, this gives $c(u,v)=u f(v)+f(u)-f(uv)$. Multiplying each $X_u$ on the left by $1-p^r f(u)$ removes the error. The inverse limit is faithful by reduction. The finitely generated characteristic-zero field of its entries embeds in $\mathbb C$. Average a Hermitian form to make the representation unitary.
+
+Use the operator norm and let $\epsilon=1/(4d)$. Take $A$ generated by all elements at distance less than $\epsilon$ from the identity. It is normal. For unitary matrices
+\[
+         \|[u,v]-1\|=\|uv-vu\|
+                        \le 2\|u-1\|\|v-1\|.
+\]
+All sufficiently long left-nested commutators of generators are therefore trivial, since $C$ is finite. Descend on their length down to two. If all commutators one step longer are trivial, each current commutator centralizes the generators. On any irreducible summand for $A$ it is a scalar of determinant one, being a commutator. Its order on that summand divides the dimension, and its distance from one is less than $\epsilon$. A nontrivial root of unity of order at most $d$ cannot be this close to one. Thus the current commutators are trivial, proving that $A$ is abelian.
+
+Representatives of different cosets are at distance at least $\epsilon$ in the unit ball. Comparing the volumes of disjoint open balls of radius $\epsilon/2$ with the ball of radius $1+\epsilon/2$ in real dimension $2d^2$ gives the stated index.
+\end{proof}
+
+Put $Q=C/A$, let $\Sigma$ be the prime divisors of $|Q|$, and split
+\[
+       A=N\times A_0,\qquad
+       N=A_{\Sigma'},\qquad A_0=A_\Sigma .
+\]
+The subscripts select the corresponding primary factors. By Schur--Zassenhaus \cite{Groups} write $C=N\rtimes B$ with $A_0\le B$ and $B/A_0=Q$. Indeed $N$ is normal Hall and $A_0$, a normal subgroup of order prime to $|N|$, commutes with $N$ and belongs to $B$ by projecting to $B$. Equivalently $|A_0:A_0\cap B|=[A_0B:B]$ divides $|N|$.
+
+Every $D\le C$ is conjugate by $N$ to $R\rtimes H$ with $R\le N$, $H\le B$. To see this, let $R=D\cap N$ and project $D$ to $H$. In $(N/R)\rtimes H$ the graph $D/R$ is a complement. Averaging the corresponding crossed homomorphism over $H$ gives a coboundary, since multiplication by $|H|$ on $N/R$ is invertible. This proves the assertion. It applies also to subgroups of $R\rtimes H$, using conjugation by $R$. Write $T$ for the image of $H$ in $Q$.
+
+Over $\cl$ split $\overline M$ into its distinct $A$-weight spaces
+\[
+            \overline M=\bigoplus_{i\in\Omega} M_i,\qquad
+           A\text{ acts on }M_i\text{ through }\chi_i,\qquad |\Omega|\le d .
+\]
+Each $M_i$ is the sum of its intersections with the $\overline U_l$. The group $Q$ permutes the labels. Its action on $A$ by conjugation also makes sense since $A$ is abelian.
+
+\begin{lem}[Replacing the part outside the quotient primes]\label{replace}
+Fix $T$. There are at most $2^{d^2+d2^d}$ choices of $R_*$ needed in place of all $T$-stable $R\le N$. For each $R$ one choice works for every $H$ projecting to $T$, with the conclusions of Theorem \ref{short} for $R\rtimes H$ and $R_*\rtimes H$. The endomorphism inclusion uses the identity map.
+\end{lem}
+\begin{proof}
+Record all true statements of the two following forms on $R$:
+\begin{align}
+       \chi_i|_R&=\chi_j|_R, \nonumber\\
+       R\cap\bigcap_{u\in I}\ker\chi_u&\subseteq\ker\chi_i
+                       \qquad (I\subseteq\Omega,\ i\in\Omega).
+                       \label{imp}
+\end{align}
+For each record, on each primary subgroup of $N$ choose a largest $T$-stable subgroup satisfying every recorded statement. Extra true statements are allowed. These conditions separate across primary parts. The product $R_*$ satisfies the record and $|R|\mid |R_*|$. This proves the index requirement. An endomorphism commuting with $R$ has blocks only between equal restricted characters. Thus it commutes with $R_*$ too. Requiring it to commute with the same $H$ gives the desired inclusion.
+
+For the fixed-vector assertion consider $R'_0\rtimes H_0\le R_*\rtimes H$, which suffices by the conjugacy argument. Let $I$ be precisely the labels trivial on $R'_0$. This set is stable under $H_0$. Take
+\[
+                       R_0=R\cap\bigcap_{u\in I}\ker\chi_u .
+\]
+It is stable under $H_0$ and its trivial labels are exactly $I$. Indeed any additional trivial label would give a true implication \eqref{imp} on $R$, hence on $R_*$, forcing that label to be trivial on $R'_0$. Thus the two normal subgroups fix the same sum of weight spaces. Taking $H_0$-fixed vectors proves that every new vector of dimensions already occurred.
+\end{proof}
+
+\section{Recombining subgroups at the quotient primes}\label{bad}
+Fix $T\le Q$ and $R=R_*$ from Lemma \ref{replace}. We must bound the choices of $H\le B$ projecting to $T$. All further comparisons take place inside the \emph{same} representation of $C$. In particular, fix lifts $s_t\in B$ of every $t\in Q$ with $s_1=1$. Their full matrices on $\overline M$ are kept fixed, even on weights of high multiplicity.
+
+For $\ell\in\Sigma$ let $A_\ell$ be the $\ell$-part of $A_0$ and
+\[
+            B_\ell=B\big/\prod_{q\in\Sigma,\ q\ne\ell} A_q .
+\]
+This group has kernel $A_\ell$ over $Q$ and need not be an $\ell$-group. The natural map from $B$ to the fiber product of the $B_\ell$ over $Q$ is an isomorphism, by the kernel and order. More precisely, for $H$ as above let $K=H\cap A_0$. Its images $H_\ell$ in $B_\ell$ have kernels $K_\ell$, the primary factors of $K$. Hence
+\begin{equation}\label{fiber}
+ H=\prod_{T}H_\ell,\qquad
+              [B:H]=[Q:T]\prod_{\ell\in\Sigma}[A_\ell:K_\ell] .
+\end{equation}
+Here the product over $T$ means that all entries project to the same element of $T$. Conversely arbitrary choices projecting onto $T$ combine by this rule. The same holds for subgroups of $H$ projecting to any $P\le T$. If $\Sigma$ is empty then $B=1$ and there is nothing to prove.
+
+We will attach bounded records to $H$, allowing a choice of lifts $a_t s_t\in H$ for $t\in T$ with $a_t\in A_0$ and $a_1=1$. Given any number of choices with the same record, we may take $H_\ell$ and the $\ell$-parts of the lifts from a different choice for each prime. We call the result the combined subgroup. There are two issues, fixed dimensions and linear intertwiners.
+
+\begin{lem}[Fixed dimensions]\label{fixed}
+There is a record having at most
+\[
+                         2^{j2^j 2^{d+jd^2}}
+\]
+values such that every combination from a single record preserves $\Fix_{R\rtimes H}$ exactly.
+\end{lem}
+\begin{proof}
+For every $\ell\in\Sigma$ and every $P\le T$, consider \emph{all} subgroups $H_{0,\ell}\le H_\ell$ projecting to $P$, with kernels $K_{0,\ell}\le A_\ell$ and arbitrary chosen lifts $a_{0,t,\ell}s_t$ of $t\in P$ (using the image of $s_t$). Form a vector of truth values for the following simultaneous tests.
+\begin{enumerate}
+\item For each $i$, is $\chi_i$ trivial on $K_{0,\ell}$?
+\item For $t\in P$ fixing $i$, and each eigenvalue $\lambda$ of $s_t$ on $M_i$, is
+\[
+                   \chi_i(a_{0,t,\ell})=(\lambda^{-1})_\ell ?
+\]
+The subscript means the $\ell$-primary part of a root of unity.
+\end{enumerate}
+The vector has length at most $d+jd^2$. Record the entire set of attainable vectors for this $(\ell,P)$. The record of $H$ consists of all these sets together, giving the stated bound. In a combination the whole component $H_\ell$ is chosen once for all $P$. One never chooses a different ambient subgroup for different tests.
+
+For any fixed $P$, vectors from the recorded sets can be combined independently over $\ell$ by \eqref{fiber}, also for the chosen lifts. Taking the conjunction of the local truth values gives the corresponding global tests, since the eigenvalues of $s_t$ have order supported on $\Sigma$. We now have all possible joint tests for $H_0\le H$ with image $P$.
+
+Every subgroup of $R\rtimes H$ is conjugate to $R_0\rtimes H_0$ with $R_0\le R$ stable under $P$. The choices of $R_0$ depend only on $P$. On an orbit of $P$ in $\Omega$, choose a label $i$. A fixed vector on that orbit is determined by its component in $M_i$, by transport to the other labels. It must vanish unless $\chi_i$ kills $R_0$ and $K_0=H_0\cap A_0$. If these tests pass, the allowed components are exactly
+\[
+         \bigcap_{t\in P_i}
+              \ker\bigl(s_t|_{M_i}-\chi_i(a_{0,t})^{-1}\id\bigr),
+        \qquad P_i=\{t\in P:ti=i\}.
+\]
+Indeed the stabilizer conditions ensure transport is well defined. If a required eigenvalue is absent the intersection is zero. Otherwise the tests give the eigenvalues and the original matrices give the simultaneous spaces, separately in each $\overline U_l$. Summing over the orbits recovers the vector of dimensions. This proves equality of the sets of vectors.
+\end{proof}
+
+\begin{lem}[The simultaneous endomorphism algebra]\label{intertwine}
+A second record having at most
+\[
+                2^{j d^2}(1+dj)^{d j^2+d j}
+\]
+values suffices to preserve the conjugacy class of $\End_{R\rtimes H}(\overline M)$ under changes preserving every $\overline U_l$.
+\end{lem}
+\begin{proof}
+For each $\ell$ record all equalities $\chi_i|_{K_\ell}=\chi_v|_{K_\ell}$, at most $j d^2$ bits in total. This fixes the partition of $\Omega$ into classes $\Lambda$ by equality on $RK$, since $R$ is fixed. Combinations have this same partition. The group $T$ acts on the classes. Put $M_\Lambda=\bigoplus_{i\in\Lambda}M_i$ and $n_\Lambda=\dim M_\Lambda$. An endomorphism commuting with $RK$ acts separately on these spaces.
+
+For each orbit of classes take a fixed representative $\Lambda$ and its stabilizer $P\le T$. On $M_\Lambda$ the matrices of $a_t s_t$ for $t\in P$ multiply as a projective representation, since multiplication errors belong to $K$ and act by scalars. Normalize them to
+\[
+             L_t=z_t (a_t s_t)|_{M_\Lambda},\qquad
+                      \det L_t=1,\qquad z_1=1.
+\]
+Choose each $z_t$ of order supported on $\Sigma$. This is possible because the determinant has such order and raising to any positive power is surjective on the group of all roots of unity supported on $\Sigma$ in $\cl$. The scalars depend on $\Lambda$. Record
+\begin{enumerate}
+\item the factors $c(t,u)$ in $L_tL_u=c(t,u)L_{tu}$, for all $t,u\in P$,
+\item for every $i\in\Lambda$ and $t\in P$ with $ti=i$, the scalar $z_t\chi_i(a_t)$.
+\end{enumerate}
+Each $c(t,u)$ has order dividing $n_\Lambda$ by the determinant. Moreover $L_t^{\operatorname{ord}(t)}$ is a scalar of determinant one, so each eigenvalue of $L_t$ has order dividing $n_\Lambda\operatorname{ord}(t)$. In the second record, multiply the recorded scalar by any one \emph{fixed} eigenvalue of $s_t$ on $M_i$. The result is such an eigenvalue of $L_t$. Thus there are at most $dj$ choices for each entry, including when $M_i$ has dimension bigger than one. The total number of entries in these two lists is at most $d j^2+d j$.
+
+In a combination choose the $\ell$-parts of the $z_t$ from the same source as $H_\ell$ and the $\ell$-parts of the $a_t$. We verify that the data survive. On $M_\Lambda$ the determinant of $a_t s_t$ is a fixed determinant times $\prod_{i\in\Lambda}\chi_i(a_t)^{\dim M_i}$. Each primary equation still holds. For the product factors write
+\[
+ (a_t s_t)(a_u s_u)(a_{tu}s_{tu})^{-1}
+          = a_t\,{}^t a_u\,(s_t s_u s_{tu}^{-1})\, a_{tu}^{-1}\in K .
+\]
+Consequently $c(t,u)$ is $z_tz_u/z_{tu}$ times the value of any $\chi_i$, $i\in\Lambda$, on that expression. All quantities have primary parts in $\Sigma$, and each part of the equality holds in its respective source. The same argument applies to $z_t\chi_i(a_t)$.
+
+Compare the original normalized matrices $L_t$ with the resulting $L'_t$ on $M_\Lambda$. They have the same product factors. On $M_i\to M_{ti}$ the two maps differ by a scalar $\gamma(t,i)$ since they are both scalar multiples of the \emph{same matrix} $s_t|_{M_i}$. For a fixed label $ti=i$ the recorded scalar gives $\gamma(t,i)=1$, so the entire maps on its multiplicity space agree. The product factors imply
+\[
+                   \gamma(tu,i)=\gamma(t,ui)\gamma(u,i).
+\]
+Choose one label $i_0$ per $P$-orbit in $\Lambda$ and put $b_{ti_0}=\gamma(t,i_0)$. This is well defined by the stabilizer identity. Then $\gamma(t,i)=b_{ti}/b_i$. Hence multiplying each $M_i$ by $b_i$ gives a single conjugation $Z_\Lambda$ from $L_t$ to $L'_t$ for every $t\in P$.
+
+For completeness extend this to the whole endomorphism algebra. On a class $\Lambda'=t\Lambda$ choose one such $t$ and take
+\[
+         Z_{\Lambda'}=(a'_t s_t) Z_\Lambda (a_t s_t)^{-1}
+                    \quad\text{from }M_{\Lambda'}\text{ to itself}.
+\]
+These maps preserve the original $\overline U_l$. An equivariant endomorphism on the orbit of classes is uniquely specified by a block on $M_\Lambda$ commuting with the $L_u$ for $u\in P$, transported to the other classes by $a_t s_t$. This follows because $RK$ acts by scalars on each class. The analogous statement holds for the primed matrices. Thus the direct sum of the $Z_{\Lambda'}$ conjugates the two endomorphism algebras, as asserted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{short}]
+There are at most $2^j$ choices of $T$. For each choose the representatives of Lemma \ref{replace}. For fixed $T,R$ group the remaining choices of subgroups and lifts by the pair of records in Lemmas \ref{fixed} and \ref{intertwine}. In each nonempty group of choices select for every $\ell\in\Sigma$ a source with largest $|K_\ell|$. Form the combined subgroup from those primary components. Since these orders are powers of the same prime within each component, \eqref{fiber} shows the new index divides every index in the group. Both records give the required conclusions. Conjugating the original subgroup to split form and composing the resulting endomorphism comparisons preserves the conclusions. Multiplying the four bounds gives \eqref{huge}.
+\end{proof}
+
+\paragraph{Checks of the two records.}
+The accompanying test uses $(C_{36}\times C_3)\rtimes C_2$, with the involution inverting the second factor, and then both factors. Here $A=C_{36}$ and $Q=\sym_3$. Over $\F_{37}$ take two-dimensional monomial blocks on which the generators of the two cyclic factors have eigenvalues $(\zeta^a,\zeta^{\pm a})$ and $(\zeta^{12b},\zeta^{-12b})$ respectively, for $\zeta=2$ of order $36$. The involution swaps coordinates. Use $(a,b)=(1,1),(5,0)$ together on one side and $(5,1),(1,0)$ on the other. On these two examples the test constructs $130$ and $11022$ combinations, respectively. It compares the sets of fixed dimensions by linear equations and conjugates the full commuting algebras on the matrix units. The second example changes the actual commuting algebra in $9396$ cases, so equality without conjugation would fail.
+
+\paragraph{What remains quantitative.}
+The argument bounds a sufficient list without bounding the number of subgroups giving the same minimal degree. Those are different questions even in the quintic example of \cite[\S3]{Filters}. For fixed $s$ the abelian examples already grow factorially with $h$. A substantial gap remains between those counts and \eqref{huge} for arbitrary complements.
+
+\begin{thebibliography}{9}
+\bibitem{Filters} \href{https://github.com/Jason1649/Math/blob/836ecbe093d07b121cd3802cd3561d69a051ca23/research/tensor-galois/tensor-forms/Tensor-Filters.tex}{Degree profiles of two fields}, \S\S1--3.
+\bibitem{Lattices} \href{https://github.com/Jason1649/Math/blob/8c462a29b5fdc6b47b78a828c0df8305351e418f/research/tensor-galois/tensor-forms/Tensor-Lattices.tex}{Divisibility inside a field tensor}, \S\S3--5.
+\bibitem{Traces} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Traces.tex}{Field degrees of trace tensors}, \S7.
+\bibitem{Groups} I. M. Isaacs, \emph{Finite Group Theory}, American Mathematical Society, 2008, Schur--Zassenhaus theorem.
+\end{thebibliography}
+\end{document}

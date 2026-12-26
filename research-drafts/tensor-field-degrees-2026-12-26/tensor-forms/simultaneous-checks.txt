@@ -1,0 +1,11 @@
+The simultaneous bound is sharp at p+1 lines for p = 2,3,5,7.
+Simultaneous planes, signs (1, 1, 1): 1079 lists, 13 small-prime exceptions.
+Simultaneous planes, signs (1, 1, 0): 25 lists, 1 small-prime exceptions.
+3 lists of rank 1: 2 kernel-matching and 2 faithful minima.
+3 lists of rank 2: 16 kernel-matching and 13 faithful minima.
+3 lists of rank 3: 288 kernel-matching and 172 faithful minima.
+4 lists of rank 2: 32 kernel-matching and 25 faithful minima.
+5 lists of rank 2: 64 kernel-matching and 49 faithful minima.
+Three dihedral actions, common ranks by direct intertwiners: ((4, 2), (6, 1))
+Central C36: 90 subgroups, 73 records, 130 mixes, 4 new combinations, 0 changed commutants, 17 strict reductions
+Inversion C36: 562 subgroups, 82 records, 11022 mixes, 6372 new combinations, 9396 changed commutants, 0 strict reductions

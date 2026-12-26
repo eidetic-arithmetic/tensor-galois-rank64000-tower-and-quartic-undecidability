@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The arithmetic of comparisons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The arithmetic of comparisons}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Res}{\operatorname{Res}}
+\title{The arithmetic of comparisons\\[4pt]\large Recovering a torsor from three independent changes of basis}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A change of coordinates may have to intertwine many operations at once.
+We realize any affine algebraic group torsor in characteristic zero by
+a pair of concise three-site tensors. Every comparison yields the
+original witness, compatibly with composition, and every witness lifts.
+The extra choices form a product of affine spaces and split linear groups.
+This preserves the geometric component group and all forms over all
+extensions. Our tensors are multiplication tables of associative algebras
+with scalar center and radical of cube zero. With radical of square zero
+a connected stabilizer permits only simultaneous splitting of central
+simple algebras. Over a number field we also determine which truth tables
+of a given finite list of comparisons can hold over a single field, and
+in which degrees.
+\end{abstract}
+
+\section{What is recovered?}\label{start}
+Fix a field $k$ of characteristic zero. A comparison of ordered tensors
+uses independent invertible linear maps, one per site. Use the tensor
+of multiplication of a unital associative algebra $A$ in the convention
+$(x,y,\lambda)\mapsto\lambda(xy)$, with the entire dual in the third slot.
+It is concise, since the unit tests either input and the products span
+the output. A tensor comparison to the table of $A'$ can equally be
+written as three linear bijections $f,g,h:A\to A'$ satisfying
+\begin{equation}\label{isotopy}
+                       h(xy)=f(x)g(y).
+\end{equation}
+Composition then means composing the three maps in order.
+We allow arbitrary extension fields, including the ground field.
+
+\begin{thm}[Realizing the comparisons]\label{realize}
+For any affine algebraic $k$-group $H$ of finite type there is a
+three-site tensor $X$ with the following properties.
+\begin{enumerate}
+\item To each right $H$-torsor $P$ associate a form $X_P$ of $X$.
+The trivial torsor gives $X$. For any $P,Q$ there are maps of varieties
+\[
+ \Iso_H(P,Q) \xrightarrow{\ \iota\ } \Iso(X_P,X_Q)
+         \xrightarrow{\ \pi\ } \Iso_H(P,Q),\qquad
+             \pi\iota=1 .
+\]
+Both maps preserve identities and composition and commute with field
+extension. Over the rightmost variety the middle one is a product with
+a fixed product of affine spaces, split tori and general linear groups.
+In particular $\Iso(X,X_P)$ recovers $P$ by evaluation at the identity.
+\item The stabilizer of $X$ maps by a split surjection to $H$ with
+geometrically connected kernel. The map on geometric component groups is
+an isomorphism. For every $K/k$ the map
+\[
+        H^1(K,H)\longrightarrow
+        \{\text{$K$-isomorphism classes of $K$-forms of $X$}\}
+\]
+given by this construction is a bijection.
+\item The tensors can all be taken to be multiplication tables of
+associative algebras with identity, center the ground field, radical
+$J$ satisfying $J^3=0$, and quotient by $J$ a product of seven copies
+of the ground field. The tensors have absolutely scalar centroid.
+\end{enumerate}
+\end{thm}
+In particular this preserves asking for one point over a specified
+field, prescribing comparisons sharing objects, and asking that
+comparisons around each named loop compose to the identity.
+One may recover a witness from \emph{any} comparison.
+
+Gordeev and Popov \cite{GP} and Milne \cite[Theorem 1]{Milne} realize $H$
+as the automorphism group of a finite-dimensional algebra $B$, with no
+associativity requirement. A comparison there uses the same map in the
+two inputs and the output. We use that theorem once. The next section
+gives a construction for \emph{every} bilinear product. It changes the
+allowed maps, makes the algebra associative and controls precisely the
+extra choices. For the theory of reductions among isomorphism problems
+see Grochow and Qiao \cite{GQ,GQ4}. Our application needs control of
+components, twists, and all field extensions.
+
+\section{Two occurrences of one letter}\label{construction}
+Let $B$ be an $n$-dimensional vector space with an arbitrary bilinear
+product. Write $U=k e\oplus B$, $d=n+1$, and extend the product to
+$\mu:U\otimes U\to U$ by making $e$ a two-sided unit. Even when $B$
+already has a unit, use a new $e$.
+
+\paragraph{The algebra $A(B)$.}
+Use the path algebra of the following directed graph with arrow spaces.
+A path is written in order of travel. There are three vertices
+$0,1,2$, with arrows $0\to1$ and $1\to2$ both carrying $U$.
+At each of $i=1,2$ introduce two new terminal vertices $a_i,b_i$
+and arrows
+\[
+                i\longrightarrow a_i\quad(k),\qquad
+                i\longrightarrow b_i\quad(k^2).
+\]
+There are no other arrows. Keep the seven vertex idempotents and all
+arrows. Kill all paths of length at least three. On paths of length
+two take the following quotients by kernels, with different rows
+and different $i$ kept separate.
+\[
+\begin{array}{c|c|c}
+ \text{path}&\text{quotient map}&\text{retained space}\\ \hline
+ 0,1,2 & \mu & U\\
+ i-1,i,a_i & U\otimes k\to (U/k e)\otimes k & B\otimes k\\
+ i-1,i,b_i & U\otimes k^2\to (U/B)\otimes k^2 & k e\otimes k^2
+\end{array}
+\]
+This is an associative quotient for every $\mu$. In particular the
+two products of three arrows are both zero. The radical is the
+positive-length ideal $J$ as this is nilpotent with split semisimple
+quotient. All the displayed maps are onto. Thus
+\begin{equation}\label{size}
+             D=\dim A(B)=7+(2d+6)+(d+2n+4)=5n+20 .
+\end{equation}
+There are no oriented cycles and the underlying graph is connected.
+Commutation with the idempotents forces a central element to be diagonal,
+and commutation with arrows makes all its entries equal. This works
+geometrically as well. For a unital associative multiplication tensor a
+centroid element corresponds to $r(x)y=x s(y)=t(xy)$. Setting $x=1$ or
+$y=1$ makes all three maps multiplication by one central element, with
+the dual convention on the output.
+
+\begin{lem}[Recovering the product]\label{algebra}
+For two products on spaces of the same dimension, projection from
+$\Iso(A(B),A(B'))$ to $\Iso(B,B')$ respects composition and has a
+functorial section. As varieties over the latter space the extra factors
+are
+\[
+                \mathbb A^{D-7}\times\Gm^4\times\GL_2^2 .
+\]
+\end{lem}
+\begin{proof}
+The quotient by $J$ and its bimodule $J/J^2$ recover the directed graph
+with arrow dimensions. The three vertices with outgoing arrows form a
+directed chain, hence are individually fixed. At each such vertex
+the outgoing arrows to terminal vertices have distinct dimensions.
+Consequently all vertex names are forced. Multiplication induces
+intrinsic maps on composable arrows into $J^2$, since $J^3=0$.
+
+Write $F_1,F_2$ for the induced changes on the two occurrences of $U$.
+The terminal kernels force
+\[
+                F_i(e)=s_i e',\qquad F_i(B)=B',\qquad s_i\ne0 .
+\]
+Indeed the arrow changes on the last legs are invertible and the
+kernels are exactly $ke\otimes k$ and $B\otimes k^2$. If $L$ is the
+map on the retained space of the path $0,1,2$, we have
+\[
+              L\mu(u,v)=\mu'(F_1u,F_2v).
+\]
+Inserting $e$ in each position gives $L=s_1 F_2=s_2 F_1$.
+Therefore the normalized changes $s_i^{-1}F_i$ agree, fix the
+new unit and carry the product on $B$ to that on $B'$. Their restriction
+to $B$ is the required projection. Reading it on $J/J^2$ proves
+compatibility with composition without having to choose lifts of the
+idempotents.
+
+Conversely any product isomorphism extends by fixing $e$, using this
+same map on both arrows and the identity on the terminal arrows. This
+gives the section. For maps fixing the vertex idempotents we can also
+choose the two $s_i$ and all four terminal arrow maps freely. No arrow
+has a longer parallel path, so there is no other freedom in lifting
+arrows. The induced maps on their products are forced and the three
+types of kernels are preserved.
+
+Finally let $p_j$ be the images of the seven idempotents, $e'_j$ their
+standard targets. Then $u=\sum_j p_j e'_j$ belongs to $1+J'$ and
+$u e'_j=p_j u$. Conjugating by $u^{-1}$ recovers a map fixing the
+idempotents. Such a conjugator in $1+J'$ is unique, since the diagonal
+corners of $J'$ are zero. Conversely conjugating by any $u\in 1+J'$
+is allowed. Both directions are regular, using the finite geometric
+series for the inverse. This gives precisely the asserted affine factor.
+\end{proof}
+
+\begin{lem}[Three independent changes]\label{three}
+For unital associative algebras the passage from algebra isomorphisms
+to multiplication-tensor comparisons has a composition-preserving
+retraction. The two extra choices are units in the target algebra.
+\end{lem}
+\begin{proof}
+In \eqref{isotopy} put $a=f(1)$ and $b=g(1)$. From
+$h(x)=f(x)b=a g(x)$, right multiplication by $b$ and left multiplication
+by $a$ are bijective, so $a,b$ are units. Put $u=h(1)=ab$. Then
+\[
+               h(xy)=h(x)u^{-1}h(y),\qquad
+                 \phi(x)=u^{-1}h(x)
+\]
+is a unital isomorphism, as in \cite[\S3]{Spectra}. The formula
+$h=u\phi$ proves that the normalized map of a composite is the
+composite of the normalized maps. Conversely choose $u,b$ freely,
+put $h=u\phi$, $f=h(\,\cdot\,)b^{-1}$ and $g=b\phi$.
+The section takes $u=b=1$. These operations are regular.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{realize}]
+Take $B$ with $\Aut(B)=H$ by \cite{Milne}. Twist $B$ by $P$ to obtain
+$B_P=P\times^H B$, and take the multiplication tensor of $A(B_P)$.
+The natural map $P\to\Iso(B,B_P)$ is an isomorphism, as is seen
+after trivializing $P$. Hence $\Iso(B_P,B_Q)=\Iso_H(P,Q)$ by composition
+on frames. Apply the two lemmas. The unit group of $A(B_Q)$ is,
+as a variety, $\Gm^7\times\mathbb A^{D-7}$ by reduction modulo $J$.
+In particular the fibers of the projection are geometrically connected.
+
+Here is why the split projection also preserves all forms. A kernel
+element in Lemma \ref{three} has $h(x)=u x$, $f(x)=u x b^{-1}$,
+$g(x)=b x$, with arbitrary units $u,b$. Composition multiplies $u$ and $b$
+in their given orders. Filter the two unit factors by $1+J^i$ to get
+vector group quotients and split tori. The kernel in Lemma \ref{algebra}
+has normal unipotent subgroup $1+J$ with quotient
+$\Gm^4\times\GL_2^2$. After twisting by any $H$-torsor these descriptions
+still hold with $B$ replaced by the descended product, since $H$ fixes
+the vertices, terminal frames and distinguished unit. Both twisted
+kernels have trivial $H^1$ over every extension by additive and ordinary
+Hilbert 90 and pointed-set exactness. Thus the full twisted kernel has
+trivial $H^1$ too. The section lifts every class, and twisting by a lifted
+class proves injectivity. Finally forms of the tensor are classified by
+$H^1$ of its stabilizer since the ambient product of general linear groups
+has trivial $H^1$. This proves all assertions.
+\end{proof}
+
+\section{Which obstructions can be put in a connected stabilizer?}
+\begin{prop}[Prescribed torus classes]\label{torus-realization}
+Given a torus $S$ and a class $\delta\in H^2(k,S)$ there is a torsor
+under a connected reductive group having a point over $K/k$ exactly
+when $\delta_K=0$. The same test is given by two tensors as in
+Theorem \ref{realize}, with connected geometric stabilizers.
+One can require simultaneous vanishing of any finite list.
+\end{prop}
+\begin{proof}
+Embed $S$ in a quasi-trivial torus
+$T=\prod_i\Res_{k_i/k}\Gm$ by taking a permutation lattice surjecting
+onto the character lattice. The image of $\delta$ has components
+$\beta_i\in\Br(k_i)$. Choose $r_i$ divisible by $\ind\beta_i$ and put
+\[
+          M=\prod_i\Res_{k_i/k}\GL_{r_i},\qquad H=M/S ,
+\]
+using the central inclusion $S\subseteq T$. This quotient is connected
+reductive. Each $\beta_i$ is the connecting class of a projective
+linear cocycle of degree $r_i$, by the central simple algebra
+classification with the connecting-map convention.
+Choose lifts to $M$ of the resulting $M/T$ cocycle. Their scalar
+defect is cohomologous in $T$ to a representative of $\delta$.
+Adjust the lifts by a $T$-cochain to make the two cocycles equal.
+Their images in $H$ are now a cocycle with boundary $\delta$ for
+$1\to S\to M\to H\to1$. Over any $K$ the boundary is neutral exactly
+when the cocycle lifts to an $M$-class. The latter is trivial by
+Hilbert 90, also for a product of fields after scalar extension.
+Apply Theorem \ref{realize}. For simultaneous vanishing take products
+of the tori and the classes.
+\end{proof}
+
+\begin{thm}[The square-zero boundary]\label{square}
+Let $A,A'$ be geometrically isomorphic unital associative algebras
+over $k$ with radical of square zero. Suppose the geometric stabilizer
+of the multiplication tensor is connected. There are central simple
+$k$-algebras $D_i,D'_i$ of matching degrees such that over every $K/k$
+the tensor comparison is equivalent to
+\[
+                       ([D_i]-[D'_i])_K=0\quad\text{for all }i.
+\]
+Over a number field the successful degrees are precisely the positive
+multiples of $\lcm_i\ind([D_i]-[D'_i])$. Every such progression occurs.
+\end{thm}
+\begin{proof}
+By Lemma \ref{three} the geometric automorphism group of the algebra
+is connected. Over $\kk$ its semisimple quotient consists of matrix
+blocks. Color each vertex by its matrix size and each ordered pair of
+vertices by the multiplicity of the simple bimodule between them in the
+radical, including loops. By Wedderburn--Malcev the quotient splits as a
+subalgebra, and the entire multiplication on the radical is zero.
+Every permutation preserving this table lifts to an automorphism by
+matching matrix units and simple bimodules. Since the action on vertices
+of a connected group is trivial, this table has no nonidentity symmetry.
+
+The Galois action preserves the same table, so each vertex descends
+individually. The simple factors are therefore central simple over $k$,
+and there is a unique geometric matching of vertices between the two
+algebras. An isomorphism requires the indicated Brauer equalities.
+Conversely, match the quotients over $K$ by those equalities and the
+common degrees. For each pair the bimodule algebra is central simple,
+so a module over it is determined by its dimension. The radical
+bimodules now match, hence the algebras match by the same splitting
+and the square-zero assumption.
+
+Over a number field each local invariant must be killed by every
+relative local degree above its place. Summing and using the invariant
+theorem gives the divisibility condition. Conversely take a field of
+the desired degree with a single completion of full degree at every
+finite place supporting a difference, and only complex completions at
+obstructed real places. Use an extra finite place of full degree if
+the finite support is empty. Polynomial approximation gives such a field,
+and the Brauer invariant theorem gives splitting. A central simple
+algebra of any prescribed degree equal to its index versus its split
+matrix algebra realizes that progression. Its geometric automorphism group
+is projective linear, hence connected, and Lemma \ref{three} applies.
+\end{proof}
+
+\section{Which comparisons can one field make?}\label{truth}
+Now $k$ is a number field, specified by exact data. A question is the
+existence of a point on an affine algebraic group torsor given by equations.
+We also allow a geometrically empty comparison, which is always false. A
+finite system of tensor isomorphisms with specified shared changes counts
+as one question. After choosing a geometric isomorphism, every other one
+differs from it by a stabilizer element, so this is indeed one of the
+allowed questions. A list of questions asks for their separate truth
+values over the \emph{same} field. Whether each question can be answered
+affirmatively somewhere in degree $d$ loses this information.
+
+\begin{thm}[Simultaneous truth tables]\label{boolean}
+Given finitely many such questions, the following data are computable.
+\begin{enumerate}
+\item For every zero-one row, the degrees $[E:k]$ at which that exact
+row occurs. The result is a finite union of progressions $a+b\N$,
+$a>0$, $b\ge0$, with $\N$ including zero. One may also require $E/k$
+primitive or its Galois closure to act as the full symmetric group.
+\item The same answers recording $E\cap N$ up to conjugation, for a
+given finite normal extension $N/k$. One may impose specified local
+products at finitely many places. Prescribing a whole local product
+fixes the total degree.
+\item For every Boolean condition on the row, whether it holds for
+all finite extensions. If it fails one can exhibit a smallest-degree
+counterexample and witnesses for all its positive entries.
+\end{enumerate}
+In particular these statements apply to the full equivalence relation
+of any finite list of tensors over each field. They also apply when
+success requires the \emph{same} maps in several tests, by putting those
+tests in one question.
+\end{thm}
+\begin{proof}
+By \cite[\S\S2--4]{Orbits}, compute the geometric components of every
+nonempty comparison, their fields of definition, and on each component
+a central obstruction in $H^2$ of a torus and the list of forbidden real
+places. Take a finite Galois extension $L/k$ containing $N$, all these
+fields and splitting fields of the tori, including their conjugates.
+Fix an embedding of each field under discussion into $\kk$.
+For $F=E\cap L$, only components fixed by $\Gal(L/F)$ can contribute.
+They descend to $F$, and $E/F$ is disjoint from $L/F$. Conversely any
+such disjoint extension has intersection exactly $F$. Work in turn with
+every intermediate $F$ and \emph{all} fixed components over that $F$.
+
+Use a common set $\Sigma$ of places of $F$ including infinity, the
+ramification of $L/F$, the supports of all lifted characters as in
+\cite[\S4]{Orbits}, the specified places and a finite-place representative
+of each conjugacy class of cyclic subgroups of $\Gal(L/F)$.
+Use the same local embeddings for every component. At $v\in\Sigma$
+write $D_v$ for the decomposition group and $L_v$ for the chosen
+completion of $L$. For every field factor $W$ above $v$ remember
+\[
+       U=\Gal(L_v/(W\cap L_v)),\qquad c=[W:W\cap L_v].
+\]
+Retain the infinite field type too. Let $e$ be a common multiple of all
+the orders of the obstruction classes, taking one for an empty list.
+At each $v$ retain the set of types $(U,c\bmod e)$ used and for each
+such type the residue modulo $e$ of the sum of its $c$'s.
+
+Here is why one finite record decides the exact row. In the supported
+presentation of \cite[Theorem 2.1]{Genus} write the character lattice
+of any one torus as $M\subset C$ in a permutation lattice. On the new
+field test a lift $y_W\in C^U$ at every factor. All lifts must map to
+the same $\Gal(L/F)$-fixed class in $C/M$, itself liftable for all
+cyclic subgroups. The transfer back at $v$ is
+\[
+                  \sum_{W\mid v} c \sum_{\sigma\in D_v/U}\sigma y_W .
+\]
+The old character must annihilate every transferred tuple
+\cite[\S3]{Degrees}. At each used type test first changes of a single
+lift by $M^U$. These use just the indicated residue of $c$. If the
+changes vanish under the character, repeat one lift per type and use
+the totals. Replacing feasible totals by others in the same residues
+changes the resulting tuple by $e$ times an allowed tuple. Indeed after
+division by $e$ the common image is multiplied by the difference of
+the total field degrees over $F$ divided by $e$, the same integer
+at every place. This proves invariance of the verdict in both directions.
+The real test is read from the retained types. Taking the disjunction
+over fixed components separately for each question now determines the
+row. In particular a zero entry requires a failure on \emph{every}
+available component for that entry.
+
+We recall how to enumerate the feasible records. For fixed $U$ at a
+finite place the possible $c$ are the degrees of fields disjoint from
+$L_v$ over $L_v^U$. They are an effective finite union of progressions
+by \cite[Theorem 2.1]{Degrees}. Intersect with the specified residue.
+Taking nonempty sums of a union of progressions
+$a_j+b_j\N$ gives, for each nonempty set $J$ of progressions used,
+\[
+                     \sum_{j\in J}a_j+
+                      \sum_{j\in J}(\N a_j+\N b_j).
+\]
+Use each once and put the increments into the first copy. Intersect
+with the required residue of the total. Multiply the totals by
+$[D_v:U]$ and add over types at $v$. Intersect these sets of possible
+degrees over all positions, with the elementary infinite-place lists.
+Convert monoids into progressions by least representatives in each
+occupied residue modulo a positive generator. All steps retain
+witnesses. For specified products over a place of $k$, enumerate the
+possible embeddings of $F\otimes k_v$ giving their structures as
+products over the places of $F$ and impose these lists directly.
+
+For every degree in one of these intersections, local approximation
+as in \cite[Theorem 5.1]{Orbits} supplies a field over $F$ of that
+degree with those lists and full symmetric group, its normal closure
+over $F$ disjoint from $L$. This uses only the polynomial construction
+there. No replacement of a failing field by an arbitrary field with
+positive tests has been made. Multiply degrees by $[F:k]$ and take the
+union. For the primitive or symmetric assertion keep all contributions
+from $F=k$. For $F\ne k$, only $E=F$ can contribute to either restriction,
+and one checks its embeddings directly. The intersection with $N$ is
+$F\cap N$. Taking unions of rows, testing emptiness, minimizing, and
+enumerating points over the constructed field for the affirmative
+entries proves the final assertion.
+\end{proof}
+
+\begin{cor}[Several trace factors]\label{trace-table}
+For questions of tensor comparison on nonzero concise arrays, keep
+also the dimensions of finite \'etale trace multipliers and the number
+of field factors required to obtain a specified row. The possible
+pairs of integers form an effective semilinear set. One can keep
+separate counts and total degrees for each individual field row.
+\end{cor}
+\begin{proof}
+A trace multiplier for $\prod E_j$ gives the coordinatewise conjunction
+of the rows for $E_j$, by \cite[Theorem 1.1]{Degrees}. For each row
+choose any nonempty subset of its progressions to be used, or no
+progression for an unused row. One progression $a+b\N$ used at least
+once contributes exactly
+\[
+                        (a,1)+\N(a,1)+\N(b,0)
+\]
+to dimension and count. Add contributions, require at least one field
+and take the finite union for which the conjunction has the requested
+value. The same formula works in separate coordinates per row.
+\end{proof}
+
+\paragraph{Two questions with identical individual degree sets.}
+Over $\Q$ ask whether $\Q(\sqrt2)$, respectively $\Q(\sqrt3)$, embeds.
+These are tensor comparisons by comparing the two quadratic
+multiplication tables separately with the split algebra $\Q^2$.
+Both questions individually succeed at the even degrees. Jointly one
+gets
+\[
+\begin{array}{c|c|c}
+\text{row}&\text{degrees}&\text{primitive degrees}\\ \hline
+00&\Z_{>0}&\Z_{>0}\\
+10,\ 01&2\Z_{>0}&\{2\}\\
+11&4\Z_{>0}&\varnothing
+\end{array}
+\]
+Indeed one can prescribe the intersection with the biquadratic
+compositum by choosing a disjoint extension over the desired subfield.
+The primitive column is unchanged for full symmetric fields.
+Replacing the second question by another copy of the first keeps all
+individual degree sets, removes both mixed rows, and changes the last
+line in both columns. The distinction is visible with a single
+quadratic field and would be lost by an observer receiving only the
+minimum degree of each comparison.
+
+\section{The connected inverse problem for ordinary tensors}
+Let $k$ be a fixed number field. For a pair of geometrically isomorphic
+tensors $X,Y$ put
+\[
+ M(X,Y)=\{0\}\cup\{[E:k] : X_E\simeq Y_E,\ [E:k]<\infty\}.
+\]
+Here the choices of bases at the three sites are independent. There
+are no distinguished vectors, arrows or idempotents in the question.
+
+\begin{cor}[Range of a connected tensor comparison]\label{connected}
+A nonzero additive monoid $M=\langle n_1,\ldots,n_s\rangle\subset\N$,
+with $n_i>0$ and $g=\gcd_i n_i$, occurs as $M(X,Y)$ for a pair with
+connected geometric stabilizer exactly under the following finite test.
+
+At finitely many finite places $v$ one can prescribe local Galois
+sets $X_{iv}$ of cardinalities $n_i$ so that \emph{each} missing positive
+multiple $d$ of $g$ fails the following requirement. There must be
+integers $r_i$ with $\sum n_i r_i=d$ and, for each $v$, a local Galois
+set $Y_v$ of size $d$ with equivariant integer matrices
+\[
+ A_{iv}\colon\Z[X_{iv}]\longrightarrow\Z[Y_v],\qquad
+ \mathbf1^t A_{iv}=r_i\mathbf1^t,\qquad
+ \sum_i A_{iv}\mathbf1=\mathbf1 .
+\]
+The same $r_i$ must work at all places for this $d$.
+One pair of multiplication tensors as in Theorem~\ref{realize} suffices.
+The same positive degrees are obtained by requiring a primitive field,
+a full symmetric field, or a finite \'etale trace multiplier of the
+specified dimension.
+\end{cor}
+\begin{proof}
+Apply \cite[Theorem 1.1 and Corollary 1.2]{Connected} to the comparison
+torsor. Conversely take the connected group $H$ and torsor $P$ produced
+there from the failed tests. Theorem~\ref{realize} gives the required
+pair $(X,X_P)$ with precisely the same splitting fields and connected
+geometric stabilizers. The additional assertions follow by symmetric
+replacement \cite[Theorem 5.1]{Orbits}, trace comparison
+\cite[Theorem 1.1]{Degrees} and additivity. Indeed a product of fields
+works exactly when each field works, and one field is allowed.
+\end{proof}
+
+For example $6,10$ force $8$ even on the original tensors, and at
+index $p$ the least monoid containing $p\ell$ for distinct primes
+$p,\ell$ is $\langle p\ell,p^\ell\rangle$
+\cite[Theorem 1.3]{Connected}. This last monoid has a missing positive
+multiple of its gcd. Thus the change from square-zero to cube-zero
+radical permits strictly more degree sets within the connected case.
+If geometric equivalence is dropped, the single additional possibility
+is an empty list of successful degrees. For example the tables of
+$\operatorname{Mat}_2(k)$ and $k[t]/(t^4)$ have the same dimensions
+and remain nonisomorphic as algebras geometrically. Their geometric
+automorphism groups are connected, by inner automorphisms in the first
+case and substitutions $t\mapsto at+bt^2+ct^3$ with $a\ne0$ in the second.
+Lemma~\ref{three} transfers both assertions to tensors.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, \S\S1--5.
+\bibitem{GP} N. L. Gordeev and V. L. Popov,
+\href{https://doi.org/10.4007/annals.2003.158.1041}{Automorphism groups
+of finite dimensional simple algebras}, \emph{Ann. of Math.}
+\textbf{158} (2003), 1041--1065.
+\bibitem{Milne} J. S. Milne,
+\href{https://www.jmilne.org/math/articles/AUTO.pdf}{Algebraic groups as
+automorphism groups of algebras}, 23 January 2023, Theorem 1.
+\bibitem{GQ} J. A. Grochow and Y. Qiao,
+\href{https://arxiv.org/abs/1907.00309}{Isomorphism problems for tensors,
+groups, and cubic forms: completeness and reductions}.
+\bibitem{GQ4} J. A. Grochow and Y. Qiao,
+\href{https://arxiv.org/abs/2306.16317}{On the complexity of isomorphism
+problems for tensors, groups, and polynomials IV: linear-length reductions
+and their applications}.
+\bibitem{Spectra} \href{https://github.com/Jason1649/Math/blob/0e0b5025b6158edd7c37a6af2540c15f4aac7851/research/tensor-galois/tensor-forms/Tensor-Spectra.tex}{Which degrees can occur?}, \S3.
+\bibitem{Genus} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, \S2.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Extension degrees for tensor isomorphism}, \S\S1--4.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S\S2--5.
+\end{thebibliography}
+\end{document}

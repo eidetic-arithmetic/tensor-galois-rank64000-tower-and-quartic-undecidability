@@ -1,0 +1,7 @@
+Two tensors of format 29^3 with 60 nonzero entries each.
+Verified the unit and associativity, the identity mod 2 and no marked ratio mod 4.
+e = 2 site size 29 independent tangent dimensions [88, 87, 87, 87]
+e = 3 site size 32 independent tangent dimensions [96, 97, 96, 96]
+e = 4 site size 35 independent tangent dimensions [106, 105, 105, 105]
+e = 5 site size 38 independent tangent dimensions [114, 114, 115, 114]
+All 32 common and independent tangent-space tests passed.

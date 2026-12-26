@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={One multiplication}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small One multiplication}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\title{One multiplication for an affine group\\[4pt]\large Tensors with independent sites, forms over rings and connected descent}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We encode a flat closed subgroup of a general linear group over a field or Dedekind domain by a finite free associative unital algebra. Its commutator ideal has cube zero, its quotient is a product of copies of the base ring and its center is the base ring. The stabilizer of the multiplication tensor under three independent basis changes is an explicit split extension of the given group times a split torus by three copies of a group of units of the form $1+J$. This holds as group schemes. Over fields the construction preserves all forms and their behavior under every extension. Over Dedekind domains we compute the additional ideal classes, including the three conditions for actual free arrays. We deduce the inverse theorem for degrees with connected stabilizer in a single tensor. Over number fields every connected affine torsor has the same splitting fields as a torsor under a torus.
+\end{abstract}
+
+\section{The realization problem}\label{intro}
+An associative unital algebra $A$ of finite free rank $N$ has a multiplication tensor $\mu_A\in A^*\otimes A^*\otimes A$. We use the action of $\GL(A)^3$. A comparison from $A$ to $B$ consists of three invertible linear maps with
+\begin{equation}\label{isotopy}
+                         P(x)Q(y)=R(xy).
+\end{equation}
+It is called an isotopy. With one common change of coordinates the stabilizer is $\Aut(A)$. For independent changes it is larger even for a field algebra. To transfer group-theoretic constructions one must control the additional transformations, including their components and their actions on twists.
+
+Let $D$ be a field or a Dedekind domain. Use fppf cohomology, so $H^1$ means the pointed set of isomorphism classes of torsors for the faithfully flat topology of finite presentation. This includes nonsmooth groups in positive characteristic. Write $H\subseteq\GL_{n,D}$ for any flat closed subgroup, $n\ge1$. Put
+\[
+              m=2n,\quad t=2m+5,\quad h=4+m+\frac{m(m+1)}2,\quad b=h+2t .
+\]
+\begin{thm}[The group on three sites]\label{main}
+There is a finite free, central, associative unital $D$-algebra $A$, with an embedding $H\to\Aut(A)$, satisfying the following assertions after arbitrary base change.
+\begin{enumerate}
+\item The linear span $J=[A,A]$ of commutators is an ideal, $J^3=0$, $A/J=D^t$ and $A$ is graded in degrees zero through two with $J$ the positive part. On every field fiber $J$ is the Jacobson radical.
+\item There are split decompositions of group schemes
+\begin{align}
+       \Aut(A)&\simeq(1+J)\rtimes(H\times\Gm^{h}),\label{aut}\\
+       \Stab(\mu_A)&\simeq(1+J)^3\rtimes(H\times\Gm^{b}).\label{stab}
+\end{align}
+On every geometric fiber the component groups are those of $H$.
+\item For any commutative $D$-algebra $S$ there is a natural bijection
+\begin{equation}\label{coh}
+          H^1(S,\Stab(\mu_A))\ \simeq\ H^1(S,H)\times\Pic(S)^b .
+\end{equation}
+The same holds for $\Aut(A)$ with exponent $h$. For a field or semilocal ring $S$ the tensor forms in \eqref{coh} all have free sites. If $S$ is Dedekind, the forms on three free sites, up to independent changes, are parametrized by
+\[
+                           H^1(S,H)\times\Pic(S)^{b-3}.
+\]
+For algebra forms on a free module the exponent is $h-1$.
+\end{enumerate}
+\end{thm}
+
+A form in the tensor assertion means descent of the three modules and tensor, locally isomorphic for the indicated topology. With free modules one obtains a literal array. The tensor is concise over fields since multiplication has a unit. The result applies, for example, over $\Z$ to nonsmooth special fibers, and over a field to an arbitrary affine algebraic group after choosing a faithful representation. The construction is finite given defining equations, with the explicit size in \S\ref{algebra}.
+
+\paragraph{Earlier realizations.}
+Gordeev and Popov \cite{GP} realize linear algebraic groups by automorphisms of simple algebras. Gray \cite[the inverse theorem at order three]{II} realizes finite \'etale groups with a designated coset reading by a single multiplication under a common basis change. The seven-vertex construction \cite[Theorem 1.1]{Comparisons} already gives a realization with recovery of individual witnesses over fields of characteristic zero, including the connected inverse conclusion. The present construction works over rings in all characteristics, explicitly identifies the extra group without any higher general linear factors, and tracks all determinant lines. A general route to an invariant subspace uses translation of functions vanishing on a closed subgroup, as in Chevalley's theorem \cite{Milne}. Here we use a bounded polynomial submodule, a two-step path algebra with specified products, and independent changes on all sites. The descriptions of the entire extra group and the free-site conditions are essential to our application.
+
+\section{Two linear constructions}\label{linear}
+\subsection{Marking the group without choosing its elements}
+Write $W$ for the free module on $z$ and $n^2$ symbols $x_{ij}$ viewed as coordinate functions on a matrix $X$. Mark the following $m=2n$ linear submodules $W_j\subset W$ in a specified order:
+\begin{itemize}
+\item the line on $z$ and each of the $n$ row spaces,
+\item the graphs of the canonical identifications from the first row space to rows $2$ through $n$, each inside the sum of the two row spaces.
+\end{itemize}
+Every invertible map preserving these marked submodules over any $D$-algebra is uniquely an overall scalar times
+\[
+                            z\longmapsto z,\qquad X\longmapsto Xg
+\]
+for $g\in\GL_n$ by comparison of the rows and graphs.
+
+Choose $d\ge1$ at least the degrees of finitely many defining equations of $H$ in $\GL_n$, clearing powers of the determinant. Write $S_i=\Sym^i W$. Use one last mark
+\[
+         U=\ker(S_d\longrightarrow D[H]), \qquad
+           f(z,X)\longmapsto f(1,X)|_H.
+\]
+The image is finite as a module and torsion free by flatness, hence projective \cite{Dedekind}. Thus $U$ is a summand. Its base changes always refer to this summand.
+
+\begin{lem}\label{mark}
+The subgroup preserving the $W_j$ and preserving $U$ in degree $d$ is precisely $H\times\Gm$ as a group scheme.
+\end{lem}
+\begin{proof}
+It suffices to test the right translation by $g$. Translation by the universal point of $H$ preserves $U\otimes D[H]$ by the group law, since the defining kernel commutes with this flat base change. Inverse translation gives equality, which specializes to every point over every algebra. Conversely apply translation to the marked homogenizations of the defining polynomials and evaluate at $z=1,X=I_n$. Preservation of $U$ forces the original equations at $g$. This reasoning does not require a nonflat base change to preserve a larger vanishing ideal.
+\end{proof}
+
+\subsection{One multiplication ties the two representations}
+\begin{lem}\label{tie}
+Over every $D$-algebra, if a pair of invertible maps $f$ on $W$ and $g$ on $S_d$ preserves the kernel of the multiplication $W\otimes S_d\to S_{d+1}$, then $g=c\Sym^d(f)$ for a unique unit $c$.
+\end{lem}
+\begin{proof}
+Cancel the natural action of $f$. With $f=1$, whenever $X_i u=X_j v$ for two variables and two degree-$d$ monomials, we have $X_i g(u)=X_j g(v)$. In the Laurent polynomial ring the ratios $g(u)/u$ and $g(v)/v$ therefore agree. The graph of monomials obtained by exchanging one variable at a time is connected. The common ratio times \emph{every} degree-$d$ monomial is polynomial, so its Laurent support has no negative exponents, by testing powers of two different variables. It has degree zero and hence is constant. It is a unit by invertibility. The argument works over rings with nilpotents, using independence of Laurent monomials.
+\end{proof}
+
+\section{The algebra and its full stabilizer}\label{algebra}
+Use a directed graph. A module from vertex $v$ to vertex $w$ lies in $e_v A e_w$, so products concatenate from left to right. Degree zero consists of the orthogonal idempotents at the $t$ vertices
+\[
+                 a,\ a',\ o,\ c,\ c_1,\ldots,c_m,\ d_1,\ldots,d_m,\ e.
+\]
+Their sum is the unit. The complete list of degree-one arrow modules is
+\[
+\begin{array}{c|cccccc}
+ \text{arrow}&a\to o&a'\to o&o\to c&o\to c_j&d_i\to c_j\ (i\le j)&a\to e\\ \hline
+ \text{module}&W&D&S_d&D&D&L
+\end{array}
+\]
+with one invertible module $L$ to be chosen. The only nonzero degree-two modules are the targets of the following surjective products:
+\begin{equation}\label{paths}
+\begin{array}{rcll}
+ W\otimes S_d &\longrightarrow& S_{d+1}& (a,c),\ \text{polynomial multiplication},\\
+ D\otimes S_d &\longrightarrow& S_d/U& (a',c),\ \text{quotient},\\
+ W\otimes D   &\longrightarrow& W/W_j& (a,c_j),\ \text{quotient}.
+\end{array}
+\end{equation}
+The paths from $a'$ to $c_j$ have zero product. All products with three positive degrees are zero, so associativity holds. Put $L$ equal to the inverse determinant line of the sum of all the other modules. The resulting module is free by the Steinitz classification \cite{Dedekind}. In particular, with $w=n^2+1$, $s_i=\binom{w+i-1}{i}$ and $u=\rk U$, the site dimension is
+\[
+ N=t+\left(w+1+s_d+m+\tfrac{m(m+1)}2+1\right)
+             +s_{d+1}+s_d-u+\sum_j(w-\rk W_j).
+\]
+
+We verify the claims over an arbitrary commutative base algebra. Every positive-degree term $x\in e_v A e_w$ has $v\ne w$, so $x=[e_v,x]$. The quotient by positive degrees is commutative. This proves the intrinsic description of $J$, and \eqref{paths} shows that $J^2$ is the degree-two part. Commuting with all the $e_v$ forces a central element to be diagonal, and each degree-one module is faithful. Connectedness of the underlying graph forces a common scalar.
+
+\subsection{Automorphisms}
+On $A/J$ an automorphism locally permutes the idempotents, as follows by decomposing along the idempotent entries of its matrix on this product algebra. The ranks in $J/J^2$ identify every vertex. Only $o$ has both incoming and outgoing arrows. The two sources into $o$ and the unique large arrow out of $o$ are distinguished by ranks, since $w,s_d\ge2$. The vertices $c_j$ have distinct numbers of incoming arrows from the remaining sources, and the $d_i$ have distinct numbers of outgoing arrows. The remaining sink $e$ is unique. Thus there is no permutation anywhere.
+
+If the new idempotents are $f_v$, the element $r=\sum_v f_v e_v$ belongs to $1+J$ and satisfies $f_v r=r e_v$. It is the unique such conjugating element in $1+J$, since the centralizer of all original idempotents is diagonal. Thus, after a unique inner adjustment by $1+J$, an automorphism fixes every vertex. There is no degree-two path parallel to an arrow. Consequently such a vertex-fixing automorphism preserves every arrow module and is determined there by surjectivity in \eqref{paths}.
+
+By Lemma \ref{tie}, the two large arrows transform by $f$ and $c'\Sym^d f$ for an independent scalar $c'$. The remaining products impose exactly the marks $U,W_j$, so Lemma \ref{mark} applies. Every line arrow transforms by an arbitrary unit. There are $2+m+m(m+1)/2$ line arrows. Including $c'$ and the scalar of $f$ gives $h$. These parameters act faithfully and independently \emph{on the arrows}. We do not quotient by inner diagonal scalings. This proves \eqref{aut}.
+
+\subsection{Independent sites}
+Write $u=P(1),v=Q(1)$ in \eqref{isotopy}. Since right multiplication by $v$ and left multiplication by $u$ are bijections, $u,v$ are units. For example $xv=1$ implies $(vx-1)v=0$, hence $vx=1$. Now
+\[
+  P(x)=u\phi(x),\qquad Q(y)=\phi(y)v,\qquad R(z)=u\phi(z)v
+\]
+for the unital algebra isomorphism $\phi(z)=u^{-1}R(z)v^{-1}$. Multiplicativity follows by cancellation. For a stabilizer, use $u$ and $v^{-1}$ as the two group coordinates. This gives $(A^\times)^2\rtimes\Aut(A)$. Each copy of $A^\times$ splits as $(1+J)\rtimes\Gm^t$ by the diagonal. The two diagonal groups commute with the vertex-fixing automorphisms.
+
+Projection to the two diagonal groups and to the vertex-fixing automorphism after inner adjustment is a homomorphism, since inner adjustment by $1+J$ is trivial on the diagonal quotient. Its kernel is isomorphic to $(1+J)^3$ via
+\[
+    (r,s,t')\longmapsto
+       \left(x\mapsto rxs^{-1},\ y\mapsto sy(t')^{-1},\
+                              z\mapsto rz(t')^{-1}\right).
+\]
+Indeed the middle unit implements the unique inner adjustment in $\phi$, and the other two units are then determined. This proves \eqref{stab} with its section. All formulas are functorial, hence they prove the group scheme assertions, including in small residue characteristics. The added factors are geometrically connected, giving the assertion on components.
+
+\section{Descent, including the integral correction}\label{cohom}
+For either split projection its kernel has a stable central filtration from $1+J^2\subset 1+J$. The two successive groups are vector groups for $J^2,J/J^2$, with linear actions of the displayed section. For \eqref{stab} one sees this in the three-unit coordinates. The two diagonal groups conjugate the outside units, and a vertex-fixing automorphism acts on all three. Any twist by a torsor of the quotient therefore has a filtration with vector bundle quotients. Over an affine scheme every vector bundle has zero first fppf cohomology. Indeed a torsor cocycle trivialized by a faithfully flat affine cover is a coboundary by exactness of its module descent complex \cite[\S59.16]{Descent}. Successive pointed exactness gives trivial $H^1$ for the twisted kernel. The section lifts every quotient torsor, and comparison with that lift shows uniqueness up to isomorphism. This proves \eqref{coh}.
+
+By faithfully flat descent, a form of the multiplication tensor consists of the three descended modules and the product map. A class lies on free sites precisely when the three descended modules are free, since their bases then supply an array. This always holds over semilocal rings for finite projectives of constant rank. Now suppose $S$ is Dedekind. Use the section of the projection to descend. Write $B$ for the determinant class of the rank-$N$ algebra module descended by the $H\times\Gm^h$ component. Write $\lambda_i,\rho_i\in\Pic(S)$ for the two sets of $t$ line classes, using the right multiplier $v$ itself as second diagonal parameter. With multiplicative notation put
+\[
+             L_0=\prod_i \lambda_i^{\rk e_i A},\qquad
+             R_0=\prod_i \rho_i^{\rk A e_i}.
+\]
+The three modules of the bilinear map have determinant classes
+\[
+                       B L_0,\qquad B R_0,\qquad B L_0 R_0.
+\]
+Thus they are free exactly when $B=L_0=R_0=1$. These are three independent eliminations, with no division in the class group. A sink gives an exponent one in $L_0$, a source gives one in $R_0$. The extra line arrow $a\to e$ occurs just once, in no product of arrows, so its scaling contributes an exponent one in $B$. These coordinates can be recovered uniquely after all the others are specified. In the single algebra problem only $B$ occurs. This completes the proof of Theorem \ref{main}.
+
+\begin{cor}[Comparison over every extension]\label{comparison}
+Over a field $k$, take the same tensor for all torsors under $H$. Its forms up to independent site changes are in natural bijection with $H^1(k,H)$. For any two torsors the corresponding forms become equivalent over an extension precisely when the torsors become isomorphic there. They can all be represented by multiplication tensors of algebras as above. A twist has geometric stabilizer with the same geometric components.
+\end{cor}
+\begin{proof}
+All claims follow by base change of \eqref{coh} and the common section through $\Aut(A)$. Over a geometric point every torsor is trivial.
+\end{proof}
+
+\section{Connected groups over number fields}\label{torus}
+For a variety $Z$ over a number field $k$, consider the predicate $Z(E)\ne\varnothing$ on all finite extensions $E/k$. The following reduction preserves this predicate for each individual field.
+
+\begin{thm}[A torus suffices]\label{suffices}
+If $Z$ is a torsor under a connected affine group over $k$, there is a torsor $Z_0$ under a $k$-torus with the same predicate on all finite extensions.
+\end{thm}
+\begin{proof}
+By \cite[Proposition 2.3]{Orbits} the predicate is the vanishing of a class $\delta\in H^2(k,T)$ for a torus $T$, together with the absence of real extensions of specified real places. For each specified real place $v$, choose a quadratic field $F/k$ split at $v$. Such a field exists by approximation, imposing an irreducible polynomial at a finite place. Use the quaternion class over $F$ ramified precisely at the two real places above $v$, by Brauer reciprocity. Its class in $H^2(k,\mathrm{Res}_{F/k}\Gm)$ vanishes over $E$ exactly when there are no real places of $E$ above $v$. Indeed the two real factors persist over a real completion and all other local invariants vanish. Combine these classes with $\delta$ by products, so it suffices to handle a single second cohomology class of a torus.
+
+Choose a finite Galois extension $L/k$ splitting $T$ and killing $\delta$. To do this, after splitting $T$ take splitting fields of the finitely many resulting Brauer classes and pass to a normal closure. For $r=\dim T$, choose coordinates on $T_L$ and embed
+\[
+             T\longrightarrow P=(\mathrm{Res}_{L/k}\Gm)^r
+\]
+by adjunction. After base change the identity factor alone gives an isomorphism to the coordinate torus, proving it is a closed embedding and the quotient is a torus. By Shapiro, the image of $\delta$ in $H^2(k,P)$ is zero. Lift $\delta$ to $\eta\in H^1(k,P/T)$. Over every extension in question $H^1(E,P)=1$, so the boundary is injective there. Hence $\eta_E$ is neutral precisely when $\delta_E=0$.
+\end{proof}
+
+\begin{cor}[The connected inverse problem on one tensor]\label{inverse}
+Fix a number field. The following ranges of degree monoids, with zero adjoined, coincide:
+\begin{enumerate}
+\item torsors under connected affine algebraic groups,
+\item torsors under tori,
+\item geometrically equivalent pairs of concise three-site tensors with connected geometric stabilizer,
+\item such pairs of multiplication tensors of central associative unital algebras with split semisimple quotient and radical of cube zero.
+\end{enumerate}
+They are exactly the passing monoids of the finite integral correspondence test in \cite[Theorem 1.1 and Corollary 1.2]{Connected}. This decides membership of a given nonzero additive monoid over the fixed field.
+\end{cor}
+\begin{proof}
+Apply Theorem \ref{suffices} and Corollary \ref{comparison} to the torsor and the neutral class. The twisted vertex idempotents and the grading descend because the chosen action fixes the vertices and preserves the grading. In the other direction the isomorphism scheme of a geometric comparison is a torsor for the stabilizer. All implications preserve each finite-extension predicate.
+\end{proof}
+
+In particular, for distinct primes $p,\ell$, the smallest possible monoid with gcd $p$ and containing $p\ell$ is generated by $p\ell$ and $p^\ell$ even with the requirements in item 4. Every successful field degree in these problems is a successful dimension for a finite \'etale trace multiplier, and conversely \cite[Corollary 5.2]{Orbits}.
+
+\section{Symmetric and alternating tensors}\label{symmetry}
+The range in Corollary \ref{inverse} is unchanged if we require a symmetric or an alternating trilinear form with scalar centroid. The rank construction of \cite[\S6]{Spectra} preserves the comparisons. Here we verify the group assertion needed to preserve connectedness and all forms. Work over a field of characteristic zero in this section.
+
+Take a nonzero trilinear form $T$ on $U_1,U_2,U_3$, with all dimensions at least two. Write $G_T$ for its stabilizer with independent sites. Put
+\[
+ r=\sum_i\dim U_i,\qquad m_i=2^{i-1}(r+1),\quad
+ P_i=k^{m_i},\quad Q_i=(U_i\otimes P_i)^*,\quad H_i=P_i\oplus Q_i .
+\]
+On $V=\bigoplus_i(U_i\oplus H_i)$ take $\Phi$ given by $T$ on the three $U_i$ and the evaluations $q_i(x_i\otimes p_i)$ on $U_i,P_i,Q_i$, with the chosen symmetry or alternating signs. Other types are zero. Its centroid is scalar and it is concise by the theorem on recovering the three spaces in \cite{Spectra}.
+
+\begin{prop}[All forms survive the symmetry construction]\label{sym}
+For congruence the stabilizer of $\Phi$ is a split extension of $G_T\times\prod_i\GL(P_i)$ by a unipotent group. For independent sites two split scalar factors are added to this quotient. Both give the same geometric component group and the same functor of $H^1$ on fields as $G_T$.
+\end{prop}
+\begin{proof}
+Recall how to recover the filtration. The space $H=\bigoplus_i H_i$ consists exactly of the vectors whose contraction has rank at most $2r$. Indeed on $H\times H$ contraction with an element with projected components $x_i$ has rank $2\sum_{x_i\ne0}m_i$. The binary weights distinguish each $U_i$ in $V/H$. Write $B_x$ for this restriction. The common kernels of $B_x$ for $x$ in the other two sites give $H_i$ inside $H$. An element of $U_j$ can lift only into $U_j+H_j$ under an automorphism, since its evaluation against $U_i,H_i$ vanishes for $i\ne j$, forcing the corresponding $H_i$ component to vanish. Thus on three distinct projected sites the original form $T$ is recovered exactly.
+
+Within $H_i$ the span of $\ker(B_x|_{H_i})$ over $0\ne x\in U_i$ is exactly $Q_i$. Each kernel is the annihilator in $Q_i$ of $x\otimes P_i$, and two independent $x$ suffice. We therefore have invariant subquotients $U_i,P_i,Q_i$ in this order from top to bottom. The induced maps on $U_i$ belong jointly to $G_T$. The map on $Q_i$ is forced to be the inverse dual of that on $U_i\otimes P_i$. The block diagonal choices give a section. The remaining kernel acts as the identity on every successive quotient, hence is unipotent. In characteristic zero a unipotent group is connected and every form of it is split. These calculations on geometric points give the group assertions by smoothness in characteristic zero.
+
+For independent maps, permutation of the inputs and the scalar centroid make the last two maps scalar multiples of the first \cite{Spectra}. The first is then a similitude of $\Phi$. Its multiplier is arbitrary, with a multiplicative section scaling $U_1$ by that multiplier and scaling each $Q_i$ by the multiplier times the inverse dual tensor change. Equivalently the projected changes of $U_i$ have the same multiplier on $T$, which is removed from $U_1$ alone. This gives the first additional scalar factor. One of the last two scalar ratios is free and the other is determined by their product, giving the second. The normalization on $U_1$ is central in the product of general linear groups, so these factors split as a direct product on the quotient. The unipotent kernels and all their twists have trivial $H^1$, and Hilbert 90 handles the added factors. This proves the proposition.
+\end{proof}
+
+\paragraph{Local and Lie algebras.}
+For a symmetric $\Phi$ take the commutative local Gorenstein algebra with graded pieces $k,V,V^*,kz$ and products $xy=\Phi(x,y,-)$, $x\lambda=\lambda(x)z$. By conciseness its radical filtration is the displayed grading filtration, so the induced maps are precisely a similitude $f$ on $V$, its inverse dual times the multiplier on $V^*$, and that multiplier on $kz$. These block diagonal maps split the projection, with unipotent kernel. For alternating $\Phi$ take the two-step Lie algebra $V\oplus V^*$ with bracket $\Phi(x,y,-)$. The center and derived algebra both equal $V^*$. An induced pair $f,g$ satisfies $\Phi(fx,fy,-)=g\Phi(x,y,-)$, so $(f,f,(g^*)^{-1})$ preserves the three-site form. The centroid calculation gives precisely a similitude $f$ and the forced $g$, and again there is a block diagonal section with unipotent kernel. In both cases the extra multiplier is split as in Proposition \ref{sym}. These constructions therefore preserve the entire field functor of forms and geometric components too.
+
+\section{An integral example with an infinitesimal test}\label{example}
+Take $H=\mu_e\subset\Gm$ over $\Z$ with $e\ge2$. Then $W$ has two variables $z,x$, with their two lines marked, $d=e$ and $U$ the line on $x^e-z^e$. In the monomial basis all products in \eqref{paths} are either zero or basis vectors if we identify $x^e$ with $z^e$ in the second quotient. The ranks are
+\[
+              t=9,\quad h=9,\quad b=27,\quad N=3e+23 .
+\]
+The algebra with the last mark replaced by the line on $x^e-a z^e$ for $a\in S^\times$ becomes isomorphic to the first one after adjoining an $e$th root of $a$. In the direction from the new algebra to the original, $x\mapsto r x$ with $r^e=a$ gives the arrow map. Conversely the argument of \S\ref{algebra} applied between the two algebras forces this equation on the ratio of the two marked scalars, even for an isotopy. It follows that the two integer tensors at $e=2$, $a=-1$ agree modulo two and disagree modulo four.
+
+At $e=2$ each tensor has format $29^3$. The stabilizer dimension over a field is $3(29-9)+27=87$. Its tangent dimension at the identity is $88$ in characteristic two and $87$ in every other characteristic. This difference tests the scheme-level claim, since $\mu_2$ has only the identity geometric point in characteristic two. The companion calculation builds the multiplication tables, tests associativity, checks explicit maps and computes the tangent dimensions independently by linearization of the product equations.
+
+\begin{thebibliography}{9}
+\bibitem{II} J. Gray, \TG{II}, \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/Tensor-Galois-II.tex\#L621}{inverse theorem, proof and earlier references}.
+\bibitem{GP} N. L. Gordeev and V. L. Popov, \href{https://annals.math.princeton.edu/2003/158-3/p08}{Automorphism groups of finite dimensional simple algebras}, \emph{Ann. of Math.} \textbf{158} (2003), 1041--1065.
+\bibitem{Milne} J. S. Milne, \emph{Algebraic Groups}, Cambridge University Press, 2017, on representations and stabilizers of subspaces.
+\bibitem{Dedekind} I. Reiner, \emph{Maximal Orders}, Academic Press, 1975, \S4, lattices over Dedekind domains.
+\bibitem{Descent} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/03O6}{Descent} and \href{https://stacks.math.columbia.edu/tag/023R}{fpqc descent of quasi-coherent sheaves}. See also J. S. Milne, \emph{\'Etale Cohomology}, Princeton University Press, 1980, Chapter III.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, Proposition 2.3 and \S5.
+\bibitem{Spectra} \href{https://github.com/Jason1649/Math/blob/0e0b5025b6158edd7c37a6af2540c15f4aac7851/research/tensor-galois/tensor-forms/Tensor-Spectra.tex}{Which degrees can occur?}, \S6.
+\bibitem{Comparisons} \href{https://github.com/Jason1649/Math/blob/a46ea4bc6fb765b2c5df43bcd8905de844494343/research/tensor-galois/tensor-forms/Tensor-Comparisons.tex}{The arithmetic of comparisons}, Theorem 1.1 and Corollary 5.1.
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, Theorem 1.1, Corollary 1.2 and Theorem 1.3.
+\end{thebibliography}
+\end{document}

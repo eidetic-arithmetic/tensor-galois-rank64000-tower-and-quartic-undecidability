@@ -1,0 +1,11 @@
+Graph vs letter HNF: 1500 agreements, 1215 feasible, 285 infeasible.
+S6 subgroups: 1455 {'odd': 711, 'pairs': 215, 'primitive': 14, 'products': 465, 'triples': 50}
+All 1441 nonprimitive cases verified entrywise. Primitive obstruction: 6 conjugate subgroups of order 60, 3 target types.
+Wreath (2, 3) eligible orbit sizes: [6, 8, 12, 24]
+Wreath (2, 5) eligible orbit sizes: [10, 20, 32, 40, 80, 160]
+Wreath (3, 2) eligible orbit sizes: [6, 9, 18]
+Wreath (5, 2) eligible orbit sizes: [10, 25, 50]
+Wreath (7, 2) eligible orbit sizes: [14, 49, 98]
+Verified seven wreath selection matrices.
+Joint local system for (6,8) rejects every missing positive multiple of 2.
+Degree 2 passes at the two places separately and fails together.

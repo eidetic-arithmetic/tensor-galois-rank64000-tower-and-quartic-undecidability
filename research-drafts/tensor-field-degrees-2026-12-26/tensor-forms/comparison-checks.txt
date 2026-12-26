@@ -1,0 +1,7 @@
+Zero-dimensional input: dimension 20, radical dimensions 13/5/0, centroid 1; 400 products and 8000 associative triples checked.
+Nonassociative input: dimension 30, radical dimensions 23/11/0, centroid 1; 900 products and 27000 associative triples checked.
+Composition with free choices: 2700 tensor identities; all parameters recovered.
+Adversarial inputs rejected: altered tensor slot, altered path quotient, nonunit, and zero scale.
+Quadratic obstruction: no rational root of 2 b^2 - 1; 900 tensor identities verified over Q(sqrt(2)).
+Quaternion obstruction: positive rational norm versus zero divisors; 1600 identities over Q(i).
+All comparison construction regressions passed.

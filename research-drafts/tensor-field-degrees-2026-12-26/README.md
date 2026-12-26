@@ -17,3 +17,14 @@ The complete pinned tensor-forms folder and price-arithmetic companion are suppl
 ## Provenance and integrity
 
 [Source blob manifest](SOURCE-BLOBS.tsv) · [SHA-256 checksums](SHA256SUMS). All original bytes were fetched from the pinned source and their Git blob identities reproduced in this public repository. Run `sha256sum -c SHA256SUMS` from this directory to check content integrity. The original sources retain their original citation links, authorship and dates.
+
+## Late 26 December continuation — connected torsors and associative realizations
+
+Research-draft snapshot: `dc6d1b5a8f70685a4172b49d2be3c2c0de0ecd39`.
+
+- [Connected stabilizers and the arithmetic of degrees](tensor-forms/Tensor-Connected.pdf): exact finite tests via integral correspondences at local places for which extension-degree monoids can occur for connected affine group torsors over number fields. Success in degrees six and ten gives success in degree eight; the manuscript also treats prime-power index conditions. Read with the next two realizations, which supersede the earlier open connected-stabilizer inverse problem in this collection.
+- [The arithmetic of comparisons](tensor-forms/Tensor-Comparisons.pdf): realization of arbitrary affine algebraic-group torsors in characteristic zero by concise three-site associative multiplication tensors with scalar center and radical of cube zero. The stated comparison maps preserve identities, composition, field extension and geometric component groups; they induce a bijection on forms. Further results concern square-zero radicals and simultaneous comparisons over a single field.
+- [Integral realization and descent](tensor-forms/Tensor-Realization.pdf): one finite-free associative multiplication tensor realizing a flat closed subgroup of a general linear group over a field or Dedekind domain; split group-scheme stabilizer description and ideal-class conditions for free arrays. The connected-stabilizer degree inverse theorem is obtained over number fields; the torus replacement statement concerns splitting fields of connected affine torsors.
+- [Simultaneous degree bounds](tensor-forms/Tensor-Bounds.pdf): finite bounds on divisibility-minimal degrees for the stated elementary abelian translation extension and coprime complementary group, including nonabelian complements; sharp abelian cases and minimal witness-field enumeration. This extends the preceding filter counts, not arbitrary number-field comparison bounds.
+
+The original checkers, code, certificate arrays and source-produced transcripts are included in `tensor-forms/`. The earlier unchanged dependencies in this same folder remain available. Exact Git blob and SHA-256 manifests now include the continuation. No fresh proof audit, fresh checker replay, Lean replay or LaTeX rebuild is claimed. Published as research drafts for review; older open-problem descriptions should be read in historical sequence.

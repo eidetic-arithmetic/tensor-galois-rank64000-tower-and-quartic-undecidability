@@ -1,0 +1,8 @@
+Quintic witnesses inside joint extension (embedded fields, classes): {10: (20, 2), 20: (4, 2), 25: (25, 1), 50: (25, 1), 100: (1, 1)}
+Other degree-ten map verified on both 5^3 cubes.
+Subspace Möbius formula compared directly on 7957 lists.
+F2^3: 680 kernel lists, 14 failures, all pencils.
+F3^3: 27405 kernel lists, 26 failures, all pencils.
+F2^4: 7455 kernel lists, 175 failures, all pencils.
+F3^4: 11541660 kernel lists, 780 failures, all pencils.
+F5^3: 1472562 kernel lists, 62 failures, all pencils.
