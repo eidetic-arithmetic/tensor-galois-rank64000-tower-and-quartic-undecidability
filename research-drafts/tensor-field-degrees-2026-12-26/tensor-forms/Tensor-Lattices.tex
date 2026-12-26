@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Divisibility inside a field tensor}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Divisibility inside a field tensor}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Divisibility inside a field tensor\\[4pt]\large From subspace lattices to integer cut prices}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One finite field extension of the rationals can have a trace tensor whose full divisor lattice is any prescribed finite product of subspace lattices over finite fields. The tensor factors of a product correspond to independent subspaces. For a cyclic family we calculate every extension degree over which one divisor divides another, allowing arbitrary complementary tensors. The gcd measures a codimension and the remaining degrees measure projected multiplicities. Applying the formula to five-colored cut prices turns the integer points of every bounded integral system into a count of divisors satisfying five field comparisons. Without any coordinate flag the count is weighted by Gaussian binomial coefficients, and with flags it is exact.
+\end{abstract}
+
+\section{Why a field tensor has a divisor geometry}\label{basic}
+Work over a number field $k$. For a finite \'etale algebra $A$ write $D(A)$ for its three-site tensor $(x,y,z)\mapsto\Tr_{A/k}(xyz)$. A field tensor in this paper means $D(K)$ for a finite field extension $K/k$. Multiply tensors by grouping the corresponding sites. Use independent changes of basis, and write $X\mid Y$ if $Y\simeq XZ$ for some tensor $Z$. A divisor class means an isomorphism class. Since the targets here are concise, every factor is concise by the singleton rank formula.
+
+Let $L/k$ be finite Galois with group $G$. A finite $G$-set $\Omega$ gives the \'etale algebra of equivariant functions $\Omega\to L$. Write $T(\Omega)$ for its trace tensor. An orbit gives the fixed field of a point stabilizer. Products correspond to Cartesian products of sets. These assertions follow by passing to the diagonal basis over $L$.
+
+\begin{lem}[No hidden complementary tensor]\label{hidden}
+Every tensor factor of $T(\Omega)$ has the form $T(\Lambda)$ for a $G$-set $\Lambda$. Factorizations of $T(\Omega)$ up to independent tensor isomorphisms are exactly Cartesian factorizations of $\Omega$ up to isomorphism. The same assertion holds over an extension of $k$ with the restricted action.
+\end{lem}
+\begin{proof}
+Over an algebraic closure the target is a single three-site diagonal. The divisor theorem \cite[Theorem 1.1]{Divisors} forces the pair sizes of every factor to be one, so each is geometrically diagonal. By \cite[\S7]{Traces} each such form is a trace tensor and its algebra is intrinsic. Equivalently the transported algebra between two sites recovers that algebra \cite[\S12]{XI}. Product isomorphism is therefore precisely isomorphism of the Cartesian product of the finite Galois sets. Since the absolute Galois group over $L$ acts trivially on this nonempty product, it acts trivially on each factor. The same proof applies to a base change and the corresponding image group.
+\end{proof}
+
+Let $V$ be a finite abelian group with an action of a finite group $C$. Assume now
+\[
+               G=V\rtimes C,\qquad K=L^C.
+\]
+The embedding set of $K$ is $V$ with the affine action by translations and $C$. For a $C$-stable subgroup $U\le V$ put $K_U=L^{U\rtimes C}$. A summand means a direct summand as a group with $C$-action.
+
+\begin{thm}[All divisors inside the field]\label{summands}
+The map $U\mapsto D(K_U)$ gives an inclusion-reversing bijection from summands of $V$ to divisor classes of $D(K)$. It identifies containment of the corresponding subfields with tensor divisibility. A product $\prod_i D(K_{U_i})$ divides $D(K)$ exactly when
+\[
+               V\longrightarrow\bigoplus_i V/U_i
+\]
+is surjective with kernel a summand. Its divisor is then the one for $\bigcap_i U_i$.
+\end{thm}
+\begin{proof}
+Every factor of a transitive product is transitive. The image of zero in a factor is fixed by $C$, so its stabilizer contains $C$ and has the form $U\rtimes C$. The factor is $V/U$. Two such $G$-sets can be isomorphic only if their kernels on the translation subgroup agree, and these kernels are exactly the two subgroups $U$. Thus no two entries in the list coalesce.
+
+With these origins the map to a product of factors is the displayed quotient map. For two factors giving the whole tensor it is bijective precisely for complementary subgroups. Conversely every complement gives a Cartesian factorization, by the same map. For a subproduct to be a divisor, it must be transitive, hence the displayed map is onto. It then identifies the subproduct with the quotient by its kernel, giving the stated criterion. Finally $D(K_U)\mid D(K_W)$ requires $W\le U$ by restriction to translations. Conversely if $V=U\oplus U'$ and $W\le U$, then $V/W=(U/W)\oplus U'$ gives the desired factorization. The corresponding field inclusion has the very same condition by ordinary Galois theory.
+\end{proof}
+
+\begin{cor}[Lengths]\label{length}
+All factorizations of $D(K)$ into irreducible nonunit tensors have the same length. Up to the chosen order of factors they correspond to unordered internal decompositions of $V$ into indecomposable $C$-modules.
+\end{cor}
+\begin{proof}
+The product map for a full factorization is bijective. Pull the coordinate summands back along it to obtain the internal decomposition. Conversely the subgroups $U_i$ are the sums omitting the respective summands. The same argument on a quotient identifies irreducibility with indecomposability. Apply Krull--Schmidt to the finite-length $\Z[C]$-module $V$. Different embedded summands need not give isomorphic field tensors even when they have the same abstract module type.
+\end{proof}
+
+\section{Projective geometry in tensor division}\label{geometry}
+For a finite elementary abelian translation group write $V^*$ for the linear dual, with the contragredient action. Use the dual separately on each prime component for a product of such groups. Write
+\[
+       F_A=K_{A^\perp},\qquad X_A=D(F_A)
+\]
+for stable subspaces $A\le V^*$. If each prime component is semisimple as a $C$-module, every stable subgroup is a summand. Then
+\begin{align*}
+ X_A\mid X_B &\quad\Longleftrightarrow\quad A\le B,\\
+ F_A F_B &= F_{A+B},\qquad F_A\cap F_B=F_{A\cap B},\\
+ \prod_i X_{A_i}\mid D(K) &\quad\Longleftrightarrow\quad \sum_i A_i
+                                  \text{ is an internal direct sum}.
+\end{align*}
+In the last case the product is $X_{\sum A_i}$. The field identities use intersection and generation of the fixing groups. In particular the join of two divisors is defined even when their tensor product no longer divides. It is the tensor product precisely in the independent case.
+
+\begin{thm}[Prescribed finite geometries]\label{geometrythm}
+For every finite list of finite fields $k_i$ and positive integers $r_i$, there exists a number field $K$ over $\Q$ such that the entire divisor lattice of $D(K)$ is
+\[
+                       \prod_i\Sub_{k_i}(k_i^{r_i}).
+\]
+Products of divisors divide exactly under coordinatewise direct independence. Every loopless matroid representable over a finite field is realized by a list of irreducible tensor factors, with repetitions allowed, whose independent sublists are exactly those whose product divides one field tensor.
+\end{thm}
+\begin{proof}
+For $|k_i|>2$ take $C_i=k_i^\times$ acting by scalars on $k_i$, viewed over the prime field. This module $S_i$ is simple with endomorphism field $k_i$ since the scalars include every nonzero field element. For $k_i=\F_2$ use $\GL_2(\F_2)$ on its natural two-dimensional module. It is simple because the group is transitive on nonzero vectors, and its commuting endomorphisms are scalars by the elementary shears. This avoids repeated trivial actions for different binary factors.
+
+Take $C=\prod_i C_i$ with $S_i$ acted on through its own factor. Use $V^*=\bigoplus_i S_i^{r_i}$ with dual taken at each prime. The simple modules of the same characteristic occurring at distinct indices are nonisomorphic since their nontrivial acting factors differ. Every submodule of this semisimple module is the sum of its isotypic parts, and the submodules of $S_i^{r_i}$ correspond by $\Hom_C(S_i,-)$ to the subspaces of $k_i^{r_i}$. This equivalence preserves sums, intersections and independence. The group $V\rtimes C$ is solvable, including the binary factors $\GL_2(\F_2)\simeq\mathfrak S_3$. Realize it over $\Q$ by Shafarevich's theorem \cite{Solvable} and apply Theorem \ref{summands}. For the matroid take the one-dimensional subspaces spanned by the nonzero representing vectors.
+\end{proof}
+
+For a single binary factor take $C=1$ directly. For example $K=\Q(\sqrt2,\sqrt3,\sqrt5)$ has translation group $\F_2^3$. Its seven irreducible divisor classes each have site dimension two. Three different ones multiply to the full tensor exactly when their points are noncollinear in the Fano plane. The 28 noncollinear triples are 28 distinct unordered irreducible factorizations of the same tensor.
+
+\section{All degrees of divisibility}\label{division}
+Suppose $p$ is prime and $C$ cyclic of order $m\mid p-1$. Let $V$ be an elementary abelian $p$-group. Assume that \emph{each} character occurring on $V^*$ is faithful on $C$. Choose a primitive character to write these characters as units modulo $m$. We allow $m=1$ with the unique character. For $d\mid m$ use $C_d$ for the unique subgroup of order $d$.
+
+For two $C$-submodules $A,B\le V^*$ put
+\[
+ a=\dim A,\qquad b=\dim B,\qquad c=\dim(A\cap B).
+\]
+Let $a_{d,i},b_{d,i}$ count their characters on restriction to $C_d$, so positions with the same residue $i\bmod d$ are combined. Define
+\[
+ c_d=\sum_{i\bmod d}\min(a_{d,i},b_{d,i}),\qquad
+ h=a-c,\qquad h_d=a-c_d=\sum_i(a_{d,i}-b_{d,i})_+ .
+\]
+In particular $c_d$ is a maximum dimension of an abstract common submodule. The intersection $c$ remembers the actual positions inside the ambient space and may be smaller than every $c_d$.
+
+\begin{thm}[Every extension degree for a division]\label{degrees}
+If $a>b$ then $X_A$ cannot divide $X_B$ over any field. Otherwise the degree set is
+\begin{equation}\label{formula}
+   \DivD(A,B)
+     :=\{[E:k]:(X_A)_E\mid (X_B)_E\}
+      =\bigcup_{d\mid m} p^{h+h_d}\frac{m}{d}\Z_{>0}.
+\end{equation}
+Here $E/k$ varies through finite field extensions. In particular
+\[
+       \gcd\DivD(A,B)=p^h=[F_A:F_A\cap F_B] .
+\]
+For $a=b$ this is the degree set for isomorphism. For every $s$ prime to $p$,
+\begin{equation}\label{read}
+         \min\{u\ge0:p^u s\in\DivD(A,B)\}
+                    = h+h_{m/\gcd(m,s)} .
+\end{equation}
+\end{thm}
+
+The input $a\le b$ is necessary by site dimensions. We prove the theorem together with a test over a prescribed field. Replace the translation group by $W=(A+B)^*$, using the joint action on the two alphabets $A^*,B^*$. The maps from $W$ to the two alphabets are dual to inclusion. We can use $W\rtimes C$ as Galois group by passing to the quotient by $(A+B)^\perp$ in $L$, even if the action is not faithful.
+
+\begin{lem}[One subgroup]\label{one}
+Let $H\le W\rtimes C$ have translation part $S=H\cap W$ and image $C_d$. Put $\pi_A:S\to A^*$ and $\pi_B:S\to B^*$ for the projections. Division on restriction to $H$ holds exactly when
+\[
+             \pi_B\text{ is injective},\qquad
+             \dim S-\rk\pi_A\le b-a.
+\]
+\end{lem}
+\begin{proof}
+By Lemma \ref{hidden} a factorization is an isomorphism of the $H$-set $B^*$ with $A^*\times Z$ for some $|Z|=p^{b-a}$. A translation trivial on $B^*$ must be trivial on $A^*$, hence zero since the joint projection is faithful on translations. The subgroup $\ker\pi_A$ acts freely on $B^*$ and trivially on $A^*$. Thus it acts freely on $Z$, proving necessity.
+
+For sufficiency translate the origin to arrange $H=S\rtimes C_d$. Indeed $S$ is $C_d$-stable by conjugation, and the affine action of $H/S$ on $W/S$ has a fixed point by averaging since $p\nmid d$. Translations of the two alphabets implement the same change of origin. Take invariant complements throughout by semisimplicity. Write $N=\pi_A S$, $J=\ker\pi_A$. The modules split as
+\[
+                 A^*=N\oplus A',\qquad B^*\simeq N\oplus J\oplus B',
+\]
+using $\pi_B$ and a splitting of $S\to N$. In these coordinates $S$ translates $N$ in both sets by its projection and translates $J$ in the second by the complementary projection. The other coordinates have zero translation.
+
+The dimension hypothesis gives $\dim B'\ge\dim A'$. Choose a sum $Z'$ of faithful characters of $C_d$ of dimension $\dim B'-\dim A'$. There is a $C_d$-equivariant bijection $B'\simeq A'\times Z'$ sending zero to zero. Indeed each nonzero vector on either side has trivial stabilizer since every constituent character is faithful on restriction. The nonzero parts are free sets of equal size. This also works for the trivial group. Use $Z=J\times Z'$ with the indicated translations on $J$. It gives the required factorization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{degrees}]
+For an extension $E/k$ use the subgroup acting on the alphabets, obtained by intersecting $E$ with the Galois field for $W\rtimes C$. Its index divides $[E:k]$, and conversely a success at a subgroup works over the fixed field and all its further extensions.
+
+For a successful $H$ as in Lemma \ref{one}, $\pi_A S$ is a common $C_d$-module of $A^*,B^*$ up to isomorphism, since $\pi_B$ embeds $S$ and $\pi_A$ is split onto its image. Its dimension is at most $c_d$ by character multiplicities. Therefore
+\[
+   [W\rtimes C:H]=\tfrac{m}{d}\,p^{a+b-c-\dim S}
+         \quad\text{is a multiple of}\quad
+          \tfrac{m}{d}\,p^{2a-c-c_d}.
+\]
+For attainment write $A=I\oplus A_0,\ B=I\oplus B_0$ with $I=A\cap B$ and $C$-stable complements. Then $W=I^*\oplus A_0^*\oplus B_0^*$. On restriction to $C_d$, identify a common summand of $A_0^*, B_0^*$ of dimension $c_d-c$ by matching multiplicities. Take $S$ to consist of $I^*$, the graph of this identification, and $b-a$ additional dimensions from the unmatched part of $B_0^*$. There is room since $b-c_d\ge b-a$, and one can select individual character lines. Thus $\pi_B$ is injective, $\rk\pi_A=c_d$, and $\dim S=c_d+b-a$. Apply the lemma to $S\rtimes C_d$.
+
+The branch $d=1$ has $h_1=0$ and the branch $d=m$ has no factor prime to $p$. This proves the gcd assertion, including its field interpretation by the intersection identity in \S\ref{geometry}. For \eqref{read}, the divisors $d$ with $m/d\mid s$ are exactly the multiples of $m/\gcd(m,s)$ among divisors of $m$. The excess $h_d$ is nondecreasing under divisibility because merging coordinates can only decrease total positive excess. This proves the minimum formula.
+\end{proof}
+
+\paragraph{Two distances.}
+For $a=b$ the quantity $h$ is half the subspace distance on the Grassmannian. The quantity $h_d$ is half the $\ell^1$ distance between projected multiplicity vectors. Thus \eqref{read} reads the sum of a metric and a pseudometric. In particular, the logarithm to base $p$ of the gcd gives the subspace distance up to the factor two. For $a\le b$ the gcd is one precisely for actual division over $k$. This last conclusion uses the common ambient geometry and need not hold for arbitrary fields by \cite[Theorem 1.1]{Traces}.
+
+\section{Arbitrary groups of order prime to the characteristic}\label{general}
+The extra content of the faithful-character assumption was the free action on the nonzero part of a complement. We can remove it and allow a nonabelian group. Keep elementary abelian translations in characteristic $p$, but now assume only $p\nmid |C|$. Continue to use $A,B,W,a,b,c$ and suppose $a\le b$.
+
+Fix a subgroup $D\le C$. Write the multiplicities of each simple $\F_p[D]$-module $U_i$ in $A^*,B^*,(A\cap B)^*$ as $\alpha_i,\beta_i,\iota_i$ respectively. Put $r_i=\dim_{\F_p}U_i$. For a tuple of integers $0\le j_i\le\beta_i-\iota_i$ define
+\[
+ f_T=\sum_i(\beta_i-\alpha_i-j_i)\dim U_i^T\quad(T\le D).
+\]
+Call the tuple admissible when every $f_T\ge0$ and the numbers $p^{f_T}$ are the fixed counts of a single finite $D$-set. This can be tested by solving the triangular mark system on transitive $D$-sets and requiring nonnegative integral coefficients. For such a tuple set
+\[
+             s_D(j)=\sum_i r_i\bigl(j_i+\min(\alpha_i,\beta_i-j_i)\bigr).
+\]
+
+\begin{thm}[A mark test for division]\label{full}
+For these general actions the complete field-degree set is
+\[
+     \DivD(A,B)=
+          \bigcup_{\substack{D\le C\\j\ {\rm admissible}}}
+              [C:D]\,p^{a+b-c-s_D(j)}\Z_{>0}.
+\]
+At equal dimensions it suffices to take $j=0$ and precisely those $D$ for which $A^*,B^*$ are isomorphic as $D$-sets. The exponent then uses the largest common $\F_p[D]$-module.
+\end{thm}
+\begin{proof}
+Translate the origin as in Lemma \ref{one} to put $H=S\rtimes D$. The same necessity proof gives injectivity of $\pi_B$ and a free action of $J=\ker\pi_A$ on the prospective complementary set $Z$. Use the splittings
+\[
+ S=N\oplus J,\qquad A^*=N\oplus A',\qquad
+ B^*=N\oplus J\oplus B'
+\]
+as in that lemma, with $N$ identified with its projection to $A^*$. On taking $S$-orbits in an isomorphism $B^*\simeq A^*\times Z$ we obtain an isomorphism of $D$-sets
+\[
+                      B'\simeq A'\times (Z/J).
+\]
+In fact each orbit on the right can be represented with its $N$ coordinate zero and the remaining ambiguity is exactly $J$. This description respects $D$ because the zero section is stable. Conversely any $D$-set $Z_0$ with $B'\simeq A'\times Z_0$ gives the required factorization by taking $Z=J\times Z_0$, with $J$ translated by the projection from $S$.
+
+Every subgroup $T$ fixes at least the zero vector in $A'$. The required marks of $Z_0$ are therefore determined and equal to
+\[
+             \frac{|(B')^T|}{|(A')^T|}=p^{f_T}
+\]
+where $j_i$ are the multiplicities of $J$. Conversely those marks suffice by mark inversion. The translation part $N$ has cancelled from the expression. Since $J$ lies inside the kernel of $W\to A^*$, it embeds in the dual of a complement of $A\cap B$ in $B$. This gives the indicated bounds on $j_i$. The multiplicity of $U_i$ in $N$ cannot exceed $\min(\alpha_i,\beta_i-j_i)$, so $\dim S\le s_D(j)$.
+
+To attain this bound put $J$ in the separate $B_0^*$ coordinates of the proof of Theorem \ref{degrees}. Use all of $I^*$ and match the largest remaining common summands by graphs in $A_0^*$ and a complement of $J$ in $B_0^*$. Each minimum is at least $\iota_i$, so this realizes all the maxima simultaneously. The mark condition now supplies the complement. Taking the subgroup index proves the formula. When $a=b$, the test at the trivial subgroup forces $j=0$, and the only possible residual set has one point.
+\end{proof}
+
+\paragraph{Why a dimension count can fail.}
+Take $C=C_2$ and $p$ odd. For one trivial and one sign line as the two separate one-dimensional spaces, the full $D=C$ fixes $p$ letters on one side and one on the other. Even if translations are discarded altogether, these alphabets cannot agree on $D$. Only $D=1$ works, and the successful degrees are the multiples of $2p$. A calculation using just the maximum common module on each branch would incorrectly include $p^2$.
+
+\section{An explicit supply of translation fields}\label{kummer}
+We give an elementary realization for the cyclic actions of \S\ref{division}. In particular all the fields used below can be obtained from roots of unity and binomial equations. Fix $m>1$ and choose a prime $p\equiv1\bmod m$. Let $P=\Q(\zeta_p)$, $\Gamma=\Gal(P/\Q)$, and let $\omega:\Gamma\to\F_p^\times$ give the action on roots of unity. Use the cyclic quotient $C$ of order $m$. For each occurrence of a faithful character $\chi_j$ required in $V^*$ inflate it to $\Gamma$ and put $\psi_j=\omega\chi_j$.
+
+\begin{lem}[Independent coordinates]\label{kummerlem}
+Any such finite list, with repetitions, is realized by a Galois extension of $\Q$ with group $V\rtimes C$. The lists can be enlarged coordinate by coordinate with the old extension recovered by forgetting the new translations.
+\end{lem}
+\begin{proof}
+For each $j$ take a fresh rational prime split completely in $P$, avoiding prime divisors of all previously chosen elements. At one place over it require an element $u_j\in P^\times$ of valuation one, and at all other places over that prime and all earlier designated primes require valuation zero. Use weak approximation. Define
+\[
+                b_j=\prod_{\tau\in\Gamma} \tau(u_j)^{[\psi_j(\tau)^{-1}]},
+\]
+where the brackets take a representative between 1 and $p-1$. In $P^\times/P^{\times p}$ these elements are independent by the chosen valuations. Each spans the character $\psi_j$ by reindexing the product.
+
+The field $P(b_j^{1/p}:j)$ is Galois over $\Q$ by stability of the span. Its Galois group over $P$ is the dual of that span with values in $\mu_p$, by Kummer theory. Thus its translation characters are $\omega\psi_j^{-1}=\chi_j^{-1}$, as required. A lift of a generator of $\Gamma$ has $(p-1)$st power fixed in the translation group and hence zero there, since no constituent is trivial. It therefore gives a complement. The subgroup of this complement acting trivially through $C$ is central. Take its fixed field to obtain the stated extension. Successive generator lifts can be chosen above the old ones since restriction is surjective. This proves compatibility, also for any prescribed countable supply by successive finite steps.
+\end{proof}
+
+\section{From cut prices to five field comparisons}\label{prices}
+Take five finite nonempty color sets $I_i$. A complete edge $e$ chooses one site from each color, so the address set is $\mathcal B=\prod_{i=1}^5 I_i$. A nonnegative integral inventory $x=(x_e)$ prices a cut by the sum of the entries on edges meeting both sides. The margin $\partial_i x$ sums out color $i$. For inventories of this kind equal prices on all cuts are equivalent to equality of all five margins. Moreover a nonnegative inventory on arbitrary supports of size at least two giving these same prices can only use these complete edges \cite[Lemma 3.1]{Prices}.
+
+Choose distinct primes $q_i>|I_i|$, put $m=\prod_iq_i$ and fix a prime $p\equiv1\bmod m$. Assign distinct nonzero residues modulo $q_i$ to the sites of $I_i$. By the Chinese remainder theorem the five residues of $e$ specify a faithful character $\chi_e$ of $C_m$. Equality of characters on $C_{m/q_i}$ is equality of addresses after deleting color $i$.
+
+Use $R$ coordinate lines of character $\chi_e$ for each edge in the dual translation module and choose an ordered basis in each such block. For $0\le x_e\le R$, let $A(x)$ be the sum of the first $x_e$ lines in each block. Write $X(x)=X_{A(x)}$. By Lemma \ref{kummerlem} all fields can be taken inside one common construction, and changing $R$ by adding coordinates leaves previous choices available.
+
+\begin{cor}[Cost of a replacement]\label{cost}
+Let $x,y$ be inventories of the same total, and $\Delta=\frac12\sum_e|x_e-y_e|$. Then $p^\Delta$ is the gcd of the field degrees identifying $X(x)$ and $X(y)$. The further least exponent at color $i$ is
+\[
+        \min\{u\ge0:p^u q_i\in\SpecD(X(x),X(y))\}
+                  =\Delta+\tfrac12\|\partial_i x-\partial_i y\|_1 .
+\]
+The two cut prices agree on all cuts if and only if each of the degrees $p^\Delta q_i$ succeeds. In that case the full list of successful degrees consists of the multiples of
+\[
+                p^\Delta q_1,\ldots,p^\Delta q_5,\quad p^{2\Delta}.
+\]
+\end{cor}
+\begin{proof}
+The common prefix lengths give $h=\Delta$. Each projected excess $h_{m/q_i}$ equals the stated margin distance, and $h_m=\Delta$. If all the four-color margins agree then every proper projection agrees, since it forgets at least one color. Apply Theorem \ref{degrees}.
+\end{proof}
+
+For example, take all binary addresses of even parity with weight one and all odd addresses with weight one on the other side. Each inventory has 16 labels. The five margins coincide, the two fields intersect in $\Q$, and the gcd of the successful degrees is $p^{16}$. This construction turns a discrepancy invisible to every cut into an exact extension-degree calculation.
+
+\subsection{Counting all matching divisors}
+Let $f$ be a price profile from a nonnegative, possibly fractional, complete-edge table with integral margins $b_i$. Their common total is an integer $r$; assume $r>0$. At level $t\ge1$ put $R=tr$. Use the preceding $R$ copies of every character as the ambient block $U$. For each $i$ also take an independent block $B_i$ of dimension $R$ whose projected multiplicities after deleting color $i$ are $t b_i$. It exists by assigning any one missing site to each occurrence in the integral margin. The ambient and the five reference blocks are disjoint submodules of the same larger dual module. Put $Y_i=X_{B_i}$.
+
+\begin{thm}[Five degree tests for a whole price]\label{count}
+Among \emph{all} tensor divisor classes $Z$ of $X_U$ with site dimension $p^R$, impose the five tests
+\[
+               p^R q_i\in\SpecD(Z,Y_i)\qquad(1\le i\le5).
+\]
+The witnessing extensions may differ. The number of survivors is
+\begin{equation}\label{gaussian}
+         \sum_{\substack{x\ \mathrm{integral}\\\text{price }tf}}
+                    \ \prod_{e\in\mathcal B}\genfrac{[}{]}{0pt}{}{R}{x_e}_p ,
+ \qquad \genfrac{[}{]}{0pt}{}{R}{j}_p=\prod_{u=0}^{j-1}
+                         \frac{p^{R-u}-1}{p^{j-u}-1}.
+\end{equation}
+Each inventory contributes one survivor if the intersection of the divisor with each character block is required to be on its chosen complete flag. These intersections are meets in the tensor divisibility order. Without flags the number of survivors is congruent to the number of inventories modulo $p$.
+\end{thm}
+\begin{proof}
+Theorem \ref{summands} identifies all candidates with the stable subspaces $A\le U$ of dimension $R$. Since the characters for whole addresses are distinct, these subspaces are exactly the sums of arbitrary subspaces of the individual blocks. Write $x_e$ for the dimensions. The comparison with $B_i$ has actual intersection zero, hence $h=R$. By \eqref{read} the test is precisely $h_{m/q_i}=0$, or $\partial_i x=t b_i$. The product in \eqref{gaussian} counts the subspace choices at a specified table by choosing ordered independent vectors and dividing by the number of ordered bases. Each Gaussian coefficient is one modulo $p$, and a complete flag has just one member of any required dimension. This proves all assertions.
+\end{proof}
+
+\begin{cor}[Bounded integer systems]\label{box}
+For every nonempty polytope
+\[
+    P_0=\{x\in\mathbb R^a:Ax=b,\quad0\le x\le M\}
+\]
+with integral data and finite bounds, there are five fixed primes $q_i$, a prime $p$, and a family of field tensors as above for which the flagged survivors at every positive level $t$ correspond bijectively to $tP_0\cap\Z^a$. The unflagged test has a solution at exactly the same levels. In particular the possible levels, with zero adjoined, range over all nonzero additive submonoids of $\N$.
+\end{cor}
+\begin{proof}
+Use the integral affine correspondence of \cite[Theorem 4.1]{Prices}, including its two binary colors and its exclusion of smaller supports. The margins and the total are integral and the correspondence holds at every dilation. A vacuous instance can instead use a one-edge profile. Apply Theorem \ref{count}. For the last assertion take the equation $\sum_i a_i x_i=1$ in the unit box for any finite nonempty list of positive generators $a_i$. Conversely sums of compatible integer points are compatible. Every nonzero submonoid of $\N$ is finitely generated by its least positive element and least members of its other occupied residues.
+\end{proof}
+
+The level $t$ in Corollary \ref{box} is a dilation of the integer system. The ambient tensor varies with it. The five reference tensors can use nested supplies of copies. The individual tests are comparisons in independently chosen fields of the prescribed degrees. These distinctions matter when counting survivors or composing comparisons.
+
+\section{Quantitative comparison with Euclidean prices}\label{euclid}
+Return to equal-total complete-edge inventories $x,y$ of total $R$. Use their geometric products of shared bits separately from the field tensors $X(x),X(y)$. On the former use the Euclidean prices of OpenAI \cite[Theorem 1.1]{Euclid}: a support contributes its weight times the normalized mean width of its placed convex hull. All such prices are equivalent data to the cut function $f_x$ by thresholding projected ranges, as in \cite[\S8]{X}. On the latter use the field degrees of Theorem \ref{degrees}.
+
+Write $x_J$ for the inventory projected to a subset $J$ of colors, and set
+\[
+      d_J=\prod_{i\in J}q_i,\qquad s_J=m/d_J,\qquad
+      \lambda_J=\min\{u:p^us_J\in\SpecD(X(x),X(y))\}-\Delta.
+\]
+The gcd of this very degree set supplies $\Delta$ by Corollary \ref{cost}. In the following formulas $J$ ranges over all subsets of size two or four. Take a random cut by assigning independent fair signs to all sites, including the two constant assignments.
+
+\begin{thm}[Mean squared price discrepancy]\label{variance}
+With $z_J=x_J-y_J$ one has
+\[
+ \lambda_J=\tfrac12\|z_J\|_1,\qquad
+ 2\sum_J\lambda_J\ \le\
+ 256\,\mathbb E\,|f_x-f_y|^2
+       =\sum_J\|z_J\|_2^2
+             \ \le\ 2\sum_J\lambda_J^2 .
+\]
+A change of just one label between different addresses attains both bounds. In addition, the exact degree sets against fields for concentrated inventories in separate coordinates recover all the entries of $z_J$, hence the exact mean square and every Euclidean price of the two products.
+\end{thm}
+\begin{proof}
+The character projection to $C_{d_J}$ is restriction to the selected colors, proving the first claim by \eqref{read}. For signs $\epsilon_v$ the indicator that a complete edge $e$ is monochromatic is
+\[
+       \prod_{v\in e}\frac{1+\epsilon_v}{2}+
+       \prod_{v\in e}\frac{1-\epsilon_v}{2}
+          =\frac1{16}\sum_{\substack{Q\subset e\\ |Q|\ {\rm even}}}
+                         \prod_{v\in Q}\epsilon_v .
+\]
+The constant terms in the difference cancel because the totals agree. All other products are orthogonal, and the coefficient for the sites of one address on $J$ is $-1/16$ times the corresponding entry of $z_J$. This proves the identity. An integer vector of sum zero and positive mass $\lambda$ has squared norm between $2\lambda$ and $2\lambda^2$. For a one-label move each nonzero difference consists of one $+1$ and one $-1$.
+
+For an address $u$ of $J$ take $R$ independent copies of one character extending that address, disjoint from the inventory space. With this reference $h=R$ and $c_{d_J}=(x_J)_u$. The least exponent at $s_J$ is exactly $2R-(x_J)_u$. This recovers every required coordinate, and likewise for $y$.
+\end{proof}
+
+Conversely two complete cut functions and the single additional number $\Delta$ give the entire degree set for the prefix fields. The four-color coefficients determine all proper projections and $\Delta$ gives the full excess. This additional datum cannot generally be discarded. In the binary example one may compare the even inventory with itself or with the odd inventory, obtaining the same two cut functions with distinct gcds.
+
+For the encoded box systems of Corollary \ref{box}, the error-tolerant one-site experiment of \cite[Theorem 5.1]{Prices} recovers the individual tables and therefore every degree in Corollary \ref{cost}. This application uses the integral product bases up to local permutations, an integral divisible error and a relative Frobenius norm error as specified there. For dyadic competitors the lower bound uses the two-error rank theorem of OpenAI \cite[Theorem 2.1]{ATG}. The resulting degree calculation concerns the field tensors associated to the decoded inventories. It makes no stability assertion for arbitrary perturbations of number-field structure constants.
+
+\paragraph{Finite checks.}
+The script \texttt{check\_field\_lattices.py} compares the formula with literal permutation actions. For the four actions by signs on three ternary coordinates it lists all subgroups and checks division by subtracting the marks of possible transitive complementary orbits. There are $25088$ ordered comparisons over specified subgroups. A separate dihedral example uses equivariant matching on two nine-letter sets. The scripts work with ranks and factored degrees for the large inventory examples. For $4x+7y=t$ the rank at level one is 390 and $p=1375141$. No array with $p^{390}$ site entries is materialized.
+
+\begin{thebibliography}{9}
+\bibitem{Divisors} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, \S1.
+\bibitem{Traces} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Traces.tex}{Field degrees of trace tensors}, \S\S1, 7.
+\bibitem{Prices} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/price-arithmetic/Whole-Prices.tex}{Whole shared indices and their prices}, \S\S3--5.
+\bibitem{X} J. Gray, \TG{X}, \S8.
+\bibitem{XI} J. Gray, \TG{XI}, \S12.
+\bibitem{Euclid} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex}{Euclidean geometry in the asymptotic spectrum of tensors}, 24 November 2026.
+\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}, 11 December 2026.
+\bibitem{Solvable} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, Chapter IX, \S6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+2 letters, 5 classes, 2 patterns
+3 letters, 22 classes, 4 patterns
+4 letters, 274 classes, 8 patterns
+5 letters, 809 classes, 21 patterns
+Verified all small patterns and solvable witnesses.

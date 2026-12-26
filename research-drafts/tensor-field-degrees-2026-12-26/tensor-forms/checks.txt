@@ -1,0 +1,4 @@
+q = 1 nonzero entries 256 single and pair ranks [8, 8, 8, 8, 16, 16, 16, 16, 16, 16]
+q = 5 nonzero entries 256 single and pair ranks [8, 8, 8, 8, 16, 16, 16, 16, 16, 16]
+Verified full inverse transforms and all 3 cyclic gauge certificates
+Hilbert-symbol residue checks: 5

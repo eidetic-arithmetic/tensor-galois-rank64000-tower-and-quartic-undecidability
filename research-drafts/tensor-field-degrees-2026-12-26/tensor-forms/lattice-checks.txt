@@ -1,0 +1,12 @@
+Fano geometry: 7 atoms, 28 products equal the full tensor. Gaussian counts in four spaces.
+C2 action (1, 1, 1): 212 subgroups, 13568 prescribed comparisons, all 64 degree sets checked
+C2 action (1, 1, 0): 72 subgroups, 4608 prescribed comparisons, all 64 degree sets checked
+C2 action (1, 0, 0): 52 subgroups, 3328 prescribed comparisons, all 64 degree sets checked
+C2 action (0, 0, 0): 56 subgroups, 3584 prescribed comparisons, all 64 degree sets checked
+Dihedral group of order 8: 488 stable translation and subgroup choices, field multiples [36]
+Binary margins: q = (3, 5, 7, 11, 13) p = 120121 branches (valuation, cofactor) ((16, 3), (16, 5), (16, 7), (16, 11), (16, 13), (32, 1))
+Flagged count 2, unflagged count has 4051 bits and residue 2.
+Rejected every one-label replacement: 496
+4x+7y=t: base rank 390 prime 1375141 levels 4,17,28 have counts 1,0,2.
+Five exact degree tests on 44 positive-level box solutions
+Variance identity: 48 pairs over 1024 cuts each and 5760 field probes

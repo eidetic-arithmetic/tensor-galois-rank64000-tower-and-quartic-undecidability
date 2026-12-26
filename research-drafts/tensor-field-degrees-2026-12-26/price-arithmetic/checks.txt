@@ -1,0 +1,4 @@
+Eight-site example: 256 cuts, 1024 triangle subsets, minimum odd load 3
+Binary lift: 256 arrays, 255 margin classes; all 1024 cuts equal in the doubleton
+Signed box systems: 36; solutions checked for addition, decoding, cut identity: 682
+Two-generator profiles: 4; graded solutions checked: 60

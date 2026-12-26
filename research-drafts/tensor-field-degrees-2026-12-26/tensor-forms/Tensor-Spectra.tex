@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Which degrees can occur?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Which degrees can occur?}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\alt}{\mathfrak A}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\setm}[1]{\mathcal M(#1)}
+\newcommand{\dimk}{\dim_k}
+\title{Which degrees can occur?\\[4pt]\large An inverse theorem for tensor isomorphism over number fields}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If two tensors over a number field are inequivalent but become equivalent somewhere, their successful field degrees are a finite union of sets of multiples of integers at least two, with finitely many deletions subject only to closure of success under taking multiples. Every such set occurs. We classify simultaneously the degrees of primitive and full symmetric witnesses. Even a single pair of symmetric trilinear forms with scalar centroid suffices. The construction also gives alternating forms, local commutative Gorenstein algebras and two-step nilpotent Lie algebras. Two ingredients are a local obstruction excluding an arbitrarily long initial interval and an algebra construction implementing disjunction over each field separately.
+\end{abstract}
+
+\section{The possible answers}\label{intro}
+Work over any fixed number field $k$. Compare arrays of the same format by independent invertible changes at their sites. Record three sets of positive integers
+\begin{align*}
+ D&=\{[E:k]: X_E\simeq Y_E\},\\
+ P&=\{[E:k]: X_E\simeq Y_E,\ E/k\text{ has no strict intermediate field}\},\\
+ S&=\{[E:k]: X_E\simeq Y_E,\ \text{the group on the embeddings is }\sym_{[E:k]}\}.
+\end{align*}
+Here $E/k$ runs through finite extensions. The last two tests include degree one. One successful field is enough at each degree. Put $\setm{I}=\bigcup_{a\in I} a\pos$ for a finite set $I$ of positive integers. Write $A\sim B$ for finite symmetric difference.
+
+\begin{thm}[Single field]\label{single}
+The possible sets $D$ are the empty set, $\pos$, and exactly
+\[
+              \setm{I}\setminus H,\qquad
+        \varnothing\ne I\subseteq\{2,3,\ldots\}\text{ finite},
+\]
+where $H$ is a finite subset of $\setm{I}$ closed under divisors belonging to $\setm{I}$. In particular a nonzero additive submonoid of $\mathbb N$ occurs after adjoining zero to $D$ if and only if it is $\mathbb N$ or its gcd exceeds one.
+\end{thm}
+
+For example, all even integers except $2,4,8$ are possible. Removing $8$ while retaining $4$ is impossible. The positive part of $\langle 4,7\rangle$ is impossible for a single field since it is cofinite and misses $1$. It occurs for dimensions of auxiliary \'etale trace algebras and for dilations of integer cut prices \cite[\S6]{Degrees}, \cite[\S4]{Prices}.
+
+\begin{thm}[Three simultaneous spectra]\label{three}
+In the empty and the universal cases $D=P=S$. In every other case take $D$ as in Theorem \ref{single} and write $A=\setm{I}$. Exactly the following conditions are required.
+\begin{enumerate}
+\item $S\subseteq P\subseteq D$. For a finite, possibly empty set $J$ of integers at least two,
+\[
+                       S\sim P\sim B=\setm{J}\subseteq A.
+\]
+\item Every prime belonging to $D$ belongs to $P$. If $2\in D$ then $2\in S$.
+\item Every prime in $A\setminus D$ belongs to $B$.
+\end{enumerate}
+The same range is obtained in each of the following families, separately:
+\begin{enumerate}
+\item[(a)] multiplication tensors of finite-dimensional unital associative algebras with radical of square zero,
+\item[(b)] symmetric trilinear forms with absolutely scalar centroid, or alternating trilinear forms with the same property, using either congruence or independent changes,
+\item[(c)] commutative local Gorenstein algebras of socle degree three, or two-step nilpotent Lie algebras with center equal to the derived algebra, using algebra isomorphisms.
+\end{enumerate}
+The realizations are effective, with no claim of small size.
+\end{thm}
+
+For instance if only $2$ is deleted from the even numbers, \emph{all sufficiently large even degrees} have full symmetric witnesses. If only $4$ is deleted from the multiples of $4$, the primitive set may be empty. It may also consist just of the degree $12$, even while the symmetric set is empty. This distinction comes from the factorization $4=2\cdot 2$.
+
+\paragraph{Uniqueness of the eventual answer.}
+If $\setm{I}$ is contained in $\setm{J}$ apart from finitely many integers, then it is contained in $\setm{J}$. For each $a\in I$, use $a\ell$ for arbitrarily large primes $\ell$ coprime to all $j\in J$. Some $j$ must divide $a$. Thus $A,B$ are unique and so are their lists of divisibility minima. In particular an upward closed set agreeing eventually with $A$ is contained in $A$.
+
+\section{Necessity comes from geometric components}\label{necessity}
+We give the details of the passage from the arithmetic calculation in \cite{Orbits}. These also prove necessity for any finite system of simultaneous comparisons by an algebraic group as there, and for arbitrary torsors under affine algebraic groups.
+
+If the geometric comparison scheme is empty there are no degrees. Otherwise the scheme is a torsor for the stabilizer. Each orbit of geometric components contributes
+\[
+             cM,\qquad c=[F:k],
+\]
+where $F$ is the field of definition of a representative and $M$ is the positive degree set of the corresponding connected-group torsor over $F$. It is nonempty. By the replacement theorem \cite[Theorem 5.1 and Corollaries 5.2--5.3]{Orbits}, $M$ is additive. For $c=1$ it contributes all of $M$ also to $S$ and $P$. For $c>1$ it contributes to $P$ at most the degree $c$, and then only if the torsor has an $F$-point and $F/k$ is primitive. The same rule with the natural symmetric group applies to $S$. Indeed the successful extension contains an image of $F$.
+
+Let $g=\gcd M$. The central torus obstruction of \cite[Proposition 2.3]{Orbits} has order dividing every successful degree by restriction and corestriction. A forbidden real place forces every successful degree to be even. Thus $g=1$ implies that the obstruction vanishes and there is no forbidden real place. The torsor already has an $F$-point, giving $M=\pos$.
+
+Each $M$ contains all sufficiently large multiples of $g$. Divide by $g$, take the least element $a$, and note that the residues attained modulo $a$ form a submonoid of a finite cyclic group, hence a subgroup. The gcd condition makes it the full group. Taking the least representative in each class proves the assertion. The union over components gives $A$ with generators $cg$ and $B$ with generators $g$ from $c=1$. All successful degrees are closed under taking multiples by towers, as number fields have extensions of any degree. If $1\in D$ the comparison holds over $k$ and all degrees admit full symmetric witnesses by polynomial approximation \cite[Theorem 5.1]{Orbits}.
+
+Now suppose $1\notin D$. The prime degrees in $D$ automatically lie in $P$ and quadratic ones in $S$. A prime $p$ in $A$ must equal some $cg$ since $cg>1$. If $c>1$ then $c=p$ and $g=1$, forcing $p$ itself into $D$. Thus $p\in A\setminus D$ forces $c=1$, so $p\in B$. This proves all the restrictions.
+
+\section{Disjunction over the same extension}\label{logic}
+For a finite-dimensional unital associative algebra $R$ use its structure tensor
+\[
+                     (x,y,\lambda)\longmapsto \lambda(xy).
+\]
+The tensor is concise because $R$ has a unit. In particular its third space uses the full dual. A trace pairing of regular representations could erase the radical.
+
+\begin{lem}[Three maps give one]\label{isotopy}
+The structure tensors of two such algebras are equivalent over $E$ if and only if the algebras over $E$ are isomorphic.
+\end{lem}
+\begin{proof}
+Write the three maps as $h(xy)=f(x)g(y)$ and set $a=f(1),b=g(1)$. Then $h(x)=f(x)b=ag(x)$. Right multiplication by $b$ and left multiplication by $a$ are bijections, so both elements are units. Now
+\[
+               h(xy)=h(x)(ab)^{-1}h(y).
+\]
+Thus $x\mapsto (ab)^{-1}h(x)$ is a unital algebra isomorphism. The converse is immediate. This is the ordered version of the unit argument in \cite[\S1]{Questions}.
+\end{proof}
+
+Call a test the assertion $A_E\simeq B_E$ for two nonzero separable associative $k$-algebras of the same finite dimension. A test is evaluated over the \emph{specified} extension $E$. Two tests might both have solutions of degree $d$ with no common solution of degree $d$.
+
+\begin{thm}[Fieldwise logic]\label{boolean}
+Every finite formula in tests using conjunction and disjunction is a single comparison of structure tensors of algebras whose Jacobson radicals have square zero. This equivalence holds over every extension $E/k$.
+\end{thm}
+\begin{proof}
+Write the formula as a disjunction of conjunctions. For a conjunction replace each pair $A_i,B_i$ by $\Mat_{r_i}(A_i),\Mat_{r_i}(B_i)$ and take direct products. Choose $r_i$ so the intervals $[r_i,r_i b_i]$ are pairwise disjoint, where $b_i$ bounds the degrees of all simple factors over their centers on both sides. After scalar extension a center may split, but each resulting simple factor retains its degree over its new center. Thus the tagged families must match separately. Cancellation of a common matrix size in each family follows from uniqueness of the simple matrix decomposition over division algebras. We are left with $t\ge1$ tests in disjunction, denoted by $(A_i,B_i)$ again.
+
+For an ordered list $C=(C_1,\ldots,C_t)$ define an algebra
+\[
+   R(C)=
+  \begin{pmatrix}
+      k & \bigoplus_i C_i^{m_i}\\
+      0 & \prod_i C_i
+  \end{pmatrix},\qquad m_1,\ldots,m_t\text{ distinct positive integers}.
+\]
+The upper right corner $U$ uses the ordinary right regular actions and left scalar action. Equivalently multiply $(s,u,c)$ and $(s',u',c')$ to get
+$(ss',su'+uc',cc')$. Over any $E$ the radical is $U_E$ since its square is zero and the quotient is separable. The center is $E$. Indeed commuting with the upper left idempotent kills the off-diagonal entry, and commuting with $U_E$ forces every lower entry to be the same scalar.
+
+The quotient acts intrinsically on the radical on both sides. Its unique simple factor acting nontrivially on the left is the upper copy of $E$. For each remaining simple factor with central unit $e$ in the quotient $\overline R$ the ratio
+\[
+                   \frac{\dim_E U_E e}{\dim_E\overline R e}=m_i
+\]
+identifies the original family, even when $C_{i,E}$ has split. Consequently
+\begin{equation}\label{stars}
+       R(C)_E\simeq R(C')_E
+       \quad\Longleftrightarrow\quad C_{i,E}\simeq C'_{i,E}\text{ for every }i.
+\end{equation}
+The reverse implication uses the induced maps on the regular modules.
+
+For each binary word $\epsilon$ use $C_i=A_i$ or $B_i$ according to its $i$th bit. Take the direct product of these algebras over words of even weight on one side and odd weight on the other. Both dimensions are
+\[
+                    2^{t-1}\left(1+\sum_i(1+m_i)\dim_k A_i\right).
+\]
+After every extension the individual algebras remain precisely the factors cut out by primitive central idempotents. If test $i$ holds, toggling bit $i$ matches the products by \eqref{stars}. Conversely any matched pair of opposite parities differs in some bit, and \eqref{stars} forces its test. Apply Lemma \ref{isotopy}.
+\end{proof}
+
+\begin{prop}[Sharp size for products using the same choices]\label{sharp}
+Suppose for each $i$ there is a field over which exactly test $i$ holds, and there is a field where none holds. Among comparisons of products of the $R(C)$ above that compute the disjunction, at least $2^{t-1}$ factors on each side are necessary.
+\end{prop}
+\begin{proof}
+Let $a_\epsilon$ be the difference of the word multiplicities in the two products. If only $i$ holds, \eqref{stars} requires $a_\epsilon+a_{\epsilon\oplus e_i}=0$ for every word. Hence $a_\epsilon=(-1)^{|\epsilon|}a_0$, and $a_0\ne0$ by the field where all tests fail. Each sign appears $2^{t-1}$ times. Such independent tests exist, for instance the splitting of distinct quadratic fields. The bound is specific to products of these choices.
+\end{proof}
+\section{Two types of field test}\label{tests}
+\begin{lem}[Containing an image of a fixed field]\label{fixed}
+For each finite extension $F/k$ there is a test by finite \'etale algebras equivalent to the existence of a $k$-embedding $F\hookrightarrow E$.
+\end{lem}
+\begin{proof}
+Take the normal closure with group $G$ and let $H$ be the subgroup fixing $F$. Prescribe fixed counts at subgroups $J$ of $G$ equal to zero if $J$ lies in a conjugate of $H$, and one otherwise. The table of fixed counts of transitive $G$-sets is triangular with nonzero diagonal in an order refining subgroup size, using one representative per conjugacy class. Invert it over $\Q$, clear denominators, and separate positive and negative terms. This gives two finite $G$-sets of the same size by the count at the trivial subgroup. A common fixed letter ensures they are nonempty.
+
+Over $E$ the actions restrict to the image $J$ of the absolute Galois group of $E$. The restrictions are isomorphic exactly when all the fixed counts agree on subgroups of $J$, by the same triangular argument. This says precisely that $J$ fixes a coset of $H$, i.e.\ $F$ embeds. Take the two corresponding \'etale algebras. Compare the cyclic case in \cite[Theorem 6.1]{Degrees}.
+\end{proof}
+
+This test contributes exactly $d\pos$ to $D$, where $d=[F:k]$. For $d>1$, its primitive contributions are empty or the singleton $\{d\}$ according as $F/k$ is imprimitive or primitive. The same assertion with full symmetric group gives its contribution to $S$.
+
+\begin{lem}[Choosing the primitive type]\label{type}
+All three choices at a single $d>1$ are possible subject to the prime and quadratic rules of Theorem \ref{three}.
+\end{lem}
+\begin{proof}
+An imprimitive extension at composite degree is given by a tower. A full symmetric extension at every degree is given by polynomial approximation as in \cite[Theorem 5.1]{Orbits}. For $d\ge3$ a primitive nonsymmetric extension is given by the natural action of $\alt_d$.
+
+Here are details for the last existence assertion. The polynomial map $f(x)=x^{d-1}(x-1)$ has degree $d$ and critical values $0$ and $T=f((d-1)/d)\ne0$. The inertia permutations in characteristic zero at infinity, $0$, and $T$ are respectively a $d$-cycle, a $(d-1)$-cycle and a transposition. This follows by the local orders of $f(x)-f(a)$, using the reciprocal parameter at infinity. The geometric group is transitive, then doubly transitive by the second cycle, then symmetric by conjugating the transposition. The arithmetic group is the same. The discriminant of $f(x)-t$ is $C t^{d-2}(t-T)$ with $C\in k^\times$, by the derivative. The sign subfield is rational over $k$. For even $d$ use $\sqrt{C(t-T)}$ and for odd $d$ use lines through $(0,0)$ on $y^2=Ct(t-T)$. Thus the splitting field over this rational subfield is regular with group $\alt_d$. Hilbert irreducibility \cite{Hilbert} gives a specialization with that group. Take the subfield fixed by a letter stabilizer. The action is primitive, including the cyclic case $d=3$.
+\end{proof}
+
+\begin{lem}[Delaying an entire progression]\label{delay}
+Fix $c\ge1$, $g\ge2$ and an integer $N\ge1$. A conjunction of at most two tests has the following properties.
+\begin{enumerate}
+\item Its successful degrees are divisible by $cg$, exceed $N$, and include all sufficiently large multiples of $cg$.
+\item If $c=1$, all sufficiently large multiples have witnesses with full symmetric group. If $c>1$, there are no primitive witnesses.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Choose a prime $p\mid g$ and a place $v\mid p$ of $k$. Write $K_0=k_v$. In a fixed algebraic closure let $B$ be the compositum of all extensions of $K_0$ of degree at most $N$. This is finite Galois by local finiteness \cite[\S2]{Degrees}. Set $b=[B:K_0]$. Choose a number field $K/k$ of degree $b$ with $K\otimes_k K_0=B$, and three other finite places $v_1,v_2,v_3$ split completely in $K$. This follows by approximation of separable polynomials at finitely many places. Take a field $F/k$ of degree $c$ split completely at all four places, using an irreducible prescription at a fifth if needed.
+
+Over $K$ take a central simple algebra $Q$ of degree $g$ with local Brauer invariants
+\[
+ \begin{array}{c|cccc}
+       &B & \text{one place over }v_1&\text{one over }v_2&\text{one over }v_3\\ \hline
+  \inv &1/p&-1/p&1/g&-1/g .
+ \end{array}
+\]
+All others vanish. This is possible by the Brauer invariant theorem and period equals index over number fields \cite{Class}. As $k$-algebras compare $Q$ and $\Mat_g(K)$. Over $E$ the comparison holds precisely when $Q$ splits on every component of $K\otimes_k E$. Any center permutation still has to match each component with a split algebra. By Lemma \ref{fixed} also require $F$ to embed in $E$, which is vacuous if $c=1$.
+
+Fix such an embedding. Since $v_2$ splits in both $F$ and $K$, every local degree of $E$ above one chosen place of $F$ over $v_2$ must be divisible by $g$. Summing gives $g\mid [E:F]$, so $cg\mid [E:k]$. If $c>1$, the embedded $F$ is strictly intermediate. At $v$, any completion $W$ of degree at most $N$ embeds in $B$. In that case $B\otimes_{K_0}W$ is a product of copies of $B$, and the invariant $1/p$ survives. Hence no degree up to $N$ works.
+
+We give an explicit bound for the converse. Put $n=[E:F]=p^a m$ with $g\mid n$, $(p,m)=1$. In particular $a\ge1$. It suffices that
+\begin{equation}\label{bound}
+                         n>b\lfloor\log_p b\rfloor .
+\end{equation}
+Take the unramified degree-$m$ extension $K'/K_0$. We seek a field $W/K'$ of degree $p^a$ disjoint from $BK'/K'$. This use of wild ramification allows $K'$ itself to meet $B$.
+\begin{itemize}
+\item For $p^a>b$, over $K'$ use an Eisenstein root of $X^{p^a}+\pi X+\pi$ for a uniformizer $\pi$. The derivative has valuation $p^a$ in the extension. Any two nontrivial stages of a tower would both be totally wildly ramified and their different exponents at least their ramification indices. Transitivity would give a different exponent strictly greater than $p^a$. Thus the field is primitive, too large to be contained in $BK'$, and disjoint since $BK'/K'$ is Galois.
+\item Otherwise \eqref{bound} implies $m>\lfloor\log_p b\rfloor$. Local reciprocity gives a quotient $\Z_p^{[K':\Q_p]}$ of the abelianized Galois group of $K'$, from the free part of the principal units. Its elementary abelian quotient cuts out a field of degree $p^{[K':\Q_p]}>b$. Some cyclic degree-$p$ subfield is outside $BK'$. Lift the defining linear functional to a surjection onto $\Z_p$ and take its degree-$p^a$ stage. Every nontrivial subextension contains the selected first stage, so this field is disjoint as required.
+\end{itemize}
+These are the two constructions of \cite[Theorem 2.1]{Degrees}. Since $B/K_0$ is Galois, the field factors of $B\otimes_{K_0}W$ all have degree $[BW:B]$ over $B$, divisible by $p^a$ by construction. Thus $W$ kills the desired invariant.
+
+At every place of $F$ above $v$ prescribe $W$, and at every place above $v_1,v_2,v_3$ prescribe an unramified extension of degree $n$. All requirements are then met by one extension $E/F$ of degree $n$, using the polynomial approximation with symmetric group in \cite[Theorem 5.1]{Orbits}. This also proves the assertion about the group when $c=1$.
+\end{proof}
+
+\section{Filling the finite exceptional range}\label{fill}
+\begin{proof}[Proof of sufficiency in Theorem \ref{three} for (a)]
+In the universal case compare an algebra with itself. In the empty case compare $k^2$ and $k[t]/(t^2)$, which are distinguished over every field by the radical. In the other cases let $I,J$ be the lists of divisibility minima of $A,B$. Choose $N$ larger than every exception to $D=A$, $P=B$ or $S=B$, and larger than every entry of $I,J$.
+
+For each $b\in J$ use Lemma \ref{delay} with $c=1,g=b$. These tests cover the required eventual $B$ in all three sets, with no unwanted successes. For each composite $a\in I$ outside $B$ use any factorization $a=cg$ with $c,g>1$ and apply the same lemma. This supplies its eventual multiples to $D$ alone. Any remaining $a\in I$ outside $B$ is prime and therefore lies in $D$ by condition 3. Use Lemmas \ref{fixed} and \ref{type} at $a$ with the prescribed choice of symmetric or nonsymmetric witness. Since $a$ is prime this gives exactly the required primitive contribution at $a$ and all its multiples in $D$.
+
+These comparisons cover the three sets except possibly at finitely many degrees. A common bound $L$ for the exceptions is the maximum of $N$ and the numbers $cb\lfloor\log_p b\rfloor$ of Lemma \ref{delay}, with $b$ there denoting the local degree. For \emph{each} $d\in D$ up to $L$, take the fixed-field test of degree $d$, choosing a symmetric field if $d\in S$, a primitive nonsymmetric one if $d\in P\setminus S$, and an imprimitive one otherwise. The conditions guarantee that these choices exist. Every added multiple belongs to $D$, and the only added primitive or symmetric degree is the requested one. Take the disjunction of the entire list by Theorem \ref{boolean}. A field of each specified type succeeds exactly when it works in one of the branches.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{single}]
+Set $S=P=D$ in Theorem \ref{three}, with $J=I$. For the additive assertion, a nonzero submonoid with gcd $g$ has finite complement inside $g\mathbb N$ by the least-residue proof in \S\ref{necessity}. It is closed under taking positive multiples. If $g=1$ and $1$ is absent, the eventual set would have to be $\pos$, which forces $1$ by necessity. All other cases occur.
+\end{proof}
+
+\paragraph{Effectivity.}
+For given finite lists and finite exceptions, the tests in Theorem \ref{three} reduce to divisibility and finite comparisons. Local polynomial enumeration in \cite[\S2]{Degrees} computes $B$ and \eqref{bound}. Alternatively one can use a finite upper bound on its degree by multiplying the degrees of the normal closures in a presenting list. All required number fields can be found by enumeration and testing Galois groups and local behavior. A central simple algebra with the indicated invariants can be found by enumerating multiplication tables of the stated dimension over $K$. Check associativity, a unit, and the isomorphism $Q\otimes_K Q^{\op}\to\End_K(Q)$. To verify all local invariants, take an integral order after clearing denominators. Outside a finite set, the displayed map is an isomorphism over the local integers and the algebra is split, by the vanishing of the Brauer group of a complete discrete valuation ring with finite residue field. At the remaining places use the invariant calculation in \cite[\S4]{Orbits}. Existence proves termination. Even the list of exceptional degrees can be prohibitively large.
+
+\paragraph{An explicit small disjunction.}
+Take $A_1=\Q^2,B_1=\Q(\sqrt 2)$ and $A_2=\Q^3,B_2=\Q[z]/(z^3+z^2-2z-1)$. The latter field is the real cubic subfield of the seventh cyclotomic field. In Theorem \ref{boolean} use $m_1=1,m_2=2$. The two rational structure tensors have site dimension $28$. They agree over $E$ precisely when $E$ contains the quadratic or the cubic field. Thus
+\[
+          D=2\pos\cup 3\pos,\qquad P=\{2,3\},\qquad S=\{2\}.
+\]
+The companion calculation gives both multiplication tables, with unit vectors and maps over the two witnessing fields. This example tests the logic over the fields themselves. For the minimum dimension of trace tensors realizing this $D$ see \cite{Traces}.
+
+\section{Symmetry without loss of information}\label{symmetry}
+The next construction retains the comparison over each field. It is useful independently of field degrees. For general reductions among isomorphism problems see Grochow and Qiao \cite{GQ}. Here a rank separation has the additional property that the three independent changes on the output form can always be taken equal.
+
+Let $T:U_1\times U_2\times U_3\to k$ be any nonzero trilinear form and set
+\[
+ L=\bigoplus_i U_i,\quad r=\dim L,\qquad
+ m_i=2^{i-1}(r+1),\quad P_i=k^{m_i},\quad Q_i=(U_i\otimes P_i)^*.
+\]
+Put $H_i=P_i\oplus Q_i,\ H=\bigoplus H_i,\ V=L\oplus H$. Specify a form $\Phi_T$ on $V$ by
+\[
+ \Phi_T(x_1,x_2,x_3)=T(x_1,x_2,x_3),\qquad
+ \Phi_T(x_i,p_i,q_i)=q_i(x_i\otimes p_i)
+\]
+on the indicated summands, with $x_i\in U_i$. Extend by symmetry, or by alternation, and put all remaining types of triples equal to zero. Use the same convention for $T'$ of the same format.
+
+\begin{thm}[Recovering the three spaces]\label{encode}
+In either convention $\Phi_T$ is concise and has centroid equal to the scalars after every field extension. The following are equivalent over each extension.
+\begin{enumerate}
+ \item $T,T'$ are equivalent by independent changes.
+ \item $\Phi_T,\Phi_{T'}$ are congruent by one map on $V$.
+ \item $\Phi_T,\Phi_{T'}$ are equivalent by independent changes.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Work over the field in question. An isomorphism of the three inputs extends by the identity on $P_i$ and the inverse dual tensor action on $Q_i$, proving the forward implications. We first recover $T$ up to independent changes from $\Phi=\Phi_T$ up to an overall scalar and congruence.
+
+For $h\in H$ the contraction $\Phi(h,-,-)$ has rank at most $2r$ because its restriction to $H\times H$ vanishes. For $x+h$ with $x\in L$ the rank \emph{on} $H\times H$ is
+\[
+                        2\sum_{i:x_i\ne0}m_i .
+\]
+Indeed $p_i\mapsto x_i\otimes p_i$ is injective for $x_i\ne0$ and the block in the reverse order is its transpose up to sign. Thus $H$ is exactly the locus of rank at most $2r$. The displayed ranks on $H$ recover each $U_i$ inside $V/H$ by unique binary expansion. The image is in $U_i$ precisely for ranks zero and $2m_i$.
+
+Write $B_x$ for this contraction on $H$, well defined for $x\in V/H$. Then
+\[
+               H_i=\bigcap_{j\ne i}\ \bigcap_{x\in U_j}\ker B_x .
+\]
+In fact any $p_j$ killed by all its pairings is zero, and any $q_j$ vanishing on all $x_j\otimes p_j$ is zero. This also proves conciseness, since a vector in the radical of $\Phi$ must first belong to $H$ and then to the common kernel for all three indices.
+
+A congruence up to scalar sends a vector in the original $U_j$ to $y_j+h$ with $y_j\in U'_j$. For $i\ne j$, evaluate on the given vector, any vector of $U_i$, and any vector of $H_i$. The result is zero. On the target the only possible surviving term pairs the $H'_i$ component of $h$ against $H'_i$ using the image in $U'_i$. These tests force that component to vanish. Thus each original $U_j$ lifts only into $U'_j+H'_j$. On a triple of distinct indices all terms involving these extra components vanish. We recover $T$ up to the three induced changes and a scalar, absorbed in one input.
+
+For the final assertion on independent changes, the centroid consists of linear maps $C$ satisfying
+\begin{equation}\label{centroid}
+     \Phi(Cu,v,w)=\Phi(u,Cv,w)=\Phi(u,v,Cw).
+\end{equation}
+Contraction rank cannot increase under $C$ by this identity. Hence $C$ preserves $H$ and induces $\overline C$ on $L$. We have
+\[
+           B_{\overline Cx}(h,h')=B_x(h,Ch'),
+       \qquad\ker B_x\subseteq\ker B_{\overline Cx}.
+\]
+For $0\ne x\in U_i$ this forces $\overline Cx\in U_i$, since the other $H_j$ lie in $\ker B_x$. Moreover every $q_i$ annihilating $x\otimes P_i$ annihilates $\overline Cx\otimes P_i$. Thus $\overline Cx\in kx$. Linearity makes $\overline C$ a scalar $\lambda_i$ on $U_i$. By testing $Ch$ against all $B_x$ the action on $H$ is the same scalar on each respective $H_i$. For $x\in U_i$, write $Cx=\lambda_i x+h$. Now $\Phi(Cx,y,h')=\Phi(x,y,Ch')=0$ for all $y\in L,h'\in H$. The common kernels give $h=0$. Since $T$ is nonzero, \eqref{centroid} on its three inputs makes all $\lambda_i$ equal.
+
+Finally suppose $\Phi(u,v,w)=\Phi'(f u,g v,h w)$. Exchanging two inputs on both sides shows that $gf^{-1}$ can be moved between the first two slots of $\Phi'$ with the third arbitrary. The two permutation signs cancel. Symmetry or alternation gives all the centroid equalities, so $g$ is a scalar multiple of $f$. The same holds for $h$. This yields the projective congruence already handled.
+\end{proof}
+
+The argument also shows that both forms are geometrically indecomposable under direct sum. A nontrivial direct sum supplies a nonscalar centroid projection. In the symmetric case polarization identifies the result with an equivalence of cubic polynomials. The output dimension is $r+\sum_i m_i(1+\dim U_i)$, quadratic in the total input dimension.
+
+\begin{cor}[Two local constructions]\label{local}
+Theorem \ref{three} holds in families (b) and (c).
+\end{cor}
+\begin{proof}
+All comparisons in (a) are nonzero trilinear tensors, including the empty and universal examples, so Theorem \ref{encode} proves (b). For a symmetric output $\Phi$ take the graded commutative algebra
+\[
+                    k\oplus V\oplus V^*\oplus k z .
+\]
+Use the unit, $xy=\Phi(x,y,-)$ for $x,y\in V$, and $x\lambda=\lambda(x)z$ for $\lambda\in V^*$, with other positive-degree products zero. Associativity on three elements of $V$ is symmetry. All other cases follow by degree. Conciseness says the products of two vectors span $V^*$, by duality. Thus the positive-degree ideal $\mathfrak m$ is the unique maximal ideal, $\mathfrak m^2=V^*\oplus kz$, $\mathfrak m^3=kz$, and the socle is exactly $kz$ by the perfect pairing. The algebra is local Gorenstein. An isomorphism identifies the triple products on $\mathfrak m/\mathfrak m^2$ up to a change of generator of $\mathfrak m^3$, so it gives projective congruence. Conversely a congruence extends by the inverse dual map on $V^*$ and by fixing $z$.
+
+For alternating $\Phi$ take $V\oplus V^*$ with central $V^*$ and bracket $[x,y]=\Phi(x,y,-)$. The Jacobi identity follows from centrality. Conciseness makes $V^*$ the entire center and the entire derived algebra. Any isomorphism on the quotient and center induces an equivalence of trilinear tensors by independent changes. Conversely a congruence induces an isomorphism as before. In either case Theorem \ref{encode} recovers precisely the original comparison. Necessity for these algebra comparisons follows from their simultaneous structure equations as in \S\ref{necessity}.
+\end{proof}
+
+\paragraph{Scope.}
+The single-field result classifies existential degree sets. Which individual extensions succeed is a finer question. The proof uses disconnected comparison spaces. The possible additive sets for a fixed connected stabilizer, and the smallest format realizing a given deletion pattern, are separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{Questions} J. Gray, \href{https://github.com/Jason1649/Math/blob/8c462a29b5fdc6b47b78a828c0df8305351e418f/research/tensor-galois/stupid-questions/Stupid-Questions.tex}{Stupid Questions}, \S1.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S\S2,4--5.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Extension degrees for tensor isomorphism}, \S\S2,5--6.
+\bibitem{Traces} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Traces.tex}{Field degrees of trace tensors}, \S1.
+\bibitem{Prices} \href{https://github.com/Jason1649/Math/blob/4c67d3d9c0154676af9d716942274fffc4d44674/research/tensor-galois/price-arithmetic/Whole-Prices.tex}{Whole shared indices and their prices}, \S4.
+\bibitem{Class} J. S. Milne, \emph{Class Field Theory}, the local reciprocity and Brauer invariant theorems. See also J.-P. Serre, \emph{Local Fields}, Springer, 1979.
+\bibitem{Hilbert} J.-P. Serre, \emph{Topics in Galois Theory}, second edition, 2008, Chapter 3, Hilbert irreducibility.
+\bibitem{GQ} J. A. Grochow and Y. Qiao, \emph{Isomorphism problems for tensors, groups, and cubic forms: completeness and reductions}, SIAM J. Comput. \textbf{52} (2023).
+\end{thebibliography}
+\end{document}

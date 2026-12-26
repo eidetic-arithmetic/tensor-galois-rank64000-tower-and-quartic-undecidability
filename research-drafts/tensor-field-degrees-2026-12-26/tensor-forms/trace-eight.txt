@@ -1,0 +1,6 @@
+296 subgroup classes, 27 after the regular orbit test
+SmallGrp ID, first orbits, second orbits, divisibility minima
+[ [ 6, 1 ], [ 1, 1, 6 ], [ 2, 3, 3 ], [ 2, 3 ] ]
+[ [ 12, 4 ], [ 2, 6 ], [ 2, 6 ], [ 2, 3 ] ]
+[ [ 48, 29 ], [ 8 ], [ 8 ], [ 2, 3 ] ]
+Verified all three actions.

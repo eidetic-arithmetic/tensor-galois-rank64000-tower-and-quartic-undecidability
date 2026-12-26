@@ -1,0 +1,4 @@
+All 81 binary tetrahedron assignments: {(): 45, (2,): 36}
+CRT tetrahedron: [(0, 1), (1, 0), (1, 1), (1, 2)] has cyclic kernel of order 6
+Nontrivial quadruple orbit: C2 for cyclic tests, zero after full local group
+Two tetrahedra sharing a site: C2 x C2

@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Arbitrary tensor orbits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Arbitrary tensor orbits}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{All degrees of a tensor orbit\\[5pt]\large From the entries of arbitrary tensors over a number field}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two tensors by their entries over a number field, determine all positive degrees of field extensions over which the tensors are isomorphic. We give a terminating procedure producing a finite union of positive parts of additive submonoids of the nonnegative integers. It also treats simultaneous comparisons with shared changes of basis and torsors under arbitrary affine algebraic groups. For each geometric component we reduce to one second cohomology class of a torus and a finite list of real places. We explain how to recover all inputs of the degree calculation from equations, even when localization alone loses the obstruction. For a connected stabilizer every successful product of fields can be replaced by a single field of the same degree with full symmetric group and specified completions. The algorithm is a decidability result with no practicality bound.
+\end{abstract}
+
+\section{The field is allowed to vary}\label{intro}
+Let $k$ be a number field given by exact data. For tensors $X,Y$ of a fixed format use independent invertible changes at the sites, over the same field. Put
+\[
+            \SpecD(X,Y)=\{[K:k]:K/k\text{ finite and } X_K\simeq Y_K\}.
+\]
+The existence of one such field of each specified degree is at issue. Different fields of the same degree can give different answers. There is no promise that either tensor becomes a product of shared indices, or that either has full singleton flattening ranks.
+
+\begin{thm}[From entries to all degrees]\label{main}
+There is an algorithm which, given the two arrays over $k$, outputs finite lists of positive integers $B_1,\ldots,B_t$ such that
+\[
+             \SpecD(X,Y)=
+             \bigcup_{i=1}^t\left(\sum_{b\in B_i} b\N\right)\setminus\{0\},
+                      \qquad \N=\{0,1,\ldots\}.
+\]
+One can take $t=0$ for the empty set. The same holds for any finite list of simultaneous tensor comparisons with specified shared changes of basis, including dual actions. More generally the conclusion holds for the degrees of fields admitting a point on a given torsor under an affine algebraic group, with the group, torsor and action given by equations.
+\end{thm}
+
+For example one may impose all multiplication, unit, bilinear form and specified vector equations on the same change of basis. A single integer degree question is decidable, as are equality and inclusion of two such sets, by converting finitely generated monoids to finite unions of arithmetic progressions. A positive answer can be accompanied by a field and actual matrices, by enumeration of number fields and their elements. Negative answers use the finite calculation.
+
+Part XI of J. Gray's series \cite[\S20]{XI} decides rational orbit membership for a finite diagram over $\Q$, using geometric components and a local and Brauer--Manin search. Here we retain every orbit of components, including those defined over larger fields, and determine the whole degree set. The arithmetic input is the supported lattice calculation in \cite[Theorem 2.1]{Genus} and the disjoint degree calculation in \cite[\S\S2--4]{Degrees}. We prove how to reach it from equations. A central obstruction alone can miss an entire real isomorphism class.
+
+\section{Components and one central obstruction}\label{reduction}
+For the tensor problem take the affine scheme $\mathcal I$ of simultaneous isomorphisms, including inverse matrix variables. It is decidable by polynomial elimination whether $\mathcal I(\kk)$ is empty. Otherwise it is a torsor for the stabilizer $G$ of the source under composition on the right. Over a field of characteristic zero these algebraic groups are smooth. For the general assertion start directly with the given torsor.
+
+The geometric components of $\mathcal I$ form a finite Galois set. Choose one representative $Z$ of each orbit, let $F/k$ be its field of definition, and regard $Z$ as a torsor for the identity component $G^\circ_F$. Indeed after choosing a geometric point, the component containing it is a coset of $G^\circ$. Any point over $K$ fixes a geometric component under the Galois group over $K$, hence supplies an embedding of the corresponding $F$ in $K$. Conversely a point over an extension of $F$ is a point of $\mathcal I$ over that extension. Thus we can work over each $F$ and multiply the resulting degrees by $[F:k]$.
+
+Set $H=G^\circ_F$, let $U$ be its unipotent radical and $R=H/U$. Denote the class of $Z$ by $\eta$ and its image in $H^1(F,R)$ by $\eta_R$. Over every extension under consideration $\eta$ is neutral exactly when $\eta_R$ is neutral. The kernel is the image of $H^1(U)$ and this pointed set is trivial, since $U$ is split in characteristic zero and additive Hilbert 90 applies along a series with vector group quotients. We use nonabelian $H^1$ for groups and ordinary Galois cohomology for tori.
+
+\begin{lem}[Central resolution]\label{resolution}
+There are exact sequences over $F$
+\begin{equation}\label{seq}
+       1\to S\to B\to R\to1,\qquad 1\to J\to B\to P\to1
+\end{equation}
+with $S$ a central torus, $P$ a quasi-trivial torus and $J$ semisimple simply connected.
+\end{lem}
+\begin{proof}
+We give the construction to specify which part of a resolution is needed. Let $J$ be the simply connected cover of the derived group of $R$ and put $C=Z(R)^\circ$. The map $J\times C\to R$ is a central isogeny with kernel $D$ of multiplicative type, by the structure of reductive groups \cite{Groups}. Embed $D$ in a quasi-trivial torus $S_0$ by taking a permutation lattice mapping onto its character group. Form the central pushout
+\[
+                    B_0=(J\times C\times S_0)/D
+\]
+with opposite embeddings of $D$ on the two sides. Then $B_0\to R$ has kernel $S_0$, the map $J\to B_0$ is injective, and $B_0/J$ is a torus. Cover this torus by a quasi-trivial torus $P$ with torus kernel. On cocharacters use a surjection from a finite permutation lattice. Put $B=B_0\times_{B_0/J}P$. The kernel of $B\to R$ is the pullback of the central $S_0$ under $B\to B_0$, an extension of tori inside $S_0\times P$ and hence a central torus. Projection to $P$ has kernel $J$ as required.
+\end{proof}
+
+\begin{lem}[Real corrections]\label{adjust}
+For a torus $S$ over a number field $K$ the map $H^1(K,S)\to\prod_{v\ {\rm real}}H^1(K_v,S)$ is onto.
+\end{lem}
+\begin{proof}
+Embed $S$ in a quasi-trivial torus $P_0$ with quotient torus $A$, using a surjection onto its character lattice from a permutation lattice. Hilbert 90 identifies the local pointed sets with $A(K_v)/P_0(K_v)$, using the image of the latter group. The cosets are open since the quotient map is smooth. It suffices to approximate simultaneously at the real places in $A$.
+
+Choose a finite Galois splitting group and a permutation lattice mapping onto the cocharacter lattice of $A$ surjectively on the invariants of each subgroup, by using the orbit of each vector in a basis of each fixed lattice. The resulting cover $P_1\to A$ has torus kernel with cocharacter lattice $N$ satisfying $H^1(D,N)=0$ for every subgroup $D$ by Shapiro. Over $\mathbb R$ the exponential sequence identifies $H^1$ of the kernel torus with $\ker(1+\tau:N\to N)/(\tau-1)N$, for $\tau$ the action of complex conjugation. This vanishes by the stated condition, including trivial action since $N$ is free. Thus $P_1(K_v)\to A(K_v)$ is onto at each real place. Weak approximation for the quasi-trivial $P_1$ proves the assertion.
+\end{proof}
+
+Take the connecting class $\delta=\partial\eta_R\in H^2(F,S)$ of the first sequence in \eqref{seq}. Let $B_\infty$ be the real places of $F$ where the original component has no point.
+\begin{prop}[The two tests]\label{two}
+For every finite extension $K/F$ the component $Z$ has a $K$-point exactly when
+\[
+          \res_{K/F}\delta=0\quad\text{and no real place of }K
+                   \text{ lies over } B_\infty.
+\]
+\end{prop}
+\begin{proof}
+Necessity follows by restriction. For sufficiency use all groups over $K$. Vanishing gives a lift $\beta\in H^1(K,B)$ of the reductive class. At each real place the reductive class is neutral, so the local lift is in the image of $H^1(K_v,S)$. Twisting $\beta$ by one global inverse correction from Lemma \ref{adjust} makes it neutral at every real place and preserves its image, since $S$ is central.
+
+Now $H^1(K,P)=1$ by Hilbert 90. Lift the corrected $\beta$ to $j\in H^1(K,J)$. At each real place $j_v$ is the boundary of some $p_v\in P(K_v)$. The boundaries are locally constant since $B\to P$ is smooth, so weak approximation for $P$ gives a single $p\in P(K)$ whose boundary agrees at all real places. For a semisimple simply connected group over a number field,
+\[
+                 H^1(K,J)\longrightarrow\prod_{v\ {\rm real}}H^1(K_v,J)
+\]
+is injective by the Kneser--Harder--Chernousov theorem and local vanishing at the finite places \cite{Hasse}. Equivalently use the Hasse principle for the kernel and twist by the class being compared. Thus $j$ is the boundary of $p$. It maps to the neutral element, as required. This reasoning uses pointed-set exactness for the second sequence. No addition of classes in $H^1(K,J)$ is needed.
+\end{proof}
+
+\section{Taking the union over fields}\label{union}
+We first prove the form of the answer, assuming the finite data in the proof have been computed. Fix a component field $F$, its class $\delta$ and a finite Galois splitting field $L/F$ of $S$. For each subgroup of $\Gal(L/F)$ let $F'$ denote its fixed field. Over $F'$ retain the restricted class $\delta'$ and every real place lying over $B_\infty$.
+
+Use the disjoint degree calculation of \cite[Proposition 4.2]{Degrees} with base $F'$, splitting field $L$, and class $\delta'$. At a retained real place allow complex factors only. Write $M_{F'}$ for the resulting set of degrees with zero adjoined. These restrictions preserve the proof of that proposition. Indeed one simply removes the prohibited local type before making the finite lists. Concatenation of two allowed lists remains allowed, and the explicit even degree in that proof already uses only complex factors at real places. All local-to-global uses of weak approximation still apply. In particular each $M_{F'}$ is a nonzero finitely generated additive monoid.
+
+To spell out the information retained in this calculation, use the permutation lattice $C$ containing the character lattice of $S$ from \cite[\S2]{Genus}. At finitely many places, including all real places and one finite representative for every cyclic subgroup, take local fixed vectors in $C$. Require them to have a common image modulo the character lattice. A supported class is a character of this integral presentation, with the diagonal and real norm relations imposed. For each local field factor over a specified place the transfer sums over cosets of the smaller decomposition group in the old one, with multiplicity the remaining disjoint degree. The original character must annihilate the transfer on the entire new common-image lattice, including the cyclic lift conditions. This accounts for globally nonzero classes that are zero at every completion. The local degree sets are effective progressions with finitely many exceptions by \cite[Theorem 2.1]{Degrees}. For fixed types and total residues modulo the class order, the remaining common-image test is constant. Thus finitely many operations on progressions suffice.
+
+The answer is
+\begin{equation}\label{answer}
+              \bigcup_{Z}\ \bigcup_{F'} [F':k]\,(M_{F'}\setminus\{0\}),
+\end{equation}
+where $Z$ ranges over the chosen representatives and the inner fields are taken for that representative. In fact, for a point over a field $K$ choose the embedding of the component field and take $F'=K\cap L$. Conversely, the calculation for $F'$ supplies a field disjoint from $L$ over $F'$ and satisfying both conditions of Proposition \ref{two}. This proves \eqref{answer}. In particular the least successful field degree, when there is one, is at most the minimum of the explicit bounds obtained by multiplying the even witness degrees by $[F':k]$.
+
+\section{Recovering the inputs from equations}\label{effective}
+We give details of termination, since a classification by continuous cohomology by itself is insufficient for an algorithm. We use ordinary effective arithmetic of algebraic numbers and number fields, primary decomposition and elimination over the algebraic numbers, and decision over real closed fields. Throughout, searches over finite algebraic extensions, equations and maps are interleaved by finite description length. Thus no single unsuccessful candidate is allowed to hold up an infinite search.
+
+\subsection{Components and certificates for groups}
+Compute the geometric irreducible components. They are precisely the connected components for a smooth algebraic group or its torsor, since a regular local ring is a domain and the components are translates after a geometric choice of base point. Take a finite normal coefficient field and compute the permutation action by comparing conjugate ideals. Taking stabilizers gives the fields of definition. One can descend the equations, for instance by taking the unique reduced Gr\"obner basis of each ideal for a fixed ordering. Its coefficients are fixed by the stabilizer. Real decision on these equations at each real embedding gives the finite excluded list. Existence of a geometric point on each component allows one to find one by enumeration.
+
+The following search avoids assuming a black box for a preferred reductive quotient. Enumerate affine groups and homomorphisms over $F$ giving $H\to R$ and \eqref{seq}. Use radical ideals and regular maps, including the group operations. Polynomial algorithms check the group laws, the prescribed kernels, centrality and exactness on geometric points. In characteristic zero these data describe the required group sequences. Affine embeddings and isomorphisms may be included by exhibiting mutually inverse maps onto closed subgroups. The following additional conditions have finite certificates.
+\begin{enumerate}
+\item The first map $H\to R$ is surjective with unipotent kernel. In a faithful matrix representation check conjugacy of the kernel into the upper unitriangular group over the algebraic closure. It is enough to find one such quotient.
+\item The group $S$ is a torus, with a supplied isomorphism over a finite normal extension to a product of copies of $\Gm$. Verify the isomorphism and its inverse. The group $P$ is identified over $F$ with a product of restrictions of scalars of $\Gm$ from explicit finite separable extensions.
+\item Check geometric connectedness of $J$ and nonsingularity of the Killing form on its Lie algebra. These give semisimplicity in characteristic zero. Check simple connectedness as below.
+\end{enumerate}
+
+For the last check, supply over the algebraic numbers a split torus $D\hookrightarrow J$ and finitely many morphisms of algebraic groups $\SL_2\to J$ whose diagonal cocharacters land in $D$ and span $X_*(D)$ over $\Z$. Check maximality by equality of $\Lie(D)$ with its centralizer in $\Lie(J)$, and integral spanning by Smith form on the exponents of Laurent monomials. For a simply connected semisimple group the simple coroots and their root homomorphisms give this certificate by the structure theorem \cite{Groups}. Conversely, under a central covering of $J$ by a connected semisimple group every one of these $\SL_2$ maps lifts, by simple connectedness of $\SL_2$ (take the identity component of the pullback). The inverse image of a maximal torus is a maximal torus, since a central isogeny maps maximal tori onto maximal tori and its kernel lies in them. The induced sublattice of cocharacters therefore contains the specified spanning set. Its index is one, so the covering has degree one. This includes the trivial group with the empty basis.
+
+The unipotent radical and Lemma \ref{resolution} ensure that the search succeeds. Any groups certified in this way suffice for Proposition \ref{two}. In particular no canonicity of a chosen resolution has been assumed.
+
+\subsection{From a point to a supported character}
+For the right torsor take a geometric point $z$ and solve $z h_\sigma=\sigma z$. This is a cocycle with values in $H$ factoring through a finite Galois extension. Compute its image in $R$ and choose arbitrary geometric lifts $b_\sigma$ in $B$ over a larger finite normal field, one lift for each original value. Inflating the indices accordingly, form
+\[
+                b_\sigma\,\sigma(b_\tau)\,b_{\sigma\tau}^{-1}\in S .
+\]
+These values give a finite cocycle representing $\delta$. Read off the Galois action on the character lattice of $S$ from the monomial changes of coordinates of the given splitting. A splitting field need not contain the coefficients of the cocycle.
+
+For clarity we describe the procedure over $F$ itself. It works over any intermediate field by restricting the cocycle. Let $N=X_*(S)$ and form a permutation lattice $P_0\to N$ surjecting on all subgroup invariants as in Lemma \ref{adjust}. Use $C=P_0^*$ and $M=N^*$. Writing $T_0$ for the corresponding quasi-trivial covering torus, the map
+\[
+                      H^2(F,T_0)\longrightarrow H^2(F,S)
+\]
+is onto by \cite[\S2, equation (2)]{Genus}. In brief the kernel torus has zero $H^3$ at real places by the invariant-surjection property and periodicity. Global $H^3$ is detected at real places. This is why a cover with control of the fixed sublattices was used.
+
+Search over finite normal extensions and finite tables for a $2$-cocycle with values in $T_0$ and a $1$-cochain with values in $S$ identifying its image with the displayed cocycle up to coboundary. Each proposed identity is an exact algebraic-number test. Such tables exist by surjectivity and continuity, since continuous cochains from powers of a profinite group into a discrete group of geometric points factor through finite quotients after enlarging the coefficient field. This search retains the full class, even if all its local restrictions vanish.
+
+For each permutation orbit restrict to the stabilizer of a letter and evaluate at it. By Shapiro this gives a finite multiplicative cocycle over the orbit field, hence an explicit crossed product there. The Brauer class is supported on a computable finite set. Include the infinite places, ramification of the normal coefficient field, and primes where any cocycle entry has a zero or pole. Elsewhere the local cocycle has unit values on an unramified cyclic group and vanishes in cohomology, by surjectivity of the unit norm. Enlarge $\Sigma$ to include all places below the listed ones, the ramification of $L$ and finite representatives of the cyclic subgroups, found by enumeration and Chebotarev.
+
+The local invariants of these crossed products now give the required character. On a vector $y_v\in C^{D_v}$ sum the coefficient on each orbit of letters times the invariant at the corresponding place of the orbit field, counting the orbit once. Sum over $v$ and restrict to the common-image lattice. Reciprocity kills the diagonal, and the archimedean invariant kills the norm relations. This is precisely the permutation presentation of \cite[\S2]{Genus} applied to the lift. Hence it computes $\delta$ in that presentation, independently of the successful lift found by the search.
+
+\subsection{Effective local input without an invariant oracle}
+At a real place the invariant is zero or $1/2$ according to splitting, decidable by real closed fields. At a finite place let $A$ have degree $m$ over the completed orbit field $K$. Its invariant is some $j/m$ by local class field theory \cite{Serre}. Take the unramified cyclic algebra of degree $m$ with arithmetic Frobenius and parameter $\pi^j$, in the convention giving invariant $j/m$, for $0\le j<m$. These model algebras can be defined using algebraic numbers in the completion. For example lift a separable irreducible residue polynomial, identify Frobenius on its roots by reduction, and choose a uniformizer in the number field. Search in parallel for a splitting of $A$ tensored with each opposite model. Exactly one model gives a matrix algebra.
+
+Here is a justification of the positive search just used. For a smooth variety over a number field, existence of a point over a finite completion implies existence of one there with algebraic coordinates. At a smooth point choose an \'etale chart to affine space on a neighborhood defined over the number field, by a nonvanishing Jacobian minor. Its local image contains an open set by the inverse function theorem. Choose number-field parameters in this set. The fiber on the chart is zero-dimensional, so the point obtained is algebraic. Search for such points by enumerating finite number fields over the ground field with a place of local degree one above the specified place and testing coordinates exactly. This works with finitely many prescribed local algebraic coefficients by starting with their common number field and its chosen place. The isomorphisms to a matrix algebra form a smooth scheme, geometrically a torsor under a projective linear group. Thus one of the finitely many searches succeeds and determines the invariant. This argument needs no negative stopping test for one isolated search.
+
+Finally, the local calculations in \cite[\S2]{Degrees} enumerate only finitely many degrees individually. Unramified and Eisenstein defining polynomials there can use representatives in number fields. All required intersections and embeddings for a finite list of such local fields can also be calculated by taking a common global normal closure of their defining polynomials and computing a decomposition group at the chosen place. The subgroup fixing a selected root gives the corresponding local field. This includes intermediate fields of the local splitting extension. Ordinary prime ideal arithmetic supplies the decomposition groups. These observations finish the effectivity argument for Theorem \ref{main}.
+
+\section{A successful field can be replaced}\label{replace}
+There is a sharpening of \eqref{answer}. For each component it suffices to take $F'=F$. In particular when the geometric stabilizer is connected the entire positive set is additive. The point is that shrinking the Galois group of the torus introduces possible extra tests for vanishing. Keeping the full group and the same completions can only remove tests.
+
+\begin{thm}[Replacement and approximation]\label{replaceThm}
+Let $Z$ be a torsor under a connected affine algebraic group over a number field $F$. Suppose $Z$ has a point over each field factor of a finite \'etale $F$-algebra $A$ of dimension $d>0$. Given any finite set of places and any finite extension $N/F$, there is a field $E/F$ of degree $d$ such that
+\begin{enumerate}
+ \item $E$ has the prescribed completions $A\otimes_F F_v$ as \'etale algebras at all the given places,
+ \item the normal closure of $E$ has group $\mathfrak S_d$ and is linearly disjoint from $N$,
+ \item $Z(E)\ne\varnothing$.
+\end{enumerate}
+For $d>1$ one can make the normal closures successively disjoint from the compositum of all earlier ones.
+\end{thm}
+
+\begin{proof}
+Take the reduction of Proposition \ref{two}, and a permutation lift of $\delta$ as in \S\ref{effective}. Write $G=\Gal(L/F)$, $M=X^*(S)\subset C=P_0^*$ and $b:C\to C/M$. Enlarge the given set of places to a set $\Sigma$ as in that construction, including the entire support of the lift. We claim that \emph{every} degree-$d$ field $E$ disjoint from $L$ with the indicated completions on $\Sigma$ works. The condition at real places is immediate.
+
+Here is the comparison of characters in detail. For a place $v\in\Sigma$ fix a decomposition group $D_v\le G$. For each field factor $W$ of $A\otimes F_v$ choose a local embedding and let $U_W\le D_v$ be the image of its local Galois group. For the disjoint field $E$, a test tuple in the supported lattice over $E$ gives vectors
+\[
+ y_W\in C^{U_W},\qquad b(y_W)=b_0\in(C/M)^G .
+\]
+There is a lift of $b_0$ in $C^J$ for every cyclic $J\le G$, since the lattice over $E$ includes cyclic representatives. At complex places take arbitrary lifts as in \cite[\S3]{Degrees}.
+
+Write $A=\prod_i K_i$. For one $K_i$ choose a global embedding, giving an action through a subgroup $H_i\le G$. On the places of $K_i$ over $\Sigma$, take the very same $y_W$ in the local identifications. Explicitly, if the local choice relative to the global embedding is $g$ so the local group in $H_i$ is $g^{-1}U_Wg$, take $g^{-1}y_W$ in global coordinates. Its image is still $b_0$ by $G$-invariance. For any extra cyclic representatives needed over $K_i$ there are lifts of this same value by the cyclic condition, since every cyclic subgroup of $H_i$ is cyclic in $G$. We have produced an allowed test tuple over $K_i$. The permutation presentation remains valid on restriction to $H_i$ since surjectivity on subgroup invariants was imposed for every subgroup.
+
+The character over $K_i$ evaluates to zero on this tuple by hypothesis. Its evaluation is a sum of local evaluations of the restricted permutation lift, all supported over $\Sigma$. Each of those terms depends only on the local extension $W/F_v$ and the vector in its local coordinates. Indeed a Brauer invariant is multiplied by the relative local orbit-field degree, and conjugation merely transports the letter. Thus their sum over $i$ is precisely the value of the restricted character on the original test tuple over $E$. Every such value vanishes. This proves the claim, including when the original fields meet $L$ nontrivially.
+
+For existence enlarge $N$ to a finite Galois extension containing $L$. Use the polynomial approximation of \cite[Lemma 4.1]{Degrees}. At additional large finite primes split completely in $N$ prescribe squarefree reductions with cycle types
+\[
+                (d),\qquad (d-1,1),\qquad (2,1^{d-2})
+\]
+for $d\ge3$. There are enough distinct linear factors at large primes. The first gives irreducibility over $N$. The three Frobenius elements lie in the permutation group over $N$, which is transitive, then doubly transitive by the second element, and hence contains all transpositions by the third. Thus it is $\mathfrak S_d$ already over $N$, giving the required disjointness of the normal closure. For $d=2$ use just the first type. For $d=1$ the assertion is immediate. Iteration with larger $N$ gives the last assertion.
+\end{proof}
+
+The proof applies verbatim to simultaneous vanishing of any finite list of second cohomology classes of tori, with any fixed real exclusions. Take their product torus and include all supports. This conclusion uses the character argument directly. A class in degree two need not itself be a torsor for the torus.
+
+\begin{cor}[One monoid per component orbit]\label{one}
+In Theorem \ref{main} at most one list is needed per Galois orbit of geometric components. It suffices to use $[F:k]M_F$ in \eqref{answer}. When the stabilizer is connected, the dimensions of finite \'etale algebras giving isomorphism are exactly the successful field degrees. On two or more sites these degrees also equal the possible dimensions of auxiliary \'etale trace multipliers giving isomorphism of the tensors for a single comparison.
+\end{cor}
+\begin{proof}
+Any successful field over $F$ can be replaced by one disjoint from $L$. Apply Theorem \ref{replaceThm} also to products of successful fields. For the last assertion apply \cite[Theorem 1.1]{Degrees} to nonzero concise tensors. For arbitrary nonzero tensors first restrict to their intrinsic site supports, the images of the singleton flattenings into the site spaces. These supports commute with field extension and tensor product, since the flattenings do. Isomorphisms on supports extend to the ambient spaces. A zero tensor is immediate.
+\end{proof}
+
+\begin{cor}[Primitive fields]\label{primitive}
+Call a field extension primitive if it has no strict intermediate field. The set of successful primitive degrees is the union of
+\begin{enumerate}
+\item the full positive monoids of components defined over $k$, and
+\item the single degree $[F:k]$ for every other representative with $F/k$ primitive and $Z(F)\ne\varnothing$.
+\end{enumerate}
+For degree $d$ fields with normal closure group $\mathfrak S_d$ in its natural action, require that same group in the second condition. Both lists are effective.
+\end{cor}
+\begin{proof}
+A point determines an embedding of $F$. Primitivity forces $F=k$ or $F$ equal to the successful field. In the former case apply Theorem \ref{replaceThm}. The natural action of $\mathfrak S_d$ is primitive for $d>1$. Subfields and the permutation group of the normal closure are computable by finite Galois theory. Test $Z(F)$ by degree one over $F$.
+\end{proof}
+
+\paragraph{Two sharp distinctions.}
+For the two four-dimensional quadratic forms $q=\sum_{i=1}^4 x_i^2$ and $-q$, include the same nonzero volume form on both sides. The stabilizer is $\mathrm{SO}(q)$ and the geometric isomorphism $iI_4$ has determinant one. Its cocycle through $\Q(i)/\Q$ has value $-I_4$ at conjugation. For the Hamilton quaternion algebra $D$, the action $x\mapsto u x v^{-1}$ of $\SL_1(D)\times\SL_1(D)$ on its norm space gives the simply connected cover. Indeed over the algebraic closure this is the left and right action of $\SL_2$ on two by two matrices of determinant norm, with kernel the diagonal signs and image of dimension six. The cocycle lifts to the cocycle with value $(-1,1)$. Thus the central obstruction vanishes for the construction of Lemma \ref{resolution}, since the covering group maps to $B$. The forms have opposite signatures at the real place. By Proposition \ref{two} this is the only obstruction. The field degrees are precisely the positive even integers, and $X^d+2$ gives a field without real places for each such $d$.
+
+For a disconnected example take the pair of trace tensors in \cite[Theorem 6.1]{Degrees} with parameters $4,6$. The field degrees are multiples of four or six. Ten is a successful \'etale dimension and fails as a field degree. Moreover every successful field contains one of two fixed cyclic extensions of composite degrees four and six. Thus there is no successful primitive extension, even though there are infinitely many successful degrees. This explains why replacing a product of fields required control of the component.
+
+\paragraph{Relation with period and index.}
+For connected reductive groups over local and global fields Borovoi and Reichstein \cite[Theorem 1.5, Corollary 1.12]{BR} prove that their period divides the index and that the two have the same prime factors. The index records the gcd of the splitting degrees. The calculation here retains the individual degrees, including gaps before the eventual progression for a connected group. Our computational reduction uses the order of a chosen torus obstruction and a real-place test. We need no identification of that order alone with a period for the nonabelian class.
+
+\begin{thebibliography}{9}
+\bibitem{BR} M. Borovoi and Z. Reichstein, with appendices by M. Borovoi and P. Gille, \href{https://arxiv.org/abs/2403.07659}{The power operation in the Galois cohomology of a reductive group over a global field}, 2025.
+\bibitem{XI} J. Gray, \TG{XI}, \S20.
+\bibitem{Genus} \href{https://github.com/Jason1649/Math/blob/4c67d3d9c0154676af9d716942274fffc4d44674/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, \S2.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Degrees of tensor isomorphism}, \S\S1--4, 6.
+\bibitem{Groups} J. S. Milne, \emph{Algebraic Groups}, Cambridge University Press, 2017, on reductive groups, central isogenies and root data. See also J.-L. Colliot-Th\'el\`ene, \href{https://arxiv.org/abs/math/0609521}{R\'esolutions flasques des groupes lin\'eaires connexes}, \emph{J. reine angew. Math.} \textbf{618} (2008), 77--133, introduction.
+\bibitem{Hasse} V. Platonov and A. Rapinchuk, \emph{Algebraic Groups and Number Theory}, Academic Press, 1994, Theorems 6.4 and 6.6. See also D. Loughran, R. Takloo-Bighash and S. Tanimoto, \href{https://arxiv.org/abs/1705.09244}{Zero-loci of Brauer group elements on semi-simple algebraic groups}, Theorem 2.8.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, Springer, 1979, Chapters XII--XIII.
+\end{thebibliography}
+\end{document}

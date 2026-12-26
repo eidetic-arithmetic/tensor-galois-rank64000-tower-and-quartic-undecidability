@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The local-global kernel}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The local-global kernel}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\title{The local-global kernel of a shared tensor\\[4pt]\large Triple and quadruple orbits suffice}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed marked diagram of shared indices over a number field, the differences invisible at all completions form a finite group. We compute its dual by intersecting integer lattices from just two levels of the diagram, for arbitrarily many sites. With only triple labels the formula becomes a quotient of the cohomology of a two-dimensional complex. Every finite abelian group is realized over the rationals with transitive triple labels. Distinct classes in these families remain distinct without markings, and tensor powers act on the ambiguity by multiplication by the exponent of the power.
+\end{abstract}
+
+\section{The two matrices in the question}\label{formula}
+Let $k$ be a number field, $V$ a finite ordered set of sites, and $G$ the finite image of the absolute Galois group acting on a fixed diagram as in \cite[\S1]{Forms}. Write $P_F$ for the set of tuples of higher labels shared by all sites of $F$. Thus $P_F$ has one coordinate for every support $H\supseteq F$ of size at least three, with singleton coordinates allowed. The map $p_{F,J}:P_F\to P_J$ for $F\subset J$ forgets coordinates. All such maps are equivariant. Individual digits need not be permuted independently.
+
+We compare rational forms of the product of shared indices with these data. The marking identifies the full diagram with the specified one, and comparisons must preserve that identification. By \cite[Theorem 1.1]{Forms} the classes are elements of $H^2(k,Z_2)$ satisfying pair index bounds, where $Z_j$ is the kernel of the signed boundary $d_j:T_j\to T_{j-1}$ on the tori of nonzero functions on the $P_F$ at level $j$. Each nonempty marked fiber of localization is a torsor for
+\[
+ \mathcal A=\Sha^2(k,Z_2)=
+ \ker\left(H^2(k,Z_2)\longrightarrow\prod_v H^2(k_v,Z_2)\right).
+\]
+Indeed the image of a locally trivial class in the pair Brauer groups vanishes by Brauer reciprocity, hence addition preserves all index bounds. In particular the zero class and every element of $\mathcal A$ are available when all pair sizes are one.
+
+Put $C_j=\bigoplus_{|F|=j}\Z[P_F]$, with basis the individual elements, and define $\partial:C_3\to C_4$ as follows. A basis vector $[x]$ at $F$ contributes $(-1)^s[p_{F,J}(x)]$ to each $J=F\cup\{i\}$, where the added $i$ has position $s$ starting at zero in the sorted list $J$. Let $B_D=\partial(C_3^D)\subset C_4$ for any subgroup $D\le G$. Thus the matrix of generators of $B_D$ is obtained by summing columns over $D$-orbits, retaining the original rows. Multiplicities in the sums matter.
+
+\begin{thm}[The integral boundary test]\label{kernel}
+Take $\mathcal D$ to consist of all cyclic subgroups of $G$ and the decomposition groups at the ramified finite places of the diagram splitting field, up to conjugacy. With $A^\vee=\operatorname{Hom}(A,\Q/\Z)$ one has
+\begin{equation}\label{eq}
+          \mathcal A^\vee \simeq
+          \frac{C_4^G\ \cap\ \bigcap_{D\in\mathcal D} B_D}{B_G}.
+\end{equation}
+One representative per conjugacy class suffices. This formula needs no information about larger sets beyond what is already present in the two levels and their projections.
+\end{thm}
+\begin{proof}
+Kottwitz duality for tori, in the form recorded after \cite[I, Corollary 4.21]{Milne}, identifies $\mathcal A^\vee$ with $\Sha^1(k,X^*(Z_2))$. Write $M=X^*(Z_2)$. Its action factors through $G$. By inflation-restriction $H^1(k,M)=H^1(G,M)$, since a continuous homomorphism from the profinite kernel to the discrete free lattice has finite, hence zero, image. The same applies locally. Unramified decomposition groups are cyclic, all cyclic subgroups occur up to conjugacy by Chebotarev, and infinite decomposition groups are cyclic.
+
+The integrally exact geometric complex of \cite[Lemma 2.1]{Forms} gives
+\[
+                   0\longrightarrow M\longrightarrow C_3
+                          \xrightarrow{\partial} B_1\longrightarrow0 ,
+\]
+where $1$ is the trivial subgroup. Indeed the map on characters of the torus boundary sends each point to its image, with the indicated incidence sign. Its kernel is the character lattice of $T_3/Z_3=Z_2$. For every subgroup $D$, $H^1(D,C_3)=0$ by the permutation basis and Shapiro. Thus $H^1(D,M)= B_1^D/B_D$ functorially for restrictions. A $G$-fixed representative dies everywhere exactly when it belongs to every $B_D$. Conjugate tests agree on that representative. This proves \eqref{eq}.
+\end{proof}
+
+\paragraph{Computing the quotient.}
+Start with the column lattice of $G$-orbit sums in $C_4$. To intersect column lattices $A,B$, take an integral kernel basis of $(A,-B)$ and apply $A$ to the first block of its vectors. Replace by a column Hermite basis. Finally express the columns of $B_G$ in the basis of the intersection and read the nonunit Smith factors. The last quotient is finite because positive cohomology of a finite group on a lattice is finite. Merely intersecting the rational spans loses precisely the desired information.
+
+\section{When no label uses four sites}\label{triples}
+For a triple $F$ write $g_F(D)$ for the gcd of the $D$-orbit lengths on $P_F$, using one for a trivial label. Now $C_4$ has one point per four-set, the action there is trivial and
+\[
+ B_D=\partial\left(\bigoplus_{|F|=3}g_F(D)\Z[F]\right),
+\]
+where $\partial$ is ordinary simplex coboundary. Let $d$ denote the ordinary coboundary from pairs to triples. Define
+\[
+ Q_D=
+ \frac{\bigoplus_{|F|=3}\Z/g_F(D)}
+      {\im\big(d\colon\Z^{\binom{|V|}2}\to\bigoplus_{|F|=3}\Z/g_F(D)\big)} .
+\]
+Exactness of the full simplex at triples identifies $Q_D$ with $B_1/B_D$. Under restriction the map is reduction of coordinates. Hence
+\begin{equation}\label{relative}
+                 \mathcal A^\vee=\ker(Q_G\longrightarrow\prod_{D\in\mathcal D} Q_D).
+\end{equation}
+When every active triple has the same global gcd $m$, $Q_G$ is ordinary $H^2$ with $\Z/m$ coefficients of the complex whose triangles are those active triples and whose one-skeleton is complete. This uses simplicial degree two for triples. There are no higher simplices in this description. When the local gcds are either $m$ or one the maps simply restrict to the remaining triangles.
+
+\begin{prop}[Forgetting names and taking powers]\label{powers}
+For triple labels with arbitrary pair sizes the centralizer of the marked action acts trivially on $\mathcal A$. The forms represented by its elements remain distinct unmarked. For the Cartesian $n$th power of the label diagram its local-global group identifies canonically with $\mathcal A$, and taking tensor powers on these forms acts by $\xi\mapsto n\xi$.
+\end{prop}
+\begin{proof}
+In \eqref{eq} all diagram permutations act trivially on $C_4$. Naturality of the pairing gives the first assertion, and the change-of-marking action is the one in \cite[Theorem 1.1]{Forms}. For each $D$ the gcds on $P_F^n$ agree with those on $P_F$, by the equivariant projection and diagonal maps in opposite directions. The splitting group is unchanged. Each projection induces the identity at level four in the dual calculation, hence the same isomorphism on the kernels. The product rule of \cite[Proposition 4.1]{Forms} adds these $n$ pullbacks.
+\end{proof}
+Thus local agreement with one fixed marking can conceal the exact first power at which two tensors become equivalent. This effect is distinct from varying the number of copies of a cut price that has an integral inventory.
+
+\section{A sharp supply of triangles}\label{surfaces}
+Let the active triples be the triangular faces of a connected closed orientable triangulated surface, with all other labels trivial. For arbitrary orbit gcds we then have
+\[
+ Q_D\simeq\Z/m_D,\qquad m_D=\gcd_{\text{faces }F} g_F(D).
+\]
+Indeed each edge identifies its two incident oriented face generators because the orientations are opposite on the edge. The dual graph is connected, so the presentation has one generator with exactly the indicated relations. Maps between these groups are reductions. Consequently the order of the cyclic group $\mathcal A$ is $m_G/\operatorname{lcm}_D m_D$.
+
+\begin{lem}[A locally cyclic extension]\label{cyclic}
+For any $m\ge2$ there is a Galois extension of $\Q$ with group $(\Z/m)^2$ and every decomposition group cyclic.
+\end{lem}
+\begin{proof}
+Choose a prime $p\equiv1\bmod 2m$ and take the degree-$m$ subfield $L$ of $\Q(\zeta_p)$. Choose a different prime $q$ split completely in the compositum of $L$ with the splitting field of $X^m-p$ and $\Q(\zeta_{2m})$, using Chebotarev. The degree-$m$ subfield of $\Q(\zeta_q)$ is disjoint from $L$ by the coprime cyclotomic conductors. The prime $q$ splits in $L$, and $p$ is an $m$th power modulo $q$ so splits in the second field. Thus at either ramified prime only one cyclic factor contributes. All other finite places are unramified and both fields are real.
+\end{proof}
+
+\begin{thm}[Optimal number in the surface construction]\label{sharp}
+Use the extension of Lemma \ref{cyclic}, and let each face carry the transitive $m$-letter action of a surjective character $(\Z/m)^2\to\Z/m$ by translation. The full group of order $m$ occurs on a given such surface exactly when the characters can be chosen to cover every prime-power direction in the sense below. The least number of faces needed among these surfaces is the smallest even integer at least
+\[
+              \max\left(4,\ \max_{p^a\parallel m}p^{a-1}(p+1)\right).
+\]
+\end{thm}
+\begin{proof}
+For a cyclic group generated by $g$, $g_F(D)$ is the order of the image of $g$ at that face. Consequently the kernel has full order precisely when for every $g$ and every $p^a\parallel m$ some face kills $g$ modulo $p^a$. The face may depend on $p$. This is the direction condition.
+
+Over $R=\Z/p^a$ a primitive vector has at least one unit coordinate. It generates a free line and is killed by exactly one kernel line of a surjective character, namely that same line. Every vector belongs to some such line by dividing out a common power of $p$. Their number is
+\[
+                \frac{p^{2a}-p^{2(a-1)}}{p^a-p^{a-1}}
+                        =p^{a-1}(p+1).
+\]
+Thus one face per direction is necessary for this prime. It suffices to take the maximum of the counts, list every direction at each prime with repetitions if needed, and combine the corresponding primitive character rows by the Chinese remainder theorem. The resulting actions together are faithful since their kernels intersect trivially. Closed triangulated surfaces have an even number of triangles, at least four. Starting with the tetrahedral sphere and subdividing a face into three realizes every such even number.
+\end{proof}
+
+\begin{cor}[Every finite abelian ambiguity group]\label{all}
+Every finite abelian group occurs as the marked localization kernel over $\Q$ with only triple labels, all nontrivial labels transitive. The tensors can have connected support. In the fiber of the zero class, distinct global classes remain inequivalent even without the marking, and a difference of order $m$ first disappears at tensor power $m$.
+\end{cor}
+\begin{proof}
+Use one sphere per cyclic summand of order at least two. Join successive spheres at one vertex each, with no shared edges, and use the compositum of the indicated extensions. Choose new conductor primes at each step, avoiding the finitely many already used. This is possible in both prime choices of Lemma \ref{cyclic}. The ambient cyclotomic fields have pairwise coprime conductors and their compositum has the product Galois group by the Chinese remainder theorem. This remains true for the chosen independent subfields. Although the decomposition groups of the compositum need not be cyclic, their projections in each component are cyclic. The groups $Q_D$ split over the spheres because no edge occurs in two components. In each component the local groups vanish and the global group has the desired order. Apply \eqref{relative}, finite abelian duality and Proposition \ref{powers}. The trivial group is obtained already from a single face.
+\end{proof}
+
+One can keep the maximum site dimension at most $m_{\max}^8$ for nontrivial groups, where $m_{\max}$ is the largest cyclic order used, at the expense of extra faces. Use a cylinder formed by successive triangular rings with corresponding vertices connected. Split each quadrilateral by the diagonal from a lower vertex to the next upper vertex in cyclic order. Cap the ends by triangles. An interior vertex has degree six, and an end vertex degree four. Increase the number of rings until all directions fit. Glue the chain using distinct end vertices. At most eight labels then meet a site.
+
+\section{What is being measured}\label{limits}
+For example use a tetrahedron with three nontrivial quadratic characters of a locally cyclic biquadratic extension and repeat one of them on the fourth face. The kernel has order two. Using just two distinct independent characters, each twice, gives the same edge sizes and the same geometric cut prices but a trivial kernel. A cyclic subgroup acts without fixed points in both characters simultaneously. This is the distinction between a global arithmetic ambiguity and an ordinary rank deficit.
+
+The formulas take the finite Galois action and local subgroup list as inputs. They classify differences under a common marking. They do not solve the orbit comparison problem for two different diagrams. The accompanying program works with integer lattices and includes a case with nontrivial quadruple orbits. The surface count is sharp within its stated architecture. Other finite actions, intransitive labels and higher supports have different resource costs.
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, \S\S1--4 and 8--9, 26 December 2026.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems}, second edition, 2006. See the Kottwitz pairing after I, Corollary 4.21.
+\bibitem{Serre} J.-P. Serre, \emph{Galois Cohomology}, Springer, 2002. See also J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999, for Chebotarev and the cyclotomic splitting rule.
+\end{thebibliography}
+\end{document}

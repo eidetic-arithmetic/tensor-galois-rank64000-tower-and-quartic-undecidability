@@ -1,0 +1,9 @@
+Rejected singular, nonreduced and noncommuting examples
+81 scrambled quadratic comparisons, 17 rational matches
+12 scrambled cubic comparisons over four algebra types
+A nonnormal cubic needs degree 6 to split. Rational scalar comparison passed.
+Gray XI §19 pair recovered from integer cubes, all even degrees, primitive degree 2
+eight letters, splitting degree 6, field multiples [2, 3], primitive degrees [2, 3]
+  Verified three matrix changes and rejected a changed coefficient at every witness degree
+five letters, splitting degree 18, field multiples [6, 9], primitive degrees []
+  Verified three matrix changes and rejected a changed coefficient at every witness degree

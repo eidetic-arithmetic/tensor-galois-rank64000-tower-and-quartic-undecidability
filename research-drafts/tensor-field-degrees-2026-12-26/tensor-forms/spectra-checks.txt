@@ -1,0 +1,8 @@
+28^3 tables with 84 entries each. Both units and 43904 associative triples verified.
+Two invertible field maps, 1568 products checked. All four changed inputs rejected.
+Symmetric and alternating lifts in dimension 59: centroid rank 3480 mod 101, all eight supports.
+Symmetric and alternating lifts in dimension 79: centroid rank 6240 mod 101, all eight supports.
+Symmetric and alternating lifts in dimension 153: centroid rank 23408 mod 101, all eight supports.
+Parity truth tables: 1022 assignments through nine simultaneous tests
+Canonical arithmetic: 1088 sets and 12100 pairs of upward sets
+Joint degree patterns: 395 valid descriptions reconstructed, 73333 rejected

@@ -1,0 +1,11 @@
+120 pairs of progression lists, all degrees 0 through 100
+Cyclic labels: 44342 degree tests for 231 generator lists
+Degrees 4 or 6 as divisors: 10 works only with a product of fields
+Dyadic construction, attainable positive degrees: ((4, 4), (6, 4))
+Invisible tetrahedral difference: exact marked splitting degrees 2,4,6,...
+Verified changing a local subgroup and taking a complex place
+Two field relations, associative quaternion multiplication and norm(pi) = 41
+Eight primes above 41, one obstruction at (z,w) = (27, 35)
+Both witness polynomials irreducible mod 41, cubic unramified at 2
+Matrix trace 1024 nonzero entries, cyclic, all singleton ranks 32
+Quaternion trace 5120 nonzero entries, cyclic, all singleton ranks 32

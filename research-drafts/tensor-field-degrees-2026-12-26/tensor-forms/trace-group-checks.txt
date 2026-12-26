@@ -1,0 +1,9 @@
+n=1, labelled subgroups 1, 1 singles, 0 pairs, 0 triples
+n=2, labelled subgroups 5, 2 singles, 0 pairs, 0 triples
+n=3, labelled subgroups 60, 4 singles, 0 pairs, 0 triples
+n=4, labelled subgroups 2976, 8 singles, 0 pairs, 0 triples
+n=5, labelled subgroups 101921, 16 singles, 5 pairs, 0 triples
+n=6, labelled subgroups 22319416, 30 singles, 11 pairs, 0 triples
+n=7, labelled subgroups 1840312888, 57 singles, 60 pairs, 1 triples
+Witness group tests [('direct product', 15), ('quadratic quotient', 3), ('separate construction', 5), ('solvable', 172)]
+Part XI Fano pair, divisibility minima 8,28,42

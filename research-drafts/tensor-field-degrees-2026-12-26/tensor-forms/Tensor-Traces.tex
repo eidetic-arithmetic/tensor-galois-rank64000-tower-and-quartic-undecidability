@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Field degrees of trace tensors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Field degrees of trace tensors}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\An}{\mathfrak A}
+\newcommand{\BI}{\operatorname{Bij}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\title{Field degrees of trace tensors\\[5pt]\large The five-letter threshold and the eight-letter threshold}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For tensors geometrically equivalent to a three-site diagonal, the degrees of fields giving an isomorphism are unions of sets of multiples. Nonadditivity first occurs on five letters. Failure of descent when the successful degrees have greatest common divisor one first occurs on eight letters. We prove sharp bounds, classify the eight-letter exceptions by a finite group calculation, and give an algorithm from rational arrays to field polynomials and change-of-basis matrices. We compute the complete lists of attainable degree sets through seven letters. In particular two explicit sextic fields give precisely the multiples of 36 or 90.
+\end{abstract}
+
+\section{One tensor, three changes of basis}
+Let $k$ be a number field. For a finite \'etale $k$-algebra $A$ of dimension $n$ write
+\[
+             D(A)(x,y,z)=\Tr_{A/k}(xyz).
+\]
+Use independent invertible changes on the three arguments. Over an algebraic closure this tensor is the diagonal on $n$ letters. The converse, including recognition from the entries, is recalled below. Write $\SpecD$ for the set of positive field degrees giving an isomorphism of two tensors. For a list of positive integers we use the notation
+\[
+             \langle d_1,\ldots,d_j\rangle_\times
+                 =\bigcup_i d_i\Z_{>0}.
+\]
+The right side uses multiples of individual numbers. For instance $\langle6,9\rangle_\times$ omits 15.
+
+\begin{thm}[Two different minima]\label{main}
+For pairs of $n$-letter trace tensors the following hold.
+\begin{enumerate}
+\item If $n\le4$ then $\SpecD$ is a single set of multiples. At $n=5$ one can have $\SpecD=\langle6,9\rangle_\times$.
+\item If $\gcd(\SpecD)=1$ and $n\le7$ then $1\in\SpecD$. At $n=8$ one can have $\SpecD=\langle2,3\rangle_\times$. This is the only degree set at $n=8$ with gcd one and no degree one.
+\item For every odd prime $q$, if $2,q\in\SpecD$ and $1\notin\SpecD$, then $n\ge2q+2$. Equality is attained with $\SpecD=\langle2,q\rangle_\times$.
+\end{enumerate}
+All sharp examples exist over $\Q$. Only the uniqueness of the degree set in part 2 uses a finite computer enumeration.
+\end{thm}
+
+There is a direct implication for multiplication of tensors. By \cite[Theorem 1.1]{Degrees}, multiplying by the trace of a specified field tests isomorphism over that field. A product of fields tests all its factors. At five letters, a product of successful fields of degrees six and nine can identify the tensors while \emph{every} field of degree fifteen fails. At eight letters, coprime degrees can have the same effect. For a connected stabilizer such separations are impossible by \cite[Theorem 5.1]{Orbits} and restriction followed by corestriction on its central obstruction, together with the real test there.
+
+\subsection{The finite calculation}
+Choose a common Galois splitting field $L/k$ with group $G$. Let $X,Y$ be the two $G$-sets of embeddings into $L$. For a subgroup $U$ put $m_U(X)=|X^U|$. For every finite extension $E/k$ the tensors agree over $E$ if and only if $X,Y$ are isomorphic after restriction to $\Gal(L/(E\cap L))$, using an embedding of $E$. Indeed the algebra of endomorphisms transported between two sites of a trace tensor is exactly its \'etale algebra \cite[\S12]{XI}. In the equation $(Tx)y=x(Sy)$ set each variable in turn to one. The equation itself follows from nondegeneracy of the trace pairing. Thus any three basis changes carry this algebra isomorphically, and an algebra isomorphism gives all three changes. Now apply the equivalence of finite \'etale algebras and finite Galois sets.
+
+\begin{prop}[The action on bijections]\label{action}
+Take the orbits of $G$ on the bijections $a:X\to Y$ by $g\cdot a=g_Y a g_X^{-1}$. Then
+\[
+    \SpecD=\bigcup_{a\in\BI(X,Y)}[G:\Stab(a)]\Z_{>0}
+       =\bigcup_{\substack{H\le G\\m_U(X)=m_U(Y)\ \forall U\le H}}
+                      [G:H]\Z_{>0}.
+\]
+$\SpecD$ has gcd one exactly when $X,Y$ restrict isomorphically to every Sylow subgroup. In this case their action kernels agree.
+\end{prop}
+\begin{proof}
+A bijection fixed over $E$ has its stabilizer field inside $E$. Conversely it works over that field and over all further extensions, which exist in any specified degree. Isomorphism on $H$ is detected by all its subgroup marks. This follows by triangular inversion on transitive $H$-sets in decreasing stabilizer order. The diagonal entry at $U$ is $[N_H(U):U]$. For a prime $p$, some successful subgroup has index prime to $p$ precisely when some Sylow $p$-subgroup succeeds. This gives the gcd test. If an element fixes the whole first alphabet, each of its prime-power parts does so and therefore fixes the whole second alphabet. Take their product and use symmetry.
+\end{proof}
+
+For transitive sets the mark test for subgroup-closed families appears in Sutherland \cite[Proposition 2.2]{Suth}. Requiring the full restrictions at all $p$-groups tests more than conjugacy of Sylow subgroups of two point stabilizers. The latter condition already has nonisomorphic examples in degree seven \cite[Claim 1.2(a)]{LN}. Sutherland's local integral equivalence in \cite[Proposition 3.1]{Suth} uses the larger family of $p$-cyclic groups. We use the exact family given by the field-degree problem.
+
+\section{Why nonadditivity starts at five}\label{five}
+For this paragraph pad smaller sets to four with common fixed letters. This does not change the successful subgroups, by cancellation of orbit multiplicities. Use the faithful joint image $G\le\Sn_4\times\Sn_4$ with projections $A,B$. A successful subgroup $H$ injects into each projection since its two actions are conjugate and the joint action is faithful.
+
+If all such $H$ have order a power of two, the largest order gives an index dividing all the others. Otherwise there is a successful $H$ of order divisible by three. Each projection then contains a three-cycle. Up to conjugacy it is one of
+\[
+            C_3,\quad \Sn_3,\quad\An_4,\quad\Sn_4.
+\]
+Indeed the intransitive cases are immediate, and a transitive order is divisible by both three and four. If one projection is $C_3$, the successful order three suffices for all indices.
+
+In the remaining cases use the common-quotient description of subgroups of a direct product. There are normal subgroups $N\triangleleft A$, $M\triangleleft B$ and an isomorphism $A/N\to B/M$ such that $G$ is the inverse image of its graph. Take $N,M$ from the intersections with the coordinate groups and read the isomorphism from the two projections.
+\begin{itemize}
+\item For equal projection types the graph of a conjugation between the projections can be taken inside $G$. For $\Sn_3,\Sn_4$ this follows from innerness of their automorphisms and the quotients $1,C_2,\Sn_3,\Sn_4$ that occur. In particular conjugation in $\Sn_4$ induces all inner automorphisms of its $\Sn_3$ quotient. For $\An_4$ the quotients are $1,C_3,\An_4$, and conjugation by $\Sn_4$ induces both automorphisms of $C_3$ and all automorphisms of $\An_4$. For the latter assertion use the faithful action of the automorphism group on its four subgroups of order three. An automorphism fixing them all commutes with the induced conjugation permutations in the sense that each element and its image have the same permutation, which determines the element.
+\item With $\Sn_4$ and $\Sn_3$ the possible common quotients are $1,C_2,\Sn_3$. A point stabilizer in $\Sn_4$ maps isomorphically to the $\Sn_3$ quotient and by sign to $C_2$. Its graph after conjugation therefore works. With $\Sn_4$ and $\An_4$ the common quotient is trivial, so the graph on $\An_4$ works.
+\item With $\Sn_3$ and $\An_4$ no successful subgroup has even order. The involutions on the two sides have different cycle types.
+\end{itemize}
+In every case one successful order is divisible by all the successful orders. Proposition \ref{action} gives a single set of multiples.
+
+\begin{prop}[Five letters]\label{example5}
+Over $\Q$ take the two algebras
+\[
+   \Q^2\times\Q(\sqrt[3]{2}),\qquad
+   \Q(\zeta_3)\times\Q(\zeta_7+\zeta_7^{-1}).
+\]
+Their field degrees are exactly $\langle6,9\rangle_\times$.
+\end{prop}
+\begin{proof}
+The common group is $\Sn_3\times C_3$. The first cubic has nonsquare discriminant and its normal closure has unique quadratic subfield $\Q(\zeta_3)$. The cyclic cubic on the right is disjoint since $\Sn_3$ has no quotient of order three. The left action consists of two fixed points and the standard three letters of $\Sn_3$. The right action uses its sign on two letters and the independent regular $C_3$ on three. A successful subgroup injects into $\Sn_3$. A full copy of $\Sn_3$ maps trivially to $C_3$, hence fails on a three-cycle. Order three succeeds by the diagonal cyclic subgroup, and order two by a transposition paired with the identity. This leaves just the indicated minima.
+\end{proof}
+
+\section{Coprime degrees and a separating subgroup}\label{coprime}
+We record the cost of a minimal discrepancy. This is a short use of the mark method behind the rational Burnside idempotents \cite{Bouc}. It also explains why the sharp examples involve different numbers of letters from Proposition \ref{example5}.
+
+\begin{lem}\label{cost}
+Suppose $D$ is minimal under inclusion with $X|_D\not\simeq Y|_D$. Interchange $X,Y$ to make $a=m_D(X)-m_D(Y)>0$. If $t$ is the number of maximal proper subgroups of $D$, counted individually, then
+\[
+               n\ \ge\ a t .
+\]
+Every normal maximal subgroup has prime index dividing $a$.
+\end{lem}
+\begin{proof}
+The difference at $D$ is nonzero by mark inversion. Each maximal subgroup $V$ fixes equally many points on both sides. The $D$-orbits contributing to its fixed count are singletons and copies of $D/V$ only, up to conjugacy. Therefore $Y$ has $a/[N_D(V):V]$ more copies of $D/V$ than $X$. Their total size for that conjugacy class is $a[D:N_D(V)]$. Sum over classes. The normal case gives the divisibility since a simple group with no proper nontrivial subgroup is cyclic of prime order.
+\end{proof}
+
+\begin{prop}\label{small}
+If $\gcd(\SpecD)=1$ and $X,Y$ differ, then $n\ge8$. In case of equality, after removing the common action kernel and choosing the orientation in Lemma \ref{cost}, a minimal $D$ is $\Sn_3$ with restrictions
+\[
+       X|_D=D/1\ \sqcup\ 2(D/D),\qquad
+       Y|_D=2(D/C_2)\ \sqcup\ D/C_3 .
+\]
+\end{prop}
+\begin{proof}
+By Proposition \ref{action} the group $D$ is not a prime-power group. If all maximal subgroups are normal, their indices must involve two primes. Otherwise a Sylow subgroup for the common prime, being proper, lies in a maximal subgroup of index that prime, which is impossible. Thus $a\ge6$, $t\ge2$ in this case.
+
+If there is no normal maximal subgroup then $D$ is perfect, since otherwise its abelianization has a quotient of prime order. All maximal subgroups have index at least five by solvability of $\Sn_4$, and each is self-normalizing. There are at least two conjugacy classes. Otherwise every element lies in the union of conjugates of a single proper subgroup, since $D$ is noncyclic. In the corresponding transitive coset action every element would then have a fixed point, contradicting the average fixed count of one and the larger identity count. Thus $t\ge10$.
+
+In the remaining case there is a normal maximal subgroup and at least one class of nonnormal ones, each of index at least three. Hence $a\ge2$ and $t\ge1+3$. Equality forces $a=2$, one normal subgroup of index two and three conjugate subgroups of index three. The coset action for one of the latter gives a surjection to $\Sn_3$ since the subgroup is not normal. Let its kernel be $U$. The $U$-fixed sets have equal marks on every proper subgroup of this quotient and discrepancy two at the whole group. Applying the same count in the quotient shows that $Y^U$ needs eight letters. Since $|X^U|=|Y^U|$, both sets use all eight, so faithfulness makes $U=1$. The prescribed surplus orbits fill $Y$. Besides its two fixed letters $X$ must be free, since all proper nontrivial subgroups of $\Sn_3$ are maximal and the surplus orbits have already exhausted $Y$.
+\end{proof}
+
+\subsection{The finite equality check at eight}
+Here is the complete calculation for the last assertion of part 2 of Theorem \ref{main}. The script \texttt{trace\_eight.g} uses GAP 4.14.0 \cite{GAP}. By faithfulness in Proposition \ref{action} take the first action to be the natural action of a subgroup of $\Sn_8$. Of the 296 subgroup conjugacy classes, 27 contain the required $D$. To test this, require an element of type $3^2 1^2$, an inverting involution of type $2^3 1^2$, and a six-letter orbit for the resulting order-six group. Its other two letters are then fixed, since the involution already exchanges the two triples.
+
+For each retained $G$ list all transitive sets $G/U$ of degree at most eight by subgroup conjugacy classes. Enumerate the multisets summing to degree eight whose vectors of prime-power subgroup marks match the first action. Subtract each candidate vector from the residual target and stop the branch on a negative entry. Increasing the orbit index weakly explores each multiset exactly once. Discard equal full mark vectors. For a candidate subgroup $H$ require that every subgroup $T$ with differing mark fixes no point on $G/H$. This is exactly the condition that no conjugate of $T$ lies in $H$. It tests equality of the two restrictions to $H$, and gives the following entire output after removing indices divisible by smaller retained ones.
+\[
+\begin{array}{c|c|c|c|c}
+ G&\text{SmallGrp ID}&\text{first orbits}&\text{second orbits}&\text{indices}\\ \hline
+ \Sn_3 &(6,1)&1,1,6&2,3,3&2,3\\
+ \text{dihedral of order }12 &(12,4)&2,6&2,6&2,3\\
+ \GL_2(\F_3)&(48,29)&8&8&2,3
+\end{array}
+\]
+Thus the same answer occurs even when both algebras are fields. For the last group Lubotzky and Neftin \cite[Claim 1.2(b), Example 2.12]{LN} already give the two degree-eight fields and their point stabilizers. The two stabilizers are nonconjugate copies of $\Sn_3$ sharing their order-three subgroup and with conjugate involutions. This gives equal prime-power marks directly by counting subgroups of those stabilizers, as in \cite[Proposition 2.2]{Suth}. The new calculation here concerns the entire successful degree set and the exhaustive comparison including nontransitive alphabets.
+
+\section{Two and any odd prime}\label{anyprime}
+We prove a little more than the third part of Theorem \ref{main}. Cancel all common $G$-orbits of $X$ and $Y$, and use the joint image on the remainder. This preserves all successful degrees by cancellation on restriction. Write $r$ for the new size. Under the hypotheses of the next result $r>0$, and each action is faithful by Proposition \ref{action}.
+
+\begin{thm}[The cost of a large prime]\label{large}
+Suppose $1\notin\SpecD$, $2\in\SpecD$ and $\gcd(\SpecD)=1$. For every odd prime $q$ dividing the order of this remaining joint image,
+\[
+                         n\ge r\ge 2q+2 .
+\]
+In case $r=2q+2$ the two remaining actions can be identified on a common alphabet partitioned into $q+1$ pairs. They have the same action on the pairs. They coincide on a subgroup of index two, and outside it they differ by flipping every pair.
+\end{thm}
+\begin{proof}
+Denote the remaining image by $G$. A successful degree two gives a subgroup $H$ of index two on which the two actions are isomorphic. Choose that identification, writing $\rho,\rho'$ for the actions on a single set. Choose $s$ of two-power order outside $H$, for instance by taking an odd power of any outside element. Put $S=\rho(s)$ and $c=\rho'(s)S^{-1}$. Then $c$ centralizes $\rho(H)$ since $H$ is normal and the actions agree there. Moreover $ScS^{-1}=c^{-1}$ since $(cS)^2=S^2$.
+
+Conjugating $\rho'$ by $c^j$ replaces $c$ by $c^{2j+1}$ and leaves the identification on $H$ intact. Choose $2j+1$ equal to the odd part of the order of $c$, and henceforth use the resulting $c$, of two-power order. Its fixed letters form a $G$-stable subset for both actions, because $S$ inverts $c$ and $\rho(H)$ commutes with it. The two actions agree on that subset. All common orbits have been cancelled, so the subset is empty.
+
+Take an element of order $q$ in $H$, possible since $q$ is odd. It permutes the cycles of $c$ nontrivially. Otherwise, on each such cycle it would be a rotation of two-power order and hence trivial, contradicting faithfulness. It therefore moves at least $q$ cycles, each of even length. It follows that $r\ge2q$ and $r$ is even. If $r=2q$, then $c$ pairs all letters and $S$ permutes these $q$ pairs. Since $S$ has two-power order, it preserves an odd number of individual pairs. On each preserved pair $S$ fixes both letters or exchanges them, and $cS$ makes the opposite choice. The two pointwise fixed counts cannot be equal, contradicting agreement on the two-subgroup generated by $s$. Thus $r\ge2q+2$.
+
+At $r=2q+2$, the $q$ moved cycles of equal length in one orbit of the chosen element must all have length two, and the remaining two letters make one more pair. Then $S$ commutes with $c$ and the asserted description follows.
+\end{proof}
+
+The order condition holds whenever $q$ itself is a successful degree. By Proposition \ref{action} some subgroup of index $q$ succeeds after the cancellations, since an index dividing $q$ cannot be one. This proves the lower bound of part 3. There is no assumption that a distinguishing subgroup acts transitively on a prime number of cosets.
+
+For sharpness take the dihedral group $D$ of order $2q$ and the two sets
+\[
+      D/1\ \sqcup\ 2(D/D),\qquad 2(D/C_2)\ \sqcup\ D/C_q .
+\]
+All proper subgroups are trivial or cyclic of prime order. At $C_q$ the fixed count on both sides is two, and at a reflection it is also two, since $q$ is odd. The restrictions agree, but the numbers fixed by all of $D$ differ. The degree set is $\langle2,q\rangle_\times$. Such solvable groups occur over $\Q$ by Shafarevich's theorem \cite{Solvable}. At $q=3$ take $L=\Q(\sqrt[3]{2},\zeta_3)$. The explicit two algebras are
+\[
+    L\times\Q^2,\qquad
+    \Q(\sqrt[3]{2})\times\Q(\sqrt[3]{2})\times\Q(\zeta_3).
+\]
+This completes Theorem \ref{main}.
+
+\section{All degree sets through seven letters}\label{census}
+Call a list reduced if no member is a multiple of any other. It is unique for the set of multiples it describes, since its members are exactly the minimal elements for divisibility.
+
+\begin{thm}[Finite classification]\label{list}
+For $1\le n\le7$, the degree sets of pairs of $n$-letter trace tensors over $\Q$ are as follows. The same lists are upper bounds over every number field.
+\begin{enumerate}
+\item Singletons in the reduced list occur for all divisors of $n!$, except at $n=7$ where $315,560,630$ are excluded.
+\item For $n\le4$ there are no longer lists. At $n=5$ all the reduced pairs are
+\[
+ (6,9),\quad(10,25),\quad(12,18),\quad(24,36),\quad(48,72).
+\]
+At $n=6$ retain those five and add
+\[
+ (36,90),\ (72,108),\ (108,144),\ (144,216),\ (216,288),\ (288,432).
+\]
+At $n=7$ the full list of pairs is given in Table \ref{pairs}.
+\item The only reduced list of length at least three is $(8,28,42)$, at $n=7$. It is realized by the point and line fields of \cite[\S11]{XI}.
+\end{enumerate}
+\end{thm}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|l}
+$(a,b)$& $h$ such that $(ha,hb)$ occurs\\ \hline
+$(2,3)$ & $2,3,4,6,8,9,12,16,18,21,24,36,42,48,60,72,84,$\\
+        & $120,144,168,180,240,252,360,504,720,1008$\\
+$(2,5)$ & $5,10,18,60,120,360,720$\\
+$(2,9)$ & $36,72,144$\\
+$(3,4)$ & $4,6,8,9,12,18,24,36,48,60,72,120,144,360,720$\\
+$(3,7)$ & $7,14$\\
+$(3,8)$ & $12,24,72,144$\\
+$(4,9)$ & $36,72$
+\end{tabular}
+\caption{The sixty reduced pairs for seven letters.}\label{pairs}
+\end{table}
+
+\subsection{The upper bound by subgroup enumeration}
+We give the complete procedure for this computer-assisted theorem. The inputs are just the integers $1$ through $7$. The program \texttt{trace\_groups.py} uses the Python standard library. Proposition \ref{action} reduces the problem to subgroups of $\Sn_n\times\Sn_n$ and their orbits on $n!$ bijections.
+\begin{enumerate}
+\item Make the multiplication and conjugation tables of $\Sn_n$. Starting with the trivial subgroup, adjoin one element to each new subgroup up to conjugacy, recording all conjugates and the corresponding generators. In adjoining to $U$ take just one element of each coset $Ug$ outside $U$, since all give the same enlargement. Induction on generator lists proves coverage.
+\item For each projection subgroup $U$ up to conjugacy take \emph{all} its normal subgroups $N$, testing containment and conjugation on generators. Give $U/N$ its coset table, generators, and one word per element.
+\item For each ordered pair of sections enumerate every isomorphism between the quotients. Use generator images of equal orders, check the same order of the product of the first two where applicable, evaluate the stored words and require a bijection respecting right multiplication by every generator. This last test gives a homomorphism by induction on words. The choice of generators only affects the cost.
+\item Lift the matched generators and adjoin the two coordinate kernels. By the common-quotient description in \S\ref{five} this gives exactly the required groups. Compute the orbits on bijections and retain the reduced sizes. Weight each record by the product of the conjugacy class sizes of the two projections. Each labelled subgroup is counted once because its actual projections determine the two kernels and the quotient isomorphism uniquely. Conjugating projections transports the entire list of kernels and isomorphisms bijectively.
+\end{enumerate}
+The two large quotient tables of orders at least $2520$ at $n=7$ are treated directly. They are $\An_7,\Sn_7$ with trivial kernel, as the normal-subgroup loop checks. Their automorphisms are induced by conjugation in $\Sn_7$ \cite{Perm}. Each therefore contributes $5040$ graphs with list $(1)$. The exception in degree six to the usual automorphism rule is \emph{not} removed. Its isomorphisms are enumerated.
+
+\[
+\begin{array}{r|r|r|rrr}
+ n & \#\{U\le\Sn_n\}&\#\{G\le\Sn_n\times\Sn_n\}
+       &\text{single}&\text{pair}&\text{triple}\\\hline
+1&1&1&1&0&0\\
+2&2&5&2&0&0\\
+3&6&60&4&0&0\\
+4&30&2976&8&0&0\\
+5&156&101921&16&5&0\\
+6&1455&22319416&30&11&0\\
+7&11300&1840312888&57&60&1
+\end{array}
+\]
+The last three columns count distinct reduced lists, not groups. The third column is obtained with the stated weights, without storing that many groups. An independent direct GAP enumeration through five letters gives $5,22,274,809$ subgroup conjugacy classes for $n=2,3,4,5$ and the same reduced lists.
+
+\subsection{Why the examples exist over the rationals}
+The file \texttt{trace-census.json} gives one generator list per answer together with its two projection orders, common quotient order and the total labelled count for that answer. The second program \texttt{check\_trace\_groups.py} regenerates each example group directly as paired permutations and computes the orbits again. To realize any such finite group as soon as a Galois extension is available, use the \'etale algebras of the two actions. The existence checks work as follows.
+
+If both projections are solvable, the group is solvable and Shafarevich's theorem applies \cite{Solvable}. For the elementary solvability tests use the two-prime theorem and, in order 42, the normal Sylow subgroup of order seven. Apart from three separate constructions below, all other witnesses have common quotient trivial or of order two, and their nonsolvable projections are among
+\[
+                       \An_5,\quad\Sn_5,\quad\An_5\times C_2 .
+\]
+Here is the certificate used in orders 60 and 120. The subgroup generated by the elements of order five has order 60 and acts faithfully by conjugation on its five Klein four subgroups. It is therefore $\An_5$. In order 120 the action of the whole projection on this same set either has order 120, giving $\Sn_5$, or has kernel of order two complementary to the subgroup of order 60. The latter gives the direct product. Any quotient of order two in these cases is the indicated sign or central factor.
+
+For completeness a regular construction realizes all the required products and common quadratic quotients. The equation
+\[
+                X^5-\tfrac53 X^3-u=0
+\]
+has geometric Galois group $\Sn_5$ over the parameter line. Indeed the polynomial map has degree five, hence transitive monodromy of prime degree. The simple critical point at $1$ is alone above its critical value among critical points, so the group contains a transposition. A primitive permutation group containing a transposition is symmetric, by the connected components of the graph of its conjugate transpositions. The discriminant is $5^5u^2(u^2-4/9)$ by the derivative. To prescribe the square class $d$ take the conic
+\[
+                      5(u^2-4/9)=d v^2 .
+\]
+It is rational by the point $(2/3,0)$, and geometrically its function field gives precisely the discriminant quadratic extension. Geometric monodromy after this base change is $\An_5$. Over $\Q$ the group is $\An_5$ for square $d$ and $\Sn_5$ otherwise, with constants $\Q(\sqrt d)$.
+
+Hilbert irreducibility \cite{Hilbert}, applied also to the compositum with any already chosen finite Galois extension, specializes with the same groups. Thus an $\An_5$ extension can be made disjoint from earlier choices, and an $\Sn_5$ extension can meet them in just the specified quadratic subfield, or be disjoint by first choosing an independent quadratic field. Realize a solvable factor first if needed. This gives every required direct product or fiber product over $C_2$, also when an $\An_5\times C_2$ factor is present.
+
+For $(720)$ use a degree-six field with symmetric normal closure against six split letters, available by prescribing permutation types as in \cite[Theorem 5.1]{Orbits}. For $(36,90)$ use \S\ref{six} below. Pad either with common fixed letters if necessary. For $(8,28,42)$ take the two septics
+\[
+      X^7-7X+3,\qquad X^7+14X^4-42X^2-21X+9.
+\]
+By \cite[\S11]{XI} these are the point and line actions on the Fano plane. The checker applies all six elementary additions to nonzero binary vectors of length three and to the triples of distinct vectors summing to zero. They generate $\GL_3(\F_2)$ and give the three stated minimal orbit sizes on bijections. In the earlier experiment a field of degree seven first \emph{distinguishes} their factor profiles. Here degree eight is the first that \emph{identifies} their tensors. This proves the realizability part of Theorem \ref{list}, subject to the explicit sextic calculation.
+
+\section{The exceptional six-letter actions}\label{six}
+\begin{prop}
+Take the two fields generated by roots of
+\[
+         f=X^6-X^3-3X^2-1,\qquad
+         g=X^6+217X^3-2883X+1922.
+\]
+Their trace tensors have degree set $\langle36,90\rangle_\times$.
+\end{prop}
+\begin{proof}
+We give the exact calculation of \texttt{sextics.py}. The first polynomial is irreducible with discriminant $837^2$. Squarefree reductions at 2 and 17 have degree patterns $(1,5)$ and $(1,1,1,3)$. Thus its group is transitive, even, doubly transitive by the five-cycle, and contains a three-cycle. It is $\An_6$ by Jordan's theorem on primitive groups containing a prime cycle of length at most the degree minus three \cite{Perm}.
+
+On the six roots $u_i$ take the fifteen perfect matchings of the complete graph. A pentad is a set of five such matchings covering every edge once. There are six pentads by listing the five-element subsets. Put $b_{\{i,j\}}=u_i u_j$ and
+\[
+   R_P=\sum_{M\in P}\ \sum_{\substack{e,h\in M\\ e\ne h}} b_e^2 b_h,\qquad
+   \prod_P(T-R_P)=3^6 g((T+3)/3).
+\]
+For verification of the second identity the coefficients are integral by symmetry. Each root of $f$ has modulus at most four, so $|R_P|\le30\cdot4^6$ and all product coefficients are bounded by $(1+30\cdot4^6)^6$. Lift the six distinct roots modulo $1289$ to a power of $1289$ larger than twice this bound by the simple-root Hensel formula. Evaluating the product and taking centered residues gives
+\[
+ T^6+18T^5+135T^4+6399T^3+53946T^2-540918T-541647.
+\]
+This is the claimed polynomial. The check also factors over $\Q$ and certifies irreducibility. Thus the roots of the partner correspond equivariantly to the six pentads. On all $720$ bijections from letters to pentads, applying each of the $360$ even permutations gives orbit sizes
+\[
+                  36,\ 72,\ 72,\ 90,\ 90,\ 90,\ 90,\ 180 .
+\]
+Apply Proposition \ref{action}. This is the exceptional pair of permutation actions associated with the outer automorphism of $\Sn_6$.
+\end{proof}
+
+\section{Recovering the fields and the matrices}\label{solver}
+The implementation \texttt{trace\_orbits.py} treats arbitrary rational cubes of the stated geometric type. It has no field labels or splitting field as inputs. Here are the recognition and certificate arguments, including the numerical conventions.
+
+\subsection{Normalized slices}
+For the slices $T_i$ in the first argument write $T(u)=\sum_i u_iT_i$, so a value of the trilinear form is $y^t T(u)z$. Find an invertible $S=T(a)$, or reject if none exists. Put $A_i=T_i S^{-1}$. Check
+\[
+              [A_i,A_j]=0,\qquad \det(\Tr(A_iA_j))_{ij}\ne0.
+\]
+These tests are necessary since a diagonal over the algebraic closure gives a simultaneous conjugate of the full diagonal algebra. An invertible slice over the algebraic closure ensures one over $\Q$ by infinitude. For sufficiency triangularize the commuting family over the algebraic closure. The trace matrix is $D^t D$, where $D$ has the diagonals as columns. Thus those diagonals span, and some combination $h$ has distinct eigenvalues. All the $A_i$ then lie in its diagonal algebra, hence over $\Q$ in $\Q[h]$ by the cyclic-vector theorem. They span $\Q[h]$ by the trace check. Search for such an $h$ by the squarefree characteristic polynomial test, and for a cyclic vector $v$ by the nonvanishing of the Krylov determinant. Each search terminates using grids of $d+1$ distinct values per variable for nonzero polynomial tests of degree at most $d$, with $d=n,n(n-1),n$ respectively for the three searches.
+
+Put $P=(v,hv,\ldots,h^{n-1}v)$ and $U=P^{-1}(A_i v)_i$ with columns indexed by $i$. Let $V$ be the Vandermonde matrix, with rows evaluating $1,T,\ldots,T^{n-1}$ at roots of the characteristic polynomial $f_h$. Write $E=VP^{-1}$. Then $E A_i E^{-1}$ has diagonal column $(VU)_{\bullet i}$. The trilinear form is the sum of coordinatewise products of the three transformed vectors under
+\begin{equation}\label{maps}
+                   VU,\qquad E^{-t},\qquad ES.
+\end{equation}
+All three maps are invertible. Galois permutes their rows in the same way, identifying the tensor over $\Q$ with the trace for $\Q[T]/(f_h)$. This proves recognition. The proof is also the reason for rejecting a nonreduced algebra even if its multiplication slices commute.
+
+\subsection{A certificate for an actual field}
+Factor the two squarefree polynomials in a common splitting field built by adjoining roots. For an irreducible factor over $\Q(\theta)$ with root $y$, try $y+t\theta$ as the next generator. The norm of the shifted factor, computed by a resultant, is squarefree for all but finitely many $t$ since the embedding pairs are distinct. In that case it is the minimal polynomial by the full degree count. Once both polynomials split, all conjugates of the last generator can be computed by replaying each step inside that field. For each old conjugate, evaluate the corresponding conjugate of the chosen factor on the known final roots and keep just its roots. This yields the complete Galois permutation table.
+
+For each subgroup try matching transitive orbits by equal point stabilizers, trying all unused target letters. This works because equality of stabilizers gives the equivariant bijection on one orbit, and interchangeable target orbits are isomorphic. Keep the reduced successful indices. If the original algebras differ, primitive degrees are the indices of successful maximal subgroups, by intersecting with the normal closure. For symmetric normal closure require additionally that the quotient by the core have order the factorial of the index. If the algebras already agree, all positive degrees are possible in each question by polynomial approximation.
+
+For a successful subgroup take the three matrices \eqref{maps} on each side. Reorder the target rows by the matching, invert each target matrix and multiply it by the corresponding source matrix. The resulting changes are fixed by the subgroup. Compute a generator of the fixed field from sums over the subgroup of powers of the ambient generator. These span the fixed field by the trace map. A generic linear combination generates it since there are only finitely many proper intermediate fields. In particular coefficients $1,t,t^2,\ldots$ suffice upon trying successive $t$, since the curve is contained in no proper linear subspace of the span. The constant trace may be omitted because every intermediate field contains the constants. Express the three changes in that power basis by rational elimination.
+
+The independent replay uses only the original arrays, a monic irreducible polynomial and three matrices in its power basis. For changes $B_1,B_2,B_3$ it checks invertibility and all identities
+\[
+                T_i=B_2^t\left(\sum_j (B_1)_{ji}T'_j\right)B_3 .
+\]
+The data use rational strings in increasing power order. The files with stems \texttt{trace-five} and \texttt{trace-eight} are scrambled integer arrays for the two small examples, with separate certificates. The checker also runs the six-letter biquadratic example from \cite[\S19]{XI}, 81 quadratic comparisons, and tests of invalid arrays and altered certificates. The computation can be expensive in the splitting degree. The group count for seven letters in \S\ref{census} uses permutation groups directly, with no attempt to build splitting fields of degree $5040$ from generic polynomials.
+
+\begin{thebibliography}{10}
+\bibitem{XI} J. Gray, \TG{XI}, \S\S11--12, 19.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Extension degrees for tensor isomorphism}, \S1.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S5.
+\bibitem{Bouc} S. Bouc, Burnside rings, in \emph{Handbook of Algebra} 2 (2000), \S3.3.
+\bibitem{LN} A. Lubotzky and D. Neftin, \href{https://arxiv.org/abs/2201.04103}{Sylow-conjugate number fields}, Claim 1.2 and Examples 2.10, 2.12.
+\bibitem{Suth} A. V. Sutherland, \href{https://arxiv.org/abs/2104.01956}{Stronger arithmetic equivalence}, \emph{Discrete Analysis} 2021, Paper 23.
+\bibitem{Perm} J. D. Dixon and B. Mortimer, \emph{Permutation Groups}, Springer, 1996.
+\bibitem{Solvable} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, Chapter IX, \S6.
+\bibitem{Hilbert} J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed., A K Peters, 2008, on Hilbert irreducibility.
+\bibitem{GAP} The GAP Group, \href{https://www.gap-system.org/}{GAP}, version 4.14.0, with SmallGrp, PrimGrp and TransGrp.
+\end{thebibliography}
+\end{document}

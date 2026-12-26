@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Multiplication on arbitrary tensors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Multiplication on arbitrary tensors}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\block}{\mathcal H}
+\newcommand{\markq}{\mathcal M_Q}
+\newcommand{\bq}{\mathcal B_Q}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Multiplication on arbitrary tensors\\[5pt]\large Powers, conditional permutations and exact cancellation}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If multiplying two arbitrary concise tensors by some positive power of a form of a shared tensor makes them isomorphic, one copy already does. More generally the times at which two such products meet form an empty set, a singleton or an arithmetic progression with bounded period. We count maps into the intrinsic incidence structure of the unknown tensor, remembering an entire array of tensors at the source. This also gives cancellation criteria for higher supports. When the active higher supports containing each active higher label form a chain and the descent class is zero, cancellation is equivalent to a single Galois-fixed assignment. Failure produces witnesses using only permutation actions on shared indices.
+\end{abstract}
+
+\section{Two types of power}\label{intro}
+Fix a characteristic-zero field $k$, $\Gamma=\Gal(\kk/k)$ and a finite ordered set $V$ of at least two sites. Use nonzero finite-dimensional concise tensors, with full singleton flattening ranks. Isomorphism means independent invertible changes at the sites over $k$. Products group legs at the same site. A \emph{form} is a tensor which over $\kk$ is isomorphic to
+\[
+ \prod_{H\subseteq V,\ |H|\ge2}D_H(a_H),\qquad
+          D_H(a)=\sum_{j=1}^a\bigotimes_{i\in H} e_{i,j}
+\]
+with trivial legs outside $H$. Ordinary powers take independent copies of every label. A second operation, used in the proof, keeps just one copy of the higher labels and powers the tensor at each assignment.
+
+Recall \cite[Theorem 1.1]{Forms}. Besides the sizes the data of a form $A$ are a finite Galois action on the diagram
+\[
+      P_F=\prod_{H\supseteq F,\ |H|\ge3}[a_H]\qquad(F\subseteq V)
+\]
+with its projections and a class $\xi_A\in H^2(k,Z_2(P))$ subject to pair index bounds. The coefficient torus consists of pair scalar functions whose signed products are one at each site assignment. The permutations of a digit may depend on the values of strictly larger supports containing it. A marking fixes the diagram. Products take Cartesian products of diagrams and add pulled-back classes. If $L$ splits the diagram then the order of $\xi_A$ divides $[L:k]\operatorname{lcm}_{i<j}a_{\{i,j\}}$ by \cite[Lemma 2.2]{Powers}.
+
+\begin{thm}[Relative powers]\label{relative}
+Let $A,B$ be forms and $R,S$ arbitrary concise tensors. Put $e=\operatorname{lcm}(\ord\xi_A,\ord\xi_B)$, and let $b=1$ if $e=1$, $b=\operatorname{lcm}(2,e)$ otherwise. Then
+\[
+              \{n\ge1:A^n R\iso B^n S\}
+\]
+is empty, a singleton, or all positive members of one residue class modulo some $d\mid b$. In particular the following assertions hold.
+\begin{enumerate}
+\item $A^nR\iso A^n S$ for one $n\ge1$ if and only if $AR\iso AS$.
+\item If $A^n R\iso B^n R$, the same holds at $\gcd(n,b)$. For a fixed $R$ the successful positive exponents, when present, are exactly the multiples of one divisor of $b$.
+\item For any additional forms $A_i$ and arbitrary $R,S$, whether $(\prod_i A_i^{n_i})R\iso(\prod_i A_i^{n_i})S$ holds depends only on which $n_i$ are positive.
+\end{enumerate}
+\end{thm}
+Thus repeated use of a fixed auxiliary tensor of this kind never enlarges its equivalence relation. Taking powers of the two objects being compared can still identify them for the first time at a large exponent. The bound in assertion 2 is sharp already with $R$ the unit \cite[\S3]{Powers}. For the singleton case take $A$ a nontrivial split pair, $B=R=1$ and $S=A^m$. Nonzero residue classes arise by shifting a collision by a fixed power.
+
+\section{Recovering an arbitrary tensor from arrays}\label{arrays}
+Over $\kk$ use the algebra of transports
+\[
+                C_F(T)=\bigcap_{i\in F}\End(U_i)T,\qquad |F|\ge2,
+\]
+where $U_i$ is the geometric space at site $i$. A vector of this intersection determines a unique operator at each participating site by conciseness. Multiplication at one site reverses when read at another. For at least three sites this forces commutativity. Operators from any two triples incident to $i$ commute at $i$: move the two operators to two distinct other sites and use conciseness. These algebras multiply by tensor product under products of tensors, compatibly with the site actions \cite[Lemma 2.1]{Div}.
+
+At $i$ simultaneously decompose $U_i$ by the primitive idempotents of all the incident triple algebras. Keep every nonzero joint block, with index set $I_i(T)$. With no incident triple use one block. Denote by $J(T)$ the tuples of blocks on which $T$ has nonzero component. These sets with the maps $J(T)\to I_i(T)$ form a finite $\Gamma$-diagram $\block(T)$. At each vertex $x$ of $I_i(T)$ we have the space $U_{i,x}$, at each edge $u\in J(T)$ a nonzero tensor $T_u$ on its incident spaces. This array is semilinearly equivariant for $\Gamma$.
+
+\begin{lem}\label{mult}
+The diagram and array multiply by Cartesian product and pointwise tensor product. For a form the vertices are $P_{\{i\}}$ and the edges are $P_\varnothing$. After a geometric choice of bases each edge tensor is the same product of the split pairs of that form.
+\end{lem}
+\begin{proof}
+A finite commutative algebra over $\kk$ is a product of local algebras with residue field $\kk$. The tensor product of two such local factors is local, since the sum of their extended maximal ideals is nilpotent with field quotient. Thus the primitive idempotents of each triple algebra in the product are precisely the pairs of primitive idempotents. Nonzero joint blocks multiply independently, and the tensor of two nonzero components is nonzero. In the split model every higher label incident to a site is read by a triple containing that site. Its joint values and full assignments give the asserted sets, by \cite[Lemma 2.2]{Div}. The remaining factors are precisely the pairs.
+\end{proof}
+
+A test $Q$ consists of finite continuous $\Gamma$-sets $J,I_i$ and maps $J\to I_i$. Repeated edges and isolated vertices are allowed. A map of tests respects the sites, the maps and the actions. A $Q$-array consists of nonzero spaces at vertices and nonzero tensors on the incident spaces at edges, with continuous semilinear descent as above. Isomorphisms fix every vertex and edge, act by linear maps at vertices, and commute with descent. Write $\bq$ for their commutative monoid under pointwise products. One-dimensional spaces with unit tensors give its identity.
+
+In the free rational vector space on $\bq$ use the multiplication $[u][v]=[uv]$. For a map $f:Q\to\block(T)$ pull the array back, using a separate copy of each space at each vertex of the source. Define
+\[
+                 \markq(T)=\sum_{f:Q\to\block(T)}[f^*T].
+\]
+The preceding lemma gives $\markq(TS)=\markq(T)\markq(S)$. This refines the homomorphism counts in the cancellation method of Lov\'asz \cite{Lovasz}.
+
+\begin{lem}[Separation with shared vertex maps]\label{separation}
+These marks determine arbitrary concise tensors. For two specified tensors it suffices to use their two diagrams and all their equivariant quotients.
+\end{lem}
+\begin{proof}
+Partition maps by their exact equivalence relations on the edge and vertex sets. A kernel is compatible with incidence and Galois action. Maps with that kernel correspond to componentwise injections of the quotient. By induction on total size subtract the contributions of all proper quotients, pulling back the recorded arrays. This recovers the injection sums, including all coefficients. On each source diagram the identity contributes the original array. Equality therefore gives injections both ways and hence bijections, with one bijection matching the arrays. The maps at all the vertices of a site assemble to a linear isomorphism there, equivariant by the array condition. It descends to $k$ and matches every component. The reverse implication follows from the intrinsic construction.
+\end{proof}
+The use of the entire array is essential. Choosing an independent isomorphism at each edge need not give a consistent linear map at a vertex common to several edges.
+
+\section{Ordinary pairs can be inverted}\label{invert}
+Let $D_{ij,Q}(a)$ be the constant array of a split pair of degree $a$ at $i,j$. It uses the same standard basis at every vertex of a given site, transported by the natural descent.
+\begin{lem}\label{ks}
+Multiplication by $D_{ij,Q}(a)$ is injective on $\bq$.
+\end{lem}
+\begin{proof}
+In an isomorphism of the products absorb the isomorphisms at all other sites into one array, making the exterior spaces identical and the exterior maps the identity. For the two remaining sites take the direct sums of their vertex spaces over $\kk$, dualizing the first sum. They descend to two $k$-spaces with actions of the finite \'etale function algebras of $I_i,I_j$. The combined tensor gives a family of maps from the first space to the second. To keep every edge separate use as coefficient space the descended direct sum over $u\in J$ of the exterior tensor products at $u$. Insert the matrix at $u$ in its own incident block and zero elsewhere, and contract by a $k$-basis of the dual coefficient space. Even repeated edges now have separate coordinates.
+
+An isomorphism of the family respecting the two \'etale actions is precisely an isomorphism of arrays with fixed exterior. This follows after splitting the two algebras, since their idempotents require block maps and the coefficient space is fixed pointwise. The dual on the first space implements the inverse dual change. The family is a representation of a finite quiver with loops encoding bases of the two algebras and parallel arrows encoding the maps. It has finite length as a module over the path algebra. The constant pair forms the direct sum of $a$ copies of the representation. Krull--Schmidt cancels this multiplicity, including at isolated vertices. Restore the exterior maps.
+\end{proof}
+
+Localize $\bq$ by these constant arrays, writing $\bq^{\rm st}$ for the result. The lemma gives an injection, hence also an injection on the rational monoid algebras. Pullbacks preserve the constant arrays. All separation conclusions apply to the localized marks.
+
+\section{A single lattice for several exponents}\label{lattice}
+Put $D_Q(A)=\prod_{i<j}D_{ij,Q}(a_{\{i,j\}})$ for a form $A$. Write
+\[
+           m_Q(A)=[D_Q(A)]^{-1}\markq(A).
+\]
+\begin{lem}[Power on one assignment]\label{finite}
+Every term of $m_Q(A)$ is a unit of $\bq^{\rm st}$ of order dividing $\ord\xi_A$.
+\end{lem}
+\begin{proof}
+Use $Q=\block(A)$ first and its identity map. Take the $l$th tensor power at each vertex and at each edge, without repeating the label sets. Assemble the resulting array by direct sums at the sites. Geometrically this is the original higher-label model with pair sizes raised to $l$. Its marked class is $l\xi_A$. Indeed in the central presentation of \cite[Lemma 3.1 and \S4]{Forms} the descent matrices at each pair value are replaced by their $l$th tensor powers. Their scalar defects are raised to $l$, and the permutation of the blocks is unchanged. This argument uses a geometric comparison with the split model, so it also applies when a single pair image does not detect the class.
+
+For $l=\ord\xi_A$ the marked classification therefore gives an isomorphism with the model having the same diagram action and only the standard pairs on its edges. A marked isomorphism fixes the vertex blocks and all assignments, so it is an isomorphism of arrays. The normalized element has $l$th power one. Pull back along any $f$ to obtain the assertion.
+\end{proof}
+
+\begin{thm}[Simultaneously varying exponents]\label{multi}
+Let $A_j,B_j$ be forms for $1\le j\le r$. Keep $R,S$ arbitrary. Use $e$ the common least multiple of all the class orders and $b$ as in Theorem \ref{relative}. The positive integer vectors satisfying
+\begin{equation}\label{system}
+                   R\prod_j A_j^{n_j}\iso S\prod_j B_j^{n_j}
+\end{equation}
+form either the empty set or the intersection of the positive orthant with one coset $n_0+\Lambda$ of a subgroup of $\Z^r$. Moreover, writing $\Lambda_{\rm sat}=(\Q\Lambda)\cap\Z^r$, one can take
+\[
+                      b\Lambda_{\rm sat}\subseteq\Lambda .
+\]
+For nonnegative exponents apply the result separately on each coordinate face.
+\end{thm}
+\begin{proof}
+Assume a solution $n_0$. Equality forces equality of the dimensions of every $C_F$, $|F|\ge2$. These positive integers multiply. On differences $z=n-n_0$ the resulting equations are
+\[
+          \prod_j\left(\frac{\dim C_F(A_j)}{\dim C_F(B_j)}\right)^{z_j}=1 .
+\]
+Their common kernel $\Lambda_0$ is saturated by positivity. Descending from larger sets to smaller ones, $\dim C_F(A)=|P_F|$ for $|F|\ge3$ and $\dim C_{ij}(A)=a_{\{i,j\}}^2 |P_{\{i,j\}}|$ show that every individual size ratio satisfies the same equations on this subgroup. In particular the ratio of the two products of constant pair arrays is fixed on $n_0+\Lambda_0$ for every $Q$.
+
+In the localized monoid algebra divide out the standard pairs and absorb that fixed ratio on one side. For each $Q$ the finitely many normalized terms generate a finite abelian group $H$ of exponent dividing $e$ by Lemma \ref{finite}. It acts by multiplication on the basis of the algebra. The orbits of the finitely many terms from $R,S$ and the fixed pair ratio span a finite-dimensional invariant space. Over $\C$ decompose it into character spaces for $H$. This step does not require the action to be free. The equations in one space are
+\[
+               \left(\prod_j u_j^{n_j}\right)v
+                         =\left(\prod_j w_j^{n_j}\right)v',
+\]
+where $v,v'$ are fixed vectors, and $u_j,w_j\in\Q(\zeta_e)$ are the character evaluations of $m_Q(A_j),m_Q(B_j)$. If one side vanishes, it vanishes throughout the positive orthant, and so does the other by the equality at $n_0$. Otherwise the equality is equivalent to
+\[
+                         \prod_j (u_j/w_j)^{z_j}=1.
+\]
+Intersect all these kernels with $\Lambda_0$ to form $\Lambda$. These conditions suffice by Lemmas \ref{separation} and \ref{ks}. If a positive multiple of $z$ lies in $\Lambda$, then $z\in\Lambda_0$ and each product is a root of unity in $\Q(\zeta_e)$. Its order divides $\operatorname{lcm}(2,e)$ \cite{Washington}. For $e=1$ all nonzero evaluations are positive integers and the ratio product is one. This gives the saturation bound, even for an infinite family of tests.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{relative}]
+For $r=1$ the subgroup is zero or $d\Z$ with $d\mid b$. If $A=B$, every scalar ratio in the proof is one, including the geometric ratios. If $R=S$ and a positive solution exists, all geometric ratios equal one by taking positive integer roots. The nonvanishing equations then have the same vector on both sides, so each requires an $n$th power to be one. This gives the stated gcd assertion, including when just one solution was initially given. The last claim follows by applying assertion 1 successively.
+\end{proof}
+
+\begin{prop}[Every coset occurs]\label{converse}
+For any $\Lambda\le\Z^r$ and $h\in\Z^r$, the solution set $(h+\Lambda)\cap\Z_{>0}^r$ occurs over $\Q$ on three sites, already with all factors divisors of split tensors and no higher labels.
+\end{prop}
+\begin{proof}
+Smith reduction describes the coset by a finite list of linear equalities $u\cdot n=d$ and congruences $v\cdot n\equiv c\bmod m$. Use a different rational prime for each equality. In the sizes on the first pair give $A_j,B_j$ valuations $u_j^+,u_j^-$ at that prime and $S,R$ valuations $d^+,d^-$ respectively, where $x=x^+-x^-$ is the positive and negative part decomposition. Thus equal size on that pair imposes precisely the equalities.
+
+For each congruence choose a Brauer class $\alpha$ of order $m$ by placing $1/m,-1/m$ at two fresh finite primes. The classes are independent by disjoint support. Use circulations around the same oriented triangle, putting $v_j\alpha$ on $A_j$, $c\alpha$ on $S$ and zero on the opposite factors, summed over all congruences. Multiply every pair size of every factor by the same common multiple of the moduli. This guarantees the index bounds over $\Q$ and cancels on the two sides. The divisor classification \cite[Theorem 1.1]{Div} gives exactly the desired equivalence.
+\end{proof}
+This construction realizes the lattice equations themselves. It does not presume that arbitrary collision tests with unknown $R,S$ can be computed efficiently.
+
+\section{When higher supports cancel}\label{cancel}
+Call $A$ cancellative if $AR\iso AS$ implies $R\iso S$ for arbitrary concise inputs over $k$. Say $m_Q(A)$ is regular if every complex character of the finite group generated by its terms has nonzero evaluation, with the empty sum declared singular.
+\begin{thm}[Two sufficient conditions]\label{suff}
+A form is cancellative if all its normalized marks are regular. In particular each of the following suffices, without a bound on support size.
+\begin{enumerate}
+\item $\xi_A=0$ and one full assignment is fixed by $\Gamma$.
+\item The finite diagram action factors through a $p$-group, all higher sizes $a_H$ are prime to $p$, and $\xi_A$ has $p$-power order.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Regularity makes multiplication invertible on the character spaces used in Theorem \ref{multi}. The pair factors are invertible after localization. Recover the input using Lemma \ref{separation}. In case 1 each term in $m_Q(A)$ is the identity and the constant map to the fixed assignment supplies a term.
+
+In case 2 quotient $Q$ by the kernel of the finite action, taking orbits on each set. The equivariant maps now count fixed points for a finite $p$-group acting on all underlying incidence maps. Their number modulo $p$ is the total number of those maps. For a higher label $H$, its values on vertices at sites in $H$ and on edges must agree along every incidence at those sites. Hence there are $a_H^{c_H}$ choices, with $c_H$ the number of components of that incidence graph, including isolated vertices and edges as nodes. Choices for different digits are independent when the action is forgotten. The total count is prime to $p$. Each character evaluation is a sum of that many $p$-power roots of unity, all reducing to one at a prime above $p$ in the cyclotomic integers. The sum is nonzero.
+\end{proof}
+
+\begin{cor}[Changing the multiplier]\label{replace}
+If $\xi_A=0$, then $AR\iso AS$ exactly when $\markq(R)=\markq(S)$ on every $Q$ admitting a map to $\block(A)$. In particular, if $AR\iso AS$ and $\block(T)$ maps to $\block(A)$ for any concise tensor $T$, then $TR\iso TS$.
+\end{cor}
+\begin{proof}
+Where a map exists the localized multiplier is a positive integer times an invertible standard pair array. Elsewhere $\markq(A)$ is zero. The characterization follows by multiplying or dividing accordingly. Every test mapping to $\block(T)$ also maps to $\block(A)$, so the same product comparison holds for $T$. Use Lemma \ref{separation}.
+\end{proof}
+For a particular comparison with $\xi_A=0$ it therefore suffices for cancellation that both $\block(R)$ and $\block(S)$ map to $\block(A)$, even if $A$ has no fixed assignment. Any test mapping to one input then maps to the multiplier, while tests mapping to neither input already agree. In case 2 the size condition matters. On three sites take a split full label of size $p$ carrying the $p$ different multiples of a class of order $p$ on a cyclic triangle of degree $p$ over $\Q$. Multiplication cannot distinguish the triangle of class zero from that of a generator, since translation permutes the blocks.
+
+\section{An exact criterion with nested labels}\label{forest}
+Let $\mathcal F=\{H:|H|\ge3,\ a_H>1\}$. Assume
+\begin{equation}\label{tree}
+    \text{for each }H\in\mathcal F,\quad
+    \{J\in\mathcal F:J\supseteq H\}\text{ is totally ordered by inclusion}.
+\end{equation}
+This gives a rooted forest ordered by containment. Incomparable branches may overlap at sites. A digit can depend on all its ancestors.
+
+\begin{thm}[A simultaneous fixed assignment]\label{iff}
+Under \eqref{tree}, if $\xi_A=0$, the following are equivalent.
+\begin{enumerate}
+\item $A$ cancels against arbitrary concise tensors.
+\item $A$ cancels against forms with all pair sizes one and zero class.
+\item $P_\varnothing(A)$ has a $\Gamma$-fixed element.
+\end{enumerate}
+If condition 3 fails the two witnesses in condition 2 can themselves each have a fixed assignment. They can be chosen with identical geometric sizes.
+\end{thm}
+
+Call a form with zero class and all pair sizes one a permutation form for this proof. It is obtained by summing the unit entries over the higher assignments with the indicated semilinear permutation action. The direct sum of two such forms of the same sizes on a set of sites $H$, $|H|\ge3$, is taken on all of $H$. It combines their two top label sets by disjoint union, allowing the lower actions to depend on this new top label. It is again a permutation form. Its geometric sizes below $H$ are unchanged.
+
+\begin{lem}[Two nonvanishing facts]\label{nonzero}
+\begin{enumerate}
+\item Direct sums on the full set $H$ cancel additively among these forms. A common split summand of the same sizes may be added to two distinct witnesses to give both a fixed assignment.
+\item The monoid algebra over $\Q$ of permutation forms with a fixed assignment, with multiplication given by tensor product and basis indexed by isomorphism classes, has no zero divisors.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+The primitive idempotents of $C_H$ decompose the tensor into its absolute summands. A direct sum on $H$ gives their disjoint union. Indeed the two summand projections transport at every site and each operator commuting with them preserves the summands. A global isomorphism matches the Galois orbits of idempotents, with an isomorphism of one block over its stabilizer field in each matched orbit. Conversely these data assemble by conjugation and direct sum. Thus the multiset of such orbit types determines the tensor and common summands cancel. Adding the same summand preserves a witness equality by distributivity of multiplication over full direct sum.
+
+For the second part every $\markq$ is the ordinary number of incident maps times the identity array. These positive integers multiply. They distinguish the basis elements by Lemma \ref{separation}. For two nonzero finite linear combinations select finitely many counts separating their supports. Lexicographically order the resulting positive rational tuples. Multiplication preserves strict inequalities, so the product of the two unique largest terms cannot cancel with any other term. This proves the second assertion.
+\end{proof}
+
+\begin{lem}[A pair seen only by the whole group]\label{burnside}
+For a nontrivial finite group $G$ there are nonisomorphic finite $G$-sets $U,U'$ of equal positive size becoming isomorphic on every proper subgroup. They can both be required to have a fixed point.
+\end{lem}
+\begin{proof}
+In the rational vector space on transitive sets use the matrix of fixed counts for subgroups up to conjugacy. It is triangular when ordered by subgroup size with positive diagonal. Solve for the vector of marks one at $G$ and zero elsewhere. Clear denominators and separate positive and negative terms. The count at the trivial subgroup gives equal cardinalities. Restriction to any proper subgroup has all marks zero on the difference, hence the two restricted sets are isomorphic by the same triangular argument. Add one common fixed point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{iff}]
+Theorem \ref{suff} proves sufficiency. For necessity discard the standard pair factors and factor the remaining tensor into one factor per root. This is an actual product over $k$: the action at each digit depends only on ancestors, and all coefficients are one. A fixed assignment exists precisely when each root tree has one. A witness for one failing root gives a witness for the full product by extending with trivial legs and multiplying by the other factors. Such an extension preserves inequivalence since changes at the extra one-dimensional legs are scalars absorbable on an original site.
+
+Work on a failing tree with root $H$, by induction on its size. Take a finite splitting group $G$ for the diagram. If there is no fixed root value, use $U,U'$ from Lemma \ref{burnside} as single labels on $H$. For every root orbit choose a representative $t$. Its stabilizer is proper, so one can identify $U,U'$ over that stabilizer. Transport this bijection to its conjugates and keep the lower digits unchanged. This identifies the products. The multipliers are distinct by their top sets.
+
+Otherwise, over each fixed root value $t$, the remaining tensor $A_t$ is the product of the child trees with that ancestor set to $t$. At least one child tree has no fixed assignment. Apply induction on that child and extend its witnesses to $H$, obtaining $R_t,S_t$ with
+\[
+                      A_tR_t\iso A_tS_t .
+\]
+These two witnesses are distinct, have fixed assignments, have equal sizes, and have no nontrivial digit on $H$ itself. The last fact holds because their supports are in the proper child. If there are nonfixed root values too, choose any proper triple inside $H$ and put the sets of Lemma \ref{burnside} there as one more pair $R_*,S_*$. A proper triple exists since a failing child has size at least three. This extra pair agrees over every nonfixed root stabilizer field.
+
+In the monoid algebra of Lemma \ref{nonzero} take the nonzero element
+\[
+                    \prod_t([R_t]-[S_t])
+\]
+including the extra pair when present. Expand by signs, retaining multiplicities. All monomials have the same sizes and have top size one. Make the positive terms into a direct sum on $H$ and do likewise for the negative terms. There are equally many terms on each side. These two permutation forms are distinct: their absolute top summands are individually rational and have exactly the isomorphism types recorded by the monomials. Their lists differ because the product in the monoid algebra was nonzero. They both have a fixed assignment.
+
+Multiply by the original tree. Above each fixed root value $t$ the expanded terms match in pairs by switching the $t$-factor and using the witness equality there. Above a nonfixed representative use the extra pair instead and transport the comparison to its conjugates. All maps assemble along the root direct sum. Thus the two products agree, finishing the induction. Restoring the ordinary pair factors preserves the equality.
+\end{proof}
+
+\section{A four-site comparison}\label{example}
+Take a quadratic extension of $k$. Write $U$ for two fixed letters and $D$ for the two conjugate embeddings. On four sites use two triples $F=123$ and $J=124$. Write $XY$ for the two independent labels $X$ on $F$ and $Y$ on $J$. Use a full direct sum $\oplus$ at all four sites. Put
+\[
+                    A=DU\oplus UD,\qquad
+                    R=UU\oplus DD,\qquad S=UD\oplus DU .
+\]
+Each individual triple-value set of $A$ has a fixed point, as does its full-site label set. Yet a fixed assignment would have to choose the first root value to make the $J$ digit available and the second to make the $F$ digit available. There is none. The two inputs are distinct since $R$ has four fixed assignments and $S$ has none. The two products agree: over the first root value use $D\times U\iso D\times D$ on $F$, and over the second use the same identity on $J$. Each of $A,R,S$ has site dimensions $(8,8,4,4)$. This example uses only choices of permutations over a quadratic extension.
+
+\paragraph{Scope.}
+The power law has no nesting hypothesis and allows all descent classes. The cancellation equivalence in Theorem \ref{iff} uses both the zero class and \eqref{tree}. When a lower digit depends on two incomparable parents the decomposition into independent child trees can fail. The criterion of \cite[Theorem 4.1]{Powers} treats arbitrary classes over number fields with supports of size at most three. A finite necessary and sufficient test covering both kinds of dependence at once remains open. The marks here are a separating mathematical invariant. Testing equality of arbitrary vertex arrays can itself be a tensor isomorphism problem.
+
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, 26 December 2026.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex}{Cancellation and equal powers}, 26 December 2026.
+\bibitem{Lovasz} L. Lov\'asz, \href{https://doi.org/10.1007/BF02029172}{On the cancellation law among finite relational structures}, \emph{Periodica Mathematica Hungarica} \textbf{1} (1971), 145--156.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997, Chapter 2.
+\end{thebibliography}
+\end{document}

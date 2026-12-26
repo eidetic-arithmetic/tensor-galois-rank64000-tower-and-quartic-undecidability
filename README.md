@@ -93,3 +93,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Tensor Galois III — crossing ranks over number fields](research-drafts/crossing-ranks-number-fields-2026-12-26/README.md): new Section 13 counterexamples to a uniform global crossing-rank bound, exact manuscript, cited proof sources and finite replay; the exact global feasible region remains open.
 
 - [Tensor forms, divisors, genus, localization, powers and action (26 December 2026)](research-drafts/shared-tensor-forms-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
+
+- [Tensor field degrees, orbits, spectra and divisibility — 26 December 2026](research-drafts/tensor-field-degrees-2026-12-26/README.md): exact original sources, checker materials and scope notes.

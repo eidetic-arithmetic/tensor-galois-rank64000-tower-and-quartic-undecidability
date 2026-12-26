@@ -1,0 +1,11 @@
+Quintics: 100 literal subgroups, successful index counts [(10, 20), (20, 4), (25, 25), (50, 25), (100, 1)]
+Verified trace cubes over the explicit degree 10 and 25 fields.
+Repeated-character and prime-power tests: 6949 comparisons by three methods
+Rank 1: 2 kernel-matching and 2 faithful minima
+Rank 2: 8 kernel-matching and 7 faithful minima
+Rank 3: 48 kernel-matching and 34 faithful minima
+Rank 4: 384 kernel-matching and 209 faithful minima
+Rank 5: 3840 kernel-matching and 1546 faithful minima
+First-layer prescription: 14553 divisor checks. Optimal two-row example ((2, 4), (2, 6), (3, 3), (4, 1))
+Prescribed monotone tables: 280 instances, 4760 degree probes.
+Threshold at modulus 60: all squared projections checked with three rows.

@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Degree profiles of two fields}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Degree profiles of two fields}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\title{Degree profiles of two fields\\[4pt]\large How many minimal degrees, and which prime exponents?}
+\author{Tensor Galois research notes}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the trace tensors of two individual fields with elementary abelian translations. When the complementary group is abelian and the degree over the intersection is $p^h$, the sharp maximum number of divisibility-minimal comparison degrees is $2^h h!$. With faithful characters the sharp count is the number of partial matchings of two $h$-element sets. In this family every finite union of sets of multiples can occur at the lowest $p$-exponent. One can also prescribe an entire monotone table of least exponents, after integer rescaling and a common power substitution. A three-coordinate obstruction shows why such a substitution matters. An explicit pair of quintic fields already has a nonadditive degree set.
+\end{abstract}
+
+\section{Two fields in one extension}\label{data}
+For a finite extension $F/k$ write $D(F)$ for its three-site trace tensor
+$(x,y,z)\mapsto\Tr_{F/k}(xyz)$. Over a number field $k$, set
+\[
+ \E(F_1,F_2)=\{[E:k]: D(F_1)_E\simeq D(F_2)_E\}.
+\]
+By \cite[\S7]{Traces} this asks for $F_1\otimes_k E\simeq F_2\otimes_k E$ as $E$-algebras. Unlike the direct products in \cite{Spectra}, both input algebras here are fields. We call an element of $\E$ \emph{minimal} if no proper divisor of it belongs to $\E$.
+
+Use a Galois extension $L/k$ with group $V\rtimes C$, where $V$ is an elementary abelian $p$-group and $p\nmid |C|$. In $V^*=\Hom(V,\F_p)$ take two $C$-submodules $A,B$ of the same dimension $a$ and set
+\[
+ F_1=L^{A^\perp\rtimes C},\qquad F_2=L^{B^\perp\rtimes C},
+ \qquad I=A\cap B,\qquad h=a-\dim I.
+\]
+Then $[F_1:F_1\cap F_2]=[F_2:F_1\cap F_2]=p^h$. We can drop $I$ in the calculation. Write $U,W$ for the duals of complements to $I$ in $A,B$. For $H\le C$ let $r_H$ be the largest dimension of isomorphic submodules of $U|_H,W|_H$. Use the word \emph{admissible} for $H$ when the two underlying $H$-sets of vectors are isomorphic. The exact answer is
+\begin{equation}\label{base}
+               \E(F_1,F_2)=\bigcup_{H\ {\rm admissible}}
+                              p^{2h-r_H}[C:H]\pos .
+\end{equation}
+Indeed \cite[Theorem 4.1]{Lattices} gives this formula before cancellation. The common summand $I^*$ contributes its full dimension to the maximal common dimension by semisimplicity. Its fixed counts are all positive, so one cancels them in the fixed counts of vector sets. The fixed counts on every subgroup determine the set by triangular inversion. This proves \eqref{base}. If $h=0$ the fields coincide, so assume $h\ge1$.
+
+\begin{thm}[Sharp counts]\label{counts}
+Let $C$ be abelian. The number of minimal integers in \eqref{base} is at most $2^h h!$. At exponent $2h-j$ of $p$ there are at most $\binom hj h!$. If every character of $U,W$ over $\overline{\F}_p$ is faithful, the corresponding bounds are
+\begin{equation}\label{partial}
+                \sum_{j=0}^h \binom hj^2 j!,
+       \qquad\qquad \binom hj^2 j! .
+\end{equation}
+All bounds in each family are attained simultaneously over $\Q$, with a cyclic $C$ and even with $a=h$.
+\end{thm}
+
+Thus at exponent $h$ both answers are $h!$. For $h=1,2,3,4,5$, the total maxima in the two cases are respectively
+\[
+           2,8,48,384,3840\qquad\text{and}\qquad 2,7,34,209,1546 .
+\]
+There is no bound independent of the rank. The prime and the complement may vary in the sharp examples.
+
+\section{Kernel matchings and exact matchings}\label{matching}
+Over $\overline{\F}_p$ list the characters of $U,W$ as $\alpha_i,\beta_i$ for $1\le i\le h$, retaining repetitions.
+
+\begin{lem}\label{perm}
+A subgroup $H\le C$ of an abelian complement is admissible precisely when there is a permutation $\sigma\in\sym_h$ with
+\begin{equation}\label{ker}
+      H\cap\ker\alpha_i=H\cap\ker\beta_{\sigma(i)}\qquad(1\le i\le h).
+\end{equation}
+For admissible $H$, the maximum number of rows also satisfying
+\begin{equation}\label{eq}
+             \alpha_i|_H=\beta_{\sigma(i)}|_H
+\end{equation}
+is $r_H$.
+\end{lem}
+\begin{proof}
+For $T\le H$ the base-$p$ logarithm of the number of fixed vectors of $U$ is the number of restricted kernels containing $T$, by scalar extension. M\"obius inversion on the subgroup poset gives the exact multiplicity of every kernel. A common multiset of kernels is equivalent to \eqref{ker}. A maximal exact matching of characters can then be completed within each kernel class to a permutation satisfying \eqref{ker}.
+
+The size of that matching is the sum over the restricted characters of the minimum of their two multiplicities. This is also the largest common dimension over $\F_p$. Indeed the characters in each Frobenius orbit have equal multiplicity on each side. A simple module for the commutative semisimple algebra $\F_p[H]$ corresponds to one such orbit and splits into one copy of each character in it, by the field factors of the algebra. Taking the minimum for the entire orbit gives the same sum. Thus a numerical lower bound from any partial matching is valid even if those particular rows are not stable under Frobenius.
+\end{proof}
+
+Fix $\sigma$ and a subset $R$ of rows. Let $n(\sigma,R)$ be the least index of a subgroup satisfying \eqref{ker} everywhere and \eqref{eq} on $R$. This index divides all other feasible indices. Indeed both conditions hold separately on the Sylow subgroups, since the character values on different primary parts have relatively prime orders. Take a subgroup of maximum feasible order in each Sylow subgroup and take their product. Consequently
+\begin{equation}\label{allterms}
+    \E=\bigcup_{\sigma,R} p^{2h-|R|} n(\sigma,R)\pos .
+\end{equation}
+Every proposed term works by Lemma \ref{perm}, since an optimum subgroup may have even more exact matches. Conversely for an admissible $H$ use a permutation and $r_H$ exact rows to find a term dividing its degree in \eqref{base}.
+
+For faithful characters \eqref{ker} holds for all $H$ and all permutations. Thus only the partial matching $M=\{(i,\sigma(i)):i\in R\}$ matters. Its cofactor is the index of $\bigcap_{(i,j)\in M}\ker(\alpha_i\beta_j^{-1})$. In the cyclic case write $m=|C|$ and use exponent labels $a_i,b_j\bmod m$ for the characters. The formula becomes
+\begin{equation}\label{faith}
+  \E=\bigcup_M p^{2h-|M|}s_M\pos,\qquad
+           s_M=\lcm_{(i,j)\in M}\frac{m}{\gcd(m,a_i-b_j)},\qquad s_\varnothing=1.
+\end{equation}
+For arbitrary cyclic characters use the same factor for the exact rows and also impose \eqref{ker} for all rows. At $q^f\Vert m$, truncate $v_q(a_i),v_q(b_{\sigma(i)})$ at $f$. If these two numbers differ, with smaller value $w$, the kernel condition adds $q^{f-w}$ to the list whose least common multiple is taken. This follows by comparing the two truncated valuations on a subgroup of order dividing $m$. These formulas prove the upper bounds of Theorem \ref{counts}.
+
+\begin{proof}[Proof of sharpness]
+Use $h^2+h$ distinct odd primes $q_{ij},q_i$ and let $m$ be their product. Work with a prime $p\equiv1\bmod m$ and the cyclic complement of order $m$. Give the characters the following residues.
+\begin{itemize}
+\item Modulo $q_i$ all entries equal $1$ except $a_i=2$.
+\item Modulo $q_{ij}$ all entries equal $1$ except $a_i=b_j=\eta$.
+\end{itemize}
+The Chinese remainder theorem produces the labels. Use $\eta=0$ for the general case. On the $q_{ij}$-subgroup the only trivial characters are at row $i$ and column $j$. Thus that prime is absent from $n(\sigma,R)$ exactly when $\sigma(i)=j$, \emph{including when $i\notin R$}. The $q_i$ occur exactly for $i\in R$. It follows that divisibility of two cofactors forces the permutations equal and the first row set contained in the second. The powers of $p$ give the reverse inequality on the sizes. All $2^h h!$ terms are minimal.
+
+Use $\eta=2$ for faithful characters. For partial matchings $M,N$, one has $s_M\mid s_N$ exactly when $M\subseteq N$. The forward direction follows by taking an edge $(i,j)\in M\setminus N$ if one exists. If row $i$ is unused by $N$, the prime $q_i$ divides $s_M$ alone. If $N$ uses $(i,j')$ with $j'\ne j$, all its edges are equalities modulo $q_{ij'}$, while $(i,j)$ is not. Again a prime divides $s_M$ alone. The reverse direction is immediate. Thus every term of \eqref{faith} is minimal.
+
+The fields exist by the cyclotomic construction of \cite[Lemma 5.1]{Lattices}. To spell out its use for arbitrary characters, take their inverses as dual translation characters. The valuation proof of independence works without faithfulness. If a lift $s$ of a generator of $\Gal(\Q(\zeta_p)/\Q)$ has $s^{p-1}=v$ in the translation space, then $v$ is invariant. Multiplying $s$ by $-v/(p-1)$ in that space gives a lift of order $p-1$. Quotient by the subgroup in the complement acting through the kernel of the cyclic quotient. This gives the required semidirect product even for trivial constituents. Use separate coordinate summands for the two lists.
+\end{proof}
+
+\section{Five letters already suffice for fields}\label{quintic}
+\begin{prop}[A pair of quintic fields]\label{five}
+Take $F_1,F_2$ over $\Q$ defined by
+\[
+              x^5-2,\qquad y^5-5y^3+5y-3 .
+\]
+Then $\E(F_1,F_2)=10\pos\cup25\pos$. In particular $10,25$ succeed while $35$ fails. Five is the least field degree for a nonadditive answer at equal degrees.
+\end{prop}
+\begin{proof}
+The first polynomial is Eisenstein at two. Translating the second by $y=X-2$ gives
+$X^5-10X^4+35X^3-50X^2+25X-5$, Eisenstein at five. In $P=\Q(\zeta_5)$ put $b=(3+\sqrt5)/2$. Let $t^5=b$. Since $b+b^{-1}=3$, $y=t+t^{-1}$ solves the second polynomial. Thus $b$ cannot be a fifth power in $P$, by the degree of $y$. Also $b$ is a unit. Valuations over two show that $b$ and $2$ are independent modulo fifth powers, since two is unramified in $P$.
+
+Over $P$ adjoining $x,t$ gives the two independent translations of order five. A generator of $\Gal(P/\Q)$ acts by $\zeta_5\mapsto\zeta_5^2$ and $b\mapsto b^{-1}$. Lift it by $x\mapsto x$ and $t\mapsto t^{-1}$. This has order four. It acts on the indices of $\zeta_5^j x$ and $\zeta_5^j t+\zeta_5^{-j}t^{-1}$ by $2$ and $-2$ respectively. The characters have exponents $1,3$ modulo four, both faithful. The empty matching in \eqref{faith} gives $25$, and the single edge gives $5\cdot4/\gcd(4,2)=10$. The lower bound follows from \cite[Theorem 1.1]{Traces} for all \'etale algebras of degree at most four.
+\end{proof}
+
+\paragraph{Two explicit comparison fields.}
+In degree ten use $z=x/t$, with polynomial $Z^{10}-6Z^5+4$. Indeed $z^5=3-\sqrt5$, and $2/b$ is no fifth power even over $P$ by valuation, giving degree ten. With $Y$ the generator on the right, the map from the left sends
+\[
+                x\longmapsto
+         z\,\frac{3-z^5/2+Y^3-2Y}{Y^4-3Y^2+1}.
+\]
+For $Y=r+r^{-1}$ with $r=\zeta_5^i t$, the quotient is $r$. This follows from
+$r^5=(Y^4-3Y^2+1)r-(Y^3-2Y)=b$, and the denominator cannot vanish since $r^{10}\ne1$. It matches all five letters bijectively.
+
+In degree $25$ take $E=\Q(x,y)$, whose degree follows from the translations. A power generator is $z=xy$, since $z^5=2y^5$ generates $\Q(y)$ by the prime degree and the nonconstant remainder of $Y^5$ modulo its quintic. Match
+\[
+                  \zeta_5^j t+\zeta_5^{-j}t^{-1}
+                         \longmapsto x\zeta_5^{j^{-1}}
+\]
+as values of the image of $x$ on the right letters, using $0^{-1}=0$ here. These values interpolate a unique polynomial of degree at most four in $Y$ over $E$. Indeed the complement fixes $x,y$ and acts compatibly on indices since $(-2j)^{-1}=2j^{-1}$ modulo five. The companion code solves interpolation by the trace Gram matrix. Both explicit power-basis matrices are replayed against all $125$ entries of the two rational trace cubes, including the invertibility and field degree tests.
+
+\section{Prescribing the least exponent layer}\label{first}
+For the rest of the paper use a cyclic complement of order $m\mid p-1$ with faithful characters. Encode the two character lists by a signed integer measure
+\[
+               \nu=\sum_i\delta_{a_i}-\sum_i\delta_{b_i}
+                   \quad\text{on }(\Z/m)^\times.
+\]
+The total mass is zero. Write $\nu_d$ for its pushforward modulo $d\mid m$ and $t(d)=\|\nu_d\|_1/2$. Any such measure occurs with $h=\|\nu\|_1/2$ by taking the two signs on distinct coordinate summands. The rank $h$ can be enlarged by adding identical characters to both lists on separate coordinates, so the intersection remains zero. For $s>0$ prime to $p$, set
+\begin{equation}\label{profile}
+    u(s)=\min\{v\ge0:p^v s\in\E\}
+         = h+t(m/\gcd(m,s)).
+\end{equation}
+This is \cite[Theorem 3.1]{Lattices}, or follows by matching all possible equalities on the indicated subgroup in \eqref{faith}. In particular $t(1)=0$, $t(d)\le h$ and $t(d)\le t(e)$ for $d\mid e$.
+
+\begin{thm}[Any finite list at the lowest exponent]\label{ideal}
+Given positive integers $a_1,\ldots,a_l$, $l\ge1$, there are a prime $p$, $h\ge1$ and two fields over $\Q$ of degree $p^h$ with intersection $\Q$ for which
+\[
+       p^h s\in\E
+          \quad\Longleftrightarrow\quad
+       a_i\mid s\text{ for some }i,\qquad p\nmid s .
+\]
+The gcd of all successful degrees is $p^h$. More explicitly, take $m=2\lcm_i a_i$ and any prime $p\equiv1\bmod m$. Let $J$ be the set of divisibility-minimal $e\mid m$ dividing none of the integers $m/a_i$. For arbitrary positive integers $c_e$, $e\in J$, one can take
+\begin{equation}\label{blocks}
+             t(d)=\sum_{\substack{e\in J\\e\mid d}} c_e 2^{\omega(e)-1},
+       \qquad h=\max(1,t(m))
+\end{equation}
+where $\omega$ counts distinct prime factors.
+\end{thm}
+
+\begin{proof}
+If $e\in J$, then $e>1$ and $v_2(e)\ne1$, since every $m/a_i$ is even. In the Chinese remainder coordinates $q^f\Vert m$, form a product of measures. At a prime not dividing $e$ use $\delta_1$. At a prime with $w=v_q(e)>0$ use
+\[
+                   \delta_1-\delta_{1+q^{w-1}} .
+\]
+Both points are units, including for $q=2$ by the observation above. Call the product $\nu(e)$. Its projection modulo $d$ vanishes if $e\nmid d$ since some difference collapses. If $e\mid d$, it retains $2^{\omega(e)}$ distinct terms. At any resulting address the sign is $(-1)$ to the power of the number of coordinates different from $1$. This rule is independent of $e$. Consequently the sum $\sum_e c_e\nu(e)$ has no cancellation among surviving terms on \emph{any} projection. This proves \eqref{blocks}. In the empty case take one equal pair on separate summands. The coordinate construction of \S\ref{matching} gives the fields.
+
+We have $t(d)=0$ precisely when $d\mid m/a_i$ for some $i$. Substituting $d=m/\gcd(m,s)$ in \eqref{profile} gives the desired test. The exponent is never below $h$ and the degrees $p^h m$ and $p^{h+t(m)}$ suffice to give the gcd.
+\end{proof}
+
+\begin{prop}[Minimum size of a first difference]\label{min}
+If $e$ is minimal with $t(e)>0$, then $h\ge t(e)\ge 2^{\omega(e)-1}$. In particular \eqref{blocks} with one forbidden divisor and coefficient one attains the minimum for that modulus.
+\end{prop}
+\begin{proof}
+Regard $\nu_e$ as a table on the prime-power coordinates. Summing out any one coordinate gives zero by minimality. A nonzero integer table on $r$ coordinates with this property has $\ell^1$ norm at least $2^r$. Indeed a nonzero entry forces at least two nonzero slices in the first direction. Each slice has the same zero sums on the other coordinates. Induct from zero coordinates, where a nonzero integer has absolute value at least one.
+\end{proof}
+
+\paragraph{Two generators, with optimal rank.}
+Take $4,6$, so $m=24$ and $J=\{8,12\}$. Formula \eqref{blocks} with unit coefficients has rank three and, for $p=73$, gives
+\[
+      \E/p^3=4\pos\cup6\pos\cup 3p\pos\cup2p^2\pos\cup p^3\pos .
+\]
+Here division by the gcd denotes the set of quotients. Different first differences can sometimes use the same coordinates. Take instead
+\[
+                 (a_1,a_2)=(1,11),\quad (b_1,b_2)=(17,7)
+                         \pmod {24}.
+\]
+The edge cofactors in \eqref{faith} are $3,4$ in the first row and $4,6$ in the second. The answer at rank two is
+\[
+      \E/p^2=4\pos\cup6\pos\cup3p\pos\cup p^2\pos .
+\]
+The lowest layer is the same, and the bound $h!$ in Theorem \ref{counts} precludes rank one. Even the modulus is minimal for this layer. Indeed the prime-to-$p$ minimal cofactors divide $m$, so $12\mid m$. If $v_2(m)=2$, the projections modulo $m/4$ and $m/2$ distinguish exactly the same unit labels since $m/4$ is odd. Then success at $4$ would imply success at $2$. Hence $24\mid m$.
+
+\section{Prescribing every level}\label{levels}
+A single vanishing condition leaves the nonzero projection sizes free. We now prescribe their values. The natural order on divisors is divisibility.
+
+\begin{thm}[All monotone tables after rescaling]\label{all}
+Let $m\ge1$ and let $f$ be a nonnegative integer function on the divisors of $m$ with $f(m)=0$ and $f(s)\ge f(t)$ for $s\mid t$. There exist positive integers $b,w,h$, a prime $p\equiv1\bmod m^b$, and two fields of degree $p^h$ over $\Q$ with intersection $\Q$ such that
+\begin{equation}\label{alltable}
+       \min\{v:p^v s^b\in\E\}
+                        = h+w f(\gcd(m,s))\qquad(p\nmid s).
+\end{equation}
+The complement has order $m^b$ and all characters are faithful. If $f$ is nonzero one may require $h=w f(1)$. For the zero table take $h=w=b=1$.
+\end{thm}
+
+\begin{proof}
+If $f=0$, take equal characters on separate coordinates, using the trivial complement if $m=1$. Otherwise let $L=f(1)>0$. For each $1\le j\le L$ let $J_j$ be the divisibility-minimal $e\mid m$ with $f(m/e)\ge j$. This is a nonempty family and no $e$ is one. The condition on a divisor $d$ is
+\[
+                       f(m/d)\ge j \quad\Longleftrightarrow\quad
+                              e\mid d\text{ for some }e\in J_j .
+\]
+We construct two lists for each $j$, one of each sign. For $e\in J_j$ take one bit for each distinct prime $q\mid e$. Use all bit strings whose coordinate sum modulo two is zero in the positive list and one in the negative list. Use independent choices for the different $e$, so each list has length
+\[
+                       w_j=2^{\sum_{e\in J_j}(\omega(e)-1)} .
+\]
+Repeat entries equally to give all lists length $w=\max_j w_j$.
+
+We encode each choice by a unit modulo $m^b$. For $q^a\Vert m$ use $a$ successive blocks of $b$ base-$q$ digits, beginning with the least significant digits. Store the bit of $(e,q)$ in block $v_q(e)$ counting from one, and the level $j$ in the first block for every $q$. Multiple bits in one block are stored together by an injection. Choose a common $b$ large enough for all these finite alphabets, using only values not divisible by $q$ in every first block. This is possible since $(q-1)q^{b-1}$ grows without bound. Combine the residues by the Chinese remainder theorem.
+
+Reduction modulo $d^b$ retains exactly the first $v_q(d)$ blocks for each prime. If no $e$ of $J_j$ divides $d$, at least one bit of each string is absent. On any proper subset of coordinates the two parities have exactly the same multiplicities, by toggling an omitted bit. Independence gives identical projected lists. If some $e$ divides $d$, every bit of one string is present. Its parity separates the two projected lists completely. This level then contributes exactly $w$ to the positive mass of the difference. Distinct levels keep distinct labels whenever $d>1$, and for $d=1$ every difference is zero. Summing gives
+\[
+                  t(d^b)=w f(m/d),\qquad h=wL .
+\]
+Apply \eqref{profile} with $m^b$ in place of $m$ and use $\gcd(m^b,s^b)=\gcd(m,s)^b$. This proves \eqref{alltable}.
+\end{proof}
+
+\begin{prop}[A small obstruction without the power substitution]\label{no}
+At complement order $60=4\cdot3\cdot5$ there is no pair of faithful lists of the same positive length $h$ with $t(d)=0$ on the three individual factors $4,3,5$ and $t(d)=h$ on all three pairwise products.
+\end{prop}
+\begin{proof}
+Write the three unit coordinates as $X,Y,Z$. Both $X,Y$ have size two. The signed projection on $X,Y$ has zero row and column sums, so is a multiple of
+$\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+The multiple is nonzero. Having $t(12)=h$ means no positive entry of the original list shares an $X,Y$ address with a negative entry. The same disjointness holds on $X,Z$ and $Y,Z$. Choose two entries of opposite signs at the same $Z$, possible by the zero margin at $5$. They must differ both in $X$ and in $Y$. But opposite corners of the displayed matrix have the same sign, a contradiction.
+\end{proof}
+
+One may take $f(m/d)$ to be one when at least two of $4,3,5$ divide $d$ and zero otherwise. Proposition \ref{no} rules out $b=1$ for this table with $h=w f(1)$, regardless of the scale $w$. There is an optimal alternative at $b=2$.
+
+\begin{prop}[Two visible coordinates]\label{double}
+Take $r\ge2$ distinct prime-power factors of $m$, one per prime. Suppose the difference of two lists of length $h$ has zero projection onto each single coordinate, and on every pair its positive mass is $h$. Then $h\ge r$. Whenever each coordinate has $r$ available symbols, the bound is sharp.
+\end{prop}
+\begin{proof}
+Fix one positive row. On each coordinate it agrees with some negative row, since the corresponding margins are equal. Those negative rows are distinct because a match on a pair is forbidden. For equality, choose $r$ symbols in each alphabet indexed by $\Z/r$. Take the $r$ constant rows $(i,\ldots,i)$ on one side and the $r$ rows $(i,i+1,\ldots,i+r-1)$ on the other, using cyclic addition. Single margins agree, and any pair distinguishes the two sides.
+\end{proof}
+
+For $60$ take $b=2$ and the three symbols $1,5,9$ modulo $16$, $1,2,4$ modulo $9$ and $1,2,3$ modulo $25$. The first three all agree modulo $4$, so the partial two-coordinate digit reveals nothing. The cyclic construction gives the exact powered table with $h=w=3$. Both the power and the rank are minimal under the displayed normalization.
+
+\paragraph{Questions of size.}
+The least $h$ for a specified first layer lies between the lower bounds from exact matchings and first differences and the construction in \eqref{blocks}. Determining that minimum when several different projections must vanish is open. The abelian count also motivates the question whether a bound depending only on $h$ survives for a general complement of order prime to $p$.
+
+\begin{thebibliography}{9}
+\bibitem{Lattices} \href{https://github.com/Jason1649/Math/blob/8c462a29b5fdc6b47b78a828c0df8305351e418f/research/tensor-galois/tensor-forms/Tensor-Lattices.tex}{Divisibility inside a field tensor}, \S\S3--5.
+\bibitem{Spectra} \href{https://github.com/Jason1649/Math/blob/0e0b5025b6158edd7c37a6af2540c15f4aac7851/research/tensor-galois/tensor-forms/Tensor-Spectra.tex}{Which degrees can occur?}, \S3.
+\bibitem{Traces} \href{https://github.com/Jason1649/Math/blob/8bc8fad698911a36a7163cd90819983b1adf6291/research/tensor-galois/tensor-forms/Tensor-Traces.tex}{Field degrees of trace tensors}, \S\S1,7.
+\end{thebibliography}
+\end{document}
