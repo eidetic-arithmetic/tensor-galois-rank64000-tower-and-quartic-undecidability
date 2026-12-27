@@ -1,0 +1,14 @@
+All subgroups in degrees 1..6 and all divisors: 6211 matrices verified, 28 primitive cases outside the construction.
+All orbit partitions through 24 with dihedral action and all divisors: 33567 {'fixed': 20681, 'identity': 12348, 'mixed': 326, 'products': 212}
+5+1 signed example (row, multiplicity): [((0, 0, 0, 0, 0, 3), 7), ((4, 4, 4, 4, 4, -17), 1)]
+Wreath 2 x 9 rows 512 distinct 512
+Wreath 4 x 5 rows 1024 distinct 1024
+Wreath 6 x 5 rows 7776 distinct 7776
+Wreath 9 x 4 rows 6561 distinct 6561
+Wreath 12 x 3 rows 1728 distinct 36
+Mixed 15 x 2 [12, 18] preliminary 81 identity copies [3, 6] total 225 distinct 69
+Mixed 15 x 4 [24, 36] preliminary 6561 identity copies [1827, 6] total 50625 distinct 129
+Mixed 6 x 5 [10, 20] preliminary 96 identity copies [764, 2] total 7776 distinct 72
+Mixed 14 x 3 [18, 24] preliminary 512 identity copies [116, 6] total 2744 distinct 596
+Mixed 25 x 6 [30, 120] preliminary 1225 identity copies [8137960, 5] total 244140625 distinct 235
+Mixed padding trials: 20000 above half budget: 0 largest target in bits: 2846

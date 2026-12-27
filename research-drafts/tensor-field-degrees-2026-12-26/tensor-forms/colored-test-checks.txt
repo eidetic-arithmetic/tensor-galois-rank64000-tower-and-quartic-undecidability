@@ -1,0 +1,10 @@
+Asymmetric example: four admissible masks, only the partial mask on the first triple fails.
+Both digits survive there with phases +1 and -1; the full mask leaves one digit and passes.
+Cubic phases: 1+zeta_3+zeta_3^2 vanishes on the full quotient and is removed by partial-mask translations.
+Odd color exponent 3 still needs b=6: two order-three color lists yield an obstructing ratio -1.
+A second magnitude class keeps the operator injective even when the cubic phase sum vanishes in its class.
+Admissibility checks subgroup restrictions, transported coordinates, conjugate characters and empty survivors.
+Quotient characters: 112 Smith images agree with the full enumeration over prime and composite moduli.
+Split Brauer profiles: (sites, triples, phase subgroup order) = [(5, 10, 81), (6, 20, 1024)].
+Quadratic Brauer profile: quarter-invariant replay gives two phases over L and one after the E-mask restriction.
+All colored cancellation regressions passed.

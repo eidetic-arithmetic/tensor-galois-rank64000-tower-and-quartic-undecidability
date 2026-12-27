@@ -1,0 +1,1429 @@
+\section{A finite test for the monoid}\label{cp:profiles}
+
+Fix the number field $k$. Adjoin zero to every set of degrees. For a torsor
+under a connected affine group the resulting set is a nonzero additive
+monoid by \cite[Theorem 5.1]{Orbits}. If its gcd is one, the torsor is
+trivial. Indeed the order of its central torus obstruction divides every
+degree, and a forbidden real place forces even degree
+\cite[Proposition 2.3]{Orbits}. Thus the gcd-one case gives exactly $\N$.
+We give a finite test in all remaining cases.
+
+Take a list of positive generators $d_1,\ldots,d_s$ for a monoid $M$ with
+$g=\gcd_i d_i>1$. Put
+\[
+       \mathcal H=g\N\setminus M,\qquad
+       R=\max\big(\{d_1,\ldots,d_s\}\cup\mathcal H\big).
+\]
+The set of gaps $\mathcal H$ is finite and effective. After dividing by
+$g$, take least representatives in each residue modulo the least generator.
+All residues are reached since they form a submonoid generating the finite
+cyclic group. Shortest paths with the generators as steps and costs give
+the least representatives. Redundancies in the generator list are allowed.
+
+For two finite extensions $V,W$ of a nonarchimedean local field $K$ set
+\begin{equation}\label{cp:factor}
+       r(V,W)=\gcd_{B\text{ a field factor of }V\otimes_K W}[B:V].
+\end{equation}
+The order of the arguments matters. In particular $r(V,W)$ divides $[W:K]$.
+At a finite place $v$ take a list of $k_v$-fields for each generator,
+writing
+\[
+        (V_{vij})_j,\qquad h_{vij}=[V_{vij}:k_v],
+        \qquad \sum_j h_{vij}=d_i.
+\]
+Repetitions are allowed. Call the collection of these $s$ lists at $v$ a
+profile. For a positive integer $n$ consider also a list $(W_{va})_a$ with
+degrees $w_{va}$ summing to $n$.
+
+Given profiles at a nonempty finite set $\mathcal V$ of finite places,
+say they \emph{force} $n$ if one can choose the lists $(W_{va})_a$ and
+integers $t_i,x_{vija}$ satisfying
+\begin{equation}\label{cp:system}
+\begin{aligned}
+  \sum_a x_{vija}&=t_i &&(v,i,j),\\
+  \sum_{i,j} h_{vij} x_{vija}&=w_{va} &&(v,a),\\
+  x_{vija}&\in r(V_{vij},W_{va})\,\Z &&(v,i,j,a).
+\end{aligned}
+\end{equation}
+The $t_i$ are the \emph{same} at all places and on all factors of the
+$i$th algebra. Negative coefficients are permitted. Summing gives
+$\sum_i d_i t_i=n$. For fixed lists these are integer linear equations
+after inserting auxiliary variables for the divisibilities.
+
+It suffices to test solvability for the fixed lists over each
+$\Z_{(p)}$ for $p\mid g$, where $\Z_{(p)}$ consists of rationals of
+denominator prime to $p$. For $p\nmid g$, take $u_i\in\Z_{(p)}$ with
+$\sum_i d_i u_i=1$, and put
+\[
+                 t_i=n u_i,\qquad x_{vija}=w_{va}u_i .
+\]
+This always works. The same argument gives rational solvability. Hence
+by Smith form, if the integer system fails it already fails modulo some
+$p^c$ with $p\mid g$, using the auxiliary variables. Different primes
+may use different coefficients, but must use the same lists of fields.
+
+\subsection{Which places to use}
+Use every place over a rational prime at most $R$. At these places the
+profiles are choices in the test. For the remaining places put
+\[
+        L=\lcm(1,\ldots,R),\qquad b=L^2\varphi(L).
+\]
+For each $q$ modulo $L$ in the image of the cyclotomic action of
+$\Gal(k(\zeta_L)/k)$, form the group
+\[
+        D(q)=C_L\rtimes C_b
+\]
+in which a generator of the second factor acts on the first by raising
+to the $q$th power. Here $C_j$ is cyclic of order $j$. Use one distinct
+place of residue characteristic greater than $R$ and residue cardinality
+congruent to $q$ for \emph{each possible profile} of transitive
+$D(q)$-sets, up to isomorphisms and reordering within lists. At that
+place prescribe this profile. The degree of a transitive set is its size.
+This completes the definition of $\mathcal V$.
+
+\begin{lem}[Finite list of places]\label{cp:places}
+The list and its prescribed profiles are effective. Every profile at any
+finite place outside $\mathcal V$ is represented at one of its prescribed
+places, with the same choices for all lists of total degree at most $R$
+and the same numbers \eqref{cp:factor}.
+\end{lem}
+\begin{proof}
+For $K=k_v$ of residue characteristic greater than $R$, write $Q$ for its
+residue cardinality and $K_f$ for its unramified extension of degree $f$.
+All extensions of degree at most $R$ in a fixed algebraic closure are
+contained in
+\[
+                         K_b(\pi^{1/L})
+\]
+for a uniformizer $\pi$ of $K$. Indeed the tame description gives every
+such extension as $K_f((u\pi)^{1/e})$ with $ef\le R$ and $u$ a unit of
+$K_f$, as in \cite[\S2]{Degrees}. Since $e,f$ divide $L$, the integer
+$b/f$ is a multiple of $e\varphi(L)$. In the sum of the $b/f$ successive
+powers of $Q^f$ starting at exponent zero, blocks of length $\varphi(L)$
+are congruent modulo $e$. Hence $e$ divides $(Q^b-1)/(Q^f-1)$.
+The residue of $u$ has an $e$th root over the larger residue field,
+and Hensel lifting gives a root over $K_b$. The displayed field is Galois
+with group $D(Q\bmod L)$, by lifting Frobenius to fix $\pi^{1/L}$.
+
+Every local field of degree at most $R$ therefore corresponds to a
+transitive set of that size. The degrees in \eqref{cp:factor} are the
+orbit lengths of a point stabilizer for $V$ on the set for $W$.
+Chebotarev supplies infinitely many places for each indicated residue
+class, and they can be found by enumeration. For the remaining finitely
+many places the local extension enumeration and common normal closure
+calculations of \cite[\S2]{Degrees} and \cite[\S4]{Orbits} apply.
+\end{proof}
+
+\begin{thm}[Profile criterion]\label{cp:criterion}
+For $M$ with $g>1$ as above, the following conditions are equivalent.
+\begin{enumerate}
+\item $M$ is the degree monoid of a torsor under a connected affine
+algebraic group over $k$.
+\item The profiles at the places of residue characteristic at most $R$
+can be chosen so that, together with the prescribed profiles at the other
+places of $\mathcal V$, they force no $n\in\mathcal H$.
+\item $M$ is the degree monoid of simultaneous vanishing of finitely
+many second cohomology classes of $k$-tori.
+\end{enumerate}
+In particular this is a terminating test on the input monoid and number
+field. The tensor realization follows from \cite[Proposition 3.1]{Comparisons}.
+\end{thm}
+
+A separate choice of the profiles for each gap would change the question.
+The same successful generator fields must survive all exclusions. Once
+the profiles are fixed, the obstructions to different lists of gap
+fields can be constructed independently.
+
+\section{Why the integer equations force success}\label{cp:force}
+
+We recall the transfer test with the integral lifts retained. Let $S$
+be a torus split by a finite Galois extension $A/k$ of group $G$.
+Write its character lattice as $M_0\subset C$ in a permutation lattice
+and write $\rho:C\to C/M_0$. For $\delta\in H^2(k,S)$ take a finite set
+$\Sigma$ including the support of the class, the infinite and ramified
+places, and finite representatives of every cyclic subgroup of $G$
+up to conjugacy. Use decomposition groups $D_v\le G$. By
+\cite[Theorem 2.1]{Genus}, $\delta$ is a character into $\Q/\Z$ on
+\begin{equation}\label{cp:base}
+   Y=\left\{(y_v)_{v\in\Sigma}:\ y_v\in C^{D_v},\
+       \rho(y_v)=z\in(C/M_0)^G\text{ independent of }v\right\}.
+\end{equation}
+It kills the diagonal $C^G$, the real norm insertions $(1+\tau_v)M_0$
+and the complex insertions $M_0$. Conversely every such character gives
+a supported class. We include the harmless complex positions as in
+\cite[\S3]{Degrees}.
+
+For a field $E/k$ disjoint from $A$ and a factor $B$ of $E\otimes_k k_v$
+write $U_B$ for the image of its local absolute Galois group in $D_v$,
+choosing embeddings. On $C^{U_B}$ put
+\[
+             T_B y=\frac{[B:k_v]}{[D_v:U_B]}
+                       \sum_{d\in D_v/U_B} d y .
+\]
+The class vanishes over $E$ precisely when the character kills every
+tuple
+\begin{equation}\label{cp:transfer}
+         \left(\sum_{B\mid v} T_B y_B\right)_{v\in\Sigma}
+\end{equation}
+for which $y_B\in C^{U_B}$ have a common image $z\in(C/M_0)^G$ lifting
+in $C^J$ for every cyclic $J\le G$. This is the transfer formula of
+\cite[Lemma 3.1]{Degrees}. One may compute each local sum in any larger
+finite Galois quotient containing $B$ and the local splitting field.
+In that quotient it is the ordinary sum over the cosets of the stabilizer
+of $B$, since every coset in the smaller quotient occurs with the
+displayed multiplicity.
+
+\begin{lem}[Forcing]\label{cp:forcelemma}
+Suppose degrees $d_i$ occur for a connected torsor. Fix successful fields
+of these degrees. Take their profiles at all finite places in $\Sigma$
+for the central obstruction. If the equations \eqref{cp:system} hold
+there with common $t_i$, then $n$ occurs. The same conclusion holds on
+any larger nonempty finite list of finite places.
+\end{lem}
+\begin{proof}
+Use the central obstruction and real exclusions of
+\cite[Proposition 2.3]{Orbits}. By the replacement theorem
+\cite[Theorem 5.1]{Orbits} the successful fields may be taken disjoint
+from $A$ with unchanged completions at the listed places and at infinity.
+For the new degree $n$ prescribe the lists $(W_{va})_a$ at the finite
+places. At forbidden real places prescribe only complex factors. This
+is possible since each $d_i$ is even there and $\sum_i d_i t_i=n$.
+At other infinite places choose any list of the required total degree.
+Polynomial approximation gives a field disjoint from $A$ with the
+prescribed completions \cite[Lemma 4.1]{Degrees}.
+
+Take a test tuple for this field in \eqref{cp:transfer}, with common
+image $z$. Fix a finite $v$, suppress it in the indices, and use a
+finite Galois quotient $D$ containing all the local fields and the local
+splitting field. For a factor $V_{ij}$ use its subgroup $H\le D$ and
+for $W_a$ use $U_a\le D$. For each $H$-orbit $O$ on $D/U_a$, form
+\[
+                 y_{O}=\sum_{dU_a\in O}d y_{W_a}\in C^H .
+\]
+Its image is $|O|z$. Summing over $D/H$ gives
+\[
+               T_{V_{ij}} y_{O}
+                 =\frac{h_{ij}|O|}{w_a}\,T_{W_a} y_{W_a}.
+\]
+Indeed the cosets in $D/U_a$ occur equally often. The gcd of the
+$|O|$ is $r(V_{ij},W_a)$. Thus an integer combination of these sums
+has image $x_{ija}z$ and transfer
+$(h_{ij}x_{ija}/w_a)T_{W_a}y_{W_a}$. Sum over $a$ to obtain a lift for
+$V_{ij}$ with image $t_i z$. The second equation in \eqref{cp:system}
+gives equality of the entire transferred tuple at $v$ with the sum of
+the transfers just constructed.
+
+At infinity choose one lift of $z$ fixed by $D_v$, possible by the
+cyclic condition. In the new test one may use that lift on all factors
+without changing the character value. Differences transfer to real
+norms for complex factors over a real place. For real factors over a
+real place a difference is an invariant element of $M_0$, whose local
+character vanishes if the torsor has a real point. At a forbidden place
+there are no such factors. The complex base case uses the complex
+relations. On the $i$th successful field take $t_i$ times the chosen
+lift on every factor. The transfers then agree in sum because
+$\sum_i d_i t_i=n$.
+
+The constructed tuples on the successful fields are allowed tests,
+since each $t_i z$ also has all cyclic lifts. Their character values
+are zero. The new test therefore has value zero. The real exclusions
+were respected, proving the lemma.
+\end{proof}
+
+For the implication (1) to (2) of Theorem~\ref{cp:criterion}, use the
+actual successful fields at the places of residue characteristic at
+most $R$. If the resulting profiles forced a gap, copy the lists and
+coefficients at the prescribed places to every additional finite place
+of $\Sigma$ with matching profile, by Lemma~\ref{cp:places}. At a
+prescribed place itself the actual fields might have a different
+profile, and one uses the representative for that actual profile there
+as well. The common $t_i$ do not change. Lemma~\ref{cp:forcelemma}
+would give a field of the missing degree.
+
+\section{Separating a failed integer system}\label{cp:separate}
+
+We now fix profiles, a gap $n$ and particular lists $(W_{va})_a$ at all
+$v\in\mathcal V$. Suppose \eqref{cp:system} fails for these lists.
+Choose $p^c$ witnessing the failure modulo $p^c$ as above. We will build
+a single obstruction that vanishes for the prescribed generator lists
+and detects this choice of gap lists. Two preparations control the
+additional tests introduced by global Galois theory.
+
+\begin{lem}[Local quotients]\label{cp:large}
+Given a nonarchimedean completion $K$ of $k$, a prime $p$ and an integer
+$A_0\ge1$, there is a finite Galois extension with group $D$ in which
+every cyclic subgroup has index divisible by $p^{A_0}$. One can also
+require the extension to contain any given finite list of local fields.
+\end{lem}
+\begin{proof}
+If the residue characteristic is $p$, local reciprocity gives a quotient
+$(\Z/p^{A_0}\Z)^2$ from a uniformizer and a free $\Z_p$-factor of the
+units \cite{Serre}. Otherwise write $Q$ for the residue cardinality and
+take the unramified extension of degree $(p-1)p^{A_0}$ together with a
+$p^{A_0}$th root of a uniformizer. This extension is Galois with group
+the semidirect product of the cyclic inertia of order $p^{A_0}$ by the
+cyclic unramified group, with Frobenius acting by $Q$. Its Sylow
+$p$-group has order $p^{2A_0}$ and exponent $p^{A_0}$. In fact the
+unramified $p$-part acts by powers $u$ of $Q^{p-1}$, congruent to one
+modulo $p$. The sum $\sum_{j=0}^{p^{A_0}-1}u^j$ is divisible by
+$p^{A_0}$, by factoring it into $A_0$ geometric sums of length $p$.
+This proves the index assertion in both cases. Passing to a larger
+Galois extension preserves it by projection. Take the compositum with
+the normal closures of the desired fields.
+\end{proof}
+
+\begin{lem}[Controlling the other places]\label{cp:global}
+At each $v\in\mathcal V$ prescribe a finite Galois extension of $k_v$
+with group $D_v$. There is a Galois extension of $k$ with group
+$G=\mathfrak S_N$ for arbitrarily large $N$ having the prescribed
+completions, with the following additional properties.
+\begin{enumerate}
+\item If nontrivial subgroups of $D_v$ and $D_{v'}$ are conjugate in
+$G$, then $v=v'$ and they are conjugate in $D_v$.
+\item Every decomposition group outside $\mathcal V$ has a cyclic
+subgroup of index at most two.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For each $v$ take a disjoint union of copies of the transitive sets
+$D_v/H$, using every conjugacy class of subgroups. Choose distinct
+powers of a common integer $B>\max_v|D_v|$ as multiplicities, with
+distinct exponents across all places as well. This action is faithful
+because it includes a regular orbit. For each nontrivial subgroup $J$
+the number of moved letters, meaning letters outside the common fixed
+set, has digits
+\[
+                |D_v/H|-|(D_v/H)^J|
+\]
+at the assigned exponents in base $B$. At least one digit is positive.
+Equality of these numbers identifies the place and the fixed counts.
+The latter identify the conjugacy class of $J$, since $J$ fixes a
+coset of $H$ exactly when it lies in a conjugate of $H$. Pad the actions
+with fixed letters to any common size $N$ sufficiently large. This
+proves the desired subgroup property for these embeddings in
+$\mathfrak S_N$.
+
+At each specified place use a monic separable integral polynomial
+of degree $N$ with this action on its roots. For each orbit choose an
+integral primitive element of the appropriate subfield, translating
+repeated choices to keep all roots distinct. The regular orbit ensures
+that the local splitting field is precisely the prescribed one.
+Sufficiently close polynomials retain this action and splitting field
+by Krasner's lemma. At three further large finite places prescribe
+squarefree reductions with factor degrees
+\[
+                    (N),\qquad (N-1,1),\qquad (2,1^{N-2}).
+\]
+These ensure the full symmetric group. The first gives transitivity,
+the second gives double transitivity and conjugates of the third
+give every transposition. At all remaining places of residue
+characteristic at most $N$ prescribe any monic squarefree reduction
+of degree $N$.
+
+Choose a monic polynomial $f\in\mathcal O_k[X]$ satisfying these
+open conditions, with simple critical points
+and pairwise distinct critical values in characteristic zero. Indeed
+the coefficient congruences contain a translate of a full product of
+nonzero ideals, Zariski dense in affine coefficient space. The last
+conditions are nonempty open conditions, as shown by $X^N-X$.
+We use $f(X)-t$ for a suitable algebraic integer $t$ in $k$. Keep $t$
+sufficiently close to zero at all places already specified. Among the
+remaining places there are only finitely many where the degree of the
+derivative drops, its roots cease to be simple or their values cease
+to be distinct. At these places the residue characteristic is greater
+than $N$, so the derivative has degree $N-1$ and one can avoid every
+critical value in choosing $t$ modulo the place. All the prescriptions
+on $t$ can be met by the Chinese remainder theorem.
+
+At any remaining finite place, reduction of $f(X)-t$ has at most one
+double root and all other roots simple, since the derivative has simple
+roots with distinct values and residue characteristic exceeds $N$.
+Inertia in the splitting field can permute only the two roots over a
+double root. It has order at most two. The quotient of the decomposition
+group by inertia is cyclic, so a lift of its generator generates a
+subgroup of index at most two. Squarefree reductions give cyclic
+decomposition groups, and infinite places also satisfy the assertion.
+\end{proof}
+
+\begin{prop}[One separating class]\label{cp:one}
+For the failed system above there are a torus $S$, a class
+$\delta\in H^2(k,S)$, a Galois splitting field $A$ and a finite set
+of places $\Sigma\supseteq\mathcal V$ with the following properties
+for extensions disjoint from $A$.
+\begin{enumerate}
+\item For each $i$, every degree-$d_i$ extension with the given
+$V_{vij}$ as its local factors at $\mathcal V$ and split completely at
+$\Sigma\setminus\mathcal V$ kills $\delta$.
+\item Every degree-$n$ extension with the given $W_{va}$ as its local
+factors at $\mathcal V$ has nonzero restriction of $\delta$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Take
+\[
+              A_0=c+1+\max_{v,i,j} v_p(h_{vij})
+\]
+in Lemma~\ref{cp:large}. Require the local extensions to contain all
+the indicated generator and gap fields. Apply Lemma~\ref{cp:global},
+choosing $N$ so large that $p^c$ divides $[G:D_v]$ for each
+$v\in\mathcal V$. Call the resulting global extension $A$. Choose the
+local identifications at $\mathcal V$ and write
+\[
+       H_{vij}\le D_v,\qquad U_{va}\le D_v
+\]
+for the subgroups of the fields $V_{vij},W_{va}$ respectively. Their
+indices are $h_{vij},w_{va}$. Include in $\Sigma$ all infinite and
+ramified places and finite representatives of all cyclic subgroups up
+to conjugacy, in addition to $\mathcal V$.
+
+Use the permutation lattice
+\begin{equation}\label{cp:perm}
+          C=\bigoplus_{v\in\mathcal V,\,a}\Z[G/U_{va}]
+              \ \oplus\
+              \bigoplus_{u\in\Sigma\setminus\mathcal V}\Z[G/D_u]
+              \ \oplus\
+              \bigoplus_{J\ {\rm cyclic}}\Z[G/J].
+\end{equation}
+The last sum uses one representative of each conjugacy class in $G$.
+The map $\rho:C\to\Z$ sums all coefficients. Use $M_0=\ker\rho$
+as character lattice of $S$. Thus the common image in \eqref{cp:base}
+is just an integer. Every integer has the required cyclic lifts by
+the last summands of \eqref{cp:perm}.
+
+In $Y$ let $B_0$ be generated by the diagonal, the infinite-place
+relations and all the transferred tuples \eqref{cp:transfer} for the
+$s$ generator profiles with split lists on
+$\Sigma\setminus\mathcal V$. These are images of groups of tuples
+under homomorphisms. In particular a sum of transfers for one profile
+is itself a transfer for that profile. Each image is defined using
+the local fields alone. In $Y$ consider also the tuple $z_*$ given by
+\[
+       (z_*)_v=\sum_a\ \sum_{d\in D_v/U_{va}} e_{dU_{va}}
+                   \quad(v\in\mathcal V),\qquad
+       (z_*)_u=n e_{D_u}\quad(u\in\Sigma\setminus\mathcal V).
+\]
+Here $e$ denotes the basis vector in the summand indexed by the
+indicated position and field. This tuple is a transfer for every
+extension in part 2. At the prescribed fields use $e_{U_{va}}$, and
+on every factor over $u$ use the same $D_u$-fixed vector $e_{D_u}$.
+The common image upstairs is one.
+
+We show that
+\begin{equation}\label{cp:nonmembership}
+                         z_*\notin B_0+p^c Y .
+\end{equation}
+Suppose there is such an expression. For each $i$ write the input
+vectors at $v\in\mathcal V$ of its transfer as $y_{vij}\in C^{H_{vij}}$
+with common augmentation $t_i$ at all positions. Define $x_{vija}$ to
+be the augmentation of the projection of $y_{vij}$ to the \emph{whole}
+summand $\Z[G/U_{va}]$.
+
+First, that summand as a $D_v$-set of basis vectors admits an
+equivariant map to $D_v/U_{va}$. On each orbit the stabilizer is
+$D_v\cap d U_{va}d^{-1}$ for some $d\in G$. It is conjugate in $G$
+to a subgroup of $U_{va}$ and hence conjugate in $D_v$ to such a
+subgroup by Lemma~\ref{cp:global}, including the trivial case.
+The map on permutation lattices preserves augmentation. The image of
+an $H_{vij}$-invariant vector consequently has augmentation divisible
+by $r(V_{vij},W_{va})$ from the orbit description of
+\eqref{cp:factor}. This gives the third condition of \eqref{cp:system}.
+
+Second, every other summand, excluding all those indexed by this same
+$v$, contributes zero modulo $p^c$ to the augmentation of $y_{vij}$.
+On a summand indexed by a different retained place the $D_v$-stabilizers
+are trivial by the subgroup property. On the remaining summands each
+stabilizer has a cyclic subgroup of index at most two, by
+Lemma~\ref{cp:global} and passage to subgroups. Thus every $D_v$-orbit
+on these other summands has size divisible by $p^{A_0-1}$, by
+Lemma~\ref{cp:large}. Each $H_{vij}$-orbit in it has size divisible by
+$p^c$, since its stabilizer is contained in a $D_v$-point stabilizer
+and $[D_v:H_{vij}]=h_{vij}$. Invariant vectors are sums of orbit sums.
+We have obtained
+\[
+                         \sum_a x_{vija}\equiv t_i\pmod{p^c}.
+\]
+
+Finally project the expression for $(z_*)_v$ to $\Z[G/U_{va}]$ and
+take augmentation. The diagonal contributes a multiple of
+$[G:U_{va}]=[G:D_v]w_{va}$, zero modulo $p^c$. Infinite-place relations
+have no coordinate here. The augmentation of each transfer from
+$V_{vij}$ is $h_{vij}$ times its input augmentation on this summand.
+Thus
+\[
+                    \sum_{i,j}h_{vij}x_{vija}\equiv w_{va}\pmod{p^c}.
+\]
+This contradicts the chosen failure modulo $p^c$ and proves
+\eqref{cp:nonmembership}.
+
+The finite abelian group $Y/(B_0+p^cY)$ has a character into $\Q/\Z$
+nonzero on the image of $z_*$. Via the supported presentation
+\eqref{cp:base} this gives $\delta$. The transfer test proves the two
+assertions. The construction uses a character of the full integral
+presentation, so no local-to-global vanishing assumption is needed.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cp:criterion}]
+Assume (2). Apply Proposition~\ref{cp:one} to each gap and every choice
+of its lists at $\mathcal V$, finitely many up to local isomorphism.
+Take all these classes together and also a Brauer class over $k$ of
+order $g$, with invariants $1/g,-1/g$ at two fresh finite places and
+zero elsewhere. This last class forces divisibility by $g$.
+
+For generator $d_i$ prescribe its fixed lists at $\mathcal V$, split
+lists at every other place used in the propositions, and one unramified
+field of degree $d_i$ at each of the two fresh places. Approximate by
+a field disjoint from the compositum of the splitting fields as in
+\cite[Lemma 4.1]{Degrees}. It kills every class, including the last
+one by the Brauer invariant theorem. All sums of the generators occur
+by replacement for simultaneous torus classes \cite[\S5]{Orbits}.
+
+If a gap occurred, the same replacement theorem would give a successful
+field of its degree disjoint from all the splitting fields, preserving
+the local lists at $\mathcal V$. Its lists are among those treated by
+Proposition~\ref{cp:one}, a contradiction. This proves (3). The
+realization of torus obstructions in \cite[Proposition 3.1]{Comparisons}
+gives (1).
+\end{proof}
+
+\section{What one successful degree forces}\label{cp:examples}
+
+The criterion has small consequences visible without enumerating the
+profiles. We first bound the cost of removing the prime-to-$p$ part
+of a transitive local action.
+
+\begin{lem}[Choosing a subset of prime-to-$p$ size]\label{cp:subset}
+Let a finite solvable group $\Gamma$ act transitively on $p^a m$
+letters, with $p\nmid m$. Some subset of cardinality prime to $p$ has
+an orbit of size $p^b$ with $b\le am$. Consequently over a
+nonarchimedean local field $K$ every extension $V/K$ of degree
+$p^a m$ has a field $E/K$ of degree $p^b$, $b\le am$, such that
+$E\otimes_K V$ has a factor of degree prime to $p$ over $E$.
+\end{lem}
+\begin{proof}
+Use induction on the number of letters. For $a=0$ use the whole set.
+Otherwise take a system of nonempty blocks with primitive action on
+the blocks, allowing singleton blocks. There are $q^j>1$ blocks for a
+prime $q$. Indeed in the faithful primitive action on the blocks a
+minimal nontrivial normal subgroup is elementary abelian by solvability
+and transitive by primitivity. A transitive abelian group acts regularly
+when faithful. The stabilizer of one block acts transitively on its
+letters.
+
+If $q=p$, use the inductive subset in one block. Its stabilizer in
+$\Gamma$ lies in the block stabilizer, so its orbit size is $p^j$ times
+the orbit size within that block. This is a power of $p$ at most
+$p^{j+(a-j)m}\le p^{am}$. If $q\ne p$, choose the
+inductive orbit of subsets in one block and translate that entire
+family to each block. All subsets in these families have the same
+prime-to-$p$ size, and each family has size at most $p^{am/q^j}$,
+a power of $p$.
+
+Consider the choices of one such subset per block. A Hall $p'$-subgroup
+$P$ of $\Gamma$ fixes at least one choice. In fact for a representative
+block of each $P$-orbit the stabilizer in $P$ is a $p'$-subgroup of the
+full block stabilizer. The latter acts transitively on a family of
+$p$-power size, so the stabilizer of one member contains a Hall
+$p'$-subgroup. By Hall's theorem for solvable groups the $P$-stabilizer
+of the block fixes some member of the family. Transport this member
+around the $P$-orbit of blocks. The union of the chosen subsets has
+size prime to $p$, and its orbit has $p$-power size because $P$ fixes it.
+The total number of choices bounds its orbit size by $p^{am}$.
+
+For the local assertion apply this to the embeddings of $V$ in its
+normal closure. Its group is solvable, since wild inertia is a group
+of prime-power order and tame inertia and the unramified quotient are
+cyclic \cite{Serre}. Take the fixed field of the subset stabilizer.
+On the subset at least one orbit of that stabilizer has size prime
+to $p$, giving the required field factor.
+\end{proof}
+
+\begin{thm}[A degree forced by $d$ and the gcd]\label{cp:bound}
+Suppose the degree monoid of a connected torsor has gcd $g>1$ and
+contains $d>0$. For $p\mid g$ write $d=p^{a_p}m_p$ with $p\nmid m_p$.
+Then it contains
+\begin{equation}\label{cp:forced}
+        n=\prod_{p\mid g}p^{B_p},\qquad
+        B_p=\max\left\{a_pm_p,\ a_p+\left\lfloor\frac d{2p}\right\rfloor
+                 \right\}.
+\end{equation}
+In particular if the gcd is $p$ and $d=pm$ with $p\nmid m$, then
+$p^m$ occurs.
+\end{thm}
+\begin{proof}
+Include $d$ in a finite generator list, and at any finite place use
+the factors $V_j$ of a successful field of degree $d$, with degrees
+$h_j$. We will force \eqref{cp:forced} for any such profiles. Work over
+$K=k_v$. For each $p\mid g$ choose a field $E_p/K$ of degree $p^{b_p}$
+as follows, writing $a=a_p$.
+\begin{enumerate}
+\item If some $h_j$ is prime to $p$, take $E_p=K$ and distinguish one
+such $j$.
+\item If there is just one factor, use Lemma~\ref{cp:subset} for this
+factor, so $b_p\le am_p$.
+\item Otherwise all $h_j$ are divisible by $p$ and there are at least
+two. Distinguish a smallest one, $h_j=p^k u$ with $p\nmid u$, and use
+Lemma~\ref{cp:subset} for it. Then
+\[
+                  b_p\le ku\le p^{k-1}u=h_j/p
+                            \le \left\lfloor d/(2p)\right\rfloor .
+\]
+\end{enumerate}
+In every case the distinguished factor has a factor of degree prime
+to $p$ over $E_p$. Form the compositum $W$ of the $E_p$. Their degrees
+are pairwise coprime, so $w=[W:K]=\prod_p p^{b_p}$ divides $n$.
+For each $p$ the distinguished factor still has a factor of degree
+prime to $p$ over $W$, since tensoring a field of such degree gives
+a product of that total dimension. For this $j$, writing $r_j=r(V_j,W)$,
+we therefore have
+\begin{equation}\label{cp:val}
+                    v_p(r_j)\le b_p-v_p(h_j).
+\end{equation}
+Indeed the selected factor of $W\otimes_K V_j$ has degree over $V_j$
+equal to $w/h_j$ times its degree over $W$.
+
+Use $n/w$ copies of $W$ as the local list for $n$. For each $p\mid g$
+solve \eqref{cp:system} over $\Z_{(p)}$ with coefficient $t=n/d$ on
+the generator $d$ and zero on all other generators. The choice of
+$t$ is independent of the place. When there is one factor, put $w/d$
+on every copy. This works by \eqref{cp:val}. In the other cases put
+$w/h_j$ on the distinguished row of each copy except the last and
+zero on all other rows there. These entries meet the divisibilities
+by \eqref{cp:val}. On the last copy fill each row to its required total
+$t$. This is allowed since $v_p(t)=B_p-a\ge b_p$ in these cases,
+and every $r(V_j,W)$ divides $w$. The last column has weighted sum
+$d t-(n/w-1)w=w$. For primes not dividing $g$ the general solution
+given after \eqref{cp:system} works on the very same lists. Smith
+form gives an integer solution, so Lemma~\ref{cp:forcelemma} proves
+the assertion.
+\end{proof}
+
+For instance a connected monoid with gcd two containing six must
+contain eight, and one with gcd three containing six must contain
+nine. The monoids $\langle6,10\rangle$ and $\langle6,15\rangle$
+respect additivity and the corresponding gcd divisibilities, yet
+neither is possible. Both occur without the connectedness hypothesis
+by \cite[Theorem 1.1]{Spectra}.
+
+\begin{thm}[Sharpness for two distinct primes]\label{cp:sharp}
+For any two distinct primes $p,m$ and every number field $k$ the
+monoid
+\[
+                         \langle pm,\ p^m\rangle
+\]
+occurs for a connected torsor. The least power of $p$ in it is $p^m$.
+One can use only Brauer classes over finite extensions of $k$, all of
+order $p$.
+\end{thm}
+\begin{proof}
+Take a place above $p$, put $K=k_v$ and let $F/K$ be unramified of
+degree $m$. There is a cyclic degree-$p$ extension $V/F$ whose $m$
+conjugates over $K$ are independent over $F$. To see this, write
+$\pi$ for a uniformizer of $K$ and use
+\[
+        F^\times=\pi^\Z\times\mu_{|\kappa_F|-1}\times U_1,\qquad
+        U_i=1+\pi^i\mathcal O_F,\qquad U_1/U_2\simeq(\kappa_F,+).
+\]
+Here $\kappa_F$ is the residue field and the middle factor consists of
+the Teichm\"uller lifts. In a normal basis of $\kappa_F$ over
+$\kappa_K$ take one coordinate followed by a nonzero $\F_p$-linear
+functional on $\kappa_K$. Inflate this character to $F^\times$,
+trivial on the first two factors. Its Frobenius translates are
+independent because they use distinct coordinates. Local reciprocity,
+including its functoriality under automorphisms, gives the claimed
+extensions.
+
+Their compositum $L_0$ is Galois over $K$. Write
+\[
+      \Gamma=\Gal(L_0/K),\qquad P=\Gal(L_0/F)\simeq(C_p)^m,\qquad
+      \Gamma/P\simeq C_m .
+\]
+The $pm$ embeddings of $V$ have $m$ blocks of size $p$, according to
+the embedding of $F$. The coordinates of $P$ translate these blocks
+independently, and the quotient permutes the blocks transitively.
+For any local field $W/K$ with degree outside
+$M=\langle pm,p^m\rangle$, every field factor of $W\otimes_K V$ has
+degree over $W$ divisible by $p$. Indeed the image $H\le\Gamma$ of
+the absolute Galois group of $W$ has index dividing $[W:K]$.
+If $H$ projects trivially to $C_m$, then $H=P$ since otherwise its
+index is a multiple of $pm$. If the projection is onto, then
+$H\cap P\ne1$ since otherwise the index is $p^m$. Its nonzero
+projection on at least one coordinate gives nonzero projections on
+all coordinates by transitivity and normality in $H$. In both cases
+the $H$-orbits are unions of blocks. Primality of $m$ exhausts the
+possibilities for the projection.
+
+Let $W_*/K$ be the fixed field of a subgroup of order $m$ in $\Gamma$.
+It has degree $p^m$. For each gap $n\in p\N\setminus M$ and each
+isomorphism class of local fields $W/K$ of degree at most $n$ outside
+$M$, use the local Brauer class over $W$ of invariant $1/p$. This
+finite list of tests requires vanishing on every factor after tensoring
+over $K$ with the candidate field. Each test fails for $W$ itself by
+the multiplication factor of $W\otimes_K W$. It passes for $V$ by
+the orbit argument, and hence for $L_0$. It also passes for $W_*$
+by restriction followed by corestriction for $L_0/W_*$ of degree
+$m$ prime to $p$. This last step applies to the Brauer group of the
+finite \'etale algebra $W\otimes_K W_*$ factor by factor.
+
+For each test choose a number field $K_W/k$ with
+$K_W\otimes_k K=W$, by polynomial approximation. Choose a fresh
+finite place split completely in $K_W$ and give a Brauer class over
+$K_W$ invariant $1/p$ at $W$, $-1/p$ at one place over the fresh
+place and zero elsewhere. The Brauer invariant theorem gives such a
+class. View it by Shapiro as a second cohomology class of the
+restriction of scalars of $\Gm$. Also use one order-$p$ Brauer class
+over $k$ itself supported at two further fresh places to force
+divisibility by $p$. Choose global fields of degrees $pm,p^m$ with
+completions $V,W_*$ respectively at $v$, and a single unramified
+field of the relevant full degree at every fresh place. Both fields
+kill all classes, by the local calculations and Brauer localization.
+Their sums occur by replacement. A field of any gap degree $n$ would
+have at least one factor over $v$ of degree outside $M$, since $M$
+is additive. The corresponding test excludes that factor. Thus the
+degree monoid is exactly $M$, realized by a connected torsor as in
+\cite[Proposition 3.1]{Comparisons}. A smaller positive power of $p$ in
+$M$ would have to be a multiple of $pm$, which is impossible.
+\end{proof}
+
+\section{A quadratic field that passes every local test}\label{cp:global-example}
+
+The order of the obstruction and even the existence of a common field
+with points at all its completions can miss the first degree. We give
+an example with only quadratic centre fields.
+
+\begin{prop}[A single reciprocity defect]\label{cp:reciprocity}
+Over $\Q$ there is a connected torsor with torus obstruction of order
+two whose positive degrees are all even integers starting at four.
+Over $\Q(\sqrt{-17})$ it has a point at every completion. No quadratic
+field gives a global point.
+\end{prop}
+\begin{proof}
+Write $K_u=\Q(\sqrt u)$ for
+$u=-1,2,-2,5,-5,10,-10$. Each has a unique dyadic place, since these
+are the seven nontrivial square classes over $\Q_2$. All split at $41$,
+since $9^2,17^2,13^2$ are respectively $-1,2,5$ modulo $41$.
+Give $\alpha_u\in\Br(K_u)$ invariant $1/2$ at the dyadic place and at
+one chosen place above $41$, and zero elsewhere. Put
+\[
+        F=K_{-1}\times K_2\times K_{-2},\qquad
+        S=(\operatorname{Res}_{F/\Q}\Gm)/\Gm
+\]
+with the diagonal scalar subgroup. Use the six classes $\alpha_u$ for
+$u\ne-1$ by restriction of scalars, together with the image of
+$(\alpha_{-1},0,0)$ in $H^2(\Q,S)$. The product class has order two.
+By the central quotient construction of \cite[Proposition 3.1]{Comparisons}
+these tests give a connected torsor and also test its local points.
+For any extension $E$ the last test is precisely the existence of
+\begin{equation}\label{cp:scalar}
+    \beta\in\Br(E)\quad\text{whose restriction to }F\otimes_\Q E
+                  \text{ equals }(\alpha_{-1},0,0)_E ,
+\end{equation}
+by the exact sequence of the diagonal subgroup.
+
+Suppose $E$ is quadratic. The six separate tests exclude a split
+dyadic place and each of the six dyadic quadratic fields other than
+$\Q_2(i)$, by the factor given by the identity embedding. They also
+exclude splitting at $41$. Conversely these tests all pass if the
+dyadic completion is $\Q_2(i)$ and $41$ is nonsplit. At two, distinct
+quadratic fields have a compositum of degree two over each, and at
+$41$ the local degree is two. The field $\Q(\sqrt{-17})$ has these
+completions since $17$ is a square over $\Q_2$ and
+$(-17)^{20}\equiv-1\bmod 41$.
+
+At the unique dyadic completion of such $E$, the $K_{-1}$ factor
+splits into two copies and both invariants in \eqref{cp:scalar} are
+$1/2$. The other two factors are quadratic and kill an invariant
+$1/2$. Thus a local scalar exists and its invariant must be $1/2$.
+At all other places the right side of \eqref{cp:scalar} vanishes,
+including those over $41$. At least one of $-1,2,-2$ is a square
+at each nondyadic completion of $\Q$, since odd residue fields have
+only two unit square classes, and $2$ is positive at infinity.
+Consequently a local scalar at every other place of $E$ exists and
+must be zero. These invariants violate global reciprocity. This
+proves both assertions about quadratic fields.
+
+For degree four use $\Q(i,\sqrt{17})$. It has two dyadic factors
+$\Q_2(i)$ and two factors of degree two at $41$. The six separate
+tests pass and the two required dyadic invariants $1/2$ now sum to
+zero in $\Q/\Z$. The Brauer invariant theorem supplies the scalar.
+
+For degree six use the field of
+$X^6-3X^4+7X^2+3$ from \cite[\S5]{Degrees}. To see the relevant
+properties, put $t^3+t+1=0$ and adjoin $\sqrt{1+2t}$, which determines
+$t$. Over $\Q_2$ the cubic is unramified and $1+2t$ represents no
+ground square class. Indeed a unit square reducing to one has residue
+one modulo four, while $1+2t$ is neither $1$ nor $-1$ modulo four.
+Thus the local degree is six and there is no quadratic subfield, since
+composing one with the unramified cubic would give the whole field.
+At $41$ the cubic is irreducible, as
+$X^{41}\equiv13X^2+21X+36$ modulo $X^3+X+1$ over $\F_{41}$ and its
+difference from $X$ is coprime to that cubic. The norm of $1+2t$
+is $-3$, a nonsquare modulo $41$, so the local degree there is also
+six. All seven Brauer classes vanish on extension, and zero is a
+scalar in \eqref{cp:scalar}. The order excludes odd degrees and
+additivity gives every even degree from four on.
+\end{proof}
+
+\section{Prescribing the index without prescribing generators}\label{cp:index}
+
+Suppose only a few successful degrees $d_1,\ldots,d_s$ are known, with
+$s\ge1$, and we want the index to be exactly $g$, a divisor of their
+gcd. It may be necessary to add a successful degree to bring the gcd
+down to $g$. There is no given bound for that degree. We give a finite
+test that eliminates it. Throughout this section the index means the
+gcd of all successful degrees.
+
+Fix also a finite list $\mathcal D$ of degrees to exclude. We may
+discard degrees outside $g\N$ and assume the remaining list is nonempty,
+since the monoid $g\N$ itself occurs. We take $g>1$ since index one
+was settled above. Use the bounds
+\begin{equation}\label{cp:modulus}
+  \begin{gathered}
+  N_0=\max\mathcal D,\qquad R=\max\{N_0,d_1,\ldots,d_s\},\\
+  H_p=v_p(g)+\lfloor\log_p N_0\rfloor,\qquad
+  P=\prod_{p\mid g}p^{H_p},\qquad A=\Z/P\Z .
+  \end{gathered}
+\end{equation}
+At a finite place with $K=k_v$ take a finite Galois extension $B/K$
+containing all local fields of degree at most $R$, with group $\Delta$.
+Use the field of Lemma~\ref{cp:places} at places of residue
+characteristic greater than $R$. Besides the ordinary profiles of
+degrees $d_i$ in $B$, allow a list of pairs
+\[
+                     (U_j,\omega_j),\qquad U_j\le\Delta,\quad
+                     \omega_j\in A,\qquad \sum_j\omega_j=g\text{ in }A .
+\]
+Use at most three pairs per conjugacy class of subgroups. The additional
+list represents the factors of one auxiliary degree. An entry $\omega_j$
+is permitted for $U_j$ if there exists a field $V/K$ whose absolute
+Galois group has image $U_j$ in $\Delta$ and with $[V:K]$ reducing to
+$\omega_j$. This condition has a finite test.
+
+\begin{lem}[Permitted weights]\label{cp:weights}
+For $U\le\Delta$ put $l=[\Delta:U]$. At $p\mid g$ let
+$b_p=\min\{H_p,v_p(l)\}$. A weight $\omega$ is permitted exactly when
+its valuation truncated at $H_p$ is at least $b_p$ for each $p\mid g$,
+with equality required if the residue characteristic of $K$ differs
+from $p$ and $U$ has $p+1$ subgroups of index $p$. The truncated
+valuation of zero is $H_p$. For a field $V$ as above,
+\[
+               r(V,W)=r(B^U,W)
+                   \quad\text{for all }W/K\text{ of degree }\le R.
+\]
+\end{lem}
+\begin{proof}
+The last assertion follows by taking orbits of $U$ on the embeddings
+of $W$. The degree of $V$ is $l c$, where $V$ is disjoint from $B$
+over $B^U$ and has relative degree $c$. For residue characteristic
+different from $p$ there are exactly $p+1$ fields of degree $p$ over
+$B^U$ in a fixed algebraic closure. There is one unramified field.
+The ramified ones are obtained by taking a $p$th root of a uniformizer
+times a unit. If the residue field has $p$th roots of unity of order
+$p$, the $p$ unit classes modulo $p$th powers give $p$ distinct cyclic
+fields. A root of the ratio of two such units in a totally ramified
+field would already lie in the base, since it is unramified. Otherwise
+there is one unit class, and the $p$ choices of root give $p$ distinct
+fields, since their pairwise ratios are nontrivial unramified roots
+of unity. This proves the count, including $p=2$ at odd residue
+characteristic.
+
+By \cite[Theorem 2.1]{Degrees} a prime different from the residue
+characteristic must be avoided by $c$ exactly when all its prime-degree
+fields are contained in $B$, apart from a finite exceptional range
+for the converse. For the primes $p\mid g$ of this kind the count
+just proved gives precisely the stated equality condition. Conversely
+the valuation conditions let us solve $lc\equiv\omega\bmod P$ while
+making $c$ prime to every forbidden prime. At a forbidden prime where
+$l$ is already zero modulo the corresponding prime power, simply take
+$c$ a unit there. Add the requirements at the other forbidden primes
+by the Chinese remainder theorem. The resulting progression contains
+arbitrarily large positive integers, so we can avoid the exceptional
+range and realize the weight.
+\end{proof}
+
+For $n\in\mathcal D$ use the target lists $W_{va}$ as before. Work in
+$A$ and use common coefficients $t_i\in A$. Adjoin one more coefficient
+\begin{equation}\label{cp:auxcoefficient}
+              t_*=\frac n g-\sum_i\frac{d_i}{g}t_i\quad\text{in }A .
+\end{equation}
+Use \eqref{cp:system} modulo $P$, with these extra rows of index $*$.
+Their weights are $\omega_j$ in place of $h_{vij}$, and their
+divisibilities are membership in $r(B^{U_j},W_{va})A$. Retain the
+places and prescribed profiles of Lemma~\ref{cp:places} with the
+present $R$, now using one fresh place for every possible profile
+\emph{including} the additional list. This is finite by
+Lemma~\ref{cp:weights}, and the permitted pairs at the new places
+depend only on $D(q)$, since their residue characteristics exceed $R$.
+
+\begin{thm}[Exact index test]\label{cp:index-test}
+There is a connected torsor of index $g$ with all the degrees $d_i$
+and none in $\mathcal D$ if and only if the choices of these enlarged
+profiles at the places of residue characteristic at most $R$ can be
+made so that no $n\in\mathcal D$ passes the modular test together
+with the prescribed places. Thus only finite group actions of bounded
+size, local arithmetic through degree $R$, and equations over
+$\Z/P\Z$ are needed for the decision.
+\end{thm}
+\begin{proof}
+We first relate the modular test to the ordinary system with one
+additional successful degree $D$ satisfying
+\begin{equation}\label{cp:largeD}
+             D\equiv g\bmod gP,\qquad \gcd(d_1,\ldots,d_s,D)=g.
+\end{equation}
+Suppose for now that its actual lists are known, of any length. Use
+the images of their factors and the residues of their degrees as pairs,
+temporarily ignoring the bound of three. The integer system implies
+the modular one since dividing the balance equation by $g$ gives
+\eqref{cp:auxcoefficient}.
+
+Conversely fix any solution modulo $P$ and work at one $p\mid g$ over
+$\Z_{(p)}$. Lift the common $t_i$ to integers and put
+$t_*=(n-\sum_i d_i t_i)/D$. This is $p$-integral and has the required
+residue modulo $p^{H_p}$ by \eqref{cp:largeD}. Lift the entries
+$x_{vija}$ respecting the individual divisibilities. Correct the row
+totals by adding multiples of $p^{H_p}$ to one entry of each row.
+This preserves every divisibility since each $r$ divides a target
+degree at most $N_0$. The remaining errors in the weighted columns
+at one place sum to zero by the exact balance equation, and each is
+divisible by $p^{H_p}$. Some auxiliary factor has a degree of valuation
+at most $v_p(g)$, since their sum is $D$. Subtract the column errors
+divided by this degree on that one row. Its total is unchanged and
+the corrections are divisible by $p^{\lfloor\log_p N_0\rfloor}$, so
+all the divisibilities still hold. This works independently at each
+place. For $p\nmid g$ the solution after \eqref{cp:system} always works
+by \eqref{cp:largeD}. Smith form proves integral solvability for the
+chosen lists.
+
+Here is why three pairs per subgroup suffice. Group together the
+rows from one conjugacy class of $U$ in the auxiliary list. Their
+allowed vectors of entries are identical. If nonempty, this common
+set is a coset $x_0+L_0$ of a submodule of the module of rows over
+$A$. Their possible contributions to the weighted columns are exactly
+\[
+               \left(\sum_j\omega_j\right)x_0+
+                      (\omega_j:j)\,L_0 ,
+\]
+where the parentheses on the right denote the ideal generated by the
+weights. Thus it suffices to retain the total and the ideal, and to
+keep each nonempty group of rows nonempty for the case of an empty
+coset of choices.
+
+At each $p\mid g$ take the minimum truncated valuation $s_p$ of these
+weights. If $s_p=H_p$, use just zero residues at this prime. Otherwise
+the prescribed total divided by $p^{s_p}$, modulo $p^{H_p-s_p}$,
+can be written as a sum of two or three units. At two use two units
+for an even total after division and three for an odd one. At an odd
+prime both counts always work, by first avoiding zero and the desired
+total modulo $p$ when choosing one of two summands. Use the same count
+at every prime. Multiply back and combine by the Chinese remainder
+theorem. The two or three new weights are permitted by
+Lemma~\ref{cp:weights} since each has local valuation $s_p$.
+They give the same total and ideal. The replacement works for all
+targets and common coefficients simultaneously.
+
+Now suppose the torsor exists. Its degree monoid contains all sufficiently
+large multiples of $g$, so it contains some $D$ satisfying
+\eqref{cp:largeD}. For instance take $D/g$ sufficiently large and
+congruent to one modulo $P\prod_i d_i$. Apply the compression to the
+profiles of actual successful fields. If an excluded degree passed,
+copy the chosen target lists and solutions to the finite places of the
+supported presentation as in the proof of Theorem~\ref{cp:criterion}.
+Undo the compression using the coset calculation, and lift to the integer
+system. Lemma~\ref{cp:forcelemma} gives a contradiction.
+
+For the converse realize each permitted pair separately by a field
+using Lemma~\ref{cp:weights}. At each place the total degree of the
+auxiliary list is $g$ modulo $P$. Choose one $D$ satisfying
+\eqref{cp:largeD} larger than all those totals. At every place add one
+field of degree equal to the shortfall, for instance an unramified
+one. This adds a row of weight zero modulo $P$. Deleting such a row
+from any solution preserves the other equations. Thus no excluded
+degree can pass for these actual lists, even in the integer system.
+Apply Proposition~\ref{cp:one} separately to every excluded degree and
+all its candidate lists. As in the proof of
+Theorem~\ref{cp:criterion}, impose also a Brauer class of order $g$
+at two new places. The same simultaneous approximation gives all the
+$d_i$ and $D$ and excludes the listed degrees. The gcd is now precisely
+$g$ by \eqref{cp:largeD}.
+\end{proof}
+
+\section{The entire set forced at a fixed index}\label{cp:universal}
+
+Let $\mathcal F_g(d_1,\ldots,d_s)$ be the intersection of all degree
+monoids of index $g$ containing the displayed positive degrees, over
+the fixed field $k$. This intersection need not have index $g$ itself.
+In addition to finding the least forced prime power we can compute
+the whole intersection.
+
+\begin{lem}[Independent cyclic translations]\label{cp:translations}
+For $K$ a finite extension of $\Q_p$, $a\ge1$, and $m$ prime to $p$,
+there is a transitive local action on $m$ blocks of $p^a$ letters
+with normal subgroup $P_0=(C_{p^a})^m$ acting by the independent
+translations and cyclic quotient $C_m$ rotating the blocks. For a
+subgroup $J$ of this group with a prime-to-$p$ orbit on the letters,
+the index of $J$ is divisible by
+\begin{equation}\label{cp:divisor}
+                             u p^{a m/u}
+               \qquad\text{for some }u\mid m .
+\end{equation}
+\end{lem}
+\begin{proof}
+Take the unramified extension $F/K$ of degree $m$. Its principal
+units modulo torsion form a free $\Z_p[C_m]$-module of rank
+$[K:\Q_p]$. Indeed the logarithm on sufficiently deep principal units
+identifies the rational representation with $F$, hence with that many
+copies of the regular representation by the normal basis theorem.
+Since $p\nmid m$, the ring $\Z_p[C_m]=\Z_p[X]/(X^m-1)$ is a product
+of unramified discrete valuation rings by Hensel lifting. On each
+factor a full lattice is free of the indicated rank. Project to one
+copy of the regular module and reduce modulo $p^a$. Extend this
+quotient of the units to $F^\times$ by killing the Teichm\"uller units
+and a uniformizer of $K$. Equivariance of local reciprocity gives a
+Galois extension of $K$ with subgroup over $F$ equal to $P_0$ and
+the stated action by conjugation. Use the cosets of the kernel of
+one coordinate of $P_0$. They form the required blocks.
+
+If $J$ has an orbit of size prime to $p$, its normal Sylow $p$-subgroup
+$J\cap P_0$ acts trivially on that orbit. It therefore has zero
+projection on one coordinate, and hence on all coordinates in the
+orbit of this coordinate under the image of $J$ in $C_m$. For image
+index $u$ there are $m/u$ such coordinates. The index contribution
+inside $P_0$ is divisible by $p^{a m/u}$, proving \eqref{cp:divisor}.
+\end{proof}
+
+\begin{thm}[Universal monoid]\label{cp:universal-thm}
+Let $g>1$ divide each $d_i$. Set
+\[
+              d_*=\prod_{p\mid g}p^{\min_i v_p(d_i)}
+\]
+and let $n_0$ be the integer \eqref{cp:forced} computed with $d=d_1$.
+Then
+\begin{equation}\label{cp:sandwich}
+       \langle d_1,\ldots,d_s,n_0\rangle
+           \ \subseteq\ \mathcal F_g(d_1,\ldots,d_s)
+           \ \subseteq\ d_*\N .
+\end{equation}
+In particular the gcd of the intersection is exactly $d_*$. The
+difference between the outer monoids is finite. On it retain $n$
+precisely when the exact index test of Theorem~\ref{cp:index-test}
+with $\mathcal D=\{n\}$ finds no prescription excluding $n$.
+
+For a single degree $d=p^a m$ and index $g=p^b$ with $1\le b\le a$,
+$p\nmid m$, there is the sharper upper inclusion
+\begin{equation}\label{cp:upper}
+                \mathcal F_{p^b}(d)\ \subseteq\
+                  \left\langle u p^{a m/u}:u\mid m\right\rangle .
+\end{equation}
+\end{thm}
+\begin{proof}
+The left inclusion in \eqref{cp:sandwich} is Theorem~\ref{cp:bound}.
+For the other inclusion, take a positive target $n$ and a prime $p\mid g$.
+Choose a prime $\ell>n$ different from $p$ and prime to all $d_i$,
+and use one auxiliary degree $D=g\ell$. The total gcd is $g$. At
+one place over $p$, take as its profile $g/p$ copies of the action
+in Lemma~\ref{cp:translations} with parameters $1,\ell$. An orbit of
+the target of size at most $n$ cannot have a stabilizer with a
+prime-to-$p$ orbit on this auxiliary profile. Otherwise its size is
+divisible by $p\ell$ or $p^\ell$, both larger than $n$, since the
+index in a quotient divides the original index.
+
+In any passing system each target orbit has a stabilizer with some
+prime-to-$p$ orbit on the inputs. Indeed for the target field $W$
+divide the second equation of \eqref{cp:system} by $[W:K]$. Each
+summand is a multiple of $r(W,V)$ for the relevant input $V$, since
+$[V:K]r(V,W)=[W:K]r(W,V)$. Their sum is one. Thus some $r(W,V)$ is
+a unit at $p$. The auxiliary action having been ruled out, this must
+happen on an original input.
+
+Take transitive unramified cyclic actions of degrees $d_i$ at that
+place. A prime-to-$p$ orbit in the $i$th action requires index
+divisible by $p^{v_p(d_i)}$. Every target orbit size, hence $n$, is
+divisible by $p^{\min_i v_p(d_i)}$. Whenever this fails we have a
+prescription excluding $n$, realized by Proposition~\ref{cp:one}
+and the extra Brauer class of order $g$ as before. Vary $p$ to obtain
+the right inclusion. For \eqref{cp:upper} use instead the transitive
+action of Lemma~\ref{cp:translations} with parameters $a,m$ on the
+single original input. Each target orbit size must then be a multiple
+of one of \eqref{cp:divisor}. This proves \eqref{cp:upper}.
+
+Finally $n_0$ has no prime divisors outside $g$ and its exponent at
+each $p\mid g$ is at least $v_p(d_1)$. Thus the gcd on the left in
+\eqref{cp:sandwich} is $d_*$. The claims about finiteness and the
+test follow.
+\end{proof}
+
+\begin{cor}[Finite formula for the least forced power]\label{cp:exact-power}
+For $d=p^a m$, $p\nmid m$, and $1\le b\le a$, put
+\[
+     B=am,\qquad
+     L=\min\{e:p^e\in\langle u p^{a m/u}:u\mid m\rangle\}.
+\]
+The least forced $p$-power at index $p^b$ is $p^{e_*}$, where
+\[
+ e_*=\min\{e\in[L,B]\cap\Z:
+       \text{every enlarged profile choice for }(d,p^b,\{p^e\})
+       \text{ passes }p^e\}.
+\]
+Here the three inputs are the positive list, index and exclusion list
+of Theorem~\ref{cp:index-test}. All the sets and coefficient rings
+in this formula are bounded in terms of the given inputs and $k$.
+\end{cor}
+\begin{proof}
+Use \eqref{cp:upper}, Corollary~\ref{cp:all-cofactors} below and the
+exact index test.
+The number $L$ takes account of sums using different divisors, which
+can give a smaller power than any single generator that is a power.
+\end{proof}
+
+\section{A closed answer for a prime-power cofactor}\label{cp:closed}
+
+We sharpen the bound without a search over local fields. The point is
+to select subsets of one transitive component and balance the other
+components by ordinary nonnegative integer combinations.
+
+\begin{lem}[Subsets of prime-power size]\label{cp:reverse-selection}
+Let a finite solvable group act transitively on $r u$ letters, where
+$r$ is a power of a prime $\ell$ and $\ell\nmid u$. There is an
+action of this group on $u^r$ rows and an equivariant choice of an
+$r$-subset of the letters at each row.
+\end{lem}
+\begin{proof}
+For $r=1$ use the individual letters. In general take a smallest block
+of size $t>1$, allowing the whole set. Its stabilizer acts primitively
+on it, so $t$ is a prime power by solvability as in
+Lemma~\ref{cp:subset}. Induct on the action on blocks. If $t\mid r$,
+choose $r/t$ blocks per row on $u^{r/t}$ rows. Take their unions and
+repeat the rows $u^{r-r/t}$ times. If $t\mid u$, choose $r$ blocks
+on $(u/t)^r$ rows. Use all $t^r$ ways to take one letter in each of
+the selected blocks. The group transports these choices, and the
+row count in either case is $u^r$.
+\end{proof}
+
+We use matrices in the next proof. For the finite local Galois action,
+let the columns be the embeddings of a degree-$d$ algebra and the rows
+the letters of a target set of size $n$. An equivariant matrix over
+$\Z_{(p)}$ having row sums one and column sums $n/d$ supplies the
+$p$-local solution of \eqref{cp:system} using this input alone.
+Indeed on any column in the $j$th input orbit, sum its entries over the
+$a$th target orbit to obtain $x_{ja}$. The entries are constant on the
+orbits of the column stabilizer, so this sum is divisible by the
+required gcd over $\Z_{(p)}$. Row and column sums give the two
+equations. For index a power of $p$, take enough additional successful
+degrees to give that gcd, using zero on their columns at $p$. At every
+other prime the general solution following \eqref{cp:system} works
+for the same target sets.
+
+\begin{thm}[Removing a prime-power cofactor]\label{cp:remove}
+Let $d=p^a m$ with $p\nmid m$ and $a\ge1$. If $q=\ell^{v_\ell(m)}>1$
+for a prime $\ell\mid m$, then for every $1\le b\le a$,
+\[
+                         (d/q)^q\in\mathcal F_{p^b}(d).
+\]
+In particular, when $m$ is a prime power greater than one, the least
+forced $p$-power is exactly $p^{am}$. For $m=1$ it is $p^a$.
+\end{thm}
+\begin{proof}
+Write $D=d/q$ and $n=D^q$. For the matrix construction above fix any
+local action on $d$ letters, with orbit sizes $h_i$. In the transitive
+case use Lemma~\ref{cp:reverse-selection} with $r=q$, $u=D$.
+The incidence matrix divided by $q$ has row sums one and constant
+column sums, hence the desired margins. Assume there are at least two
+orbits. Write
+\[
+    \gcd_i h_i=r w,\qquad r\text{ a power of }\ell,\quad \ell\nmid w,
+    \qquad h_i=r w z_i,\qquad L=D/w .
+\]
+Thus $r\mid q$, $w\mid D$, $\gcd_i z_i=1$ and $\sum_i z_i=(q/r)L$.
+Put $u=\min_i z_i$, $v=\max_i z_i$.
+
+If $r>1$ choose a smallest $x=z_i$ prime to $\ell$ and let $c$ be
+the unique integer in $[0,r-1]$ satisfying
+\[
+                          c(w x)^r\equiv n\pmod r .
+\]
+Use $c$ copies of the $r$-subset construction on this orbit, with
+entries divided by $r$ and zero on the other orbits. They use
+$c(w x)^r$ rows. If $r=1$ omit this step, taking $c=0$ and $x=1$.
+We will prove below that
+\begin{equation}\label{cp:numerical}
+                      T=\frac{n-c(w x)^r}{r w^2}\ge uv .
+\end{equation}
+This is an integer by the congruence, coprimality of $r,w$ and the
+fact that $w^2$ divides each nonzero term in the numerator.
+
+Choose any $j$ with $p\nmid z_j$. We can write
+$T=\sum_i z_i M_i$ with $M_i$ nonnegative integers and $M_j\ge1$.
+Indeed every integer at least $(u-1)(v-1)$ is a nonnegative combination
+of the $z_i$. Each residue modulo $u$ is reached by at most $u-1$
+steps of size at most $v$, and the largest missing integer is therefore
+at most $(u-1)v-u$. Apply this to $T-z_j\ge uv-v$.
+Now append $wM_i$ copies of the identity on each orbit $i$, extended
+by zero on the other columns. This fills all $n$ rows, with row sums
+one.
+
+Let $c_i$ denote the current common column sum on orbit $i$. Every
+$c_i$ is in $w\Z_{(p)}$. The identity rows contribute $w M_i$, and
+the subset rows, if used, contribute $c(w x)^{r-1}/r$ on the chosen
+orbit by transitivity. Also $n/d=D^{q-1}/q\in w\Z_{(p)}$. On one
+copy of the identity rows for orbit $j$ add the constant
+$(n/d-c_i)/h_j$ on the columns of each orbit $i$. These entries are
+$p$-integral since $h_j=r w z_j$ and $p\nmid r z_j$. The row sums
+are unchanged because $\sum_i h_i c_i=n$, and all column sums now
+equal $n/d$. This finishes the matrix construction once
+\eqref{cp:numerical} is proved.
+
+Here are the bounds for \eqref{cp:numerical}. Since there are at
+least two orbits, $uv\le(\sum_i z_i)^2/4$.
+\begin{enumerate}
+\item If $r=1$, then $T=D^{q-2}L^2$ and $\sum_i z_i=qL$.
+The bound $D^{q-2}\ge q^2/4$ holds for $D\ge2$, except at
+$(D,q)=(2,3)$. For $q\ge4$ it follows by induction starting with
+$2^{4-2}=4$. In the exception, if $w=1$ the sum is six and $uv\le8$,
+since equality in $uv\le9$ would require the two sizes $3,3$ of
+gcd three. If $w=2$ the sum is three and $uv\le2$. Both bounds suffice.
+\item Suppose $r=q$. If $x\le L/2$, then
+$c(w x)^q\le(q-1)2^{-q}n\le n/4$. Hence
+$T\ge 3D^{q-2}L^2/(4q)\ge L^2/4$.
+If $x>L/2$, all other $z_i$ are divisible by $\ell$. Thus
+$L\equiv x\bmod\ell$, and $L^q\equiv x^q\bmod q$ by successive
+$\ell$th powers. This gives $c=1$, and
+\[
+             T=w^{q-2}(L^q-x^q)/q
+                      \ge x^{q-1}(L-x)\ge uv ,
+\]
+since $v=x$ and $u\le L-x$.
+\item Suppose $1<r<q$ and put $s=q/r\ge2$. The sum $sL$ is divisible
+by $\ell$, so at least two $z_i$ are prime to $\ell$ and
+$x\le sL/2$. Consequently
+\[
+         \frac{(w x)^r}{D^q}
+              \le \left(\frac{s}{2D^{s-1}}\right)^r
+              \le 2^{-r}.
+\]
+Again at most $n/4$ rows were used. Now
+$T\ge3D^{q-2}L^2/(4r)\ge s^2L^2/4$ since
+$3\cdot 2^{rs-2}\ge r s^2$ for $r,s\ge2$. The last inequality holds
+at $r=s=2$ and is preserved by increasing either variable.
+\end{enumerate}
+This proves the asserted inclusion. When $m=q$ it gives $p^{am}$.
+In \eqref{cp:upper} every generator with $u>1$ is divisible by
+$\ell$. A smaller power of $p$ could not use the remaining generator
+$p^{am}$ and cannot be a sum of multiples of $\ell$. For $m=1$ use
+\eqref{cp:sandwich}.
+\end{proof}
+
+For example at index two or four the single degree $12=2^2\cdot3$
+forces $64$ and no smaller power of two. In both cases the entire
+intersection is $\langle12,64\rangle$ by \eqref{cp:upper}. Its gcd is
+four. Thus at index two there is no least monoid by inclusion containing
+twelve, although every individual forced degree is decidable.
+
+\begin{cor}[All cofactors]\label{cp:all-cofactors}
+For arbitrary $m$ prime to $p$ and $1\le b\le a$ we have
+$p^{am}\in\mathcal F_{p^b}(p^a m)$. More precisely, put $D=p^a$
+and let $\mathcal Q$ consist of the full prime powers in $m$, one
+per prime divisor. Set $n_q=(D m/q)^q$ for $q\in\mathcal Q$.
+For $e\ge a$ let $c_q(e)$ be the integer in $[0,q-1]$ with
+$c_q(e)n_q\equiv p^e\bmod q$. Then
+\begin{equation}\label{cp:crt}
+      \sum_{q\in\mathcal Q} c_q(e)n_q\le p^e
+            \quad\Longrightarrow\quad
+      p^e\in\mathcal F_{p^b}(p^a m).
+\end{equation}
+The least $e$ passing this inequality can replace $B$ in
+Corollary~\ref{cp:exact-power}.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{cp:remove} each $n_q$ is forced. The difference of
+the two sides of the inequality, taken in the nonnegative order,
+is divisible by $D$ and by each $q$, hence by $Dm$. This proves
+\eqref{cp:crt}. It is the exact membership test in the submonoid
+generated by $Dm$ and the $n_q$, since reducing any representation
+modulo each $q$ recovers the coefficient of $n_q$ modulo $q$.
+
+We prove the inequality for $e=am$. The case $|\mathcal Q|\le1$
+is immediate. Otherwise $s=m/q\ge2$ and the contribution from $q$
+divided by $D^m$ is at most
+\[
+                   (q-1)\left(\frac{s}{D^{s-1}}\right)^q .
+\]
+If $D\ge3$ there is at most one term with $s=2$. Its bound is at
+most $16/27$, the maximum of $(q-1)(2/3)^q$ for $q\ge2$. For the
+others $s/D^{s-1}\le1/3$, and their sum is bounded by
+$\sum_{j\ge2}(j-1)3^{-j}=1/4$.
+
+If $D=2$, $m$ is odd and both $q,s$ are at least three. The terms
+with $s\ge5$ sum to at most
+$\sum_{j\ge3}(j-1)(5/16)^j<1/8$. There is at most one term with
+$s=3$. Its $q$ is coprime to three, and for $q\ge7$ its bound is
+at most $6(3/4)^7<7/8$. The remaining case is $m=15$. Here
+$2^{15}=2\cdot10^3+3\cdot6^5+248\cdot30$, as required.
+\end{proof}
+
+\section{A composite cofactor where the local partition matters}\label{cp:110}
+
+For any partition $d=\sum_j p^{a_j}m_j$ with $p\nmid m_j$, the
+proof of \eqref{cp:upper} using one action of
+Lemma~\ref{cp:translations} per part gives
+\begin{equation}\label{cp:partition}
+     \mathcal F_{p^b}(d)\ \subseteq\
+        \left\langle u p^{a_j m_j/u}: j,\ u\mid m_j\right\rangle .
+\end{equation}
+If some $a_j=0$ the right side is all of $\N$. The separate actions
+can be used over the same completion without any disjointness condition.
+The following example computes the first forced power by hand.
+
+\begin{thm}[The first forced power at degree 110]\label{cp:110thm}
+For index two and successful degree $110$ the least forced power of
+two is $2^{16}$ over every number field. If a successful field of
+degree $110$ has a single factor at every dyadic place, $2^{15}$
+is the least forced power.
+\end{thm}
+\begin{proof}
+For $110=66+44$, \eqref{cp:partition} gives generators
+\[
+                66,\ 88,\ 3\cdot 2^{11},\ 2^{33},
+                       \qquad 44,\ 2^{22}.
+\]
+To obtain $2^{15}$, reduction modulo eleven would require at least
+nine copies of $3\cdot 2^{11}$, since $3c\equiv16\bmod 11$. These
+already cost more than $2^{15}$. This excludes $2^{15}$ from the
+intersection, and hence excludes all smaller powers of two. The
+single transitive bound in \eqref{cp:upper} admits
+$2^{15}=5\cdot 2^{11}+64\cdot 11\cdot 2^5$. It excludes $2^{14}$.
+Below $2^{15}$ its generators are $110$, $11\cdot2^5$ and
+$5\cdot2^{11}$. The coefficient $c$ of the last would have to
+satisfy $5c\equiv8\bmod11$, hence $c\ge6$. In realizing this exclusion
+by Proposition~\ref{cp:one}, include all dyadic places in $\mathcal V$.
+At one use the transitive action of the upper bound, and on the
+degree-$110$ input at the others prescribe a single unramified field.
+The obstruction at the first place persists.
+
+For the upper bound we construct equivariant matrices over $\Z_{(2)}$
+as in Theorem~\ref{cp:remove}. Fix a finite place with local field $K$,
+and write $h_i$ for the orbit sizes of the degree-$110$ input. For
+$n=2^{16}$ we need row sums one and column sums $t=n/110$. The
+single-factor argument at dyadic places will also work at $n=2^{15}$.
+
+We record two ways to use a matrix supported on one orbit of size $h$.
+Suppose it has $w$ rows of sum one and constant column sum $w/h$
+on that orbit.
+\begin{enumerate}
+\item If $w\mid n$ and $t/w\in\Z_{(2)}$, take $n/w$ copies. On the
+first copy put the constant $t/w$ on every other column and multiply
+the original entries by $1-(110-h)t/w$. This preserves row sums.
+All other columns now have the required sum, and so the columns on the
+chosen orbit do too by transitivity and counting.
+\item If identity rows are appended in pairs of copies on input orbits,
+their contributions to all column sums are even. When the other
+contributions are even too, and the appended identities include an
+orbit of size twice an odd number, correct all column sums on one
+copy of that identity. As in Theorem~\ref{cp:remove}, add to each
+column its deficit divided by the size of that orbit, constant on
+the rows of this copy. This is $2$-integral and preserves row sums.
+\end{enumerate}
+
+An odd input orbit gives the first construction with $w=1$, using
+the constant row on it of sum one. Otherwise some $h_i$ is twice an
+odd integer. If the corresponding local field has a quadratic
+subfield, take the two fibers over its embeddings and use their
+incidence matrix divided by the odd fiber size. This gives $w=2$.
+At odd residue characteristic such a subfield always exists for even
+degree. An even residue degree gives it directly. For odd residue
+degree the tame part of the ramification index is even, so the field
+contains a square root of a unit times a uniformizer of $K$, with
+the unit in the unramified part \cite[\S2]{Degrees}. Every residue
+unit class modulo squares over an odd degree extension comes from
+the base, giving the subfield by Hensel lifting. These arguments work
+for both target powers.
+
+We give the dyadic calculation in detail. For an input orbit of size
+$h=2^k\ell z$, $\ell$ an odd prime, $z$ odd and prime to $\ell$,
+suppose
+\begin{equation}\label{cp:no-twist}
+                     \ell\nmid r-1\quad\text{for every prime }r\mid z.
+\end{equation}
+There is a matrix supported on this orbit with row sums one, constant
+column sums there and
+\begin{equation}\label{cp:local-count}
+                              w=z\,2^{k\ell}
+\end{equation}
+rows. To see this, first pass to the unramified subfield of degree
+$2^s$ given by the two-part of the residue degree. Over that subfield
+the maximal tame part has degree $\ell z$, with residue degree $f$
+and ramification index $e$, both odd. It is generated over its
+unramified part by an $e$th root of a unit times a ground uniformizer.
+This follows by taking the wild power of a uniformizer and absorbing
+a principal unit, as in \cite[\S2]{Degrees}.
+
+The tame field contains a subfield of degree $z$ over the new base.
+For $\ell\mid e$ take the $\ell$th power of the given generator.
+For $\ell\mid f$ descend its unit modulo $e$th powers to the
+unramified field of degree $f/\ell$. Indeed if $Q$ is the residue
+cardinality there, $(Q^\ell-1)/(Q-1)$ is prime to $e$. For $r\mid e$
+it reduces to $\ell$ if $Q\equiv1\bmod r$, and otherwise divisibility
+by $r$ would give order $\ell$ modulo $r$, contrary to
+\eqref{cp:no-twist}. This proves the unit assertion on cyclic residue
+groups and hence by Hensel lifting.
+
+There are now $2^s z$ blocks of embeddings, of size $2^{k-s}\ell$.
+Within one block apply Lemma~\ref{cp:reverse-selection} to its
+stabilizer, divide the incidence matrix by $\ell$, and transport
+the resulting rows to all blocks. Formally one induces the row set
+from the stabilizer, extending each row by zero off its block.
+Repeat $2^{s(\ell-1)}$ times to obtain \eqref{cp:local-count}.
+
+If the local input is transitive, $\ell=11,z=5$ gives
+$5\cdot2^{11}$ rows. We also want $11\cdot2^5$ rows. The same
+construction with $\ell=5,z=11$ works unless the degree-$55$ tame
+field has residue degree five and ramification index eleven and the
+unit descent fails. We may assume the full residue degree is odd,
+since the quadratic subfield case was settled above. In the exception
+the residue cardinality of $K$ has order five modulo eleven. The tame
+field is contained in the Galois extension
+$K_{55}(\pi^{1/11})/K$ of degree $5\cdot11^2$, with $K_{55}$ unramified
+of degree $55$. Indeed the unramified extension of degree eleven over
+$K_5$ supplies the eleventh root of the unit. Take a subgroup of order
+five in this Galois group. It preserves a five-element subset of the
+$55$ tame letters, using an orbit of size five or five fixed letters.
+Transport this subset over the $11^2$ cosets. For each take all $2^5$
+ways to select one of the two lifts over each chosen letter, and divide
+the incidence matrix by five. This gives $11^2\cdot 2^5$ rows.
+Thus $2^{15}$ is obtained by the earlier decomposition or by
+\[
+        2^{15}=5\cdot2^{11}+4\cdot11^2\cdot2^5+64\cdot110
+\]
+in the exception, using identity rows for the final term. All columns
+have equal sums by transitivity. Repeat twice for $2^{16}$.
+
+For the remaining cases write $C=\gcd_i h_i$, $z_i=h_i/C$,
+$u=\min_i z_i$, $v=\max_i z_i$. The $h_i$ are even and there are
+at least two, so $C$ is $2,10$ or $22$. If we have first used $c w$
+rows supported on a chosen orbit with even column sums there, it
+suffices that
+\[
+                          T=(2^{16}-c w)/(2C)
+\]
+be an integer at least $uv$. Indeed the elementary combination
+argument in the proof of Theorem~\ref{cp:remove} writes $T$ as a
+sum of $z_i$ using a specified odd $z_i$ at least once. Each occurrence
+supplies two copies of the identity on that orbit. The second correction
+above then applies.
+\begin{enumerate}
+\item For $C=2$ use no preliminary rows. We have $T=2^{14}$ and
+$uv\le55^2/4$.
+\item For $C=10$ the $z_i$ sum to eleven. Some $x=z_i$ belongs to
+$\{1,2,3,4,6,7,9\}$ since no sum of $5,8,10$ is eleven. Write
+$10x=2^k\cdot5z$ with $z$ odd. Here $z\in\{1,3,7,9\}$, so
+\eqref{cp:local-count} gives $w=z\,2^{5k}$. For $x=4$ this is
+$2^{15}$ and the first correction above works. Otherwise $w\le3072$
+and $w/(10x)$ is even in $\Z_{(2)}$. Choose $1\le c\le4$ to give
+$c w\equiv2^{16}\bmod5$. Both terms are multiples of four, so $T$
+is integral and exceeds $11^2/4\ge uv$.
+\item For $C=22$ the $z_i$ sum to five. Some $x=z_i$ is one or
+three. Use $w=x\,2^{11}$ from \eqref{cp:local-count}. For $x=1$
+take $c=10$ and for $x=3$ take $c=7$. Then $T$ is respectively
+$1024$ or $512$, and the preliminary column sums are even.
+\end{enumerate}
+This covers every local partition. The common column sums and
+Lemma~\ref{cp:forcelemma} prove both assertions.
+\end{proof}

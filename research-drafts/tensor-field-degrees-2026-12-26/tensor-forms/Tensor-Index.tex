@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Forced degrees at a fixed index}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Forced degrees at a fixed index}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Res}{\operatorname{Res}}
+\title{Which degrees are forced at a given index?\\[4pt]\large Local products, common coefficients and sharp prime powers}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Prescribe a finite list of successful degrees of a connected tensor
+comparison over a number field, and prescribe the gcd of \emph{all}
+successful degrees. We compute their entire forced intersection. The
+unbounded extra generator needed to give the right gcd can be replaced
+by at most three weights per local subgroup. The intersection can itself
+have a larger gcd. We give closed formulas for prime-power cofactors
+and compute the first forced power of two at index two in degree 110.
+It is $2^{16}$. If the degree-110 input stays a field at every dyadic
+place, the sharp answer is $2^{15}$. An independent example over the rationals
+has local points everywhere over the same quadratic field and no
+quadratic solution.
+\end{abstract}
+
+\paragraph{The first distinction.}
+At index two, degree twelve forces precisely the positive members of
+$\langle12,64\rangle$. The gcd of this monoid is four. Thus there is
+no smallest possible monoid of index two with that input. One must
+distinguish deciding which monoids occur, deciding whether several
+omissions are possible together and computing the intersection of all
+answers. The exact index and intersection theorems are in
+\S\S\ref{cp:index}--\ref{cp:universal}. Sections~\ref{cp:closed}--\ref{cp:110}
+give the sharp calculations.
+
+Throughout, the degrees may refer either to points on a torsor under
+a connected affine group or to isomorphism of two geometrically
+equivalent tensors with connected geometric stabilizer under independent
+site maps. Each tensor comparison is such a torsor. Conversely
+\cite[Theorem 1.1]{Comparisons} realizes any such torsor by two
+concise three-site tensors preserving the component group and the
+entire splitting predicate. In particular we will use
+\cite[Proposition 3.1]{Comparisons} for the simultaneous vanishing
+of second cohomology classes of tori. See also \cite[\S5]{Integral}.
+
+The finite test for a fully specified monoid in
+\cite[Theorem 1.1 and Corollary 1.2]{Connected} uses equivariant
+integer matrices. We give a version retaining only gcds of local
+tensor-product degrees and an alternative separating construction.
+The second formulation gives the modular compression for unknown
+generator degrees. The sharp two-prime case of \cite[Theorem 1.3]{Connected}
+is recovered in \S\ref{cp:examples} using only Brauer classes.
+
+\input{connected-profiles}
+\small\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, \S\S1--5.
+\bibitem{Comparisons} \href{https://github.com/Jason1649/Math/blob/5e7738dc6/research/tensor-galois/tensor-forms/Tensor-Comparisons.tex}{The arithmetic of comparisons}, Theorem 1.1, Proposition 3.1 and Corollary 5.1.
+\bibitem{Integral} \href{https://github.com/Jason1649/Math/blob/7913930a0/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, \S5.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, Springer, 1979, Chapters II, IV and XIII.
+\bibitem{Spectra} \href{https://github.com/Jason1649/Math/blob/0e0b5025b6158edd7c37a6af2540c15f4aac7851/research/tensor-galois/tensor-forms/Tensor-Spectra.tex}{Which degrees can occur?}, \S3.
+\bibitem{Genus} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, \S2.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Extension degrees for tensor isomorphism}, \S\S1--4.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S\S2--5.
+\end{thebibliography}
+\end{document}

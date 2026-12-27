@@ -95,3 +95,7 @@ Part of the `eidetic-arithmetic` release series.
 - [Tensor forms, divisors, genus, localization, powers and action (26 December 2026)](research-drafts/shared-tensor-forms-2026-12-26/README.md): dated research drafts, exact sources and finite-check material, with verification boundaries preserved.
 
 - [Tensor field degrees, orbits, spectra and divisibility — 26 December 2026](research-drafts/tensor-field-degrees-2026-12-26/README.md): exact original sources, checker materials and scope notes.
+
+## Public research-draft continuation — 27 December 2026 UTC
+
+- [Compatible tensor cancellation, connected degree forcing, and norm-tensor witness realization](research-drafts/tensor-field-degrees-2026-12-26/README.md#27-december-2026-utc--compatible-cancellation-and-forced-degrees): four new manuscripts, exact source components and source checkers; conditions and open ancestry/class cases stated in the guide.

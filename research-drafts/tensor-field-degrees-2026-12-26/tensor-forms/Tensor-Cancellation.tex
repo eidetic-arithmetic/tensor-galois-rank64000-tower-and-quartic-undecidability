@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Cancellation by conditional labels}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Cancellation by conditional labels}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\block}{\mathcal H}
+\newcommand{\markq}{\mathcal M_Q}
+\newcommand{\bq}{\mathcal B_Q}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Cancellation by conditional labels\\[5pt]\large Compatible comparisons and arithmetic classes}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multiplier can cancel even though its labels admit no simultaneous
+rational choice. With zero descent class, over any field of
+characteristic zero we prove an exact criterion for arbitrary
+dependencies among the labels. It asks whether odd alternating words
+on triples agree in all finite quotients. Failure gives two permutation
+forms as witnesses. Agreement gives a single rational comparison of
+the original tensors. We obtain a terminating nilpotent test for
+connected pair projections and exhibit a failure invisible to all
+signed marginals. For every four-site multiplier over a number field
+we give a finite test including arbitrary descent classes. The second
+test also works in any number of sites for one full digit above
+arbitrary triples. For general ancestry and classes we characterize
+cancellation with the upper labels held fixed, and remove that
+restriction when the nonzero character sums have no distinct
+root-of-unity ratios and the residual upper class vanishes.
+\end{abstract}
+
+\paragraph{Conventions.}
+Fix a characteristic-zero field $k$, $\Gamma=\Gal(\kk/k)$ and a finite ordered set $V$ of at least two sites. Use nonzero finite-dimensional concise tensors, with full singleton flattening ranks. Isomorphism means independent invertible changes at the sites over $k$. Products group legs at the same site. A \emph{form} is a tensor which over $\kk$ is isomorphic to
+\[
+ \prod_{H\subseteq V,\ |H|\ge2}D_H(a_H),\qquad
+          D_H(a)=\sum_{j=1}^a\bigotimes_{i\in H} e_{i,j}
+\]
+with trivial legs outside $H$. A form $A$ \emph{cancels} if $AR\iso AS$ implies $R\iso S$ for all such tensors $R,S$.
+
+Recall \cite[Theorem 1.1]{Forms}. Besides the sizes the data of a form $A$ are a finite Galois action on the diagram
+\[
+      P_F=\prod_{H\supseteq F,\ |H|\ge3}[a_H]\qquad(F\subseteq V)
+\]
+with its projections and a class $\xi_A\in H^2(k,Z_2(P))$ subject to pair index bounds. The coefficient torus consists of pair scalar functions whose signed products are one at each site assignment. The permutations of a digit may depend on the values of strictly larger supports containing it. A marking fixes the diagram. Products take Cartesian products of diagrams and add pulled-back classes. If $L$ splits the diagram then the order of $\xi_A$ divides $[L:k]\operatorname{lcm}_{i<j}a_{\{i,j\}}$ by \cite[Lemma 2.2]{Powers}.
+
+\paragraph{The two tests.}
+Theorem~\ref{cw:main} extends \cite[Theorem~6.1]{Action} beyond chains.
+The test concerns only a finite diagram, but a priori uses infinitely
+many levels. Theorem~\ref{nw:test} identifies a family with a finite
+bound on the nilpotency class needed. Theorem~\ref{cc:main} treats
+arithmetic classes. It uses a different separation argument in which
+one repeats a component of an incidence diagram while keeping the rest
+of the diagram fixed. For arbitrary supports, Theorem~\ref{ca:main}
+allows a separate word on each triple for each Fourier coordinate.
+Proposition~\ref{ca:separate} isolates the remaining sums of phases
+when all markings are forgotten.
+
+\input{cancellation-words}
+\input{nilpotent-words}
+\input{colored-cancellation}
+\input{colored-ancestry}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, 26 December 2026.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex}{Cancellation and equal powers}, 26 December 2026.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997, Chapter 2.
+\bibitem{Action} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Action.tex}{Multiplication on arbitrary tensors}, \S\S2--6.
+\bibitem{Chevalley} C.~Chevalley, \href{https://doi.org/10.2969/jmsj/00310036}{Deux Th\'eor\`emes d'Arithm\'etique}, \emph{J.~Math. Soc. Japan} \textbf{3} (1951), 36--44.
+\bibitem{SerreH} J.-P.~Serre, \emph{Topics in Galois Theory}, 2nd ed., A K Peters, 2008, Chapter~3.
+\bibitem{Class} J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory}, Ch.~VIII.
+\end{thebibliography}
+\end{document}

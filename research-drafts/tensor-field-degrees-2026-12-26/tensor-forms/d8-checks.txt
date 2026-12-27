@@ -1,0 +1,4 @@
+D8: two cosets of 512 rows, additive coset character, and all 20 pair projections full.
+25 actual variables: 512 commuting first-bit matrices; every third-bit balance is 0=1.
+Signed marginals: ten line lifts on 30 actual sites; 4610 face arrays and 2400 nontrivial projections agree.
+All D8 cancellation-obstruction checks passed.

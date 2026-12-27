@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Forced prime powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Forced prime powers}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\mn}[1]{\langle #1\rangle}
+\newcommand{\loc}{\mathcal S}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mb}{\mathbb}
+\title{Uniform margins on solvable actions\\[4pt]\large Integral correspondences, local obstructions and sharp exponents}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every action of a finite solvable group on $km$ letters admits an equivariant integral matrix with $k^m$ rows, each of sum $m$, and every column of sum $k^{m-1}$. There is no restriction on the orbit sizes or on factorization of the two integers. For a connected affine group torsor over a number field, a successful degree $km$ therefore forces $k^m$ whenever $m$ is coprime to the index. All primes can be treated at the same time. We give a direct test using only the prescribed inputs when the index is a unitary divisor of their gcd, and implement the matrix construction.
+\end{abstract}
+
+\section{The exponent}
+Write $M(Z)$ for zero together with the degrees of finite extensions over which $Z$ has a point. Throughout, $Z$ is a torsor under a connected affine algebraic group over a number field $F$. Then $M(Z)$ is additive \cite[Theorem 5.1]{Orbits}. The index is its gcd. These results apply to comparisons of tensors related over $\overline F$ with connected geometric stabilizer. Conversely, every example below occurs for a pair of multiplication tensors with connected stabilizer \cite[Corollary 5.2]{Realization}.
+
+Fix $n\ge1$ and an index $g\mid n$. Write
+\[
+                  k=\prod_{p\mid g}p^{v_p(n)},\qquad m=n/k.
+\]
+Thus $g\mid k$, with the same prime divisors, and $(k,m)=1$.
+\begin{thm}\label{main}
+If $n\in M(Z)$ and the index is $g$, then
+\[
+               (n/r)^r\in M(Z)\quad\text{for every }r\mid n
+                     \text{ with }\gcd(r,g)=1.
+\]
+In particular $k^m\in M(Z)$. If $k=p^a$ is a prime power and $m$ is either one or a prime power coprime to $k$, there is such a $Z$ for which $k^m$ is the first power of $p$ in $M(Z)$. The field $F$ can be prescribed.
+\end{thm}
+For example, at index six, degree $30$ forces $6^5=7776$. The general bound of \cite[Theorem 4.2]{Index} supplies $2^{15}3^{10}$. At index three or nine, degree $36$ forces $9^4=6561$, and no smaller power of three is forced. The prime-power result and the gcd calculation below also follow from \cite[Theorems 7.2 and 8.2, Corollary 8.3]{Index}. The aim here is a single matrix on a single set with exact integral margins, also for composite $k$.
+\begin{cor}\label{least}
+The intersection of all the monoids in Theorem \ref{main} with the prescribed $n$ and index has gcd $k$. For $g<k$ there is no least such monoid under inclusion.
+\end{cor}
+
+We recall the input \cite[Theorem 1.1 and Corollary 1.2]{Connected}. Take a finite list of positive degrees $n_i$. At finitely many finite places $v$ choose finite continuous $\ga_v$-sets $X_{iv}$ of sizes $n_i$, where $\ga_v$ is the absolute Galois group of $F_v$. A positive integer $d$ passes this prescription when there are common integers $r_i$ and, at each place, a $\ga_v$-set $Y_v$ of size $d$ and equivariant integer matrices $A_{iv}$ with rows indexed by $Y_v$ and columns by $X_{iv}$ such that
+\begin{equation}\label{pass}
+ \sum_i n_i r_i=d,\qquad
+ \one^t A_{iv}=r_i\one^t,\qquad
+ \sum_i A_{iv}\one=\one .
+\end{equation}
+Entries may be signed. The first equation is imposed also for an empty prescription. Every degree passing all prescriptions belongs to every $M(Z)$ containing the $n_i$. Conversely, for \emph{one} prescription its entire set of passing degrees, with zero, occurs as some $M(Z)$ of gcd $\gcd_i n_i$.
+
+\section{An integral construction for solvable actions}\label{construction}
+A matrix of margins $(r,c)$ has every row sum $r$ and every column sum $c$. A transitive action first supplies the correction we need at primes not dividing $k$.
+\begin{lem}\label{trans}
+Suppose a finite solvable group $H$ acts transitively on a set $U$ of size $rx$, with $r,x$ arbitrary positive integers. There is an $H$-set of size $x^r$ and a nonnegative integral equivariant matrix on it with columns $U$ and margins $(r,x^{r-1})$. For $(r,x)=1$ the entries can all be taken in $\{0,1\}$.
+\end{lem}
+\begin{proof}
+For coprime $r,x$ select an $r$-subset at every output point, as in \cite[\S6]{Connected}. Induct on $rx$, starting with one point. A minimal block of size $t>1$, possibly the whole set, has prime-power size. Its setwise stabilizer acts primitively on it, and a minimal nontrivial normal subgroup of the faithful image is elementary abelian and transitive. If $t\mid r$, on the block system select $r/t$ blocks by induction, take their union and repeat $x^{r-r/t}$ times. If $t\mid x$, select $r$ blocks by induction and lift each selection in all $t^r$ ways by choosing one point per selected block. In both cases the constructions are equivariant, and transitivity gives the column sums.
+
+In general write $r=uv$ with $v$ supported on primes dividing $x$ and $(u,x)=1$. Then $(u,vx)=1$. Apply the first part with parameters $u,vx$, multiply the entries by $v$, and repeat to obtain $x^r$ rows. This is possible since $v\mid x^{v-1}$, by checking each prime exponent. Counting gives the stated margins.
+\end{proof}
+
+\begin{thm}[Uniform margins]\label{uniform}
+Let $k,m$ be arbitrary positive integers. For every finite solvable group $H$ acting on \emph{any} set $X$ of size $km$ there is an $H$-set $Y$ of size $d=k^m$ and an equivariant integral matrix on $Y\times X$ of margins $(m,d/k)$.
+\end{thm}
+\begin{proof}
+As in the last paragraph of Lemma \ref{trans}, factor $m=hv$ with $v$ supported on primes dividing $k$ and $(h,k)=1$. A solution for $(kv,h)$ gives one for $(k,m)$ by scaling by $v$ and repeating $k^m/(kv)^h$ times. Thus assume $(k,m)=1$. For $m=1$ take the identity. Assume $m\ge2$.
+
+Write $X_i$ for the orbits and $n_i=|X_i|$. Write $\gcd_i n_i=Bt$ with $B\mid k$ and $t\mid m$. If $B=1$, take $d$ fixed rows. Fill the first $d-1$ with an invariant integral vector of sum $m$ by B\'ezout, and fill the last row to give the required column sums. It has sum $m$ by counting.
+
+If $B=k$ apply Lemma \ref{trans} on each $X_i$ with $r=n_i/k$ and $x=k$. Take the product of the output sets and pull back each matrix to it. We have $k^{\sum_i n_i/k}=d$ rows. The row sums add to $m$ and every column has sum $d/k$.
+
+It remains to treat $1<B<k$. Thus $k\ge4$ is composite and there are at least two orbits. Put
+\[
+ n_i=Bt v_i,\qquad L=\sum_i v_i,\qquad u=\min_i v_i,\qquad w=\max_i v_i .
+\]
+Here $\gcd_i v_i=1$.
+
+\paragraph{Padding and correction.}
+It suffices to make a preliminary equivariant integral matrix with row sum $m$, column sums divisible by $B$ and number of rows $D$ satisfying
+\begin{equation}\label{slack}
+              z=\frac{d-D}{B^2t}=\sum_i c_i v_i,\qquad c_i\in\pos .
+\end{equation}
+For each summand $v_i$ add $B$ copies of the rows $X_i$ with $m$ times the identity on those columns and zero elsewhere. This adds $B^2t v_i$ rows per summand. We now have $d$ rows.
+
+The deficit $\Delta_i$ of each column on $X_i$ from $d/k$ is independent of that column, by transitivity. It is divisible by $B$, since $m\ge2$. Also $\sum_i n_i\Delta_i=0$. Choose integers $h_j$ with $\sum_j h_j n_j=Bt$. In one added copy of each $X_j$, add $h_j\Delta_i/(Bt)$ to every entry in the columns of $X_i$. All margins are correct, with denominators dividing $t$. If $R$ is this matrix, use $htR+lJ$ with $ht+lk=1$ and $J$ the all-ones matrix. Indeed $J/k$ has the same margins. This proves the sufficiency of \eqref{slack}.
+
+\paragraph{The residue.}
+We have $B^2\mid d$. For each prime $q\mid t$, let $r$ be the full $q$-part of $t$. Choose the \emph{smallest} $x=n_i/r$ prime to $q$. Such an orbit exists by the gcd. Apply Lemma \ref{trans} there with parameters $r,x$, scaling by $m/r$ and putting zeros elsewhere. This costs $x^r$ rows, each of sum $m$. Every column sum is divisible by $B$ since $B\mid x$ and $r\ge2$. Moreover $B^2\mid x^r$. Its cost is a unit modulo $r$ and a multiple of $t/r$. Take between zero and $r-1$ copies to give the residue of $d$ modulo $r$. Do this separately for each $q$. Their combined size $D$ satisfies the congruence in \eqref{slack}.
+
+\paragraph{The cost.}
+An integer $z\ge L^2/4$ has the desired positive representation unless $L=2$ and $z=1$. For two summands we only need $z>uw$. Indeed subtract a positive multiple of $w$ with coefficient at most $u$ to obtain a positive multiple of $u$, using coprimality. Also $L^2/4\ge uw$ with equality only if $u=w=1$. For at least three summands, $z\ge L+(u-1)w$ suffices. First take every $v_i$ once. Every residue modulo $u$ is a sum of at most $u-1$ of the $v_i$ with repetitions, since they generate the cyclic group and a shortest path never repeats a vertex. Fill the rest with copies of $u$. For $u=1$ use $\lceil L^2/4\rceil\ge L$ for $L\ge3$. For $u\ge2$ use $w\le L-2u$ to get
+\[
+ L^2/4-L-(u-1)w\ \ge\ (L/2-u)^2+u(u-2)\ge0.
+\]
+
+The budget satisfies
+\begin{equation}\label{reserve}
+                    B^2t L^2/4 = k^2m^2/(4t)\le d/t
+\end{equation}
+by $m\le 2k^{(m-2)/2}$. This finishes $t=1$ with $D=0$, since then $L\ge4$. For $t>1$ it suffices to have $D<d/2$, which gives $z>L^2/4$.
+
+If all $r$ are proper divisors of $m$, then $m$ is composite. Put $\eta=2$ for even $m$ and $\eta=3$ for odd $m$. Each $r\le m/\eta$, the function $(km/z)^z$ increases up to $m/\eta$, and $\sum_q (r-1)\le t-1$ by multiplication. Hence
+\[
+             D/d\le m\left(\eta/k^{\eta-1}\right)^{m/\eta}<1/2 .
+\]
+Indeed in the even case $m\ge4$ and $k\ge9$, and in the odd case $m\ge9$ and $k\ge4$. In each case the displayed bound decreases from the first indicated value. Use \eqref{reserve}.
+
+Otherwise $r=t=m=q^c$ for one prime $q$. Write $x_i=n_i/m=B v_i$, of sum $k$. If the selected $x$ is at most $k/2$, then $D/d\le(m-1)/2^m\le1/4$. Again use \eqref{reserve}. If $x>k/2$, all other $x_i$ are divisible by $q$ by minimality of $x$. Thus $x\equiv k\bmod q$, giving $x^m\equiv k^m\bmod m$ by repeated raising to the $q$th power. One copy works. Here $x=Bw$ and $k-x=B(L-w)$, so
+\[
+          z=\frac{k^m-x^m}{B^2m}>\frac{x^{m-1}(k-x)}{B^2}\ge w(L-w).
+\]
+This suffices for two summands. With at least three, $L-w\ge2u$. In this case use
+\[
+ z\ge (L^2-w^2)/2\ge u(L+w)\ge L+(u-1)w ,
+\]
+where the first inequality follows by integrating $s^{m-1}\ge s$ from $x$ to $k$.
+This proves \eqref{slack} in all cases.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem \ref{main}]
+Choose finitely many positive degrees $n_i$ with gcd $g$, with $n_1=n$, and fix $r$ as in the theorem. Choose integers $h,l_i$ with $hr+\sum_i l_i n_i=1$. In any prescription apply Theorem \ref{uniform} with parameters $(n/r,r)$ to $X_{1v}$, since every finite local Galois group here is solvable by the wild inertia, tame inertia and residue sequences. Multiply the matrix by $h$ and add the constant entries $l_i$ throughout the block of columns indexed by $X_{iv}$, using initially zero matrices on the other inputs. Writing $d=(n/r)^r$, the column sums $h d/(n/r)+l_1d$ and $l_i d$ for $i>1$ are independent of $v$ and give \eqref{pass}.
+\end{proof}
+
+\section{Simultaneous obstructions}\label{sharp}
+We use the following action from \cite[Lemma 7.1]{Index}. For $K$ a finite extension of $\Q_p$, $h\ge1$ and $z$ prime to $p$, there is a local action on $z$ blocks of $p^h$ letters with independent cyclic translations and cyclic rotation of the blocks. The proof in \cite{Index} uses the regular summand in the principal units modulo torsion of the unramified extension of degree $z$. If an open subgroup of the absolute Galois group of index $e$ has a prime-to-$p$ orbit on these letters, then
+\begin{equation}\label{div}
+            p^{hr}\,z/r\mid e\qquad\text{for some }r\mid z .
+\end{equation}
+Indeed the intersection of its image with the translations is a normal Sylow $p$-subgroup of the image. It fixes a letter, hence is zero on a coordinate, and by conjugation is zero on the $r$ coordinates obtained by the image on the blocks.
+
+\begin{prop}[Excluding degrees up to any bound]\label{bound}
+For every $D>0$ there is a $Z$ of index $g$ with $n\in M(Z)$ such that
+\[
+        M(Z)\cap[0,D]\ \subseteq\
+        \bigcap_{p\mid g}\big\langle k_p^r m_p/r : r\mid m_p\big\rangle ,
+ \qquad k_p=p^{v_p(n)},\quad m_p=n/k_p .
+\]
+Here angle brackets denote the additive monoid generated by the displayed numbers.
+\end{prop}
+\begin{proof}
+Choose a prime $\ell>\max(D,n)$ and use two inputs $n$ and $g\ell$ of gcd $g$. For each $p\mid g$ choose one place above $p$. There take this action with $(h,z)=(v_p(n),m_p)$ for the first input. For the second take $g/p^{s}$ copies of the action with $(h,z)=(s,\ell)$, where $s=v_p(g)$. There is no disjointness requirement on the two local quotients. For each orbit of a passing $Y$ of size at most $D$, the stabilizer $U$ of a row has an orbit of size prime to $p$ on at least one input. Indeed the row is invariant under $U$ and sums to one. The second input is impossible by \eqref{div}, since both $p^s\ell$ and $p^{s\ell}$ exceed $D$. Thus the output orbit size is divisible by one of the asserted generators at $p$. Sum the sizes and realize this prescription by \cite[Corollary 1.2]{Connected}. For $g=1$ use the empty prescription and the intersection of no conditions.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem \ref{main} and proof of Corollary \ref{least}]
+Take $D=k^m$. If $k=p^a$ and $m$ is a power of $q\ne p$, all the generators for $p$ with $r<m$ are multiples of $q$. Thus a power of $p$ must use $k^m$. For $m=1$ the latter is the only generator. For general $k,m$, all generators at $p$ are divisible by $k_p$ and $D$ can be arbitrarily large, so every universally forced degree is divisible by $k$. Since both $n$ and $k^m$ are forced and have gcd $k$, this proves the corollary.
+\end{proof}
+
+\paragraph{When $g=k=p^a$.}
+The second input can instead be $k^m$ with a transitive unramified cyclic action. A prime-to-$p$ orbit of the stabilizer there requires $k^m\mid e$. Thus a single example gives the inclusion for \emph{all} degrees. If $m$ is prime this proves that $\mn{km,k^m}$ is the least monoid at index $k$ containing $km$. For composite $m$ the intermediate generators in Proposition \ref{bound} are only necessary building blocks for that example. Their universal availability would require a further proof.
+
+\section{The exact test for one positive degree}\label{one}
+Assume $g=k\ge2$. For $k\mid d$ let $P(X,d)$ be the assertion that there is an equivariant integral matrix of margins $(m,d/k)$ with columns indexed by $X$ and rows indexed by some set of size $d$ with the same group acting. The next theorem eliminates both the additional positive inputs and the simultaneous choice of column sums.
+
+\begin{thm}\label{oneinput}
+Fix $n=km$ and index $k$ over $F$. A positive degree $d$ is forced by $n$ at this index if and only if $k\mid d$ and $P(X,d)$ holds for every finite local Galois set $X$ of size $n$ at every finite place of $F$. This requires only finitely many actions through subgroups of $\sym_n$. In fact for any one finite prescription of these single sets there is a torsor of index $k$ with degree $n$ whose positive degrees are \emph{exactly} the multiples $d$ of $k$ passing these single-set tests.
+\end{thm}
+\begin{proof}
+Sufficiency is the common B\'ezout argument of Theorem \ref{main} using $(m,k)=1$. By Theorem \ref{uniform} the stated test admits $k^m$, and it admits $km$ by the identity. Hence it admits every sufficiently large multiple of $k$ by stacking, since $\gcd(km,k^m)=k$. Fix $D$ beyond all the gaps and choose $N=k^B$ so large that
+\[
+                   N/\gcd(N,e)\quad\text{is divisible by }k
+                      \qquad(1\le e\le D).
+\]
+At each prescribed place add a second input of degree $N$ with transitive unramified cyclic action. The two sizes have gcd $k$. If $P(X,d)$ holds at each place, the same B\'ezout argument gives \eqref{pass}.
+
+Conversely suppose \eqref{pass} holds, with $d\le D$. Write $A,A'$ for the two local matrices. At a row $y$ in an orbit of size $e$, its stabilizer acts on the cyclic input with orbits of size divisible by $N/\gcd(N,e)$, since the index of its image divides $e$. Thus the sum $\sigma_y$ of this row of $A'$ is divisible by $k$. On the first input form the equivariant integral matrix
+\[
+                       R_{yx}=m A_{yx}+\sigma_y/k.
+\]
+Its row sums are $m(1-\sigma_y)+km\sigma_y/k=m$. Its column sums are constant, hence $d/k$. Beyond $D$ both tests accept all multiples of $k$ and exclude all other numbers. Realize the passing monoid as before. One failed local test suffices to exclude $d$.
+
+Finally the reduction of \cite[\S5]{Connected} applies. Rows are constant as vectors on kernel orbits for the action on $X$. Replace each transitive output by as many copies of its set of kernel orbits as the common size of those orbits. All margins are unchanged. Hence only the image on $X$ matters. For the finitely many places of residue characteristic at most $n$, enumerate the local fields through degree $n$ and take their joint actions. Elsewhere the actions are tame and enumeration requires only the residue size modulo $\lcm(1,\ldots,n)$, with occurring residues given by the cyclotomic image. For each action the finite list of transitive targets and the integral cut test of \cite[\S5]{Connected} suffice.
+\end{proof}
+
+\subsection{What changes with several positive degrees}
+Let $n_i$ be a nonempty finite list, $g\mid b=\gcd_i n_i$. Write
+\[
+     k_i=\prod_{p\mid g}p^{v_p(n_i)},\qquad
+     m_i=n_i/k_i,\qquad K=\gcd_i k_i.
+\]
+\begin{thm}\label{list}
+The gcd of the degrees forced by all the $n_i$ at index $g$ is $K$. If $K=g$, put $t=b/g$. For any finite prescription on the $n_i$, change \eqref{pass} by requiring total row sum $t$ and replacing its first equation by $\sum_i n_i r_i=td$. Keep the column sums common across the places. Then
+\begin{enumerate}
+\item The degrees passing this changed prescription, with zero, occur as the entire monoid of a torsor of index $g$.
+\item The degrees forced by the list at index $g$ are exactly those passing every changed prescription. One can decide simultaneously which finite lists of degrees can be excluded by a torsor at this index.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The numbers $n_i,k_i^{m_i}$ are forced by Theorem \ref{main} and have gcd $K$. Conversely in Proposition \ref{bound} use a single additional input $g\ell$ with $\ell$ exceeding the bound and every $n_i$. At a place above $p\mid g$ use the first action for each $n_i$ with its own parameters. The row argument now forces every small output orbit to have size divisible by $p^{\min_i v_p(n_i)}$. Thus every forced degree is divisible by $K$.
+
+Now $K=g$ and $(g,t)=1$. The changed test implies $g\mid d$. It admits $n_i$ by $t$ times the identity. It also admits each $k_i^{m_i}$, by using Theorem \ref{uniform} and constant matrices to obtain row sum $t$, since $\gcd(m_i,b)=t$. Thus it admits all sufficiently large multiples of $g$. If one adds any further positive inputs making the entire gcd $g$, every solution to the changed test gives an ordinary solution on the enlarged list. Multiply by a common integer and add constant matrices, using $\gcd(t,g)=1$. In particular a degree passing every changed prescription must be forced, by adjoining finitely many degrees in $M(Z)$ to obtain gcd $g$.
+
+For the converse adjoin one unramified cyclic input $N=g^B$ as in Theorem \ref{oneinput}, using $D$ beyond all the gaps among the multiples of $g$. The enlarged gcd is $g$. Given a solution of the ordinary test through $D$, the auxiliary row sums $\sigma_y$ are divisible by $g$. Choose integers $u_i$ with $\sum_i u_i n_i=gt$. In the $i$th block take
+\[
+                  R_{i,yx}=t A_{i,yx}+u_i\sigma_y/g.
+\]
+The total row sum is $t$. The column sums $t r_i+u_i N r_0/g$ are common, where $r_0$ is the column sum on the auxiliary input. Thus this prescription gives exactly the desired monoid by \cite[Corollary 1.2]{Connected}. The argument works also for $g=1$ with $N=1$.
+
+Finally a finite list of exclusions is possible precisely when one changed prescription fails them all. Indeed, given such a torsor, enlarge the positive list by finitely many degrees to realize gcd $g$ and apply \cite[Theorem 1.1]{Connected}. Restrict a failed prescription to the original inputs and use the extension argument above. The converse follows from the first assertion. The finite enumeration of \cite[\S5]{Connected} is unchanged, using the new right hand sides.
+\end{proof}
+
+\section{Exact costs for independent translations}\label{independent}
+Here we work in finite groups, with no assertion that all of them occur over local fields. Let $(k,m)=1$, let $B$ act transitively on $m$ blocks, and take the wreath action of
+\[
+                 H=(C_k)^m\rtimes B
+\]
+on $X$ with $k$ letters in each block. For $J\le B$ and $p\mid k$ put
+\[
+  \mu_p(J)=\min\{|O|:O\text{ a }J\text{-orbit on blocks},\ p\nmid |O|\}.
+\]
+The minimum exists because $p\nmid m$. Put $k_p=p^{v_p(k)}$.
+
+\begin{thm}\label{wcost}
+The possible positive row counts $d$ of integral equivariant matrices on this input with constant row sum $m$ and constant column sum are precisely the positive elements of
+\[
+             \left\langle [B:J]\prod_{p\mid k} k_p^{\mu_p(J)}
+                                  : J\le B\right\rangle .
+\]
+\end{thm}
+\begin{proof}
+For a row with stabilizer $U\le H$ let $J$ be its image in $B$. For each $p\mid k$, some $U$-orbit of letters has size prime to $p$, as the row sum is prime to $p$. It projects to a $J$-orbit $O$ of blocks also of size prime to $p$. The $p$-part of $U\cap(C_k)^m$ is normal in $U$, hence acts trivially on that orbit of letters. Its projections on the coordinates in $O$ vanish. Thus the index of $U$ is a multiple of the corresponding generator, by counting in the translation kernel independently for all $p$.
+
+Conversely choose a minimizing orbit $O_p$ for each $p$. Take $U=N\rtimes J$ where $N$ is the translation subgroup whose $p$-coordinates vanish on $O_p$ for each $p$, with no other restrictions. Its index is the stated generator. On letters over $O_p$ there is an orbit of size prime to $p$, since the $p$-part of $N$ acts trivially there, and the action of $J$ on any one fixed choice of the internal letter gives an orbit of size $|O_p|$. More explicitly each $U$-orbit there has size $|O_p|$ times the size of the coordinate image of $N$ at a block in $O_p$. Thus the gcd of all $U$-orbit sizes divides $km$ and is prime to $k$, so divides $m$. Take a $U$-invariant row of sum $m$ by B\'ezout on those sizes. Transport to $H/U$ and use transitivity on $X$ for the column sums. Stack these constructions.
+\end{proof}
+
+For $B=C_m$ regular this is exactly $\langle k^r m/r:r\mid m\rangle$. When $m$ is a prime power, the smallest positive count prime to $m$ is $k^m$. Thus the uniform theorem is sharp on solvable groups even for composite $k$. For $k$ a prime power these cyclic block actions are the local actions in \S\ref{sharp}. For composite $k$, sharpness for this family of abstract groups does not imply arithmetic sharpness over number fields.
+
+\paragraph{Why signed entries matter.}
+For $k=2$ and $m=3$ take a five-cycle and one fixed letter. A nonnegative integral solution with eight rows is impossible. At least three output rows are fixed by the five-cycle, since output orbits have size one or five. In each fixed row the first five entries are equal and hence zero by the row sum three. This puts at least nine on the last column, which must sum to four. A signed solution takes seven copies of $(0,0,0,0,0,3)$ and one of $(4,4,4,4,4,-17)$.
+
+\paragraph{Checks.}
+The program \texttt{forcing.py} stores equal rows with multiplicity, acting by permuting the columns and preserving the copy number. The accompanying tests check the margins and invariance of the entire multiset. They verify $6211$ cases over all subgroups in degrees through six and all divisors of the degree, with $28$ primitive cases outside the construction. All $33\,567$ orbit partition and divisor cases through degree $24$ with simultaneous dihedral action pass. An input of two orbits of sizes $30,120$ with $(k,m)=(25,6)$ gives $244\,140\,625$ rows, only $235$ distinct. A further $20\,000$ tests check just the padding calculations for larger parameters. These tests concern finite actions and integer arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, Theorem 5.1.
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, Theorem 1.1, Corollary 1.2 and \S\S5--6.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0c255a4ced5e603407d08a9877cef1b4/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, Corollary 5.2.
+\bibitem{Index} \href{https://github.com/Jason1649/Math/blob/aaba3b3d5f01430120bb43cf38b2ff57e37833f9/research/tensor-galois/tensor-forms/connected-profiles.tex}{Which degrees are forced at a given index?}, Theorems 4.2, 6.2, 7.2, 8.2 and Corollary 8.3.
+\end{thebibliography}
+\end{document}

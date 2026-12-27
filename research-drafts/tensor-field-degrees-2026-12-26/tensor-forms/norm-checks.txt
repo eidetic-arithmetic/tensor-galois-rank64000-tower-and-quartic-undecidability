@@ -1,0 +1,17 @@
+Primitive-generator rank 16. Rigid eight-point set mod 41: [33, 35, 21, 3, 2, 20, 26, 24]
+Cross-ratio test: exactly one of 336 ordered triples survives.
+Direct quotient of alternating and symmetric readings recovered -wJ twice.
+Degree 4 norm equation and irreducibility verified.
+Full ranks modulo 1009 on restriction to Q: [68, 128, 96]
+17x17x17: 4913 entries agree, including all zero entries.
+32x32x33: 33792 entries agree.
+32x32x25: 25600 entries agree.
+24x24x26: 14976 entries agree.
+Original 32x32x32 from Tensor-Degrees: 32768 entries agree.
+Degree 6 norm equation and irreducibility verified.
+Full ranks modulo 1009 on restriction to Q: [102, 192, 144]
+17x17x17: 4913 entries agree, including all zero entries.
+32x32x33: 33792 entries agree.
+32x32x25: 25600 entries agree.
+24x24x26: 14976 entries agree.
+Original 32x32x32 from Tensor-Degrees: 32768 entries agree.

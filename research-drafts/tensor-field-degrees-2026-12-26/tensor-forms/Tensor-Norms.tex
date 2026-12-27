@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Norm tensors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Norm tensors}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\GO}{\operatorname{GO}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\trd}{\operatorname{trd}}
+\newcommand{\so}{\operatorname{SO}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\title{A norm equation in a single tensor\\[5pt]\large Connected stabilizers, a missing quadratic degree and two explicit field maps}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a quadratic \'etale extension $L/K$ of finite \'etale algebras over a field $k$ of characteristic zero, we put its norm equation into a tensor of format $(1+\dim_k L)^3$. Every isomorphism under three independent changes recovers an actual norm witness. The stabilizer is the norm-one torus and the two unavoidable scalars. A pair of rational $17$-cubes has exactly the even degrees at least four as field degrees of isomorphism. We give exact change-of-basis matrices over fields of degrees four and six. Three related constructions rigidify the original quaternion trace comparison, including a single extra slice that removes every permutation of its geometric factors.
+\end{abstract}
+
+\section{A tensor that remembers the norm}\label{first}
+Let $K$ be finite \'etale of degree $m\ge2$ over $k$, and $L/K$ quadratic \'etale, with involution $x\mapsto\bar x$. Assume $k$ has characteristic zero. Choose an invertible $j\in L$ with $\bar j=-j$ and $k[j]=L$. Such choices always exist. After geometric splitting, the anti-invariant coordinates are $(j_i,-j_i)$ in each factor. Avoid zero and equality of any two of the $2m$ displayed coordinates. These are nonempty open conditions on a vector space over an infinite field.
+
+For $a\in K^\times$ and $W=k\oplus L$ put
+\begin{align}
+ B_a(x,y)&=\Tr_{L/k}\big(a(1+j)x\bar y\big),\label{bilinear}\\
+ F_a((s,x),(t,y))&=\big(st+B_a(x,y),\ sy+tx\big).\label{spin}
+\end{align}
+Here $s,t$ are ground scalars. The product has a two-sided unit $(1,0)$, so its tensor in $W^*\otimes W^*\otimes W$ is concise. Associativity is not required.
+
+\begin{thm}[All comparisons]\label{norm}
+Over every field extension of $k$, the triples of invertible linear maps satisfying
+\[
+                        F_{a'}(Pu,Qv)=R F_a(u,v)
+\]
+are exactly
+\begin{equation}\label{all}
+       P=c H_b,\qquad Q=d H_b,\qquad R=cd H_b,\qquad
+       H_b(s,x)=(s,bx),\qquad b\bar b=a/a'
+\end{equation}
+with $c,d$ nonzero ground scalars over the extension. In particular
+\[
+ \Stab(F_a)=\Gm^2\times\Res_{K/k}(\Res^1_{L/K}\Gm).
+\]
+It is a connected torus. All forms of $F_1$ over every extension are classified by $K^\times/\Nm_{L/K} L^\times$ with scalars extended there, and every class is represented by \eqref{spin}.
+\end{thm}
+\begin{proof}
+Use the notation over the extension in question. In the slice space of bilinear forms on the two inputs, the functionals on the $L$ output alone yield
+\[
+                     C_\ell((s,x),(t,y))=s\ell(y)+t\ell(x).
+\]
+These are exactly the slices of rank at most two. In fact on $L\times L$ a slice with first coefficient nonzero restricts to a nonzero scalar times $B_a$. Its rank is at least $m$, since at most one coordinate of each geometric pair of $1+j$ is zero. In fact at most one of all $2m$ coordinates is zero by the primitive element condition, so the rank is at least $2m-1>2$. A nonzero $C_\ell$ has rank two. Its left and right kernels are the hyperplane $\ker\ell$ in $L$. Their spans recover the two copies of $L$ inside $W$.
+
+Thus both changes on the inputs preserve $L$. Divide them by their respective nonzero scalars on $W/L$, dividing the output by the product. Pulling back $C_\ell$ gives the same coefficient on $sy$ and $tx$ for each $\ell$ and zero coefficient on $st$. These identities give precisely
+\[
+                  (s,x)\mapsto(s,hx+s u),\qquad
+                  (t,y)\mapsto(t,hy-t u)
+\]
+for a common $h\in\GL(L)$ and $u\in L$. In the scalar slice the two mixed terms must have the same functional as well. This says $B_{a'}(u,v)=-B_{a'}(v,u)$ for every $v$. The symmetric part is the nondegenerate form $S_{a'}(x,y)=\Tr_{L/k}(a'x\bar y)$, so $u=0$. Comparing the coefficient of $st$ now gives $B_{a'}(hx,hy)=B_a(x,y)$.
+
+The alternating part of $B_a$ is $S_a(jx,y)$. Hence $h$ commutes with multiplication by $j$. The algebra $k[j]$ still equals $L$ after scalar extension, so $h$ is multiplication by some $b\in L^\times$. The symmetric pairing gives exactly $a'b\bar b=a$. The output map is then forced by surjectivity onto the output using the unit, and substitution gives the converse. These formulas determine the stabilizer as a group scheme by smoothness in characteristic zero.
+
+Finally apply the norm exact sequence and Hilbert 90. Every cocycle of the stabilizer gives a tensor on free vector spaces by matrix Hilbert 90. Under the isomorphism of pointed sets from the norm sequence the torsor of norm witnesses is the indicated coset, using the direction from $F_a$ to $F_1$. This proves the claim about all forms.
+\end{proof}
+
+\paragraph{A more general use.}
+The first half of the proof works for any bilinear form $B$ of rank greater than two with nondegenerate symmetric part. Formula \eqref{spin} then turns isometry of such bilinear forms into ordinary tensor equivalence, with precisely the two extra scalars. The ratio of the alternating and symmetric parts supplies an operator. The choice of a single generator for $L$ is what forces that operator to have the given commutant here.
+
+\section{Seventeen letters over the rationals}\label{seventeen}
+Use
+\[
+   z^4=-1,\quad w^2=w+1,\quad
+   K=\Q(z,w),\quad J^2=z,\quad L=K(J),\quad
+   j=wJ,\quad \pi=1+z+w z^2 .
+\]
+Thus $K=\Q(i,\sqrt2,\sqrt5)$ has degree eight, and adjoining the primitive sixteenth root $J$ doubles the degree. Indeed $\Q(\zeta_{16})$ has the same three quadratic subfields as $\Q(\zeta_8)$, and none is $\Q(\sqrt5)$. Moreover $j^8=-w^8$ generates $\Q(w)$ since the two conjugates of $w$ differ in absolute value. Hence $j$ generates $L$.
+
+\begin{thm}[A gap with a connected stabilizer]\label{gap}
+The integral arrays of \eqref{spin} for $a=\pi,1$ have format $17^3$. Their stabilizers are connected of dimension ten. The possible degrees of a single field giving equivalence are
+\[
+                               4,\ 6,\ 8,\ 10,\ 12,\ldots .
+\]
+In particular the index is two, and no quadratic field works.
+\end{thm}
+\begin{proof}
+Theorem \ref{norm} reduces the question to $b\bar b=\pi$ in $L$ after scalar extension. This is the splitting condition on every component of the quaternion algebra
+\[
+                    A=(z,\pi)_K,\qquad a^2=z,\quad b_0^2=\pi,\quad b_0a=-ab_0.
+\]
+For the norm criterion see \cite{CSA}, or let the algebra act on $L$ by multiplication by $J$ and the operator $x\mapsto b\bar x$. Conversely a split two-dimensional representation over $K$ is a free rank-one $L$-module, as can be checked after geometric splitting by the two idempotents. The image of $b_0$ is semilinear and so has that form.
+
+We recall the local calculation of \cite[\S5]{Degrees}. The norm of $\pi$ to $\Q$ is $41$. At the prime where $(z,w)$ reduces to $(27,35)$ modulo $41$, the first quaternion entry is a nonsquare unit and the second has valuation one. Thus the class has invariant $1/2$ there and zero at all other odd primes. There are no real places, and exactly one dyadic place, with completion
+\[
+                           B=\Q_2(i,\sqrt2,\sqrt5).
+\]
+The three square classes are independent and generate all $\Q_2$ square classes, so $B$ has degree eight and contains every quadratic field over $\Q_2$. Reciprocity gives invariant $1/2$ at this last place. The prime over $41$ has completion $\Q_{41}$. Splitting therefore requires all local degrees over $41$ even, so requires even global degree. In degree two all local factors above two embed in $B$ and the dyadic obstruction survives. The two fields in \S\ref{maps} give degrees four and six. Additivity for a connected stabilizer \cite[Theorem 5.1]{Orbits} yields exactly the list claimed. Integrality follows directly from the displayed integral bases below and the two trace operations.
+\end{proof}
+
+\section{Two exact maps}\label{maps}
+All maps below go from the $\pi$ form to the $1$ form. Write $\gamma=z-z^3=z+z^{-1}$. For the quartic field take a root $s$ of
+\[
+                           s^4-4s^2+2=0 .
+\]
+This polynomial is Eisenstein at two. Put
+\[
+ R=\tfrac12\big((1+\gamma)s^3-(2+3\gamma)s\big),\qquad
+                  b=\frac{\pi+1}{2}+\frac{(\pi-1)R}{2(1+z)}J .
+\]
+Direct reduction gives $R^2=2+\gamma=(1+z)^2/z$. Thus $b\bar b=\pi$. This formula works on both components over the common quadratic subfield.
+
+For the sextic field use instead
+\[
+             s^6-3s^4-9s^2+19=0,\qquad
+                 t=(s^2-1)/2,\qquad t^3-3t+1=0 .
+\]
+The cubic has no root modulo $41$ and the norm of $1+2t$ in its residue extension is $-19$, a nonsquare modulo $41$. The sextic is therefore irreducible already modulo $41$.
+
+\subsection{The sextic certificate}
+Use the ordered basis $J^h w^l z^i$ of $L$ with index $8h+4l+i$ for $0\le h,l\le1$ and $0\le i\le3$. The companion \texttt{norm-six.json} supplies a $6$ by $16$ integer matrix $C$ and the denominator
+\[
+                          D=346211297476740142079212868.
+\]
+The element is
+\begin{equation}\label{exact}
+             b=D^{-1}\sum_{q,h,l,i} C_{q,8h+4l+i}\,s^q J^h w^l z^i,
+                   \qquad 0\le q\le5.
+\end{equation}
+Here is a complete small verifier for the identity, in mathematical notation. Multiply the two numerator sums, multiplying the second coefficient by $(-1)^h$ using its own $h$. Reduce in order by
+\[
+ J^2=z,\qquad w^2=w+1,\qquad z^4=-1,\qquad s^6=3s^4+9s^2-19.
+\]
+The only nonzero positions of the result are $(0,0),(0,1),(0,6)$, each equal to $D^2$. Thus \eqref{exact} has norm $\pi$. The matrix of $H_b$ is the scalar identity together with multiplication by \eqref{exact}, and serves on all three sites. The calculation in \texttt{check\_norm\_cubes.py} checks the polynomial identity and then the full tensor equation. The abstract existence of the sextic splitting is also independent of the certificate. At two the cubic is unramified and $1+2t$ is outside the rational square classes in its completion. Indeed a residue-one unit square is one modulo four, whereas the residue of $t$ is neither zero nor one. At $41$ we have the irreducibility just verified.
+
+\subsection{How to find such coefficients}
+Here is a reproducible search method explaining the size of the certificate. Checking the final integers needs none of the class group computations used to find them. Write $F=K(t)$, $M=F(J)$, $u=1+2t$ and $\theta(J)=-J$ over $F$. Seek $r,v\in F$ and $g\in M^\times$ with
+\begin{equation}\label{short}
+     C_0=(r^2-zu v^2)/\pi=g\theta(g).
+\end{equation}
+Then $(r+sJv)/g$ works. The intermediate field for the norm calculation now has absolute degree $48$ on the upper side. At the prime over $\pi$ the residue of $zu$ has square root $31t^2+24t+11$ by reduction modulo $41$ and the cubic. Enumerate short sums of monomials for $r,v$ with that residue ratio. The choice used here is
+\begin{align*}
+ r&=(w-1)(z+z^4+(t^2-2)z^2),\\
+ v&=(2-t-t^2)z^7+w-1 .
+\end{align*}
+The absolute norm of $C_0$ from $F$ is $802379430001$. In $M$ its ideal factors as $\mathfrak a\theta(\mathfrak a)$ with the two factors prime. An odd class number $h$ gives a shortcut. Reduce an ideal $\mathfrak j$ in the class of $\mathfrak a^{(h+1)/2}$. Then
+\[
+             \mathfrak a\,\theta(\mathfrak j)/\mathfrak j
+\]
+is principal, since $\theta$ inverts the class of $\mathfrak a$. Its generator $q$ has relative norm $C_0$ up to a unit. Solve for the correcting unit modulo squares in $F$ using the norms of units of $M$, then correct the remaining square by a unit of $F$ itself.
+
+The search with PARI/GP \cite{Pari} returned $393939$ for $h$ and rank $12$ for the unit norm matrix modulo two with torsion included. Only a successful exact output is used. In particular a conjectural class number bound cannot affect the norm identity. We include the search script and the short independent certificate separately.
+
+\section{An extra slice that fixes every embedding}\label{components}
+The same witnesses also give actual matrices on the earlier quaternion trace tensors. We describe a way to keep their matrix multiplication structure while removing the geometric label permutations.
+
+Let $K/k$ be finite \'etale of degree $m\ge3$, choose $\alpha$ generating $K$, and let $C$ be a central simple algebra of degree $d\ge2$ over $K$, componentwise. Write $\trd$ for reduced trace, $C^0=\ker\trd$, and $T=\Tr_{K/k}$. Take $U=C$ or $C^0$. Define a trilinear form on $C,C,U\oplus k$ by
+\begin{equation}\label{rigid}
+   (x,y;u,s)\longmapsto T(\trd(xyu))+
+     s\big(T(\trd x)T(\trd y)+T(\alpha\trd(x)\trd(y))\big).
+\end{equation}
+
+\begin{thm}[Removing the permutation group]\label{remove}
+Over every extension two such tensors for $C,C'$ with the same $K,\alpha,d,U$ convention are equivalent exactly when $C,C'$ are isomorphic over $K$ after extension. Their stabilizer is
+\[
+                         \Gm^2\times\Res_{K/k}\PGL_1(C).
+\]
+In particular both versions are concise with connected geometric stabilizer.
+\end{thm}
+\begin{proof}
+Work first over the algebraic closure. The algebra consists of $m$ matrix blocks. Identify the output dual by the nondegenerate trace pairing. The multiplication slices $B_u(x,y)=T(\trd(xyu))$ then have matrix operators $x\mapsto ux$. The extra slice has operator
+\[
+                 D(x)_i=\left(\sum_j\Tr x_j+\alpha_i\Tr x_i\right) I_d,
+\]
+where $\alpha_i$ are the distinct geometric values. These maps are independent of the old space in the sense that $D$ has nonzero off-diagonal blocks.
+
+The span of slices of rank at most $d$ recovers the old slice space if $D$ has rank greater than $d$. In general use the span of the \emph{nonlinear irreducible components} of that rank locus. Indeed $B_u$ has rank $d\sum_i\rk u_i$. The rank-one matrices on each single block span that block, and their traceless subset spans the traceless part. The latter assertion follows from the off-diagonal units and the rank-one products $(e_i+e_j)(e_i^*-e_j^*)$. Both cones are irreducible and nonlinear. For the traceless cone use the incidence equation $\varphi(x)=0$ on pairs $(x,\varphi)$, an irreducible bilinear polynomial in dimension at least two.
+
+No combination $B_u+cD$ with $u\ne0$, $c\ne0$ has rank at most $d$. On traceless inputs each nonzero block of left multiplication contributes at least $d$ to the rank. For a singular block this follows because the kernel contains a matrix of trace one, and for an invertible block the rank there is $d^2-1>d$. With at least two active blocks this suffices. With only one, taking an input of nonzero trace in that block also reaches a different output block. Thus the only possible extra component of the low-rank locus is a single line. This proves recovery in both cases.
+
+In the traceless case recover the full multiplication space as well. Choose a nonsingular slice $B_v$ there. The algebra generated by the operators $B_v^{-1}B_u$ is the full left multiplication algebra. Indeed $v^{-1}C^0$ contains $1$, its powers are taken blockwise, and it is a sum of separate hyperplanes $\Tr(v_i X)=0$. In each block one can diagonalize $v_i$ if it is semisimple, in which case all off-diagonal units occur and generate. For general invertible $v_i$, the following argument avoids diagonalization. The unital algebra generated by this hyperplane is either the hyperplane itself or the whole block. Closure under multiplication would give $\Tr(v_iXY)=0$ for all $X,Y$ in the hyperplane, so $v_i X$ would always be proportional to $v_i$ by nondegenerate trace duality. This contradicts its dimension. The same argument holds in each factor since the separate hyperplanes contain the block units. Multiplying the recovered algebra by $B_v$ gives the full space. Recovery descends by equality after scalar extension.
+
+The first two changes must therefore implement an isotopy of the full unital multiplication. They have the form $x\mapsto a\phi(x), y\mapsto\phi(y)b$ where $a,b$ are units and $\phi$ an algebra isomorphism by \cite[\S3]{Realization}. On the geometric blocks $\phi$ permutes the factors and uses inner changes. Compare the extra slice up to an overall nonzero scalar $c$ and an old multiplication slice. Between two different blocks $i,j$, the old slice is zero. The cross term of the new slice forces the two trace functionals against $a_i$ and $b_j$ to be proportional to the ordinary traces. Thus both multipliers are scalar in every block and their scalar values satisfy $a_i b_j=c$ for $i\ne j$ after transport. At least three blocks force constant values $a_i=a_0,b_i=b_0$. On each matching block the remaining difference is a scalar times the product of the two traces, of rank at most one. A nonzero old slice has rank at least $d$. So the difference vanishes, and all $\alpha_i$ are fixed by the permutation. It is the identity.
+
+The algebra isomorphism is now $K$-linear and the two scalars descend. Conversely any such choices give the first two maps and a unique dual change in the last slot by substitution. The maps in the first two variables are detected by the full pairing with an invertible $v$ even in the traceless case. The third-variable slice map is injective. This proves the theorem, using Skolem--Noether for the inner automorphism group.
+\end{proof}
+
+\section{Restricting both inputs}\label{pure}
+For quaternion algebras there is a related construction on $V=C^0$ alone. Use $q(x,y)=\trd(xy)$ and $\omega(x,y,z)=\trd(xyz)$ on $V$. The first is symmetric and nondegenerate, the second a nonzero alternating volume form, as follows after splitting. Suppose the $m$ points of the projective line with coordinates $[1:\alpha_i]$ have trivial setwise stabilizer in $\PGL_2$ over the algebraic closure. Define the form on $V,V,V\oplus k^2$
+\begin{equation}\label{pureform}
+             (x,y;u,s,t)\longmapsto T\big(\omega(x,y,u)+(s+t\alpha)q(x,y)\big).
+\end{equation}
+
+\begin{prop}\label{puretheorem}
+The form \eqref{pureform} detects exactly isomorphism over the fixed center, over every field extension. Its stabilizer is $\Gm\times\Res_{K/k}\GO(q)$ and is connected.
+\end{prop}
+\begin{proof}
+After geometric splitting the rank-two slices are the separate nonzero blockwise alternating forms. Indeed a slice with $(s,t)\ne0$ has symmetric part of rank three on at least $m-1$ blocks. Each such block has rank at least two since a matrix and its transpose together have at most twice its rank. The maximal linear spaces of slices of rank at most two thus give the individual alternating spaces. Their common left and right kernels recover the corresponding complementary blocks. The first two changes therefore permute the three-dimensional blocks in the same way. In a matched block with maps $f,g$, every alternating form pulled back by $(f,g)$ must be alternating. Applying it twice to a single vector shows $gx$ proportional to $fx$ for every $x$, so $g$ is a scalar times $f$ there.
+
+Consequently the symmetric pencil maps to the symmetric pencil. Its degeneracy points are the lines $s+t\alpha_i=0$, a projectively equivalent configuration. The induced pencil map must be scalar $c$. The singular kernels at its separate points now force the block permutation to be trivial. Thus $f$ descends as a $K$-linear map, $g=\lambda f$ for $\lambda\in K^\times$, and
+\[
+                        q'(fx,fy)=(c/\lambda)q(x,y).
+\]
+Any such similarity suffices, since it also identifies the spaces of alternating slices and fixes the symmetric pencil up to $c$ with the indicated $g$.
+
+Finally a similarity with factor $h$ gives an algebra isomorphism. If $f$ multiplies the volume by $r$ then $r^2=h^3$ since $\omega^2=-\det(q)/2$ on any triple, checked on the standard traceless matrix basis after splitting. Replace $f$ by $(h/r)f$ to preserve both. This recovers multiplication on $V$ since the scalar part of $xy$ is $q(x,y)/2$ and its traceless part pairs with $z$ by $\omega(x,y,z)$. The group formula follows since $c$ and $f$ determine everything. In dimension three $\GO(q)$ is the product of scalars and $\so(q)$ by the same rescaling, hence connected.
+\end{proof}
+
+\paragraph{Array conventions and checks.}
+For \S\ref{seventeen} take $\alpha=z+zw+z^2$. Reduction at $41$ gives the eight distinct values
+\[
+                          33,35,21,3,2,20,26,24 .
+\]
+A projective symmetry in characteristic zero would preserve all cross ratios, and so would give one on this reduction since the differences are units. Of the $336$ possible ordered images of the first triple, only the original one preserves the set of five other cross ratios. This finite test is in the checker. For each triple $(a,b,c)$ use $(a-c)(b-d)/((a-d)(b-c))$ for the five remaining $d$.
+
+Use the scalar basis $1,z,z^2,z^3,w,wz,wz^2,wz^3$ within each basis element. For $A$ take $1,a,b_0,ab_0$, and for the split algebra take matrix units in row order. For traceless parts take the last three quaternion elements and $E_{00}-E_{11},E_{01},E_{10}$ respectively. The map from $A$ to matrices is induced by
+\[
+           a\mapsto\begin{pmatrix}0&z\\1&0\end{pmatrix},\qquad
+           b_0\mapsto\begin{pmatrix}x&-zy\\y&-x\end{pmatrix}
+                         \quad\text{for } b=x+yJ .
+\]
+Use this map or its traceless restriction on each input, extending by the identity on any appended coordinates. All claims are checked on the original integer arrays by the indicated substitutions:
+\[
+\begin{array}{c|r|l}
+ \text{format}&\text{entries per field}&\text{map}\\ \hline
+ 17^3&4\,913&H_b\text{ on inputs and output}\\
+ 32\times32\times33&33\,792&\eqref{rigid}\text{, full}\\
+ 32\times32\times25&25\,600&\eqref{rigid}\text{, traceless slices}\\
+ 24\times24\times26&14\,976&\eqref{pureform}\\
+ 32^3&32\,768&\text{original trace in \cite{Degrees}}
+\end{array}
+\]
+The last four rows are trilinear forms, so the displayed maps act on all three inputs. The first is a bilinear product. The two extensions give $224\,098$ scalar-field entry checks including zeros. The denominator-cleared matrices on the underlying rational spaces have full rank modulo $1009$, proving invertibility over the indicated fields. The tensor identities themselves are tested by exact polynomial arithmetic in characteristic zero.
+
+\begin{thebibliography}{9}
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Degrees of tensor isomorphism}, \S5.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S5.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0c255a4ced5e603407d08a9877cef1b4/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, \S3.
+\bibitem{CSA} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017, Chapters 1--2.
+\bibitem{Pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/}{PARI/GP}, version 2.17.2, 2025.
+\end{thebibliography}
+\end{document}

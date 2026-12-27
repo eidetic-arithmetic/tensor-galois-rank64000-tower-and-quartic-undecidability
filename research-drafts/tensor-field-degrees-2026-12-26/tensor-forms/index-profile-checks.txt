@@ -1,0 +1,11 @@
+Smith congruences: 336 systems matched brute force over prime and composite moduli.
+Modular profiles: 57/72 pass the independent search; two individually passing places can conflict.
+A split target repairs the conflict and lifts at 2 with auxiliary degree 10; reversed relative GCDs are rejected.
+Auxiliary weights: 210 CRT compressions preserve total, ideal and the permitted valuations.
+Universal monoids: 4620 prime-power CRT memberships checked; degree 12 gives <12,64>.
+Independent local translations: 60 literal subgroups checked for the prime-to-p orbit test.
+Cofactor matrices: 15139 partitions checked, with exact row sums and prime-integral column corrections.
+Degree 110: partition 66+44 excludes 2^15; both transitive identities and 130 exceptional corrections pass.
+Quadratic obstruction: all 16 dyadic/41 patterns tested; the survivors fail scalar reciprocity.
+Quartic and sextic local calculations replay: both dyadic multiplicities, Frobenius at 41, norm -3.
+All index-profile regressions passed.

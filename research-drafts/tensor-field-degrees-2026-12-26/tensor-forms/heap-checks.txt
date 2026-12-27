@@ -1,0 +1,9 @@
+K4: 18 sites, 5184 assignments, no fixed assignment, and 12 fixed labels per edge triple.
+The three-letter edge words cone to 23 letters; 987 faces and 2754 restrictions agree.
+K4 alternating comparison: 5832 equivariant local checks; parent (12), child (132).
+Interchanging noncommuting factors changes the map; a full assignment replays through all 23 letters.
+K3: each edge requires opposite mod-2 parent parities; the three equations sum to 0=1.
+K3 translation torsors: R and S have 64 assignments and site dimension 8 at all 9 sites.
+Their fixed-assignment counts are 16 and 0; XOR gives 4096 equivariant product matches.
+The same translation gives 1695 equivariant checks on faces of sizes one through three.
+All finite heap and translation-torsor checks passed.
