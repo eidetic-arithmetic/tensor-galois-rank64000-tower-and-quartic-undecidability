@@ -1,5 +1,8 @@
 # Tensor Galois Theory: The Common-Multiplier Erasure Tower Through Rank 64,000, All-Rank Solvable & PSL₂(q) Exclusion, Bare Associative-Table Action Recovery Through 9 Letters, and Single-Ray Quartic DPRM Undecidability
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.** The 27 December 2026 UTC research-draft collections carry a credit-only publication edition; see each collection’s `ATTRIBUTION-EDITION.tsv` and archived original provenance.
+
+
 > **Correction notice (23 December 2026):** Theorem 1.5(i) requires positivity on a transverse complement of the ray within the Hessian kernel, not on the entire kernel. Theorem 1.5(ii)(c) quantifies over arbitrary pairs of small transverse errors, not just split components. Read the [erratum and exact checks](ERRATA.md) alongside the original dated manuscript.
 
 This release packages the self-contained paper *Tensor Galois Theory: The Common-Multiplier Erasure Tower Through Rank 64,000, All-Rank Solvable & $\mathrm{PSL}_2(q)$ Exclusion, Bare Associative-Table Action Recovery Through 9 Letters, and Single-Ray Quartic DPRM Undecidability* together with its standalone Lean 4.36.0 + Mathlib v4.36.0 formalization (`TensorGalois`, 60 audited declarations, zero `sorry`, zero `native_decide`, and zero custom axioms).
