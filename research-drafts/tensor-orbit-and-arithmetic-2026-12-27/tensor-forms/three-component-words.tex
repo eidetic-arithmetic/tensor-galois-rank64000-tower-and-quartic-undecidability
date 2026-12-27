@@ -1,0 +1,481 @@
+\section{Three components and five letters}\label{tcw:section}
+
+We return to the row presentation of \S\ref{rw:rows}.
+We allow any finite nonempty alphabet $A_i$ in place of
+$Y_i^*$ and any injection $g_l:A_{i(a,l)}\to Y_{a,l}$
+in \eqref{rw:occ}.  The row alphabets $R_a$ can also be
+arbitrary finite nonempty sets with surjections
+$f_l:R_a\to Y_{a,l}$, allowing distinct letters with
+identical projections.
+The number of rows, the arities and the alphabet sizes are
+unrestricted.
+
+\begin{thm}[Three components]\label{tcw:main}
+Suppose every two-position projection graph of every row
+has at most three components.  The ordinary and profinite
+odd word questions are equivalent and decidable.
+Every profinite solution can be matched by an ordinary
+solution in prescribed finite nilpotent readings of all
+the unknowns, including the row words.
+\end{thm}
+
+In this result distinct partitions at an unknown can share
+a binary coarsening.  To handle this, we impose exact
+equations on the parts above three colors before making
+the binary comparisons.  We first explain two ingredients
+of this construction.
+
+\subsection{Exact solutions above three colors}\label{tcw:top}
+
+Use the records of \S\ref{rw:rows}.  For each record with
+$|Z_{lm}|=3$ draw
+\[
+                  R_a\ \xrightarrow{f_l}\ Y_{a,l}\
+                            \xleftarrow{g_l}\ A_i
+\]
+with the three readings $h f_l,h,h g_l$ to those colors.
+Use one copy of an unknown for each distinct partition
+of its alphabet into three blocks obtained this way.
+At the variable end, when $h g_l$ has fewer than three
+values, use a fresh copy for this record, with the unused
+colors still in the target of its reading.  Use a fresh
+middle vertex per record.  At the same position omit
+duplicates with the same row partition, since $h$ is
+then determined up to names by surjectivity of $f_l$.
+The connected components of this diagram will be called
+three-color charts.  They have bijective transport of the
+three colors along each arrow, and need not have consistent
+global names for the colors.  The given profinite
+solution restricts to a compatible tuple on each such chart.
+
+\begin{lem}\label{tcw:exact}
+On one such chart write $X_s$ for its alphabets, $q_s$
+for its three-color readings and $N_s$ for their kernels
+on even words.  A compatible profinite odd tuple can be
+matched by an exactly compatible ordinary odd tuple in
+any finite readings of $E(X_s)$ with nilpotent image
+on $N_s$.
+\end{lem}
+\begin{proof}
+Take $L$ larger than all those nilpotency classes and
+all row arities.  Theorem~\ref{iw:main} gives ordinary
+odd tuples agreeing to depth $L$ on the arrows, matching
+the prescribed readings.  Set every middle word equal to
+its variable image.  It remains to adjust each row copy
+separately by an element of $\gamma_L N_s$.
+
+For two different positions $l,m$ on this row copy the
+three-color partition of $R_a$ factors through both
+projections.  Therefore it factors through their component
+partition.  The latter has at most three blocks, so the
+partitions coincide.  Consequently at $l$ every element
+of the kernel of $h$ on even words lifts to an even row
+word with trivial image at $m$, by \S\ref{cu:row}.  This
+lift lies in $N_s$.  In an $L$-fold commutator at $l$
+in that kernel, use a different entry for every other
+position at which the result must be trivial.  All remaining
+entries lift in $N_s$ by surjectivity alone.  This realizes
+the whole depth-$L$ correction at $l$ with support there
+and with row lift in $\gamma_L N_s$.  This argument also
+works for just one position.  All the changes preserve
+the prescribed readings.
+\end{proof}
+
+For consistent color names a color occurring in the support
+of the common profinite word therefore has an ordinary
+section.  Indeed the crossing argument of
+\S\ref{rw:lift} gives a compatible profinite odd tuple
+in that fiber.  Match the parities of the letter counts
+in this color by Lemma~\ref{tcw:exact} and keep just the
+letters of that color, passing to the free product of
+groups of order two as in \S\ref{rw:lift}.  The same
+argument works for a color fixed by return permutations
+by first merging the other two colors.  In particular,
+if any return permutation is nontrivial, the whole group
+of return permutations fixes a color $a$ and interchanges
+the other two, by Lemma~\ref{cw:fixed}.  In this case the
+projected word is $a$ and this color has an ordinary section.
+
+\subsection{Section choices on a binary comparison}\label{tcw:binary}
+
+For a binary reading write $K,K_m$ as in \S\ref{tag:cycle}.
+Call a finite reading of $E(X)$ admissible here if it has
+nilpotent image on $K_m$ for some $m\ge1$.  These readings
+include the absolute finite nilpotent readings, as well
+as the tests of exponent modulo any positive integer.
+They are closed under finite products by taking common
+multiples.  A finite nilpotent reading on $K_m$ is
+controlled by an admissible reading, by taking the normal
+core of its kernel as in Lemma~\ref{rf:links}.  Pullback
+by a letter map over the binary colors preserves
+admissibility.
+
+Consider a finite connected collection of pieces as in
+\S\ref{tag:binary}, with a single binary reading per piece
+and no extra witness.  Internal arrows are exact and
+preserve the colors, and links between vertices also
+preserve the colors.  The following observation allows
+arbitrary internal diagrams.
+
+\begin{lem}\label{tcw:nonzero}
+Suppose we have a sequence of ordinary odd tuples, exact
+within each piece, such that on every link the two images
+eventually agree in each admissible reading at its target.
+Suppose their binary exponents tend in $\widehat{\Z}$ to
+a common $n$ different from $0,1$.  For any $D$ and any
+finite list of absolute finite nilpotent readings, one can
+match a simultaneous limit point of those readings by
+ordinary odd tuples exact on the pieces, agreeing on the
+links modulo $\gamma_D K$.
+\end{lem}
+\begin{proof}
+Pass to a subsequence giving the desired limit point.
+Take $r\ge2$ with $n$ different from $0,1$ modulo $r$.
+Use the graph of \S\ref{fl:track} on the two colors, with
+heights modulo $r$.  At all sufficiently late terms the
+projected path of an odd word has the same edge parities,
+since they depend only on its exponent modulo $2r$.
+Indeed a full turn of $r$ two-edge steps repeated twice
+contributes zero modulo two.  There is an edge of each
+color of odd parity, since otherwise the endpoint on the
+right could be reached from the left origin with just
+one of the colors.  Fix one such edge of each color.
+
+Keep all letters traversing the selected edge, in either
+direction, passing to alternating words as in
+\S\ref{rw:lift}.  This gives exact ordinary sections
+$b_\nu,b'_\nu$ on every piece at sequence index $\nu$,
+in colors zero and one.  On links the respective sections
+eventually agree in each finite nilpotent reading of the
+even fiber groups.  To see this, words in $K_{2r}$ have
+even parity at the selected edge.  Retention on this
+subgroup is a homomorphism to the even fiber group, since
+the paths are loops at the starting vertex.  For two odd
+words of the given residue modulo $2r$, the retained
+difference is obtained by that homomorphism on their
+difference, by reversing the second path.  The composed
+finite nilpotent reading is controlled by an admissible
+one, proving the assertion.
+
+On a piece write $h_\nu$ for the original tuple, and
+$n_\nu$ for its integer exponent.  The even tuples
+\[
+             z_\nu=h_\nu
+                    \big((b'_\nu b_\nu^{-1})^{n_\nu} b_\nu\big)^{-1}
+\]
+are exact on the piece and belong to $K$.  On the links
+they eventually agree in every admissible reading.  Indeed
+the readings restricted to either even fiber group are
+nilpotent, and for the powers it is enough to know the
+integer exponent modulo the finite group exponent.  Pass
+to a further subsequence giving limits in all the finite
+readings just used.
+
+Choose $m\ge2$ divisible by the exponents of the absolute
+finite nilpotent groups requested in the lemma.  The
+nilpotent coset argument of Theorem~\ref{nw:test} gives
+ordinary sections $b,b'$ exact on the pieces, agreeing
+on the links modulo $\gamma_D$ of the even fiber groups
+and matching the limiting finite readings needed for
+the requested tests.  Independently it gives ordinary
+even tuples $z$ in $K$, exact on the pieces, agreeing
+on links modulo $\gamma_D K_m$ and matching the limiting
+requested tests of $z_\nu$.  In the latter application use
+the images of the exact exponent-zero tuples in products
+of $K_m/\gamma_D K_m$ and the finite groups.  The sequences
+supply the points of the required closures by the preceding
+agreements and the normal core observation.
+
+Use the even loop rule of \S\ref{tm:fold} on $z$ with
+origin $b$, omitting the final $b$.  It sends $K_m$ into
+$K$, preserves the finite tests and commutes with the exact
+arrows.  Changing $b$ by a word agreeing modulo $\gamma_D K$
+does not change the output modulo this normal subgroup.
+This gives the link agreements modulo $\gamma_D K$.  Multiply
+on the right by $(b'b^{-1})^u b$ for a common integer $u$
+matching $n$ modulo the requested group exponents.  This
+retains the agreements and gives the desired readings.
+\end{proof}
+
+\subsection{The construction for rows}\label{tcw:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{tcw:main}]
+Fix a profinite solution.  Let $t\ge1$ exceed the nilpotency
+classes of the finite readings to be retained.  Choose $d$
+at least $t$ and at least $2^{(r_a-1)t-1}$ at every row
+of arity $r_a\ge2$.  At each unknown collect the distinct
+partitions induced by all the records and their coarsenings,
+including the indiscrete partition.  Choose $e\ge2$ at
+least $b_s(d)$ of Theorem~\ref{cu:simultaneous} for the
+number $s$ of partitions at every unknown.  Use $d_3=e$
+and the corresponding $D$ of \S\ref{tag:assembly},
+at least $e$ and at least the bounds required for gluing
+at depth $e$ by Theorem~\ref{ow:simultaneous} with three
+partitions and Lemma~\ref{tag:correction}.
+
+\paragraph{Pieces and links.}
+Use a single-alphabet piece for each collected partition
+into two blocks at an unknown.  For a record with two
+components use its two arrows as links into a fresh
+single-alphabet piece $Y_{a,l}$ with the recorded binary
+reading.  If the reading at the variable is constant, use
+a fresh single-alphabet piece there with that constant
+reading.
+
+For each three-color chart of \S\ref{tcw:top}, make the
+following comparisons with the single-alphabet pieces at
+its unknowns.  For a binary coarsening inducing a constant
+reading at a variable use a fresh constant piece there as
+well.  There is no need for external comparisons at the
+middle vertices of the charts.
+
+\begin{enumerate}
+\item With trivial return permutations and all three colors
+available use three copies of the chart as pieces, one per
+binary coarsening, with identity links to the respective
+single-alphabet pieces.  Availability here means existence
+of an ordinary compatible odd section.
+\item With trivial return permutations and just $a,b$
+available use the same three copies and links.  Equip
+the $p_2$ piece with an extra witness, and add the pieces
+on $Z_i,X_i^+$ and the links of step 3 in \S\ref{tag:assembly},
+using the readings and alphabets of \S\ref{tag:alphabet}.
+\item With just $a$ available or with nontrivial return
+permutations use the construction of \S\ref{tl:assembly}.
+Use one exact piece on the modified $Y_i$ of
+\S\ref{tl:section}, with three projections to separate
+single-alphabet pieces on $X_i^*$, and links by inclusion
+from the respective binary pieces at the unknowns.
+\end{enumerate}
+
+We verify the scope of the previous constructions.  In
+case 2 the projected ordinary and profinite words on
+the chart are supported on $a,b$, by the crossing argument
+and Lemma~\ref{tcw:exact}.  Lemmas~\ref{tag:witness} and
+\ref{tag:correction} allow arbitrary arrows over the
+colors.  The fiber of $c$ may be empty at a vertex.
+Then there are no tagged letters there, and no prefix
+at that vertex can require a $c$-tag.  In case 3 the
+hypotheses on type words used in Proposition~\ref{tl:quotient}
+hold also with trivial return permutations.  In fact every
+nondummy type other than common $a$ carries a $b$-tag or
+a $c$-tag, so use the argument of \S\ref{tm:setup}.
+For nontrivial return permutations use \S\ref{tl:section}
+directly.  Empty fibers of $b$ or $c$ cause no change.
+In \S\ref{tl:sides} every call using both tags has a
+letter carrying both or obtains them from a nonzero
+prefix count of such letters.  A single tag suffices for
+the omitted singly tagged letter.  For a constant binary
+reading the bounded-width subgroup in the proof of
+Proposition~\ref{tl:quotient} is the whole free group.
+The lifts in \S\ref{tm:fold} likewise use tags on the
+letter being read or on actual prefix crossings.  All
+the arrows in these constructions are induced by the
+chart maps and preserve the indicated types up to the
+specified interchange.
+
+\paragraph{Sequences on the pieces.}
+Orient each connected collection as in \S\ref{tm:assembly}
+by the original profinite words.  The two linked readings
+of $Z_i$ in case 2 coincide on those projected words.
+In case 3 connect the three readings on the modified $Y_i$,
+all projecting to the same single letter $0$.  A return
+interchanging the two binary letters is impossible by
+signed counts modulo two.  A collection is zero when
+the common binary word is a single letter, named $0$.
+This includes every constant piece, every $p_2$ piece
+in case 2 and every piece of case 3.
+
+At the original single-alphabet pieces and on each
+three-color chart take ordinary approximants to the given
+profinite words.  On the chart they are exact by
+Lemma~\ref{tcw:exact}.  Require convergence in all
+admissible readings for each binary projection being
+used.  This is possible since every $K_m$ contains
+the kernel for the three colors, so finitely many such
+readings at a time satisfy the lemma.  For a projection
+in a zero collection require integer exponent zero.
+In case 1 we may approximate separately on the three
+pieces.  To arrange exponent zero there or on an original
+single-alphabet piece, adjust on the left by
+$(b'b^{-1})^{-n_\nu}$ with fixed sections of the two
+colors and current exponent $n_\nu$, as in
+\S\ref{tm:assembly}.  For any finite list the exponent
+can be taken divisible by all group exponents on that
+list.  With a constant reading no adjustment is needed.
+
+In case 2 use a common approximant $h$ for all three
+readings.  The $p_2$ exponent is zero automatically.
+The other two readings are either both in zero collections
+or neither is, since the common projection is supported
+on $a,b$.  If necessary adjust both at once with the
+two sections on $a,b$.  Take an ordinary witness by
+Lemma~\ref{tag:witness} and use it both on the $Z_i$
+piece and as the extra witness.  Use $h$ on the enlarged
+alphabets as well.  In case 3 the common approximant
+has three-color projection $a$ already.  Use it on the
+enlarged alphabets and its common-letter copy on the
+modified $Y_i$.
+
+Thus on every link the two images eventually agree in
+each admissible reading.  Indeed this follows by pullback
+on the original links, and the auxiliary comparisons
+between the coordinated approximants hold exactly.
+Pass to a subsequence giving limits in all absolute
+finite nilpotent readings, including both uses of every
+extra witness.  In case 3 include the finite readings
+of $\chi$ of Proposition~\ref{tl:quotient} for $d=e$,
+using $*$ as origin.  Their limits belong to the closure
+of $\chi(\iota H)$.
+
+\paragraph{Comparisons.}
+On a nonzero collection apply Lemma~\ref{tcw:nonzero}
+to match these limits in any prescribed absolute finite
+nilpotent readings, with exact equations on the pieces
+and links to depth $D$.  On zero collections make the
+same choices including arbitrary finite readings of $\chi$,
+as follows.  Take $m\ge2$ divisible by the exponents of
+the requested finite groups and of the finite groups on
+the modified $Y_i$ controlling the requested $\chi$ readings
+as in \S\ref{tl:assembly}.  Impose the link conditions
+first modulo $\gamma_D K_m$, using the images of the
+exact pieces of exponent zero in the class-$(D-1)$
+quotients of the target $K_m$ and in the finite reading
+groups.  For the modified $Y_i$ take all three outgoing
+images together.  Use only the finite readings of $\chi$
+itself here, which are nilpotent.  The sequences give the
+point of the closures for these nilpotent coset conditions,
+by admissibility and the normal core observation.
+After the ordinary choices given by Theorem~\ref{nw:test},
+apply the $D$ folding iterations of \S\ref{tm:fold} and
+the lifts there with the marks of \S\ref{tl:assembly}.
+They preserve the finite readings and give depth $D$
+on the links by Lemma~\ref{tm:contract}.  On a constant
+piece the fold is the identity.
+
+Now use the absolute class-$(D-1)$ comparisons of
+\S\ref{tm:assembly}.  In detail, take one additional
+ordinary representative per original unknown.  Require
+the original equations \eqref{rw:occ} on the representatives
+in these absolute quotients.  Impose on the representatives
+also the prescribed finite readings.  Require all copies at the unknowns to agree
+there with their representative, by inclusion for the
+enlarged alphabets.  Require the two copies of the
+witness in case 2 to agree there as well.  In case 3
+for the chosen word tuple $u$ on the modified $Y_i$
+impose $\chi(u*^{-1})\in\chi(\iota H)$.  Use the images
+of the allowed ordinary tuples on each collection,
+including this $\chi$ coordinate.  These are cosets
+in finitely generated nilpotent groups, since the exact
+requirements and the link agreements are equations under
+group maps after choosing origins.  The preceding comparisons
+put the original readings and the chosen limits in the
+simultaneous closures.  The nilpotent coset argument gives
+ordinary choices meeting all these conditions.
+
+\paragraph{Gluing.}
+In case 1 apply Theorem~\ref{ow:simultaneous} within
+the chart to the three exact tuples, which agree to
+absolute depth $D$.  In case 2 apply Lemma~\ref{tag:correction}
+to the quotient of the two witness tuples as in
+\S\ref{tag:assembly}.  In case 3 choose $v_0$ with
+$\chi(\iota v_0)=\chi(u*^{-1})$, use
+Proposition~\ref{tl:quotient} on $u*^{-1}(\iota v_0)^{-1}$
+and retract the dummy to the section of $a$ as in
+\S\ref{tl:assembly}.  In all cases this produces an
+exact ordinary tuple on the chart agreeing at every
+unknown with its single-alphabet pieces to depth $e$
+over the respective binary readings.  In particular it
+agrees to absolute depth $e$ with the representative.
+
+At each unknown use the resulting word per three-block
+partition, the single-alphabet words per two-block
+partition and the absolute representative.  Any two
+distinct partitions on this list have common coarsening
+of rank at most two.  Over that coarsening their words
+agree to depth $e$, using the same binary piece if it
+has rank two.  Theorem~\ref{cu:simultaneous} supplies
+one odd word matching all these words to depth $d$
+over their respective partitions.  At a variable end
+of a three-color chart with only two colors in the image,
+one binary coarsening keeps those colors distinct, hence
+has the very same kernel at this variable.  For a constant
+image use the absolute representative.  This verifies
+the same matching for every occurrence of a reading,
+including those for which a fresh copy was used.
+
+Consequently the discrepancy in \eqref{rw:occ} lies
+in $\gamma_d K_{lm}$ for every $m\ne l$.  For three
+components use the exact chart equations, for two use
+the links, and for one use the absolute comparison.
+At a row of arity at least two repeat each $K_{lm}$
+in \S\ref{cu:row} $t$ times in applying
+Theorem~\ref{cu:intersection}.  By the choice of $d$ the
+discrepancy lifts with support at $l$ to a product of
+commutators in the row group of weight at least $t$.
+Thus we may correct every row to equality without changing
+the finite readings.  For a unary row lift its absolute
+discrepancy by surjectivity.  This proves the approximation
+assertion.  Interleaving the searches for ordinary solutions
+and finite obstructions gives decidability.  No prior test
+of the available colors is needed.
+\end{proof}
+
+\subsection{Reducing the number of components}\label{tcw:five}
+
+\begin{cor}[Five letters]\label{tcw:small}
+For the systems of Theorem~\ref{fl:main} with the bound
+on alphabet sizes raised to five, ordinary and profinite
+solvability are equivalent and decidable.  A profinite
+solution can be matched in prescribed finite nilpotent
+readings.  In particular this gives a terminating
+zero-class cancellation test when every triple has at
+most five fixed readings, or when every row set of
+\S\ref{nw:presentation} has size at most five.
+\end{cor}
+\begin{proof}
+First reduce the equations $f(w_i)=g(w_j)$ until every
+image has size at most four.  If one image has size five,
+its map is injective.  Restrict its source alphabet to
+the inverse image of the other image.  This preserves
+both kinds of solutions by free factor intersection.
+If no letter was removed, both maps are bijections onto
+the same image.  Use the equation to identify two variables,
+or on a loop restrict to the fixed letters by
+Lemma~\ref{cw:fixed}.  Remove a tautological equation.
+Each step decreases the total size of the alphabets or
+the number of equations, and an empty alphabet gives
+failure.
+
+Use a row for each remaining unknown, with one position
+for each side of an equation at that unknown.  Its row
+alphabet is the alphabet of the unknown, and its maps
+are the indicated surjections to the images.  Use a
+variable per equation on the intersection of its two
+images, with injections at the two positions.  An empty
+intersection gives failure.  Unconstrained words may be
+chosen independently.
+
+Within a row, if two positions give the same partition,
+their image alphabets are canonically bijective.  Under
+this bijection the two injected variable words must agree.
+This identifies the variables by a partial bijection.
+Restrict both to the corresponding intersection and
+identify them, or for the same variable restrict to the
+fixed letters of the partial bijection.  Indeed in this
+last case the support is transported bijectively to
+itself, so it consists of cycles, on which
+Lemma~\ref{cw:fixed} applies.  Compose the occurrence
+injections with these restrictions and identifications.
+Now delete the redundant position.  Keep the row
+alphabet unchanged throughout.  Iterating removes all
+duplicates and preserves solutions in both directions.
+Each identification used in the reductions reconstructs
+the old words by letter maps, so prescribed finite
+nilpotent readings pull back as well.
+
+Two remaining positions can have four components only
+if both images have four letters and their partitions
+coincide.  Thus Theorem~\ref{tcw:main} applies.
+The tensor applications follow as in Theorem~\ref{fl:main}.
+\end{proof}

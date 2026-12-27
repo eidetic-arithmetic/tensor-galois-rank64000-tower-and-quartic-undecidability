@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={An integral basis for free group comparisons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small An integral basis for free group comparisons}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\et}{\mathrm{et}}
+\newcommand{\Aug}{\operatorname{Aug}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cut}{\operatorname{cut}}
+\title{An integral basis for free group comparisons\\[4pt]
+\large Finite signed marginals and the first layer of the word problem}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Simultaneous projections of signed measures on free groups
+seem to require an infinite search even for finitely supported
+data. We give an integral basis in which substitution of letters
+acts separately in each length, and every power of every
+identification ideal is graded. The coordinates are finite on
+each input. In fact a ball of radius $n$ for a natural generating
+set represents the whole augmentation quotient through degree
+$2n$, uniquely. This gives a sharp finite test for simultaneous
+linear equations, including restrictions on the support of each
+coefficient. We use it to describe the first relative lower
+central layer for compatible words on a diagram with missing
+sections. The truncation also lifts to a natural homomorphism
+on the free group with a generator at each address. It preserves
+short generators exactly, with an explicit depth bound for
+simultaneous relative lower central series.
+\end{abstract}
+
+\section{Finite coordinates on the integral group ring}\label{wm:basis}
+
+For a set $X$ put
+\[
+       A(X)=\Z[F(X)],\qquad V(X)=\Z[X],\qquad
+       T(X)=\bigoplus_{j\ge0} V(X)^{\otimes j},
+\]
+where $F(X)$ is the free group on $X$. Allow maps sending each
+letter to a letter or to the group identity. On $V$ a deleted
+letter goes to zero. Write $I_X$ for the augmentation ideal of
+$A(X)$, the kernel of summing coefficients. For a letter map $f$
+of this kind put
+\[
+       I_f=\ker A(f),\qquad K_f=\ker V(f).
+\]
+The maps need not be onto. A tensor word has length its number of
+letters. In the group use the symmetric generating set
+\[
+       x y^{-1}\quad (x,y\in X\sqcup\{1\}).
+\]
+Write $\B_n(X)$ for its ball of radius $n$ and $\Z[\B_n(X)]$
+for the free abelian group on that ball.
+
+\begin{thm}\label{wm:main}
+The following formula, sending the empty word to $1$, is a
+natural isomorphism of abelian groups $P:T(X)\to A(X)$:
+\begin{equation}\label{wm:formula}
+ P(x_1\otimes\cdots\otimes x_j)=
+      (x_1-1)(1-x_2^{-1})(x_3-1)(1-x_4^{-1})\cdots .
+\end{equation}
+It has the following simultaneous properties.
+\begin{enumerate}
+\item Lengths through $2n$ map onto $\Z[\B_n(X)]$, which maps
+isomorphically to $A(X)/I_X^{2n+1}$. Lengths at least $a$ map
+onto $I_X^a$.
+\item For every $f$, $I_f^a$ is the image of the subgroup
+spanned by pure tensors with at least $a$ slots in $K_f$.
+Consequently sums and intersections of any finite list of
+such powers are graded in these coordinates.
+\item For each $S\subseteq X$, $T(S)$ maps onto $A(S)$.
+The basis and its inverse use only letters present in the input.
+\end{enumerate}
+In the first assertion one cannot lower $2n$ even on one letter.
+\end{thm}
+
+\begin{proof}
+It suffices first to consider $r=|X|<\infty$. The usual Magnus
+substitution $x\mapsto 1+X_x$ identifies the augmentation
+quotient through any degree $d$ with the tensor algebra truncated
+through $d$. Indeed use the finite geometric series for the
+inverse and send $X_x$ back to $x-1$. In these coordinates
+\eqref{wm:formula} is the given tensor plus strictly higher
+degrees. Thus the $P$ images through degree $d$ map bijectively
+as an integral basis to this quotient.
+
+For $d=2n$ each such image is supported in $\B_n(X)$, by
+grouping the factors into adjacent pairs. Count the ball
+using the free product of groups of order two on
+$X\sqcup\{*\}$. The map $x\mapsto x*$ identifies $F(X)$
+with its even subgroup, with $xy^{-1}$ corresponding to $xy$
+using $*$ for $1$. Indeed consecutive pairs give the inverse
+map, since deleting two equal letters preserves the decoded
+word. The ball therefore consists of the reduced words of even
+length at most $2n$. Its cardinality is
+\[
+          1+\sum_{l=1}^n (r+1)r^{2l-1}
+             =\sum_{j=0}^{2n}r^j .
+\]
+This equals the rank of the quotient. The map from the
+integral ball to the quotient is onto by the preceding
+paragraph, hence an isomorphism. Taking the union over $n$
+proves the basis assertion. The same triangular calculation
+at degree $a-1$ now proves the augmentation assertion. Every
+calculation uses finitely many letters. This proves the result
+also for infinite $X$, including the support assertion.
+On one letter $x$, the nonzero element $x^{-n}(x-1)^{2n}$
+lies in the integral ball and in $I_X^{2n}$.
+
+For a letter map $f$, the linear maps sending $x$ to $x-1$
+and to $1-x^{-1}$ both carry $K_f$ into $I_f$. This gives
+one inclusion for $I_f^a$. For the other, in each tensor
+degree $j$ the kernel of $V(f)^{\otimes j}$ is the sum of
+the subgroups with one slot in $K_f$, by splitting off
+the kernel over $\Z$. The Magnus expansion of an element
+of $I_f$ has every homogeneous part in this kernel, since
+the expansion is natural. For a product of $a$ such elements
+the homogeneous parts have at least $a$ kernel slots in the
+stated sense. Take the lowest nonzero part, subtract its
+$P$ image and continue. Each subtraction stays in $I_f^a$
+by the first inclusion, and removes a whole $P$ coordinate
+by triangularity. There are only finitely many such coordinates.
+\end{proof}
+
+The signs in \eqref{wm:formula} matter. Using $x_j-1$ in every
+slot gives the usual section of each truncated quotient, but
+even a single inverse letter has no finite expansion in those
+products. Here an inverse letter satisfies
+\[
+                      x^{-1}=1-P(x)+P(x\otimes x).
+\]
+The map $P$ is additive. It need not preserve products.
+
+
+\begin{cor}\label{wm:ordered}
+For any list $f_1,\ldots,f_a$ the ordered product
+$I_{f_1}\cdots I_{f_a}$ is the image of the span of tensors
+having slots $j_1<\cdots<j_a$ in $K_{f_1},\ldots,K_{f_a}$
+respectively. The same change of basis treats every expression
+obtained by sums and intersections of these products.
+\end{cor}
+\begin{proof}
+In both inclusions of the last paragraph of the proof keep the
+order of the factors. Terms before, between and after the
+specified slots are absorbed by the two-sided ideals.
+\end{proof}
+
+\subsection{Multiplication in the basis}
+
+There is a short product rule. On tensor words set
+\[
+  d(x_1\cdots x_l)=
+        \sum_{j=1}^l(-1)^{j-1}x_1\cdots x_j x_j\cdots x_l .
+\]
+Here the letters denote tensor factors. This is the graded
+derivation sending $x$ to $x^2$, and $d^2=0$ since its square
+is a derivation vanishing on the letters.
+
+\begin{prop}\label{wm:product}
+For tensor words $u,v$ one has
+\[
+      P(u)P(v)=
+       \begin{cases}
+          P(uv)& |u|\text{ even},\\
+          P(uv+u\,d(v))& |u|\text{ odd}.
+       \end{cases}
+\]
+\end{prop}
+\begin{proof}
+For even length the factors already alternate. In the odd
+case, at the first mismatch write
+$x-1=(1-x^{-1})+(1-x^{-1})(x-1)$. Taking the second term
+restores alternation for all remaining letters. Taking the
+first term leaves a mismatch at the next letter, now resolved
+by $1-x^{-1}=(x-1)-(x-1)(1-x^{-1})$. Continue, with alternating
+sign on the term duplicating a letter, to get the formula.
+\end{proof}
+
+\subsection{Without a chosen origin}
+
+For a nonempty alphabet $Y$ use the even and odd alternating
+words $E(Y),O(Y)$ of \cite[\S1]{Cancellation}. Equivalently
+use even and odd words in the free product of involutions on
+$Y$. Put $A_0=\Z[E(Y)]$, $A_1=\Z[O(Y)]$ and $J=\Aug A_0$.
+The latter module $A_1$ is free of rank one over $A_0$ on the
+left. Give a letter length one in the free product and denote
+the subgroup spanned by words of length at most $l$ and
+parity $i$ by $D_l^i$.
+
+\begin{thm}\label{wm:odd}
+For $l=2n+i$, $i=0,1$, the natural map
+\[
+                   D_l^i\longrightarrow A_i/J^{l+1}A_i
+\]
+is an isomorphism. Its inverse followed by inclusion gives
+a canonical truncation, commuting with all letter maps.
+On a word $w=y_1\cdots y_{2a+i}$ the truncation is
+\begin{equation}\label{wm:cut}
+ (-1)^n[t^{2n+i}](1-t^2)^{n-a}
+             \prod_{j=1}^{2a+i}(1+(-1)^{j-1}t y_j)
+                \quad\text{in }\Z[*_{Y}C_2].
+\end{equation}
+For a negative exponent of $1-t^2$ use its power series at zero.
+\end{thm}
+\begin{proof}
+In the series ring on this free product substitute
+$y\mapsto 1+t y$ for positive occurrences and
+$y^{-1}\mapsto(1-t y)/(1-t^2)$ for negative ones in
+alternating words. Cancellation is respected and left action
+by even words becomes multiplication of series. Elements of
+$J$ give zero constant term. This proves that
+\eqref{wm:cut} annihilates $J^{l+1}A_i$. It takes values in
+$D_l^i$ since no more than $l$ letters can occur. When
+$a\le n$ the top term gives exactly $w$. For finite $Y$ of
+size $r+1$, the two free abelian groups have the same rank
+$\sum_{j=0}^l r^j$, by counting reduced words and using
+the Magnus expansion with an arbitrary origin. A split
+injection of free abelian groups of the same finite rank
+is an isomorphism. The result for arbitrary $Y$ follows
+by finite supports.
+\end{proof}
+
+In particular on $A(X)$ the degree $2n$ truncation of
+Theorem~\ref{wm:main} commutes even with maps induced by
+moving the origin of the enlarged alphabet. Formula
+\eqref{wm:cut} expresses it by subsequences of a word and
+integer coefficients. Since its kernel is an augmentation
+power, these truncations compose to the smaller truncation.
+
+\section{Solving signed marginal equations}\label{wm:tests}
+
+Consider a finite system with unknowns
+\[
+                  a_i\in \Z[F(X_i)]\otimes U_i
+\]
+for finite alphabets and finite-rank free abelian coefficient
+groups $U_i$. Prescribe a subgroup $U_{i,S}\le U_i$ by
+generators for each subset $S\subseteq X_i$, with
+$U_{i,S}\supseteq U_{i,T}$ for $S\subseteq T$. Require the
+coefficient at $g$ to belong to $U_{i,\supp(g)}$, using the
+letters occurring in its reduced word. In each equation
+require
+\begin{equation}\label{wm:equations}
+     \sum_i\sum_\lambda
+        (A(f_{\lambda i})\otimes b_{\lambda i})a_i
+                       \ \equiv\ c
+                \pmod{D\otimes U}
+\end{equation}
+in $A(X)\otimes U$, with a given finitely supported right
+side. The maps $f_{\lambda i}$ are substitutions of letters
+or deletions, $b_{\lambda i}:U_i\to U$ are integral linear
+maps, and $D$ is zero or a sum or intersection as in
+Corollary~\ref{wm:ordered}. All the target data can depend
+on the equation.
+
+\begin{thm}\label{wm:solve}
+Take $n$ such that every right side is supported in the
+corresponding ball $\B_n$. The system is solvable if and
+only if it is solvable on these balls at all the unknowns.
+It is decidable by integer linear algebra. Failure has a
+finite certificate using some coefficient modulus $m\ge2$
+and finite group quotients of the $F(X_i)$ and $F(X)$,
+simultaneously respecting all substitutions. The groups
+may be taken nilpotent of class at most $2n$.
+\end{thm}
+\begin{proof}
+In the $P$ basis the restriction on a coefficient of a
+tensor word is exactly the subgroup for its set of letters.
+Indeed both directions of the basis change use only
+subsets of that set. The equations and all congruence
+subgroups are graded. Drop degrees greater than $2n$.
+This proves the bound and yields finitely many integral
+linear systems, since tensor slots in kernel subgroups
+are given by integer generators. All changes of basis
+are effective by finite triangular inversion.
+
+For failure use Smith normal form to find a modulus
+detecting nonmembership in the sum of the images and the
+congruence subgroups in these finite systems. In each
+alphabet take the group generated by $1+X_x$ in the
+truncated noncommutative tensor algebra through degree
+$2n$ over $\Z/m$. This is finite and has class at most
+$2n$ since commutators add filtration depths. The maps
+descend. Any solution on these finite groups, using the
+images of the allowed coefficient modules and congruence
+subgroups, gives a solution in the truncated algebras by
+linear extension of their defining representations. This
+contradicts the modulus test. The images of the allowed
+modules are computable, by generating the subgroups from
+each subset of letters. For an ideal kernel use generators
+given by differences of identified letters and differences
+of deleted letters from one. For intersections one may
+instead take the preimage in the finite group ring of the
+specified truncated congruence subgroup under the
+representation, which still permits every true solution.
+\end{proof}
+
+
+\paragraph{Beyond linear functors.}
+In exact equations with no extra restrictions one may replace
+each group ring by any one functor of its underlying free abelian
+group, with substitution maps induced by that functor, and take
+linear combinations of those induced maps. This includes tensor
+powers, divided powers and homogeneous free Lie pieces. Given
+right sides on the balls, apply the functor to the retractions
+onto the balls. Naturality and the identity on the balls prove
+the same bound. Separate alphabets in different slots of a
+multivariable functor are allowed. For effective finite-rank
+functors with computable integer matrices the same algorithm
+therefore applies. This argument does not require the functor
+to preserve addition of maps.
+
+\paragraph{A sharp obstruction.}
+At a single variable with a single letter $x$, prescribe
+$x^{-n}(x-1)^{2n}$ under the identity substitution and zero
+under deletion. All elements supported in $\B_{n-1}$ vanish
+at the coefficient of $x^n$, so radius $n$ is necessary.
+An inconsistent pair of prescriptions $0$ and
+$x^{-n}(x-1)^{2n}$ under the identity is invisible through
+every smaller augmentation degree.
+
+\section{Which positions can carry an edge difference?}\label{wm:tags}
+
+Take a finite diagram of nonempty alphabets $X_i$ and letter
+maps. For the moment each alphabet has a reading
+$q_i:X_i\to Y$ onto the same set of colors, and arrows
+preserve colors. Write $X_{i,y}=q_i^{-1}(y)$,
+$L_i=\ker(F(X_i)\to F(Y))$ and
+\[
+       H=\{(w_i)\in\prod_i L_i:\ f(w_i)=w_j
+                                     \text{ for every arrow }f:i\to j\}.
+\]
+There is no assumption of sections in any of the colors.
+Follow a word in $L_i$ in the Cayley tree of $F(Y)$. For
+each directed edge $(g,y)$ from $g$ to $gy$, record the
+signed count of each $x\in X_{i,y}$ used there, giving a
+vector with sum zero. Put
+\[
+                  V_y=\bigoplus_i
+                       \ker\big(\Z[X_{i,y}]\to\Z\big).
+\]
+A tuple thus gives one vector in $V_y$ for each $(g,y)$.
+These are precisely the coordinates of $\bigoplus_i L_i^{\rm ab}$.
+Indeed the covering graph has a parallel edge for each
+letter of the indicated color. Choose one as tree edge over
+each base edge. The remaining edges freely generate its
+fundamental group after transport to the origin, and give
+these coordinates on abelianizing.
+
+For $B\subseteq Y$ with $y\in B$ form the diagram of alphabets
+\[
+                        T_{i,B}=\prod_{b\in B}X_{i,b}
+\]
+with coordinatewise maps. Define $\Lambda_{B,y}\le V_y$ to
+be the signed counts in coordinate $y$ of compatible tuples
+in $E(T_{i,B})$. These are subgroups of finite-rank free
+abelian groups and decrease when $B$ increases, by projection.
+The definition is in ordinary alternating words, even though
+$H$ uses full free groups.
+
+\begin{thm}\label{wm:columns}
+The image of $H$ on abelianizing the $L_i$ is precisely
+\begin{equation}\label{wm:columnsformula}
+               \bigoplus_{y\in Y}\bigoplus_{g\in F(Y)}
+                      \Lambda_{\supp(g)\cup\{y\},y}.
+\end{equation}
+Thus different positions in the tree can be prescribed
+independently. Within a color the permitted coefficient group
+depends only on which other colors occur on the way there,
+including in the presence of missing sections.
+\end{thm}
+
+\begin{proof}
+Fix $(g,y)$ and write $B=\supp(g)\cup\{y\}$. The path to
+the nearer endpoint uses every $b\in B\setminus\{y\}$.
+Choose one edge of this path labeled $b$. For each traversal
+of $(g,y)$ take the list of preceding traversals of this
+chosen edge, in order, retaining their actual letters and
+putting alternating signs starting with plus. This gives
+an odd word on $X_{i,b}$, since the point of traversal is
+on the far side of that edge. The sign convention does
+not depend on the orientation of the chosen edge.
+
+At the traversal itself use its actual letter of color $y$.
+Combine this letter and the odd lists into one odd word
+on $T_{i,B}$, naturally for all arrows. For two odd lists
+$u,v$, replace each positive letter $x$ of $u$ by the list
+of pairs $(x,z)$ with $z$ running through $v$ with its
+signs. Use the inverse list for a negative letter. This
+respects reductions, and projects to $u,v$ since the
+total exponent of each is one. Iterate in any fixed order.
+
+Multiply the resulting lists in traversal order with the
+signs of the crossings of $(g,y)$, inverting a whole list
+for a negative crossing. These signs alternate and the
+total is even. If the first sign is negative, reverse the
+choice of signs throughout, so the product belongs to
+$E(T_{i,B})$. Its signed counts project to the required
+ones up to that same global sign. To verify compatibility
+it suffices to check an immediate backtrack with equal
+actual letters. On an ancestor edge it adds an adjacent
+cancelling pair to all later lists. On $(g,y)$ it gives
+two identical lists with opposite signs. Other backtracks
+do nothing. Thus the construction commutes with every
+letter map on the diagram, even when a new cancellation
+appears. This proves necessity.
+
+Conversely take a compatible tuple of even words on
+$T_{i,B}$ with the specified counts. For a tuple letter
+$t$ let $g(t)$ denote substitution of $t_b$ for every
+color $b$ in $g$. Use the two homomorphisms from the full
+free group on the tuple letters given by
+\[
+                          t\mapsto g(t)t_y,\qquad
+                          t\mapsto g(t).
+\]
+Each carries the given even word into $L_i$ since all its
+positive letters have the same projected path, and the
+inverse ones return along that path. Divide the first
+result by the second. The signed records along $g$ cancel
+exactly on abelianizing. Only the final edge $(g,y)$
+remains, with precisely the required counts. This argument
+also covers a cancellation of the last step against $g$.
+The substitutions commute with the arrows. Multiplying
+the constructions for a finite list of coordinates proves
+sufficiency.
+\end{proof}
+
+
+\subsection{A return may permute colors}\label{wm:transport}
+
+Now let the $q_i$ have targets $Y_i$ with
+$q_j f=\alpha_f q_i$ for bijections $\alpha_f:Y_i\to Y_j$.
+Assume the diagram connected, treating components separately.
+Transport the directed edges $(g,y)$ by these bijections and
+their inverses. A transport orbit $\Omega$ has a finite set
+$\Omega_i$ of roles at each vertex. Put
+\[
+             B(e)=\supp(g)\cup\{y\}\quad(e=(g,y)),\qquad
+       U_i(\Omega)=\mathop{*}_{e\in\Omega_i}E(T_{i,B(e)}).
+\]
+The arrows act on these free products by transporting the roles,
+reindexing the tuples of letters and applying the letter maps.
+Let $\Lambda_\Omega$ be the image of the compatible ordinary
+tuples in the $U_i(\Omega)$ under signed counts, recorded
+separately at each $(i,e)$ in its $y$ coordinate. This is
+a lattice in a finite-rank free abelian group.
+
+\begin{thm}\label{wm:orbit}
+The full image on abelianizing the $L_i$ is
+$\bigoplus_\Omega\Lambda_\Omega$. Only finitely many different
+lattice problems occur, up to reindexing. They depend on the
+transport of a distinguished color $y$ with a finite set of
+additional colors \emph{marked individually}.
+\end{thm}
+\begin{proof}
+At a fixed vertex all edges of one orbit have the same
+distance from the root, taking the nearer endpoint, and
+are oriented the same way relative to the root. The successive
+crossings of these edges on a loop thus break into outward
+and return pairs on the very same edge. Indeed one cannot
+reach another edge of this depth farther out in that subtree.
+
+Use the preceding tag construction on these pairs, in their
+actual joint order. Each pair gives an element of the even
+factor for its role, using the common change of sign if
+necessary. Choose the ancestor edges and order of tags by
+transport. This is unambiguous since any permutation fixing
+$(g,y)$ fixes every color of $B(e)$, by uniqueness of reduced
+words. The proof with backtracks still applies. In particular
+a return followed by a cancelling outward step on this edge
+cancels the two adjacent lists in the same factor.
+This gives the required compatible tuple in the free products.
+Conversely use each of the two substitutions in the proof of
+Theorem~\ref{wm:columns} on its own factor and extend by the
+free product property. Each factor maps to loops at the root.
+Taking the difference of the two resulting tuples again has
+exactly the required counts.
+
+For finiteness, the orbit of $(g,y)$ is canonically identified
+by projection with the orbit of the list consisting of $y$
+and all the other colors in $B(e)$ in order of first appearance
+in $g$. The stabilizers agree since the list records all
+letters individually. The $U_i$ and their count maps depend
+only on this list. There are finitely many such lists.
+\end{proof}
+
+\subsection{Simultaneous coarsenings at the first layer}
+
+Let $\pi$ range over a finite list of vertexwise letter
+quotients of the colors, allowing different coarsenings at
+different vertices. At $i$ put
+$L_{i,\pi}=\ker(F(X_i)\to F(\pi Y_i))$. Prescribe for one
+tuple $w\in H$ its images in any finite list of the
+$L_{i,\pi}^{\rm ab}$. These are relative depth-two
+prescriptions, and can include the original $L_i^{\rm ab}$.
+
+\begin{cor}\label{wm:lift}
+If a prescription is realizable, it is realizable with
+the edge counts of $w$ supported only at addresses in
+the balls $\B_n(Y_i)$, where $n$ suffices for the prescribed
+addresses at all coarsenings. Given bases for the finitely
+many lattices of Theorem~\ref{wm:orbit} and ordinary witnesses
+for their generators, the problem is decidable with construction.
+\end{cor}
+\begin{proof}
+On counts, coarsening sends $(g,y,x)$ to
+$(\pi g,\pi y,x)$ and adds the vectors at equal addresses.
+The edge-count space at each vertex is therefore a sum of
+copies of $A(Y_i)$, with a coordinate for each original
+letter. We claim that truncating each copy by
+Theorem~\ref{wm:main} preserves the possible count tuples.
+
+To see this work on one orbit of roles. At one representative
+$(g,y)$ write the truncated address as a signed sum of
+addresses $h$ on subsets of $\supp(g)$. Transport this
+expression to the entire orbit. Each role map
+$(g,y)\mapsto(h,y)$ so obtained is well defined on the
+orbit, since the stabilizer fixes $\supp(g)$ pointwise.
+Use the homomorphism of free products that sends each factor
+to its indicated new factor by omitting the tags no longer
+required. This commutes with all arrows, and on signed counts
+it adds the vectors when roles merge. Since the image of the
+compatible tuples is a subgroup we may use the integer
+coefficients in the sum. This proves the claim.
+
+Truncation also commutes with every coarsening. It preserves
+all prescribed outputs since those are already on the balls.
+We are left with finitely many lattice membership conditions
+and linear equations. The substitutions proving
+Theorem~\ref{wm:orbit} realize any solution from the indicated
+witnesses.
+\end{proof}
+
+This reduces the infinite address issue to a finite number of
+questions about compatible words. Finite generation of the
+image lattices alone gives no general stopping rule for
+enumerating their generators.
+
+
+\paragraph{A missing tag can annihilate an entire set of positions.}
+Use two vertices and two arrows from the first to the
+second. Give both the same alphabet $\{u,v,b_0,b_1\}$.
+One arrow is the identity and one interchanges $b_0,b_1$.
+Give $u,v$ color $a$ and $b_0,b_1$ color $b$. In an exactly
+compatible tuple the common reduced word uses only $u,v$.
+On edges of color $a$ the full difference lattice
+$\Z(u-v)$ is possible at every address in $F(a)$, by
+conjugating $uv^{-1}$ by powers of $u$. All coefficients at
+addresses involving $b$ vanish. Equivalently the product
+alphabet for the two tags has no fixed letter, so its fixed
+even subgroup is trivial. The first-layer obstruction here
+appears before any deeper commutators are considered.
+
+\input{nonabelian-marginals}
+
+\begin{thebibliography}{9}
+\bibitem{Cancellation} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/a95af9896/research/tensor-galois/tensor-forms/Tensor-Cancellation.tex}{Cancellation by conditional labels},
+especially \S\S1, 13--15, 21--22, 34 and 38--39.
+\end{thebibliography}
+\end{document}

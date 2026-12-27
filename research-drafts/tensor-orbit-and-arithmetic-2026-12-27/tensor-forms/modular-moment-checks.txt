@@ -1,0 +1,9 @@
+F2: all 16 two-by-two matrices match direct enumeration; 4 pass
+F3: all 81 two-by-two matrices match direct enumeration; 30 pass
+F2: 3 matching components pass via simultaneous order-2 reductions without twins
+F3: 4 matching components pass via simultaneous order-3 reductions without twins
+a one-edge support passes despite its zero isolated-vertex sum before padding
+a rigid negative edge passes only after the Kronecker square
+an order-two fixed-set replacement in characteristic three changes the sum
+two individually valid directed labels fail when their occurrences are combined
+signed disconnected tied fiber: support-only passes; one signed edge sums to 0, two to 2

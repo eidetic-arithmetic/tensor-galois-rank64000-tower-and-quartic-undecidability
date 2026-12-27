@@ -1,0 +1,38 @@
+{
+  "exponents": [
+    0,
+    6,
+    7
+  ],
+  "left": 30,
+  "right": 0,
+  "threshold": 14,
+  "power": 14,
+  "applicable": true,
+  "eventual_value": 70,
+  "field": 0,
+  "polynomial": [
+    [
+      0,
+      1
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      70,
+      1
+    ]
+  ],
+  "remainder_functional": [
+    [
+      0,
+      1
+    ],
+    [
+      29,
+      -1
+    ]
+  ]
+}

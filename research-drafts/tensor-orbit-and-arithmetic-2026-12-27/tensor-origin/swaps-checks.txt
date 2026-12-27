@@ -1,0 +1,4 @@
+W over F_3: 576 swaps checked
+W over F_5: 12800 swaps checked
+Rectangular over F_3: 624 swaps checked
+Rectangular distinct planes over F_5: 14400 swaps checked

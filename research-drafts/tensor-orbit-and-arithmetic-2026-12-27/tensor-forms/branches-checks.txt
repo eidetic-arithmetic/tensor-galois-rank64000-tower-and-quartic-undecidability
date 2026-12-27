@@ -1,0 +1,5 @@
+root-3.json samples 10 ordered coefficient words 64 array terms 1640
+root-4.json samples 12 ordered coefficient words 2401 array terms 1968
+Side 349 changed index [3, 45, 264] slope from 1 to 1099511627777
+Carry cases 216 array terms 63864
+Ordered generator pairs for affine actions through modulus 20: 278712

@@ -1,0 +1,7 @@
+t=1. Lie dimension 5 mod 109, split determinants 58 and 91.
+t=2. Lie dimension 5 mod 109, split determinants 58 and 91.
+t=3. Lie dimension 5 mod 109, split determinants 58 and 91.
+t=-1. Lie dimension 5 mod 109, split determinants 58 and 91.
+Rational determinants -116823949967360000 -4542532026368000
+The two-sided unit is [0, 0, 8, 2280, -232, -1160]
+Integral descent and the affine pencil checked in all four cases.

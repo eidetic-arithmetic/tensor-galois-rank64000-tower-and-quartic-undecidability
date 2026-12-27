@@ -1,0 +1,195 @@
+\section{Degree tests from split parameters}\label{sd:split}
+
+The classes in Lemma~\ref{ff:all} and their restrictions of
+scalars give the exact arithmetic implications on a finite
+list of fields.  Can we produce their extension rules using
+only the quadratic coefficients of a split parameter torus?
+For this it is important to control the cup products over
+$k$ itself, including when one is testing relative degrees
+over an extension $F$.
+
+\begin{thm}\label{sd:main}
+For every finite extension $F/k$ of number fields and every
+$m>0$ there are a $k$-torus $S$ and an element $\gamma$ in
+$2C(S)$, with $C(S)$ as in \eqref{qf:cup}, satisfying
+\[
+             \operatorname{ord}(\gamma_E)
+                      =\frac{m}{\gcd(m,d(F,E))}
+                        \qquad\text{for every finite }E/k .
+\]
+The class is zero over every completion of $k$.
+Consequently the realizations in Theorems~\ref{ff:finite}
+and~\ref{ff:alltables} all admit split parameter tori.
+\end{thm}
+
+We first construct an element in $C(S)$ for $m=p^a>1$.
+Take $L/k$ finite Galois containing $F$ and $\mu_m$, and put
+$\Delta=\Gal(L/k)$.  We will use two primes split completely
+in $L$.  At just one place of $F$ above the first prime a
+scalar Brauer lift will have invariant $1/m$.  Everywhere
+else it will have invariant zero.  All these local scalars
+will be unique, so their failure of reciprocity will change
+under extension only by multiplication by the degree.
+
+\subsection{Two cyclic subgroups distinguished by decomposition groups}
+
+\begin{lem}\label{sd:marks}
+There is a finite Galois extension $B/k$ containing $L$ such
+that for $A=\Gal(B/L)$ and $G=\Gal(B/k)$ the following hold.
+\begin{enumerate}
+\item $A$ is abelian of exponent $m$.  It contains two cyclic
+subgroups $P_0,P_1$ of order $m$ whose $2|\Delta|$ translates
+under conjugation by $\Delta$ are all distinct.
+\item Every decomposition group of $B/k$ meets at most one of
+these translates nontrivially.  If it meets one nontrivially,
+it is contained in $A$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Take four elements $a_i\in L^\times$, each of which is a local
+$m$th power at the places over $p$ and positive at all real
+places.  Arrange that the sets of finite places of $k$ below
+their nonzero valuations are pairwise disjoint.  For each $i$
+at one prime of $k$ split completely in $L$ require valuation
+one at one place above it and zero at the others.  This is
+possible successively by approximation, choosing a fresh split
+prime away from $p$ and the preceding supports and requiring
+units above all preceding supports.
+
+Adjoin to $L$ the $m$th roots of all $\sigma a_i$,
+$\sigma\in\Delta$.  The displayed valuations give independence
+modulo $m$th powers.  By Kummer theory the result $B$ has
+group $A$ over $L$ a sum of four copies of
+$(\Z/m)[\Delta]$ as modules over $\Z/m$.  The action by
+conjugation permutes the basis by left translation and
+multiplies by the cyclotomic character, by the Kummer pairing.
+Write $e_{i,\sigma}$ for these basis vectors.  Use
+\[
+       P_0=\langle e_{1,1}+e_{2,1}\rangle,\qquad
+       P_1=\langle e_{3,1}+e_{4,1}\rangle .
+\]
+Their translates are the stated distinct cyclic subgroups.
+
+For a decomposition group $D$ the intersection $D\cap A$
+is trivial above $p$ and at infinity by the local choices.
+At any other place, after omitting at most one of the four
+summands, the projection of $D\cap A$ is cyclic.  Indeed
+the remaining Kummer entries are units and give unramified
+local extensions since the residue characteristic is prime
+to $m$.  After any such omission the order-$p$ subgroups
+of the $2|\Delta|$ translates still project injectively
+and are pairwise distinct, by their disjoint coordinate
+supports.  A cyclic $p$-group cannot contain two of them.
+This proves the first assertion about $D$.  If it meets
+a translate nontrivially, it normalizes that translate by
+uniqueness.  Its image in $\Delta$ is then trivial by the
+free action on each of the two orbits.
+\end{proof}
+
+\subsection{A cup with a prescribed scalar discrepancy}
+
+Put $H=\Gal(B/F)$ and set $\mathcal P=\{hP_0 h^{-1}:h\in H\}$.
+Choose one representative $U$ for each $H$-conjugacy class
+of decomposition groups of $B/F$, including the infinite
+places.  These groups too satisfy Lemma~\ref{sd:marks}(2)
+as subgroups of decomposition groups over $k$.  If $U$
+meets a member of $\mathcal P$ nontrivially, choose the
+representative meeting $P_0$ itself.  Call these representatives
+selected.  Take the $H$-set and associated \'etale algebra
+\[
+                      Y=\coprod_U H/U,\qquad
+                      R=\prod_U B^U .
+\]
+At every place of $F$ the algebra $R$ has a factor of local
+degree one since the decomposition group fixes a letter.
+This property persists after every base change.
+
+Let $\chi:G\to(\Z/m)^\times$ be the cyclotomic character.
+For $y=hU\in Y$ put
+\begin{equation}\label{sd:weights}
+ x_y=\begin{cases}
+       \chi(h)^{-1}& U\text{ selected},\\
+       0&\text{otherwise}.
+      \end{cases}
+\end{equation}
+This is well defined since the selected groups lie in $A$.
+Fix a primitive root $\zeta\in L$ of order $m$.  There is
+an $F$-homomorphism
+\[
+        b:\mu_m^{\otimes2}\longrightarrow \Res_{R/F}\Gm,
+        \qquad b(\zeta\otimes\zeta)_y=\zeta^{x_y}.
+\]
+Indeed $x_{hy}=\chi(h)^{-1}x_y$ is exactly equivariance,
+since the action on the source is by $\chi^2$.  Take
+\[
+        S=\Res_{F/k}\big((\Res_{R/F}\Gm)/\Gm\big),
+\]
+and compose $b$ with the quotient and adjunction to obtain a
+$k$-pairing $b_0:\mu_m^{\otimes2}\to S$.
+
+Use Chebotarev to choose two different unramified finite
+places $v_0,v_1$ of $k$ and places of $B$ above them with
+Frobenius a generator of $P_0,P_1$ respectively.  Both split
+completely in $L$.  Choose a class
+\[
+                         c\in H^2(k,\mu_m^{\otimes2})
+\]
+supported on these two places, with local invariants
+$1/m,-1/m$ using $\zeta\otimes\zeta\mapsto\zeta$ at the
+chosen embeddings.  To do this use over $L$ the Brauer class
+with just those invariants at the two chosen places of $L$,
+regard it as a class with the indicated coefficients by
+Kummer theory, and corestrict.  The local formula follows
+because both base primes split in $L$.  Then
+$\gamma=b_{0*}c\in C(S)$ by the degree-two norm residue
+theorem \cite{MS}.
+
+Over $F$ consider the lift $b_*(\res_{F/k}c)\in\Br(R)$.
+At the chosen place $w_0$ of $F$ above $v_0$ the local
+decomposition group is $P_0$.  For each orbit of $P_0$ on
+$Y$, the invariant on that field factor is
+\[
+                            |P_0 y|\, x_y/m .
+\]
+Indeed $\chi$ is trivial on $P_0$, so the entry on that
+orbit uses one power $x_y$, and restriction multiplies
+invariants by the orbit size.  On a free orbit the invariant
+is zero.  If $P_0$ has a nontrivial stabilizer at $y=hU$,
+then $U$ meets $h^{-1}P_0h$ nontrivially.  Consequently $U$
+was selected, and uniqueness in Lemma~\ref{sd:marks} gives
+$h^{-1}P_0h=P_0$.  Thus $h\in A$, so $x_y=1$.
+The displayed invariant is therefore always the restriction
+of the scalar invariant $1/m$.
+
+At the other places of $F$ above $v_0$ the decomposition
+groups are conjugates of $P_0$ outside $\mathcal P$.
+Indeed the places are indexed by $H\backslash G/P_0$ and
+the normalizer of $P_0$ in $G$ is $A\le H$.  Above $v_1$
+they are conjugates of $P_1$.  In both cases every orbit on
+a selected summand of $Y$ is free, again by uniqueness,
+and the exponents on the other summands are zero.  Thus all
+local invariants there vanish, regardless of the root used
+in the local identification.  At every remaining place
+the original class $c$ is locally zero.
+
+We have exhibited the asserted scalar lifts, unique by the
+local degree-one property.  In particular $\gamma$ is zero
+over every completion of $k$.  Over a finite extension
+$W/F$, the unique local scalars for the $j$th multiple of the
+lift are their respective restrictions times $j$, whose
+total invariant is $j[W:F]/m$.  By reciprocity a global
+scalar exists precisely when this total vanishes.  Applying
+this over the field factors of $E\otimes_k F$ proves the order
+formula in Theorem~\ref{sd:main} for the element in $C(S)$.
+
+For general $m$ take the product of the constructions for
+its prime-power factors.  For $m=1$ use zero.  To obtain
+an element in $2C(S)$ with the desired orders apply the
+construction to $2m$ and double the class.  Finally in the
+proof of Theorem~\ref{ff:kernel} use these classes directly
+for the cyclic coordinates over the designated fields.
+All coefficients so obtained lie in $2C(S)$ for the product
+torus.  Thus Theorem~\ref{qf:splitmain} applies to the connected
+case of Theorems~\ref{ff:finite} and~\ref{ff:alltables}.
+For torus stabilizers use Lemma~\ref{sf:split}.  This proves
+Theorem~\ref{sd:main}.

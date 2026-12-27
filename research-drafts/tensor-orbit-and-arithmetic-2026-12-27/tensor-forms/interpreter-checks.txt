@@ -1,0 +1,9 @@
+Tensor comparisons: 25 rational similitudes and three split-field similitudes preserve every slice
+Slice test: opposite translations preserve the rank-two slices but fail the scalar slice; the deleted boundary has rank one
+Recurrence: the simple reciprocal annihilator has degree 72; the 73-register machine matches 216 exact readings
+Rotations: prime norms 5,13,17, distinct multiplier phases, bounded entries, and the sixth-cut parity check all pass
+Sign cuts: 432 exact trigonometric comparisons, 34 finite cross witnesses, 10 additive witnesses, and polynomial reductions
+Dense-order charts: exact synthetic prefixes of lengths 6 and 8 validate rank transfer, all 512 triples, and the original-index labels
+Interval bound: all synthetic hits and the first 25 actual rotation samples satisfy the tail estimate
+Actual rotation chart: L=R=2, center index 42544 and tolerance index 1107 pass every exact acceptance test
+Split torus: 625 exact cuts avoid the deleted curve, and 64 distinct normalized monomials lie in (-1,1)

@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Sampling from a closed point}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Sampling from a closed point}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\aA}{\mathbb A}
+\newcommand{\imc}{\overline{\operatorname{im}}}
+\title{Sampling a geometric tensor limit over its ground field\\[4pt]\large A degree bound from a single closed point of a parameter curve}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every rational point of the geometric orbit closure of a tensor over an infinite perfect field can be interpolated from the rational orbit at linear cost in the power. We give an explicit bound using the increments in dimension as the different sites act. One polynomial family of ground-field matrices supplies all the samples, even when no polynomial degeneration exists over that field. It reaches the target at a closed point of degree $r$ and common vanishing order $e$ with $r(e+1)$ bounded by the degree of a Segre variety. The same method applies to multihomogeneous parametrizations. A separate single-power test detects orbit closure membership over any infinite field.
+\end{abstract}
+
+\section{Tensor orbit limits}
+Let $k$ be infinite and let $T,p$ be nonzero tensors over $k$ on vector spaces of dimensions $n_1,\ldots,n_m$. Put $G=\prod_i\GL_{n_i}$ and let $Y$ be the closure of the geometric orbit of $[T]$ in projective space. Consider
+\begin{equation}\label{sample}
+       p^{\otimes j}=\sum_{\nu=1}^{s} b_\nu (g_\nu T)^{\otimes j},
+         \qquad g_\nu\in G(k),\quad b_\nu\in k .
+\end{equation}
+Write $s_j$ for the least possible $s$, allowing infinity. All copies in a term use the same site changes. Taking tensor entries includes every homogeneous monomial of degree $j$, including in positive characteristic.
+
+Fix any ordering of the sites. Let $d_i$ be the increase in geometric \emph{projective} orbit dimension when the $i$-th general linear group is added to the preceding ones. Write
+\begin{equation}\label{cap}
+       d=\dim Y=\sum_i d_i,\qquad
+       \Delta=\binom{d}{d_1,\ldots,d_m},\qquad
+       a=\#\{i:d_i>0\}.
+\end{equation}
+One may minimize the bounds over the order. An estimate with no orbit dimensions uses $\Delta_0=\binom{\sum_i(n_i^2-1)}{n_1^2-1,\ldots,n_m^2-1}$ and $m$ in place of $\Delta,a$.
+
+\begin{thm}[One power, all powers]\label{main}
+Over every infinite field, $[p]\in Y$ if and only if $s_\Delta<\infty$. If $[p]\notin Y$ then $s_j=\infty$ for all $j\ge\Delta$. If $[p]\in Y$ and $k$ is perfect then
+\begin{equation}\label{bound}
+                         s_j\le a\Delta j+1\qquad(j\ge1).
+\end{equation}
+In this last case one polynomial family of matrices over $k$ suffices for every power. The matrices are invertible outside a finite set of parameters. For a cube of side $N$ one has in particular $s_j\le 3^{3N^2-2}j+1$.
+\end{thm}
+
+The linear estimate is uniform in the target. It covers distinct rational forms in one geometric orbit and points on the boundary. The arithmetic slope of \cite{Interpolation} for the full rational orbit is therefore always finite in this setting when $[p]\in Y$. A polynomial degeneration centered at a rational parameter can still be impossible, as shown by \cite{Branches}.
+
+\begin{thm}[A closed point and its order]\label{point}
+Suppose $k$ is infinite and perfect, $[p]\in Y$, $[p]\notin G(k)[T]$. Then there are a monic irreducible polynomial $P(t)\in k[t]$ of degree $r$, an integer $e\ge0$ and polynomial matrices $U_i(t)$ over $k$, generically invertible, with
+\begin{align}
+                         r(e+1)&\le\Delta,\label{budget}\\
+             \left(\bigotimes_i U_i(t)\right)T&=P(t)^e F(t),\label{witness}\\
+                      F(t)\bmod P&=\lambda p,\qquad
+                          \lambda\in(k[t]/P)^\times.\nonumber
+\end{align}
+At most $a$ matrices vary. Their degrees are at most $r(e+1)$ and
+\[
+                        \deg F\le a r(e+1)-re .
+\]
+When $p$ is concise the varying matrices may have degrees at most $r(e+1)-1$. Over a field generated by a root of $P$, the same data give a polynomial degeneration of leading order $e$.
+\end{thm}
+
+The point is allowed to be nonrational. Sampling does not require taking its coordinates in the ground field. For a direct expression in \eqref{sample} take $j\deg F+1$ distinct allowed scalars $t_\nu\in k$, form the scalar Lagrange basis $L_\nu(t)$, and use
+\begin{equation}\label{weights}
+                b_\nu=P(t_\nu)^{-ej}
+                     \,\ell\big(\lambda^{-j} L_\nu(t)\bmod P\big),
+\end{equation}
+where $\ell:k[t]/P\to k$ is any linear functional with $\ell(1)=1$. Indeed interpolate $F(t)^{\otimes j}$, reduce modulo $P$, multiply by $\lambda^{-j}$ and apply $\ell$ entrywise.
+
+\section{Reducing the parameter space}\label{reduce}
+\begin{lem}[One site at a time]\label{slice}
+For each $i$ there is a projective linear space of matrices $X_i\simeq\PP^{d_i}$ over $k$ meeting the invertible locus, such that the orbit map restricted to $\prod_i X_i$ is dominant onto $Y$.
+\end{lem}
+\begin{proof}
+Induct on the number of sites. Let $Z$ be the preceding orbit closure, and let $U$ be the projective space of the next matrices restricted to the invertible locus. Consider $(g,z)\mapsto gz$ from $U\times Z$ to the next closure. This is dominant. In the function field with variables $g,z$ we can recover $z$ from $g$ and $gz$. Thus the affine coordinates of $g$ on a fixed projective chart generate the extension over the function field of the next closure. Its transcendence degree is $\dim U-d_i$. Choose that many of the coordinates as a transcendence basis. The joint map recording the image point and these coordinates is dominant onto the product with affine space.
+
+The image contains a dense open subset of that product. Fix the chosen coordinates to constants in $k$ so the open still meets the slice. Such choices exist by infinitude, for instance by retaining a nonzero polynomial on an affine chart. This gives a linear space of dimension $d_i$ whose invertible part acting on $Z$ still gives a dense image. Use the induction hypothesis for $Z$. No differential rank or separability of the orbit map is required.
+\end{proof}
+
+After discarding constant factors the product has dimension $d$. The orbit map uses a linear system of Segre hyperplane sections. For each site the entries of its matrix are linear in its projective coordinates, so this is a linear projection of the Segre embedding. Its degree is bounded by $\Delta$, the Segre degree. More precisely this last degree bounds that of the image closure, by intersecting with general hyperplanes. We next work with general linear projections.
+
+\section{Cutting a graph over the ground field}\label{curve}
+Let $X\subset\PP^b$ be a geometrically integral projective variety of positive dimension $d$ and degree $\Delta$ over an infinite field $k$. Let
+\[
+                         f=(f_0,\ldots,f_w)
+\]
+be a list of linear forms defining a rational map to $\PP^w$. Use a nonempty open $U\subset X$ on which it is defined, with nonconstant image. Let $[p]\in\overline{f(U)}(k)$.
+
+\begin{prop}[Curve and place]\label{place}
+There exists an integral projective curve $C$ over $k$ in $X$, of degree at most $\Delta$, meeting $U$, and a closed point $\xi$ of its normalization mapping to $[p]$ under the extended map. For $r=[\kappa(\xi):k]$ and $e$ the minimum order of the $f_i$ in a local projective trivialization at $\xi$, we have
+\[
+                              r(e+1)\le\deg C .
+\]
+\end{prop}
+
+We use the graph and finite fiber cuts of \cite[\texttt{curve.tex}]{OpenAI}. There one seeks a branch with an effective separable parameter and a small system of equations. Here we keep a closed point over $k$, with its entire residue degree charged to a single hyperplane section. The use of a curve to bound approximation orders goes back to Lehmkuhl and Lickteig, as recalled in \cite{OpenAI}.
+
+\begin{proof}
+In $X\times\PP^w$ take the projective graph closure $G$. Its projection to the target contains $[p]$. Let $F$ be that fiber and let $s=\dim F\le d-1$. Write $B$ for the closed complement of the graph of the allowed open $U$. It has dimension at most $d-1$.
+
+First cut by $s$ general hyperplanes on $X$. On $F$ these are projective hyperplanes in a fixed copy of $X$. Thus the fiber becomes finite and nonempty. At each step avoid every surviving component of $G,B,F$ on which the chosen section could vanish identically. This is possible since the sections have no base points. A component mapping to a point can simply be missed. After these cuts the dimension of $G$ has dropped to at most $d-s$ and that of $B$ to at most $d-1-s$.
+
+Next use $d-1-s$ general hyperplanes in the target passing through $[p]$. Their common base locus on the already cut graph is finite. Again the dimension drops on every positive-dimensional component, now with the finite fiber retained. All choices can be made over $k$ by infinitude. The resulting set has dimension at most one and meets $B$ in dimension at most zero. At any point of the retained fiber, the $d-1$ equations on the original $d$-dimensional graph leave local dimension at least one. Choose a reduced irreducible curve component over $k$ through such a point. It is generically in the allowed graph and its target map is nonconstant since the fiber is finite.
+
+On the allowed open the graph projects isomorphically to $U$. Thus the image curve $C$ is a component of a linear section of $X$ meeting $U$, since a target hyperplane pulls back there to a linear form. Even if the intersection has components of larger dimension away from $U$, the sum of component degrees is at most $\Delta$ by successive linear sections. This bounds $\deg C$. The normalized curves agree since they are projective and birational. Choose a closed point $\xi$ over the chosen point on the graph.
+
+Take one more target hyperplane through $[p]$, not containing the image curve. Its pullback is a nonzero section on the normalization of the hyperplane bundle from $X$, of degree $\deg C$. At $\xi$ the section has order at least $e+1$. Indeed after dividing the list by a local uniformizer to order $e$, its reduction represents $[p]$. The point therefore contributes at least $r(e+1)$ to the zero divisor. This proves the bound with the extra one, also when $e=0$.
+\end{proof}
+
+\section{A single-variable interpolation formula}\label{jets}
+\begin{lem}[A truncated place]\label{jet}
+Let $A$ be the local ring of the normalization at $\xi$, and suppose $K=\kappa(\xi)$ is separable over $k$. For every $b\ge1$ there is a $k$-algebra isomorphism
+\begin{equation}\label{placeiso}
+                          k[t]/P(t)^b\simeq A/\mathfrak m_\xi^b
+\end{equation}
+where $P$ is the minimal polynomial of a primitive element of $K/k$.
+\end{lem}
+\begin{proof}
+Choose a lift $t_0$ of that element. After adding a suitable scalar multiple of a uniformizer, $P(t_0)$ has order exactly one, since $P'$ is a unit there. The evaluation map modulo $\mathfrak m_\xi^b$ is onto on the residue field and all successive graded pieces by powers of $P(t_0)$. The dimensions on both sides equal $b[K:k]$.
+\end{proof}
+
+\begin{thm}[Multihomogeneous version]\label{multi}
+Let $k$ be infinite and perfect, $X=\prod_{i=1}^a\PP^{h_i}$ with $h_i\ge1$, $d=\sum h_i$. Let $f$ be a nonconstant projective parametrization given by forms of multidegree $(c_1,\ldots,c_a)$, $c_i\ge1$, and defined on a nonempty open $U\subset X$. Put
+\[
+              b=\sum c_i,\qquad
+              \Delta=\binom{d}{h_1,\ldots,h_a}\prod_i c_i^{h_i}.
+\]
+For any $[p]\in\overline{f(U)}(k)$ there exist polynomial parameter vectors $v_i(t)$ of degree at most $r(e+1)$, generically representing a point of $U$, such that
+\begin{equation}\label{jetsol}
+    f(v_1(t),\ldots,v_a(t))=P(t)^e F(t),\quad
+    F\bmod P=\lambda p,\quad
+    \deg F\le b r(e+1)-re,\quad r(e+1)\le\Delta
+\end{equation}
+with $P,\lambda$ as in Theorem \ref{point}.
+\end{thm}
+\begin{proof}
+In the Segre--Veronese embedding the sections are linear forms and the degree is the displayed $\Delta$, for example by the leading term of $\prod_i\binom{c_i j+h_i}{h_i}$. Apply Proposition \ref{place}. At the resulting place on the normalized curve take projective representatives of all parameter vectors, each with at least one unit coordinate. In those representatives the common order of the output is $e$. Apply Lemma \ref{jet} with truncation length $e+1$ to the parameter entries. Choose polynomial representatives of degree below $r(e+1)$. The outputs are divisible by $P^e$ and the leading list modulo $P$ after division is $\lambda p$ with $\lambda\ne0$, since $P$ maps to a uniformizer up to a unit.
+
+To ensure the parameters are generically in $U$, fix $t_*\in k$ away from the roots of $P$. Add to each parameter a constant vector times $P^{e+1}$ so the values at $t_*$ represent one chosen $k$-point of $U$. This does not change the truncated data. The degrees of the parameters and of the output now give \eqref{jetsol}.
+\end{proof}
+
+\begin{proof}[Theorem \ref{point} and the linear bound]
+Use Lemma \ref{slice} and Theorem \ref{multi}, with all $c_i=1$ on the varying sites. The constant sites can be restored as fixed invertible matrices. When $p$ is concise the adjustment at $t_*$ can be omitted. Every flattening of $F$ has full rank over $k(t)$ by the reduction at $P$, hence every matrix of the original polynomial representatives is already generically invertible. Over a field containing a root $\theta$ of $P$, translate the parameter to $\theta+t$. Separability gives order $e$, and the nonzero leading scalar is absorbed into one matrix.
+
+Formula \eqref{weights} gives the linear bound. If $[p]\in G(k)[T]$ a constant family suffices. When $d=0$ this is the only case in $Y$. Finally $d_i\le n_i^2-1$ and a multinomial coefficient is nondecreasing in each entry. For a cube, $\Delta\le 3^{3(N^2-1)}$.
+\end{proof}
+
+\section{The single-power test}\label{test}
+\begin{prop}[Testing one power]\label{testprop}
+Let $k$ be infinite, and $S$ a subset of rational points of projective space with geometrically integral geometric closure $Y$ of degree at most $\Delta$. Then a rational $[p]$ belongs to $Y$ exactly when $p^{\otimes\Delta}$ belongs to the $k$-linear span of the corresponding powers of representatives of $S$. If this holds then membership in the span holds for every positive power.
+\end{prop}
+\begin{proof}
+Spanning in degree $j$ is equivalent to the vanishing at $[p]$ of all degree-$j$ forms vanishing on $S$. This uses ordinary tensor powers, without multinomial factors. For a fixed degree, passage to the algebraic closure preserves matrix rank, since a basis of the span uses finitely many columns. A point outside $Y$ is separated by a form of degree at most $\deg Y$. Indeed over the algebraic closure project to a space of dimension $\dim Y+1$ from a general center missing the join of the point and $Y$. The image is a hypersurface of at most that degree missing the projected point. If $Y$ is already a hypersurface use its equation. Multiply by powers of a linear form nonzero at the point for any larger degree. This proves the assertion.
+\end{proof}
+
+The projective $k$-orbit is geometrically dense in $Y$, since the product of the general linear groups is open in affine space over an infinite field. Lemma \ref{slice} bounds $\deg Y\le\Delta$, which completes Theorem \ref{main}. For Theorem \ref{multi} the same assertion holds with $f(U(k))$ in place of the orbit and with the degree in that theorem.
+
+This is a finite linear-algebra criterion. For example one can evaluate the degree-$\Delta$ tensor powers of the polynomial parametrization on all affine parameter vectors from a finite grid large enough to interpolate the coordinate polynomials. It is harmless to include singular parameters since the vanishing identities extend polynomially. A grid of more than $c_i\Delta$ distinct scalars per coordinate in block $i$ suffices in Theorem \ref{multi}. The bound is a certificate of finiteness and can give extremely large matrices.
+
+\section{What remains over an imperfect field}\label{imperfect}
+The point in Proposition \ref{place} can have inseparable residue. There is still an interpolation bound that depends on the number of independent parameters needed for its truncated local ring.
+
+\begin{thm}[Several parameters]\label{several}
+In Theorem \ref{multi} drop perfectness. For the point of Proposition \ref{place} put $K=\kappa(\xi)$,
+\[
+       A=\OO_{\widetilde C,\xi},\qquad
+       B=A/\mathfrak m^{e+1},\qquad n=\dim_k B=r(e+1)\le\Delta .
+\]
+Let $h$ be the larger of one and $\dim_K(\Omega_{B/k}\otimes_B K)$. Then the minimum sample count using $f(U(k))$ satisfies
+\begin{equation}\label{poly}
+                 s_j\le \binom{bn j+h}{h}.
+\end{equation}
+In characteristic $p_0>0$ one has
+\[
+      h\le1+\dim_K\Omega_{K/k}\le1+\lfloor\log_{p_0} r\rfloor.
+\]
+In particular if the normalized curve is smooth over $k$ at $\xi$, the linear bound $s_j\le b\Delta j+1$ still holds.
+\end{thm}
+\begin{proof}
+We first show that $B$ is generated over $k$ by $h$ elements. Over $\overline k$, this finite algebra splits into local factors with residue $\overline k$. The dimensions of their cotangent spaces are at most $h$ by base change of differentials. Choose $h$ elements generating the maximal ideal at each factor modulo its square, then add constants to their components so that the first element separates the factors on the residue points. The idempotent projections are polynomials in the first element by the Chinese remainder theorem applied to powers of the distinct linear factors. Within each factor the chosen maximal-ideal generators generate the algebra by induction through the powers of the nilpotent ideal.
+
+For an algebra of dimension $n$ the span of monomials in generators of degree at most $n-1$ already suffices. If this degree filtration ever stops growing, it is stable under all generators. Thus generation is a nonempty open rank condition on $h$-tuples, giving generators over the infinite field $k$. The cotangent exact sequence for $B\to K$ gives the first inequality on $h$ since the maximal ideal is principal. For the second, a $p_0$-basis of $K$ relative to $k$ gives $[K:kK^{p_0}]=p_0^{\dim_K\Omega_{K/k}}$. At a smooth place $\Omega_{A/k}$ has rank one, and its base change surjects onto the differentials of $B$.
+
+Lift the chosen generators arbitrarily to $a_1,\ldots,a_h\in A$. Represent the local parameter coordinates modulo $\mathfrak m^{e+1}$ by polynomials in them of degree at most $n-1$. As before, to meet $U$ generically we may add constant vectors times a polynomial vanishing in $B$, now using a monic polynomial in the first generator of degree at most $n$ and an evaluation point off its zeros. Thus we obtain a polynomial family $W$ in $h$ scalar variables of degree at most $bn$ whose generic samples are allowed. Evaluation at the $a_i$ gives
+\[
+                   W(a)=\pi^e(\eta p+O(\pi)),\qquad\eta\in A^\times
+\]
+for a uniformizer $\pi$.
+
+For the power $j$, evaluate in $A/\mathfrak m^{ej+1}$, retaining the chosen lifts, and apply a $k$-linear functional taking $\pi^{ej}\eta^j$ to one. This recovers $p^{\otimes j}$ from the coefficient vectors of $W^{\otimes j}$. It is important here to evaluate in the longer quotient for each power. Taking the power in $B$ alone can give zero. Since $k$ is infinite, evaluations on the nonempty allowed open span the coefficient space. There are at most $\binom{bn j+h}{h}$ monomials.
+\end{proof}
+
+\paragraph{A sharp expense for a closed parameter.}
+The product $r(e+1)$ in \eqref{budget} can be exactly $\Delta$ for every possible witness of a multihomogeneous map. Over a field of characteristic zero take $(\PP^1)^d\to\PP^d$ sending $d$ binary linear forms to their product. Let the target have $d$ distinct roots with full symmetric Galois group. One can use the product with independent transcendental roots over the field of symmetric functions. The ordered tuple of factors requires the entire splitting field, of degree $d!=\Delta$. At any irreducible parameter in \eqref{jetsol} first remove all common powers of $P$ from each input vector. Its entries now give an ordered factorization over the residue field since the product of nonzero linear forms is nonzero. Thus $r\ge d!$. This concerns the degree budget of the witness, without a corresponding lower bound for arbitrary linear combinations of samples.
+
+\section{Rank-one sums}\label{rank}
+Let $\underline R(p)\le R$ denote membership over the algebraic closure in the closure of sums of $R$ decomposable tensors. In dimensions $n_1,\ldots,n_m$, take
+\[
+            h_i=Rn_i-1,\qquad H=\sum_i h_i,\qquad
+            B=\binom{H}{h_1,\ldots,h_m}.
+\]
+The parametrization
+\begin{equation}\label{sumrank}
+      ((v_{i,l})_{l=1}^R)_i\longmapsto
+                    \sum_{l=1}^R v_{1,l}\otimes\cdots\otimes v_{m,l}
+\end{equation}
+is multilinear in the $m$ blocks. Its ordinary projective domain is $\prod_i\PP^{h_i}$ with the zero-output locus omitted. Skip any constant factors. The constant image case is immediate.
+
+\begin{cor}[Repeated low-rank samples]\label{rankcor}
+For $k$ infinite and perfect, $\underline R(p)\le R$ implies that $p^{\otimes j}$ is a $k$-linear combination of at most $mBj+1$ tensors $u^{\otimes j}$ with $\rk_k(u)\le R$. Over any infinite field the implication can be reversed by testing just $j=B$, with any finite number of samples.
+\end{cor}
+\begin{proof}
+Apply Theorem \ref{multi} and Proposition \ref{testprop} to \eqref{sumrank}. The image of the $k$-points is precisely the nonzero rank-at-most-$R$ locus up to scalars. In particular $\rk_k(p^{\otimes j})\le (mBj+1)R^j$ in the perfect case by expanding the summands.
+\end{proof}
+
+These are bounds for one fixed format. They do not improve a matrix multiplication exponent. Their extra requirement is that each term before expansion use a single rank-at-most-$R$ tensor repeated on all copies. Over a finite field even one projective point outside a finite sampling set eventually fails this requirement. A product of linear forms, one per point of the set, separates the missing point in sufficiently high degree.
+
+\section{Examples and replay}\label{examples}
+\paragraph{The ordered roots of a cubic.}
+Consider $X^3-2$ over $\Q$. Let $\alpha$ be a cube root of two and $\omega$ a primitive cube root of unity. A primitive generator of the splitting field is $\theta=\alpha+\omega$: its six conjugates are distinct. Indeed equality between two would identify a nonzero difference of two cube roots with a difference of the two roots of unity. The former has complex absolute value $\sqrt3\sqrt[3]2$ and the latter $\sqrt3$ when both are nonzero. Reducing modulo the minimal polynomial of $\theta$ gives three polynomials of degree below six representing $\alpha,\alpha\omega,\alpha\omega^2$. Their linear factors as functions of the parameter give a rational sampling curve of split cubics through the target at this closed point.
+
+\begin{prop}[Simultaneous residue and order cost]\label{branch}
+For the source and target of \cite[Theorem 1.1]{Branches}, over any infinite perfect field of definition, the minimum of $r(e+1)$ in \eqref{witness} over all closed parameters is
+\begin{equation}\label{sharp}
+                              r_0(3q+1),
+\end{equation}
+where $r_0$ is the minimum degree of a root of $X^q-c$. This is true also for the exceptional even exponents.
+\end{prop}
+\begin{proof}
+Translate the parameter to a root of $P$ as in Theorem \ref{point}. The residue field must contain a root of $X^q-c$ and the order must be at least $3q$, by \cite[\S4]{Branches}. For the converse, when $r_0=1$ the line there suffices. Otherwise use the remainder construction of \cite[\S5]{Branches} at a minimum-degree factor $P$ of $X^q-c$. In its notation the two initial factors are $tP,P$. Every subsequent factor is the product of two earlier ones divided by a coefficient congruent to one modulo $P$. Thus the factors on the two lines of index $n$ have order $n$ at $P$, and the factor of the final common output has order $q$. The law change uses the inverse factors. The lifted $H_g$ has both factors and inverse factors and five ones, as in \cite{Limits}.
+
+Take $P^q H_g^{-1}$ on each input and $P^q H_g$ on the output. All entries are regular at $P$ and these changes give common order $3q$. Clear any remaining denominators by polynomials coprime to $P$. The residual scalar in \eqref{witness} absorbs their values, proving \eqref{sharp}.
+\end{proof}
+
+\paragraph{Verification.}
+The file \texttt{closed-3.json} gives both arrays, the three diagonal polynomial matrices (the two inputs coincide) and rational weights for the square at $P=t^3-2$. Polynomials are in ascending exponent order with rational coefficients stored as pairs of integers. The weights in this file are for the unnormalized polynomial transforms. The order is nine, the degree after division is ten, the expense $r(e+1)$ is thirty and the sample count is $21$. The last count illustrates \eqref{weights} and need not be minimal.
+
+The script \texttt{check\_descent.py} checks $1268$ array coefficients and $223$ monomial identities for $2\le q\le8$, as well as $624$ more moments with nonconstant leading scalars before reduction. For the ordered roots of the cubic it checks the degree-six polynomial
+\[
+                  t^6+3t^5+6t^4+3t^3+9t+9
+\]
+and all $64$ ordered coefficient products of the third power of the binary cubic. The formulas are in \texttt{closed\_parameter.py}, which uses \texttt{root\_branches.py} and SymPy over the rational numbers.
+
+\begin{thebibliography}{9}
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/curve.tex\#L117}{Circuit lower bounds for Hamiltonian cycle and the permanent}, 24 November 2026, \emph{Equations for the branch}. See also lines 47--72 for degree and separation bounds.
+\bibitem{Branches} \href{https://github.com/Jason1649/Math/blob/3b393113e984aaf39edceccf6221e56fb7f6e518/research/tensor-galois/tensor-forms/Tensor-Branches.tex\#L87}{Roots on the branches of a tensor orbit}, Theorem 1.1 and \S\S4--5.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L115}{Three-site limits of bilinear products}, Corollary 1.3 and \S\S2--4.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L308}{The cost of interpolating tensor powers}, Theorem 6.1.
+\end{thebibliography}
+\end{document}

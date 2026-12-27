@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Specializing tensor families on algebraic groups}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Specializing families}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\et}{\mathrm{et}}
+
+\title{Which comparisons can vary on an algebraic group?\\[5pt]
+\large Quadratic obstructions, finite periods and their converses}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a regular family of tensors over a connected algebraic
+group over a number field. Suppose every geometric fiber belongs
+to one orbit. On a word in finitely many rational points, the
+isomorphism class depends only on the exponent sums modulo a
+computable integer. The input points can fail to commute. One
+bound works for the whole group, even after all finite extensions.
+For connected stabilizers the obstruction has degree at most
+two, with separate labels at real components. Both descriptions
+have converses. We construct any periodic partition using trace
+tensors, and describe precisely which quadratic functions and
+real tests occur for connected groups. The results include
+comparisons between different arguments in a single varying
+field. With arbitrary stabilizers we realize disjunctions
+over embedded fields and give a finite test for the extra
+period condition across all extensions. When only the degree
+matters this condition becomes a gcd test. Losing a divisor
+from the parameter space can give the full arithmetic of the
+natural numbers.
+\end{abstract}
+
+\section{A period independent of the inputs}\label{fam:main}
+
+Let $k$ be a number field, $X$ a connected algebraic $k$-group
+and $H$ an affine algebraic $k$-group. Neither commutativity of
+$X$ nor connectedness of $H$ is assumed. We consider a right
+$H$-torsor $\mathcal T$ on $X$ in the \'etale topology. Write
+$t_K(x)$ for the isomorphism class of its fiber at $x\in X(K)$.
+
+For a regular family of tensors in one geometric orbit take
+a reference fiber at the identity, its independent-site
+stabilizer $H$, and the scheme of changes of basis from that
+fiber. This is a torsor. In local frames the map to the tensor
+space factors through the locally closed orbit, since $X$ is
+reduced and all geometric points map there. The orbit map from
+the group of site changes is smooth and surjective in
+characteristic zero. This argument allows vector bundles at
+the sites. It also works for finite systems of tensors with
+prescribed shared changes. Two fibers over a field are isomorphic
+exactly when their two right torsors are isomorphic, by composing
+changes of basis or descending the composition from a geometric
+point.
+
+\begin{thm}[Uniform period]\label{fam:period}
+There is an effective positive integer $M$ depending only
+on $H$ such that for every $X,\mathcal T$ as above and every
+finite extension $K/k$, the function $t_K$ factors through
+\[
+                   X(K)^{\rm ab}/M X(K)^{\rm ab}.
+\]
+Here abelianization is of the abstract group of rational points.
+In particular for any $x_0,p_1,\ldots,p_r\in X(K)$, the fiber
+at $x_0 w(p_1,\ldots,p_r)$ depends only on the exponent sums
+of the group word $w$ modulo $M$. For $K=k$ the resulting
+finite array of rational classes gives representatives
+simultaneously for comparison over \emph{every} extension.
+\end{thm}
+
+For a connected stabilizer we give a smaller description than
+a table on residues. In formulas on an abelian group we use
+additive notation. Put
+\[
+ x(n)=x_0p_1^{n_1}\cdots p_r^{n_r},\qquad n\in\Z^r .
+\]
+
+\begin{thm}[Quadratic variation]\label{fam:quad}
+Suppose $H$ is connected. For a finite collection of such
+torsors on $X$ and points $x_0,p_i\in X(k)$ there are a common
+$k$-torus $S$ and, for each torsor, a function
+\begin{equation}\label{fam:q}
+    q(n)=a+\sum_i b_i n_i+\sum_i d_i\binom{n_i}{2}
+                                      +\sum_{i<j}c_{ij}n_i n_j
+                         \quad\text{in } H^2(k,S).
+\end{equation}
+All coefficients are killed by a common computable $N$ and
+$(d_i)_v=0$ at every real place. The values at
+$0,e_i,2e_i,e_i+e_j$ determine this function.
+At each real place retain also the real isomorphism class,
+a function only of $n\bmod 2$.
+
+To compare any two fibers, even of different members and at
+different arguments, over a finite extension $E/k$, require
+equality of the two restricted $q$ values in $H^2(E,S)$
+and equality of their real classes at each real place of $k$
+with a real prolongation to $E$. These conditions suffice.
+\end{thm}
+
+For example, the comparison over $k$ of two fibers of a fixed
+family at arguments $n,n'$ is one periodic relation on the
+pair, with period $2N$ for connected $H$. Comparison with a
+fixed fiber is a special case. In \S\ref{fam:words} we allow
+also the comparison field and its degree to vary. In
+\S\ref{fam:inverse} we realize arbitrary periodic partitions.
+Theorem~\ref{qf:main} gives the inverse to
+Theorem~\ref{fam:quad}, including simultaneous comparison after
+field extension. Theorem~\ref{ff:kernel} determines exactly
+which restriction kernels occur on a list of fields.
+Theorem~\ref{sf:range} describes the comparisons on all fields
+using only scalar Brauer classes on finite towers and real labels.
+For arbitrary stabilizers Theorems~\ref{df:finite}
+and~\ref{df:periodic} allow disjunctions over embedded fields
+and identify the extra condition on the periods.
+
+\section{Connected stabilizers}\label{fam:connected}
+
+\subsection{One obstruction with a uniform exponent}
+
+First take $H$ connected, let $U_H$ denote its unipotent radical
+and set $R=H/U_H$. Use a central resolution
+\begin{equation}\label{fam:resolve}
+  1\longrightarrow S\longrightarrow B\longrightarrow R
+        \longrightarrow1,\qquad
+  1\longrightarrow J\longrightarrow B\longrightarrow P
+        \longrightarrow1
+\end{equation}
+with $S$ a central torus, $P$ quasi-trivial and $J$ semisimple
+simply connected \cite[Lemma~2.1]{Orbits}. The boundary of
+$\mathcal T/U_H$ gives
+\[
+                     \alpha\in H^2_{\et}(X,S).
+\]
+We use the central lifting obstruction, equivalently the class
+of the gerbe of lifts, with the convention that lifts $b_\sigma$
+of a field cocycle give
+$b_\sigma\,\sigma(b_\tau)b_{\sigma\tau}^{-1}$. It is functorial
+in the base and the central extension \cite[Ch.~IV]{Giraud}.
+
+If $F/k$ is a finite Galois extension splitting $P,S$ and
+$z=|Z(J)(\kk)|$, there is a homomorphism $B\to S$ restricting
+to $[N]$ on $S$, for
+\begin{equation}\label{fam:exp}
+                           N=z[F:k].
+\end{equation}
+Indeed the kernel of $S\to P$ is contained in $Z(J)$, so $[z]$
+factors through the image torus. Over $F$ that torus is a direct
+factor of $P$ by the saturated lattice criterion. Extend the
+map and sum its Galois conjugates. Composing with $B\to P$
+gives the assertion. Pushing the extension out by $[N]$ thus
+splits it, so $N\alpha=0$ on $X$ itself.
+
+\begin{lem}\label{fam:fibers}
+Over every number field extension two $H$-torsor classes agree
+exactly when their boundaries for \eqref{fam:resolve} agree
+and their real classes agree everywhere.
+\end{lem}
+\begin{proof}
+For comparison with the neutral class this is the two-test
+theorem \cite[Proposition~2.3]{Orbits}. The unipotent kernel
+has trivial first cohomology, also after twisting. For comparison
+with another class use the inner twist by the first. Conjugation
+by $R$ on $B$ is well defined by centrality. It keeps $S,P$
+fixed and twists $J$ to a simply connected semisimple group.
+For lifts $b_\sigma,c_\sigma$ of the two reductive cocycles,
+$c_\sigma b_\sigma^{-1}$ in the twist has boundary the quotient
+of the second boundary by the first, by substitution. This is
+the asserted test. At a real place the local isomorphism class
+is locally constant on real points of the base. Indeed the
+isomorphisms to a fixed fiber form a smooth scheme, whose real
+points map openly near a chosen isomorphism.
+\end{proof}
+
+
+\subsection{Why a third difference vanishes}
+
+\begin{lem}\label{fam:third}
+On a product $X_1\times X_2\times X_3$ of geometrically
+connected smooth varieties with $k$-points $o_i$, a torsion
+class in $H^2_{\et}(-,S)$ which vanishes when any one coordinate
+is set to $o_i$ is zero.
+\end{lem}
+\begin{proof}
+Let $p_i$ replace coordinate $i$ by $o_i$, and put
+$\Pi=\prod_i(1-p_i^*)$. This is a commuting product of
+idempotents. Lift the class killed by $N$ to degree two with
+coefficients $S[N]$ by the Kummer sequence. It suffices that
+$\Pi$ vanish on this latter group, since on the original
+class it is the identity.
+
+Over $\kk$ the same projector is zero in degrees $0,1,2$ with
+these finite coefficients. Indeed by comparison over $\C$
+one can use connected CW models with a single vertex at each
+base point. The part using positive cells from all three
+factors has no cells below dimension three. Equivalently
+take the tensor product of the three reduced cellular chain
+complexes and apply cochains with the indicated coefficients.
+This avoids a field-coefficient assumption. By functoriality
+of the Hochschild--Serre spectral sequence \cite{Etale}, $\Pi$
+therefore vanishes on all graded pieces of the finite filtration
+in total degree two. It is both nilpotent and idempotent, hence
+zero.
+\end{proof}
+
+For any connected algebraic group $X$ apply the lemma to the
+projected pullback of $\alpha$ under $(x,y,z)\mapsto x_0xyz$.
+Writing $f(x)=\alpha(x_0x)$ and evaluating at rational points
+gives
+\begin{equation}\label{fam:polar}
+ f(xyz)-f(xy)-f(xz)-f(yz)+f(x)+f(y)+f(z)-f(1)=0 .
+\end{equation}
+Thus $b(x,y)=f(xy)-f(x)-f(y)+f(1)$ is additive in each
+variable separately, even before we prove independence of
+order. Iterating in the indicated order gives \eqref{fam:q}
+for all integer exponents, with
+\[
+    a=f(1),\qquad b_i=f(p_i)-a,\qquad d_i=b(p_i,p_i),\qquad
+                              c_{ij}=b(p_i,p_j).
+\]
+The formula for negative exponents follows by reversing the
+same recurrence. All coefficients are killed by $N$.
+The formula is periodic modulo $2N$ since
+$\binom{n+2N}{2}-\binom n2=2Nn+N(2N-1)$.
+The central test alone has period $N$ when $N$ is odd.
+
+
+\subsection{Commutators and real components}\label{fam:commute}
+
+We give the structure argument also for nonaffine $X$. Write
+$U$ for the unipotent radical of the connected affine part
+$X_{\rm aff}$, normal in $X$. By the Rosenlicht decomposition
+\cite[Proposition~3.1]{Brion}, $X$ is the product of
+$X_{\rm aff}$ and a central connected group. Consequently
+$Y=X/U$ has a central isogeny
+\begin{equation}\label{fam:iso}
+                         J_0\times C\longrightarrow Y
+\end{equation}
+with $J_0$ simply connected semisimple and $C$ connected
+commutative. Indeed use the simply connected cover of the
+derived group of $X_{\rm aff}/U$, and for $C$ the product
+inside $Y$ of the connected center of this reductive group
+and the image of the central group. The intersection of $C$
+with the semisimple image is finite and central. Set
+\[
+                          W=X\times_Y J_0 .
+\]
+This is an extension of $J_0$ by $U$, equipped with a map
+$W\to X$.
+
+\begin{lem}\label{fam:order}
+For any number field extension $K/k$ the image of $W(K)$
+contains every commutator of $X(K)$. Every affine-group torsor
+on $W$ has all its $K$-fibers isomorphic, allowing disconnected
+structure group. At any real place the component group of
+$X(\R)$ has exponent dividing two.
+\end{lem}
+\begin{proof}
+Lift the images of two points in $Y(K)$ geometrically to
+\eqref{fam:iso}. Galois changes the lifts by central elements.
+Their commutator is therefore rational and belongs to $J_0(K)$.
+Pair it with the original commutator in $X(K)$.
+
+The complex Lie group $W(\C)$ is simply connected with
+$\pi_2=0$. Its unipotent fibers over $J_0(\C)$ are contractible.
+For the semisimple group one can use the bundle over its flag
+variety. The base has even Schubert cells and is simply
+connected. The simple Schubert spheres give a basis of its
+second homotopy by Hurewicz, and the boundary to the fundamental
+group of a Borel sends these spheres to the simple coroots,
+as seen on the rank-one root groups. These form a basis of
+the cocharacters by simple connectedness. The Borel retracts
+up to homotopy to a torus. The homotopy sequence gives both
+assertions \cite{Groups,Flags}. Thus the geometric \'etale
+fundamental group is trivial and geometric cohomology with
+constant finite coefficients vanishes in degrees one and two.
+
+Take the torsor of isomorphisms from the fiber over $1$ to the
+given fibers. Its group is a fixed inner form of the original
+group. Modulo the identity component this is a finite \'etale
+cover, geometrically constant by the preceding paragraph.
+The point over $1$ supplies a rational section, since the
+geometric sheets are identified with that fiber equivariantly.
+Take the connected-group torsor over this section. Its boundary
+has a Kummer lift as above, which comes from $K$ by
+Hochschild--Serre and the geometric vanishing. The boundary
+itself is therefore constant, zero at $1$. At each real place
+$W(\R)$ is connected. Indeed $U(\R)$ is connected with trivial
+first cohomology, and $J_0(\R)$ is connected by Cartan's theorem
+\cite[Theorem~1]{Cartan}. Use Lemma~\ref{fam:fibers} to conclude.
+
+Finally $X(\R)\to Y(\R)$ is onto with connected kernel and
+is open. Lift any point of $Y(\R)$ to $(j,c)$ over $\C$.
+Its conjugate differs by a central element, so
+$j\bar j\in J_0(\R)$ and $c\bar c\in C(\R)$. The former is in
+the identity component by Cartan and the latter by connectedness
+of $C(\C)$ and continuity of the norm map. Their product maps
+to the square of the point, proving the last assertion.
+\end{proof}
+
+Pull a torsor on $X$ back by the map $W\to X$ followed by
+any translation. Lemma~\ref{fam:order} shows that evaluation
+is unchanged on right multiplication by any commutator, hence
+factors through abelianization. In particular the polar form
+in \eqref{fam:polar} is symmetric for these boundaries.
+The real values depend only on parities and hence $(d_i)_v=0$
+by evaluation at $0,e_i,2e_i$ and the exponent two of
+$H^2(\R,S)$. This completes Theorem~\ref{fam:quad}.
+
+
+\section{Disconnected stabilizers and words}\label{fam:words}
+
+\subsection{Uniformity under twisting}
+
+Return to an arbitrary affine $H$. Write $d$ for the order
+of its geometric component group. For the reductive quotient
+$R$ of $H^\circ$, use the central isogeny
+\[
+       J\times C_R\longrightarrow R,\qquad C_R=Z(R)^\circ ,
+                      \qquad D=\ker(J\times C_R\to R),
+\]
+where $J$ is the simply connected cover of the derived group.
+Fix a finite Galois extension $L/k$ splitting the character
+modules of $C_R$ and $D$. Put
+\begin{equation}\label{fam:uniform}
+      z=|Z(J)(\kk)|,\qquad N_*=z[L:k]d!,\qquad M=2dN_* .
+\end{equation}
+
+\begin{lem}\label{fam:twist}
+Over any number field extension $K/k$, the identity component
+of any twist of $H_K$ by an $H_K$-torsor has a resolution of
+its reductive quotient for which $N_*$ kills every boundary.
+\end{lem}
+\begin{proof}
+Trivialize the component torsor over a Galois extension of
+degree dividing $d!$, by the action on its $d$ geometric points.
+There the twisting cocycle can be taken in $H^\circ$ and acts
+on $R$ by inner automorphisms. These act trivially on $C_R$
+and $D$, the latter by lifting to $J$. Thus the compositum
+$F$ of this extension with $KL$ splits the two character
+modules for the twist, and $[F:K]$ divides $d![L:k]$.
+
+Recall the construction of \cite[Lemma~2.1]{Orbits}. For
+the twisted groups embed $D$ in a quasi-trivial torus $S_0$,
+using a permutation lattice for $\Gal(F/K)$ surjecting on
+the characters. Form the central pushout
+$B_0=(J\times C_R\times S_0)/D$, with opposite embeddings
+in the two factors. Then $J$ embeds and $B_0/J$ is a torus
+split by $F$. Cover this last torus by a quasi-trivial torus
+$P$ split by $F$ with torus kernel, using a permutation
+lattice surjecting on cocharacters. Pull back $B_0$ along
+$P\to B_0/J$. The resulting $B$ gives \eqref{fam:resolve}
+with $S$ also split by $F$. Indeed $S$ is the pullback of
+$S_0$ inside $S_0\times P$ and an extension of tori. Now use
+\eqref{fam:exp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fam:period}]
+By Lemma~\ref{fam:order} we need only show
+$t_K(xy^M)=t_K(x)$ for all $x,y\in X(K)$. Over $K$ pull back
+the family under $u\mapsto xu^d$. Use the torsor of
+isomorphisms from the fiber at $x$, with group the corresponding
+twist of $H$. Its quotient by the identity component is a
+geometrically constant cover. Indeed before pullback the
+geometric monodromy on the $d$ sheets acts by translations of
+the geometric component group, of exponent dividing $d$. The
+power map acts on the geometric fundamental group by
+multiplication by $d$, by comparison with the connected complex
+Lie group, where multiplication of loops induces addition.
+This argument requires no power map to be a group homomorphism.
+
+The identity isomorphism at $u=1$ gives a section of the
+quotient as in Lemma~\ref{fam:order}. Take the torsor for the
+identity component over that section. By Lemma~\ref{fam:twist}
+and Theorem~\ref{fam:quad} its value at $u=y^{2N_*}$ is the
+same as at $1$, hence neutral. This proves the equality.
+
+
+For effectiveness one may compute the structural data by
+enumerating maps and certificates as in \cite[\S4]{Orbits}.
+There is also a bound using only $d$ and $h=\dim H$. Put
+$Z=2^h$. From the determinants of the simple Cartan matrices,
+$z\le Z$ (in rank $r$ each simple factor has center of order
+at most $2^r$). Projection of $D$ to $J$ embeds it in this
+center. The order of the Galois image on its character group
+thus divides $Z!$. The image on the free character lattice
+of $C_R$ embeds into $\GL_h(\F_3)$ by padding and reduction.
+Indeed a finite order matrix in the kernel would give one of
+prime order, impossible by expanding $(1+3^a A)^p$ at the
+first nonzero $3$-adic order, also for $p=3$ and $a\ge1$.
+We may therefore replace $N_*$ throughout by
+\[
+                       (Z!)^2|\GL_h(\F_3)|d! .
+\]
+The dimension and component count are computable from equations.
+There is even a common multiple for every given tensor format.
+Bound $h$ by the dimension of the site group and $d$ by
+B\'ezout applied to the stabilizer equations with inverse
+variables, and take the least common multiple over these
+finite ranges.
+\end{proof}
+
+\subsection{What can a finite set of observations recover?}
+
+\begin{cor}\label{fam:field}
+Fix finitely many regular tensor families as above and finitely
+generated groups of input points, all over $k$. Read each
+at an arbitrary word, allowing separate initial points.
+For a given degree $s>0$, the full array of pair comparisons
+at \emph{all} words over one finite extension $E/k$ of degree
+$s$ ranges over an effective finite list of tables on exponent
+residues. For each table its exact degrees are computable
+finite unions of progressions with possible singleton exceptions.
+One can require primitive extensions, full symmetric Galois
+closure, a prescribed intersection with a fixed finite normal
+extension up to conjugation, or specified local products as
+in \cite[Theorem~4.1]{Compare}.
+\end{cor}
+\begin{proof}
+Use a common multiple in Theorem~\ref{fam:period} and take
+the finite list of representatives at those exponent vectors.
+For separate families one can use separate stabilizers. Apply
+the simultaneous truth-table theorem \cite[Theorem~4.1]{Compare}
+to every pair of representatives at once, including comparisons
+between the families. A rational isomorphism to a representative
+persists over all fields, so this suffices. Conversely every
+residue vector can be read by a word. Inaccessible combinations
+under further word restrictions can simply be forgotten.
+\end{proof}
+
+Consequently one may quantify over the indices, using addition,
+order and congruences, and over the positive field degree.
+One may quantify also over the choice of a common field of
+that degree as seen by these predicates. Replace a field
+choice by the finite disjunction of its possible tables with
+their degree conditions, or the corresponding universal
+test. An outer field choice fixes the \emph{entire} table
+for use inside later index quantifiers. This gives Presburger
+elimination even with alternating quantifiers. The language
+here has no operations on field elements or relations between
+different field choices.
+
+For the single rational comparison partition on $\Z^r$ one
+can recover the exact group of translations preserving every
+class. Reduce modulo $M$ and retain the translations preserving
+every color at every residue. Its inverse image is the desired
+subgroup. Two initial vectors have identical comparison
+behavior against all fixed representatives after every common
+continuation precisely when they agree modulo this subgroup.
+Indeed a failed translation has a distinguishing continuation
+and one may ask for equality with the resulting first class.
+Thus the index of this subgroup is the minimum number of states
+in a deterministic machine outputting the rational classes on
+all words. The quotient attains it by translation. The same
+argument with the tuple of all tables applies to observations
+over every extension, or to any specified finite set of tests
+on each individual word.
+
+
+\begin{cor}[Disconnected inputs]\label{fam:dfa}
+If the parameter group can be disconnected, every such word
+observation factors through an effective finite group. If the
+connected component index of the input word group is $b$,
+one may take a group with an abelian normal subgroup of
+exponent dividing $M$ and quotient of order $b$. Conversely
+every coloring through a finite group is realizable.
+\end{cor}
+\begin{proof}
+Let $\Delta$ be the subgroup generated by the input letters
+and $\Delta_0=\Delta\cap X^\circ(k)$. Apply
+Theorem~\ref{fam:period} on every occurring component by
+translating to the identity component. The group
+\[
+     \Delta\big/\big([\Delta_0,\Delta_0]\Delta_0^M\big)
+\]
+suffices, where powers denote the generated subgroup. It is
+finite by finite generation of $\Delta_0$. To obtain an
+effective group one need not decide all relations in $\Delta$.
+Use the free group on the letters and the kernel of its map
+to the finite group of occurring components in the same formula.
+The component image is computable by geometric decomposition
+and finite multiplication. A transversal and the Schreier
+basis of the kernel compute products by rewriting words and
+retaining exponent sums modulo $M$. The same argument applies
+on positive words. Conversely take a constant finite parameter
+group with a tensor specified on each point. Distinct colors
+in one orbit may be realized by distinct quadratic \'etale
+algebras through the trace tensors of \cite[\S1]{Trace}.
+\end{proof}
+
+In particular suppose a linear machine starts at a rational
+state $v$, uses invertible updates and reads tensor entries by
+linear functionals. It suffices that the tensors at $gv$ stay
+in a single geometric orbit on the entire algebraic group
+generated by the updates. For one update the result is
+periodicity. For a singular single update one can start on
+its invertible stable image after at most the state dimension
+steps and apply the same test there. The hypothesis on the
+whole parameter group matters. In \cite[Theorem~1.1]{Bit}
+a bounded rational linear orbit with connected tensor stabilizer
+and just one fixed comparison defines multiplication with
+addition of indices. A divisor where the geometric orbit changes
+misses every sampled term.
+
+
+\section{Every periodic partition occurs}\label{fam:inverse}
+
+\begin{thm}\label{fam:any}
+Let $q\ge2$, $r\ge1$ and prescribe any finite list of colorings
+$f_i:(\Z/q)^r\to D_0$ into one finite set. For any cyclic
+extension $K/k$ of degree $q$ there are a connected $k$-torus
+$X$, points $p_1,\ldots,p_r\in X(k)$ generating a Zariski
+dense subgroup, and regular families $A_i$ of trace tensors
+of one format on $X$ such that
+\begin{enumerate}
+\item all geometric fibers belong to one orbit,
+\item at $x(n)=\prod_j p_j^{n_j}$ the fibers $A_i(x(n))$ and
+$A_h(x(n'))$ are isomorphic over any finite $E/k$ precisely when
+\[
+          f_i(n\bmod q)=f_h(n'\bmod q)
+                    \qquad\text{or}\qquad E\cap K\ne k .
+\]
+\end{enumerate}
+The families can be obtained from a single family by rational
+translations. Their entries are linear readings of commuting
+invertible rational updates over $k$.
+\end{thm}
+
+A periodic partition of a lattice means its classes are unions
+of cosets of a common subgroup of finite index. Such a partition
+is covered by the theorem for some $q$ by taking a multiple
+of the index. A cyclic $K$ is always available. Take a prime
+unramified in $k$ congruent to one modulo $q$ and the degree
+$q$ subfield of its cyclotomic field, then compose with $k$.
+Total ramification gives disjointness.
+
+\begin{proof}
+First use one coloring $f$ on $A=(\Z/q)^r$. Put
+$D=(\Z/q)\times A$ and $H_n=\langle(1,n)\rangle$.
+We need a finite $D$-set $\Omega$ whose restrictions to these
+cyclic groups, identified using the displayed generators,
+agree precisely for equal colors, and whose restrictions
+to the corresponding proper subgroups always agree.
+Give the colors distinct integer codes. Over the rationals
+prescribe the fixed counts at $H_n$ to be those codes, all
+other subgroup marks zero. The orbit-to-mark matrix of an
+abelian group is triangular with nonzero diagonal on ordering
+by size. Clear denominators and add enough copies of the
+disjoint union of all transitive sets to get positive size
+and nonnegative orbit counts. The added set is invariant up
+to isomorphism under all shears $(a,b)\mapsto(a,b+at)$.
+It therefore adds a constant at subgroups of any given
+order on the slopes. Marks classify cyclic sets, by the
+same triangular argument. This proves both requirements.
+
+Embed the constant group $D$ in a quasi-trivial torus $B$ by
+the equivariant surjection
+\[
+                \Z[\widehat D]\longrightarrow \widehat D,
+        \qquad [\chi]\longmapsto\chi,\qquad
+                \widehat D=\Hom(D,\kk^\times).
+\]
+Put $X=B/D$. Hilbert 90 shows that $X(k)\to H^1(k,D)$ is
+onto. Fix the quotient $\chi_K$ to $\Z/q$ from $K$ and take
+points $p_0,p_1,\ldots,p_r$ mapping to $\chi_K$ in each
+successive axis. The $D$-torsor $B\to X$ at $p_0 x(n)$ has
+class $(1,n)\chi_K$. Associate to it the finite \'etale
+algebra of functions on $\Omega$. On restriction to $E$
+its geometric set has cyclic action through $H_n$, through
+the corresponding proper subgroup if $E\cap K\ne k$.
+This gives exactly the desired comparisons of algebras.
+The trace trilinear form $(a,b,c)\mapsto\Tr(abc)$ detects
+these comparisons under independent site changes
+\cite[\S1]{Trace}.
+
+
+The associated algebra is free as a module. Indeed any linear
+representation of $D$ extends to $B$ by letting the coordinate
+$[\chi]$ act as its character on the $\chi$-weight space
+over $\kk$. These assignments respect Galois descent. A bundle
+associated to a representation extending to $B$ is trivial
+on $B/D$, by acting on its vector coordinate with its $B$
+coordinate. This gives ordinary arrays on the entire torus.
+
+For several colorings append sufficiently many coordinates
+to $A$ to assign the different indices $i$ distinct tags.
+Use one coloring on the enlarged group agreeing with $f_i$
+at each tag. The extra powers in the input are fixed by the
+tag, so are absorbed in the translation of the family. For
+density, choose a splitting Galois field of $B$ and a basis
+of its characters. For each basis index choose a separate
+finite place of $k$ split completely there, outside the
+nonunit places of $p_1$ in $X$. Modify $p_1$ by the image
+of one point of $B(k)$ with valuation vector the indicated
+basis vector at each chosen place of the splitting field,
+using weak approximation for the quasi-trivial torus. All
+torsor classes are unchanged. A nonzero character of $X$
+pulls back to a nonzero character of $B$, and its value on
+the modified point has a nonzero valuation somewhere. This
+already gives density for the cyclic group of that point.
+Finally the entries of any finite list of regular arrays on
+a torus belong to a finite-dimensional translation-stable
+space over $k$. Take all their characters over a splitting
+field and close under Galois. The dual translation action
+on evaluation functionals gives the claimed linear readings.
+\end{proof}
+
+For two different colors the successful degrees in this
+construction are exactly the positive integers having a common
+prime factor with $q$. Necessity follows from the intersection
+with $K$, and one may extend a subfield of prime degree by any
+prescribed relative degree. The comparison made with a
+\emph{single} field is stronger. Every field either keeps
+the entire prescribed partition or merges it into one class.
+
+\input{periodic-examples}
+
+
+\input{quadratic-families}
+\input{field-families}
+\input{scalar-families}
+\input{split-detectors}
+\input{disconnected-families}
+\input{family-period-tests}
+\input{intersection-tables}
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Orbits} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/1d96f612d/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S\S2,4.
+\bibitem{Compare} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/1d96f612d/research/tensor-galois/tensor-forms/Tensor-Comparisons.tex}{The arithmetic of comparisons}, \S4.
+\bibitem{Hasse} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/5fbcd9d2c/research/tensor-galois/tensor-forms/Tensor-Hasse.tex\#L219}{Local and global degrees of a tensor comparison}, the invisible divisibility condition and the calculation after base change.
+
+\bibitem{Trace} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/1d96f612d/research/tensor-galois/tensor-forms/Tensor-Traces.tex}{Field degrees of trace tensors}, \S1.
+\bibitem{Exact} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/1d96f612d/research/tensor-galois/tensor-forms/Tensor-Exact.tex}{Exact stabilizers on three sites}, Theorems~1.1 and~1.2.
+\bibitem{Genus} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/1d96f612d/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, \S2.
+\bibitem{Bit} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/ef92324fb/research/tensor-galois/tensor-forms/Tensor-Interpreter.tex}{One tensor comparison interprets integer arithmetic}, Theorem~1.1.
+\bibitem{Brion} M.~Brion,
+\href{https://arxiv.org/pdf/0710.5211}{Anti-affine algebraic groups},
+Proposition~3.1.
+\bibitem{Cartan} M.~Borovoi and O.~Gabber,
+\href{https://arxiv.org/pdf/2204.11482}{A short proof of Timashev's theorem on the real component group of a real reductive group}, Theorem~1.
+\bibitem{Giraud} J.~Giraud, \emph{Cohomologie non ab\'elienne},
+Springer, 1971, Chapter IV.
+\bibitem{Etale} J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{Lectures on \'Etale Cohomology}, comparison over $\C$ and Hochschild--Serre.
+\bibitem{Groups} J.~S.~Milne, \emph{Algebraic Groups}, Cambridge
+University Press, 2017. See the structure theorems for reductive
+groups and root data.
+\bibitem{Flags} M.~Brion,
+\href{https://arxiv.org/abs/math/0410240}{Lectures on the geometry of flag varieties}, Schubert cells and minimal parabolics.
+\bibitem{ADT} J.~S.~Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems},
+2nd ed., 2006, I, Theorem~4.10.
+\bibitem{Class} J.~S.~Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
+the local and global Brauer invariant theorems.
+\bibitem{MS} P.~Gille and T.~Szamuely,
+\emph{Central Simple Algebras and Galois Cohomology}, 2nd ed.,
+Cambridge University Press, 2017. See the degree-two norm residue theorem.
+\end{thebibliography}
+\end{document}

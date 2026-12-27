@@ -1,0 +1,9 @@
+Period products over Z, reduced mod cyclotomic polynomials: 2665
+Nonzero entries after basis change over splitting residue fields: 43440
+Intermediate fields: 1024 addition tests on weights and tangents: 793600
+Conjugate branches in 32 subgroup sums: 6912
+Side 33 source entries 124 target entries 120 leading order 18 whole slope lower 1 section 3
+Side 137 source entries 760 target entries 752 leading order 540 whole slope lower 1 section 45
+Side 777 source entries 17246 target entries 17232 leading order 1261260 whole slope lower 1 section 45045
+Side 3117 source entries 278084 target entries 278062 leading order 582272390700 whole slope lower 222 section 9704539845
+Side 11217 rational whole slope lower 86337298220 split upper 2

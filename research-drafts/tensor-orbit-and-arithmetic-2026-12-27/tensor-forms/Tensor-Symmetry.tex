@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Restrictions commuting with permutations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Restrictions commuting with permutations}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\Gam}{\Gamma}
+\title{Tensor restrictions commuting with permutations\\[4pt]\large A linear cost for geometric limits over every field}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Apply one linear map on each site of a tensor power, allowing it to act on all copies together but requiring it to commute with every permutation of the copies. Over every field, a tensor is a geometric limit of restrictions of another exactly when its powers are sums of linearly many such restrictions of the corresponding powers. A single specified power also tests membership. The linear rate is optimal. An eight-site binary example with nine nonzero entries requires at least $n+1$ terms in power $2n$, in every characteristic. The proof combines a coefficient functional on a truncated polynomial algebra, interpolation in a tower of curves, and a lower bound by completing a triangular matrix.
+\end{abstract}
+
+\section{Which maps count?}
+Fix a field $k$, $m\ge2$, nonzero tensors $T\in\bigotimes_{i=1}^m V_i$ and $p\in\bigotimes_{i=1}^m W_i$ on finite-dimensional spaces. A restriction is $(\bigotimes_i g_i)T$ for linear maps $g_i:V_i\to W_i$. Write $Y_T$ for the geometric projective closure of their nonzero images. When the dimensions agree site by site this is the geometric orbit closure. Regroup a power by sites. Let
+\begin{equation}\label{spaces}
+ \mathcal M_{i,j}=\Hom_{k[\sym_j]}(V_i^{\otimes j},W_i^{\otimes j})
+\end{equation}
+be the space of maps intertwining all permutations of the $j$ positions. Define $c_j(T,p)$ as the least number of terms in
+\begin{equation}\label{restr}
+           p^{\otimes j}=\sum_{\nu=1}^{c_j}
+                 \left(\bigotimes_{i=1}^m M_{i,\nu}\right)T^{\otimes j},
+                   \qquad M_{i,\nu}\in\mathcal M_{i,j} .
+\end{equation}
+Use infinity if there is no expression. Scalars may be included in any one map. The condition is imposed on each individual site map of each term.
+
+\begin{thm}[Geometric restriction over any field]\label{main}
+Put $b_i=(\dim V_i)(\dim W_i)-1$ and $\Delta=\binom{\sum_i b_i}{b_1,\ldots,b_m}$. The following are equivalent.
+\begin{enumerate}
+\item $[p]\in Y_T$.
+\item $c_\Delta(T,p)<\infty$.
+\item $c_j(T,p)<\infty$ for unbounded $j$.
+\item There is a constant $C$ with $c_j(T,p)\le Cj$ for every $j\ge1$.
+\end{enumerate}
+The constant may depend on the tensors and field, and is independent of $j$.
+\end{thm}
+
+\begin{thm}[Sharpness]\label{lower}
+There is a fixed pair of tensors with entries zero and one in $(k^2)^{\otimes8}$, over every field, satisfying the first condition and
+\[
+          c_{2n}(T,p)\ge n+1\quad(n\ge1),\qquad
+          c_{2n+1}(T,p)\ge\max(1,n)\quad(n\ge0).
+\]
+The source has nine nonzero entries. Deleting two gives the target. Over an infinite field $c_j(T,p)\le j+1$ for this pair.
+\end{thm}
+
+For comparison, restricting each $M_{i,\nu}$ to be a power of a single matrix gives the sampling problem of \cite{Interpolation,Descent}, with singular matrices also allowed. Over a finite field this gives a finite set of projective samples before taking powers. Every missing projective point is separated from them by a product of linear forms in sufficiently high degree. In contrast \eqref{spaces} is compatible with scalar extension even in the modular case. It is the invariant space of a permutation of tensor factors, often written as the divided power $\Gam^j\Hom_k(V_i,W_i)$.
+
+\section{The finite test}\label{finite}
+\begin{lem}[Coefficient vectors]\label{coeff}
+In fixed bases $\mathcal M_{i,j}$ has a basis indexed by monomials of degree $j$ in the entries of a single matrix $G_i$. A basis element is the coefficient of that monomial in $G_i^{\otimes j}$. Over an infinite field these powers span the entire space.
+\end{lem}
+\begin{proof}
+Two entries of a map in \eqref{spaces} must agree if their input and output words are related by simultaneous permutation. The orbits of pairs of words are specified by the counts of each input-output letter pair. The coefficient matrices are exactly their disjoint indicators. Over an infinite field a linear functional vanishing on every evaluated power vanishes on each coefficient by the polynomial identity principle.
+\end{proof}
+
+For fixed $j$, existence of some expression \eqref{restr} is membership in a linear span. This is unchanged by scalar extension, since the displayed bases work over every field. Over $\overline k$ it is membership in the span of the $j$-th powers of ordinary restrictions by Lemma \ref{coeff}. The projective parametrization is multilinear with parameter dimensions $b_i$. The degree of its image closure is at most the Segre degree $\Delta$. A missing point can be separated by an equation of degree at most $\Delta$, and hence in every degree at least $\Delta$ \cite[Proposition 5.1]{Descent}. This proves equivalence of the first three conditions. The fourth implies them, and it remains to prove its quantitative assertion.
+
+\section{One coefficient over a fixed extension}\label{functional}
+Assume $[p]\in Y_T$. There exists a finite field extension $K/k$, fixed once for all $j$, and polynomial matrices $G_i(t)$ over $K$ with
+\begin{equation}\label{deg}
+           \left(\bigotimes_i G_i(t)\right)T
+                          =t^e(p+O(t)),\qquad 0\le e\le\Delta-1 .
+\end{equation}
+Indeed over $\overline k$ use the multihomogeneous theorem of \cite[Theorem 4.2]{Descent} at a degree-one point, translate the parameter and absorb the leading scalar. Constant parameter factors may be omitted. For an actual restriction over $\overline k$ use constant matrices. Finitely many algebraic coefficients suffice. No separability of $K/k$ is needed.
+
+On taking the $j$-th power, the coefficient in degree $L=ej$ is exactly $p^{\otimes j}$. The entries of $G_i(t)^{\otimes j}$ give matrices over
+\[
+                              R_L=K[t]/(t^{L+1})
+\]
+intertwining the symmetric group. Consider the $m$-linear functional
+\begin{equation}\label{coef}
+       H_{m,L}(f_1,\ldots,f_m)=[t^L]\prod_{i=1}^m f_i,
+                           \qquad f_i\in R_L .
+\end{equation}
+
+If \eqref{coef} is a sum of $B$ products of linear functionals, apply the functional for each site entrywise to the corresponding matrix over $R_L$. This gives \eqref{restr} over $K$ with $B$ terms. Each map is still equivariant since the linear operations are entrywise and the permutation matrices are constant.
+
+For any finite extension $F/k$ of degree $h$ such an expression over $F$ descends with a factor at most $h^{m-1}$. Choose a $k$-basis and a linear functional $\ell:F\to k$ with $\ell(1)=1$. Expand the first $m-1$ maps in that basis. For each choice apply $\ell$ to the last map after multiplying by the corresponding scalar product. All resulting maps belong to \eqref{spaces}. This is valid in inseparable extensions as well.
+
+If $K$ is infinite, interpolation of the product of the degree-at-most-$L$ representatives gives $B\le mL+1$. One can even take $(m-1)L+1$ by interpolating the product of the first $m-1$ and pairing each Lagrange polynomial with the final input using $[t^L]$. The usual degree bound for a fixed degeneration \cite{Poly,Weights} thus has a version using just $e$, with coefficient operations separately on each site. Over finite fields a fixed extension and a constant times $L+1$ terms also suffice.
+
+\section{Linear interpolation in finite characteristic}\label{tower}
+Here finite refers to the coefficient field. We work over a fixed enlargement $F=\F_{r^2}$ of the finite field $K$, where $r$ is a power of $|K|$ and $r>2m+3$. We recall the estimates for the Garcia--Stichtenoth tower \cite{GS}. For clarity we give the local calculation. The shift of a pole in \cite[\texttt{01-pencil.tex}, lines 159--229]{Cut} is used there in characteristic two. In arbitrary characteristic the exceptional set is the kernel of the trace polynomial.
+
+\begin{lem}[Tower bounds]\label{towerlemma}
+Over $F$ let $C_i$ be the smooth projective curve of the field generated by $x_1,\ldots,x_i$ with $x_1$ transcendental and
+\[
+       S(x_{j+1})=f(x_j),\qquad
+       S(X)=X^r+X,\qquad f(X)=\frac{X^r}{X^{r-1}+1}.
+\]
+It is geometrically integral, has at least $(r-1)r^i$ rational points, and has genus $g_i\le r^i$.
+\end{lem}
+\begin{proof}
+At a simple pole of the right side, any root has valuation $-1/r$ in the base normalization. Thus the extension has degree $r$ and is totally ramified there. Its reciprocal is a uniformizer in the extension. At infinity this repeats at every step, since $f(X)-X$ is integral at a pole. This proves the degree assertion even after extension of constants to the algebraic closure.
+
+If $x_1\in F$ has nonzero trace to $\F_r$, then $f(x_1)=x_1^{r+1}/S(x_1)$ is in $\F_r^\times$. There are $r$ distinct lifts in $F$ with nonzero trace at every subsequent step. This gives $(r^2-r)r^{i-1}$ rational points.
+
+Count ramification over an algebraic closure. Integral right sides split locally with distinct residues. A nonzero finite value outside $\ker S$ produces nonzero values outside the kernel thereafter. Besides infinity, a branch first becomes exceptional at some $x_j=\alpha\in\ker S\setminus\{0\}$, with all earlier values zero. For $j=1$ the next right side has a simple pole. For $j>1$ write $\equiv$ for equality modulo integral series. Then
+\[
+             f(x_j)\equiv\frac{\alpha^{r+1}}{S(x_j)}
+                       =S(\alpha^{r+1}/x_{j-1}).
+\]
+Indeed $S$ vanishes simply at $\alpha$, $\alpha^{r+1}\in\F_r$, and $1/f(X)=S(1/X)$. Subtracting the indicated shift gives a split step. At every earlier small $x_l$ with $l>1$ we have $1/x_l\equiv1/S(x_l)=S(1/x_{l-1})$, since their difference is $x_l^{r-2}/(1+x_l^{r-1})$. Using again $f(X)\equiv X$ at a pole gives
+\[
+                    x_{j+s}\equiv\alpha^{r+1}/x_{j-s},
+                                  \qquad 1\le s\le j-1 .
+\]
+These are $j-1$ split steps. At $x_{2j-1}$ the principal part is a simple pole, and thereafter the steps are totally ramified.
+
+For the step $i$ to $i+1$, the ramified geometric places therefore number
+\[
+              1+\sum_{1\le j\le (i+1)/2}(r-1)r^{j-1}
+                                  =r^{\lceil i/2\rceil}.
+\]
+At a simple pole the translations by nonzero members of $\ker S$ change the reciprocal uniformizer by order exactly two. The different exponent is $2(r-1)$ by the local different formula. Riemann--Hurwitz gives
+\[
+                   g_{i+1}-1=r(g_i-1)+(r-1)r^{\lceil i/2\rceil}.
+\]
+Starting at $g_1=0$ this gives $(r^{\lceil i/2\rceil}-1)(r^{\lfloor i/2\rfloor}-1)$ and proves the bound.
+\end{proof}
+
+\begin{lem}[The coefficient functional]\label{linear}
+Over $F$ the rank of $H_{m,L}$ is at most $O_{m,r}(L+1)$.
+\end{lem}
+\begin{proof}
+Take the first $i\ge1$ with
+\[
+                       (r-1-2m)r^i\ge mL+3 .
+\]
+Thus $r^i=O_{m,r}(L+1)$. On $C_i$ choose distinct rational points $P,Q$ and a parameter at $P$. Put $g=g_i$, $b=L+2g$. Riemann--Roch gives a surjection from $\mathcal L(bQ)$ to the jets of length $L+1$ at $P$, since $b-(L+1)=2g-1$. Choose a linear section. Lift the $m$ inputs by this section and multiply the lifts in $\mathcal L(mbQ)$.
+
+There are at least $mb+1$ other rational points by the chosen inequality. Evaluation there is injective on the product space, since a nonzero function with pole divisor at most $mbQ$ cannot have that many zeros. Consequently the desired jet coefficient of the product is a linear combination of its values there. Each value is a product of $m$ linear forms. This proves the lemma.
+\end{proof}
+
+This is the interpolation method for multiplication on curves applied to one local coefficient. A fixed descent factor $[F:k]^{m-1}$ now finishes the proof of Theorem \ref{main} over finite fields.
+
+\begin{cor}[Geometric border rank]\label{rank}
+If the geometric border rank of $p$ is at most $R$, then over \emph{every} field of definition
+\[
+                          \rk_k(p^{\otimes j})\le Cj R^j .
+\]
+More precisely $p^{\otimes j}$ is a sum of at most $Cj$ permutation-equivariant restrictions of the diagonal tensor of size $R$ raised to power $j$.
+\end{cor}
+\begin{proof}
+Take $T=\sum_{l=1}^R e_l^{\otimes m}$, so $Y_T$ is precisely the geometric border rank locus in question. Each term of \eqref{restr} has rank at most $R^j$.
+\end{proof}
+
+In particular the asymptotic tensor rank is unchanged under extension of fields. Indeed apply the corollary to any fixed power $p^{\otimes h}$, take $hj$-th roots and then the infimum over $h$. The reverse bound follows by scalar extension. This conclusion uses only submultiplicativity and recovers the usual asymptotic comparison with the additional site symmetry in the upper bound.
+
+\section{Nine entries}\label{nine}
+Group eight ordered binary sites as $A,B,C$ of sizes two, two and four. Write
+\[
+    o=00,\qquad u=10,\qquad v=01,\qquad
+    c_0=0000,\quad c_1=0001,\quad c_2=0010 ,
+\]
+using a bar for the bitwise complement and identifying a word with its basis vector. The source has value one just at
+\begin{equation}\label{entries}
+\begin{array}{ccc}
+        oo c_0 & uu\bar c_0 & uv\bar c_0\\
+        vu\bar c_0 & vo c_1 & uo c_1\\
+        ou\bar c_1 & ov c_2 & uo\bar c_2 .
+\end{array}
+\end{equation}
+Drop $uu\bar c_0$ and $uo c_1$ for $p$. Scale the one-coordinate on the first site of $A$ and the first site of $B$ by $t$, and scale the zero-coordinate on the first site of $C$ by $t$. Directly from the indices the result is
+\[
+                              t p+t^2(T-p).
+\]
+Thus $[p]\in Y_T$, and interpolation on this line gives $c_j\le j+1$ over infinite fields.
+
+\subsection{Paired outputs}
+On the binary space write $\epsilon(e_0,e_1)=1$, $\epsilon(e_1,e_0)=-1$, with the two diagonal values zero. From $Z^{\otimes2}$ contract corresponding sites of $C$ against $\epsilon^{\otimes4}$, retaining the two copies of $A$ and $B$. Denote the result by $R(Z)$. For the two sites in $A$ write
+\[
+                x_0=o\otimes u-u\otimes o,\qquad
+                x_1=o\otimes v-v\otimes o
+\]
+and use $y_0,y_1$ for the corresponding tensors on $B$.
+
+The contraction pairs each $c_i$ only with its complement, with signs $+,-,-$ respectively in either order. Therefore
+\begin{align}
+             R(T)&=x_0\otimes y_0+x_1\otimes y_0+x_0\otimes y_1,\label{gram}\\
+             R(p)&=x_1\otimes y_0+x_0\otimes y_1 .\nonumber
+\end{align}
+Indeed for $(s,t)=(u,u),(v,u),(u,v)$ the four contributions are
+$oo\otimes st+st\otimes oo-ot\otimes s o-s o\otimes ot$, in the order of the two $AB$ copies. The omission removes just the first pair of letters $(u,u)$ in this list.
+
+Define $f_{ij}$ on two tensor copies by that contraction and taking the ordered component $(o,u)$ on $A$ for $i=0$, $(o,v)$ for $i=1$, likewise on $B$ for $j$. For independent binary matrices $g_1,\ldots,g_8$ one has
+\begin{equation}\label{fac}
+     f_{ij}\big((gT)^{\otimes2}\big)=X_i(g_A)Y_j(g_B)Z(g_C)
+                         \quad\text{for }(i,j)=(0,0),(1,0),(0,1),
+\end{equation}
+where $gT=(\bigotimes g_l)T$ and
+\[
+  X_0=\det(g_1)(g_2)_{00}^2,\qquad
+  X_1=(g_1)_{00}^2\det(g_2),\qquad
+  Z=\prod_{l=5}^8\det(g_l)
+\]
+with the analogous $Y$ on sites three and four. Indeed $x_0$ is the alternating two-copy tensor on site one times the $00$ pair on site two, and $x_1$ interchanges these roles. Each selector kills the opposite term after arbitrary changes of basis. This uses one ordered entry of an alternating tensor and is valid even in characteristic two.
+
+\subsection{Independent summation is essential}
+At power $2n$ pair up the copies. For $a,b\ge0$, $a+b\le n$, apply $f_{10}$ on $a$ pairs, $f_{01}$ on $b$ pairs and $f_{00}$ on the remaining pairs, in that order. Write $D_{ab}$ for this linear functional. By \eqref{gram},
+\[
+                            D_{ab}(p^{\otimes 2n})=\bbone_{a+b=n}.
+\]
+
+Take \emph{one} term of \eqref{restr} and extend scalars to $\overline k$. On each site independently write $M_l=\sum_{\nu_l} d_{l,\nu_l}g_{l,\nu_l}^{\otimes 2n}$ by Lemma \ref{coeff}. Abbreviate the two indices on $A$ by $\alpha$ and the product of their coefficients by $d_\alpha$, and likewise for $\beta$ on $B$ and $\gamma$ on $C$. By \eqref{fac} the value of $D_{ab}$ on this term is precisely
+\begin{align}
+ &\left(\sum_\alpha d_\alpha X_1(g_\alpha)^a X_0(g_\alpha)^{n-a}\right)
+  \left(\sum_\beta d_\beta Y_1(g_\beta)^b Y_0(g_\beta)^{n-b}\right)
+  \left(\sum_\gamma d_\gamma Z(g_\gamma)^n\right).\label{independent}
+\end{align}
+There is no shared index among these sums. This factorization is the reason each entire term, even with copy mixing, extends to a rank-at-most-one matrix on the square $0\le a,b\le n$. The mere fact that pure powers span would not imply the rank bound without \eqref{independent}.
+
+Every completion of the prescribed target entries has rank $n+1$, since reversing the columns gives a triangular matrix with ones on its diagonal. This proves the even inequality.
+
+For $2n+1$ copies with $n\ge1$ use $n-1$ pairs, leaving three copies. On them take the determinant of the $3$ by $3$ submatrix of the flattening $A$ against $BC$ with rows $o,u,v$ and columns $o c_0,v\bar c_0,u\bar c_0$. The determinant is a linear functional on three copies by the ordinary alternating sum. At $p$ this matrix is the identity. For $gT$ the submatrix factors as a $3$ by $3$ matrix depending only on $g_A$ times a $3$ by $3$ matrix depending only on $g_{BC}$. Indeed the input has row support contained in $o,u,v$, so restrict the first site group to that three-dimensional span before projecting back to the chosen rows. Thus the determinant is a product of two scalars separated across $A$ and $BC$. Independent summation on these two groups again gives completion rank at most one. The target now forces rank $n$. The trivial lower bound one covers $j=1$. This proves Theorem \ref{lower}.
+
+\paragraph{A finite-field distinction.}
+The bound at $n=1$ prevents $p$ from being an ordinary restriction of $T$ over any field, since a restriction could be squared. Thus over a finite field the repeated single-matrix sampling cost is eventually infinite, whereas $c_j$ grows exactly in linear order. This example works with the same nine source entries in every field.
+
+\section{Executable checks}
+The script \texttt{permutation\_terms.py} expands \eqref{gram} and \eqref{fac} as integer polynomial identities. A monomial in the four entries at one site specifies just an orbit of pairs of binary words, as in Lemma \ref{coeff}. The script \texttt{check\_symmetry.py} tests the common row and column factors, including relative signs, for powers two, four, six and five. It checks $84\,603$ coefficients in total and applies $88$ tests using independently chosen equivariant maps over four prime fields. The odd determinant splits into polynomials with four and $34$ monomials.
+
+\subsection{Two curve certificates}
+The file \texttt{curve\_functionals.py} constructs the coefficient identities on the second level of the tower for $r=7,8$. These examples use the exact genus and point count in place of the coarser asymptotic inequality choosing $i$. They use three factors and parameters as follows.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+$|F|$ & genus & $L$ & $b$ & evaluations & terms & terms over prime field\\\hline
+49 &36&25&97&292&246&968\\
+64 &49&43&141&424&370&13\,320
+\end{tabular}
+\end{center}
+In each case even $2L+1$ exceeds the number of affine parameters in $F$. We omit terms with zero weight or zero evaluation on the chosen section.
+
+At level two write $x=x_1,y=x_2$. Use the unique pole $Q$ of $x$. A basis at pole allowance $B=b,3b$ consists of
+\[
+   x^i,\quad ir\le B,\qquad
+   x^i(x^{r-1}+1)y^j,\quad 1\le j<r,\quad ir+r(r-1)+j\le B ,
+                       \qquad i\ge0 .
+\]
+At each finite pole of $y$ the extra factor has order $r$, enough to cancel the pole. The pole orders at $Q$ are distinct, and counting gives $B+1-g$ elements. At a rational point $P$ on a split fiber the parameter is $x-x(P)$. The program solves $S(y)=f(x)$ in this parameter, solves the jet and evaluation systems by field elimination, and writes the nonzero terms to \texttt{curve-49.json} and \texttt{curve-64.json}.
+
+An entry $[x,y,w,v]$ gives the evaluation point, weight and vector of one linear form. The term is $w\,v^{\otimes3}$ in the monomial basis of $R_L$. The prime-field test expands the first two factors by coordinates and reads the constant coordinate after multiplying the third by the two basis elements and the weight. The verifier tests all $26^3$ and $44^3$ ordered coefficients of the descended identities.
+
+These certificates apply directly to \eqref{entries}, since only three sites vary in its degeneration. On each varying site the diagonal power has a monomial entry $t^i$ for each word, with $i$ its count of the scaled letter. Replace $t^i$ by $v_i$ on that site and keep identity on the five others. The coefficient identity gives the required expression at power $L$ in the corresponding field. The counts are upper bounds, without a minimality claim.
+
+\begin{thebibliography}{9}
+\bibitem{Descent} \href{https://github.com/Jason1649/Math/blob/6f0cec47431bc90a07270bcd782319dc0b16594e/research/tensor-galois/tensor-forms/Tensor-Descent.tex\#L170}{Sampling a geometric tensor limit over its ground field}, Theorem 4.2 and Proposition 5.1.
+\bibitem{GS} A. Garcia and H. Stichtenoth, \emph{On the asymptotic behaviour of some towers of function fields over finite fields}, Journal of Number Theory 61 (1996), 248--273.
+\bibitem{Cut} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026/build/source/sections/01-pencil.tex\#L159}{Constant-factor hardness of uniform sparsest cut}, 24 September 2026, \emph{All branches of the tower}.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L308}{The cost of interpolating tensor powers}, Theorem 6.1.
+\bibitem{Poly} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/build/rectangular/02-tensor-preliminaries.tex\#L15}{Complex matrix multiplication below $2.258$ and rectangular bounds}, 24 September 2026, tensor preliminaries, polynomial degeneration and interpolation.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, weighted degenerations and interpolation.
+\end{thebibliography}
+\end{document}

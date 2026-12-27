@@ -1,0 +1,6 @@
+Diagonal bound: binom(n,2) mod 2 survives periods 4,8,12,16 and c=4, but fails at c=2 and c=6
+Mixed polar and parity: off-diagonal 2-torsion survives; a single excluded parity needs labels; odd periods reach both parities
+Cross-argument tables: periodicity generators, separating free quotient, constant reference, and negative lifts replay exactly
+Fixed-kernel bounds: modular equivariant Hom matches brute force; independent finite-place pairs model C and 2C
+Split toric realization over Q: explicit cyclotomic conductors and inert primes for orders 2,3,4,6 verified
+Newton stencil: simplex and full integer lattices agree through rank 3; 32 generated finite-group tables invert exactly

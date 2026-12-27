@@ -1,0 +1,570 @@
+\section{Words with one test per character}\label{ca:words}
+
+We return to arbitrary ancestry and arbitrary classes over a number
+field $k$.  There is a useful intermediate problem with an exact
+answer.  Keep the multiplier's digits on four or more sites fixed
+in the comparison of the products.  Leave its triple digits and
+\emph{all} the input digits unmarked.  The word problem for this
+comparison uses a separate row set for each character, with the
+same upper words throughout.  A failure of this test also disproves
+ordinary cancellation.  We give a condition for removing the
+marking in \S\ref{ca:phase}.
+
+Let $P$ be the multiplier diagram, $U$ the diagram retaining just
+its digits of size of support at least four, and $X_F(a)$ the fiber
+of $P_F\to U_F$ at $a$, for $|F|=3$.  Use the term \emph{upper}
+for the retained digits.  The array of $A$ over $U$ has at each
+vertex the sum of the corresponding spaces over the omitted digits,
+and on each full upper assignment the corresponding component of
+the tensor.  The product with $R$ uses the same array tensored with
+$R$ at each assignment.  We write $AR\simeq_U AS$ for an
+isomorphism of these two arrays over $k$ with one map at each
+vertex.  The sitewise direct sums give an ordinary isomorphism.
+
+\begin{lem}[Separating the triple colors]\label{ca:split}
+Every multiplier class has a presentation
+\begin{equation}\label{ca:presentation}
+        \xi_A=\pi^*\eta+d_3 c,\qquad
+        \eta\in H^2(k,Z_2(U)),\quad
+        c\in\prod_{|F|=3}\operatorname{Br}(k[P_F]).
+\end{equation}
+Here $\pi:P\to U$ forgets the triple digits.  Different choices
+of $c$ restrict on $X_F(a)$ to lists differing by translation
+by a class over the field of definition of $a$.  For the comparison
+$\simeq_U$ one may discard $\eta$ and replace $A$ on each upper
+assignment $p$ by the product of the colored triangles on
+$X_F(p_F)$, choosing common sufficiently divisible degrees.
+\end{lem}
+\begin{proof}
+The two incidence complexes agree in degrees four and above.
+Their groups $Z_3$ identify since these are the images of $d_4$.
+Geometric exactness in \cite[Lemma~2.1]{Forms} therefore gives
+\[
+  1\longrightarrow Z_2(U)\longrightarrow Z_2(P)
+    \longrightarrow T_3(P)/T_3(U)\longrightarrow1
+\]
+by taking the quotients of the third terms by the common $Z_3$.
+Since $H^3(k,T_3(U))=0$ by Shapiro and the corresponding vanishing
+for the multiplicative group over number fields
+\cite[\S4]{Powers}, the image of $\xi_A$ in the last group lifts
+to $c$.  The ambiguity in this lift comes from $H^2(k,T_3(U))$,
+which proves the translation assertion.  This argument retains
+the possible residual class $\eta$, including at real places.
+
+Use \cite[Theorem~1.1]{Forms} to realize $\eta$ with sufficiently
+large pair degrees.  Its array over $U$ acts by pointwise product.
+The same construction with $-\eta$ gives its inverse up to constant
+split pairs, by the proof of \cite[Lemma~4.1]{Action}.  The triangle
+arrays in the statement are defined fiberwise by Galois transport,
+using one copy of each factor on every vertex where its context is
+read.  Their class is $d_3c$, by the triangle construction of
+\cite[\S5]{Powers} with dependence on the upper readings.
+Equivalently the matrix lifts on the pairs have precisely the
+signed product of the triangle defects.  Thus after multiplying
+by the array of $\eta$ and equalizing pair sizes the resulting
+array is marked isomorphic to that of $A$.  Cancel the constant
+split pairs on arrays by \cite[Lemma~3.1]{Action}.
+\end{proof}
+
+Choose a finite Galois extension $L/k$ splitting the diagram and
+all the individual colors.  Enlarge it if necessary so that
+$G=\operatorname{Gal}(L/k)\ne1$.  For $H\leq G$ put $K_H=L^H$.
+For every $F,H$ use a finite group
+$B_{F,H}\leq\operatorname{Br}(K_H)$ containing all the restricted
+colors of $P_F(K_H)$, stable under transport and restriction as in
+\S\ref{cc:data}.  We may take $B_{F,1}=0$.  Write $s=(F,H,\chi)$
+for a character coordinate and set
+\begin{equation}\label{ca:rows}
+ m_s(a)=\sum_{x\in X_F(a)(K_H)}\chi(c(x)),\qquad
+ Y_s=\{a\in U_F^H:m_s(a)\ne0\}.
+\end{equation}
+Every field of evaluation in this definition contains the field
+of definition of $a$.  A translation of the list multiplies the
+sum by a root of unity if the character group has first been
+enlarged to include that translation.  Enlarging a finite group
+of colors only repeats the existing nonvanishing tests, since
+characters of subgroups extend.
+
+Consider the following system in the words of \S\ref{cw:criterion}.
+\begin{enumerate}
+\item Use one $G$-fixed odd word $w_I$ in $U_I$ for each
+$|I|\geq4$.  They must be compatible under all the projections.
+\item For every $s=(F,H,\chi)$ use an odd word on $Y_s$ projecting
+to $w_I$ for every $I\supsetneq F$.
+\end{enumerate}
+The words on different rows can differ even at the same $F$.
+They need only agree on the specified projections.  Empty
+alphabets give failure.  We use profinite words or, equivalently
+by compactness, solutions at every finite level.  For a finite
+level the row letters map to the respective finite word quotients
+by the indicated projections.
+
+\begin{thm}[Cancellation over the upper diagram]\label{ca:main}
+For any supports, conditional actions and classes over a number
+field, the following are equivalent.
+\begin{enumerate}
+\item $AR\simeq_U AS$ implies $R\simeq S$ for all concise inputs.
+\item The same implication holds for inputs which are forms.
+\item The word system above has a profinite solution.
+\end{enumerate}
+Failure at a finite level gives forms with $AR\simeq_U AS$ and
+$R\not\simeq S$ even without markings.
+\end{thm}
+
+\subsection{Encoding all the failed rows on the same triple}\label{ca:necessity}
+
+Suppose the system fails at level $n$.  For each $|I|\ge4$ give
+two forms $R,S$ upper digits in $E_n(U_I)$ and $O_n(U_I)$,
+respectively, with the natural actions.  A context $b$ at $F$
+on the first side is a tuple $(b_I)_{I\supsetneq F}$ of even
+entries.  At $H$ fixing this tuple, call it successful for $s$
+if it belongs to the image of the even words on $Y_s$ under
+simultaneous projection to those entries.  On the second side
+use the odd words and the odd tuple $b'$.  For an empty row
+use the identity subgroup on the even side and the empty set
+on the odd side.
+
+We prescribe the Fourier entries of the two colored triple fibers
+at all their contexts.  At $s$ with $\chi\ne1$ use the positive
+values $2,1$ for success and failure respectively.  At the trivial
+character for $H\ne1$ use $N_{F,H}+1,N_{F,H}$ respectively.  At
+$H=1$ use the same large size $N_{F,1}$ everywhere.  These data
+are equivariant and stable under cyclotomic conjugacy.  They are
+realizable up to one common integral scaling.  Indeed at each
+context use its stabilizer in place of $G$ in the descending
+construction of Lemma~\ref{cc:positive}.  All nontrivial Fourier
+entries have already been prescribed and the trivial entry at each
+step may be increased uniformly, so choose $N_{F,H}$ sufficiently
+large simultaneously for all the finitely many contexts and their
+transports.  At the last step $N_{F,1}$ ensures common geometric
+sizes.  Use these lists to give $R,S$ the indicated conditional
+triple digits and boundary classes, with common pair sizes clearing
+the indices.
+
+The product bijection on the upper digits keeps the $A$-digit
+and sends $b_I$ to $b_I[p_I]$ as in \S\ref{cw:witness}.
+At a combined $H$-fixed context $(a,b)$ the two conditional
+products have identical Fourier entries.  When $m_s(a)=0$
+both entries vanish.  Otherwise $a\in Y_s$, and right translation
+by its projected letters carries the even subgroup onto the odd
+coset.  Thus the two success tests agree.  Fourier inversion and
+descending matching of colored orbits give an isomorphism of the
+fiber products over each context stabilizer.  Transport these
+bijections around the orbits.  They identify the added triple
+colors and keep the pulled-back residual class $\eta$ of
+\eqref{ca:presentation} unchanged.  The form classification proves
+$AR\simeq_U AS$.
+
+On the first side the identity upper assignment is fixed and
+successful on every row.  Under any isomorphism $R\simeq S$
+it must go to a fixed upper assignment, since all upper readings
+are intrinsic.  By Lemma~\ref{ca:split} each of its triple lists
+can only be translated by a ground-field color.  At every $H$
+the lists have nonempty point marks, so subtracting matched
+colors puts the restricted translation in $B_{F,H}$.
+In particular all the prescribed Fourier magnitudes are preserved.
+Consequently the resulting odd tuple is successful on every row
+with $H\ne1$.  In particular the rows $(F,G,1)$ give the full
+compatibility of its upper entries, since every $I$ contains a
+triple.  They also imply success on $(F,1,1)$ by inclusion of
+alphabets.  This contradicts failure at level $n$ and proves the
+necessary direction.
+
+\section{Combining different words at a triple}\label{ca:glue}
+
+Here is the idea of the converse.  For a single character we may
+adjoin a common product of all the triple factors that the word
+uses.  That product need not cancel.  We put the different products
+in separate summands and make all character sums nonnegative by
+multiplying each list by its color negative.  The resulting
+multiplier cancels.  The issue is to obtain \emph{one} comparison
+on this sum, including at every site outside the triple.
+
+\subsection{A common auxiliary tensor}\label{ca:aux}
+
+Suppose the word system has a solution and $AR\simeq_U AS$.
+Work with the triangle arrays given by Lemma~\ref{ca:split},
+with one common triangle degree.  Write $X_F(a)$ also for the
+corresponding triangle tensor on $F$.  Over $K_H$, for each
+$s=(F,H,\chi)$ form
+\[
+      M_s^+=\prod_{a\in Y_s}X_F(a),\qquad
+      M_s=M_s^+\,\overline{M_s^+},
+\]
+where the bar negates all colors.  The products are genuine
+tensor products.  Pad by split triangles with split letters so
+that all $M_s$ on one $F$ have the same geometric sizes, each
+divisible by the corresponding sizes of $X_F(a)$.  Call the
+disjoint union of the embedding sets of the $K_H$ for these
+$s$ the set $Q_F$.  At $q_F\in Q_F$ put the transported $M_s$,
+denoted $M(q_F)$.  Write $D_F$ for their descended direct sum
+on $F$.
+
+Every $D_F$ cancels.  Indeed at a field $K_J$, the fixed-point
+character sum of each individual fixed summand is a positive
+integer times a squared absolute value, since the bar negates
+the colors and the padding is split.  All its colors at these
+points belong to $B_{F,J}$: a fixed embedding gives a conjugate
+of $K_H$ contained in $K_J$, and the factors use restrictions
+of the original colors.  For any character $\chi$ of $B_{F,J}$
+the summand from the identity embedding for $s=(F,J,\chi)$
+contributes strictly positively by the definition of $Y_s$.
+The test of \cite[Theorem~4.1]{Powers} proves the assertion.
+
+Put $Q=\prod_F Q_F$ and let $q_I$ denote the tuple of coordinates
+of $q$ on triples containing $I$.  In particular $q_I$ is empty
+for $|I|\ge4$.  It suffices to compare
+\[
+                    R'=R\prod_F D_F,\qquad S'=S\prod_F D_F.
+\]
+For each $q$, take the full upper assignments $p$ and add at
+every triple $F$ a digit specifying a geometric factorization
+\begin{equation}\label{ca:factor}
+                  M(q_F)\simeq X_F(p_F)\,Z .
+\end{equation}
+Here a letter includes the complement and the three site maps.
+Geometric factorizations always exist by the sizes.  At an
+identity embedding for $s$ and $p_F\in Y_s$ include the
+factorization over $K_H$ from the displayed product for $M_s$.
+Use finite nonempty lists, closing under Galois transport and
+repeating letters with tags if necessary to equalize their
+cardinalities on each $F$.  This is possible by taking common
+multiples of the fiber sizes.  Denote the full alphabet by
+$\Omega(q)$, with projections to $P'_I(q_I)$ retaining the
+digits whose supports contain $I$.  The alphabets are transported
+by Galois, possibly through an extension larger than $L$.
+Geometrically number each factorization list by the same standard
+set at that triple.  In these coordinates the alphabets and
+projections are independent of $q$, but their Galois actions
+can depend on it.
+
+For each letter of $\Omega(q)$ use the comparison over the upper
+assignment $p$, tensored with identities on the complements,
+in the coordinates \eqref{ca:factor}.  This gives a comparison
+between the two $q$-summands of $R',S'$, equivariantly in all
+letters.  At $i$ it depends only on $q_i$ and the reading at $i$.
+For the identity embedding at $s$, lift its prescribed row word
+to the factorizations over $K_H$ just specified.  Transport to
+all conjugates.  This produces equivariant profinite odd words
+\begin{equation}\label{ca:chosen}
+          v_{F,q_F}\ \text{on }P'_F(q_F),\qquad
+          v_{F,q_F}|_I=w_I\quad(I\supsetneq F).
+\end{equation}
+The choices on separate summands agree on the strict projections.
+
+\subsection{Word tuples and support groups}\label{ca:tuple}
+
+Use tuples $(e_q)_{q\in Q}$ of ordinary even words on the
+$\Omega(q)$, requiring that the word at each site $i$ depend
+only on $q_i$.  Call this group $E^*$, and impose the same
+condition on odd tuples $O^*$.  Use the topology induced by
+the product of the profinite word spaces, taking closures there.
+An $I$ projection depends only on $q_I$.  Indeed one can vary
+the coordinates of $q$ one at a time, and a varying coordinate
+whose triple misses a site of $I$ does not affect that site's
+word.  Evaluation assembles to an equivariant homomorphism $u$
+on $E^*$ into the group $H$ of automorphisms of $S'$ preserving
+all its $q_i$ blocks at every site.  Odd tuples give comparisons
+between $R'$ and $S'$ preserving these blocks.  These assertions
+use one map at each shared vertex.
+
+The data \eqref{ca:chosen} lift to $\widehat w$ in the closure of
+$O^*$.  First lift the common words on four-sets by the section
+corrections in Lemma~\ref{cw:cone}, copying the same word at every
+$q$ in geometric coordinates.  For each triple correct its word
+to $v_{F,q_F}$ by the section $s_F$ setting all omitted entries
+to base values.  The correction projects trivially at every site
+outside $F$, since its strict projections are trivial.  It depends
+only on $q_F$ at sites in $F$.  To see that the resulting tuple
+lies in the indicated closure, approximate the first common word
+by ordinary words.  Each correcting even word belongs to the
+common kernel of the four-set projections containing $F$.  It
+can be approximated by ordinary words in that kernel: correct
+an ordinary approximant on those projections successively to
+the identity, as in Lemma~\ref{cw:cone}.  Thus all the approximants
+can be chosen in $O^*$.
+
+Let $N^*$ be the common kernel of the triple projections on $E^*$.
+Its closure is the kernel on the closure of $E^*$.  To see this
+last assertion, start with ordinary tuples approaching a point
+of the kernel.  Correct their common four-set projections to the
+identity using identical geometric words at every $q$.  Now
+correct the triple projections one at a time as above.  All
+corrections tend to one.  Consequently
+$\widehat w(\sigma\widehat w)^{-1}$ belongs to the closure of $N^*$.
+
+The pair groups of $H$ are still the full unit groups of the
+transport algebras: pair transports commute with the projectors
+of the incident triple digits, by moving operators to distinct
+sites as in \cite[\S2]{Action}.  The statements of
+Lemma~\ref{cw:pairs} hold for $E^*,N^*$ with this $H$.
+In detail, a tuple trivial on pairs may be copied at one site by
+applying the singleton section to its reading there.  The result
+is a tuple supported on that site, hence evaluates to one.
+For $n\in N^*$ use at each $q$ the pair section on its pair
+projection.  The projection depends only on $q_{ij}$ and all
+exterior readings of the new tuple are trivial.  Thus this is an
+allowed tuple.  The product of these lifts agrees with $n$ on
+pairs, so their evaluations give the asserted homomorphism
+$\psi$ and the conjugation and equivariance laws follow from
+uniqueness modulo the pair kernel.  Its reductions modulo any
+fixed good ideal are continuous in the induced topology, since
+they use only finitely many section and evaluation maps.
+
+The construction of the reductive quotient $D$ of $H^\circ$,
+the cover \eqref{cw:pi} and the description \eqref{cw:z} apply
+without change.  The simple-factor assertion of
+Lemma~\ref{cw:support} has the following refinement.  For a smallest
+support $J$ of size three there is a unique $q_J$ whose sector of
+$H_J^\circ$ maps onto that adjoint factor.  Indeed $H_J$ is a
+direct product over $q_J$: a change supported on $J$ can be
+made independently at each value of its shared digit, since
+every map outside $J$ is the identity.  These groups are normal
+in $H$ and distinct ones commute.  For $|J|\ge4$ the tuple
+$q_J$ is empty as before.  In either case
+\begin{equation}\label{ca:project}
+ e|_{J,q_J}=1,\quad u(e)\in H^\circ
+          \quad\Longrightarrow\quad
+ u(e)\text{ is trivial in this adjoint factor}.
+\end{equation}
+To prove this choose $q^0$ extending $q_J$ and copy $e_{q^0}$
+at every $q$ in the geometric coordinates.  Its evaluation belongs
+to the product of the normal support groups missing some site of
+$J$, by changing one digit at a time as in Lemma~\ref{cw:support}.
+After removing this common tuple every four-set projection is
+trivial.  Realize the remaining triple projections separately by
+their sections, separately also at each value of the triple
+digit of $Q$.  The sector $(J,q_J)$, if present, needs no
+correction.  What remains lies in $N^*$ and evaluates into
+the pair groups.  All these normal groups have identity components
+trivial on the indicated factor.  The finite normal image argument
+of Lemma~\ref{cw:support} proves \eqref{ca:project}.
+
+\subsection{Descent for the tuples}\label{ca:descend}
+
+There is a topology issue in using \S\ref{cw:descent}.  We have
+given $E^*$ the topology from a product, and need open subgroups
+in that topology.  We give details, without assuming that the
+tuple subgroup is finitely generated.
+
+\begin{lem}\label{ca:open}
+The lift of Lemma~\ref{cw:lift} exists on a Galois-stable open
+normal subgroup of finite index in $E^*$.  Its entries and
+inverses lie in a common ring of $S$-integers of a number field,
+and all its reductions outside $S$ are continuous.
+\end{lem}
+\begin{proof}
+Evaluation in each vertex block factors through the word group
+of that vertex, a finitely generated free group.  In fact every
+word at one vertex occurs: lift it to one full alphabet and
+copy in the geometric coordinates.  Thus the projection of the
+evaluation group at one vertex is finitely generated, and maps
+of this projection to finite groups are continuous on $E^*$.
+All evaluation entries and inverses lie in a common ring of
+$S$-integers, by the finite lists of letter maps.  Membership
+in $H^\circ$ is open: after localizing further, reduction modulo
+one good prime separates the finitely many components, using the
+regular idempotents of the component decomposition.  The same
+argument works for the images of $H$ at the vertices.
+
+Project $H^\circ$ to its image at each vertex.  On reductive
+quotients the combined map has finite kernel.  Indeed the
+subgroup mapping into the unipotent radicals acts by unipotent
+matrices in every block and so is unipotent.  In particular every
+simple adjoint factor of $D$ is detected by some vertex, and
+the corresponding adjoint map there is the projection onto
+that factor up to isomorphism: each individual quotient map
+is surjective.  Its image on the word group restricted to
+$u^{-1}(H^\circ)$ lies in a finitely generated group, namely
+the image from the vertex projection intersected with the
+identity component of the vertex image of $H$.  This intersection
+has finite index in the vertex projection.  Lift that finitely
+generated adjoint image to the simply connected group on a
+finite-index subgroup, by residual finiteness as in
+Lemma~\ref{cw:lift}.  The lift is a homomorphism on its domain
+and sends the identity to the identity.  All its finite reductions
+are continuous by passage through the vertex word group.  This
+works also for the simple factors covered by $C^{\rm der}$.
+
+For the connected center of $D$, use its isogeny to $D/D^{\rm der}$.
+In split coordinates the evaluation in the latter torus is in
+a finitely generated group of $S$-units.  Its reductions are
+continuous by the regular maps on $H^\circ$.  All finite quotients
+of the resulting subgroup of units are therefore continuous:
+Lemma~\ref{cw:units-lemma}, or Chevalley's theorem applied to
+the $S$-units, gives the profinite topology on units by congruences,
+and on every subgroup it induces the full profinite topology by
+finite generation of the ambient abelian group.  Lift to the
+connected center on a finite-index subgroup by taking a torsion-free
+basis and lifting its elements, enlarging the number field if
+necessary.
+
+On the common open domain these lifts together agree with the
+desired image in $D$ modulo the finite center of the derived
+group.  The discrepancy is a homomorphism to this finite group.
+Its kernel is open by reduction at one prime separating the finite
+group.  On the intersection with Galois conjugate domains the
+discrepancies between conjugate lifts likewise lie in the finite
+central kernel of the cover using $C^{\rm der}$, and can be killed
+the same way.  There are only finitely many conjugates, as all
+maps and lifts use a common finite extension.  Taking normal cores
+and intersecting conjugates proves the assertion.  The uniform
+integrality follows from the finitely generated groups used for
+each factor.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ca:main}]
+Use $E^*,N^*,\widehat w$ in the argument of
+\S\ref{cw:units}.  Lemma~\ref{ca:open} gives the open subgroup
+$E'$ there.  For each modulus, intersect the open kernels of
+the reductions of its lift and the pair-section maps, taking
+normal cores and Galois conjugates.  This gives
+$E_{\mathfrak a}$ in the induced topology.  An open subgroup of
+finite index obtained this way contains the intersection with an
+open normal subgroup of the ambient profinite product, so its
+quotient extends to the closure.  The approximants $e$ and
+$m_\sigma$ of Lemma~\ref{cw:adjust} therefore exist, by the
+closure assertions above.  The conjugation identity and
+\eqref{cw:mod} use only the pair lift, the finite-index lift and
+triviality on the nonpair adjoint factors for $N^*$, all established
+above.  The same central equations consequently give a lifted
+cocycle trivial on $T$ and cohomologically trivial on $C$.
+
+For each nonpair support and sector $(J,q_J)$ restrict to the
+stabilizer of $q_J$.  The projected profinite word is fixed by
+this group.  It can be approximated by ordinary fixed words by
+Lemma~\ref{cw:fixed}.  To correct a nearby ordinary tuple to
+one such projection, lift the correcting difference by the
+$J$ section at one extension $q^0$ of $q_J$ and copy this
+correction at all $q$ in geometric coordinates.  The correction
+can be taken arbitrarily small.  Only its projection at this
+one sector needs to be prescribed.  Thus the last argument of
+\S\ref{cw:units}, with \eqref{ca:project} in place of
+Lemma~\ref{cw:support}, trivializes the cocycle on the simply
+connected factors of this sector over its stabilizer field.
+Transport to all conjugate sectors, equivalently apply Shapiro's
+lemma.  This proves triviality on all factors of the cover and
+then in $H^\circ$ by the unipotent kernel.  We obtain the required
+comparison $R'\simeq S'$.  Cancelling the $D_F$ by
+\S\ref{ca:aux} finishes the proof.
+\end{proof}
+
+\section{Removing the marking when the phases agree}\label{ca:phase}
+
+The next argument gives a restriction on any unmarked collision
+for \emph{all} the classes of Lemma~\ref{ca:split}.  It also
+gives an exact unmarked word test under a finite extra hypothesis.
+For instance it allows arbitrary singularities of the conditional
+character sums when all the sums are nonnegative real numbers
+and $\eta=0$.
+
+Use the incidence tests of \S\ref{cc:arrays}, again without
+isolated vertices, now over $k$.  For each triple component orbit
+$o=(F,O)$ choose a representative of field $K$, and write
+$K\cap L=K_H$.  Use the color action of $B_{F,H}$ as in that
+section.  In addition use the finite abelian group generated by
+the normalized pullbacks of the upper array of $\eta$ along all
+equivariant maps $f$ from the incidence test to the incidence
+diagram of $U$.  These are units of finite order by
+\cite[Lemma~4.1]{Action}.  Take simultaneous character spaces for
+all the actions.  For their index $j$, write $s_o$ for the
+character coordinate at $o$ and $\epsilon_j(f)$ for the character
+value on the indicated normalized pullback.  Take $b$ divisible
+by two, all color group exponents and the order of $\eta$.
+
+At every $o$ the map $f$ supplies an upper context $a_o(f)$:
+every upper digit containing $F$ is constant on the component.
+The normalized multiplier on the $j$-space is
+\begin{equation}\label{ca:weight}
+        \sum_f \epsilon_j(f)\prod_o m_{s_o}(a_o(f)).
+\end{equation}
+Indeed, once the upper map has been chosen, all triple letters
+are independent choices as in \eqref{cc:multi}.  Drop terms with
+any zero entry.  Group the others by the tuple
+\begin{equation}\label{ca:pattern}
+        \big(m_{s_o}(a_o(f))^b\big)_o .
+\end{equation}
+
+\begin{prop}[Separation up to roots of unity]\label{ca:separate}
+For fixed $R,S$, $AR\simeq AS$ holds exactly when the following
+condition holds for every test and every $j$ at which the projected
+marks of $R,S$ differ.  In \eqref{ca:weight} the sum in each
+individual group \eqref{ca:pattern} must be zero.
+\end{prop}
+\begin{proof}
+The stated condition implies the product comparison by summation
+and array separation.  Suppose the products agree.  We prove the
+vanishing after grouping on any specified subset of the occurrences
+$o$, by induction on its size simultaneously for every test.
+For the empty subset this is the product identity itself on a
+space with nonzero difference.
+
+To add an occurrence repeat its component orbit $r=1+nb$ times
+as in Lemma~\ref{cc:repeat}.  All upper maps are unchanged under
+collapse: every upper support meets a site outside the repeated
+triple, joining all copies of a repeated edge.  Thus the normalized
+upper pullback group on the new test is the old group pulled
+back by collapse, which has a section.  Use its original character
+and the character list from that lemma.  Restriction to the $r$
+embedded copies and projection to the old character space in
+every factor respects this choice, since the upper group acts
+diagonally and $\epsilon_j(f)^r=\epsilon_j(f)$.
+
+Take a basis coordinate of the old projected difference which is
+nonzero.  As in Lemma~\ref{cc:repeat}, applying that coordinate
+in all $r$ factors to the new difference gives a scalar
+\[
+                       h(n)=\sum_i \pm u_i^{1+nb},
+                             \qquad h(0)\ne0 .
+\]
+The $u_i$ are coordinates of partial projected marks for $R,S$,
+so belong to $\mathbb Q(\zeta_b)$.  For a specified old group
+of terms the induction hypothesis on the repeated test therefore
+gives
+\[
+                  h(n)\sum_f c_f\,(m_{s_o}(a_o(f))^b)^n=0
+                               \qquad(n\ge0),
+\]
+where $c_f$ is the original full summand of \eqref{ca:weight}
+and $f$ runs over that group.  If $h(n)=0$ the identity is
+automatic.  Otherwise the new projected difference is nonzero
+and the induction hypothesis applies to the old occurrences.
+
+Omit zero bases.  The subgroup of $\mathbb Q(\zeta_b)^\times$
+generated by all bases $u_i^b,m_{s_o}(a_o(f))^b$ is torsion free:
+a product of $b$th powers which is a root of unity is one, by the
+cyclotomic root bound and evenness of $b$.  The exponential sequences
+with these bases form the group algebra on this subgroup, by
+Vandermonde independence.  It is an integral domain since the
+group is finitely generated and torsion free.  The first factor
+is nonzero, so the second vanishes separately at each base.
+This proves the induction step.
+\end{proof}
+
+\begin{cor}[An unmarked test for arbitrary ancestry]\label{ca:no-phase}
+Suppose \eqref{ca:presentation} can be chosen with $\eta=0$
+and for every $s$ we have
+\[
+ a,a'\in Y_s,\quad m_s(a)/m_s(a')\text{ a root of unity}
+             \quad\Longrightarrow\quad m_s(a)=m_s(a').
+\]
+Then $AR\simeq AS$ if and only if $AR\simeq_U AS$, for every
+pair of concise inputs.  In particular Theorem~\ref{ca:main}
+is an exact unmarked cancellation criterion in this case.
+\end{cor}
+\begin{proof}
+All terms in any one group of \eqref{ca:pattern} have exactly
+the same nonzero weight.  Thus at a nonzero projected difference
+every individual term of \eqref{ca:weight} must vanish.  Fixing
+a particular map $f$ to $U$ in the comparison of marks now gives
+equality on every character space and hence equality of the full
+array marks over $U$.  Explicitly the fixed-$f$ mark of $AR$
+is the term indexed by $f$ times the mark of $R$, with the
+common split pairs restored.  This uses the intrinsic diagram
+of $AR$, with its projection to $U$ by forgetting the input
+and the triple letters of $A$.  Each quotient in the subtraction
+of noninjective maps still maps to $U$, as in Lemma~\ref{cw:slice}.
+The resulting bijection and vertex maps assemble by direct sums
+over the upper vertices to $AR\simeq_U AS$.  The converse simply
+forgets the marking.
+\end{proof}

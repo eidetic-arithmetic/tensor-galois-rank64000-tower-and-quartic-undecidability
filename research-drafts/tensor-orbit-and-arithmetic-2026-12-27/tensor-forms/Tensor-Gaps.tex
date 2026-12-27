@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Field extensions and interpolation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Field extensions and interpolation}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\title{Field extensions and tensor interpolation\\[4pt]\large A sharp growth rate for the change in three orbit costs}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rational degeneration can be cheap after extending the field and expensive before it, even when one is free to interpolate using unrelated points of the entire rational orbit. We exhibit pairs of simple multiplication tensors of side $N$ with asymptotic sample cost at most two over a splitting field and at least $\exp(c\sqrt N)$ over $\Q$. The same pairs separate normalized polynomial degree and leading order. In the entire construction by addition relations these three ratios have sharp order $\exp(\Theta(\sqrt N))$ in the worst case. The upper proof combines averaging on small orbits with an integral vertex bound on the remaining variables. For the lower proof we add valuations over the geometric branches of a sampling curve. A height estimate compares orbit curves to the integer system even when the three frames move independently.
+\end{abstract}
+
+\section{Three measurements}
+Let $T,T_0$ be nonzero bilinear tables of side $N$ over an infinite field $k$. Over $E/k$ consider
+\begin{equation}\label{eq}
+              W(t)T(U(t)x,V(t)y)=t^e F(t)(x,y),
+                     \qquad F(0)=T_0,\qquad e\ge0 ,
+\end{equation}
+where all four arrays are polynomial. Write $e_E$ for the least $e$, and $\ell_E$ for the least $\deg F$ with any $e$. The variables $U,V,W$ are arbitrary square matrices. Our targets are concise, so the matrices are generically invertible by flattening rank. The second measurement controls the number of evaluations in usual polynomial interpolation \cite{Poly,Weights}.
+
+Write $S_E$ for the full projective orbit of $T$ under $\GL_N(E)^3$, $p=[T_0]$, and $s_j(E)$ for the minimum size of an expression
+\begin{equation}\label{sum}
+                         T_0^{\otimes j}=\sum_i b_i T_i^{\otimes j},
+                           \qquad b_i\in E,\quad [T_i]\in S_E .
+\end{equation}
+Each $T_i$ can come from its own changes of basis. The copies within $T_i^{\otimes j}$ are identical. For $p\notin S_E$, define
+\[
+                 D_E=\lim_{j\to\infty}s_j(E)/j .
+\]
+The limit exists by \cite[Theorem 6.1]{Interpolation}. If finite then $s_j(E)=jD_E+O(1)$. We have $D_E\le\ell_E$ by evaluating the normalized polynomial away from finitely many scalars.
+
+\begin{thm}[Sharp growth]\label{main}
+Consider the family in \S\ref{family} of pairs of simple multiplication tensors built from equivariant addition and equality relations. For each of $a=e,\ell,D$ the largest possible ratio $a_E/a_{E'}$ with $k\subseteq E\subseteq E'$, among pairs of side at most $N$, is
+\[
+                             \exp(\Theta(\sqrt N)).
+\]
+One sequence over $\Q$ attains all three lower bounds simultaneously for $E=\Q$ and $E'$ a finite cyclic extension. There $\ell_{E'},D_{E'}\le2$ and the full stabilizer of the source consists of just the two scalar factors.
+\end{thm}
+
+Here and below the asymptotics refer to $N\to\infty$. The same upper bounds hold with suprema in place of maxima. All three quantities are positive integers in the construction. The theorem makes no claim of an upper bound for unrelated pairs of tensors.
+
+\begin{thm}[Every intermediate field]\label{explicit}
+Choose distinct primes $r_1,\ldots,r_s$, $s\ge1$, and cyclic extensions $L_i/k$ of degrees $r_i$. Set
+\[
+ R_E=\prod_{i:\,L_i\not\subset E}r_i,\qquad M=1+\max_i r_i,\qquad
+ \lambda(u)=\lfloor\log_2 u\rfloor+\nu(u)-1 ,
+\]
+where $\nu(u)$ counts the ones in the binary expansion of $u$. There is one pair of side
+\begin{equation}\label{side}
+            N=17+4\sum_i\big(r_i\lambda(r_i)+\lambda(r_i+1)\big)
+\end{equation}
+with
+\begin{equation}\label{bounds}
+            e_E=3M R_E,\qquad
+            \left\lceil\frac{R_E}{3N^2-2}\right\rceil
+                       \le D_E\le\ell_E\le 2R_E
+                        \qquad(E/k\ \text{arbitrary}).
+\end{equation}
+In particular $D_E$ and $\ell_E$ are within a polynomial factor of the remaining degree of the compositum. The bounds hold in every characteristic.
+\end{thm}
+
+\section{Weights and multiplication}\label{family}
+Use a finite Galois extension $L/k$, $\GG=\Gal(L/k)$, and let $H_E=\Gal(LE/E)$ viewed in $\GG$. Make a nonempty finite $\GG$-set of variables and a stable list of relations
+\begin{equation}\label{rel}
+                      w_i+w_j=w_l,\qquad w_i=w_j .
+\end{equation}
+Allow $i=j$ for addition and require a positive integral solution. Mark a nonempty stable subset $P$ of variables. Every unmarked variable must be obtainable recursively from the marked ones by the addition relations. There may be further relations. Define
+\begin{equation}\label{two}
+ F_J(H)=\min\{\max_{i\in J} w_i:
+       w\text{ a positive integral solution of \eqref{rel} fixed by } H\}
+\end{equation}
+for $J=P$ or $J$ the full set, denoted by $*$. Existence follows by summing translates.
+
+\subsection{The tables}
+Here are the conventions of \cite[\S2]{Valuations}, allowing the indicated unmarked sums. Use basis vectors $a,b,v_i,z_\eta$, the last for equality relations $\eta$. One may omit $b$ when there are no equalities. On their span $X$ write the following commutative product.
+\begin{enumerate}
+ \item Square $a,b$ to themselves. Give $v_i v_j$ the output $v_l$ for every addition relation.
+ \item For each equality of $w_i,w_j$ put $z_\eta$ in both $b v_i$ and $b v_j$.
+ \item For $i\in P$ give $a v_i$ the output $c_i a$.
+\end{enumerate}
+Use each indicated coefficient once, retaining all distinct outputs with coefficient one except for the displayed $c_i$, and zero elsewhere. Add a vector $h$ with $h^2=h$, and for each basis vector $v$ of $X$ put $h v=\lambda_v v$, $v h=0$, with distinct nonzero eigenvalues different from one. Choose them equivariantly over $L$ using primitive elements of the fixed fields translated by constants of $k$. The choices $\boldsymbol c=\bbone$ and $\boldsymbol c=0$ give laws $B_1,B_0$ over $k$ of rank $m$, by descent with the permutation of labels.
+
+For completeness we specify the encoding of \cite{Exact,Limits}. On
+\[
+ V=B\oplus B^\vee\oplus k w,\quad
+ L_0=V\oplus k e,\quad W_0=L_0\oplus L_0^\vee,\quad
+ L_0^\vee=V^\vee\oplus k f
+\]
+use subscripts $B,*,w,e,D,f$ for the indicated components, $D$ for $V^\vee$. The table on $k1\oplus W_0$ is
+\begin{align}
+ A(B)((s,x),(t,y))&=(st+x_D(y_V)+x_f y_e,\ sy+tx+C(x,y)),\nonumber\\
+ C(x,y)(z)&=z_*\big(B(x_B,y_B)+y_w x_B\big)+x_wy_wz_w\label{table}\\
+ &\qquad +(y_e+y_f)(x_*(z_B)+x_wz_w)\quad (z\in V),\nonumber
+\end{align}
+with $C$ taking values in $V^\vee$. Take $T=A(B_1)$, $T_0=A(B_0)$, of side $N=4m+5$. Every independent-site isomorphism of two such tables consists of a law isomorphism $g$ and two scalars, acting on the three sites as
+\[
+ (cH_g,dH_g,cdH_g),\qquad
+ H_g\simeq g^{\oplus 2}\oplus((g^{-1})^\vee)^{\oplus 2}\oplus I_5 .
+\]
+The algebras are unital and absolutely simple. The commutator recovers $X$ and its distinguished lines, and the marked products fix the scales of all marked vectors. Addition fixes the remaining variables and then the equality outputs have fixed scales, so the source law has trivial automorphism group scheme. The target is in a different orbit since the marked coefficients vanish.
+
+\begin{thm}[Two minima]\label{compare}
+There is an absolute constant $c$ such that
+\begin{equation}\label{compareeq}
+         e_E=3F_*(H_E),\qquad
+         N^{-c} F_P(H_E)\le D_E\le \ell_E\le F_P(H_E).
+\end{equation}
+\end{thm}
+The first equality follows from \cite[Theorem 2.1]{Valuations}. In that proof the unmarked weights are positive by addition, so their disappearing products are unnecessary. Indeed independent site changes lift over the discrete valuation ring to a law change $g$. The valuations of the distinguished lines are the negatives of the resulting weights. The radius of $g$ is their maximum, and the required three shifts in \eqref{eq} have sum at least three times this radius. Conversely scaling each labelled vector by $t^{-w_i}$ and its equality outputs by the corresponding powers realizes that cost. For the minimum on $P$ the same change, with its own radius, gives a normalized polynomial with terms $t^{w_i}$ only at the marked positions besides the constant table. This proves the upper bound for $\ell_E$. We prove the lower bound for $D_E$ in \S\S\ref{branch}--\ref{height}.
+
+\section{Adding all the branches}\label{branch}
+By \cite[Theorem 6.1]{Interpolation}, $D_E$ is the least $d$ such that integral curves over $\overline E$ through $p$, of degree at most $d$, have unbounded numbers of points in $S_E$. The curves may vary. Since $D_E$ is finite, choose such a curve $C$ with more than $d^2$ distinct $E$-rational orbit points and more than $d$ times the largest degree of a fixed finite set of defining equations of the projective orbit closure. It is invariant under $\Gal(\overline E/E)$. Indeed any distinct conjugate would meet it in at most $d^2$ points, by B\'ezout. One may use a general projection to a plane, preserving distinct images and separating the finite set in question. Also $C$ lies in the closure of the geometric orbit, since any of the finitely many defining forms of that closure vanishing at more points than its degree times $d$ must vanish on $C$. The curve meets the orbit, which is open in this closure, hence its geometric generic point belongs to the orbit.
+
+Work in an affine chart normalized by a linear coordinate nonzero at $p$, taking value one on $T_0$. Denote the resulting tensor over the local ring at $p$ on $C$ by $M$. It has value $T_0$. By \cite[Corollary 1.3]{Limits},
+\begin{equation}\label{integral}
+               M=\gamma A(B')\quad\text{over }\OO_{C,p}
+\end{equation}
+for integral invertible frames $\gamma$. Any two such laws differ by an integral law isomorphism. This uses the locally closed immersion for arbitrary bilinear products. It applies to the geometric generic point followed by descent of membership in a locally closed subscheme. The special law is isomorphic to $B_0$. The generic law is isomorphic to $B_1$ over $\overline E(C)$ itself, since its geometric isomorphism scheme is a point with trivial stabilizer scheme, and hence a point by faithfully flat descent.
+
+One can recover a basis for $B'$ over $\OO_{C,p}$ consisting of the lift of $h$ and generators of the labelled lines \cite[\S3]{Valuations}. To recall the argument, the commutator has image $X'$ of rank $m-1$ on both fibers. A minor splits this image. The quotient has a unit and any lift $z$ of it induces the same commutator on $X'$. The fixed eigenvalues split its lines. The equations $X'h=0$, $zh=h$ for the lift of the unit have unique solution on each fiber, since a difference would have commutator eigenvalue one. Solve by a unit minor and use the generic identity for the remaining equations. Every constant product entry specified in \S\ref{family} is now a unit, and the coefficients $f_i$ of $a$ in $a v_i$ for $i\in P$ are nonzero rational functions vanishing at $p$.
+
+\begin{lem}[Branch sums]\label{sumlemma}
+For every branch $\beta$ over $p$ on the normalization of $C$ there is a positive integral solution $w^\beta$ of \eqref{rel} satisfying
+\[
+                 w_i^\beta=\ord_\beta f_i\quad(i\in P).
+\]
+The sum over all these branches is $H_E$-invariant.
+\end{lem}
+\begin{proof}
+Write the basis generators just chosen as scalar multiples of the images under the generic law isomorphism of the original basis vectors. Take their orders at $\beta$. The two idempotent entries force the orders of the $a,b$ factors to be zero. Every other unit product coefficient has order the sum of the input orders minus the output order. This gives all the equations, including the equalities by the common $z_\eta$. A marked product has order precisely that of the corresponding $v_i$ factor, a strictly positive integer. The unmarked sums are positive as well.
+
+Rescaling the generators by units changes none of these numbers. Neither does replacing the law lift by any other one, by the integral uniqueness in \eqref{integral} and the intrinsic lines. Thus $\sigma\in\Gal(\overline E/E)$ acts by
+\[
+                      w^{\sigma\beta}_{\sigma i}=w_i^\beta .
+\]
+Here the conjugate choice of frames for the conjugate curve is allowed, and $M$ is unchanged since the chart can be chosen over $E$. The sum is fixed, even if no branch is fixed.
+\end{proof}
+
+The distinction matters. A point of an integral curve over the ground field may have several branches with no rational branch. Selecting just one of them for the integer system would lose the arithmetic constraint.
+
+\section{A polynomial height bound for extracting coefficients}\label{height}
+Use the smooth projective normalization over $\overline E$. For a finite list $u$ of rational functions let
+\[
+            h(u)=\sum_{\beta}\max\{0,\max_i(-\ord_\beta u_i)\},
+\]
+with the sum now over all points. This is simultaneous pole degree. The projective height of a nonzero list is the sum of the maxima without adjoining zero to the maxima, so normalization by one nonzero entry gives affine height equal to projective height. Constants lie in $\overline E$. The chart coordinates of $M$ have height at most $d$, since their poles are bounded by the pulled back hyperplane section.
+
+\begin{lem}[Extraction]\label{extract}
+The frames in \eqref{integral} and generators of the lines can be chosen so that
+\begin{equation}\label{heightbound}
+                    h((f_i)_{i\in P})\le N^c d
+\end{equation}
+for an absolute constant $c$.
+\end{lem}
+\begin{proof}
+We give the degree argument in detail because a general effective elimination bound would be too large here. Use three facts about height.
+\begin{enumerate}
+\item A polynomial list of degree at most $a$ in a list of height $H$ has height at most $aH$. A common nonzero denominator of degree at most $a$ gives the bound $2aH$. Concatenating lists costs at most the sum of their heights.
+\item Taking bases of images or kernels by a chosen invertible minor, solving compatible systems with free entries set to zero, and taking matrix inverses in size at most $N^b$ cost a factor polynomial in $N$ for fixed $b$. This is the preceding rule applied to determinants and cofactors. The bounds persist for polynomially many parallel choices, by addition of heights.
+\item For nonzero polynomials in any number of indeterminates over the function field, projective height of the coefficient list is additive under multiplication. At each point, divide the two lists by their minimum orders and reduce. The product of nonzero polynomials stays nonzero, proving the assertion. In particular a linear factor has projective height at most that of the whole polynomial, since projective heights are nonnegative.
+\end{enumerate}
+
+The first step is to control the three flags of \cite[\S2]{Limits}. They are the two input hyperplanes of scalar coordinate zero on the two sites, and the scalar line on the output, transported from \eqref{table}. The determinant of left multiplication as a polynomial in its input is nonzero by the existence of the unit in table coordinates. It vanishes on the first hyperplane since there the rank is at most $\dim V+2<N$. Thus the defining linear form divides that polynomial and has projective height at most $Nd$. The second hyperplane follows by right multiplication. Normalize the two forms using entries nonzero at the marked point in the integral flags supplied by \eqref{integral}. The normalized forms are regular there, and so are the resulting bases of the kernels.
+
+Restrict $M$ to these two hyperplanes. Take an output covector as indeterminate and a nonzero minor of size $\dim V+1$ of the resulting slice. Such a minor exists since the scalar slice pairs $L_0^\vee$ with $L_0$ perfectly. Every such minor vanishes for covectors killing the scalar line, because $C$ in \eqref{table} factors through $V$ in the first input. The linear equation of this annihilator therefore has projective height at most the coefficient height of that minor, bounded by a polynomial in $N$ times $d$. Normalize as before. This controls the output line, and completes the flag step without solving a system of high-degree equations.
+
+For clarity the rest of the extraction uses the following bounded sequence of operations, spelled out in \cite[\S\S3--4]{Limits}.
+\begin{enumerate}
+\item Choose complements of the flags by coordinate pivots. Identify both hyperplanes with the output modulo its line by the two mixed slices. Invert them, transport the restricted tensor, and take its image modulo the line. Compute the annihilator of that image under the scalar slice.
+\item The first adjustment solves the linear system on the image for one top vector, then a linear system for the other. Recompute the two mixed slices once. The second adjustment inverts the symmetric pairing on the indicated annihilator. These two steps recover unit lifts.
+\item Split the two radicals of the recovered scalar pairing, take the image of the vector product and annihilate it to get the extra line. Pass to the quotient by that line. Take the two radicals of the slice at the line generator and their common complementary line as in the cited formulas. The lift of the quotient is the kernel of one functional obtained by contraction. The last two scalars are products and quotients of three contracted entries. Duality and restriction give the law $B'$.
+\item For that law take the commutator image, lift the quotient unit, and solve for $h$ as above. All labelled lines are kernels of the commutator minus the prescribed eigenvalues on the image. Taking them in parallel and applying one change of basis gives the $f_i$.
+\end{enumerate}
+The number of successive stages is bounded independently of $N$. Each stage uses contractions of bounded degree and linear operations of polynomial size, with all pivots chosen nonvanishing at the marked fiber. The recovery formulas are identities for every transported table over a local ring. In particular no recursion along the addition relations, nor successive extraction of algebraic roots, enters this estimate. The first two height rules prove \eqref{heightbound}, enlarging the absolute exponent to absorb constant factors.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{compare}]
+On the normalization, the total zero order of a nonzero function equals its total pole order. Thus $\sum_{\beta\mid p} w_i^\beta\le N^c d$ for every marked $i$. The sum vector is a feasible invariant solution by Lemma \ref{sumlemma}. Take $d=D_E$.
+\end{proof}
+
+\section{Small orbits and a small determinant}\label{upper}
+\begin{lem}[Bounded relations]\label{round}
+Let a finite group $H$ permute $n$ variables preserving a homogeneous system of integral linear equations of row $\ell^1$-norm at most $a\ge1$. Suppose a positive integer solution has entries at most $M$ on a stable set $J$. For every integer $t\ge1$ there is an $H$-fixed positive integer solution of maximum on $J$ at most
+\begin{equation}\label{lcm}
+                       M\cdot\lcm(1,\ldots,t)\cdot a^{\lfloor n/(t+1)\rfloor}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Average over $H$ and multiply by $B=\lcm(1,\ldots,t)$. Each orbit of size at most $t$ now has integral value, since its average was the sum on it divided by its size. Fix all these values. For the remaining orbits use one real variable per orbit. There are $m'\le n/(t+1)$ variables. The remaining equations have integral right sides, with coefficient rows still of $\ell^1$-norm at most $a$. Put lower bound $B$ on every remaining value and upper bound $BM$ on the ones for $J$. Bound the others by $B$ times the maximum of the original solution on all variables.
+
+The scaled average is feasible in this bounded polytope. At any vertex choose $m'$ independent tight rows including equations, taking determinant one in dimension zero. By the determinant bound their absolute determinant $\Delta$ is between one and $a^{m'}$. Cramer's rule gives an integer vector after multiplying the whole solution by $\Delta$, including the fixed values. The original homogeneous equations are preserved.
+\end{proof}
+
+The elementary Chebyshev bound gives $\log\lcm(1,\ldots,t)=O(t)$ \cite{Primes}. Taking $t=\lceil\sqrt n\rceil$ gives $\exp(O_a(\sqrt n))$. Only averaging, with a simultaneous clearing of every orbit size, would instead give the maximum lcm of a partition of $n$. Bounded row norm is used after freezing the small orbits.
+
+Apply the lemma to \eqref{rel} with $a=3$, $n\le N$, and an optimal solution over $E'$. Both choices of $J$ in \eqref{two} give ratios at most $\exp(O(\sqrt N))$. Theorem \ref{compare} costs at most a further polynomial factor, which is absorbed in the same rate. This proves the upper assertion of Theorem \ref{main}. For fixed $N$ there are only finitely many systems on the available indices after removal of duplicate rows, with finitely many permutation actions. The two minima therefore give uniform finite bounds for all three integer costs, justifying the maximum.
+
+\section{Prime orbits and a sharper lower bound}\label{lower}
+For Theorem \ref{explicit} use the compositum $L=L_1\cdots L_s$. Let $X_i$ be the regular cyclic set of size $r_i$ from the $i$-th factor. Use marked variables $q,w_{ix}$ for $x\in X_i$, with $q$ fixed. Require
+\begin{equation}\label{prime}
+                     \sum_{x\in X_i} w_{ix}=(r_i+1)q .
+\end{equation}
+For each $r$ the binary expansion starting after the leading one gives a chain from one to $r$ of $\lambda(r)$ doublings and additions of one. For each intermediate length store the sums of consecutive letters starting at each cyclic position. Doubling concatenates two intervals and adding one appends one letter. Use a single fixed final variable for the sum of the whole cycle, retaining all its defining relations. On the right of \eqref{prime} compute $(r_i+1)q$ by the same binary rule, ending at the same variable. Use separate intermediates for different $i$. This uses only additions, so omit $b$. Counting $h,a,q$ and the $r_i\lambda(r_i)+\lambda(r_i+1)$ variables for each $i$ gives \eqref{side}. The calculation is equivariant and uniquely extends each assignment satisfying \eqref{prime}.
+
+The action of $H_E$ on each $X_i$ is either trivial or transitive. In the latter case $r_i$ divides $q$, since the common letter weight must be $(r_i+1)q/r_i$. Thus $R_E\mid q$. Conversely take $q=R_E$. Use the indicated common weight for transitive actions and $q$ on all but one letter, $2q$ on the remaining one, for trivial actions. The maximum of all variables is $M q$, and the marked maximum is at most $2q$. This proves the equality and the upper bounds in \eqref{bounds}.
+
+\begin{lem}[A minor on the whole curve]\label{minor}
+For the equations \eqref{prime} and the curve in \S\ref{branch}, put $K=3N^2-2$. Then
+\[
+                        K\deg C\ \ge\ \sum_{\beta\mid p}q^\beta .
+\]
+\end{lem}
+\begin{proof}
+Consider the differential of the three-site action on the affine tensor space at a variable tensor $Z$,
+\begin{equation}\label{derivative}
+              (A,B,D)\longmapsto D Z-Z(A-,-)-Z(-,B-) .
+\end{equation}
+Its entries are linear in $Z$. On the generic point of $C$ its rank is $K$ by the full scalar stabilizer. Choose one $K$-minor nonzero there. Its homogeneous degree is $K$.
+
+At each $\beta$ work over the completed normalization and set $u=q^\beta$. Use the recovered frames, which are invertible, so the ideal of $K$-minors is unchanged. Modulo the $u$-th power of a uniformizer, a third infinitesimal symmetry besides the two scalars exists. Indeed in each cycle choose one letter whose valuation is at least $u$, possible by \eqref{prime}. Give $q$ new weight one and give that letter new weight $r_i+1$, all other letters in that cycle weight zero. Extend these new weights by addition. Give $a,h$ weight zero. The diagonal action with these weights fixes every constant product slot, regardless of its unit coefficient. The only marked slots of nonzero new weight have vanished modulo this power. This gives a multiplicative group action there, hence one on the encoded product by $H_g$. Its derivative is independent of the scalars even after reduction, since the $q$-line has weight one and there are fixed vectors. This argument is valid even if some other weights vanish in the field.
+
+The three kernel vectors over the truncated ring span a direct summand since a three-row minor of their coordinates is a unit. All $K$-minors of \eqref{derivative} therefore vanish over that ring. In particular the chosen homogeneous form has order at least $u$ on this branch. Its divisor on the normalization has degree $K\deg C$, proving the claim.
+\end{proof}
+
+The branch sum is invariant. The divisibility argument for \eqref{prime} applies to the sum, giving $R_E\mid\sum_{\beta\mid p}q^\beta$. Positivity and Lemma \ref{minor} prove the missing lower bound in Theorem \ref{explicit}. This bound pays only the size of the orbit differential, with no height exponent.
+
+\begin{proof}[Lower assertion of Theorem \ref{main}]
+Use all primes $r_i\le x$ and take for $L_i$ the degree-$r_i$ subfield of $\Q(\zeta_{r_i^2})$. It exists cyclically also for $r_i=2$. The factors are disjoint by coprime degrees, with cyclic compositum. Standard prime estimates \cite{Primes} give
+\[
+          N=O\left(\sum_{r\le x,\ r\ {\rm prime}}r\log r\right)=O(x^2),
+               \qquad \log R_\Q=\sum_{r\le x,\ r\ {\rm prime}}\log r
+                             =\Theta(x).
+\]
+Use $x$ a sufficiently small constant times the square root of the allowed side bound. Over the compositum $R=1$. The ratio of leading orders is exactly $R_\Q$, and those of both remaining costs are at least $R_\Q/(2K)$. This proves the simultaneous assertion.
+\end{proof}
+
+\section{An exact slope on a linear section}\label{section}
+There is one version in which the loss in Theorem \ref{compare} disappears entirely. Let $\mathcal A$ be the affine space of \eqref{table} with arbitrary marked coefficients $c_i$ and all constant entries fixed. It descends to $k$ since the basis of marked slots is permuted by $\GG$. Use
+\[
+                  S_E^{\mathcal A}=S_E\cap[\mathcal A],
+\]
+where we take projective classes in the chart with the fixed unit entry. This still permits unrelated samples. It prescribes only which entries in the resulting tables may change.
+
+\begin{thm}[Exact interpolation on the marked entries]\label{exact}
+For this sampling set the limiting slope is exactly
+\[
+                             D_E^{\mathcal A}=F_P(H_E).
+\]
+If every variable is marked, $D_E^{\mathcal A}=e_E/3$. In particular every positive conjugacy-invariant subgroup function with
+$f(J)\le f(H)\le[H:J] f(J)$ for $J\le H$ is a slope on such a section up to a common integer factor. One pair and its section can distinguish all conjugacy classes of subgroups of any given finite Galois group by their slopes.
+\end{thm}
+\begin{proof}
+The explicit changes from \S\ref{family} give the upper bound, since the normalized tensors belong to $\mathcal A$. For the lower bound use the curves of \S\ref{branch}, now with unbounded numbers of samples in the section. The entire curve is in its projective linear span by the degree bound for hyperplane sections. In the normalized chart, the identity frames and indicated basis of the law are therefore available in \eqref{integral}. Each $f_i$ is an affine coordinate. Its total pole order is at most $\deg C$. Lemma \ref{sumlemma} gives the lower bound. For the last two statements apply \cite[Theorem 1.1 and Corollary 1.2]{Valuations} with all variables marked.
+\end{proof}
+
+For the prime cycles the exact answer is
+\[
+                D_E^{\mathcal A}=R_E+\left\lceil R_E/\min_i r_i\right\rceil .
+\]
+For fixed $q$ the largest letter in cycle $i$ is at least the ceiling of its average. Equality is possible by distributing the extra $q$ units as evenly as possible, with equal values forced in every transitive cycle. This works at $q=R_E$. The same path improves the right side of \eqref{bounds} to $D_E^{\mathcal A}$.
+
+This identifies precisely which claim needs a further argument if one tries to obtain the exact whole-orbit slope. Independent frames can move a curve out of the section. The pole degrees after retrieving $f_i$ may then increase, as allowed by Lemma \ref{extract}.
+
+\section{Integer arrays and checks}\label{integer}
+For the cyclic fields of the proof write $p$ for one of the primes. In $(\Z/p^2)^\times$ let $D$ be the subgroup of order $p-1$ and $D_j=(1+p)^jD$. For a primitive $p^2$-th root $\zeta$ put
+\[
+                         \eta_j=\sum_{x\in D_j}\zeta^x .
+\]
+These periods have sum zero and $1,\eta_0,\ldots,\eta_{p-2}$ are a basis of the degree-$p$ field. Indeed a rational combination of $1$ and all the periods vanishing at $\zeta$ has coefficient polynomial divisible by $\Phi_{p^2}=\sum_{i=0}^{p-1}X^{ip}$. Its coefficients must be constant on each residue class modulo $p$ up to exponent $p^2-1$. Each $D_j$ meets each nonzero residue class once, forcing all period coefficients equal and the coefficient of $1$ zero. In particular the $\eta_j$ are distinct.
+
+For an orbit $v_x$ of length $p$ take invariant vectors
+\[
+                   \sum_x v_x,\qquad
+                   \sum_x \eta_{x+j} v_x\quad (0\le j\le p-2).
+\]
+These give an invertible change over the splitting field by separability, being the embedding matrix of a basis. Assign the eigenvalues $c+\eta_x$ for distinct integers $c$ on the different orbits, distinct also from the integer labels on fixed vectors. Periods in different prime fields cannot differ by a rational number, by disjointness. Within one field distinct periods have trace zero, so no rational translate can cause a collision either.
+
+For the products, $\eta_i\eta_j$ is the sum over $y\in D_{j-i}$ of $\sum_{u\in D_i}\zeta^{u(1+y)}$. Each inner sum is $p-1$ for $1+y=0$ modulo $p^2$, is $-1$ for any other multiple of $p$, and is another period for a unit. Thus all entries are integers. A shifted cyclic interval uses the corresponding shifted period indices, and summing onto a fixed line takes the trace. This proves integrality in the displayed bases. At an unsplit cycle the equal letter weights make every intermediate weight constant along its orbit. In particular the rational change of the whole pair is diagonal in these integer coordinates.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+primes & side & nonzero source entries & $e_{\Q}$ & lower bound for $D_{\Q}$\\\hline
+1 & 33 & 124 & 18 & 1\\
+3 & 137 & 760 & 540 & 1\\
+6 & 777 & 17\,246 & 1\,261\,260 & 1\\
+10 & 3117 & 278\,084 & 582\,272\,390\,700 & 222\\
+16 & 11\,217 & --- & --- & 86\,337\,298\,220
+\end{tabular}
+\end{center}
+These use consecutive primes starting at two. In the fourth row $D_{\Q}^{\mathcal A}=9\,704\,539\,845$. Over the compositum all five rows have $D^{\mathcal A}=2$ and $D\le2$. In the final row only the formulas are evaluated.
+
+Run \texttt{python3 -B field\_gaps.py 10 --write example.json} for both integer tables of side $3117$ and the exponents on the two inputs and output. Each monomial has coefficient one. The tables list zero-based indices and coefficients, omitting zeros. The smaller \texttt{gap-137.json} is included. The script \texttt{check\_gaps.py} reduces $2665$ period products independently by cyclotomic polynomials, checks basis changes over splitting residue fields, and verifies the rational polynomial identities in the first four rows. It also checks $793\,600$ addition tests for the weights and extra tangent directions on all $1024$ intermediate fields for the first ten primes, and sums $6912$ conjugate branch vectors for the first five primes.
+
+\begin{thebibliography}{9}
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L115}{Three-site limits of bilinear products}, Corollary 1.3 and \S\S2--4.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L308}{The cost of interpolating tensor powers}, Theorem 6.1.
+\bibitem{Valuations} \href{https://github.com/Jason1649/Math/blob/07869f9aa659df91a9ccbf6231307bcbc4963792/research/tensor-galois/tensor-forms/Tensor-Valuations.tex\#L76}{Galois actions in approximation degree}, Theorems 1.1 and 2.1.
+\bibitem{Primes} G.~H. Hardy and E.~M. Wright, \emph{An Introduction to the Theory of Numbers}, Oxford University Press, Chapter XXII, estimates for the Chebyshev functions.
+
+\bibitem{Poly} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/build/rectangular/02-tensor-preliminaries.tex\#L15}{Complex matrix multiplication below $2.258$ and rectangular bounds}, 24 September 2026, tensor preliminaries, polynomial degeneration and interpolation.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, weighted degenerations and interpolation.
+\end{thebibliography}
+\end{document}

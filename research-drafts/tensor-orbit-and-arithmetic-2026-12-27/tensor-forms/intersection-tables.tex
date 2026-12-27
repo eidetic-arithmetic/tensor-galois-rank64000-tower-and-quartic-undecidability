@@ -1,0 +1,142 @@
+\section{Reading only intersection and degree}\label{it:all}
+
+Suppose for some fixed finite Galois extension $L/k$ the
+prescribed answer on $E/k$ depends only on
+\[
+                         F=E\cap L,\qquad d=[E:F].
+\]
+Take conjugate fields to have the same prescriptions. For
+two labels $s,t$ write $D_F(s,t)$ for the set of positive
+integers $d$ giving equality. A finite union of sets of
+multiples may be empty.
+
+\begin{thm}\label{it:constant}
+For a finite set of individual objects the following conditions
+are necessary and sufficient, with arbitrary stabilizers.
+\begin{enumerate}
+\item At each $(F,d)$ the table is an equivalence relation.
+\item Each $D_F(s,t)$ is a finite union of sets of multiples.
+For $F\subseteq B\subseteq L$ one has
+$D_F(s,t)\subseteq D_B(s,t)$. Each $D_L(s,t)$ is nonempty.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Fix one comparison and suppress $s,t$. Write the predicate as
+in \eqref{df:choices}. At $F$ consider all embeddings into
+$F$ of the fields $F_s$ in that formula. Retain only choices
+for which the connected torsor over $F$ has a point at every
+completion of $F$. Let $m$ denote the order of its central
+class over $F$. We claim that $D_F$ is precisely the union
+of the sets of multiples of these $m$.
+
+For necessity at a given $d$, take a degree-$d$ field $E/F$
+disjoint from a common normal extension containing $L$ and
+the component fields. Require complete splitting at all
+infinite places and all finite places supporting any of the
+permutation lifts chosen for the finitely many central classes
+over $F$. As in Lemma~\ref{ff:constant} this is possible by
+approximation with an irreducibility condition at a fresh
+split place. Every embedding of a component field into $E$
+then lands in $F$. A successful choice is locally soluble
+over $F$ by the splitting at the prescribed places and the
+local criterion elsewhere, and $m\mid d$ by corestriction.
+
+Conversely for each retained choice and each multiple $d$
+of its order, take a degree-$d$ extension disjoint over $F$
+from the compositum of $L$ and a splitting field of its torus,
+completely split on the supported presentation, as in the
+second half of the proof of Lemma~\ref{ff:constant}. The
+class vanishes there by the repeated local positions argument.
+This gives success at $(F,d)$, since the answer is assumed
+constant on that stratum. Each retained choice stays locally
+soluble over $B$, with order dividing $m$. This proves the
+inclusion. A common splitting field containing $L$ proves
+nonemptiness at the top.
+
+For sufficiency take one alternative for each intermediate
+$B$ and each generator $m$ of the union $D_B$. Over $B$ use
+the restriction of scalars from $L$ of the class of
+Lemma~\ref{ff:all} of order $m$ over $L$. Take a connected
+torsor testing its vanishing by Lemma~\ref{qf:cocycle} on
+a point. For any embedding of $B$ into $E$, every factor of
+$E\otimes_B L$ has degree $d$ over the corresponding copy of
+$L$, since $L/k$ is Galois and $E$ is disjoint from $L$ over
+$F$. Thus this alternative requires precisely the embedding
+and $m\mid d$. The inclusion and conjugation conditions give
+exactly $D_F$ by allowing all the alternatives. Apply
+Theorem~\ref{df:finite}.
+\end{proof}
+
+
+For periodic tables use labels in $\mathcal A$ and apply
+Theorem~\ref{it:constant} first. We can and do assume
+$\sqrt{-1}\in L$ by adjoining it and rewriting the data.
+For an intermediate $B$ of the larger extension set
+$F=B\cap L_{\rm old}$ and replace $D_F$ by the set of $d$
+with $[B:F]d\in D_F$. For a pair $(i,n),(i,n')$ differing
+in just its $p$-primary component use
+$b_p=\min_j v_p(n_j-n'_j)$ as in \S\ref{ptf:list}.
+In the next test $D_F$ always refers to this pair.
+
+\begin{cor}\label{it:period}
+In addition to Theorem~\ref{it:constant}, the following tests
+on every such pair are necessary and sufficient for realization
+by regular families as in Theorem~\ref{df:periodic}.
+\begin{enumerate}
+\item For every $F=L^H$ with $p\nmid |H|$, the set $D_F$
+is nonempty and its gcd is a power of $p$, allowing $1$.
+\item If $p=2$ and $b_2\ge1$, also require $D_F\ne\varnothing$
+for every $F=L^H$ at which the group and real place of
+test~3 of Theorem~\ref{ptf:main} occur.
+\end{enumerate}
+These checks and those of Theorem~\ref{it:constant} are finite
+for tables ultimately periodic in $d$.
+\end{cor}
+\begin{proof}
+Use the alternatives constructed in Theorem~\ref{it:constant}
+and $M=L$ in Theorem~\ref{ptf:main}. Over $F$ the available
+orders are the indicated $m$ for all embedded subfields,
+since $d=1$ at $E=F$. Their sets of multiples have union
+$D_F$. Test~1 for failure therefore asks for an empty list
+or a common prime divisor other than $p$. All classes are
+locally zero and no real place is excluded. Thus test~2
+is impossible on a nonempty list and test~3 only matters
+on an empty list. This proves both assertions on the pairs,
+using the primary reduction of \S\ref{ptf:list}.
+
+Finally an ultimately periodic set of positive integers with
+eventual period $u$ is a finite union of sets of multiples
+exactly when it is such a union using divisors of $u$. Indeed
+if $m$ generates one of its sets of multiples, each residue
+modulo $u$ divisible by $\gcd(m,u)$ contains arbitrarily large
+multiples of $m$. This gives the assertion on the periodic
+tail. A finite union is periodic everywhere by the lcm of
+its original generators, so the same conclusion holds before
+the tail. One can thus test the candidate unions on the
+entire sequence by finite comparison.
+\end{proof}
+
+\begin{cor}[Degree alone]\label{it:degree}
+Suppose the tables depend just on $[E:k]$. For individual
+objects one needs equivalence relations and a nonempty finite
+union of sets of multiples for each pair. For periodic families
+the only extra test is that the gcd for a same-label pair
+differing in just the $p$-primary component be a power of $p$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{it:constant} with $L=k$. In
+Corollary~\ref{it:period} adjoining $\sqrt{-1}$ changes the
+gcd over $k(\sqrt{-1})$ by dividing by its gcd with the
+extension degree. For odd $p$ the test at $k$ itself remains.
+For $p=2$ this change cannot remove an odd divisor. There
+are no empty sets to test.
+\end{proof}
+
+For example, take $q=5$ and one label with five states,
+pairwise distinct unless the degree is divisible by $2$
+or by $3$, in which case they all agree. This occurs since
+$\gcd(2,3)=1$. Requiring them to merge exactly in even
+degrees is impossible. Each pair by itself in that last
+example is a connected comparison of individual objects,
+by Lemma~\ref{ff:all}. The obstruction comes from making the
+same comparison on translates.

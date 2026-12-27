@@ -1,0 +1,5 @@
+Singular slices factor as a line and a nonsingular conic. Lie dimension 3.
+p=2. Valuation and separation through 100, 67 complete positive comparisons.
+p=3. Valuation and separation through 100, 76 complete positive comparisons.
+Reflections at even and odd centers verified on all input basis pairs in 380 cases.
+Both valuation orders on [0,99], first four digits on [0,49].

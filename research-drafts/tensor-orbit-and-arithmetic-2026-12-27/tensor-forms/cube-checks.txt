@@ -1,0 +1,31 @@
+even-weight tests 1496
+ordered cube check 3 6 3 53 terms 512 entries
+ordered cube check 4 8 4 102 terms 4096 entries
+rational subset convolution 3 8 coordinates correct
+rational subset convolution 5 32 coordinates correct
+rational subset convolution 7 128 coordinates correct
+rational subset convolution 8 256 coordinates correct
+types 5 4 816 terms 792 classes 32768 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 18 4
+types 7 8 2397 terms 3432 classes 2097152 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 18 0
+types 9 6 22784 terms 11440 classes 134217728 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 45 20
+types 11 10 67002 terms 31824 classes 8589934592 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 45 4
+types 13 8 520192 terms 77520 classes 549755813888 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 84 56
+types 15 12 1559621 terms 170544 classes 35184372088832 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 84 20
+field size 81
+types 9 6 20284 terms 11440 classes 134217728 ordered entries
+  nonzero main term errors on valid partitions / with large triple overlap 45 20
+j m q upper bound divided by j 2^j
+16 26 14 0.831706047
+32 40 24 0.656829792
+64 68 44 0.547941323
+100 92 64 0.489966599
+256 200 152 0.405182379
+1024 668 564 0.331918005
+4096 2372 2156 0.293057479
+10000 5528 5176 0.278414037

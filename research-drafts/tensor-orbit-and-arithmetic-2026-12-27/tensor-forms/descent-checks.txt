@@ -1,0 +1,10 @@
+Split binary cubic, degree budget 6 curve bound 15 cubic power terms 46 ordered words 64
+q 2 cost 14 power 2 terms 13
+q 3 cost 30 power 2 terms 21
+q 4 cost 52 power 2 terms 23
+q 5 cost 80 power 2 terms 37
+q 6 cost 114 power 2 terms 33
+q 7 cost 154 power 2 terms 53
+q 8 cost 200 power 2 terms 43
+Array coefficients 1268 moment identities 223
+Additional moments with general leading scalars 624

@@ -1,0 +1,10 @@
+side 33 remaining degree 2 leading order 18 error powers [2, 3]
+side 33 remaining degree 1 leading order 9 error powers [1, 2]
+side 81 remaining degree 6 leading order 126 error powers [6, 7]
+side 81 remaining degree 3 leading order 63 error powers [1, 3, 6]
+side 81 remaining degree 2 leading order 42 error powers [1, 2, 5]
+side 81 remaining degree 1 leading order 21 error powers [1, 2]
+Leading coefficients checked, including zeros: 2197638
+S3 profiles in 1..9, admissible: 335 of 6561 compiled solutions: 2010
+S3 6 subgroups, 4 distinct classes, 882 unmarked product entries, side 1049
+S4 30 subgroups, 11 distinct classes, 16547 unmarked product entries, side 18717

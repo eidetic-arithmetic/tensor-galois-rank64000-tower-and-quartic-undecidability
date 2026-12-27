@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E62}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The tensor origin of arithmetic},pdfauthor={Jason Gray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small The tensor origin of arithmetic}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathbb N}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\T}{\mathbb T}
+\newcommand{\Gm}{\mathbb G_m}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Stab}{\operatorname{Stab}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ar}{(\N,+,\cdot)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/e10642ac6bb3ccfbd8494f7877f6de72995e8450/research/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{The tensor origin of arithmetic\\[5pt]
+\large What can one comparison recover?}
+\author{Jason Gray\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two rational registers suffice to define multiplication from
+addition and one rational tensor comparison. The update is
+semisimple with unit spectrum, the products are unital with
+connected stabilizer, and all samples are geometrically equivalent.
+A biquadratic global norm obstruction reads the parity of a
+valuation. Alone this is decidable. Intersecting with a rotation
+arc gives full arithmetic. For a rational comparison agreeing
+with real comparison the least maximum side is five. Six
+is the first side where every completion can miss a failure
+with connected stabilizer. For real orbit tests in the same
+dynamical model four registers are necessary and sufficient,
+even allowing any fixed finite list of unary semialgebraic tests
+in the lower bound. The proof reduces the problem
+to two orders. A rectangular decomposition at convergent denominators
+rules out even interpretations on quotients for arc tests on a
+single rotation. We give a finite-automaton criterion for
+decidability there and the exact dimension threshold for
+arbitrary semialgebraic windows.
+If decaying Jordan blocks are allowed, both the least register count
+and the least side of a three-site rational example are two.
+A single binary comparison on pairs of rotating states also
+recovers addition itself, with no supplied order or constants.
+When the maps themselves must carry two samples at once,
+the least format is $3\times3\times3$. We recover the indices
+by reflections and count using two quadratic norm comparisons
+on different progressions. A site of size two forces
+Presburger definability at every fixed list length.
+Without any machine, the graph asking whether two tensors can
+be exchanged interprets the rational field without parameters
+on the single $2\times2\times2$ orbit of the dual numbers.
+We distinguish definability of the original operations, interpretation
+of arithmetic, and decision of the full first-order theory.
+\end{abstract}
+
+\section{Which minimum?}\label{sec:scope}
+Set $\N=\{0,1,\ldots\}$. We use first-order logic.
+An interpretation may pass to a definable subset of a fixed
+finite Cartesian power and then to a definable quotient.
+A definition on the original indices is stronger.
+Positive definitions below use no parameters unless stated.
+With addition, $0$, the least positive element $1$, the order
+and each fixed numeral are definable.
+
+A linear reading is
+\[
+                    T_n=L M^n v,\qquad n\in\N
+\]
+with rational $d$-dimensional state, matrix $M$, vector $v$ and
+linear map $L$ into a tensor space. We count all registers, including
+constants. Bounded means that the entries of $T_n$ are bounded in
+the usual absolute value. In the \emph{unit spectrum} model $M$
+is semisimple with all complex eigenvalues of modulus one, as in
+\cite{Interpreter}. We say so explicitly when we allow other
+bounded readings. Comparison fields extend $\Q$. A degree test asks whether
+\emph{some} field of that degree works. At three sites the comparison
+$X\simeq_K Y$ uses independent invertible changes over $K$.
+For products these satisfy $Y(Pu,Qv)=R X(u,v)$.
+A tensor is concise if all three flattenings have full rank.
+Our primary bit is $A(n)\iff T_n\simeq_{\Q}T$ for fixed $T$.
+
+\begin{thm}[Register and format minima]\label{thm:summary}
+\leavevmode
+\begin{enumerate}
+\item Among bounded rational linear readings the simultaneous
+minimum for the fixed rational bit with addition is format
+$(2,2,2)$ and $d=2$. This example uses a Jordan block.
+\item In the unit spectrum model $d=2$ is again optimal for rational
+comparison, attained in format $(11,11,11)$ by
+Theorem~\ref{thm:two}. There is a decidable and a full arithmetic
+case on this same machine.
+\item For a comparison agreeing over $\Q$ and $\R$, $d=4$ suffices
+in the unit spectrum model with format
+$(5,5,5)$, even retaining unital products, a single geometric
+orbit and a connected stabilizer. The rational bit agrees with
+the real bit and with each fixed odd degree test. The maximum side five
+is optimal for this agreement by Corollary~\ref{cor:matching}.
+\item For any fixed finite list of unary semialgebraic tests of the
+state in the unit spectrum model, $d<4$ precludes even an
+interpretation of $\ar$, with parameters. This includes real
+orbit tests in every format.
+\end{enumerate}
+In every positive example here multiplication of the original indices is
+definable and the first-order theory is many-one equivalent to
+true arithmetic.
+\end{thm}
+All statements are about the existence of a reading at a given
+cost. At every cost one can also ignore information.
+For example, a constant nonzero tensor supplies no new predicate.
+The real lower bound in part 4 requires a semialgebraic observation.
+Rational orbit membership in general has no such hypothesis.
+
+\input{bounded}
+\input{orders}
+\input{rotations}
+\input{rectangles}
+\input{windows}
+\input{decision}
+\input{norm-character}
+\input{tower}
+\input{descent}
+\input{six}
+\input{real-small}
+\input{progressions}
+\input{binary}
+\input{pencils}
+\input{shared}
+\input{intrinsic}
+\input{dual}
+
+\begin{thebibliography}{99}
+\bibitem{Interpreter} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Interpreter.tex}
+{One tensor comparison interprets integer arithmetic},
+Theorem 1.1 and \S\S 2--4.
+\bibitem{Norms} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Norms.tex}{A norm equation in a single tensor},
+Theorem 1.1.
+\bibitem{Orbits} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit},
+Theorem 1.1.
+\bibitem{Presburger} M.~Presburger, \emph{Über die Vollständigkeit
+eines gewissen Systems der Arithmetik ganzer Zahlen, in welchem
+die Addition als einzige Operation hervortritt}, Comptes rendus
+du I Congrès des Mathématiciens des Pays Slaves, Warsaw, 1929,
+92--101, 395.
+\bibitem{Lech} C.~Lech, \emph{A note on recurring series}, Arkiv för Matematik 2 (1953), 417--421.
+\bibitem{Forms} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors},
+\S9, the marked local--global example.
+\bibitem{ClassField} J.~S. Milne, \emph{Class Field Theory},
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes},
+local and global reciprocity, cyclic algebras and the Brauer group.
+\bibitem{Lifts} Exponential Orbits,
+\repo{exponential-orbits/semiabelian-fibers.tex}
+{All rational branches above a finitely generated group},
+Theorem 1.1 and Corollary 1.2.
+\bibitem{Robinson} J.~Robinson, \emph{Definability and decision
+problems in arithmetic}, Journal of Symbolic Logic 14 (1949), 98--114.
+\bibitem{Tables} Tensor Galois,
+\repo{tensor-galois/forced-operations/observation-tables.tex}
+{Tables with unknown coefficients}, uniform directions lemma in
+\repo{tensor-galois/forced-operations/Semiabelian-Readings.tex}
+{Semiabelian readings}, \S2.
+\bibitem{Vojta} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026,
+Theorem A.
+\bibitem{Sturmian} P.~Hieronymi et al.,
+\href{https://arxiv.org/abs/2102.08207}{Decidability for Sturmian words},
+arXiv:2102.08207, 2024 version.
+\bibitem{Buchi} J.~R. Büchi, \emph{On a decision method in
+restricted second order arithmetic}, Logic, Methodology
+and Philosophy of Science, Stanford University Press (1962),
+1--11.
+\bibitem{McNaughton} R.~McNaughton, \emph{Testing and generating
+infinite sequences by a finite automaton}, Information and
+Control 9 (1966), 521--530.
+\bibitem{Duality} J.~S. Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}
+{Arithmetic Duality Theorems}, second edition, I,
+the discussion following Corollary 4.21.
+\bibitem{Macintyre} A.~Macintyre, \emph{On definable subsets
+of $p$-adic fields}, Journal of Symbolic Logic 41 (1976), 605--610.
+\end{thebibliography}
+\end{document}

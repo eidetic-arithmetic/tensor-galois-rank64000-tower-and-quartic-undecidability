@@ -1,0 +1,6 @@
+Paired factors 64 terms each. Odd determinant factors 4 34
+Expanded integer coefficients 84603 mixed-map evaluations 88 nonzero 15
+Field 49 genus 36 order 25 points 292 terms 246 symmetric coefficients 3276
+Base 7 terms after descent 968 all ordered coefficients 17576
+Field 64 genus 49 order 43 points 424 terms 370 symmetric coefficients 15180
+Base 2 terms after descent 13320 all ordered coefficients 85184

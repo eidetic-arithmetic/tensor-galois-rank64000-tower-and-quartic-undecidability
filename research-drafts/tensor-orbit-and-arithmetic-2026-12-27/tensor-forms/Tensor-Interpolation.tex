@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Power interpolation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Power interpolation}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\cI}{\mathcal I}
+\title{The cost of interpolating tensor powers\\[4pt]\large From arbitrary samples to curves of minimum degree}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+To express the $j$-th tensor power of a limit as a linear combination of $j$-th powers from an orbit, each sample may use its own changes of basis. No common family is specified. We prove that the least number of samples divided by $j$ tends to the minimum degree of an integral projective curve through the limit meeting the orbit. This holds for every locally closed sampling set over any algebraically closed field, with an additive error bounded independently of $j$. For zero-one arrays of equal side the limiting cost can be exponential in the side. For a monomial path we also give the exact eventual sample count in terms of two numerical semigroups. The argument uses a direct construction of a curve from two adjacent equal first differences of a Hilbert function.
+\end{abstract}
+
+\section{A minimum over the entire orbit}
+Let $k$ be algebraically closed of arbitrary characteristic. Let $U$ be a locally closed set in $\PP(V)$, $X=\overline U$ its reduced closure, and $p\in X\setminus U$. Use any nonzero lifts of projective points. For $j\ge1$ let
+\begin{equation}\label{number}
+ s_j(p,U)=\min\left\{r:p^{\otimes j}=\sum_{i=1}^r b_i u_i^{\otimes j},
+                          \quad u_i\in U,\quad b_i\in k\right\}.
+\end{equation}
+This quantity is independent of the lifts. It is finite by closedness of linear spans. In the tensor application, $U$ is the projective orbit of a source tensor under independent changes of basis, and $p$ is a degeneration. The $j$ powers within each summand use the \emph{same} point of the orbit. The points in different summands may be completely unrelated, and may be chosen anew at each $j$.
+
+Put
+\begin{equation}\label{D}
+ D=D(p,U)=\min\{\deg C:C\subset X\text{ an integral projective curve},
+                                     \ p\in C,\ C\cap U\ne\varnothing\}.
+\end{equation}
+Such curves exist. On an irreducible component through $p$ one may successively intersect with general hyperplanes through $p$, cutting the component and its boundary to the expected local dimensions until a curve component through $p$ meets $U$. More explicitly, at each stage avoid containing the finitely many positive-dimensional components of the current germs, both in the chosen component and in its boundary. If the original component has dimension $a$, after $a-1$ cuts the boundary germ is at most zero-dimensional. Every component of $X$ meets the open set $U$ densely.
+
+\begin{thm}[Power interpolation]\label{power}
+Let $b\ge1$ be a degree bound on homogeneous equations defining $X$ set-theoretically in the ambient projective space. Then
+\begin{align}
+                  s_j(p,U)&\le Dj+1                    &&(j\ge1),\label{up}\\
+                  s_j(p,U)&\ge D(j-D+3)-1
+                  &&(j\ge\max(1,2D-3,b(D-1))).\label{lo}
+\end{align}
+In particular
+\[
+             \lim_{j\to\infty}\frac{s_j(p,U)}j=D(p,U).
+\]
+For $D=1$ one always has $s_j=j+1$. For $D=2$ the eventual answer is $2j+1$.
+\end{thm}
+
+For $p\in U$ the cost is one. If $p\notin X$, equations give impossibility for all sufficiently large $j$. Thus the restriction on $p$ selects the case where the interpolation cost grows.
+
+\paragraph{Relation to polynomial degeneration.}
+For a fixed tensor family of error degree $L$ the interpolation argument of \cite{Weights,Prelim} uses at most $jL+1$ samples. It continues to work after many coefficients vanish. An exponential lower bound on $L$ alone would not rule out a much smaller sample count, since the coefficients can be sparse or the family can be reparametrized. Theorem \ref{power} optimizes even over samples away from the family. The degree in \eqref{D} concerns the image curve. The theorem gives the sharp linear coefficient without requiring the curve to be rational or its generic point to have a frame over the function field.
+
+\paragraph{Scope.}
+A sum as in \eqref{number} is a restriction of a direct sum of $r$ copies of a source power in the orbit application. Allowing arbitrary maps on the \emph{whole} tensor power, or combining different samples inside one summand, changes the problem. Our lower bounds apply to \eqref{number}. They do not bound the tensor rank or asymptotic rank from below.
+
+\section{From a short relation to a curve}\label{hilbert}
+For a finite set $Z$ in projective space write $H_Z(i)$ for its Hilbert function. Work in an affine chart containing $Z$. Then $H_Z(i)=\dim V_i$ where $V_i\subset k^Z$ consists of values of polynomials of degree at most $i$. Set
+\[
+            V_{-1}=0,\qquad h_i=\dim(V_i/V_{i-1}).
+\]
+The associated graded algebra $A=\bigoplus_i V_i/V_{i-1}$ is generated by $A_1$ over $A_0=k$. We say that $Z$ has the Cayley--Bacharach property in degree $j$ if no polynomial of degree at most $j$ separates a single point from the rest in this chart. This agrees with the homogeneous definition by homogenizing with the chart coordinate.
+
+The passage from equal first differences to curve components is familiar from the geometric consequences of Macaulay growth and Gotzmann persistence, especially \cite{BGM}. We include a direct proof of the form needed, keeping track of isolated points and allowing all characteristics. The more specialized Hilbert-function argument in \cite{Quadrics} works for a complete intersection of quadrics. An arbitrary list of samples has no such hypothesis.
+
+\begin{lem}[A small graded piece]\label{small}
+If $A$ is a standard graded algebra and $\dim A_t\le t$, $t\ge1$, a general $x\in A_1$ has $x A_{t-1}=A_t$. It follows that $h_{t+1}\le h_t$ for $h_i=\dim A_i$.
+\end{lem}
+\begin{proof}
+On the open of constant generic rank consider the kernels
+\[
+    K_x=\{\phi\in A_t^\vee:\phi(xA_{t-1})=0\}.
+\]
+If these are nonzero, let $W$ be their span and $r=\dim W\le t$. A general $r$-tuple $x_1,\ldots,x_r$ has $\sum K_{x_i}=W$. Indeed some tuple suffices by adding subspaces until they span, and the kernels vary regularly on the open, so maximal rank is open. Each $\phi\in W$ therefore annihilates
+\[
+                             x_1\cdots x_r A_{t-r}.
+\]
+This is a polynomial identity in the tuple and holds for all choices. Such products span $A_t$, a contradiction. The last assertion follows by multiplying $x A_{t-1}=A_t$ by $A_1$.
+\end{proof}
+
+\begin{lem}[A constant pair of first differences]\label{flat}
+Suppose $Z$ has the Cayley--Bacharach property in degree $j$, and
+\[
+                         0<h_t=h_{t+1}=a\le t,\qquad t\le j+1 .
+\]
+Then a reduced projective curve of degree at most $a$ contains $Z$. The curve can be reducible.
+\end{lem}
+\begin{proof}
+Choose a linear coordinate $x$ as in Lemma \ref{small}. In the associated graded algebra multiplication by $x$ from degree $t-1$ to $t$ is surjective and from $t$ to $t+1$ is an isomorphism. Indeed $x A_t=A_{t+1}$ by standard generation and the first surjectivity. In the original evaluation spaces put $V=V_{t-1}$ and choose $W$ complementary to $V$ in $V_t$. Thus
+\begin{equation}\label{layers}
+      V_t=V+ xV=V\oplus W,\qquad
+      V_{t+1}=V\oplus W\oplus xW .
+\end{equation}
+Extend this last direct sum \emph{formally} to the vector space
+\[
+                    E=V\oplus\bigoplus_{r\ge0} x^r W .
+\]
+Define $M_x$ on $V$ by actual multiplication in \eqref{layers} and on the other summands by shifting to the next copy of $W$. For each affine coordinate $y$ let $M_y$ act on $V\oplus W$ by actual multiplication into $V_{t+1}$ with its displayed decomposition. Extend by
+\[
+                       M_y(x^r w)=M_x^r M_y(w)\quad(w\in W).
+\]
+These definitions agree for $y=x$.
+
+All $M_y$ commute with $M_x$. This holds on $V$ because both compositions are the actual products of degree at most $t+1$, and on all copies of $W$ by definition. Now $[M_y,M_z]$ for any two coordinates kills $V$ for the same degree reason and commutes with $M_x$. It kills $W$ by $W\subset V+M_x V$ and therefore kills all of $E$. This proves commutativity on the formal extension.
+
+The constant function $1$ is cyclic for these operators, by \eqref{layers} and the shifts. Hence $E$ is the quotient of the affine polynomial algebra by the ideal killing $1$. Sending the formal copies to the actual functions $x^r w$ on $Z$ commutes with every coordinate, so $Z$ is in its affine spectrum. The degree filtration in this quotient is exactly $V_i$ through degree $t-1$ and $V\oplus\bigoplus_{r=0}^{i-t}x^r W$ from degree $t$ on. Containment in one direction follows from the definition of the operators, in the other from the cyclic construction. Its dimension for $i\ge t$ is
+\[
+                              \dim V+(i-t+1)a .
+\]
+The projective closure thus has dimension one and degree $a$, by homogenizing the full ideal, or equivalently by taking the Rees algebra of this filtration.
+
+An isolated point of the affine spectrum gives a nonzero idempotent supported there, since its local Artin factor splits off. It is torsion for multiplication by $k[x]$. Every such torsion vector belongs to $V$. Indeed a nonzero highest copy of $W$ survives the leading shift of every polynomial in $M_x$, whereas the part from $V$ reaches at most the preceding copy. If a point of $Z$ were isolated, the idempotent would separate it by a polynomial of degree at most $t-1\le j$. Thus all points of $Z$ lie on the one-dimensional components. Taking their reduced projective closures proves the lemma.
+\end{proof}
+
+\section{The limit and a quantitative converse}\label{proof}
+\begin{lem}[Keeping the distinguished point]\label{keep}
+Let $Z=\{p,u_1,\ldots,u_r\}$ with $u_i\in U$ have the Cayley--Bacharach property in degree $j$. If $Z$ is contained in a reduced curve of degree at most $a$ and $j\ge ba$, then $D(p,U)\le a$.
+\end{lem}
+\begin{proof}
+Suppose no component through $p$ both lies in $X$ and meets $U$. A component through $p$ in the boundary has no sample. If a component through $p$ of degree $e$ is not contained in $X$, choose a defining equation of $X$ not vanishing identically on it. B\'ezout gives at most $be$ samples there. Kill them by a product of that many or fewer hyperplanes avoiding $p$.
+
+For a component of degree $e$ missing $p$, use a hypersurface of degree at most $e$ containing the component and missing $p$. For example project linearly to a plane so that the fiber through $p$ misses the curve, and pull back a plane equation of the image. The general codimension-two linear space through $p$ misses the curve by dimension, and a general center in that space avoids $p$ as well. The plane image has degree at most $e$ by a hyperplane section. In a plane no projection is necessary, and in a projective line no curve component misses $p$.
+
+The product of the resulting equations is nonzero at $p$ and kills every sample, with total degree at most $ba$. This contradicts the assumed property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{power}]
+For the upper bound take a curve in \eqref{D}. The degree-$j$ vector span of its pure powers has dimension $H_C(j)$, as the entries of the pure tensor include all monomials of degree $j$, with repetitions allowed. This argument avoids division by multinomial coefficients. On the normalization of $C$, the pullback of $\calO(j)$ has degree $Dj$ and at most $Dj+1$ independent sections, by successively imposing zeros. Since $C\cap U$ is dense, its powers span the same space. This proves \eqref{up}.
+
+For the lower bound choose a minimum expression and set $Z=\{p,u_1,\ldots,u_r\}$. The sampled powers are linearly independent by minimality and every coefficient is nonzero. The resulting relation is a circuit, meaning a minimal dependence. Thus $H_Z(j)=r$ and no degree-$j$ form separates a single point. Since all functions on a finite reduced set occur in sufficiently high degree and the associated graded algebra is standard, its first differences are positive through degree $j+1$ and $h_{j+1}=1$.
+
+By Lemmas \ref{flat} and \ref{keep} there is no equality $h_t=h_{t+1}$ with $1\le h_t\le t$, $h_t<D$ and $t\le j$. Indeed $bh_t\le b(D-1)\le j$. If $h_t<\min(t+1,D)$, Lemma \ref{small} now forces strict descent from $t$ through $j+1$. In particular $h_t\ge j+2-t$. At all indices we conclude
+\[
+                    h_t\ \ge\ \min(t+1,D,j+2-t),
+                               \qquad 0\le t\le j+1 .
+\]
+For $j\ge 2D-3$ summing gives $r+1\ge D(j-D+3)$, as required.
+\end{proof}
+
+\paragraph{Example with equality.}
+Over $\C$ let $X$ be the smooth plane curve $Y^D+Z^D=W^D$ for $D\ge2$. Take $p=(0:1:1)$ and $U=X\setminus\{p\}$. Intersect with a product of $j-D+3$ lines, one through $p$ and the rest general, meeting the curve transversely in distinct points. For the first line one may take $Y=0$. The classical Cayley--Bacharach theorem for a plane complete intersection of degrees $D$ and $j-D+3$ gives the property in degree $j$. It follows that $p^{\otimes j}$ belongs to the span of the remaining $D(j-D+3)-1$ powers. Thus the lower bound is sharp for each $D$ once $j$ is large enough. A line gives the case $D=1$.
+
+\section{Exponential cost despite freedom of the samples}\label{tensor}
+Let $M_0,M_1^*,M_2^*$ be the zero-one multiplication tensors in \cite[Theorem 1.1]{Order}. Recall the laws on $h,x_1,\ldots,x_n$ with $h^2=h$, $h x_1=x_1$ and $x_i^2=x_{i+1}$ for $i<n$. The three choices of the last square are $0,x_1,x_1+x_2$, respectively. All other products are zero. The simple multiplication encoding gives side $N=4n+9$. Set
+\[
+               p=[M_0],\qquad U_i= \GL_N^3[M_i^*],\qquad
+                         E=2^n-1,\quad d=E-1 .
+\]
+
+\begin{thm}[Interpolation on the orbit]\label{big}
+Over every algebraically closed field and for every $n\ge3$,
+\[
+        s_j(p,U_1)=j+1,\qquad
+        \left\lceil\frac{d}{3N^2-2}\right\rceil
+         \le\lim_{j\to\infty}\frac{s_j(p,U_2)}{j}\le E .
+\]
+If the characteristic divides $d$ one may replace $d$ by $E$ in the numerator. For example at side $169$ the lower bound is $12\,832\,619$. In the two samples defining $U_1,U_2$ just one tensor coordinate differs.
+\end{thm}
+\begin{proof}
+The single closing term gives a projective line through the target with a dense open in $U_1$. The two closing terms give a monomial curve with coordinates $1,t^d,t^E$ in a plane, of degree $E$. The leading coordinate represents $M_0$, and the two additional coordinates are independent single-entry tensors. This proves the upper bounds. Neither orbit contains $p$, by the stabilizer dimensions.
+
+For the lower bound on $U_2$, take any integral projective curve $C$ through $p$ in the closure meeting $U_2$. Consider the differential of the action on the \emph{affine} tensor space
+\[
+            (P,Q,R)\longmapsto R M-M(P-,-)-M(-,Q-).
+\]
+Its entries are linear forms in $M$. Some $(3N^2-2)$-rowed minor $f$ is nonzero at the generic point of $C$ by \cite[Proposition 4.1]{Order}. On the normalization at a point over $p$ use a local representative of the tensor with one projective coordinate fixed to a unit. The constant tensor can be taken to be $M_0$. The generic tensor there belongs to the geometric orbit, since scalar multiplication is included in the group action. By the integral charts of \cite[\S\S2--4]{Order} the two parameter coordinates satisfy $a^d=b^E$. Their ratio $z=a/b$ has positive order, and $a=z^E$, $b=z^d$. The ideal of these minors in the chart is $(E a,d b)$. In particular the order of $f$ at the chosen point is at least $d$, or at least $E$ when $d=0$ in $k$. A section of the pulled-back $\calO(3N^2-2)$ on the normalization has total zero degree $(3N^2-2)\deg C$ if nonzero. Compare the two bounds and use Theorem \ref{power}.
+\end{proof}
+
+The lower bound holds even if the interpolation points do not come from a rational curve. Conversely the high ramification needed to lift the line to site maps in the first example does not increase the interpolation cost over the algebraically closed field.
+
+\section{An exact answer for a monomial path}\label{monomial}
+Here we restrict the set of permitted samples to the path itself. Let $A$ be a finite set of nonnegative exponents containing $0$ and $D=\max A>0$. Divide all exponents by their gcd first, which does not change the set of sampled points over an algebraically closed field. In the following formulas $\gcd A=1$. Let $v_i$ for $i\in A$ be linearly independent, and take
+\[
+             p=[v_0],\qquad
+             U=\left\{\left[\sum_{i\in A} t^i v_i\right]:t\in k^\times\right\}.
+\]
+Let $c_-,c_+$ be the conductors of the numerical semigroups generated by $A$ and $D-A$, respectively, with conductor zero for all nonnegative integers. A conductor is the least integer from which every integer belongs. Put $\ell=\max(1,c_-)$.
+
+\begin{thm}[Both ends of the path]\label{ends}
+For all sufficiently large $j$ the exact minimum is
+\begin{equation}\label{exact}
+                s_j(p,U)=jD-c_+-\ell+2 .
+\end{equation}
+A sufficient threshold is the following. For each semigroup, choose representations of its least elements in all residue classes modulo $D$, and let $L$ bound all their lengths. It is enough that
+\[
+                   j\ge2L,\qquad jD\ge3(c_-+c_+)+8 .
+\]
+\end{thm}
+\begin{proof}
+Put $N=jD$ in this section, and write $jA$ for the sums of exactly $j$ elements with repetition and zeros allowed. The coefficient tensors at powers in $jA$ are independent. Indeed each is a nonempty sum of distinct basis words and the word sets are disjoint. The problem is therefore to write evaluation at zero on
+\[
+                          V_j=\Span\{t^a:a\in jA\}
+\]
+as a combination of evaluations at nonzero points. This reduction works over every characteristic.
+
+The set $jA$ contains $[\ell,N-c_+]$. For $a$ in the lower half of this interval, meaning $a\le N/2$, use the least representative in its residue class for the first semigroup and pad with copies of $D$. This takes at most $L+j/2$ terms. In the upper half reflect and use the second semigroup. If $c_->0$ then $\ell-1$ is missing, and if $c_+>0$ then $N-c_++1$ is missing. Put
+\[
+                       m=N-c_+-\ell+2 .
+\]
+The consecutive interval of positive exponents has length $m-1$. For $r\le m-1$ distinct nonzero samples, vanishing of the weighted evaluation sum on the first $r$ consecutive monomials forces every weight zero by the Vandermonde determinant. Thus $s_j\ge m$.
+
+For the reverse, if $m=N+1$ use ordinary interpolation. Otherwise put $s=N-m\ge0$ and choose $k_0$ strictly between $\max(s,\ell-1)$ and $m-s$, nonzero in the field. The stated bound on $N$ leaves at least two consecutive choices. Set
+\begin{equation}\label{poly}
+   Q(t)=Q_0(t)+\lambda t^{k_0},\qquad
+   Q_0(t)=1+t^m+
+          \begin{cases}
+           t^{\ell-1}& c_->0,\\
+           0& c_-=0.
+          \end{cases}
+\end{equation}
+For general $\lambda$ this polynomial has $m$ distinct nonzero roots. A repeated root would annul $tQ_0'-k_0Q_0$, a nonzero polynomial by its constant coefficient, and each such nonzero root determines $\lambda$.
+
+Use these roots as samples. It suffices to show that $P\in V_j$ vanishing on all of them satisfies $P(0)=0$, by dualizing the evaluation map. Write $P=QH$ with $\deg H\le s$ and $h_i=[t^i]H$, interpreted as zero outside the range. If $c_+>0$, the missing exponent $N-c_++1=m+\ell-1$ gives
+\[
+                           h_{\ell-1}=0 .
+\]
+Only the leading term of $Q$ can contribute there. If $c_+=0$ then $s=\ell-2$, giving the same conclusion. When $\ell=1$ this already gives $h_0=0$. Otherwise the other missing exponent $\ell-1$ gives $h_{\ell-1}+h_0=0$. In both cases $P(0)=0$, proving \eqref{exact}.
+\end{proof}
+
+\begin{cor}\label{twoterms}
+For the cusp path $\{0,E-1,E\}$ from Theorem \ref{big} the exact eventual cost on that path is
+\[
+                     jE-(E-1)(E-2)+2 .
+\]
+For the smooth example with support $\{0,E\}$ it is $j+1$ for every $j$.
+\end{cor}
+\begin{proof}
+The consecutive generators $E-1,E$ have conductor $(E-1)(E-2)$, as follows from the least representatives $0,E,\ldots,(E-2)E$ modulo $E-1$. The reflected list contains one. In the second case divide by the gcd and interpolate on a line.
+\end{proof}
+
+\paragraph{Reading the constant term.}
+The first formula concerns samples on the chosen path. It need not give the optimum on the whole orbit. For instance for exponents $\{0,3,5\}$ the two conductors are $8$ and $4$, giving $5j-10$. Reflect the path and use $\{0,2,5\}$ with its new target to interchange the two conductors. The cost is unchanged in this case. If precisely one conductor vanishes, interchanging the ends can change the answer by one.
+
+\paragraph{Weights on the samples.}
+The roots in \eqref{poly} also give the coefficients of a minimum expression. For $m\le N$ take $R$ to be the remainder of $P\in V_j$ modulo $Q$. In the proof applied to $P=QH+R$, the upper missing coefficient forces $h_{\ell-1}=0$ as before, since its index is at least $m$. Thus
+\begin{equation}\label{read}
+ P(0)=
+ \begin{cases}
+      R(0)&\ell=1,\\
+      R(0)-[t^{\ell-1}]R&\ell>1 .
+ \end{cases}
+\end{equation}
+For a root $\alpha$, apply the right side to the Lagrange basis polynomial $Q(t)/((t-\alpha)Q'(\alpha))$ to obtain its weight. This gives a certificate by polynomial division even before the roots are explicitly listed.
+
+\section{Changing the allowed field or the sampling set}\label{arithmetic}
+Let $F$ be any field, $p\in\PP(V)(F)$ and $S$ any subset of the $F$-points missing $p$. Define $s_j$ by \eqref{number} over $F$, permitting infinity. Define $D_F(p,S)$ to be the least positive integer $a$ such that
+\begin{equation}\label{large}
+  \sup\{\,|S\cap C|: C\text{ an integral curve over }\overline F,
+                       \ p\in C,\ \deg C\le a\,\}=\infty .
+\end{equation}
+An empty choice of $a$ gives infinity. Unboundedness suffices, with no assertion that a single curve has infinitely many allowed points. We only require $C$ to be a curve in the ambient projective space.
+
+\begin{thm}[Arbitrary samples]\label{any}
+One has $\lim_{j\to\infty}s_j/j=D_F(p,S)$, allowing infinity. For finite $D_F=D$,
+\[
+               D(j-D+3)-1\ \le\ s_j\ \le\ Dj+1
+\]
+for all sufficiently large $j$. The upper bound holds for every positive $j$.
+\end{thm}
+\begin{proof}
+Over $F$ the linear dependencies of a fixed set of vectors are detected after extending scalars to $\overline F$, by matrix rank. In particular every minimum expression gives the same circuit property over $\overline F$. Whenever \eqref{large} holds choose a curve with more than $aj$ allowed points. A degree-$j$ form vanishing on all these points must vanish on the curve by B\'ezout, hence at $p$. The dimension bound from \eqref{up} gives the upper bound over $F$.
+
+For the converse let $a$ be any positive integer such that the supremum for curves of degree less than $a$ is finite, bounded by $B\ge1$. In the proof of Lemma \ref{keep}, each component of degree less than $a$ through $p$ has at most $B$ samples and can be treated with at most $B$ hyperplanes. Each other component of degree $e$ requires at most degree $e$. Thus no circuit in degree $j\ge B(a-1)$ containing $p$ and otherwise supported in $S$ lies on a curve of total degree below $a$. The proof of \eqref{lo} gives $s_j\ge a(j-a+3)-1$ once $j\ge\max(1,2a-3,B(a-1))$. Take $a=D$ in the finite case, or let $a$ grow in the other case.
+\end{proof}
+
+\paragraph{A rational example of superlinear growth.}
+Over $\Q$ take $p=[1:0:\cdots:0]$ and $S=\{[1:q_1^a:\cdots:q_r^a]:a=1,2,\ldots\}$ for distinct rational primes $q_i$. Then exactly
+\[
+                              s_j=\binom{j+r}{r}.
+\]
+The degree-$j$ rows have the form $(b^a)_a$ for distinct positive integers $b$ consisting of all products of at most $j$ primes from the list, including the empty product. If $s$ samples with distinct exponents are used and $s<\binom{j+r}{r}$, choose $s$ distinct rows with $b>1$. Their matrix is invertible. Indeed a nonzero linear combination of $s$ powers in the variable $b$ has at most $s-1$ distinct positive roots by Descartes' rule. This forces all weights to vanish. Conversely using as many consecutive samples as rows gives a square Vandermonde matrix up to invertible factors. For $r\ge2$ the linear slope is infinite even though the sample set is Zariski dense in the ambient projective space.
+
+\section{Finite checks and a large symbolic certificate}
+The file \texttt{power\_interpolation.py} computes both endpoint conductors by shortest paths on residues. For a list with one interior exponent $a$, the least representatives are the first $D$ multiples of $a$, so it uses the closed conductor formula $(a-1)(D-1)$. For polynomial certificates the program checks separability and \eqref{read} on every allowed exponent by a linear recurrence modulo $Q$.
+
+\paragraph{A small certificate.}
+For $A=\{0,6,7\}$ take $j=14$. The sumset contains $84$ distinct exponents and all integers from $30$ through $98$. Exactly $70$ samples on this path suffice. Take the roots of $Q(t)=1+t^{29}+t^{70}$ in characteristic zero. The functional on the remainder is $[1]-[t^{29}]$, with $[1]$ denoting the constant coefficient. See \texttt{cusp-samples.json}. This is the path of the two closing terms at side $21$.
+
+\paragraph{The scale of the calculation.}
+For side $169$ the analogous exponents are $0,2^{40}-2,2^{40}-1$. At the sufficient threshold $j=3\,298\,534\,883\,317$, the certificate in \texttt{cusp-large-samples.json} describes
+\[
+                         2\,417\,851\,639\,219\,362\,744\,762\,375
+\]
+samples by three coefficients of a polynomial and two coefficients of a functional. This check is symbolic. It uses the endpoint argument, without enumerating roots or evaluating every exponent. In characteristic zero $1+t^r+t^m$ for $0<r<m$ has simple roots. Indeed a multiple root would satisfy $t^{m-r}=-r/m$ and $t^r=-m/(m-r)$ simultaneously, impossible in $\C$ by absolute values.
+
+\paragraph{Regression tests.}
+The script \texttt{check\_interpolation.py} checks all $255$ choices of a nonempty subset of $\{1,\ldots,8\}$ with zero adjoined, in characteristics $0,2,3,5$. Across the $1\,020$ certificates it verifies $37\,856$ coefficients by recurrence. Roots of a separable polynomial are interpreted in an algebraic closure, even when the polynomial has coefficients in a prime field. The script also constructs fifteen reduced grids over $\F_{101}$. It verifies the individual circuit relations and Hilbert functions, and tests the commuting operators in the formal extension through three copies of $W$ in each of $24$ constant pairs.
+
+\begin{thebibliography}{9}
+\bibitem{BGM} A. M. Bigatti, A. V. Geramita and J. C. Migliore,
+Geometric consequences of extremal behavior in a theorem of Macaulay,
+\emph{Trans. Amer. Math. Soc.} \textbf{346} (1994), 203--235.
+\bibitem{Order} \href{https://github.com/Jason1649/Math/blob/559839f0cf86013828428340570da71ee9793ecb/research/tensor-galois/tensor-forms/Tensor-Order.tex\#L82}{An exponential cost for tensor degeneration}, Theorems 1.1 and 3.1 and Proposition 4.1.
+\bibitem{Quadrics} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Commuting-Division-Coefficient-Forms-and-the-Artinian-Eisenbud-Green-Harris-Conjecture-September-23-2026/build/sections/09-consequences.tex\#L101}{Commuting division coefficient forms and the Artinian Eisenbud--Green--Harris conjecture}, 23 September 2026, quadratic Cayley--Bacharach.
+\bibitem{Prelim} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/build/rectangular/02-tensor-preliminaries.tex\#L15}{Complex matrix multiplication below $2.258$ and rectangular bounds}, 24 September 2026, tensor preliminaries.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, weighted degenerations and interpolation.
+\end{thebibliography}
+\end{document}

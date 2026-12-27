@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Galois actions and approximation degree}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Galois actions and approximation degree}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Galois actions in approximation degree\\[4pt]\large Reading intermediate fields from one pair of multiplication tensors}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum leading order of a polynomial tensor degeneration can decrease on extending the ground field. We realize the change by integer relations on a Galois set. In this family, up to a common scale, the possible positive functions on subgroups are exactly the conjugacy-invariant functions which are nondecreasing under inclusion and grow by at most subgroup index. One pair of simple multiplication tensors therefore detects the conjugacy class of the image of the absolute Galois group in any prescribed finite quotient. A second formula gives the degree of the remaining compositum. The rational example of side $33$ has minimum order $18$ over every field of characteristic zero without $\sqrt2$ and $9$ over every such field containing it.
+\end{abstract}
+
+\section{The measurement}
+Let $k$ be an infinite field, $L/k$ a finite Galois extension, and $\GG=\Gal(L/k)$. For an extension $E/k$ let $H_E\le\GG$ be the image of its absolute Galois group, using a common separable overfield for $E$ and $L$. The subgroup is defined up to conjugacy. Equivalently it is the group of $LE/E$ restricted to $L$. Write $e_E(T,T_0)$ for the least $e\ge0$ for which there are three independent polynomial matrices over $E$ satisfying
+\begin{equation}\label{degree}
+         W(t)\,T(U(t)x,V(t)y)\equiv t^e T_0(x,y)\pmod {t^{e+1}} .
+\end{equation}
+Use infinity when there are no such matrices. The minimum is unchanged for power series matrices by truncation. The power on the right is the leading order \emph{before} making a Laurent rescaling. The ordinary interpolation argument for a fixed witness \cite{Weights} instead works with the polynomial left after division. These two measurements can differ greatly \cite{Order,Interpolation}.
+
+\begin{thm}[Subgroup functions]\label{inverse}
+Let $f$ assign positive integers to the subgroups of $\GG$. Suppose it is invariant under conjugacy and satisfies
+\begin{equation}\label{sandwich}
+             f(K)\le f(H)\le[H:K] f(K)\qquad(K\le H\le\GG).
+\end{equation}
+Then for one pair of three-site tensors $T,T_0$ over $k$ and one integer $C>0$ we have
+\begin{equation}\label{read}
+                    e_E(T,T_0)=3C f(H_E)
+                         \quad\text{for every field } E/k.
+\end{equation}
+Both tensors are multiplication tensors of absolutely simple unital algebras. The full stabilizer of $T$ consists of just the two scalar factors. Conversely every finite cost function of the construction in \S\ref{system} satisfies \eqref{sandwich}. The converse concerns that construction, without a restriction on the site matrices used in \eqref{degree}.
+\end{thm}
+
+\begin{cor}[One number determines the subgroup]\label{subgroup}
+For any $L/k$ as above, one such pair determines the conjugacy class of $H_E$ for every extension $E$. In particular it determines $E\cap L$ up to conjugacy. For every subgroup $J$ it detects whether $L^J$ has a $k$-embedding into $E$.
+\end{cor}
+\begin{proof}
+List one $J_i$ in each conjugacy class of subgroups, $i=0,\ldots,b-1$. Set
+\[
+ f(H)=2^b+\sum_{i=0}^{b-1}2^i\,\bbone\{(\GG/J_i)^H=\varnothing\}.
+\]
+This is nondecreasing and the ratio of any two values is less than two. These properties imply \eqref{sandwich}. Reading the bits gives all classes into which $H$ embeds by conjugation as a subgroup. The smallest order among them determines its class. Fixed cosets are precisely embeddings of the corresponding intermediate field. For the intersection assertion use $L^{H_E}=E\cap L$ inside the common overfield.
+\end{proof}
+
+\begin{thm}[A degree formula]\label{field}
+For $r=[L:k]\ge2$ a different pair satisfies
+\begin{equation}\label{degreeformula}
+             e_E(T,T_0)=3(r+1)[LE:E]
+                        =3(r+1)\frac{r}{[L\cap E:k]}.
+\end{equation}
+There is also a construction for any finite list of finite $\GG$-sets, including nontransitive ones. It tests the existence of a fixed letter in each set at a common minimum order.
+\end{thm}
+
+The earlier linear readings \cite{Readings} concern isomorphism over individual fields and the possible readings in each degree. Here the two tensors are already in different geometric orbits. It is the cost of approaching one orbit from the other that changes. The proof retains all valuations on a system of distinguished lines. No search for a field having a prescribed local behavior is involved.
+
+\section{The integer system and the tensor table}\label{system}
+Let $\Lambda$ be a finite $\GG$-set. Consider a finite $\GG$-stable list of relations on positive integers $w_i$, $i\in\Lambda$, of the forms
+\begin{equation}\label{systemeq}
+                   w_i+w_j=w_l,\qquad w_i=w_j .
+\end{equation}
+Repeated addends are allowed. Assume there is a positive solution. For $H\le\GG$ put
+\[
+         F(H)=\min\{\max_i w_i:\ w\in\Z_{>0}^{\Lambda}
+                       \text{ satisfies \eqref{systemeq} and is fixed by }H\}.
+\]
+Take $\Lambda$ nonempty. All minima are finite, by summing translates of any solution, and $F$ satisfies \eqref{sandwich}. Indeed an $H$-fixed solution is $K$-fixed, and summing a $K$-fixed solution over $H/K$ produces an $H$-fixed solution of maximum at most $[H:K]$ times the original maximum.
+
+\begin{thm}[All integral orders]\label{systems}
+One pair over $k$ has
+\[
+                            e_E(T,T_0)=3 F(H_E).
+\]
+The possible valuations in its distinguished coordinates are precisely all the positive solutions fixed by $H_E$. On the original law the elementary divisor exponents consist of the negatives of these valuations, further copies for the equality coordinates specified below, and zeros for the fixed vectors. Each such solution is achieved by a diagonal change over a splitting field that descends to $E$.
+\end{thm}
+
+\subsection{Two fixed vectors for writing equations}
+Begin over $L$. Take vectors $a,b$, one vector $v_i$ for each variable, and one vector $z_\eta$ for each equality $\eta$ of the second type. Let $X$ be the span of this basis, on which $\GG$ acts semilinearly by permutation of the indicated labels, fixing $a,b$. We first write a commutative product on $X$.
+\begin{itemize}
+\item Set $a^2=a$ and $b^2=b$.
+\item For every equation $w_i+w_j=w_l$, put coefficient one at $v_l$ in $v_i v_j$.
+\item For each equality $\eta$ of $w_i,w_j$, put coefficient one at $z_\eta$ in both $b v_i$ and $b v_j$.
+\item Put coefficient $c_i$ at $a$ in $a v_i$.
+\end{itemize}
+A coefficient prescribed more than once is written once. Different outputs of a pair are all retained, the reverse products have the same entries and all other coefficients are zero. In particular any coefficient $c_i$ can be varied without changing the other entries. We use the two choices $\boldsymbol c=\bbone$ and $\boldsymbol c=0$.
+
+\subsection{Remembering the lines}
+For each basis vector $v$ of $X$ choose a scalar $\lambda_v\in L\setminus\{0,1\}$, all distinct, with $\lambda_{\gamma v}=\gamma\lambda_v$. For an orbit with stabilizer $J$, take a primitive element of $L^J/k$ and its conjugates, translating by a member of $k$ to avoid the finitely many earlier values and $0,1$. This is where infinitude of $k$ suffices. Add a vector $h$ with
+\begin{equation}\label{anchor}
+                      h^2=h,\qquad hv=\lambda_v v,\qquad vh=0
+                           \quad(v\in\text{the chosen basis of } X).
+\end{equation}
+The resulting laws $B_{\bbone}, B_0$ descend to $k$ by the indicated semilinear action. Take $T=A(B_{\bbone})$ and $T_0=A(B_0)$ in the construction of \cite[Theorem 1.1]{Exact}, of side $N=4m+5$ when the law has rank $m$. This is a bilinear table over the base field. Its only independent site comparisons are
+\[
+       (cH_g,dH_g,cdH_g),\qquad H_g\simeq
+           g^{\oplus2}\oplus((g^{-1})^\vee)^{\oplus2}\oplus I_5 ,
+\]
+where $g$ is a law isomorphism. The order of the blocks and the table are given in \cite[\S2]{Limits}.
+
+\begin{lem}[Intrinsic lines]\label{lines}
+Over the splitting field, every isomorphism between these laws, or between laws with other $c_i$, preserves $h$ and all the indicated lines. The assertion holds over algebras over the splitting field. The full automorphism group scheme of the source law is trivial.
+\end{lem}
+\begin{proof}
+The image of the commutator map is $X$, by the distinct nonzero eigenvalues in \eqref{anchor} and commutativity within $X$. The quotient has a unit. For any lift $z$ of that unit the commutator $x\mapsto zx-xz$ on $X$ acts diagonally by the specified eigenvalues. Polynomial projections recover the individual lines. These statements hold over rings since differences of distinct eigenvalues are units.
+
+Recover $h$ as the lift of the quotient unit satisfying
+\[
+                            Xh=0,\qquad zh=h .
+\]
+The given $h$ works. A difference $v$ of two solutions lies in $X$, satisfies $Xv=0$ and $zv=v$, and has $vz=0$ by commutativity within $X$ and $Xh=0$. It would be a commutator eigenvector of eigenvalue one, hence vanishes. An automorphism scales each basis vector of $X$ independently before the product equations are imposed. The squares fix $a,b$, the entries $a v_i=a$ in the source fix all $v_i$, and then the equality entries fix all $z_\eta$. This proves the last claim.
+\end{proof}
+
+\section{Every degeneration gives a solution}\label{dvr}
+We use the integral model and valuation theorems of \cite[Corollary 1.3 and Theorems 6.1--6.2]{Limits}. We recall their force here. A polynomial witness \eqref{degree} between these two encoded products gives $g\in\GL_m(E((t)))$ for which
+\begin{equation}\label{lift}
+                 B_R=g B_{\bbone}\ \text{ is integral},\qquad
+                 B_R\bmod t\simeq B_0,\qquad
+                 e\ge3R(g),
+\end{equation}
+where $R(g)$ is the largest absolute elementary divisor exponent. Conversely any such law change gives a witness with $e=3R(g)$. The reason for the factor three is the two copies of each exponent and its negative in $H_g$. Integrality of both input matrices and the output matrix in \eqref{degree} requires three shifts, each at least $R(g)$. The essential lifting step in that result recovers an integral law model from the tensor, even when the original three matrices are unrelated.
+
+\begin{proof}[Proof of Theorem \ref{systems}]
+Extend constants from $E$ to $LE$ and put $R=LE[[t]]$. The elementary divisor exponents do not change. On the integral law $B_R$ the following operations give a basis over $R$.
+\begin{enumerate}
+\item The commutator map has rank $m-1$ both generically and on the special fiber, so its image $X_R$ is a direct summand by a unit minor. It is a commutative ideal by the generic identities. The free quotient of rank one has a product with unit coefficient in any basis by reduction. Lift its unit to $z$.
+\item The polynomial projections of the commutator with $z$ act on $X_R$. The projection identities hold generically and hence integrally. They give direct summand lines with the specified labels. The linear system for $h$ in Lemma \ref{lines} has full column rank on the special fiber. A unit minor solves it and the remaining identities hold by the generic solution. The recovered vector equals $g h$.
+\item For each basis line choose as generator the primitive vector $t^{w_v}g v$, with $w_v\in\Z$. This lies on the recovered line since the commutator is intrinsic. The exponents are independent of unit changes of generator. They are invariant under $H_E$ acting on the indices, since the integral model and $g$ are defined over $E$ and the labels are permuted. In the basis thus obtained the exponents of $g$ are $0$ on $h$ and $-w_v$ on the other basis vectors.
+\end{enumerate}
+Each coefficient at $v_l$ in $v_i v_j$ originally equal to one is now $t^{w_i+w_j-w_l}$. The same formula applies to the two fixed vectors and the extra lines. All prescribed entries except the $a v_i$ terms are units on the special fiber, by its isomorphism to $B_0$ and the intrinsic lines. Thus $w_a=w_b=0$, the first type of equation holds, and $w_{z_\eta}=w_i=w_j$ for every equality. The entries at $a$ in $a v_i$ are $t^{w_i}$ and vanish on reduction, forcing strict positivity. We obtain \eqref{systemeq} and the radius is exactly $\max_i w_i$.
+
+Conversely scale the labelled vectors by $t^{-w_v}$, fixing $h,a,b$ and using the forced weights on $z_\eta$. This change descends by invariance. All constant coefficients are preserved, and each variable coefficient $c_i$ becomes $t^{w_i}$. Thus the limit is $B_0$. In \eqref{degree} the matrices
+\[
+                 U=V=t^{R(g)} H_g^{-1},\qquad
+                 W=t^{R(g)} H_g
+\]
+are polynomial after descent and realize the asserted exponent. This proves both the necessity for arbitrary site changes and the sufficiency by explicit monomials on the split labels.
+\end{proof}
+
+\paragraph{An order statistic for a list of sets.}
+Let $X_i$ be nonempty finite $\GG$-sets of sizes $r_i$ and let $M_i>r_i$ be integers. Take a common positive variable $q$, and variables $w_{ix}>0$ satisfying
+\begin{equation}\label{sizes}
+                    \sum_{x\in X_i} w_{ix}=M_iq
+                                     \qquad\text{for all } i .
+\end{equation}
+Write $N_i(H)$ for the additive monoid generated by the sizes of the $H$-orbits on $X_i$. A value $q>0$ occurs in an $H$-fixed solution exactly when
+\begin{equation}\label{shift}
+                      M_i q-r_i\in N_i(H) \quad\text{for all }i.
+\end{equation}
+Indeed subtract one from every variable on the left and retain one nonnegative integer per orbit. The condition is nonempty for all $H$, since one may take $q$ a sufficiently large common multiple of all the sizes $r_i$.
+
+Use extra variables for the partial sums on both sides of \eqref{sizes}, and equate the final sums. Include all $\GG$-translates of the calculations, with distinct intermediate variables when needed. Given the original variables every calculation has unique values, so no new solvability condition is introduced. All the extra weights are at most $\max_i M_i q$ and the maximum itself occurs. This converts \eqref{sizes} to the permitted system \eqref{systemeq} and gives the exact order
+\begin{equation}\label{list}
+          e_E=3\max_i M_i\ \min\{q\ge1:\eqref{shift}
+                                          \text{ holds for }H=H_E\}.
+\end{equation}
+One may reuse partial sums with identical summands. A multiple $a q$ requires only a binary addition chain.
+
+\begin{proof}[Proof of Theorem \ref{field}]
+For $M_i=r_i+1$, the value $q=1$ occurs if and only if every $X_i$ has an $H_E$-fixed point. For the degree assertion take a single regular $\GG$-set of size $r$, so all orbit sizes are $|H_E|$. Then $(r+1)q-r$ is a nonnegative multiple of $|H_E|$ precisely when $q$ is a positive multiple of $|H_E|$. The least such value gives \eqref{degreeformula}.
+\end{proof}
+
+\begin{cor}[Simultaneous gcds]\label{gcd}
+With $M_i=r_i^2+1$, the minimum in \eqref{list} is the least common multiple of the integers $\gcd N_i(H_E)$. Equivalently, for the corresponding finite \'etale algebras after extension to $E$, take the gcd of field degrees in each algebra and then the lcm over the list.
+\end{cor}
+\begin{proof}
+Let $a$ be the gcd of the orbit sizes in one list of total $r$. Necessity follows modulo $a$. For sufficiency divide the orbit sizes by $a$. With $m$ their minimum, every residue modulo $m$ is obtained by a sum of at most $m-1$ terms, by a shortest path on the residues. Hence the original monoid contains every multiple of $a$ at least $(m-1)r\le (r-1)r$. The candidate $(r^2+1)q-r$ is above this bound for $q\ge1$.
+\end{proof}
+
+\section{Prescribing the entire function}\label{proof}
+\begin{proof}[Proof of Theorem \ref{inverse}]
+Take a representative $J$ of every conjugacy class of subgroups and put
+\[
+          S=\coprod_J \GG/J,\qquad
+          a_s=f(J)\quad(s\in\GG/J),\qquad
+          B=\max_J f(J),\quad A=\sum_{s\in S}a_s .
+\]
+First permit nonnegative variables $x_s$, invariant under $H$, with positive cost $\sum a_s x_s$. Its minimum is the least cost of an individual $H$-orbit. On the orbit of $gJ$ this is
+\[
+       [H:H\cap gJg^{-1}] f(J)
+       \ \ge\ [H:H\cap gJg^{-1}] f(H\cap gJg^{-1})
+       \ \ge\ f(H).
+\]
+A fixed coset for $J$ conjugate to $H$ attains equality.
+
+To make precisely this minimum accessible with strict positivity, take positive variables $q,y_s,z_s$ and homogeneous equations
+\begin{align}
+             \sum_{s\in S}a_s y_s&=(A+1)q,\label{budget}\\
+                       z_s+Bq&=(B+1)y_s .\label{offset}
+\end{align}
+Given a nonnegative solution of cost $q>0$ take $y_s=x_s+q$ and $z_s=(B+1)x_s+q$. Conversely a solution with $q\le B$ gives integers $x_s=y_s-q$ and $z_s=(B+1)x_s+q>0$. No $x_s$ can be negative. Their cost is $q$ by \eqref{budget}. Since there is always a solution with $q=f(H)\le B$, the least $q$ is exactly $f(H)$. This step prevents an additive translation of the intended measurement.
+
+Use binary addition and partial sums as for \eqref{sizes}. All weights introduced so far are bounded by
+\[
+                              Cq=(B+1)(A+1)q .
+\]
+Indeed $y_s\le (A+1)q$ and each intermediate weight on a side of an equality is at most its total. Adjoin a calculation of the single weight $Cq$ and keep that weight as one more positive variable. Use all translates under $\GG$. The maximum is now exactly $Cq$ for every solution. Apply Theorem \ref{systems}. Conversely \eqref{sandwich} holds for that construction by the translate argument in \S\ref{system}.
+\end{proof}
+
+\paragraph{What has been classified.}
+The theorem realizes every function with the two order inequalities up to a common factor, by a single pair over the base. It does not assume that optimal changes are equivariant before lifting. Positivity and equivariance of their integer exponents follow from the vanishing coefficients and the commutator lines of the law. No converse is claimed for unrelated pairs of tensors.
+
+\section{Two integer pairs with explicit field maps}\label{small}
+The two examples use \eqref{sizes} for a regular set and $M=r+1$. The last additions on both sides have a common output. Therefore the equality vectors and the vector $b$ are unnecessary. Only $u$ of weight $q$ and the letter vectors use the disappearing coefficients $a v=a$. This suffices for positivity of every other weight by addition. The proof of Theorem \ref{systems} applies verbatim with these omissions, since the products defining the other weights also force the corresponding scalars in a source automorphism.
+
+\subsection{The quadratic example}
+Over $\Q(\sqrt2)$ take seven basis vectors $h,a,u,p,v,x_+,x_-$. Use \eqref{anchor} with eigenvalues $2,3,4,5,\sqrt2,-\sqrt2$ in order after $h$. The commutative table on $X$ is
+\[
+                 a^2=a,\quad u^2=p,\quad pu=v,\quad
+                      x_+x_-=v,\quad a u=a x_+=a x_-=\epsilon a ,
+\]
+where $\epsilon=1$ in the source and $0$ in the target. Unspecified products are zero. Use $x=x_++x_-$ and $z=\sqrt2(x_+-x_-)$ as the last two rational basis vectors. Then
+\[
+         h x=z,\quad h z=2x,\quad
+         x^2=2v,\quad z^2=-4v,\quad a x=2\epsilon a,\quad a z=0 .
+\]
+The table is integral. The cost on the resulting tensors of side $33$ is $9$ if $\sqrt2\in E$ and $18$ otherwise over every characteristic-zero field $E$. In fact $w_++w_-=3q$ with $w_\pm>0$. Split weights $(2,1)$ work at $q=1$. Equal weights first work at $(3,3)$ and $q=2$.
+
+\subsection{A nonabelian example}
+Let $\alpha^3=2$, $\delta^2=-3$, and $L=\Q(\alpha,\delta)$. Write $r_0=\alpha,r_1,r_2$ for the roots of $Z^3-2$. Its discriminant is $-108$ and it is irreducible at the Eisenstein prime two, so $\Gal(L/\Q)=S_3$. The six pairs $(r_i,\pm\delta)$ form a regular set.
+
+We use nineteen basis vectors. They are $h,a,u,p,v,r,s$, six letters $x_{i,\pm}$, three $y_i$ and three $z_i$. The first six eigenvalues after $h$ are $2,\ldots,7$ in order. The others are
+\[
+                 r_i\pm\delta,\qquad 8+r_i,\qquad 9+r_i
+\]
+in the three indicated families. They are distinct and avoid zero and one. For example $1,\alpha$ are independent over $\Q(\delta)$ and $r_i/\alpha$ are the three distinct cube roots of unity. Within each fixed $i$ the constant offsets are distinct.
+
+Use the commutative product on $X$ given by
+\begin{align*}
+          &a^2=a,\quad u^2=p,\quad p^2=v,\quad pv=r,\quad ur=s,\\
+          &x_{i,+}x_{i,-}=y_i,\quad
+            y_i y_j=z_k\quad(\{i,j,k\}=\{0,1,2\}),\qquad y_i z_i=s,\\
+          &a u=a x_{i,\pm}=\epsilon a .
+\end{align*}
+Thus $s$ has weight $7q$ and also the sum of the six letter weights. The positive weights on a regular set have to be constant on each orbit of a subgroup of order $q_0=[LE:E]$. Each orbit has $q_0$ letters. The smallest $q$ is $q_0$, by Theorem \ref{field}. The four changes below use the real root as chosen generator of the cubic field.
+\begin{center}
+\begin{tabular}{lrrll}
+$E$ & $q$ & $e_E$ & letters of exceptional weight & other letters\\\hline
+$\Q$ &6&126& none &7\\
+$\Q(\delta)$ &3&63& $x_{i,+}$ of weight $6$ &1\\
+$\Q(\alpha)$ &2&42& $x_{0,\pm}$ of weight $5$ &1\\
+$L$ &1&21& $x_{0,+}$ of weight $2$ &1
+\end{tabular}
+\end{center}
+In particular in this $S_3$ example the answer determines the entire subgroup class over every characteristic-zero field.
+
+For the rational basis keep the first seven vectors and use $0\le j\le2$, $0\le l\le1$ in
+\[
+   X_{jl}=\sum_{i,\pm}r_i^j(\pm\delta)^l x_{i,\pm},\qquad
+   Y_j=\sum_i r_i^j y_i,\qquad Z_j=\sum_i r_i^j z_i .
+\]
+The Vandermonde matrices are invertible. Multiplication by $h$ on $X_{jl}$ adds the two shifts $j\mapsto j+1$, $l\mapsto l+1$, reducing by $r_i^3=2$ and $\delta^2=-3$. The $Y,Z$ shifts have the additional scalar $8,9$ respectively. Products of $X_{j0}$ with $X_{k0}$ give $2Y_{j+k}$, products of $X_{j1}$ with $X_{k1}$ give $6Y_{j+k}$ and mixed ones vanish. Indices at least three reduce with a factor of two. Also
+\[
+     Y_jY_k=\begin{cases}
+              2 Z_{j+k}&j=k,\\
+              - Z_{j+k}&j\ne k,
+            \end{cases}
+       \qquad
+     Y_j Z_k=\left(\sum_i r_i^{j+k}\right)s .
+\]
+The first identity follows by writing the other two roots as the remaining root times the two primitive cube roots of unity. Only $aX_{00}=6\epsilon a$ survives among the $aX_{jl}$. These are integer tables.
+
+\paragraph{Independent polynomial changes.}
+In both examples the weight on $h,a$ is zero. Given the other weights, form the matrix of $t^{-w}$ on each eigenspace in the rational basis. The entries use only the indicated extension. For instance the projector onto $x_{0,+}$ on the $X$ block has row $(i,l)$ and column $(j,m)$ equal to
+\[
+                         \alpha^{j-i}\delta^{m-l}/6 .
+\]
+The other projectors follow by summing their conjugates. The construction in \eqref{lift} then gives the three site matrices. The common denominator is $4$ in the quadratic example and $36$ in the nonabelian one.
+
+\section{Reproduction and scope}
+\texttt{valuation\_tables.py} writes the two sparse rational pairs and the six polynomial triples to \texttt{valuation-33.json} and \texttt{valuation-81.json}. The source arrays have $122$ and $336$ nonzero entries. Run \texttt{python3 -B check\_valuations.py} for the exact coefficient computation. It uses the two indicated power bases, checks the subfields, multiplies the input and output matrices to a scalar monomial times the identity, and groups the complete transformed arrays by exponent. There are $2\,197\,638$ leading coefficients counting zeros. The positive error powers after removing the leading one are
+\[
+\begin{array}{c|cc}
+ N=33&q=2&q=1\\\hline
+ & 2,3 & 1,2
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+ N=81&q=6&q=3&q=2&q=1\\\hline
+ &6,7&1,3,6&1,2,5&1,2 .
+\end{array}
+\]
+
+\texttt{galois\_orders.py} accepts a finite permutation group, builds all the subgroup actions, and turns an admissible profile into the addition relations and an equivariant product table with symbolic eigenvalue labels. It leaves the choice of the realizing Galois extension and primitive elements to the field-specific construction. Of the $9^4=6\,561$ functions with values one through nine on the subgroup classes of $S_3$, exactly $335$ satisfy \eqref{sandwich}. Computing all orbit prices independently gives the same answer. For each of the $335$ cases we solve the constructed relations for all six subgroups. With the binary tests of Corollary \ref{subgroup} the program realizes all four subgroup classes of $S_3$ and all eleven of $S_4$. The uncompressed constructions have sides $1049$ and $18\,717$. The much smaller $S_3$ pair above uses the fact that in $S_3$ the subgroup order determines its conjugacy class.
+
+\begin{thebibliography}{10}
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1.
+\bibitem{Readings} \href{https://github.com/Jason1649/Math/blob/dadd6a417d945cf3822f95c717167e2a82a551a0/research/tensor-galois/tensor-forms/Tensor-Readings.tex\#L92}{Linear readings on one tensor orbit}, Theorem 1.1.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L278}{Three-site limits of bilinear products}, Theorems 6.1 and 6.2.
+\bibitem{Order} \href{https://github.com/Jason1649/Math/blob/559839f0cf86013828428340570da71ee9793ecb/research/tensor-galois/tensor-forms/Tensor-Order.tex\#L82}{An exponential cost for tensor degeneration}, Theorem 1.1.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L90}{The cost of interpolating tensor powers}, Theorem 1.1.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, interpolation.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The cost of permutation symmetry}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The cost of permutation symmetry}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Perm}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\RP}{R_{\mathrm{perm}}}
+\newcommand{\kkb}{\overline{k}}
+\newcommand{\bo}{\mathbf 1}
+\title{The cost of permutation symmetry\\[4pt]\large Rank decompositions of the powers of the three-site $W$ tensor}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The usual interpolation algorithm for the $j$-th power of the three-site $W$ tensor uses $O(j2^j)$ rank-one terms. We prove a matching order lower bound for every algorithm whose multiset of summands is preserved by permuting the copies. Over every field the lower limit of the cost divided by $j2^j$ is at least $1/4$. The proof separates the different subset sizes by polynomials in eight entries and forces a triangular matrix for each size. A small-index argument and a differential identity cover arbitrary orbits of summands. No restriction is imposed on how a local vector entangles the copies. The multiset hypothesis matters. We do not obtain a superconstant overhead for unrestricted rank.
+\end{abstract}
+
+\section{What a symmetric algorithm pays}\label{main}
+Let $V=k^2$ over a field $k$. Write $e_{abc}=e_a\otimes e_b\otimes e_c$ and put
+\[
+       T=e_{000}+e_{111},\qquad W=e_{100}+e_{010}+e_{001}.
+\]
+In quantum terminology these are the unnormalized GHZ and $W$ states. Regroup powers by the three sites, so the ambient space is $(V^{\otimes j})^{\otimes 3}$. A rank-one term is a nonzero $u\otimes v\otimes w$ in these three spaces. An element of $\Perm_j$ acts on all three vectors by the same permutation of positions.
+
+Let $\RP(j)$ be the least number of rank-one terms summing to $W^{\otimes j}$ such that every permutation preserves the multiset of terms, including coefficients. This is the cost of an algorithm for multiplication in
+$k[x_1,\ldots,x_j]/(x_i^2:1\le i\le j)$
+with this symmetry on the rank-one summands. Indeed the pairing that reads the coefficient of $x_1\cdots x_j$ in a product is perfect. In its monomial basis the trilinear form that reads this coefficient in a product of three inputs is precisely $W^{\otimes j}$.
+
+Write $c_j$ for the least number of expressions of the form
+\begin{equation}\label{pack}
+         (M_A\otimes M_B\otimes M_C)T^{\otimes j},
+           \qquad M_i\in \End_{k[\Perm_j]}(V^{\otimes j}),
+\end{equation}
+summing to $W^{\otimes j}$. Each expression gives at most $2^j$ rank-one terms indexed by binary words. The local vectors are the corresponding columns of the three maps. The multiset after dropping zeros is preserved by permutations. In particular $\RP(j)\le 2^j c_j$.
+
+\begin{thm}\label{rank}
+Over \emph{every} field,
+\[
+      \liminf_{j\to\infty}\frac{\RP(j)}{j2^j}\ \ge\ \frac14,
+        \qquad \RP(j)\le 2^j c_j=O_k(j2^j).
+\]
+One has $c_j\ge \lfloor(j-1)/4\rfloor$ for all $j$ and
+$\liminf c_j/j\ge 1/4$. Over infinite fields $c_j\le j+1$.
+\end{thm}
+
+In fact the finite lower bound on $c_j$ below is slightly stronger. For the upper bound, use the identity for $s\ne0$
+\begin{equation}\label{line}
+ W+s e_{110}=(e_0+s e_1)^{\otimes2}\otimes (s^{-1}e_0)
+             + e_0^{\otimes2}\otimes(e_1-s^{-1}e_0).
+\end{equation}
+The two terms are obtained from the two input letters of $T$. Thus $W$ is a geometric limit of restrictions. Over an infinite field interpolate at zero using $j+1$ distinct nonzero values of $s$. Over any field apply \cite[Theorem 1.1]{Symmetry}, which uses a truncated polynomial algebra and, over finite fields, interpolation on curves. This proves the upper bounds. In particular they apply even when a fixed finite set of repeated single-matrix evaluations would eventually fail.
+
+\paragraph{Strategy.}
+There are about $\sqrt j$ relevant sizes of nearly balanced subsets. For each size we produce a separate matrix with about $j/2$ prescribed anti-diagonal entries. A term indexed by subsets of the wrong size contributes zero. Each matching orbit of subsets contributes rank at most one. A general orbit of low enough cost is either killed by a determinant, indexed by two large blocks, or has one extra marked position. In the last case we prove a bounded rank contribution. There are too few such expensive orbits to affect the leading lower bound.
+
+\section{Separating the two input letters}\label{polys}
+For a tensor $Z$ of format $2\times2\times2$ let $Z_0,Z_1$ be its two matrix slices at $A$. Write
+\[
+ \det(sZ_0+tZ_1)=s^2 F_A+st J+t^2 H_A,\qquad
+ \Delta=J^2-4F_AH_A,\qquad a=Z_{000},\quad x=Z_{100}.
+\]
+Use $F_B,F_C$ for the corresponding determinants of the zero slices. On $Z=(A\otimes B\otimes C)T$ let
+\[
+  U=A_0\otimes B_0\otimes C_0,\quad V'=A_1\otimes B_1\otimes C_1,
+  \qquad D=d_A d_B d_C,\quad d_i=\det i,
+\]
+where subscripts on the matrices denote columns. Write $L=U_{000},\, M=V'_{000},\, X=U_{100},\,Y=V'_{100}$, so $a=L+M$, $x=X+Y$. All the following pullbacks are polynomial identities over $\Z$.
+\[
+ F_A=z_A d_Bd_C,\quad z_A=A_{00}A_{01},
+ \qquad J=(A_{00}A_{11}+A_{01}A_{10})d_Bd_C,
+ \qquad \Delta=D^2 .
+\]
+The same formula for $F$ holds after permuting sites. Define
+\begin{align}
+ P&=F_AF_BF_C=D^2 LM, & E&=J F_B F_C=D^2(LY+MX),\nonumber\\
+ I&=aJ-2xF_A=D(L-M), & I'&=2aH_A-xJ=D(X-Y).\label{essential}
+\end{align}
+Here and below an equality with column variables means equality after pullback. For example $H_A=A_{10}A_{11}d_Bd_C$. Substituting these expressions verifies \eqref{essential} directly.
+
+
+\begin{lem}[Prescribing the imbalance]\label{imb}
+For $h\ge1$ define
+\begin{align*}
+     R_1&=x,              & R_2&=a^2H_A-x^2 F_A,\\
+     Q_1&=I',             & Q_2&=\Delta a x-E .
+\end{align*}
+Continue both sequences by $B_{h+2}=I B_{h+1}+P B_h$. They have degrees $3h-2,3h$ respectively and satisfy
+\begin{align}
+ R_h(U+V')&=D^{h-1}\big(L^{h-1}X+(-1)^{h-1}M^{h-1}Y\big),\label{r}\\
+ Q_h(U+V')&=D^h\big(L^{h-1}X-(-1)^{h-1}M^{h-1}Y\big).\label{q}
+\end{align}
+At $W$, $R_h=1$ and $Q_h=0$.
+\end{lem}
+\begin{proof}
+For $R_2$ expand $a^2H_A-x^2F_A$. The mixed terms cancel, leaving $D(LX-MY)$. The other three base cases follow from \eqref{essential}. The roots of $t^2-I t-P$ after substitution are $DL,-DM$, giving both recurrences. At $W$ we have
+\[
+    F_A=F_B=F_C=-1,\quad a=J=H_A=0,\quad x=1,\quad
+    I=2,\quad P=-1 .
+\]
+The initial values are $1,1$ and $0,0$, preserved by the recurrence. This argument needs neither division by two nor division by $h$.
+\end{proof}
+
+\section{A matrix for each unequal pair of sizes}\label{matrix}
+Fix $h\ge1$ with $j=2n+3h-2$, $n\ge0$. Write $m=n+h-1$, so $j=2m+h$. For $u,v\ge0$, $u+v\le n$, set $r=n-u-v$ and define a degree-$j$ polynomial
+\begin{equation}\label{board}
+       f_{uv}=(-1)^n F_A^u F_B^v
+       \begin{cases}
+           \Delta^{r/2} R_h,& r\ \text{even},\\
+           \Delta^{(r-1)/2} Q_h,& r\ \text{odd}.
+       \end{cases}
+\end{equation}
+Its value at $W$ is $\bo_{u+v=n}$. Any completion of these entries on the square $0\le u,v\le n$ has rank $n+1$ by reversing the columns.
+
+To see what one restricted term can do, set
+\[
+ S_0=L^{h-1}X,\qquad S_1=M^{h-1}Y .
+\]
+Each $S_i$ is a product of three single-site polynomials involving just column $i$, of degree $h$ on each site. Lemma \ref{imb} gives
+\begin{equation}\label{sep}
+ f_{uv}(U+V')=(-1)^n
+   \underbrace{d_A^{m-u}z_A^u}_{A}
+   \underbrace{d_B^{m-v}z_B^v}_{B}
+   \underbrace{d_C^m}_{C}
+       \left(S_0+(-1)^{h-1+n-u-v}S_1\right).
+\end{equation}
+Each of the two summands separates across sites, including the signs. The right side is defined on the entire square. At every site the two column degrees are $(m+h,m)$ for the first summand and $(m,m+h)$ for the second. The use of both sequences in \eqref{board} makes the row and column steps of size one in all characteristics.
+
+\subsection{Reading a polynomial on a symmetric sum}\label{reading}
+A homogeneous degree-$j$ polynomial $f$ is a linear functional on the simultaneous permutation invariants in the $j$-th tensor power. To evaluate a monomial, select its $j$ coordinates in any order. Invariant arrays have the same value on any two such orderings. This convention gives $f(Z)$ on $Z^{\otimes j}$, with no factorials.
+
+For an ordered partition of the positions into blocks of sizes $b_1,\ldots,b_l$, take three arbitrary local vectors fixed by the permutations within each block. Sum their tensor product over the distinct ordered partitions of those sizes, permuting the positions. To read $f$ on this sum, expand the polynomial
+\begin{equation}\label{multi}
+    f\left(\sum_{i=1}^l A_i\otimes B_i\otimes C_i\right)
+\end{equation}
+in independent binary columns. Retain column degrees $b_i$ at each site. Apply a linear functional at each site, independently. On a monomial the functional gives the entry of the chosen vector with precisely the monomial's counts of zeros and ones in each block.
+Indeed in each of the $j$ factors of a monomial of $f$ the expansion chooses one of the $l$ letters. The choices with the specified counts run through the ordered partitions exactly once. This proves the rule even in modular characteristic. We use the rule on an ordered partition sum whether or not some of its terms coincide.
+
+\begin{prop}[Two blocks]\label{two}
+On a sum indexed by two ordered blocks of sizes $b,j-b$, \eqref{board} vanishes unless $\{b,j-b\}=\{m,m+h\}$. In that case its values admit a rank-at-most-one completion. Consequently
+\begin{equation}\label{cj}
+          2c_j\ge n+1 .
+\end{equation}
+\end{prop}
+\begin{proof}
+In \eqref{sep} only one of the two summands can match the specified column degrees. Independent application of the three functionals in \eqref{multi} leaves the product of a function of $u$, a function of $v$ and a constant. This gives the claimed completion. A term of \eqref{pack} is a sum of two-block expressions, one for each weight $0,\ldots,j$ of its input word. At most two weights can contribute, giving \eqref{cj}.
+\end{proof}
+For odd $j$ take $h=1$ to get $c_j\ge\lceil(j+1)/4\rceil$. For even $j\ge4$ take $h=2$ to get $c_j\ge\lceil(j-2)/4\rceil$. For the two-block model alone we also obtain the explicit total lower bound
+\begin{equation}\label{finite}
+ B(j)=\sum_{\substack{h>0,\ h\equiv j\bmod 2\\3h\le j+2}}
+         \binom{j}{(j-h)/2}\big((j-3h)/2+2\big),
+\end{equation}
+counting ordered partition terms with multiplicity, even when the local vectors are arbitrary within the indicated symmetry.
+
+
+\section{One exceptional position}\label{one}
+Suppose the ordered partition has sizes $b,j-1-b,1$ with the first two blocks large. The singleton brings in a third input letter.
+
+\begin{lem}\label{singleton}
+On this ordered partition sum the entries \eqref{board} have a completion of rank at most eight. They are zero unless removing one letter from the counts $(m+h,m)$ or $(m,m+h)$ gives $(b,j-1-b)$.
+\end{lem}
+\begin{proof}
+Introduce three independent columns $p,q,s$ for the singleton. In \eqref{multi} the part with one use of this letter is the directional derivative
+\[
+           df_{uv}|_{U+V'}(p\otimes q\otimes s).
+\]
+Work first with $A,B,C$ invertible and write $p=\alpha_0 A_0+\alpha_1 A_1$, with analogous coefficients $\beta_i,\gamma_i$ for $q,s$. Each of the eight resulting terms has a majority letter $\rho\in\{0,1\}$. For example if the letters are $(i,\rho,\rho)$ the term is
+\[
+ \alpha_i\beta_\rho\gamma_\rho
+             \,\partial_{A_\rho}[A_i]\,f_{uv}(U+V').
+\]
+Here the derivative replaces column $A_\rho$ infinitesimally in direction $A_i$, differentiating the pullback \eqref{sep}. For three equal letters use site $A$. In the other cases differentiate at the site differing from the majority. This gives precisely one term per triple.
+
+In each of the two products of \eqref{sep} only a single site factor is differentiated. Multiplying by $D$ clears all denominators of the three coefficients. The result is a sum of at most sixteen products, each separated across sites. At each site its column degrees are the old degrees plus $(1,1)$ minus one occurrence of the majority letter. Indeed a coefficient $\alpha_i$ scales inversely with column $i$, while the derivative removes column $\rho$ and inserts column $i$. The calculation gives polynomial identities, valid without any invertibility assumption. The two possible orientations of \eqref{sep} cannot both match after fixing a triple and the requested degrees. This leaves at most eight products.
+
+Multiplication by $d_A$ is an injection on polynomials at site $A$. Extend any functional on the required space of polynomials to a functional on the space with degrees increased by $(1,1)$ by first prescribing its value on $d_A$ times that space. Do this independently at each site. We thus recover the reading of the original derivative from its multiple by $D$, with the same bound on completion rank. This also proves the support assertion.
+\end{proof}
+
+\section{Which orbits can contribute?}\label{groups}
+We recall two ingredients of the large-group argument in \cite{OpenAI}, the block count and Bochert's primitive-group bound. We need to allow intransitive subgroups and a polynomial multiple of $2^j$ in the index. The support theorem used in \cite{Parity} assumes an index below a binomial coefficient, too small here. Write $\Alt_X$ for the alternating group supported on a set $X$ and fixing its complement pointwise.
+
+\begin{lem}[Large blocks]\label{large}
+Fix $K,c>0$ and put $u_j=\lfloor j/2+c\sqrt j\rfloor$. For all sufficiently large $j$, let $H\le\Perm_j$ have index at most $Kj2^j$. Either $H$ contains $\Alt_X$ on more than $u_j$ positions, or there is an $H$-invariant partition with two blocks of sizes between $j-u_j-1$ and $u_j$, and at most one other position. The alternating groups supported on the two large blocks belong to $H$. The blocks may be interchanged.
+\end{lem}
+\begin{proof}
+Partition first into the orbits of $H$. Retain all orbits smaller than $j/10$ as individual parts. In an orbit of size $t\ge j/10$ use a block of smallest size $b\ge2$, allowing the full orbit, and its translates. Write $l=t/b$. The index is at least
+\[
+            \frac{t!}{(b!)^l l!}\ge \exp(-t)\,l^{t-l}.
+\]
+Here we used $t!\ge(t/e)^t$, $b!\le b^b$, $l!\le l^l$. As $l\le t/2$, the bound on the index makes $l$ bounded independently of $j$, so $b$ is at least a fixed positive multiple of $j$.
+
+On a minimal block $X$ of size $b$ the action of the setwise stabilizer $H_X$ is primitive. Indeed it is transitive and a nontrivial smaller block would also be a block in the full orbit. If the induced action fails to contain $\Alt_b$, Bochert's theorem \cite{DM} gives index at least $\lfloor b/2\rfloor!$ in $\Perm_b$. Since $[H:H_X]=l$ and the complementary action has order at most $(j-b)!$, this would give
+\[
+              [\Perm_j:H]\ge \binom jb\,\lfloor b/2\rfloor!/l,
+\]
+impossible for large $j$. The subgroup of $H_X$ fixing the complement pointwise acts by a normal subgroup of the induced action on $X$. For $b\ge5$ it is either trivial or contains $\Alt_b$. In the trivial case $|H_X|\le(j-b)!$, again impossible. This proves the assertion about the \emph{supported} alternating groups.
+
+Unless the first alternative holds, all part sizes $s_i$ are at most $u_j$. The total factor for permuting parts is bounded by a constant $C$ since there are at most ten large orbits, each with bounded $l$, and small orbits are fixed setwise. Thus $|H|\le C\prod_i s_i!$. If at least two positions remain outside the two largest parts, then
+\[
+                    \prod_i s_i!\ \le\ u_j!\,(j-u_j-2)!\,2!.
+\]
+Indeed $(u_j,j-u_j-2,2,0,\ldots)$ majorizes the sorted sizes for large $j$, and moving a unit from a smaller to a larger part increases the factorial product. But then
+\[
+       [\Perm_j:H]\ \ge\ (2C)^{-1}\binom{j}{u_j}(j-u_j)(j-u_j-1)
+                         =\Omega_c(2^j j^{3/2}),
+\]
+by Stirling's formula. The index hypothesis excludes this. The largest two parts now have size at least $j-u_j-1$, and hence both came from large orbits.
+\end{proof}
+
+
+\subsection{From subgroups to actual summands}\label{lift}
+Let $H$ stabilize a single nonzero rank-one summand. If $H$ contains $\Alt_X$ for $|X|\ge5$, then every local vector is fixed by $\Perm_X$. In fact each vector initially spans an invariant line. The alternating group is perfect, so the character on that line is trivial. Its orbits on binary words coincide with those of the symmetric group: some two letters on $X$ agree, so parity can be corrected without changing the word. In particular $H$ itself contains $\Perm_X$.
+
+Any orbit sum arising from the first alternative of Lemma \ref{large} gives zero on \eqref{board} whenever $m+h\le u_j$. To prove this directly on the output, realize $f_{uv}$ as a sum of functionals each alternating on $m$ disjoint pairs of $C$-positions. Indeed $F_A,H_A,J,F_B$ each supply one such pair by their two-row determinant expansions, and $\Delta$ supplies two. No pairs are needed from $F_C$. Thus $I,I'$ supply one each and $P,E$ supply two each. By the recurrences $R_h$ supplies $h-1$ and $Q_h$ supplies $h$. This gives $m$ pairs in \eqref{board}. For every translated summand the large symmetric set contains both positions of some pair since there are only $j-m=m+h$ positions available if at most one from each pair is used. Alternating contraction kills a symmetric pair even in characteristic two, as its two ordered contributions cancel. The argument uses our specified representative on ordered slots before summing the orbit.
+
+In the second alternative of Lemma \ref{large}, $H$ contains the product of the symmetric groups of both blocks. That product is the entire stabilizer unless the two blocks have equal size and a swap is also present. Without a swap the orbit sum is exactly an ordered partition sum as above. With a swap the ordered partition sum is twice the orbit sum. We use $h\ge 3$, so equal block sizes are excluded from the support in both Proposition \ref{two} and Lemma \ref{singleton}. Over characteristic different from two this already kills the orbit.
+
+In characteristic two each local vector in the swap case is fixed by the swap, since it spans an invariant line and the square of the swap fixes the vector. For each site use independent indeterminates for its entries constant on the orbits of the block permutations and the swap. Construct the corresponding orbit sum formally over the integer polynomial ring, with one term for each coset of the specified stabilizer. Twice this sum is the ordered partition sum. Its readings vanish by the same column-degree exclusion over the fraction field of characteristic zero. Hence the orbit readings are zero polynomials over $\Z$. Specializing the variables gives the desired vanishing also in characteristic two.
+
+\section{Summing over sizes}\label{sum}
+Fix $c>0$. Consider a minimum decomposition with invariant multiset. It is a union, counting multiplicity, of orbits of summands, and its cost is at most $Kj2^j$ for some fixed $K$ by the upper bound. Apply Lemma \ref{large}. Each orbit in its second alternative with a singleton has size at least
+\[
+              \frac j2\binom{j-1}{b}=\Omega_c(\sqrt j\,2^j),
+\]
+where $b$ is the size of one large block. Thus there are $O_{K,c}(\sqrt j)$ such orbits in total.
+
+For each $h\equiv j\bmod 2$ with $3\le h\le 2c\sqrt j$ the corresponding $m+h=(j+h)/2$ is at most $u_j$. Also $n=(j-3h+2)/2$ is nonnegative for large $j$. In the matrix for this $h$, the orbits with a singleton together contribute completion rank $O_{K,c}(\sqrt j)$ by Lemma \ref{singleton} and the swap argument. The other nonvanishing orbits must have precisely the two block sizes $(j\pm h)/2$, by Proposition \ref{two}. As completions add and every target completion has rank $n+1$, there must be at least
+\[
+                  n+1-O_{K,c}(\sqrt j)=j/2-O_{K,c}(\sqrt j)
+\]
+such orbits. Each costs $\binom{j}{(j-h)/2}$ and no such orbit counts for a different $h$. Summing proves
+\[
+      \RP(j)\ \ge\ \big(j/2-O_{K,c}(\sqrt j)\big)
+                \sum_{\substack{3\le h\le 2c\sqrt j\\ h\equiv j\bmod2}}
+                          \binom{j}{(j-h)/2}.
+\]
+Divide by $j2^j$. A fair binomial random variable has variance $j/4$, so the excluded tails beyond $c\sqrt j$ from the mean have total mass at most $1/(4c^2)$. The excluded central entries have mass $O(j^{-1/2})$. Symmetry splits the remaining mass equally. Taking the lower limit and then sending $c$ to infinity proves Theorem \ref{rank}.
+
+\paragraph{Scope.}
+This lower bound allows arbitrary local vectors in the original decomposition and arbitrary finite orbits, not just the ordered subsets in \eqref{finite}. It is the \emph{multiset} of rank-one tensors that must be preserved. A general decomposition of the invariant output need not have that property. Averaging its terms may introduce large orbits and division by a vanishing integer. Nothing here justifies imposing the symmetry at no cost.
+
+\paragraph{An open constant.}
+Even over $\mathbb C$ the argument leaves an interval from $1/4$ to $1$ for limit points of the normalized minimum. For each $h$ separately the triangular matrix method cannot demand more than $n+1$ independent rows. A sharper lower bound may require compatibility among different readings. Conversely the column vectors of a two-block orbit are much freer than the powers used in \eqref{line}.
+
+
+\section{Reproducible calculations}
+The script \texttt{w\_orbits.py} evaluates the tests and the finite two-block bound \eqref{finite}. The verifier \texttt{check\_w\_orbits.py} expands the pullbacks for all $60$ entries with $2n+3h-2\le10$. It checks $5\,514$ ordinary coefficients and the support of $43\,450$ singleton coefficients, then compares all $29\,394$ nonzero coefficients of the cleared derivative identities through degree eight. For the latter check the two computations are expansion with a square-zero marker and the eight column replacements in Lemma \ref{singleton}.
+
+The program also reads the output monomials on actual partitions of up to ten letters with randomly chosen local entries over $\F_2$ and $\F_3$. It tests $192$ zero readings, including the equal-block case with a swap by taking just one representative of each unordered partition. In addition $11\,040$ modular evaluations in five prime fields check the separated products and target values through power $135$. These are checks of the polynomial methods. The group bound is asymptotic and proved separately.
+
+\begin{center}
+\begin{tabular}{c|rrrr}
+$j$ &100&101&4096&4097\\\hline
+$B(j)/(j2^j)$ &0.179624&0.200217&0.237775&0.240894
+\end{tabular}
+\end{center}
+The finite numbers in this table apply only to the ordered two-block model.
+
+\begin{thebibliography}{9}
+\bibitem{DM} J.~D. Dixon and B. Mortimer, \emph{Permutation Groups}, Springer, 1996, Chapter 5, Bochert's bound for primitive groups.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/build/sections/weights.tex\#L63}{Finite congruence lattices: characterization and undecidability}, 24 September 2026, proof of the alternating subsequences lemma. The distinction between primitive groups and actions on blocks enters Lemma \ref{large}. We give the stronger block count needed at our index scale.
+\bibitem{Parity} \href{https://github.com/Jason1649/Math/blob/b93336b8112bcfcf5527fb5104b2070cb9e96f88/papers/02-Symmetric-Parity/paper.tex\#L534}{Optimal symmetric bounded-width presentations of binary parity}, appendix on small-index and FI hypotheses.
+\bibitem{Symmetry} \href{https://github.com/Jason1649/Math/blob/9d5750f2363889542fe9f2f57f49c967f965fb3b/research/tensor-galois/tensor-forms/Tensor-Symmetry.tex\#L82}{Tensor restrictions commuting with permutations}, Theorem 1.1 and the independent summation argument in the eight-site example.
+\end{thebibliography}
+\end{document}

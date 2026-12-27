@@ -1,0 +1,5 @@
+Rational Burnside projectors: 21027 exact marks across prime and composite moduli
+Composite constructions: q=4 singleton has sharp scale 8 and size 16; q=6 parity needs 12 points
+Vertical quotients: a rank-two q=4 parity table uses just two points, with exact cycle types
+Unrestricted optimizer: q=4 with four classes drops from 32 to 24 by code ordering, then to the sharp size 10 with a noncyclic stabilizer
+Extensions: inflation through moduli 4,8,16 preserves all proper restrictions, but modulus 6 does not; two coprime conductor pairs give the same C4² data

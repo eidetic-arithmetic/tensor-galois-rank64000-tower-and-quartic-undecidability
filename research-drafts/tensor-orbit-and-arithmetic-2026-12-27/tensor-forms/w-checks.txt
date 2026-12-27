@@ -1,0 +1,13 @@
+integer polynomial entries 60 two-block coefficients 5514
+singleton coefficients 43450 cleared coefficients through degree 8 29394
+direct equal-block zero tests 192 ordered slot evaluations 957012 nonzero monomial readings 2072
+larger modular tests 11040 up to power 135
+ordered two-block lower bound divided by j 2^j
+20 0.119210243
+21 0.169874963
+100 0.179623661
+101 0.200216754
+1000 0.225749757
+1001 0.232080237
+4096 0.237774912
+4097 0.240894442

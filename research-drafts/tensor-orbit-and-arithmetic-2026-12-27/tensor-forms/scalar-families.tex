@@ -1,0 +1,254 @@
+\section{The full extension rule by scalar Brauer classes}\label{sf:extension}
+
+We now allow arbitrary dependence on the individual finite
+extension $E/k$.  We give a description using only finite
+towers of number fields, ordinary Brauer classes and real
+labels.  In particular the tori can be chosen from one finite
+list once a splitting field is fixed, regardless of the rank
+of the original torus.  Multiplicities are allowed.
+
+\subsection{One list of tori for all extensions}\label{sf:torus}
+
+Fix a finite Galois extension $L/k$ of group $G$.  For
+$H\le G$ and a collection $\mathcal U$ of subgroups $U\le H$
+containing every cyclic subgroup of $H$, form
+\begin{equation}\label{sf:torusdef}
+ \begin{split}
+    F&=L^H,\qquad R=\prod_{U\in\mathcal U}L^U,\\
+    D_{H,\mathcal U}&=
+         \Res_{F/k}\big((\Res_{R/F}\Gm)/\Gm\big).
+ \end{split}
+\end{equation}
+The denominator is diagonal.  Also include the tori
+$\Res_{F/k}\Gm$ for all such $F$.
+
+\begin{thm}[Simultaneous detection]\label{sf:detect}
+For every $k$-torus $S$ split by $L$ there are finitely many
+maps $S\to D$ to members of this list such that for every
+finite extension $E/k$,
+\[
+                H^2(E,S)\longrightarrow\prod_D H^2(E,D)
+\]
+is injective.  The maps are computable from the character
+lattice.  They can be chosen to give a closed embedding of
+$S$ into the product.
+\end{thm}
+
+\begin{proof}
+Write $M=X^*(S)$, embed $M$ into a permutation lattice $C$
+with free quotient $Q$, and write $\pi:C\to Q$.  For each
+subgroup $U\le G$ use a basis of $M^U$ as characters over
+$L^U$.  By adjunction these give the first maps to
+$\Res_{L^U/k}\Gm$.  Already the maps at $U=1$ give a closed
+embedding since all characters are generated geometrically.
+If a class $\alpha\in H^2(E,S)$ is nonzero at a completion,
+these maps detect it.  Indeed for a chosen local embedding
+let $U$ be the image of the local Galois group in $G$.
+The local invariant characters detect the class by local
+duality, using invariant characters modulo norms at a real
+place.  The completion contains the indicated copy of $L^U$,
+so the corresponding local factor of the restricted map
+evaluates those characters.
+
+For $H,\mathcal U$ as in \eqref{sf:torusdef} consider all
+tuples
+\begin{equation}\label{sf:lifts}
+       q\in Q^H,\qquad c_U\in C^U,\qquad
+                         \pi(c_U)=q \quad(U\in\mathcal U).
+\end{equation}
+Write $C'=\bigoplus_{U\in\mathcal U}\Z[G/U]$ and $Q'=\Z[G/H]$,
+with $\pi':C'\to Q'$ induced by the coset projections.  Then
+$M'=\ker\pi'$ is the character lattice of $D_{H,\mathcal U}$.
+Sending the starting cosets of $C'$ to the corresponding $c_U$
+and the starting coset of $Q'$ to $q$ gives a commutative
+square of $G$-lattice maps from $\pi'$ to $\pi$.  On the
+kernels it gives $M'\to M$, hence $S\to D_{H,\mathcal U}$.
+Keep the maps from a basis of the finitely generated lattice
+\eqref{sf:lifts}.  Vanishing under these implies vanishing
+under the maps from every tuple by additivity.
+
+Suppose now $\alpha$ is locally zero but nonzero globally.
+Choose an embedding of $E$ and let $H=\Gal(LE/E)$ inside
+$G$.  Use the supported presentation of \cite[Theorem~2.1]{Genus}
+over $E$ with splitting field $LE$, and a finite set
+$\Sigma$ including all the required representatives.
+There is a test
+\[
+         y_w\in C^{U_w}\quad(w\in\Sigma),\qquad
+                           \pi(y_w)=q
+\]
+on which $\alpha$ evaluates nontrivially.  Here $U_w\le H$
+is a decomposition group.  The common value $q$ lies in
+$Q^H$ since the cyclic representatives occur.  Take
+$\mathcal U$ to be the subgroups of $H$ on which this $q$
+has an invariant lift to $C$.  These include every cyclic
+subgroup, using conjugation in $H$.  Take any one lift $c_U$
+for each such subgroup.
+
+For the new torus over $E$ use the test whose entry at $w$
+is the starting coset $[U_w]$ in the $U_w$ summand of $C'$.
+The common image is $[H]$.  The square just constructed takes
+this test to the tuple $(c_{U_w})_w$.  It differs from the
+original by local fixed characters in $M^{U_w}$, and therefore
+has the same evaluation by local triviality.  Functoriality
+of the supported presentation now gives a nonzero evaluation
+of the image of $\alpha$.  This proves the assertion.  The
+argument permits any number of positions having the same
+subgroup.  A single lift per subgroup works precisely because
+we have already tested all local classes.
+\end{proof}
+
+\subsection{An inverse theorem using towers of fields}\label{sf:tower}
+
+In the following rule we may use finitely many towers
+$k\subseteq F\to R$ with $F$ a field and $R$ a nonzero
+finite \'etale $F$-algebra.  In fact we may require that
+$R$ have a factor of local degree one at every place of $F$
+unramified in a common normal closure, and at every infinite
+place.  Given a finite set of objects, specify for each tower
+one ordinary polynomial per object
+\[
+            b_i(n)\in\Br(R)=\prod_{J\ {\rm factor\ of}\ R}\Br(J)
+\]
+of total degree at most two.  Its coefficients are Brauer
+classes and the scalar monomials are $1,n_j,n_jn_l$ including
+squares.  At each real place of $k$ specify arbitrary labels
+on objects and parities as in Theorem~\ref{qf:main}.
+
+\begin{thm}\label{sf:range}
+The following rules are exactly the full comparison tables
+on all finite extensions, for connected stabilizers on regular
+families in a common geometric orbit with the parameters and
+the group allowed to vary.  To compare $(i,n)$ with $(j,n')$
+over $E/k$ require both conditions.
+\begin{enumerate}
+\item The real labels agree at all real places with a real
+prolongation to $E$.
+\item For each tower and each field factor $W$ of $F\otimes_k E$
+there is a single scalar class $\lambda_W\in\Br(W)$ whose
+image in $\Br(R\otimes_F W)$ is the restriction of
+$b_i(n)-b_j(n')$.
+\end{enumerate}
+For torus stabilizers use only affine polynomials and omit
+condition~1.  In this latter case even a split parameter torus
+suffices.  The realizations use concise three-site arrays.
+\end{thm}
+\begin{proof}
+In the connected case take the central functions of
+Theorem~\ref{qf:main} and write them as ordinary polynomials
+by Lemma~\ref{qf:divide}.  Apply Theorem~\ref{sf:detect} to
+one splitting field.  For a target \eqref{sf:torusdef} the
+coefficient classes lift to $\Br(R)$ since $H^3(F,\Gm)=0$,
+by real detection and Hilbert~90 at real places.  Over a
+finite extension the sequence of the diagonal torus now says
+exactly that vanishing of a difference is condition~2.  A
+target $\Res_{F/k}\Gm$ is covered by taking $R=F\times F$
+and putting the class in one factor and zero in the other.
+The optional degree-one property follows from the cyclic
+subgroups in $\mathcal U$, since each decomposition group
+in question is cyclic and fixes a letter of the corresponding
+coset set.  In reverse take the product of the diagonal
+quotient tori and map the specified coefficients to their
+second cohomology.  Ordinary quadratic polynomials are
+admissible, so Theorem~\ref{qf:main} realizes every rule.
+
+For the torus case Theorem~\ref{qf:toricmain} gives the same
+argument with affine polynomials and no real labels.  We
+justify the additional assertion about split parameters in
+the next lemma.
+\end{proof}
+
+\begin{lem}\label{sf:split}
+Let $S$ be any torus and prescribe a finite list of affine
+functions with coefficients in $H^2(k,S)$.  There is a torus
+$T$ with a resolution $1\to S\to P\to T\to1$ for quasi-trivial
+$P$ and a list of $T$-torsors on a common \emph{split}
+parameter torus with those boundary functions on an affine
+lattice.  Equality of the functions after restriction is
+equivalent to isomorphism of the torsor fibers over every
+field extension.
+\end{lem}
+\begin{proof}
+Write $M=X_*(S)$.  Each slope is a sum of evaluations
+\[
+                \xi(a),\qquad \xi\in H^2(k,M),\quad a\in k^\times ,
+\]
+where $a$ gives the coefficient map $M\to S(\kk)$.
+Indeed use the permutation lift and apply
+Lemma~\ref{qf:ground} on each orbit field $F$.  Under
+$H^2(F,\Z)=H^1(F,\Q/\Z)$ evaluation at $a$ is precisely
+the cyclic class with scalar $a$, by the character boundary,
+and the evaluation commutes with Shapiro and the lattice
+maps.
+
+Choose $L/k$ finite Galois splitting $S$ and killing the
+finitely many classes $\xi$ and the constant terms.  For the
+$\xi$ one may use the finite cocycles representing them.
+Embed $S$ in $P=(\Res_{L/k}\Gm)^{\dim S}$ by split coordinates.
+By Shapiro the classes $\xi$ go to zero in $H^2(k,X_*(P))$,
+so they lift to $H^1(k,X_*(T))$ for $T=P/S$.  Likewise
+the constants lift to $H^1(k,T)$.  For each summand evaluate
+the lifted cocycle at a separate Laurent coordinate with value
+$a^{n_j}$ for the corresponding index.  This defines a torsor
+by descent over the full split parameter torus.  Its
+boundary at the lattice points is $n_j\xi(a)$ by naturality
+of the cocharacter sequence.  Add the constant torsors and
+use the injectivity of the boundary over every extension.
+Lemma~\ref{qf:free} produces free arrays when desired.
+\end{proof}
+
+\subsection{A numerical form of the scalar test}\label{sf:local}
+
+Condition~2 has a short test even when none of the tower
+degrees are bounded.  For a place $w$ of $W$ let
+$I_w$ be $\Q/\Z$ at finite places, its order-two subgroup
+at real places and zero at complex places.  At every field
+factor $B$ of $R\otimes_F W_w$ compute the invariant $a_B$
+of the indicated difference polynomial by multiplying its
+original local invariant by the relative local degree.  The
+conditions on one scalar $t_w\in I_w$ are
+\begin{equation}\label{sf:tests}
+                     [B:W_w]\,t_w=a_B\quad\text{for every }B .
+\end{equation}
+Use towers with the optional degree-one property.  Outside
+a finite list of base places containing ramification and
+the supports of the polynomial coefficients, the right hand
+sides are zero and the degree-one factor forces $t_w=0$.
+At the remaining positions reject an empty set of solutions.
+Otherwise take one solution $t_w^0$ at each and write $h_w$
+for the order of the common kernel in \eqref{sf:tests}.
+At a finite place this is the gcd of the displayed degrees.
+The remaining test is the single congruence
+\[
+                \left(\lcm_w h_w\right)\sum_w t_w^0=0
+                                                \quad\text{in }\Q/\Z .
+\]
+Indeed the possible changes of the sum form precisely the
+subgroup of that order, and reciprocity is sufficient for a
+global scalar of prescribed invariants with sum zero.  The
+local equations alone would omit this last test.
+
+\paragraph{A finite list with given bounds.}
+Fix a splitting field $L/k$ for the central torus, a finite
+set $\Sigma$ of base places and a positive integer $m$.
+Suppose the central coefficients of \eqref{qf:poly} are
+required to be killed by $m$ and locally zero outside $\Sigma$.
+There is then a finite list of elementary tests whose
+intersections give exactly the allowed full arithmetic rules,
+without a rank bound on the torus.  Use the list of
+Theorem~\ref{sf:detect} and enumerate all tuples of
+coefficients for the objects in $H^2_\Sigma(k,D)[m]$ for
+each listed $D$, with condition \eqref{qf:even}.  These
+groups and the real restrictions are computable by
+\S\ref{qf:columns}, enlarging $\Sigma$ there and then
+imposing zero at the added positions.  A map to a listed
+torus preserves the exponent and support requirements, so
+the injection gives necessity, and a product using any
+subset gives sufficiency.  Real labels require only finite
+partitions.  For split parameters also impose
+\eqref{qf:splitcond} by \eqref{qf:isoker}, which is legitimate
+since maps of tori carry $C(S)$ into the corresponding group
+for the target.  Thus the arbitrary multiplicities in the
+detection theorem are harmless for comparison tables with
+these bounds.  The unrestricted tower description above
+does not require these bounds.

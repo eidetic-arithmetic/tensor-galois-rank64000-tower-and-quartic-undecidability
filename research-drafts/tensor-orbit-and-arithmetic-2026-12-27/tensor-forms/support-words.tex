@@ -1,0 +1,348 @@
+\section{Arbitrary supports and a single diagram of words}\label{sw:chapter}
+
+There is another route through the disconnected case.
+It requires no bound on the number of components, no
+common partition and no factorization within a component.
+The price is a word problem, precisely the general finite
+diagram problem. We first give a necessary condition without
+any hypothesis on the weights.
+
+Use the number field and five-site setting of
+Theorem~\ref{cp:all}, with one full letter and arbitrary
+Galois alphabets. Apply the preliminary tests of
+\S\ref{cp:lists}. For each $r=(i,j,J,\chi)$ let
+\[
+ R_r=\{(a,c)\in Y_i^J\times Y_j^J:m_r(a,c)\ne0\}.
+\]
+Include all characters, even the trivial one. Use one variable
+$w_i$ on $Y_i$ and one $w_r$ on each $R_r$. At level $n$
+require
+\begin{equation}\label{sw:test}
+ \begin{gathered}
+       w_i\in O_n(Y_i)^G,\qquad w_r\in O_n(R_r),\\
+       (\mathrm{pr}_1 w_r,\mathrm{pr}_2 w_r)=(w_i,w_j).
+ \end{gathered}
+\end{equation}
+The projections use the full ambient alphabets. There are no
+arrows between the $w_r$.
+
+\begin{thm}\label{sw:main}
+Cancellation against all concise tensors implies that
+\eqref{sw:test} succeeds at every level. A failed level supplies
+a discrepancy with explicit finite state groups. Suppose in
+addition that within each individual table $m_r$
+\begin{equation}\label{sw:roots}
+           u,v\ne0,\quad u/v\text{ a root of unity}
+                             \quad\Longrightarrow\quad u=v
+\end{equation}
+for entries $u,v$ of that table. Then the condition is also
+sufficient. Equivalently, under \eqref{sw:roots}, cancellation
+is existence of a compatible profinite odd tuple on the one
+finite diagram \eqref{sw:test}. The hypothesis holds in
+particular for nonnegative real tables.
+\end{thm}
+
+The quantifier on the levels is relevant. The result gives
+terminating tests whenever the corresponding word problem is
+decidable, for example by the reductions below and the earlier
+word theorems. Theorem~\ref{sw:encode} shows why the general
+diagram appears even for positive supported entries on two
+nontrivial facet alphabets.
+
+\subsection{A failed level gives a discrepancy}\label{sw:necessity}
+
+Use just one vertex of each type, with group $G$, and one edge
+orbit per table, of stabilizer $J$. Extend $\chi$ to $B_J$
+by divisibility of $\Q/\Z$ and repeat the edge a positive
+multiple of the order of the extension times, so
+\eqref{cp:flow} holds. Use
+\[
+       X_i^-=E_n(Y_i),\qquad X_i^+=O_n(Y_i),\qquad
+                    (a,x)\longmapsto(a,x[a])
+\]
+in \eqref{cp:perm}. The identity and a rational letter give
+fixed states on the two sides. At the representative of edge
+$r$ let $U_r,V_r$ be the indicators of the respective images
+\[
+ E_n(R_r)\longrightarrow E_n(Y_i)\times E_n(Y_j),\qquad
+ O_n(R_r)\longrightarrow O_n(Y_i)\times O_n(Y_j)
+\]
+on the $J$-fixed state sets. Transport to the other edges.
+When $(a,c)\in R_r$, translation by its one-letter word carries
+the first image bijectively to the second, with inverse
+translation by the inverse word. For $(a,c)\notin R_r$ the
+coefficient is zero on both sides. This is \eqref{cp:matrix}
+with the \emph{actual} coefficients.
+
+
+For the auxiliary equations at $I$ use these same indicators
+for $(i,j,I,0)$. The support of $m_{ij,J,\chi}$ is contained
+in the support of $m_{ij,I,0}$ for $I\le J$, since existence
+of a fixed letter persists. Thus the image inclusions hold
+and the auxiliary choices respect transport. At $1$ the
+trivial-character support is a full product and the two
+images are full products. Indeed either coordinate can be
+changed alone by differences of pairs with the other
+coordinate fixed.
+
+The identity states contribute one on the left in
+\eqref{cp:distinguish}. A nonzero term on the right is
+exactly a solution of \eqref{sw:test}. Thus failure gives
+the asserted discrepancy. Notice that the construction used
+\emph{only} supports, regardless of \eqref{sw:roots}.
+
+\subsection{Aligning the multiplier letters}\label{sw:align}
+
+The next argument extends the colored homomorphism proof
+of Lov\'asz \cite[Lemma~5.38]{Lovasz} to weights and fixed
+sets. The weights are multiplicative on taking a product.
+Counting a map once with each weight recorded separately
+avoids cancelling a sum of unrelated terms.
+
+\begin{lem}\label{sw:hom}
+Assume \eqref{sw:roots}. Suppose the bijections
+\eqref{cp:perm} satisfy \eqref{cp:matrix} for a given
+finite list of edges and their transports. They can be
+replaced, simultaneously, by bijections of the form
+\[
+                 (a,x)\longmapsto (a,\phi_{v,a}(x))
+\]
+equivariant for the vertex groups. At an edge with supported
+pair $(a,c)$ these satisfy
+\begin{equation}\label{sw:compare}
+          U_e(x,x')=V_e(\phi_{z,a}(x),\phi_{w,c}(x'))
+\end{equation}
+on the fixed states of the edge subgroup, using the transported
+maps at the two cosets. The statement also allows auxiliary
+matrices as further edges.
+\end{lem}
+\begin{proof}
+Use one sort at each vertex representative $v$, with its
+$H_v$-action, and use its translates at the other cosets.
+Write $A$ for the structure with these sets $Y_i$ and
+the indicated tables $M_e$. Write $B^-,B^+$ for the two
+state structures with matrices $U_e,V_e$. A product takes
+Cartesian products of sets, diagonal actions and products of
+corresponding weights. Thus the original bijections say
+$A B^-\simeq A B^+$.
+
+A test $D$ has arbitrary finite $H_v$-sets at the sorts.
+It has a finite indexed list of occurrences. Each occurrence
+selects an edge $e$ of the given list and two elements of
+the test sets at its endpoint cosets fixed by the edge
+subgroup. No condition is imposed at unselected pairs.
+A map to a structure is a family of equivariant functions,
+transported to the cosets, taking every occurrence to a
+nonzero entry. Record the nonzero entry separately at each
+occurrence. Equivariance ensures that the indicated matrices
+can be evaluated. Maps to a product are pairs of maps and
+their records multiply entrywise.
+
+Let $l$ be the number of occurrences,
+$F=\Q(\zeta_m)$ as in \S\ref{cp:groups}, and
+$\Lambda=F^\times/\mu_m$, torsion free since $m$ is even.
+For $\nu\in\{0,\ldots,m-1\}^l$ and any structure $B$ define
+\[
+ P_{D,\nu}(B)=\sum_{f:D\to B}
+            \left(\prod_{\ell=1}^l u_\ell(f)^{\nu_\ell}\right)
+            [(\bar u_\ell(f))_{\ell=1}^l]\in\C[\Lambda^l],
+\]
+where $u_\ell(f)$ is the recorded entry and bars are quotient
+images. This expression is multiplicative in $B$. The ring
+is a domain, by restriction to finitely generated subgroups.
+
+
+Whenever $D$ admits a map to $A$, every $P_{D,\nu}(A)$
+is nonzero. Indeed at each given monomial all records are
+identical by \eqref{sw:roots}, so every nonempty coefficient
+is a positive integer times a nonzero scalar. Cancel this
+factor for $A$ to obtain
+\[
+                        P_{D,\nu}(B^-)=P_{D,\nu}(B^+).
+\]
+Varying $\nu$ recovers the number of maps with each exact
+record. Within a monomial divide out a common representative
+in $(F^\times)^l$, leaving the Fourier transform on $\mu_m^l$.
+
+Now give $D$ a specific coloring, a map to $A$. Maps with
+this fixed first coordinate to $A B^\pm$, requiring any
+specified second-coordinate record, have equal counts on
+the two sides by the preceding result. This holds also for
+maps injective at each sort. Use inclusion-exclusion on pairs
+of distinct elements of that sort with the same color.
+Each identification is closed under the group action, and
+the resulting quotient remains colored. Keep all occurrences,
+even repeated ones. These give exactly the required counts
+on every quotient.
+
+Apply this to $D$ with sets those of $A B^-$ and coloring
+the first projection. Select every nonzero product entry
+as an occurrence and require its second-coordinate weight.
+The identity gives an injective map to $A B^-$ and hence
+one to $A B^+$. This last map is bijective on the sets by
+the original bijections. It preserves all nonzero entries
+and their weights. Since the original isomorphism also gives
+equal numbers of nonzero entries for each edge, it preserves
+zeros as well. Its coloring gives exactly the asserted
+$\phi_{v,a}$ and \eqref{sw:compare}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{sw:main}]
+A solution at every level gives a simultaneous solution
+in the inverse limits by compactness. If a discrepancy
+exists, use Lemma~\ref{sw:hom} and at each representative
+evaluate the odd word $w_i$ in the maps $\phi_{v,a}$,
+alternately using a bijection and an inverse. This is
+well defined on the profinite words by finiteness of the
+sets, for instance by acting on the disjoint union of the
+two sides. It gives an equivariant bijection between the
+state sets, since the tuple of maps is equivariant and
+$w_i$ is fixed by $G$.
+
+At each edge evaluate its odd lift $w_r$, with the character
+restricted to $C_J$ as in \S\ref{cp:graph}. Each step of
+this word uses a supported pair of $J$-fixed letters.
+It therefore gives \eqref{sw:compare}, or that equality
+in reverse, on the $J$-fixed states. The composite gives
+the same equality for the chosen vertex bijections by
+projection of the word, also at translated endpoints since
+$w_i$ is $G$-fixed. These statements pass from ordinary
+words to the completions in the finite permutation readings.
+It follows that the two sums \eqref{cp:distinguish} agree
+term by term under the bijections on the vertex fixed sets.
+This contradicts the discrepancy and proves sufficiency.
+\end{proof}
+
+
+\subsection{Replacing edges by component alphabets}\label{sw:components}
+
+\begin{lem}\label{sw:component}
+For a nonempty relation $R\subset A\times B$ let $A',B'$
+be the two projections, and $C$ the set of connected components
+of its bipartite graph on these projections. Then
+\[
+ \im\big(O(R)\to O(A)\times O(B)\big)
+                  =O(A')\times_{O(C)}O(B').
+\]
+The same statement holds at each finite level and in the
+profinite limit, also for even words throughout.
+\end{lem}
+\begin{proof}
+For even words the image projects onto both factors on
+$A',B'$. Two letters of $A'$ sharing a neighbor give their
+difference in the first factor alone. Following a path gives
+all differences in a component. By surjectivity their normal
+closure is in the image in that factor alone. This is the
+entire kernel of $E(A')\to E(C)$ by the free basis of
+\S\ref{cw:criterion}. The argument works also at a finite
+level. The quotient by the corresponding normal closure in
+$E_n(A')$ is generated by the images of one representative
+per component, giving the inverse to its map to $E_n(C)$.
+The same reasoning on the other side proves the even
+assertion. A single edge translates it to the odd one.
+Inclusions of nonempty alphabets split by retraction, so
+the smaller word sets embed at each level. Use compactness
+for the limits.
+\end{proof}
+
+By Lemma~\ref{cw:fixed} one may use only rational letters
+at the facet variables of the profinite test. At each such
+variable intersect this set with all the incident projections.
+If the intersection is empty the test fails. Indeed the
+intersection of the profinite odd word sets of subalphabets
+is their common odd word set. For two sets with a common
+letter retract the complement of each to that letter, using
+the commuting retractions. For disjoint sets count the letters
+of one set modulo two. Thus keep the intersection and replace
+each $R_r$ by one variable on its component alphabet, with
+arrows from both endpoints. Use the components of the
+\emph{original} support and restrict their readings to the
+retained letters. The resulting maps need not be surjective.
+A missing image color can occur on a letter and disappear
+by cancellation after projection. One must not iterate
+deletion on this basis.
+
+For example, if every support projects onto both full
+alphabets and all letters are rational, this is a surjective
+diagram. If all supports are connected, the support test
+uses only a nonempty intersection at each facet. With
+\eqref{sw:roots} this already suffices. More generally in
+the surjective case the chart criteria of
+\S\S\ref{ow:decision}, \ref{tw:section} and \ref{tag:section}
+can be applied directly.
+
+\subsection{The converse encoding}\label{sw:reverse}
+
+\begin{thm}\label{sw:encode}
+Over any given number field, every finite diagram of maps
+of nonempty finite alphabets has the following effective
+encoding. There is a multiplier on five sites with a single
+full letter, rational alphabets and only two possibly
+nontrivial facet alphabets. All Fourier tables are positive
+constants on their supports and have no other nonzero entries.
+The supports are unions of disjoint complete bipartite blocks.
+The multiplier cancels against arbitrary concise tensors
+exactly when the diagram admits compatible profinite odd words.
+For surjective diagrams all the supports can project onto
+both entire alphabets.
+\end{thm}
+
+
+\begin{proof}
+Write $X_s$ for the alphabets and $P=\prod_s X_s$. Use
+two facet alphabets, both copies of $P$, enlarged by dummy
+letters as specified below. The other facets are singletons.
+For each diagram arrow $f:X_s\to X_t$, including an identity
+at every vertex, use on the two copies the readings
+\[
+                   f\,\mathrm{pr}_s,\qquad \mathrm{pr}_t
+\]
+to $X_t$. Extend each reading to a surjection on the enlarged
+alphabet. A common extra set of size $\max_s |X_s|$ suffices,
+and no enlargement is needed if all arrows are surjective.
+Prescribe a separate support for each arrow, consisting of
+pairs with equal readings. When using dummy letters prescribe
+also $P\times P$ as a separate support. This last support
+forces the words on the two enlarged alphabets to use the
+original product, while the dummy letters keep all colors
+available in the other component tests.
+
+By Lemma~\ref{sw:component}, the identity tests give the same
+coordinate words on the two copies, and the remaining tests
+are precisely the diagram equations on these words. Conversely
+any tuple of odd words on the $X_s$ can be lifted to one odd
+word on $P$. Indeed the projection of the even group contains
+each individual factor separately by differences varying one
+coordinate. Translate by an origin and pass to the compact
+limits. This proves the equivalence for the prescribed supports.
+
+To implement them choose $C\simeq(\Z/2)^t$ in $\Br(k)$
+with at least as many nontrivial characters as prescribed
+supports, using disjoint pairs of finite places and invariant
+$1/2$ at each pair. Assign one character to each support.
+On the triple indexed by the two chosen facets let $b_\chi$
+be the indicator of the assigned support, or the constant one
+for an unused nontrivial character. In the context $(a,c)$
+use the following multiplicity of the rational letter color
+$\lambda\in C$:
+\[
+                |C|+\sum_{\chi\ne0}
+                         b_\chi(a,c)\mathbf e(-\chi(\lambda)).
+\]
+These are positive integers. The size is $|C|^2$ in every
+context. Fourier inversion gives precisely $|C|b_\chi$ at
+each nontrivial character. On other triples use one rational
+letter of color zero. Take the boundary of these lists and
+pair sizes divisible by two, so the pair index requirements
+hold by period equals index for number fields. This gives the
+desired form by \S\ref{hp:conditional}. With $G=1$ the other
+tables have full support and \eqref{sw:roots} holds. Apply
+Theorem~\ref{sw:main}.
+\end{proof}
+
+Thus even the decision problem for these two nontrivial
+facet alphabets is equivalent to the general profinite odd
+word problem for finite letter maps. In the reverse direction
+use the arrows of \eqref{sw:test} and loops for the finite
+group action. This is a decision reduction in both directions
+and does not assume that ordinary words always suffice.

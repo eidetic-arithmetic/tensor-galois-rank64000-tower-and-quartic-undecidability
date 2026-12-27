@@ -1,0 +1,121 @@
+\section{One bit from four registers}\label{sec:rotations}
+\subsection{Separating two unknown orders}
+For orders $X,Y$ as in Theorem~\ref{thm:lists}, form the graph $G$
+on distinct indices in which the two orders agree, and let $H$ be its
+off-diagonal complement.
+\begin{lem}\label{lem:concord}
+The ordinary order together with $G$ defines two orders as in
+Theorem~\ref{thm:lists}. They agree with the old ones up to exchange
+and independent reversals.
+\end{lem}
+\begin{proof}
+On ordered edges of $G$ allow a link if the edges share a first
+endpoint or share a second endpoint, and the other two endpoints
+are distinct and nonadjacent in $G$. Such a link preserves the
+orientation of simultaneous increase. Indeed endpoints on opposite
+sides of a common middle point would be comparable by transitivity.
+
+Any two increasing edges $(u,v),(a,b)$ are connected in at most
+six links. Choose $t$ above all four points in both coordinates.
+Link $(u,v)$ to $(u,t)$ through $(u,w)$ with
+$x_u<x_w<x_v$ and $y_w>y_t$. Likewise link $(a,b)$ to $(a,t)$.
+Link $(u,t)$ to $(a,t)$ through $(r,t)$ with
+$x_r<\min(x_u,x_a)$ and $\max(y_u,y_a)<y_r<y_t$.
+All choices exist by density. Reverse both endpoints of every
+edge for the decreasing case. Thus the relation of being connected
+in at most six links defines each of the two orientations once
+one ordered edge is selected. Select the lexicographically least
+ordered edge in the ordinary order. Apply the same procedure to
+$H$, which replaces $y$ by $1-y$. Take the union of the selected
+orientations on $G,H$, and then the union with the orientation on
+$H$ reversed. The four possible choices of signs give the asserted
+orders, with the same density property.
+\end{proof}
+
+\subsection{The rational comparison}
+On $V=\Q(i)^2$ let $J$ be multiplication by $i$ and $S$ the dot
+product of the four rational coordinates. Put
+\begin{align*}
+ B(x,y)&=S(x,y)+S(Jx,y),\\
+ P_{u,w}((s,x),(t,y))&=(u st+w B(x,y),\ u(sy+tx)).
+\end{align*}
+For $uw\ne0$ this is $uF_{w/u}$ in the notation of
+\cite[\S2]{Interpreter}. We recall why
+\begin{equation}\label{eq:bit}
+       P_{u,w}\simeq_{\Q} P_{1,1}
+          \quad\Longleftrightarrow\quad uw>0
+          \quad\Longleftrightarrow\quad
+       P_{u,w}\simeq_{\R} P_{1,1}.
+\end{equation}
+Divide out the harmless output scalar. The slices of $F_a$ of
+rank at most two are precisely $s\ell(y)+t\ell(x)$.
+Any other slice restricts to rank four on $V\times V$.
+The left and right kernels of the nonzero low slices span
+the two copies of $V$. After dividing the input changes by
+their quotient scalars, pullback of these slices forces common
+linear part $h$ on $V$ and opposite translations $\pm v$ along
+the unit. The scalar slice then requires $B(v,x)=-B(x,v)$
+for all $x$, giving $v=0$. The unit coefficient fixes the
+remaining scalar. Symmetric and alternating parts now require
+\[
+                     hJ=Jh,\qquad S(hx,hy)=a S(x,y)
+\]
+for comparison to $F_1$. These suffice by substitution.
+This is the slice argument of \cite{Norms,Interpreter}.
+
+Negativity is impossible over $\R$. For positive rational $a$
+the four-square theorem after clearing a square denominator gives
+$a=z\bar z+w'\overline{w'}$ in $\Q(i)$. Use the two columns
+$(z,w')$ and $(-\overline{w'},\bar z)$.
+The stabilizer of $F_1$ is $\Gm^2$ times the unitary group
+of the standard binary Hermitian form, geometrically
+$\Gm^2\times\GL_2$, hence connected. Every $P_{u,w}$ is concise
+and has unit $(1/u,0)$. Over a field containing $i$ the two
+$J$-eigenspaces are paired perfectly and individually isotropic,
+so scaling one gives every multiplier. Thus all terms are in a
+single geometric orbit. All even degrees work, by taking extensions
+of $\Q(i)$, and odd-degree fields have a real place. This also
+proves the asserted degree test.
+
+\subsection{The four-dimensional update}
+Use
+\[
+              \xi_1=(3+4i)/5,\qquad \xi_2=(5+12i)/13.
+\]
+Each is a Gaussian prime divided by its conjugate, for $2+i$
+and $3+2i$ respectively. The corresponding valuations show that
+no nontrivial monomial in the two numbers is torsion. On two
+rational coordinate planes multiply by $\xi_1,\xi_2$ respectively,
+starting at $(\xi_1,\xi_2)$. Use the linear reading
+\begin{equation}\label{eq:machine}
+       T_n=P_{b_1(n+1),b_2(n+1)},\qquad
+       b_h(t)=\operatorname{Im}(\xi_h^t),\qquad T=P_{1,1}.
+\end{equation}
+The update is orthogonal. Both sine readings are nonzero at
+positive times and the entries stay bounded. Write
+$\theta_h=\arg(\xi_h)/\pi$. The two fractional parts
+$\{(n+1)\theta_h\}$ give jointly dense coordinates with no repeats
+in either one, by the character criterion on the two-torus.
+
+Let $\epsilon_n=1$ for a successful comparison, $-1$ otherwise.
+For $i>j$ the two coordinates order $i,j$ in the same way exactly
+when
+\begin{equation}\label{eq:xor}
+                     \epsilon_i\epsilon_j\epsilon_{i-j-1}=1.
+\end{equation}
+Indeed the sign of $b_h(i+1)b_h(j+1)b_h(i-j)$ equals the sign
+of the difference of the two fractional parts in coordinate $h$.
+Writing each angle as its integer and fractional parts cancels
+the integer signs. Multiply the two identities and use
+\eqref{eq:bit}. The subscript $i-j-1$ is available from
+addition and the sign product is a fixed Boolean test. Now
+Lemma~\ref{lem:concord} and Theorem~\ref{thm:lists} apply.
+
+The bit is recursive by exact rational iteration and a sign test.
+Hence it is arithmetic by coding a finite computation. Translation
+of formulas in each direction proves the assertion of
+Theorem~\ref{thm:summary} about theories. More generally individual
+rational comparison and any specified field-degree test on
+rational tensors are decidable by \cite[Theorem 1.1]{Orbits}.
+It is the simultaneous use of the answers under quantifiers that
+has changed the theory.

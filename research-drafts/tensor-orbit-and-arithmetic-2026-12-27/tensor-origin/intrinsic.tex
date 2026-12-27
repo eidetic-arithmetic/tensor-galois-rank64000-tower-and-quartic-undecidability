@@ -1,0 +1,129 @@
+\section{No clock and no named points}\label{sec:intrinsic}
+We now remove the machine itself. The domain $X$ is a single
+orbit of \emph{actual} tensors over $\Q$ under independent site
+maps. We retain just the reflexive undirected graph
+\begin{equation}\label{eq:swap}
+ S(x,y)\iff (\exists g)\quad gx=y,\quad gy=x .
+\end{equation}
+Equivalently, these are simultaneous comparisons of $(x,y)$
+with $(y,x)$. No coordinate, order, tensor, scalar, operation
+or auxiliary sort is named. Even a sign change is unavailable
+in the input. The transitive action of the site group prevents
+defining a distinguished vertex, so the natural target now is
+a parameter-free interpretation on a quotient.
+
+\begin{thm}[Intrinsic arithmetic]\label{thm:intrinsic}
+On the rational orbit of the multiplication tensor of the dual
+numbers $\Q[\epsilon]/(\epsilon^2)$ the graph \eqref{eq:swap}
+interprets the field $\Q$ and hence $\ar$, without parameters.
+The orbit is concise of format $(2,2,2)$ and has connected
+stabilizer. This is the least concise format among all three-site
+rational orbits for a parameter-free rigid infinite interpretation
+by a swap. Its theory is many-one equivalent to true arithmetic.
+On every rational semisimple sequence of points of this very orbit
+the swap table on indices is effectively Presburger.
+\end{thm}
+
+Here and below, a field interpretation gives the lower reduction
+of theories by Julia Robinson's definition of $\Z$ in $\Q$
+\cite{Robinson} and the four-square description of $\N$ inside
+$\Z$. This uses first-order quantifiers of both kinds. For the
+upper reduction, rational matrices, membership in the chosen
+orbit, and the equations defining $S$ can all be coded in
+arithmetic. The final assertion of Theorem~\ref{thm:intrinsic}
+is Theorem~\ref{thm:pencils}. The contrast comes from which
+points are available for quantification.
+
+\subsection{Language and a symmetry obstruction}
+On one orbit independently witnessed comparisons are universal.
+On any domain ordinary comparison is only an equivalence relation,
+which cannot interpret arithmetic even with parameters. For
+example, over an infinite set of parameters a one-point type is
+determined by equality to a parameter, membership in a represented
+class, or the finite size or infinitude of its fresh class, by
+back-and-forth. This gives stability, which passes to interpretations
+and excludes an infinite definable linear order. On one orbit
+every atom comparing two lists of variables using just two
+distinct variables reduces to a Boolean combination of equality
+and $S$. Indeed for distinct values the equality patterns must
+agree by injectivity, leaving identity, an ordinary comparison
+or an exchange. Thus the binary language here is minimal in
+arity among comparisons with repetitions alone.
+
+\begin{lem}\label{lem:blocks}
+An infinite disjoint union of isomorphic graphs has no infinite
+parameter-free interpreted structure on which every automorphism
+of the graph acts trivially. In particular it cannot interpret
+an infinite rigid structure without parameters.
+\end{lem}
+\begin{proof}
+Let the quotient be defined on tuples of fixed length by formulas
+of quantifier rank at most $r$. Partition a tuple's positions by
+the copies they occupy and record the local rank-$r$ type in
+each occupied copy. There are finitely many such patterns,
+by finiteness of the relational language. Two pairs of tuples
+having the same respective patterns and disjoint copy supports
+within each pair agree on all rank-$r$ formulas. Play the $r$
+rounds of back-and-forth separately inside matched copies and
+match fresh copies as needed. For tuples $a,b$ of the same
+pattern, move $a$ by an automorphism to $a'$ supported away
+from both. By hypothesis $a$ is equivalent to $a'$. Applying
+the rank test to $(a,a')$ and $(b,a')$ gives $b$ equivalent
+to $a'$ too. Thus each pattern represents at most one class.
+\end{proof}
+
+A concise tensor with a singleton site is an invertible square
+matrix. If $A,B$ can be exchanged then $A^{-1}B$ is similar
+to its inverse, by cancellation in the two change-of-basis
+equations. In particular $\det B=\pm\det A$. The sets of
+matrices of fixed determinant up to sign give infinitely many
+isomorphic blocks, by left multiplication, with no edges
+across blocks. Lemma~\ref{lem:blocks} proves the lower bound
+of Theorem~\ref{thm:intrinsic} even for arbitrarily large
+remaining sites.
+
+\subsection{Field constructions used below}\label{sec:field}
+We spell out how incidence yields one parameter-free copy of the
+field. In a rational affine space of dimension at least two, code
+a scalar by a collinear triple $(O,I,X)$ with $O\ne I$,
+representing $X=O+x(I-O)$. In a rational projective plane
+use a quadruple $(O,I,\infty,X)$ on one line with three distinct
+frame points and $X\ne\infty$. Two codes agree exactly when
+there is an affine isomorphism, respectively a projectivity,
+of the lines carrying one marked configuration to the other.
+
+These tests need only boundedly many projections. In the affine
+case a plane is defined by two intersecting lines, taking all
+joins of their points. Indeed in coordinates on the two axes
+$(s,t)$ is the midpoint of $(2s,0),(0,2t)$ when off the axes.
+Parallel lines are equal or coplanar and disjoint. An affine
+isomorphism between intersecting distinct lines fixing their
+intersection is a parallel projection along the join of any
+other point to its image. In the projective case a projectivity
+between such lines fixing their intersection is a projection
+from a point. Intersect the joins of two further distinct points
+to their corresponding images. The center is off both lines and
+the resulting projection agrees on three points.
+
+For an arbitrary isomorphism $f:L\to M$ of the indicated kind
+on distinct coplanar lines, take $s\in L\setminus M$ and
+$t\in M\setminus L$ with $t\ne f(s)$. On $K=st$ choose
+$g:K\to M$ fixing $t$ with $g(s)=f(s)$. Both $g$ and
+$g^{-1}f$ are projections by what we just proved. Equal
+or skew lines use an auxiliary transversal, giving at most
+four projections. Their existence matching the marked points
+is first-order. In particular there is no quantifier over
+arbitrary functions.
+
+For operations transfer the codes to one frame, choose an
+affine plane on the line, and in the projective case remove a
+line through the marked infinity other than the number line.
+Take $J$ off the number line, so in temporary coordinates
+$O=(0,0), I=(1,0), J=(0,1)$. For $X=(x,0),Y=(y,0)$ lift $X$
+to $(x,1)$ by parallels to $OJ$ and $OI$. Through $(x,1)$
+take the parallel to $JY$. It meets the number line at
+$(x+y,0)$. Instead take the parallel to $IJ$ through $X$ to
+reach $(0,x)$ on $OJ$. From there the parallel to $JY$
+gives $(xy,0)$. These constructions include zero, allowing
+the parallel through a point of the given line to coincide with
+that line. The computations prove independence of all choices.

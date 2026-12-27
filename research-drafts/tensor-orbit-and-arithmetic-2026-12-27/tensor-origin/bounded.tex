@@ -1,0 +1,46 @@
+\section{Two registers when damping is allowed}\label{sec:bounded}
+For $u\ne0$ put
+\[
+ D_{u,w}((s,x),(t,y))=(u st+wxy,\ u(sy+tx)).
+\]
+For $w\ne0$ this is a scalar multiple of the product of
+$K[X]/(X^2-w/u)$, with identity $(1/u,0)$ for the displayed
+product. It is concise. The determinant of the two output slices
+taken with coefficients $r,l$ is $uw r^2-u^2l^2$.
+Its two projective roots are rational over $K$ exactly when $w/u$
+is a square in $K$. Their splitting is invariant under all three
+site changes. Conversely a square root rescales the second basis
+vector and the common factor is absorbed on the output. Thus
+\[
+                D_{u,w}\simeq_K D_{1,1}
+                  \iff w/u\in K^{\times 2}.
+\]
+The geometric stabilizer is disconnected. Exchanging the two
+idempotents of the split algebra exchanges the two roots.
+
+Start at $(1,1)$ and apply $\frac12\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$.
+Then $(u_n,w_n)=2^{-n}(1,n+1)$ stays bounded and never reaches
+either axis. The rational bit says exactly that $n+1$ is a
+square. The same holds for existence of a comparison in any
+fixed odd degree, by the tower law. Over $\R$ every comparison
+here succeeds.
+
+With $+$ form $\{0\}\cup\{n+1:A(n)\}$ to get the
+nonnegative squares. If $s,t$ are consecutive squares in
+increasing order, then $s=x^2$ precisely when $t=s+2x+1$.
+This defines squaring on the original indices. Now
+$(x+y)^2=x^2+y^2+2z$ defines $z=xy$.
+In the other direction the bit is already arithmetic.
+
+For the lower bounds, one register gives scalar multiples of a
+single tensor, with at most the initial index exceptional.
+A site of dimension one leaves a matrix, whose rank suffices over
+every field. Each minor along a linear reading is a linear
+recurrence, by tensor powers and direct sums. Its zero set is
+eventually periodic by Skolem--Mahler--Lech \cite{Lech}.
+Consequently the resulting fixed predicates are Presburger
+definable, and the theory is decidable \cite{Presburger}.
+This last inference uses existence of the finite tables for
+each fixed structure. It does not need a uniform procedure
+for finding exceptional zeros of general recurrences.
+This proves part 1 of Theorem~\ref{thm:summary}.

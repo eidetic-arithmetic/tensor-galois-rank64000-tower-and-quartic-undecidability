@@ -1,0 +1,6 @@
+1227 basis vectors invert integrally and their products agree with direct reduction
+9207 truncations agree with the involution formula after every two-letter substitution
+64 coupled equations on signed measures checked by direct pushforward
+the sharp one-letter examples through radius six first fail in degree twice the radius
+support subgroups detect a missing parity at one letter and equality at two letters
+reversing two kernel ideals changes the answer, including in intersections

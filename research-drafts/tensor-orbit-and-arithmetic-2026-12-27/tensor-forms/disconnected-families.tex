@@ -1,0 +1,391 @@
+\section{Comparing many forms over all fields}\label{df:components}
+
+For arbitrary stabilizers we first solve the inverse problem
+for any finite list of individual objects. The point is to
+realize the disjunction over possible components, even if the
+connected groups and the fields for the different alternatives
+have nothing in common.
+
+For each finite extension $E/k$ consider a condition of the form
+\begin{equation}\label{df:choices}
+  P(E)\ \Longleftrightarrow\
+  \text{some }s\text{ admits a }k\text{-embedding }F_s\hookrightarrow E
+                   \text{ with }Z_s(E)\ne\varnothing .
+\end{equation}
+Here the list is finite and nonempty, $F_s/k$ is a finite
+extension and $Z_s$ is a torsor for a connected affine group
+$D_s$ over $F_s$. We always evaluate $Z_s$ with the indicated
+embedding. Equivalently each alternative after the embedding
+uses just a finite list of scalar Brauer tests with constant
+coefficients and a finite set of real places of $F_s$ which
+must lose all real prolongations. Indeed take the constant
+case of Theorem~\ref{sf:range} over $F_s$ and pass between a
+comparison and its torsor of isomorphisms. The same $s$ in
+\eqref{df:choices} must of course pass all of its tests.
+Each such condition persists under field extension and holds
+over some finite extension.
+
+\begin{thm}\label{df:finite}
+On a finite set of labels prescribe a relation for each finite
+extension $E/k$. These are precisely the tables of isomorphisms
+over $E$ between $k$-tensors in a single geometric orbit, with
+format and stabilizer free to vary, if and only if
+\begin{enumerate}
+\item every table is an equivalence relation, and
+\item for each pair its equality is of the form
+\eqref{df:choices}.
+\end{enumerate}
+The tensors can be concise and have just three sites.
+\end{thm}
+
+For necessity take the torsor of isomorphisms for each pair.
+The orbits of its geometric components supply precisely the
+alternatives in \eqref{df:choices}, by \cite[\S2]{Orbits}.
+The rest of this section proves sufficiency.
+
+\subsection{Finite sets with torsors attached}\label{df:decorated}
+
+For an affine $k$-group $D$, use finite \'etale schemes $V$
+with a right $D$-torsor on $V$. An isomorphism must carry the
+torsor along the given bijection. Over a field their disjoint
+union is cancellative, since every object decomposes uniquely
+into its field factors with their decorations. We can therefore
+use signed differences. In addition to the degree use the
+integer
+\[
+  a_E(V)=\#\{x\in V(E):\text{the torsor at }x
+                                \text{ is neutral over }E\}.
+\]
+Both quantities are additive. They multiply under products of
+sets with external product of the decorations, with a separate
+group coordinate for each factor. Ordinary finite sets use the
+trivial group. All of these facts hold after every extension.
+
+Objects of degree $b$ are the same, up to equivalence of
+groupoids, as torsors under
+\[
+                           D^b\rtimes\mathfrak S_b .
+\]
+Indeed the scheme of orderings with trivializations of the
+decorations is such a torsor, and the inverse is descent of
+the ordered model with its trivial decorations. This construction
+also works over a parameter scheme. Disjoint unions below
+always use one common group of decorations, extending by trivial
+torsors on unused group factors as necessary.
+
+\begin{lem}[Detecting a disjunction]\label{df:gate}
+For each $P$ in \eqref{df:choices} there are a connected affine
+$k$-group $D$ and two $D$-decorated sets $V^+,V^-$ of the same
+degree with the following properties for every $E/k$ finite.
+Writing $V=V^+-V^-$, one has
+\[
+    P(E)\ \Longrightarrow\ V_E=0,\qquad
+    \neg P(E)\ \Longrightarrow\ a_E(V)>0 .
+\]
+\end{lem}
+\begin{proof}
+Take $L/k$ finite Galois containing normal closures of all $F_s$,
+with group $G$. Work successively with one $H$ in each conjugacy
+class of subgroups of $G$, and put $F=L^H$. Over $F$ list
+\emph{all} pairs $j=(s,\iota)$ with $\iota:F_s\hookrightarrow F$
+over $k$. Write $Z_j,D_j$ for the corresponding base changes.
+Form the signed set of points
+\[
+       U_H=\prod_j\big([\text{neutral }D_j\text{-torsor}]
+                                       -[Z_j]\big)
+                        \qquad\text{with group }D_H=\prod_jD_j .
+\]
+Use one positive point for an empty product. Over any field
+$W/F$ a successful alternative on this list makes $(U_H)_W$
+zero by pairing terms. If none succeeds then $a_W(U_H)=1$.
+
+For the extension $L/F$ use a signed finite $H$-set $b_H$ with
+positive $H$-fixed count and zero fixed count at every proper
+subgroup. To obtain it prescribe the marks over $\Q$ and
+clear denominators. The table of marks, with one transitive
+set and one row for each conjugacy class of subgroups, is
+triangular by size with diagonal $|N_H(J)/J|$ at $J$. In
+particular the \emph{restriction} of $b_H$ to every proper
+subgroup vanishes, by applying the same assertion there.
+
+Take $b_H U_H$ over $F$ and regard its schemes as $k$-schemes.
+For the decorations use the $k$-group $\Res_{F/k} D_H$. Over
+$F$ it has the distinguished factor $D_H$ from the diagonal
+factor of $F\otimes_k F$. Extend the decorations along the
+inclusion of that factor, leaving all other factors trivial.
+This preserves and reflects neutrality at points. Use the
+product of these $k$-groups over $H$ and sum the signed objects
+just obtained to give $V$. Each summand has degree zero. For
+$H\ne1$ this follows from the mark at $1$, and for $H=1$
+the list over $L$ is nonempty.
+
+Over $E$ consider any field factor $W$ of $E\otimes_k F$,
+using compatible embeddings in an algebraic closure. If the
+image of the absolute Galois group of $W$ in $H$ is proper,
+$b_H$ already vanishes there. Otherwise $W\cap L=F$. Every
+embedding of any $F_s$ into $W$ then lands in $F$. If $P(E)$
+holds, so does $P(W)$, hence $(U_H)_W=0$. These equalities over
+$W$ give the requisite isomorphisms over $E$ by viewing the
+schemes over $E$.
+
+If $P(E)$ fails, only factors $W=E$ can supply $E$-points.
+Those with proper image still give zero, and each with full
+image contributes the positive $H$-mark of $b_H$ since
+$a_E(U_H)=1$ there. At least one such factor occurs, by taking
+$H$ conjugate to the image of the absolute Galois group of $E$
+in $G$ and choosing the corresponding embedding of $F$.
+This proves the strict inequality.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of Theorem~\ref{df:finite}]
+Write $\rho_E$ for the prescribed partition. For each partition
+$\pi$ of the labels with at least two blocks, form the disjunction
+\begin{equation}\label{df:partition}
+           P_\pi(E)=
+             \bigvee_{\pi(s)\ne\pi(t)} [\,s\mathrel{\rho_E}t\,] .
+\end{equation}
+This again has the form \eqref{df:choices}. Apply
+Lemma~\ref{df:gate} and choose distinct integer codes from
+$0$ to $c$ for the blocks of $\pi$. A label with code $u$
+uses $u$ copies of $V^+$ and $c-u$ copies of $V^-$. Pad by
+one common point if needed. When $P_\pi(E)$ holds all these
+objects are isomorphic over $E$. Otherwise they distinguish
+exactly the blocks of $\pi$ by $a_E$.
+
+Use a separate wreath product for each partition, taking their
+direct product. Equal labels for $\rho_E$ agree in every
+factor. Unequal ones are separated by the factor with
+$\pi=\rho_E$. Lemma~\ref{qf:free} on a point realizes these
+torsors by the asserted tensors.
+\end{proof}
+
+\begin{cor}\label{df:finitefields}
+On a finite list of fields $K_j/k$ one can prescribe arbitrary
+equivalence relations subject only to persistence along every
+$k$-embedding $K_j\hookrightarrow K_l$.
+\end{cor}
+\begin{proof}
+For each pair use the disjunction of embeddings of fields
+where equality was required. Add to every list one common
+field of degree exceeding all the prescribed degrees. On other
+fields take the equivalence relation generated by the resulting
+edges. The transitive closure still has form \eqref{df:choices},
+by taking simple paths and using the field factors of tensor
+products for conjunctions of embedding conditions. On the
+given fields this gives the original tables by persistence.
+\end{proof}
+
+
+\section{The full periodic rule for arbitrary stabilizers}\label{df:words}
+
+Let $r\ge1$ and $q\ge1$. Write
+\[
+                  \mathcal A=\{1,\ldots,b\}\times(\Z/q)^r .
+\]
+For each finite extension $E/k$ let $\rho_E$ be a relation on
+$\mathcal A$. We ask that the objects be fibers at lattice points
+of regular families on an entire connected algebraic group,
+in a common geometric orbit. Thus $(i,n)$ denotes object $i$
+evaluated at any lift of $n$ to $\Z^r$ using the input points
+of Theorem~\ref{fam:period}. The relations give comparisons
+even between different arguments. In particular the period
+$q$ is required over $k$.
+
+\begin{thm}\label{df:periodic}
+These tables are realizable precisely under the two conditions
+of Theorem~\ref{df:finite} on $\mathcal A$ and the following
+one. For some finite Galois extension $L/k$ with group $G$,
+for every $H\le G$,
+\begin{equation}\label{df:period}
+     n\equiv n'\pmod{\gcd(q,|H|)}
+      \ \Longrightarrow\
+         (i,n)\mathrel{\rho_{L^H}}(i,n')\qquad\text{for every }i .
+\end{equation}
+The realization can use translates of one regular family of
+concise three-site arrays on a torus, with Zariski dense
+inputs and commuting invertible linear updates.
+\end{thm}
+
+One can always enlarge $L$. For a subgroup of the enlarged
+group the order of its image divides its order, and the
+previous fixed field embeds in the new one. We may therefore
+require $\rho_L$ to have one block by including a common field
+where all pairs agree.
+
+\subsection{Necessity by a finite central cover}
+
+\begin{lem}\label{df:cover}
+With $X,H,M$ as in Theorem~\ref{fam:period}, the central
+isogeny $\lambda:X_M\to X$ in \S\ref{qf:cover}, of kernel
+$C_0$, has the following property. For every finite extension
+$E/k$, the specialization of \emph{every} $H$-torsor on $X$
+factors on $X(E)$ through the connecting homomorphism
+\[
+                    X(E)\longrightarrow H^1(E,C_0).
+\]
+\end{lem}
+\begin{proof}
+Use the construction with $J_0\times C$ in \S\ref{qf:cover}.
+A point $y$ in the image of $X_M(E)$ has image in $Y(E)$ of
+the form $\pi(j,[M]c)$ with $j\in J_0(E), c\in C(E)$. Lift
+$\pi(1,c)$ to $v\in X(E)$, using trivial first cohomology for
+$U$. Then $yv^{-M}$ comes from $W(E)$ in Lemma~\ref{fam:order}.
+For every $x\in X(E)$, apply that lemma to the pullback on
+$W_E$ along left translation by $x$ and use the uniform period:
+\[
+                 t_E(xy)=t_E(xyv^{-M})=t_E(x).
+\]
+The kernel of the displayed connecting homomorphism is exactly
+the image in question, by centrality.
+\end{proof}
+
+Choose $L$ splitting the finite kernel and containing lifts
+of all input points for all the families. Their connecting
+classes are represented by cocycles on $G$. At $L^H$ each
+restriction is killed by $|H|$, by restriction and transfer to
+and from the trivial subgroup. Hence $|H|$ is a period at this
+field by Lemma~\ref{df:cover}. So is $q$ by the given tables.
+B\'ezout gives \eqref{df:period}. The two other conditions
+follow by taking the individual fibers.
+
+\subsection{One class of maximal order on every subgroup}
+
+We give the converse. Enlarge $L$ as above, put $m=q|G|$,
+and use the augmentation sequence of left $G$-modules
+\[
+  0\longrightarrow I\longrightarrow(\Z/m)[G]
+                  \xrightarrow{\ \epsilon\ }\Z/m\longrightarrow0 ,
+   \qquad c(g)=[g]-[1]\in I.
+\]
+The class of $c$ is the boundary of $1$. Its restriction to
+$H$ has order exactly $|H|$, since the augmentation of the
+$H$-fixed elements is $|H|(\Z/m)$. The same construction for
+any modulus in place of $m$ gives the order equal to the gcd
+of that modulus and $|H|$.
+
+Use the finite commutative $k$-group $C_1$ with geometric
+module $I^{r+b}$ and action through $G$. Put
+$\Gamma=I^{r+b}\rtimes G$. For $z\in\Z^{r+b}$ define
+\[
+    H_z=\{(z c(h),h):h\in H\}\le\Gamma,\qquad
+    \theta_z(a,g)=(a+z c(g),g).
+\]
+The graph $H_z$ is the image of the ordinary copy of $H$
+under the automorphism $\theta_z$. Two graphs $H_z,H'_{z'}$
+are conjugate exactly when $H,H'$ are conjugate in $G$ and
+$z\equiv z'\pmod{|H|}$. Indeed conjugation by the module
+changes the defining cocycle by a coboundary, and conjugation
+by $(0,g)$ transports the restriction of a global cocycle to
+a cohomologous restriction. Explicitly,
+$g c(h)=c(ghg^{-1})+(ghg^{-1}-1)c(g)$. The assertion follows
+coordinate by coordinate from the order calculation.
+
+Embed $C_1$ into a quasi-trivial torus $B$ using permutation
+generators of its character group, as in
+Theorem~\ref{fam:any}. Set $X=B/C_1$. Choose rational points
+$p_1,\ldots,p_{r+b}$ of $X$ giving the class $c$ in each
+successive coordinate and zero elsewhere, by Hilbert 90.
+We may again arrange that $p_1$ generates a dense subgroup.
+For a finite $\Gamma$-set $\Omega$, descent by $G$ gives
+a finite \'etale $k$-scheme with a $C_1$-action. Associate
+it to $B\to X$ to obtain a family $Y_\Omega$ of finite
+\'etale sets. At $\prod_jp_j^{z_j}$ over $E$ the geometric
+set has action through
+\[
+             \sigma\longmapsto (z c(g),g),
+                          \qquad g=\sigma|_L ,
+\]
+up to conjugacy, by choosing a lift in $B$. We use the right
+torsor and left set convention. For $H$ the image of the
+absolute Galois group of $E$ in $G$, this gives the $H$-set
+obtained by restriction along the graph. Its marks are the
+marks of $\Omega$ at $J_z$ for all $J\le H$.
+
+
+\subsection{Separating the partitions}
+
+Fix a partition $\pi$ of $\mathcal A$ with at least two
+blocks, with distinct integer codes on the blocks. Say
+$\pi$ is compatible with $J\le G$ if $|J|>1$ and the code
+of $(i,n)$ depends only on $i$ and $n\bmod\gcd(q,|J|)$
+for every $i$. The use of \emph{every} label will keep the
+marks on smaller subgroups equal for equal codes.
+
+Write $z(i,n)=(n,e_i)$ using all integral lifts of $n$ and a
+unit vector among the final $b$ coordinates. Prescribe the
+following marks of a virtual $\Gamma$-set over $\Q$:
+\begin{equation}\label{df:marks}
+   \#\Omega^{J_{z(i,n)}}=
+     \begin{cases}
+        \operatorname{code}_\pi(i,n)&
+                            \text{if $\pi$ is compatible with $J$},\\
+        0&\text{otherwise}.
+     \end{cases}
+\end{equation}
+Use conjugacy and give zero on all remaining subgroups. This
+is well defined by the conjugacy criterion. At a compatible
+$J$ the tags are distinct modulo $|J|$ and the code is
+well defined even on passing from integral to residue vectors.
+
+Clear denominators and add sufficiently many copies of the
+sum of one transitive set of each isomorphism type to obtain
+an actual set $\Omega$. That sum is invariant up to isomorphism
+under every automorphism of $\Gamma$. In particular the
+addition contributes equally at all $J_z$ with the same $J$,
+by $\theta_z$. Take a still larger such sum $\Lambda$ containing
+$\Omega$ as a union of orbits. For any two tagged inputs $z,z'$,
+the fibers of $Y_\Lambda$ are isomorphic over every $E$.
+For $Y_\Omega$ the mark calculation gives two properties.
+\begin{enumerate}
+\item Equal codes imply isomorphic fibers over every $E$, by
+equality of the marks at every $J\le H$.
+\item If $\pi$ is compatible with $H$, different codes give
+different numbers of $E$-rational points, by the mark at $H$.
+\end{enumerate}
+
+For $P_\pi$ in \eqref{df:partition} take $V^+,V^-$ from
+Lemma~\ref{df:gate}. Use the actual family of decorated sets
+on $X$
+\[
+             (Y_\Omega\times V^+)
+            \ \amalg\ (Y_{\Lambda\setminus\Omega}\times V^-).
+\]
+Over $E$ the signed difference at $z,z'$ is
+\[
+                   \big(Y_\Omega(z)-Y_\Omega(z')\big)
+                                   (V^+-V^-) ,
+\]
+by the property of $\Lambda$. If the codes are equal or if
+$P_\pi(E)$ holds, this difference vanishes, giving an actual
+isomorphism by cancellation. Otherwise $\rho_E$ refines
+$\pi$. Since $E$ contains $L^H$ and $\rho_L$ has one block,
+$|H|>1$ and \eqref{df:period} makes $\pi$ compatible with $H$.
+Now the difference has nonzero $a_E$, by the second property
+and the strict inequality of Lemma~\ref{df:gate}.
+
+Taking all the partitions separates exactly $\rho_E$ by the
+same argument as in Theorem~\ref{df:finite}. Take the product
+of the wreath groups and use Lemma~\ref{qf:free} on the torus,
+with a constant object if there is nothing to separate.
+Translation by $p_{r+i}$ supplies label $i$. The final
+translation-space argument of Theorem~\ref{fam:any} gives the
+linear updates. This proves Theorem~\ref{df:periodic}.
+
+\begin{cor}\label{df:prescribed}
+On a finite list of fields $K_j/k$, arbitrary periodic
+equivalence relations on $\mathcal A$ occur in the same
+setting subject only to persistence under $k$-embeddings
+between the fields.
+\end{cor}
+\begin{proof}
+Take a cyclic extension $L/k$ of order a multiple of $q$
+greater than one, disjoint from the common normal closure
+of the $K_j$. Use the relations on all extensions from
+Corollary~\ref{df:finitefields}, declaring all labels equal
+in addition whenever $E\cap L\ne k$. This is a disjunction
+with the embedding tests for the prime-degree subfields of
+$L$. It changes none of the prescribed tables. Condition
+\eqref{df:period} holds at $H=G$ by the given period and
+at all other $H$ by the additional equalities.
+\end{proof}

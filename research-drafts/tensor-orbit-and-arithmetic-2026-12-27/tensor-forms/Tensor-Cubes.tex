@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Symmetric subset convolution}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Symmetric subset convolution}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Perm}{\mathfrak S}
+\newcommand{\permR}{R_{\mathrm{perm}}}
+\newcommand{\cubeR}{R_{\mathrm{cube}}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\mask}{\chi}
+\newcommand{\set}[1]{\lvert #1\rvert}
+\title{The leading cost of symmetric subset convolution\\[4pt]\large Reciprocal interpolation and corrections on small subsets}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading number of rank-one terms in multiplication on $j$ commuting square-zero variables when the multiset of terms is preserved by all permutations of the variables. Over every infinite field the cost is $(c+o(1))j2^j$, with $c=1/4$ outside characteristic two and $c=1/2$ in characteristic two. The same constants suffice with every summand a weighted cube. Our first algorithm pairs interpolation nodes with their reciprocals and corrects its errors by a power series on small subsets. A second algorithm uses covers. For the doubled lower bound we build a matrix of polynomial tests whose block anti-diagonal is invertible in characteristic two.
+\end{abstract}
+
+\section{The algorithm and the cost}\label{main}
+For subsets $A,B,C$ of $[j]=\{1,\ldots,j\}$ write
+\[
+      W_j(A,B,C)=\one\{A,B,C\text{ partition }[j]\}.
+\]
+This is the regrouped power of $e_{100}+e_{010}+e_{001}$. It is also multiplication in $k[x_1,\ldots,x_j]/(x_i^2:1\le i\le j)$ paired with the coefficient of the product of all variables. Explicitly, for input lists $f,g$ the output at $D$ is
+\begin{equation}\label{subset}
+         \sum_{A\subseteq D}f(A)g(D\setminus A)
+         =\sum_{A,B}W_j(A,B,D^c)f(A)g(B).
+\end{equation}
+This is subset convolution.
+
+Write $\permR(j)$ for the minimum number of rank-one summands in a decomposition of $W_j$ whose multiset of summands, with coefficients, is preserved by all simultaneous permutations of the variables. Write $\cubeR(j)$ when every summand must also have the form $w\,v^{\otimes3}$ with $w\in k$. Neither definition requires individual summands to be fixed by every permutation.
+
+\begin{thm}\label{leading}
+For every infinite field $k$,
+\[
+        \lim_{j\to\infty}\frac{\permR(j)}{j2^j}
+        =\lim_{j\to\infty}\frac{\cubeR(j)}{j2^j}
+        =\begin{cases}
+             1/4 & \operatorname{char}k\ne2,\\
+             1/2 & \operatorname{char}k=2.
+          \end{cases}
+\]
+The construction gives an upper bound on ordinary tensor rank and on the number of bilinear products in \eqref{subset}. The lower bound concerns the indicated symmetry of the multiset.
+\end{thm}
+
+\begin{thm}[Finite bound]\label{finite}
+Take an even integer $m>j/2$ such that $q=(j+m)/3$ is an integer. Then $j/2<q<m$. If $\operatorname{char}k\ne2$ and $|k|\ge\max(3j+1,2m+5)$, there is an explicit decomposition with
+\begin{equation}\label{bound}
+        \cubeR(j)\ \le\ \frac m2\,2^j+
+                   3(3j+1)\sum_{b=0}^{j-q}\binom jb ,
+\end{equation}
+using zero for an empty sum. Over $\Q$ all parameters may be chosen rational.
+\end{thm}
+Outside characteristic two choose the smallest admissible $m$ at least
+$j/2+\tfrac32\sqrt{j\log j}$ for $j\ge2$. The congruence and parity cost less than six. The tail divided by $2^j$ is at most
+$\exp(-2(q-j/2)^2/j)\le j^{-1/2}$ by the fair binomial tail inequality. Thus the upper bound is
+\[
+         2^j\left(\frac j4+\frac34\sqrt{j\log j}+O(\sqrt j)\right).
+\]
+The corresponding lower bound follows from \cite[Theorem 1.1]{W} since $\permR(j)\le\cubeR(j)$. That proof allows arbitrary orbits and arbitrary local vectors at the three sites.
+
+\paragraph{What is counted.}
+One weighted cube gives one multiplication of the two input readings in \eqref{subset}, followed by a fixed linear contribution to the output. The rank count does not charge for linear operations. The distinction from the full arithmetic cost of formal convolution is important, as in the circuit model of \cite{FFT}. Standard interpolation on the line of rank-two tensors through $W_1$ gives $(j+1)2^j$ rank-one terms over infinite fields \cite{W}. Our strategy is to interpolate on a short range of multiplicities and correct the remainder using only a small fraction of the subsets.
+
+\section{Parity separates the patterns}\label{parity}
+For a mask $S\subseteq[j]$ put $\mask_S(A)=(-1)^{|S\cap A|}$. Then
+\begin{equation}\label{filter}
+       2^{-j}\sum_{S\subseteq[j]}(-1)^{|S|}\mask_S(A)\mask_S(B)\mask_S(C)
+               =\one\{A\triangle B\triangle C=[j]\}
+\end{equation}
+by multiplying $j$ two-term sums. On the right, each position has one of four membership patterns. Denote their counts by
+\[
+\begin{array}{c|rrrr}
+   \text{pattern}&100&010&001&111\\\hline
+   \text{count}&p_A&p_B&p_C&t
+\end{array}
+\quad
+\begin{gathered}
+    t+p_A+p_B+p_C=j,\\
+    a=|A|=p_A+t,\quad b=|B|=p_B+t,\quad c=|C|=p_C+t .
+\end{gathered}
+\]
+In particular $a+b+c=j+2t$ and $a+b-c=j-2p_C$. To obtain $W_j$ we need the value $\one_{t=0}$ on these triples. The next lemma produces that value with $m/2$ cubes in the size coordinates, apart from errors supported where one of the four counts is large.
+
+
+\section{A reciprocal set of nodes}\label{recip}
+Choose $m/2$ nonzero elements $z$ such that the set
+\[
+               U=\{z^2,z^{-2}: z\text{ chosen}\}
+\]
+has size $m$. The choice is possible under the field-size assumption. At most four nonzero elements have $z^4=1$ and each remaining class under negation and inversion has size four. Over $\Q$ take $z=2,\ldots,1+m/2$.
+Put
+\[
+ P(X)=\prod_{u\in U}(X-u),\qquad
+ M(d)=-\sum_{u\in U}\frac{u^d}{P'(u)}\quad(d\in\Z),\qquad r_0=m-1-q.
+\]
+Here $P(0)=1$ and $P(X)=X^mP(1/X)$, so
+\begin{equation}\label{mom}
+   P'(1/u)=-u^{2-m}P'(u),\qquad
+   M(-1)=1,\qquad M(0)=\dots=M(m-2)=0 .
+\end{equation}
+The value at $-1$ follows by setting $X=0$ in the partial fraction expansion of $1/P(X)$. The zeros follow by comparing the coefficient of $X^{m-1}$ in Lagrange interpolation of $X^d$.
+
+For each of the chosen $z$ write $u=z^2$ and set
+\begin{equation}\label{node}
+       f_z(a)=z^a-u^qz^{-a},\qquad
+       w_z=-\frac{z^{-j}}{uP'(u)} .
+\end{equation}
+Only one representative per inverse pair is used.
+\begin{lem}\label{key}
+For any triple passing the filter \eqref{filter},
+\begin{align}
+ \sum_z w_z f_z(a)f_z(b)f_z(c)
+   &= M(t-1)+ M(r_0+p_A)+M(r_0+p_B)+M(r_0+p_C).
+                                                       \label{mainformula}
+\end{align}
+In particular the right side equals $\one_{t=0}$ whenever $t<m$ and $p_A,p_B,p_C<q$.
+\end{lem}
+\begin{proof}
+In the product at $z$, the unreflected term and the term with three negative exponents contribute
+\[
+        -\frac{u^{t-1}}{P'(u)}
+           +\frac{u^{3q-j-1-t}}{P'(u)}
+        =-\frac{u^{t-1}}{P'(u)}-\frac{(1/u)^{t-1}}{P'(1/u)}
+\]
+since $3q-j=m$. The terms with just $c$ reflected and with its two complementary indices reflected contribute
+\begin{align*}
+      \frac{u^{q-1-p_C}}{P'(u)}-\frac{u^{2q-j-1+p_C}}{P'(u)}
+          &=-\frac{(1/u)^{r_0+p_C}}{P'(1/u)}-\frac{u^{r_0+p_C}}{P'(u)}.
+\end{align*}
+The other two pairs are identical with the indicated change of site. Summation gives \eqref{mainformula}. The assertion about the range follows from \eqref{mom}, since $0\le r_0$ and $r_0+q-1=m-2$.
+\end{proof}
+
+Combine \eqref{filter} and \eqref{mainformula}. The first part of the algorithm is the sum of cubes of the vectors
+\[
+               A\longmapsto\mask_S(A)f_z(|A|),
+       \qquad\text{with weight }2^{-j}(-1)^{|S|}w_z.
+\]
+It costs $(m/2)2^j$ terms. On triples failing the filter it vanishes. On those passing the filter subtract the following errors:
+\begin{equation}\label{errors}
+       \sum_{\ell=m}^j M(\ell-1)\one_{t=\ell}
+           +\sum_{\ell=q}^j M(r_0+\ell)
+                     \sum_{i=A,B,C}\one_{p_i=\ell}.
+\end{equation}
+As $m,q>j/2$, no two indicated patterns can both be in their error ranges at a given triple.
+
+\section{A filter using only small masks}\label{small}
+Fix one of the four patterns and let $\ell$ be its required count in \eqref{errors}. Complement the input sets at exactly the sites with a one in the pattern. For example use $X=A^c,Y=B,Z=C$ for the pattern $100$, and complement all three sets for $111$. This translates the selected pattern to $000$ and the original four patterns to the four even ones. Put $r=j-\ell$. Passing the original filter and having the required pattern count is now equivalent to
+\begin{equation}\label{even}
+               X\triangle Y\triangle Z=\varnothing,\qquad
+                        |X|+|Y|+|Z|=2r .
+\end{equation}
+Indeed each nonzero even pattern contributes exactly two elements. Here $r\le j-q<j/2$.
+
+\begin{lem}[Small masks]\label{smfilter}
+There are coefficients $\gamma_{r,b}\in\Z[1/2]$ depending also on $j$, zero for $b>r$, such that on triples with total size $2r$
+\begin{equation}\label{gamma}
+   \one\{X\triangle Y\triangle Z=\varnothing\}
+       =\sum_{S\subseteq[j]}\gamma_{r,|S|}
+                                 \mask_S(X)\mask_S(Y)\mask_S(Z).
+\end{equation}
+\end{lem}
+\begin{proof}
+In $\Z[1/2][[u]]$ let $s^2=1-u$, $s(0)=1$, and put $L=(1+s)/2$, $B=(1-s)/2$. The coefficients of $s$ exist recursively since $2$ is invertible. Use
+\begin{equation}\label{coef}
+        \gamma_{r,b}=[u^r]\frac{L^{j-b} B^b}{1-u}.
+\end{equation}
+This vanishes for $b>r$. If $w=|X\triangle Y\triangle Z|$, the sum in \eqref{gamma} equals
+\[
+       [u^r]\frac{(L+B)^{j-w}(L-B)^w}{1-u}
+       =[u^r](1-u)^{w/2-1}.
+\]
+The assumption on the total size implies $w$ is even and $0\le w\le2r$. This coefficient is one when $w=0$ and zero otherwise. The identity specializes to every field where two is invertible.
+\end{proof}
+
+For direct integer evaluation set $u=4v(1-v)$, so $B=v$. Formal residue change of variable in \eqref{coef}, or multiplying the resulting power series, gives
+\begin{equation}\label{finitegamma}
+       \gamma_{r,b}=4^{-r}[v^{r-b}]\frac{(1-v)^{j-b-r-1}}{1-2v}.
+\end{equation}
+Indeed $du=4(1-2v)\,dv$ and $1-u=(1-2v)^2$. This derivation can be done over $\Q$ with both final coefficient formulas in $\Z[1/2]$.
+
+
+\section{All corrections with the same nodes}\label{combine}
+Choose $3j+1$ distinct elements $\lambda$ of $k$. Let $l_{\lambda,d}$ be the coefficient of degree $d$ in the corresponding Lagrange basis polynomial. Thus, for $0\le a\le 3j$,
+\[
+            \one_{a=d}=\sum_{\lambda} l_{\lambda,d}\lambda^a .
+\]
+We use $0^0=1$ if necessary. For each $S,\lambda$ take the two vectors
+\[
+       f(A)=\mask_S(A)\lambda^{|A|},\qquad
+       g(A)=\mask_S(A)\lambda^{j-|A|}.
+\]
+An actual complement on a site contributes $(-1)^{|S|}g$ there. For $\beta=|S|$ put
+\begin{align*}
+  T_{\beta,\lambda}&=(-1)^{\beta+1}
+         \sum_{r=0}^{j-m} M(j-r-1)\gamma_{r,\beta}\,l_{\lambda,2r},\\
+  H_{\beta,\lambda}&=(-1)^{\beta+1}
+         \sum_{r=0}^{j-q} M(r_0+j-r)\gamma_{r,\beta}\,l_{\lambda,2r}.
+\end{align*}
+These vanish for $\beta>j-q$. Summing
+\begin{equation}\label{correction}
+       T_{\beta,\lambda}\,g^{\otimes3}
+       +H_{\beta,\lambda}
+         (g\otimes f\otimes f+f\otimes g\otimes f+f\otimes f\otimes g)
+\end{equation}
+over the indicated masks and nodes subtracts precisely \eqref{errors} on the triples passing the filter, and gives zero elsewhere. Indeed, for each pattern and each $r$, the sum over $\lambda$ imposes the second equation in \eqref{even}. Then Lemma \ref{smfilter} imposes the first. The sign includes both the odd number of complemented sites and the required subtraction. In particular no behavior of the small-mask filter away from total size $2r$ is presumed.
+
+Finally, abbreviating $T_{\beta,\lambda},H_{\beta,\lambda}$ to $T,H$, expression \eqref{correction} is exactly
+\[
+             (T-H)g^{\otimes3}
+            +\frac H2(f+g)^{\otimes3}-\frac H2(f-g)^{\otimes3}.
+\]
+This tensor identity also holds in characteristic three. At most three cubes are used per pair $(S,\lambda)$, irrespective of how many exceptional counts there are. All weights and vector formulas depend on $S$ only through its size and the character $\mask_S$. Hence the full decomposition has the required permutation symmetry. This proves Theorem \ref{finite}.
+
+\paragraph{The cost of a packed restriction.}
+The first sum needs only $m/2$ applications of three permutation-equivariant maps to the power of the two-term diagonal tensor, one per representative $z$. In the correction the small number of \emph{masks} makes the number of individual cubes negligible. It does not give a negligible number of packed restrictions, since several vectors may be needed at a single mask. Theorem \ref{leading} makes no assertion about the leading constant in that different cost.
+
+\section{A covering algorithm in any characteristic}\label{cover}
+For a subset $S$ and scalar $\lambda$ set
+\[
+              v_{S,\lambda}(A)=\one_{A\subseteq S}\lambda^{|A|}.
+\]
+We give an upper bound that is especially useful in characteristic two.
+\begin{prop}\label{coverprop}
+Choose $\lceil j/2\rceil\le B\le j$. Over an infinite field there is a permutation-invariant multiset of weighted cubes representing $W_j$ with at most
+\[
+            (3B-j+1)2^j+(3j+1)\sum_{s>B}\binom js
+\]
+terms. In particular $\cubeR(j)\le (j/2+O(\sqrt{j\log j}))2^j$.
+\end{prop}
+\begin{proof}
+Choose $D=3B-j+1$ distinct nonzero elements $\lambda$ and solve
+\[
+            L(d)=\sum_\lambda w_\lambda\lambda^d
+                       =\one_{d=j}\qquad (j\le d\le 3B).
+\]
+The system is a Vandermonde matrix times an invertible diagonal. For each $S$ of size at most $B$, sum the cubes of $v_{S,\lambda}$ with weights $(-1)^{j-|S|}w_\lambda$. For $|S|>B$, replace these nodes and weights by interpolation with $3j+1$ distinct nodes so as to realize the sequence
+\[
+         \widetilde L(d)=
+           \begin{cases}
+           L(d)&0\le d\le 3B,\\
+           0&3B<d\le 3j .
+           \end{cases}
+\]
+Include the same outer sign. For the small sets this sequence also gives the correct local readings, since three subsets of $S$ have total size $d\le 3B$. Thus the result at $A,B',C$ is
+\[
+       \widetilde L(|A|+|B'|+|C|)
+           \sum_{S\supseteq A\cup B'\cup C}(-1)^{j-|S|}.
+\]
+The last factor selects covers. Every cover has total size at least $j$, and those of size exactly $j$ are the partitions. The cost bound follows. Take $B=\min(j,\lceil j/2+\sqrt{j\log j}\rceil)$ and apply the binomial tail bound.
+\end{proof}
+
+\section{Why characteristic two doubles the cost}\label{two}
+We sharpen the lower bound of \cite{W} in characteristic two. We recall the necessary facts about permutation orbits from that proof. All positions are binary. For a simultaneous permutation-invariant sum, a degree-$j$ polynomial in the eight entries can be read as a linear functional by using each monomial's $j$ ordered slots in any order. If the sum runs over ordered partitions of the $j$ positions into blocks of chosen sizes, with the local vectors fixed within each block, its reading on $f$ is obtained as follows.
+\begin{enumerate}
+\item Expand $f(\sum_i A_i\otimes B_i\otimes C_i)$ in independent columns, one triple of columns per block. Retain the prescribed column degrees at each site.
+\item Apply three independent coefficient functionals, one per site, determined by the local vectors. An entry is specified by the counts of both letters in each block.
+\end{enumerate}
+Each ordered partition occurs just once in this expansion \cite[\S3.1]{W}. We construct a larger matrix of such tests.
+
+\subsection{Four polynomials for each pair of indices}
+In this section $k$ has characteristic two. Put $U=A_0\otimes B_0\otimes C_0$ and $V=A_1\otimes B_1\otimes C_1$ for two-column matrices $A,B,C$. Let $Z$ denote a variable tensor. As in \cite[\S2]{W}, let $F_A,H_A,J$ be the coefficients in
+\[
+                  \det(sZ_0+tZ_1)=s^2F_A+stJ+t^2H_A
+\]
+at site $A$. Use $F_B,F_C$ for the other zero-slice determinants. Put $D=d_A d_B d_C$ with $d_A=\det A$ and similarly for $B,C$. At $Z=U+V$ one has
+\[
+      J=D,\quad F_A=z_A d_Bd_C,\quad z_A=A_{00}A_{01},\quad
+      P=F_AF_BF_C=D^2 LM,
+      \quad L=U_{000},\quad M=V_{000}.
+\]
+The formula for $J$ uses the characteristic. Let $a=Z_{000}$. For $e,f\in\{0,1\}$ write $x=Z_{ef0}$, $X=U_{ef0}$, $Y=V_{ef0}$. Use
+\begin{align*}
+  R_1^{ef}&=x,\\
+  R_2^{00}&=Ja^2,\\
+  R_2^{10}&=a^2 H_A+x^2 F_A,\qquad
+  R_2^{01}=a^2 H_B+x^2 F_B,\\
+  R_2^{11}&=a Z_{010} H_A+x Z_{100} F_A .
+\end{align*}
+
+Here $H_B$ is the one-slice determinant at $B$. Continue by
+\[
+                 R_{h+2}^{ef}=aJ R_{h+1}^{ef}+P R_h^{ef}.
+\]
+One has
+\begin{align}
+     R_h^{ef}(U+V)&=D^{h-1}(L^{h-1}X+M^{h-1}Y),\label{four}\\
+     R_h^{ef}(W_1)&=\one_{e+f=1} .\nonumber
+\end{align}
+Indeed the two initial identities follow by expanding products. For $e=f=1$ the entries with mixed columns cancel in
+$a Z_{010}H_A+Z_{110}Z_{100} F_A$,
+using $H_A=A_{10}A_{11}d_Bd_C$. The characteristic roots of the recurrence are $DL,DM$. At $W_1$ the first two terms agree, and $a=0,P=1$.
+
+Take $j=2n+3h-2$ with $h\ge3$, $n\ge0$, and write $l=n+h-1$. For $0\le u,v\le n$ with $u+v\le n$ read the polynomial
+\begin{equation}\label{double}
+          F_A^u F_B^v J^{n-u-v} R_h^{ef}
+\end{equation}
+in row $(u,e)$ and column $(v,f)$. On $W_1$ it gives zero strictly before the block anti-diagonal and the matrix
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+on it. Thus every completion has rank $2(n+1)$. This is where characteristic two helps. The polynomial $J$ supplies one determinant on every site and vanishes on the target. In odd characteristic the middle coefficient of the slice pencil does not supply those determinants.
+
+\subsection{Controlling the orbits}
+The pullback of \eqref{double} is
+\begin{equation}\label{pulltwo}
+   \sum_{i=0,1}
+    \big(d_A^{l-u} z_A^u A_{0i}^{h-1}A_{ei}\big)
+    \big(d_B^{l-v} z_B^v B_{0i}^{h-1}B_{fi}\big)
+    d_C^l C_{0i}^h .
+\end{equation}
+Thus the factorization across sites separates the enlarged row and column indices as well. It also gives the same two column-degree pairs $(l+h,l)$ and $(l,l+h)$ as in \cite[\S3]{W}.
+
+For clarity we give the full transfer of the orbit bounds. Fix $K,c>0$ and a decomposition of cost at most $Kj2^j$ with invariant multiset. Fix $3\le h\le 2c\sqrt j$ of the prescribed parity. By \cite[Lemma 5.1 and \S5.1]{W}, for sufficiently large $j$ each stabilizer either contains the symmetric group on more than $\lfloor j/2+c\sqrt j\rfloor$ positions, or preserves two large blocks plus at most a singleton, with full permutations within the blocks. In the latter case both block sizes are $j/2+O_c(\sqrt j)$. These within-block permutations fix each local vector.
+
+In the first case each summand in the orbit is killed. Indeed $F_A,H_A,J,F_B,H_B$ each use one alternating pair on $C$. Hence $P$ uses at least two and each $R_h^{ef}$ uses at least $h-1$ by its initial formulas and recurrence. Expression \eqref{double} has at least $l$ disjoint alternating pairs on $C$, and the symmetric set is larger than $j-l=l+h$.
+
+For two ordered blocks of unequal sizes, \eqref{pulltwo} gives rank at most one per orbit and requires the two sizes $l,l+h$. With a singleton the rank is at most eight by the derivative argument of \cite[Lemma 4.1]{W}. In detail, expand the singleton's three columns in the respective bases $A,B,C$. Each of the eight choices has a majority letter. Differentiate the corresponding column at the site of the minority, taking the direction of its chosen letter. For a unanimous choice use the first site. This differentiates only one factor in \eqref{pulltwo}. The three basis coefficients separate, and multiplication by $D$ clears their denominators. At each site the net column counts drop by one use of the majority letter before clearing. Only one orientation fits per choice. Independent linear left inverses to multiplication by $d_A,d_B,d_C$ recover the original reading and preserve the rank bound.
+
+If the two blocks have equal sizes then even a singleton cannot match the degrees. When a swap is present one must avoid halving a zero identity in characteristic two. Lift the four polynomials to integer polynomials with the same two possible degree pairs, as follows. For $R_1^{ef}$ keep $x$. For $R_2^{ef}$ take
+\[
+ a(aJ-2Z_{100}F_A),\quad a^2H_A-x^2F_A,\quad
+ a^2H_B-x^2F_B,\quad a Z_{010}H_A-xZ_{100}F_A
+\]
+in the order $00,10,01,11$. Use $aJ-2Z_{100}F_A$ in place of $aJ$ in the recurrence. These formulas pull back to $D^{h-1}(L^{h-1}X+(-1)^{h-1}M^{h-1}Y)$ by expansion and the roots $DL,-DM$. The factor $J$ outside the recurrence has column degrees $(1,1)$ at each site even over $\Z$. Thus the degree exclusion works in characteristic zero. Each local vector in the swap case is fixed by the swap in characteristic two since the scalar on its line has square one. Taking independent integer indeterminates for entries constant on these orbits now shows that twice the unordered reading is identically zero over the integers. So is the reading itself, and specialization proves the claim.
+
+There are only $O_{K,c}(\sqrt j)$ singleton orbits since each costs $\Omega_c(\sqrt j\,2^j)$. Consequently for each $h$ in this range at least $2(n+1)-O_{K,c}(\sqrt j)=j-O_{K,c}(\sqrt j)$ orbits of sizes $\binom j{(j-h)/2}$ are needed. Different $h$ use disjoint sets of these orbits. The sum of the binomial coefficients divided by $2^j$ tends to $1/2$ in the successive limits $j\to\infty$, $c\to\infty$ by symmetry and the binomial tail bound, with at most three central values removed. Thus
+\[
+             \liminf_{j\to\infty}\frac{\permR(j)}{j2^j}\ge\frac12 .
+\]
+One may restrict to decompositions with $K=2$ for this inequality, as higher costs already exceed the claimed lower bound. Proposition \ref{coverprop} gives the matching upper bound over infinite fields.
+
+\section{Fixed finite fields}\label{finitefields}
+\begin{prop}\label{finiteorder}
+For every fixed finite field $k$, $\permR(j)=\Theta_k(j2^j)$. The same holds for $\cubeR(j)$ if $|k|>2$. For $k=\F_2$ there is no expression by weighted cubes for any $j\ge1$.
+\end{prop}
+\begin{proof}
+The assertion about $\permR$ follows from \cite{W}. Write
+\[
+     V(t)=(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}=tW_1+O(t^2).
+\]
+In $V(t)^{\otimes j}$ each of the $2^j$ terms is, up to its sign, the cube of a local polynomial vector, and these vectors are permuted by permuting positions. The coefficient of $t^j$ is $W_j$. Use the coefficient functional proof of \cite[\S4]{Symmetry} over a fixed finite extension $F/k$ of degree $d$. On $F[t]/(t^{j+1})$ that proof writes the functional $[t^j](fgh)$ as a sum of $O_k(j)$ weighted cubes of linear forms: the same linear section into a Riemann--Roch space is used on all three inputs, followed by evaluation at the same point. Applying the forms to the polynomial vectors therefore gives the required weighted cubes over $F$.
+
+Choose a $k$-linear map $\ell:F\to k$ with $\ell(1)=1$. To descend one term of weight $w$, express the symmetric trilinear form $(x,y,z)\mapsto\ell(wxyz)$ on $F$ as a sum of at most $\binom{d+2}3$ weighted cubes of $k$-linear forms. This is possible for $|k|>2$. Indeed a symmetric array has one independent coordinate $T_{ijk}$ per $i\le j\le k$. A linear functional on \emph{this space} is a sum of those coordinates with arbitrary coefficients, using each coordinate once. Its value on $v^{\otimes3}$ is $\sum_{i\le j\le k}c_{ijk}v_iv_jv_k$, with no multinomial coefficients. Thus a functional killing all cubes gives a homogeneous polynomial of degree three vanishing everywhere, and a zero polynomial forces the functional itself to be zero. For $|k|>3$ it is zero by the individual degree bound. For $|k|=3$ replace the pure third powers by first powers. These new linear monomials do not coincide with any remaining monomial, and the degree bound applies after replacement. Thus cubes span in either case. Make the same choice throughout each permutation orbit. Applying the descended expressions to vector entries gives the required symmetry and bound over $k$.
+
+The identity $x^2=x$ holds throughout $\F_2$ alone among fields. For instance in $\F_4$ even the scalar cube $T(x,y,z)=xyz$ gives $T(1,1,u)=u\ne u^2=T(1,u,u)$ for $u\notin\F_2$. Over $\F_2$ every sum of cubes satisfies $T(A,A,B)=T(A,B,B)$ since $x^2=x$. Take $A=\varnothing,B=[j]$ in $W_j$ to contradict this identity.
+\end{proof}
+
+The limit constants over fixed finite fields with more than two elements remain open. Even over $\mathbb C$ a lower bound with a growing factor over $2^j$ for \emph{unrestricted} rank would require a further idea.
+
+\section{Rational algorithm and verification}\label{code}
+The program \texttt{subset\_cubes.py} builds tables of pairs $(w,f)$ for every mask size $\beta$. A pair denotes, for each mask of that size, the cube of the vector $A\mapsto\mask_S(A) f[|A|]$ with scalar $w$. Thus one can generate the whole algorithm over $\Q$ without listing exponentially many masks. The function \texttt{convolve} implements literal evaluation including the complement of the output index in \eqref{subset}.
+\begin{center}
+\begin{tabular}{r|rrr}
+$j$ & $m$ & $q$ & upper bound divided by $j2^j$\\\hline
+64 &68&44&0.547942\\
+100 &92&64&0.489967\\
+256 &200&152&0.405183\\
+1024 &668&564&0.331919\\
+4096 &2372&2156&0.293058\\
+10000 &5528&5176&0.278415
+\end{tabular}
+\end{center}
+These bounds, rounded upward, minimize \eqref{bound} over the admissible $m$. Once $q>j$ the tail is empty and further increases of $m$ cannot help.
+
+The verifier \texttt{check\_subset\_cubes.py} checks $1\,496$ even-weight identities, expands every ordered coefficient for $j=3,4$, and multiplies random integer lists over $\Q$ for $j=3,5,7,8$. It also checks all orbits of triples of subsets for $j=5,7,9,11,13,15$, deliberately taking the smallest admissible $m$ to exercise the corrections. At $j=15$ these are $170\,544$ classes of $8^{15}$ ordered entries. The initial sum gives an incorrect value in $84$ classes of actual partitions and in $20$ classes with large triple overlap. The corrections restore every entry.
+
+To sum all characters of a fixed mask size $\beta$ at a word of weight $d$, the independent verifier uses
+\[
+                  [X^\beta](1-X)^d(1+X)^{j-d}.
+\]
+Thus it tests the final list of cubes directly using the eight membership counts, without assuming either the reciprocal identity or the correctness of the error decomposition.
+
+
+\paragraph{Positive characteristic.}
+The same program accepts field elements for the representatives and Lagrange nodes. In the field $\F_3[t]/(t^4+t+2)$ of order $81$ the verifier uses $j=9$, $m=6$ and checks all $11\,440$ classes of ordered entries. The file \texttt{ternary\_field.py} verifies the inverse table. This tests the tensor identity for weighted cubes even when the cubic polynomial associated to a symmetric tensor would lose information.
+
+The file \texttt{cover\_cubes.py} implements Proposition \ref{coverprop}. Its verifier \texttt{check\_double.py} uses the field of $64$ elements from \cite{Symmetry}. It checks all $4\,096$ ordered entries at $j=4$ and all possible pairs of union size and total size for $j=5,10,15,20$. It also compares the $20$ signed integral pullbacks for $1\le h\le5$ before reduction and $38\,792$ binary coefficients in $400$ entries of the enlarged matrices. It computes the dimensions of the spans of the cubes in dimensions $2,3,4,5$ directly by elimination. The results over $\F_2$ are $3,7,15,30$. Over $\F_4$ they are the full $4,10,20,35$. These tests check the indicated finite identities. The asymptotic orbit count in Section \ref{two} uses the separate subgroup argument.
+
+\begin{thebibliography}{9}
+\bibitem{FFT} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/packing.tex\#L1}{The logarithmic exponent of finite Fourier transforms}, 24 November 2026, formal polynomial multiplication, and \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/layers.tex\#L106}{geometric Newton factorization}. The former counts all field operations. The latter is a method for applying Vandermonde transforms at distinct geometric nodes.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/8dcf0f756a29c3d70ae884696edab5bb30b89d48/research/tensor-galois/tensor-forms/Tensor-W.tex\#L84}{The cost of permutation symmetry}, Theorem 1.1 and Sections 3--6.
+\bibitem{Symmetry} \href{https://github.com/Jason1649/Math/blob/9d5750f2363889542fe9f2f57f49c967f965fb3b/research/tensor-galois/tensor-forms/Tensor-Symmetry.tex\#L176}{Tensor restrictions commuting with permutations}, proof of the coefficient functional bound by evaluation on curves.
+\end{thebibliography}
+\end{document}

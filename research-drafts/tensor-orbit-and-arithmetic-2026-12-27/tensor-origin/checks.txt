@@ -1,0 +1,4 @@
+Jordan reading: 4096 steps, 64 square gaps, 1024 products.
+Concordance: all 130816 pairs through index 511.
+Orientation: 1296 six-link paths with strict inequalities.
+Records: every two-letter word on 5 labels certified by the actual rotations.

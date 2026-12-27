@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Moving frames and sampling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Moving frames and sampling}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htp}{\operatorname{ht}}
+\title{Moving frames and sampling tensor powers\\[4pt]\large A linear loss, sharp in order, for three independent sites}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A marked linear section of a multiplication tensor orbit measures positive integer solutions exactly by the cost of interpolating powers. We prove that arbitrary independent changes of basis on the three sites can improve the asymptotic sample count by at most a constant times the side length. There are examples with every variable marked in which the section costs $(d+2)j+O(1)$ and the entire orbit costs exactly $j+1$, at side $8d+41$. The proof uses a pencil in the original sites. High-multiplicity factors control the heights of two hyperplanes. A single derivative of a different minor then reads the order of a desired coefficient even when its eigenvector has components on other lines.
+\end{abstract}
+
+\section{The comparison}
+For two nonzero tensors $T,T_0$ of side $N$ over an infinite field $k$ and any field $E/k$, take the projective orbit $S_E$ of $T$ under $\GL_N(E)^3$. We assume $p=[T_0]\notin S_E$. Write $s_j(E)$ for the minimum number of summands in
+\begin{equation}\label{samples}
+             T_0^{\otimes j}=\sum_i b_i T_i^{\otimes j},
+                        \qquad b_i\in E,\quad [T_i]\in S_E .
+\end{equation}
+The same sample is used on the $j$ copies within a summand. Set $D_E=\lim s_j(E)/j$. The theorem of \cite[\S6]{Interpolation} identifies this slope with the least degree bound for integral projective curves through $p$ with unbounded numbers of allowed points. In particular there need be no common path for the different samples. If the slope is finite then $s_j(E)=jD_E+O(1)$.
+
+We use the multiplication tensors of \cite[\S2]{Gaps}, recalled in \S\ref{family}. The marked coefficients may vary independently in an affine linear section $\mathcal A$. Use $s_j^{\mathcal A}$ and $D_E^{\mathcal A}$ for the corresponding measurements restricted to $S_E\cap [\mathcal A]$. The latter slope is the minimum of the largest marked weight in an invariant positive integer solution \cite[Theorem 7.1]{Gaps}.
+
+\begin{thm}[Moving frames]\label{loss}
+For every such pair and every $E/k$ one has
+\begin{equation}\label{linear}
+              D_E\le D_E^{\mathcal A}\le 10^5 N D_E .
+\end{equation}
+For each $d\ge1$ there is a pair of side $8d+41$ over $\Q$, with all variables marked, for which
+\begin{equation}\label{sharp}
+                  D_E^{\mathcal A}=d+2,\qquad s_j(E)=j+1\quad (j\ge1)
+\end{equation}
+over every extension. This construction also works over any infinite field of characteristic greater than $d+1$.
+\end{thm}
+
+The constant here serves to make the height bound explicit. The order of growth is optimal. When all variables are marked the minimum approximation degree $e_E$ is $3D_E^{\mathcal A}$ by \cite[Theorem 2.1]{Valuations}. Thus in this class
+\[
+                           e_E\le 3\cdot 10^5 N D_E .
+\]
+For \eqref{sharp} the minimum leading order $3(d+2)$ and minimum normalized polynomial degree one are attained by the same three polynomial matrices. With unmarked variables an addition chain can keep doubling an unmarked weight without increasing the degree of the marked path. There the bound concerns the marked minimum only.
+
+\section{The laws, tensors and valuations}\label{family}
+Start with a finite set of variables, marked on a nonempty subset $P$, and homogeneous relations on positive integers
+\begin{equation}\label{add}
+                     w_i+w_j=w_l,\qquad w_i=w_j .
+\end{equation}
+Assume there is a solution, and that all unmarked variables are obtained by successive additions from the marked ones. A finite Galois extension of $k$ may act on the labels, preserving all this data. Work over that extension in writing the table. Distinct eigenvalues are chosen equivariantly to ensure descent.
+
+On a space of dimension $m$ write a law $B$ in the basis $h,a,b,v_i,z_\eta$, with one $z_\eta$ per equality and $b$ optional when there are none. We use $X$ for the span of the basis other than $h$. Set
+\begin{equation}\label{marker}
+                h^2=h,\qquad h v=\lambda_v v,\qquad v h=0
+\end{equation}
+for all basis vectors $v$ of $X$, with pairwise distinct $\lambda_v\ne0,1$. The product on $X$ is commutative. Set $a^2=a$, $b^2=b$. Each addition puts coefficient one at $v_l$ in $v_i v_j$. Each equality $\eta$ puts coefficient one at $z_\eta$ in both $b v_i$ and $b v_j$. Distinct outputs are all included, with repeated specifications used once. Finally $a v_i=f_i a$ for $i\in P$. All other entries vanish. Put $f_i=0$ for unmarked $i$ as a convention. The source and target have the marked coefficients respectively one and zero.
+
+The encoded tensor $A(B)$ of \cite{Exact} is the multiplication of an absolutely simple unital algebra. Use
+\[
+ V=B\oplus B^\vee\oplus k w,\qquad L=V\oplus k e,\qquad
+ W=L\oplus L^\vee,\qquad L^\vee=V^\vee\oplus k f .
+\]
+Subscripts $B,*,w,e,D,f$ indicate components, $D$ standing for $V^\vee$. The table on $k1\oplus W$, of side $N=4m+5$, is
+\begin{align}
+ A(B)((s,x),(t,y))&=(st+x_D(y_V)+x_f y_e,\ sy+tx+C(x,y)),\nonumber\\
+ C(x,y)(z)&=z_*\big(B(x_B,y_B)+y_w x_B\big)+x_wy_wz_w\label{table}\\
+ &\qquad +(y_e+y_f)(x_*(z_B)+x_wz_w)\qquad(z\in V).\nonumber
+\end{align}
+Here $C$ takes values in $V^\vee$. Write $\eps(y)=y_e+y_f$. Apply this encoding to the source and target to obtain $T,T_0$, and to the family with the $f_i$ varying to obtain $\mathcal A$.
+
+\subsection{What is needed from the curve argument}
+By \cite[\S\S3,7]{Gaps} we may take an integral projective curve of degree $\delta\le D_E$ over $\overline E$ through $p$, invariant under $\Gal(\overline E/E)$, meeting the geometric orbit in its generic point. Its tensor $M$ normalized in a chart through $p$ has value $T_0$ there. Over the local ring at $p$, invertible frames give exactly \eqref{table} with a law of the above shape, except that the specified unit entries on $X$ may now be any units. We take $a,b$ idempotent by rescaling. The marked coefficients are nonzero functions vanishing at $p$. The frames can be chosen to specialize to the displayed table, by scaling the line generators and choosing bases on the special fiber.
+
+More precisely these assertions follow from the integral model of \cite[Corollary 1.3]{Limits}, recovery of the eigenlines by the commutator in \eqref{marker}, and the branch sum lemma of \cite{Gaps}. Each geometric branch $\beta$ above $p$ on the normalization gives a positive integral solution $w^\beta$ with
+\[
+                      w_i^\beta=\ord_\beta f_i\qquad (i\in P).
+\]
+The vectors add to a Galois-invariant solution. Thus
+\begin{equation}\label{need}
+                      D_E^{\mathcal A}\le
+                      \max_{i\in P}\sum_{\beta\mid p} \ord_\beta f_i .
+\end{equation}
+The chosen frames may have large height. We will compute other functions directly from $M$, one for each marked slot, having the same orders at all these branches.
+
+\subsection{A simpler bound for laws}\label{laws}
+For comparison, if the curve is already in the space of laws transported by a single basis, then a bound $m\delta$ on each sum in \eqref{need} suffices. Indeed, choose a constant vector $u$ specializing to $h$. In table coordinates $\operatorname{ad}_u=[u,-]$ has the eigenvalues $0$ and $\lambda_v u_h$, with the eigenlines for the nonzero eigenvalues just the indicated lines. The scalar $u_h$ has pole orders bounded by those of the entries of the law, since an eigenvalue of an integral matrix is integral. By cofactors a generator of the $i$-th line, normalized by one coordinate nonzero at $p$, has height at most $(m-1)\delta$. The trace of left multiplication by that generator is $f_i$ times a unit at $p$. Its only possible diagonal contribution is on $a$, because of positivity of the addition relations. The trace has height at most $m\delta$. We need to recover the same information without identifying the three sites first.
+
+\section{Repeated factors of slice determinants}\label{flags}
+On the normalization the height $\htp$ of an affine list is the degree of the common pole divisor, with pole orders given by pointwise maxima. For a nonzero projective list divide by any nonzero entry and take the affine height. Equivalently sum the negatives of the minimum entry orders at all points. We use these rules.
+\begin{enumerate}
+\item A polynomial list of degree at most $l$ in data of height $H$ has affine height at most $lH$. Its projective height is at most this number. Dividing by one member gives this latter bound on the normalized list. For several lists add the bounds weighted by their separate degrees.
+\item Projective height of polynomial coefficient vectors adds under multiplication. At each valuation normalize the polynomials by their minimum coefficient orders and reduce. The product stays nonzero.
+\item A homogeneous linear system of rank $r$ both at the marked point and generically, with coefficients of height $H$, permits solving by a nonzero pivot there. For prescribed constant free entries the solution has height at most $rH$, by the common minor denominator. Discard redundant rows.
+\end{enumerate}
+The chart of $M$ has height at most $\delta$. Normalize subspaces using coordinates nonzero on the marked fiber of the integral frames. These frames are used to prove the formulas without estimating their entries.
+
+Write $W_1,W_2$ for the transported input hyperplanes $W$, and $I$ for the transported scalar output line. For a matrix with polynomial entries, if its rank on a hyperplane is at most $r$, every minor of size $l\ge r$ contains the defining linear factor at least $l-r$ times. This follows by expanding in a coordinate transverse to that hyperplane.
+\begin{enumerate}
+\item Left and right multiplication have nonzero determinants as polynomials in their input vectors. On $W_i$ the ranks are at most $2m+3$, since the images belong in the span of the scalar, one vector and $V^\vee$. Thus each hyperplane has height at most $N\delta/(N-2m-3)\le3\delta$. Use the kernel bases given by solving for one coordinate.
+\item Restrict $M$ to $W_1,W_2$ and apply a variable output covector. One minor of size $2m+2$ is nonzero since the scalar slice pairs $L^\vee,L$ perfectly. For covectors killing $I$ the rank is at most $m+2$. Indeed the $x_B$ rows contribute at most $m$, the $x_w$ row at most one, and the $x_*$ rows factor through just $\eps(y)$. Hence $I$ has height at most $7(2m+2)\delta/m\le20\delta$.
+\end{enumerate}
+
+Use a coordinate projection $\pi$ modulo $I$ obtained from its normalized generator. Choose constant lifts $X_0,Y_0$ of the two top vectors, equal to the transported units on the special fiber. Write
+\[
+  A(Y)X=\pi M(X,Y),\qquad l(X)=\pi M(X,Y_0),\qquad r(Y)=\pi M(X_0,Y)
+\]
+for $X\in W_1$, $Y\in W_2$. Their joint coefficient height in the chosen bases is at most $27\delta$. In the unknown table frames the last two maps are
+\begin{equation}\label{match}
+                 l(X)=d_0 X+C(X,v),\qquad r(Y)=c_0 Y+C(u',Y)
+\end{equation}
+with $c_0,d_0$ units equal to one on the special fiber. Both are invertible, as $C$ kills $V^\vee$ in either position.
+
+In these frames $A(Y)$ factors through $V$ with outputs in $V^\vee$. Write $R_t$ and $L_t$ for right and left multiplication in the current law $B$. With rows of the output in order dual to $B^\vee,B,k w$ the blocks of this map are
+\begin{equation}\label{blocks}
+            R_{Y_B}+Y_w I_m,\qquad \eps(Y) I_m,\qquad Y_w+\eps(Y).
+\end{equation}
+Write $s$ for the number of variable and equality-output lines combined. Then $s\ge1$, $m\le s+3$, $N\le21s$.
+
+Use the following order on $B$. Start with $h,b$, omitting $b$ if absent. Take variables in increasing order of any fixed positive solution, then equality outputs, and put $a$ last. Right multiplication is lower triangular. Every addition sends either input to a strictly later variable. Equality products go to the late equality outputs, and marked products go to $a$. All $s$ diagonal entries for variables and equality outputs of $R_{Y_B}$ are zero. Left multiplication is also lower triangular, with those entries $\lambda_i Y_h$, where $Y_h$ denotes the $h$-component in $Y_B$.
+
+A nonzero $(2m+1)$-minor of $A(Y)$ as a polynomial in $Y$ is a nonzero constant in the function field times the product of the determinants in \eqref{blocks}. This follows by factoring through the indicated spaces of dimension $2m+1$. The factors $\eps(Y)^m$ and $Y_w^s$ show that the corresponding hyperplanes in the chosen coordinates have heights at most
+\[
+                 27(2m+1)\delta/m\le63\delta,\qquad
+                 27(2m+1)\delta/s\le243\delta .
+\]
+In particular choose $y\in W_2$ satisfying $\eps(y)=0$ and specializing to pure $w$, by solving one normalized equation with prescribed constant free coordinates. Its coordinates in our chosen basis have height at most $63\delta$. Choose $u\in W_1$ with constant coordinates in the chosen basis specializing to pure $h$. These choices only specify reductions in the table frames. They need not be pure vectors away from $p$.
+
+\section{A pencil on the original sites}\label{pencil}
+Use variables $(X,Y)\in W_1\oplus W_2$ and a scalar indeterminate $t$. Impose
+\begin{equation}\label{pencilmatrix}
+       l(X)=r(Y),\qquad \eps(Y)=Y_w=0,\qquad
+                          A(Y)u=t A(y)X .
+\end{equation}
+Use the two normalized linear forms for the middle equations. The coefficient list of this matrix pencil has height at most $400\delta$, by the bounds $27,63,243,63$ in units of $\delta$.
+
+In the table frames the first equation forces $X_B=(c_0/d_0)Y_B$ and $X_w=0$. Indeed the corrections in \eqref{match} have image in $V^\vee$. Put $x=Y_B$. The last equation then has only a $B$-block and reads
+\begin{equation}\label{lawpencil}
+              L_{u_B}x=t(c_0/d_0)(R_{y_B}+y_w I_m)x .
+\end{equation}
+The variable $x$ is arbitrary before this last equation. At the marked point we have $u_B=h$, $y_B=0$, $y_w=1$. Thus the pencil on $B$ has simple roots on reduction, namely $1$ and the $\lambda_v$.
+
+For each variable or equality-output line the corresponding root of the pencil is
+\[
+              t_i=\lambda_i\chi,\qquad
+                 \chi=\frac{d_0 u_h}{c_0 y_w}.
+\]
+These formulas follow from triangularity. In particular all $s$ of these roots have the same height. The generic rank of \eqref{pencilmatrix} over the function field with $t$ adjoined is
+$R=N-1+2+m\le2N$. A nonzero $R$-minor has the factors $t-\lambda_i\chi$ for all these $s$ lines by the rank drop. Its coefficient height is at most $800N\delta$. Hence
+\begin{equation}\label{price}
+                 \htp(\chi)\le800N\delta/s\le16\,800\delta .
+\end{equation}
+
+Now fix a marked $i$. At $t=t_i$ the rank of the system is $R-1$ both generically and at $p$. Choose a solution specializing to $x=v_i$ by solving with constant free coordinates. The middle equations and the matching condition allow any such choice on the special fiber. The solution is regular at $p$ and its height satisfies
+\begin{equation}\label{heightx}
+              \htp(X,Y)\le 2N(400+16\,800)\delta
+                               =34\,400N\delta .
+\end{equation}
+This use of a single pencil avoids successive inversions of transported frames.
+
+\section{Reading an order without recovering the eigenline}\label{order}
+The solution $x$ of \eqref{lawpencil} need not be supported on $v_i$. We will show that a single determinant still measures $\ord_\beta f_i$ on every branch $\beta$ above $p$.
+
+Choose one $(m+1)$-minor $\Delta$ of $A(y)$ nonzero at $p$. Such a minor exists by \eqref{blocks}, since $\eps(y)=0$ and $y$ specializes to $w$. For the solution $Y$ from \eqref{heightx} use the same minor in
+\begin{equation}\label{one}
+             g_i=\frac{[z]\Delta(A(y+zY))}{\Delta(A(y))}.
+\end{equation}
+Only one column in each determinant summand for the numerator uses $Y$. Thus
+\[
+                  \htp(g_i)\le (m+1)(27+63)\delta+34\,400N\delta
+                             \le 10^5 N\delta .
+\]
+Indeed the numerator and denominator form one list with separate degrees at most $m+1$ in the coefficient data and in $y$, and at most one in $Y$.
+
+The middle block of \eqref{blocks} vanishes on $y+zY$. The last block is the constant $y_w$. Thus the minor is a fixed factor times $y_w\det(R_{y_B}+y_w I_m+zR_x)$, by factoring through the same $(m+1)$-dimensional spaces for all $z$. The factor cancels and
+\begin{equation}\label{trace}
+              g_i=\Tr\big((R_{y_B}+y_w I_m)^{-1}R_x\big).
+\end{equation}
+This is the linear coefficient of a determinant, in arbitrary characteristic.
+
+\begin{lem}[Triangular support]\label{orderlem}
+For every $\beta$ above $p$ one has $\ord_\beta g_i=\ord_\beta f_i$.
+\end{lem}
+\begin{proof}
+All diagonal entries of the difference of the two sides of \eqref{lawpencil} as operators are units at $p$ except the $i$-th entry, which is zero. Triangular substitution gives $x_h=x_b=0$, omitting $b$ when absent. Among variable components, only $x_i$ and those $x_j$ reachable from $i$ by directed addition edges may be nonzero. Indeed any contribution from another variable to row $j$ uses a product in which that variable is an addend and $j$ is the sum. Since $h,b$ have zero coefficients and neither $a$ nor an equality output feeds into a variable, induction in the chosen order proves the claim. The component $x_i$ is a unit.
+
+Write $S(z)=\sum_{j\in P} f_j z_j$ and $U(z)=z_a+S(z)$ for a law vector $z$. Along each addition edge every branch weight increases strictly. Therefore $\ord_\beta S(x)=\ord_\beta f_i$, even when some other marked weights elsewhere in the table are smaller. In the $a$ row of \eqref{lawpencil}, with $\tau=t_i c_0/d_0$, we have
+\[
+  \big(\lambda_a u_h+U(u_B)-\tau(y_w+U(y_B))\big)x_a
+                          +(u_a-\tau y_a)S(x)=0.
+\]
+The coefficient of $x_a$ is a unit and $u_a-\tau y_a$ vanishes on the marked fiber. Thus $U(x)$ has the same order as $S(x)$. Finally the only possible nonzero diagonal entry of $R_x$ is $U(x)$ in the $a$ position. Equation \eqref{trace} is $U(x)/(y_w+U(y_B))$, with unit denominator, as desired.
+\end{proof}
+
+For each $i$ its sum of orders in \eqref{need} is bounded by the total pole order of $g_i$. The height bound in \eqref{one} and $\delta\le D_E$ prove \eqref{linear}.
+
+\section{Turning a high-degree path into a line}\label{line}
+Fix $d\ge1$ and take the marked variables
+\[
+       y,\quad X_0,X_1,\quad V_0,\ldots,V_{d-1},\quad Z_0,\ldots,Z_{d+1}.
+\]
+Here the capitals are names for basis vectors of the law. Use the fixed vectors $h,a,b$ and one equality output $J$. In addition to \eqref{marker}, $a^2=a$, $b^2=b$ and the marked products $a v=f_v a$, set
+\begin{equation}\label{example}
+                    b y=b X_0=J,\qquad y^2=X_1,\qquad
+                     X_j V_i=Z_{i+j+1}.
+\end{equation}
+Thus $m=2d+9$. Use eigenvalues in arithmetic progression of step one within each of $X,V,Z$, keeping all labels distinct and avoiding $0,1$. This is possible under the stated characteristic hypothesis. In characteristic zero use consecutive integers from two.
+
+The positive weights have $w_y=w_{X_0}=q$, $w_{X_1}=2q$. If $w_{V_0}=r$ then $w_{V_i}=r+iq$ by comparing the two products giving each common output, and $w_{Z_{d+1}}=r+(d+1)q$. The marked minimum is $d+2$ with $q=r=w_{Z_0}=1$. In this solution $w_J=1$, and each indexed variable has weight its index plus one. In particular $D_E^{\mathcal A}=d+2$.
+
+First use the diagonal change with exponents minus these weights, giving the marked coefficients $f_v=t^{w_v}$. Identify each block $X,V,Z$ with polynomials in $z$ of degree at most its last index, taking the displayed order of the monomials. On all three blocks apply the same translation
+\[
+                         P(z)\longmapsto P(z+t).
+\]
+Fix $h,a,b,y,J$. This is a law change, acting on the two inputs by inverse translation and on the output by translation. Its effects are as follows.
+\begin{enumerate}
+\item On a block the marker was $\lambda_0+z\partial_z$. The transported marker is $\lambda_0+(z+t)\partial_z$.
+\item Each functional in $a P$ was $tP(t)$. After the change it is $tP(0)$.
+\item The product $X\times V\to Z$ was $zP(z)Q(z)$ and becomes $(z+t)P(z)Q(z)$. The indicated degrees fit inside the output space.
+\item The coefficient in $bX$ becomes $P(-t)$, linear since $X$ has degree at most one. The square of $y$ becomes $X_1+tX_0$.
+\end{enumerate}
+Every entry is affine linear in $t$ and the table at zero is the target. The same is true in \eqref{table} since the law enters linearly. The line is nonconstant, for example by $a y=t a$. At every nonzero $t$ we have a comparison over the ground field. Moreover the translation and its inverse are integral polynomial changes of determinant one. Lifting the composed change by the two copies and two inverse dual copies of \cite{Exact,Limits} and shifting all three sites by $d+2$ realizes leading order $3(d+2)$ and normalized degree one.
+
+Ordinary interpolation gives $j+1$ samples on the line. No $j$ samples in the entire orbit suffice. For each such sample choose a linear form vanishing there and nonzero at the target. Their product, padded to degree $j$ if necessary, separates the target power. This proves \eqref{sharp} and Theorem \ref{loss}. The same example shows linear loss already for the single-basis law version of \S\ref{laws}.
+
+\section{Certificates and mixed eigenvectors}
+The comparison in \S\ref{line} is particularly sparse. Write $g$ for the diagonal change followed by translation. On an indexed block the entry $(i,j)$ for $0\le i\le j$ is
+\[
+              g_{ij}=\binom ji t^{-i-1},\qquad
+              (g^{-1})_{ij}=(-1)^{j-i}\binom ji t^{j+1}.
+\]
+Thus $g$ is also the constant translation by one followed by diagonal scaling. In the encoding the corresponding $H_g$ has two copies of $g$, two inverse dual copies and five fixed lines. The input matrices are $t^{d+2}H_g^{-1}$ and the output is $t^{d+2}H_g$. The command
+\begin{center}
+\texttt{python3 -B moving\_frames.py 4 --write frames-73.json}
+\end{center}
+produces both integer arrays and all nonzero polynomial matrix entries, with the two identical inputs stored once. After division by $t^{18}$ the result is the target plus $t$ times the array named \texttt{direction}. Over $\Q$, sample at $t=i$, $1\le i\le j+1$, with weights $(-1)^{i-1}\binom{j+1}i$.
+
+The script \texttt{check\_frames.py} expands the transformations over the integers for $d=1,2,4,8,16,32,64$. At side $553$ it collects $69\,180$ distinct index and exponent combinations, leaving $2591$ nonzero terms. It verifies $5150$ interpolation identities for powers up to $100$.
+
+For a separate test, take $d=1,2,4$, $p=19,23,29,31$, and work modulo $p^{d+6}$ with $f_i=p^{w_i}$. The program uses the supplied flags and two right hyperplanes. It takes independent random bases on both hyperplanes of inputs and the quotient of the output, and perturbs the lifts $u,y,X_0,Y_0$ by multiples of $p$ subject to $\eps(y)=0$. It solves \eqref{pencilmatrix} at each indicated root, normalizing the $i$-th component, and evaluates \eqref{one} by inversion of the selected minor. All $116$ orders agree with the weights. In all $116$ tests the additional $a$-component of $x$ is nonzero. These computations exercise the support argument, including the need to allow non-pure vectors.
+
+\begin{thebibliography}{9}
+\bibitem{Gaps} \href{https://github.com/Jason1649/Math/blob/01aa08d63a904b4278b612f4d7744fe2ff539de8/research/tensor-galois/tensor-forms/Tensor-Gaps.tex\#L118}{Field extensions and tensor interpolation}, \S\S2--4,7.
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L115}{Three-site limits of bilinear products}, Corollary 1.3 and \S\S2--4.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L308}{The cost of interpolating tensor powers}, Theorem 6.1.
+\bibitem{Valuations} \href{https://github.com/Jason1649/Math/blob/07869f9aa659df91a9ccbf6231307bcbc4963792/research/tensor-galois/tensor-forms/Tensor-Valuations.tex\#L76}{Galois actions in approximation degree}, Theorems 1.1 and 2.1.
+\end{thebibliography}
+\end{document}

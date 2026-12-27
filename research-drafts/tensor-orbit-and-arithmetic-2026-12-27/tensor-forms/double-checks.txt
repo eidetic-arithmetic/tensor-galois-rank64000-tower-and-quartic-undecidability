@@ -1,0 +1,10 @@
+20 signed integral pullbacks 400 block entries 38792 binary coefficients
+GF(64) covering 5 4 36 union and total sizes
+GF(64) covering 10 6 121 union and total sizes
+GF(64) covering 15 9 256 union and total sizes
+GF(64) covering 20 11 441 union and total sizes
+GF(64) literal covering 98 terms 4096 ordered entries
+dimension 2 cube spans GF(2), GF(4) 3 4
+dimension 3 cube spans GF(2), GF(4) 7 10
+dimension 4 cube spans GF(2), GF(4) 15 20
+dimension 5 cube spans GF(2), GF(4) 30 35

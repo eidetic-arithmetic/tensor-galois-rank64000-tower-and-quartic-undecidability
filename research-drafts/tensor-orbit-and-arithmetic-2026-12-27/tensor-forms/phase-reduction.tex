@@ -1,0 +1,275 @@
+\section{Removing phases by pointed matrix comparisons}\label{pr:chapter}
+
+Two nonzero entries of a Fourier table can differ by a root
+of unity even when their positions in the table distinguish
+them. We give a reduction which retains the entire connected
+component of a position, including its phases up to separate
+changes on rows and columns. In particular the reduction can
+apply when even the absolute values and supports have no power
+to distinguish the two positions.
+
+Use $F=\Q(\zeta_m)$ and $\Lambda=F^\times/\mu_m$ as in
+\S\ref{sw:align}. A pointed matrix over $F$ has a specified
+nonzero entry and connected bipartite support on all its rows
+and columns. An isomorphism permutes rows and columns separately,
+preserving the position of the specified entry. We also allow
+multiplication of each row and each column by its own element
+of $\mu_m$, including the distinguished row and column. Call
+the resulting classes projective classes. Use the Kronecker
+product with the pair of specified entries as point. This
+preserves connectedness by equalizing walk lengths using
+immediate reversals.
+
+\begin{thm}\label{pr:monoid}
+The projective classes of pointed matrices form a cancellative
+commutative monoid whose group of fractions is torsion free.
+In particular for pointed matrices $A,B,C$ and any $n\ge1$,
+projective equivalence of $A^{\otimes n}\otimes C$ and
+$B^{\otimes n}\otimes C$ implies projective equivalence of
+$A$ and $B$.
+\end{thm}
+
+\subsection{A nonzero refinement of each balanced moment}
+
+Use a test with finite row and column sets, one distinguished
+element on each side, and a finite indexed list of occurrences
+of pairs. Give occurrence $l$ an integer exponent $\nu_l$.
+Require the sum of exponents at every row and every column to
+be zero. Multiples of the same pair are allowed. A map to $A$
+sends the distinguished elements to its distinguished row and
+column $a_*,c_*$ and sends every occurrence to a nonzero
+entry. Write $u_l$ for that entry, $\bar u_l\in\Lambda$ for
+its image and $\epsilon(u_l)=u_l/|u_l|$. Use the moment
+\begin{equation}\label{pr:moment}
+      \sum_f\left(\prod_l\epsilon(u_l)^{\nu_l}\right)
+                      [(\bar u_l)_l]\ \in\ R=\C[\Lambda^{\,L}],
+\end{equation}
+where $L$ is the occurrence set and the sum runs over all
+maps. This is invariant on projective classes. It multiplies
+under products, but it may vanish.
+
+\begin{lem}\label{pr:lift}
+For each test the moment \eqref{pr:moment} is an augmentation
+of a multiplicative invariant in a complex group algebra of a
+torsion free abelian group. The invariant is always nonzero.
+At one specified index in the added group coordinates its
+coefficient in $R$ is a nonzero sum of monomials with positive
+integer coefficients.
+\end{lem}
+\begin{proof}
+For a tentative map $x$ of the rows, respecting the distinguished
+row, sum separately over each column $j$. In $R$ let
+\[
+ Q_j(x)=
+   \sum_{c}\prod_{l=(i,j)}
+       \left(\epsilon(A(x_i,c))^{\nu_l}
+                    [\bar A(x_i,c)]_l\right).
+\]
+The sum uses columns $c$ supported at all indicated rows,
+and for the distinguished column allows only $c_*$.
+Here brackets with subscript $l$ use just that group
+coordinate. Let $P_j(x)$ be the same sum with exponents
+replaced by zero. Thus \eqref{pr:moment} is
+$\sum_x\prod_j Q_j(x)$. For pairs of row maps into a product
+both $P_j$ and $Q_j$ multiply.
+
+Write $\mathbb T=\{z\in\C:|z|=1\}$ and
+$D=\operatorname{Frac}(R)^\times/\mathbb T$. This group is
+torsion free. Indeed a power in $\mathbb T$ implies membership
+in $\mathbb T$ by factorization over $\C$ in the fraction
+field. The domain property of $R$ follows by passing to
+finitely generated subgroups. Use also the row distance $d$
+of Lemma~\ref{cs:slices} for the underlying support, with
+distance zero between rows having the same neighbors. It is
+always finite here, vanishes exactly on such pairs and adds
+in products.
+
+Omit $x$ if some $Q_j(x)=0$, in which case its contribution
+was zero. Otherwise every $P_j(x)$ is nonzero too. Attach
+to its contribution in $R$ the additional group index
+\[
+       \left((d(x_i,a_*))_i,\
+              (Q_j(x)/P_j(x)\bmod \mathbb T)_j\right)
+                     \in \mathbb R^{\rm rows}\times D^{\rm columns}.
+\]
+This gives a multiplicative refinement since a product of
+nonzero $Q_j$ is nonzero. Column changes by roots of unity
+leave $Q_j$ unchanged by column balance. Row changes multiply
+each $Q_j$ by a unit in $\mathbb T$ whose product over $j$
+is one by row balance. Thus the refinement is invariant.
+
+Consider its coefficient at the identity in these additional
+coordinates. Each contributing $x$ uses rows with exactly the
+neighbors of $a_*$. Every $Q_j$ is a scalar of modulus one
+times $P_j$. Equality in the triangle inequality, for instance
+after augmenting $R$, shows that the phase of every summand
+at this column is the same. Its value can be read by taking
+$c=c_*$ since that choice is supported. Taking this choice
+at every column gives total phase one by row balance.
+Consequently $\prod_j Q_j=\prod_j P_j$ for every such $x$.
+Sending all rows to $a_*$ contributes here since all phases
+at each column are then one by column balance. This gives
+the asserted nonzero coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pr:monoid}]
+Apply Lemma~\ref{pr:lift} to the indicated equivalence.
+Cancel the nonzero invariant of $C$ in the larger domain.
+The refinements for $A,B$ then differ by a scalar $n$th
+root of unity. The positive coefficient at the identity of
+the additional coordinates forces this root to be one.
+Thus \eqref{pr:moment} agrees for every test.
+
+These moments determine the pointed projective class.
+Indeed fix a record in $\Lambda^L$ and lift its entries
+arbitrarily to $F^\times$. Dividing out the corresponding
+phases leaves the Fourier sums for the ratios in $\mu_m^L$,
+using the characters trivial on independent row and column
+changes on the test. To see that all these characters occur,
+take integer representatives for their exponents. The sums
+at the vertices are multiples of $m$. Subtract multiples of
+$m$ on edges to make these sums zero, solving along a spanning
+tree in each component. The compatibility is equality of the
+two side totals. Fourier inversion now recovers the number
+of maps with each specified record of actual entries up to
+the allowed changes.
+
+The same counts for injective maps on each side follow by
+inclusion-exclusion. On identifying any rows or columns,
+retain every occurrence, including repetitions, and the image
+of each distinguished element. A specified orbit of records
+before identification is a union of orbits for the smaller
+group of changes after identification. Hence the counts used
+in inclusion-exclusion are known. Tests with no occurrences
+give the two sizes and a single occurrence at two new elements
+gives the number of nonzero entries. Finally use the sets of
+$A$ as test, with one occurrence at each supported pair and
+the record of $A$ up to changes. Its identity map gives an
+injective map to $B$ with that same record. Equal sizes give
+bijections and equal support counts ensure preservation of
+zeros. This proves the result.
+\end{proof}
+
+\subsection{A single diagram after the reduction}
+
+In the setting of \S\ref{sw:chapter}, for each nonzero entry
+$M(a,c)$ of any matrix define
+\[
+           t_M(a,c)=\text{projective class of the support
+                 component of }(a,c)\text{ pointed there}.
+\]
+Use only the rows and columns of that component. This is a
+multiplicative label since the components in a product are
+exactly products of components. Equality of two labels can be
+tested by finite permutations and root changes.
+For a Fourier table $M=m_{ij,J,\chi}$ use the enlarged label
+\begin{equation}\label{pr:label}
+ t(a,c)=\left(t_M(a,c),\
+                 (t_{m_{ij,I,0}}(a,c))_{I\le J}\right).
+\end{equation}
+The auxiliary entries here are nonzero by persistence of
+a fixed letter.
+
+For every table $r$ choose a nonempty subrelation
+$S_r\subseteq R_r$. At each edge of \S\ref{cp:graph} use
+the subrelation for its table, transporting with the chosen
+representative. One can use the same convention for auxiliary
+edges.
+
+\begin{lem}\label{pr:criterion}
+For nonzero entries on the multiplier and state sides allow
+labels in any torsion free abelian group such that the product
+bijections in \eqref{cp:matrix} preserve the products of labels.
+The labels may depend on the edge. Use the tests and polynomials
+$P_{D,\nu}$ of Lemma~\ref{sw:hom}, recording these labels in
+the monomials as well as the entries modulo $\mu_m$.
+Suppose that for every orbit graph and each test $D$ admitting
+a map to the multiplier landing in $S_r$ at every occurrence,
+the polynomials $P_{D,\nu}(A)$ are nonzero for every $\nu$.
+The polynomials still sum over \emph{all} maps with supported
+entries. Then a profinite solution of \eqref{sw:test} with
+$R_r$ replaced by $S_r$ implies cancellation.
+\end{lem}
+\begin{proof}
+Given a discrepancy, apply the proof of Lemma~\ref{sw:hom}
+with these additional group coordinates. The enlarged group
+is torsion free and all the polynomials are multiplicative.
+The nonvanishing assumption permits cancellation of the
+multiplier for every test equipped with the required coloring.
+Fourier inversion recovers the counts with all specified
+records on the state side. Inclusion-exclusion works because
+every identification within colors preserves the coloring
+and its incidence condition on all occurrences.
+
+Now use the sets of $A B^-$ with the first projection as
+coloring. Select just those nonzero product entries whose
+multiplier pair belongs to $S_r$ as occurrences, prescribing
+their state records. The identity supplies an injective map,
+so we obtain a bijection to $A B^+$ preserving the coloring
+and these records. At a given pair in $S_r$ that bijection
+induces bijections on both sets of states fixed by the edge
+subgroup, by equivariance and the fact that both letters
+are fixed. The numbers of nonzero entries of $U_e,V_e$ agree
+by the original product bijections since the multiplier table
+is nonempty. Hence zeros over that pair are preserved as well.
+This gives \eqref{sw:compare} for all the chosen pairs,
+which suffices in the proof by evaluating the odd words in
+\S\ref{sw:align}.
+\end{proof}
+
+\begin{thm}\label{pr:main}
+Assume the preliminary tests of \S\ref{cp:lists} pass. Call a
+nonzero entry good when every entry in its individual Fourier
+table with the same label \eqref{pr:label} has the same value.
+If \eqref{sw:test} has a profinite solution on any subrelations
+of the good pairs, the multiplier cancels. In particular when
+all pairs in the supports are good, cancellation is equivalent
+to the one profinite word test \eqref{sw:test}. There is no
+restriction on support components or on ratios of nonzero entries.
+\end{thm}
+\begin{proof}
+Use \eqref{pr:label} on the multiplier and its analogue for
+each nonzero state entry of $U_e,V_e$, using the auxiliary
+state matrices on the appropriate fixed sets. These labels
+are defined by the support implications. Equation
+\eqref{cp:matrix} and its auxiliary versions are isomorphisms
+of the product matrices. In particular for a supported product
+entry they preserve the product of the two labels, also at
+smaller subgroups since the transitions remain fixed there.
+For auxiliary edges themselves the same rule applies including
+all smaller subgroups. The label group is torsion free by
+Theorem~\ref{pr:monoid}.
+
+A coloring as in Lemma~\ref{pr:criterion} contributes to a
+monomial of $P_{D,\nu}(A)$ at which all contributing maps
+have exactly the same entries, by goodness. Its coefficient
+is nonzero for every $\nu$, proving sufficiency. Necessity
+with the full supports follows from Theorem~\ref{sw:main}.
+\end{proof}
+
+For example use two rational facets with six letters each.
+For two nontrivial characters choose different partitions
+at a facet into two triples, and at each character match
+the two triples to two triples at the opposite facet.
+On each matched block use the table
+\[
+        \begin{pmatrix}
+          1& 1& 1\\
+          1&-1&-1\\
+          1&-1&-1
+        \end{pmatrix}
+\]
+and use zeros off the blocks. Use constant one for any
+remaining nontrivial characters. The construction in
+Theorem~\ref{sw:encode} with these signed coefficients
+realizes the tables up to a common positive factor, since
+the absolute values are at most one. Within each displayed
+block proportional rows form classes of sizes one and two,
+and so do proportional columns. Thus a pointed projective
+isomorphism preserves the sign at the point. Support and
+absolute values alone allow every permutation inside the
+block. Here the two partitions at each facet can both be
+taken distinct, in which case each pair of parts of the
+different partitions meets. A simultaneous choice of
+matching letters then gives the odd words, proving
+cancellation.

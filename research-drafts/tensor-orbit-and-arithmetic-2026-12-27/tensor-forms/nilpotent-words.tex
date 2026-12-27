@@ -1,0 +1,295 @@
+\section{A terminating test from connected projections}\label{nw:main}
+
+We give a finite procedure for a class of diagrams with unrestricted
+numbers of parents.  It uses the actual fixed readings at each triple.
+The calculation takes place in a finitely generated nilpotent group.
+Its class depends on how many readings have to agree at once.
+
+\subsection{Presenting the compatibility equations}\label{nw:presentation}
+
+By Lemma~\ref{cw:fixed} the unknown words in
+Theorem~\ref{cw:main} can be taken on $X_I=P_I^G$.  If any such
+$X_I$ is empty the test fails.  Use the following way of presenting
+the remaining equations.  There are variables $i$ with alphabets
+$Y_i$, and for each constraint $a$ a list of positions $l$ carrying
+variables $i(a,l)$ and a nonempty row set
+\[
+                R_a\subseteq\prod_l Y_{i(a,l)} .
+\]
+Choose one odd word on each $Y_i$.  On every $a$ these words in their
+specified positions must be the projections of \emph{one} odd word on
+$R_a$.  Use either ordinary words throughout or profinite words
+throughout.
+
+For instance, use a variable for each distinct union $I$ of two
+different triples, with $Y_I=X_I$.  For a triple $F$ use all the
+positions $I=F\cup F'$ with $F'\ne F$, removing duplicate positions.
+Use as rows the projections of $X_F$ to these positions, taken
+together.  This presents exactly the compatibility test.  Each word
+on the rows lifts to a word on $X_F$ by choosing a preimage of each
+row.  The common union readings are exactly the agreements needed for
+the lifted words.  A triple with no such positions needs only a fixed
+letter.  Positions carrying the same reading can be combined whenever
+one knows their words have to agree.  In particular a binary relation
+which is the graph of a bijection of the two alphabets simply
+identifies the variables via that bijection.  We will also give direct
+presentations that avoid redundant projections.
+
+Write $Y_{a,l}$ for the image of $R_a$ in position $l$.  At each
+variable intersect these sets over all its occurrences to form $Y_i^*$.
+If the intersection is empty the test fails.  Otherwise its word must
+belong to $O(Y_i^*)$ or $\widehat O(Y_i^*)$, respectively.  This
+follows by intersecting the corresponding free factors on letters in
+$F(Y_i)$ as in Lemma~\ref{cw:fixed}.  Discard unused variables.
+We retain the original rows, including letters outside $Y_i^*$, since
+such letters can cancel on projection.
+
+\begin{thm}[Connected projections]\label{nw:test}
+Suppose that for each row set $R_a$ and each two different positions
+$l,m$ the bipartite graph on $Y_{a,l}$ and $Y_{a,m}$ given by the
+two-coordinate projection of $R_a$ is connected.  Put
+\[
+               d=\max\bigl(\{0\}\cup\{r_a-2:a\}\bigr),
+\]
+where $r_a$ is the number of positions.  The following three tests
+are equivalent.
+\begin{enumerate}
+\item The profinite word equations have a solution.
+\item The ordinary word equations have a solution.
+\item The equations hold after passage to free nilpotent groups of
+      class at most $d$, with one variable word on $Y_i^*$ and the
+      comparisons made in the alphabets $Y_{a,l}$.
+\end{enumerate}
+The third test is decidable.  Thus for the zero class, diagrams with
+such a presentation have a terminating cancellation test over every
+field of characteristic zero.
+\end{thm}
+
+Here passage to class at most $d$ means quotienting each even group
+$E$ by $\gamma_{d+1}E$, with $\gamma_1E=E$ and
+$\gamma_{s+1}E=[\gamma_s E,E]$.  Use the orbits of this subgroup on
+the odd words.  In particular class zero retains a single value at
+each nonempty alphabet.
+
+\begin{proof}
+For a row set $R$ with $r$ positions fix a row $r_0$.  The possible
+tuples of ordinary odd projections form $Lr_0$, where
+\[
+        L=\langle r'(r_0)^{-1}:r'\in R\rangle
+                  \ \leq\ \prod_l E(Y_l)
+\]
+and products of rows are read coordinatewise.  Here $Y_l$ is the
+image alphabet in position $l$.  The projection of $L$ to any two
+positions is onto.  Indeed a path between any two letters in one
+part of the bipartite graph gives a product of row differences,
+each cancelling at the other position, with the two end letters
+giving the desired difference.  This generates both factors separately.
+
+For $r\geq2$ fix a position $l$.  For each $m\ne l$ an arbitrary
+element at $l$ lifts to an element of $L$ trivial at $m$.  Take a
+left-nested commutator of these $r-1$ lifts, using the single lift
+when $r=2$.  The result is supported on $l$ and gives the prescribed
+commutator there.  Since $L$ projects onto $E(Y_l)$, its subgroup
+supported on $l$ is normal in that factor.  We have proved
+\[
+                    L\ \supseteq\ \prod_l\gamma_{r-1} E(Y_l).
+\]
+For $r=1$ the image is already the full group.  Thus the row test for
+any tuple of ordinary words depends only on its image at class $d$.
+Lifting a solution at class $d$ to arbitrary ordinary representatives
+on $Y_i^*$ now gives condition 2.  Condition 2 implies condition 1.
+
+For the other implication form the finitely generated nilpotent group
+\[
+           B=\prod_{a,l} E(Y_{a,l})/\gamma_{d+1} E(Y_{a,l}).
+\]
+At each variable fix a letter $y_i\in Y_i^*$.  Use it as origin at
+all its occurrences, identifying an odd word $v$ with $v y_i^{-1}$.
+The row conditions together describe one coset $K b$ in $B$, where
+$K$ is the product of the images of the row groups $L$ and $b$ the
+tuple of the chosen rows in these coordinates.  The repeated variable
+readings describe a subgroup $D$ generated by each $x y_i^{-1}$ for
+$x\in Y_i^*$ placed at all occurrences of $i$ and the identity
+elsewhere.  Hence condition 3 asks whether $b\in KD$.
+
+The profinite solution gives this membership in every finite quotient
+of $B$, by continuity and density of ordinary words on each alphabet.
+We recall a short proof that $KD$ is closed.  Induct on the Hirsch
+length of a finitely generated nilpotent group $B$, the number of
+infinite cyclic factors in a polycyclic series.  Length zero gives a
+finite group.  Otherwise choose an infinite cyclic central subgroup
+$Z$.  Such a subgroup exists since the center of an infinite finitely
+generated nilpotent group is infinite.  Indeed if the center were
+finite, each successive term of the upper central series would be
+finite by recording commutators with a finite generating set modulo
+the preceding term, and the series reaches the whole group.
+
+If $b\notin KDZ$, pass to $B/Z$ and apply induction.  Otherwise write
+$b=k z h$ with $k\in K$, $z\in Z$, $h\in D$.  If $b\notin KD$, then
+$z\notin Z\cap KD$.  The latter intersection is a subgroup of $Z$,
+since its members are central and one may therefore rearrange their
+factorizations to multiply or invert them.  Choose $m>0$ with
+$z\notin (Z\cap KD)Z^m$.  Modulo $Z^m$ the membership still fails,
+and the Hirsch length has decreased.  This proves the assertion.
+Consequently condition 1 implies condition 3.
+
+For termination one may interleave enumeration of ordinary word
+solutions with enumeration of the finite quotients of $B$ detecting
+$b\notin KD$.  A finite presentation for each factor of $B$ is given
+by killing the commutators of weight $d+1$ on the free generators
+and their inverses.  Indeed these normally generate $\gamma_{d+1}$
+by the commutator identities.  The two searches use only the given
+finite sets and maps.  For the tensor assertion, ordinary words
+suffice by Corollary~\ref{cw:ordinary} and a failed profinite test
+gives finite permutation witnesses by \S\ref{cw:witness}.
+\end{proof}
+
+When every $r_a\le3$ under this connectivity hypothesis, one can
+just use signed integer weights of total one on each row set, with
+matching one-position marginals on each variable.  Abelianizing
+alternating words gives exactly these signed counts.  Conversely any
+integer weights of total one can be listed with alternating signs.
+For $r_a\le2$ the row groups are already full, so that nonempty
+intersections of the image alphabets suffice.
+
+\subsection{Realizing constraints by conditional labels}\label{nw:realize}
+
+Here is a direct presentation for a family with unbounded arity.
+Use disjoint triples $F_a$ of sites, one per constraint.  Suppose a
+variable occurs at most once in each constraint and in at least two
+constraints, and two constraints share at most one variable.  On
+$I_i=\bigcup_{a\ni i}F_a$ give the variable its split alphabet $Y_i$.
+On $F_a$ put a bit.  For a quadratic extension let the involution
+fix this bit when the parent letters form a row of $R_a$ and
+interchange the two bit values otherwise.  Use zero class and no
+pairs.
+
+The fixed letters at $F_a$ project to exactly $R_a$.  Any triple
+meeting two or more of the $F_a$ sees at most one parent, by the
+condition on shared variables.  Thus compatible words give the
+variable words by projection to $I_i$ and the row words by projection
+from $F_a$.  Conversely use one fixed choice of bit in lifting each
+row word and use the corresponding variable word on every other
+triple that sees a parent.  Use the unique letter on the remaining
+triples.  This proves equivalence for ordinary and profinite words.
+In particular the hypotheses of Theorem~\ref{nw:test} are checkable
+directly on the given row sets in this family.
+
+\section{When signed marginals lose a comparison}\label{nw:counterexample}
+
+We exhibit a zero-class multiplier for which every pair projection
+in this presentation is full and signed integer marginals agree.
+The multiplier fails to cancel.  A group of order eight detects what
+the signed counts miss.
+
+Use the group $D$ of triples in $\mathbb F_2^3$ with law
+\[
+       (a,b,t)(a',b',t')
+          =(a+a',b+b',t+t'+a b').
+\]
+Index five positions cyclically modulo five.  Let $M$ be the adjacency
+matrix of the five-cycle and $q(a)=\sum_i a_i a_{i+1}$ over
+$\mathbb F_2$.  For $\delta\in\mathbb F_2$ define $R_\delta\subset D^5$
+by
+\begin{equation}\label{nw:coset}
+       b=Ma,\qquad \sum_i t_i=\delta+q(a).
+\end{equation}
+On the subgroup $b=Ma$, the function $\sum_i t_i+q(a)$ is a
+homomorphism to $\mathbb F_2$.  Indeed the polarization of $q$ is
+$a^{\mathsf T}Ma'$, exactly the sum of the cross terms in the group
+law.  Hence $R_0$ is a subgroup and $R_1$ its other coset there.
+Each projection to two positions is full.  After fixing the two
+$a$ entries, the two neighbor sums on the remaining three entries
+are independent, both for adjacent and for nonadjacent positions.
+The remaining $t$ entries can supply either parity.
+
+Use a five-by-five array of variables in $D$, one constraint on
+each row and on each column.  Put $R_1$ on the first row and $R_0$
+on every other line.  Apply \S\ref{nw:realize}.  There are ten
+disjoint triples and each variable appears on the union of its two
+triples.
+
+\begin{prop}\label{nw:failure}
+This form does not cancel.  Nevertheless one can put signed integer
+weights of total one on the fixed readings at every face of size at
+least three, compatible under all the projections.
+\end{prop}
+\begin{proof}
+First suppose compatible profinite words exist.  Evaluate the
+variable words in the finite group $D$, sending each letter to
+itself.  Every line must satisfy \eqref{nw:coset}, since each coset
+is closed under odd alternating products, and evaluation is
+continuous.  Let $A$ be the matrix of the first bits $a$.  The
+second bits computed by rows and by columns give $AM=MA$.
+
+On the vector space of matrices commuting with $M$ the function
+\[
+      Q(A)=\sum_{\text{rows }a}q(a)+\sum_{\text{columns }a}q(a)
+\]
+is linear.  Its polarization on $A,B$ is
+$\sum_{i,j}A_{ij}(BM+MB)_{ij}=0$ on this space.  The ten permutation
+matrices of rotations and reflections of the five-cycle span it.
+Indeed over an algebraic closure the eigenvalues of $M$ are
+$\zeta^j+\zeta^{-j}$ for a primitive fifth root $\zeta$, with
+multiplicities $1,2,2$.  The shifts are diagonalizable and those
+eigenvalues agree precisely for indices equal up to sign.  The
+commuting space therefore has dimension $1+4+4=9$.  A relation
+on the ten matrices says $\alpha_{i-j}+\beta_{i+j}=0$ at every
+entry.  These two subscripts vary independently modulo five, so
+there is just one independent relation.  Each of the ten matrices
+has $Q=0$, proving $Q(A)=0$.  But summing the ten equations for
+the $t$ entries counts each entry twice and gives $0=1+Q(A)$.
+This excludes profinite words and gives failure of cancellation by
+\S\ref{cw:witness}.
+
+We construct the signed weights explicitly.  On each line designate
+its diagonal position $j$.  We want every one-position marginal
+to be concentrated at $(0,0,0)$ except for $(0,0,1)$ at $j$.
+On $R_1$ one row already gives these marginals.  For $R_0$ identify
+a first-bit vector $a$ with its set of ones.  With $[B]$ the unit
+mass at $B$, put
+\[
+   \Delta_L=\sum_{B\subseteq L}(-1)^{|L|-|B|}[B],\qquad
+   n=[\varnothing]+\sum_i\Delta_{\{i,i+1\}}
+                  +\sum_i\Delta_{\{i-1,i,i+1\}}.
+\]
+This has total one.  The marginal on $(a_i,b_i)$ is the unit mass
+at $(0,0)$.  To check this, test the four functions
+$1,a_i,b_i,a_i b_i$.  On multilinear polynomials $\Delta_L$ extracts
+the coefficient of the monomial with support $L$.  Over the integers
+\[
+          b_i=a_{i-1}+a_{i+1}-2a_{i-1}a_{i+1}.
+\]
+The two neighbors are nonadjacent.  For $a_i b_i$ the two incident
+edge coefficients and the centered triple coefficient sum to
+$1+1-2=0$.  This proves the marginal assertion.  Also
+$\sum_a n(a)q(a)=1\bmod 2$, since the five edge differences
+contribute one each modulo two.
+
+It remains to prescribe signed counts $m_i(a)$ of $t_i=1$ above
+each $a$.  Require
+\[
+   \sum_i m_i(a)\equiv n(a)q(a)\pmod2,\qquad
+   \sum_{a:\,(a_i,b_i)=y}m_i(a)
+             =\mathbf 1_{\{i=j,\ y=(0,0)\}}.
+\]
+Use the bipartite graph from $a$ to $(i,(a_i,b_i))$ with edge
+weight $m_i(a)$.  This graph is connected by fullness of the
+two-position projections.  Choose integer totals on the first
+part with the required parities summing to one, possible by the
+preceding parity calculation.  The totals on the second part also
+sum to one.  Integer weights now exist by successively satisfying
+leaves of a spanning tree.
+
+For each $a$, the signed combinations of $(1,t)$ with
+$\sum_i t_i=q(a)\bmod2$ are exactly the integer vectors $(n,m)$
+with $\sum_i m_i=nq(a)\bmod2$.  Indeed differences of allowed
+bit vectors give $e_i-e_l$ and $e_i+e_l$ for any distinct $i,l$,
+by arranging the other bits for the required parity.  These generate
+the lattice of even total.  Thus we can lift each $n(a)$ to signed
+weights on the allowed $t$ with the prescribed counts.  This gives
+all five desired marginals.  The row and column prescriptions agree
+at every variable, and choosing bit zero on the fixed child letters
+extends the weights to all the fixed face readings as in
+\S\ref{nw:realize}.
+\end{proof}

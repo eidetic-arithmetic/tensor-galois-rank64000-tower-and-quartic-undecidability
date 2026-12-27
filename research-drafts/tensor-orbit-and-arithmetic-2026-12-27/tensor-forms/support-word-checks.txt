@@ -1,0 +1,10 @@
+all 64 supports in a 2-by-3 table: direct quotient, pair generation and components agree
+disconnected nonmatching support: an ordinary lift, an isolated letter, and matrix sums 1 vs 0
+  state sizes 8,16,1,1,1; each order-two occurrence doubled for vertex flow
+bridge letters: the original components admit a pinned pair deleted by premature trimming
+2-cycle: first fails at E_2/O_2, even sums 2 vs 0
+3-cycle: first fails at E_3/O_3, even sums 3 vs 0
+K4 inequality: no one-letter solution, explicit alternating odd lifts project to [1] at all four sites
+quadratic action: split constraints admit [1]; no fixed odd lift for their common swapped letters
+  complete Q(i) fixed-set Fourier tables and auxiliary inclusions give matrix sums 1 vs 0
+S3 word quotient: 972 even states on three letters; 157464 odd lift pairs in the disconnected relation

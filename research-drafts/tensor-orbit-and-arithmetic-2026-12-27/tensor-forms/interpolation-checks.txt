@@ -1,0 +1,5 @@
+Cusp at side 21, power 14 support 84 minimum samples on the path 70
+Side 169 symbolic threshold 3298534883317 samples 2417851639219362744762375
+Separability and interpolation certificates by characteristic: {0: 255, 2: 255, 3: 255, 5: 255}
+Verified monomial coefficients: 37856
+Complete-intersection circuits: 15, tested constant pairs: 24

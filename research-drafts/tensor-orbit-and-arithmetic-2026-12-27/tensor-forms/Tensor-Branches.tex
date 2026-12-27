@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Galois action on branches}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Galois action on branches}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\bbone}{\boldsymbol{1}}
+\newcommand{\htp}{\operatorname{ht}}
+\title{Roots on the branches of a tensor orbit\\[4pt]\large Exact arithmetic slopes from a single changed boundary coefficient}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd integer $q$ invertible in an infinite field, we give two multiplication tensors of side $O(\log q)$ whose full-orbit interpolation slope detects the least degree $r$ of a root of $X^q-c$. It is one if $r=1$ and $r+1$ otherwise, over every extension field. The target is a geometric limit in all cases, but a polynomial degeneration over the ground field exists exactly when it contains a root. The lower bound comes from the Galois action on the geometric branches of any sufficiently populated curve. For equality an addition chain records carries modulo $r$. Over $\Q$ changing just one entry of the target from one to two can raise the slope from one to $q+1$.
+\end{abstract}
+
+\section{The cost of approaching a different form}
+Let $k$ be an infinite field and let $q\ge2$ be prime to the characteristic. Take $c\in k^\times$. For $E/k$ set
+\begin{equation}\label{degrees}
+ r_E=\min_{\alpha^q=c}[E(\alpha):E],\qquad
+ d_E=\max\{d\mid q:\ c\in (E^\times)^d\},\qquad R_E=q/d_E .
+\end{equation}
+The roots are taken in an algebraic closure. We use the cost of \cite{Interpolation}. For a source $T$ and a target $T_c$ write $s_j(E,c)$ for the smallest number of terms in
+\[
+                  T_c^{\otimes j}=\sum_i a_i T_i^{\otimes j},
+             \qquad a_i\in E,\quad T_i\in\GL_N(E)^3 T.
+\]
+The three site changes within a sample are independent. Different samples may be unrelated. Put $D_E(c)=\lim_{j\to\infty}s_j(E,c)/j$. A polynomial degeneration means an identity with matrices and tensor polynomial over $E$ of the form
+\begin{equation}\label{deg}
+                  W(t)T(U(t)x,V(t)y)=t^e F(t)(x,y),
+                   \quad F(0)=T_c,\quad e\ge0 .
+\end{equation}
+
+Fix an addition chain $1=n_0<n_1<\cdots<n_l=q$ with each $n_i$ for $i>0$ the sum of a specified pair of earlier entries, possibly the same one twice. We can take $l\le2\lfloor\log_2 q\rfloor$ by reading the binary expansion from left to right.
+
+\begin{thm}[A root degree from the entire orbit]\label{main}
+There is a single source $T$ and a family $T_c$ of targets differing in just one entry, of side $N=8l+29$. These are multiplication tensors of absolutely simple unital algebras. Their source stabilizer consists of the two scalar factors alone. Over every $E/k$ the following hold.
+\begin{enumerate}
+\item $T_c$ belongs to the geometric orbit closure and is outside the geometric orbit. A degeneration \eqref{deg} exists precisely when $r_E=1$. In that case the minimum $e$ is $3q$ and $s_j(E,c)=j+1$ for every $j\ge1$.
+\item If $r_E>1$ then
+\begin{equation}\label{gap}
+                r_E+1\le D_E(c)\le R_E+1 .
+\end{equation}
+If $4\nmid q$ or $E$ contains a square root of $-1$, then $r_E=R_E$ and both bounds agree. Even without those conditions the slope equals three whenever $r_E=2$. In all cases $s_j(E,c)=D_E(c)j+O(1)$.
+\end{enumerate}
+\end{thm}
+
+The coefficient change from the target $T_1$ to $T_c$ preserves the entire geometric orbit of the target. In particular it preserves the geometric singularity of the source orbit closure there. Over a field missing the root, repeated rational samples recover every power despite the absence of even a formal degeneration over that field.
+
+\begin{cor}[One integer entry]\label{one}
+Take $k=\Q$ and $c=2$. The tensors can have integer entries. Then $D_{\Q}(2)=q+1$ while $D_{\Q}(1)=1$. Over every field of characteristic zero, for $q$ prime the same dichotomy holds for $D_E(2)$ according as $2$ has no $q$-th root or has one. Along the family $q=2^l$ this gives a ratio $2^{(N-29)/8}+1$ over $\Q$ between the slopes at two geometrically isomorphic targets.
+\end{cor}
+\begin{proof}
+Use Eisenstein at two in \eqref{degrees}. For prime $q$, $d_E$ is one or $q$. Take successive doublings for $q=2^l$. The integer choices in the table below give the entry assertion.
+\end{proof}
+
+The change in \cite{Gaps} was at most $\exp(O(\sqrt N))$ for targets obtained by simply erasing a marked set of coefficients. Here we change a coefficient which remains a unit. The extra datum is the action on the branches at the target. We will also determine the completed local equation there.
+
+\section{The tables}\label{tables}
+Use $h,a,b,z$ and vectors $v_n,u_n$ for all chain entries $n$. Write $X$ for the span of the basis other than $h$. Take
+\begin{equation}\label{h}
+                      h^2=h,\qquad h x=\lambda_x x,\qquad x h=0
+\end{equation}
+for each chosen basis vector $x$ of $X$. Choose distinct $\lambda_x$ in $k\setminus\{0,1\}$, using consecutive integers starting at two in characteristic zero. On $X$ use only the ordered products
+\begin{align}
+         a^2=a,\qquad b^2=b,\qquad
+          v_i v_j=v_{i+j},\qquad u_i u_j=u_{i+j}
+                         &\quad\text{for each chosen addition},\nonumber\\
+         a v_1=x a,\qquad a u_1=y a,\qquad
+                   b v_q=z' z,\qquad b u_q=z .\label{slots}
+\end{align}
+For each addition use just the chosen order, even if the indices differ. Other products vanish. Denote this law by $B(x,y,z')$. Use $(1,1,1)$ for the source and $(0,0,c)$ for the target.
+
+Apply the construction $A(B)$ of \cite{Exact,Limits}. To specify the entries, let
+\[
+ V=B\oplus B^\vee\oplus k w,\qquad L=V\oplus k e,\qquad
+ W=L\oplus L^\vee,\qquad L^\vee=V^\vee\oplus k f .
+\]
+With components $B,*,w,e,D,f$ in the indicated spaces, $D$ denoting $V^\vee$, use on $k1\oplus W$
+\begin{align}
+ A(B)((s,X),(t,Y))&=(st+X_D(Y_V)+X_f Y_e,\ sY+tX+C(X,Y)),\nonumber\\
+ C(X,Y)(Z)&=Z_*\big(B(X_B,Y_B)+Y_w X_B\big)+X_wY_wZ_w\label{table}\\
+ &\qquad +(Y_e+Y_f)(X_*(Z_B)+X_wZ_w),\qquad Z\in V.\nonumber
+\end{align}
+Here $C$ takes values in $V^\vee$. This gives absolutely simple unital algebras of the stated side. The original entries occupy separate slots. In particular $z'$ appears only in the single slot from $b v_q$.
+
+\begin{lem}[Ordered products]\label{lines}
+The vector $h$ and all the labelled lines of $X$ are intrinsic under isomorphisms of these laws, over any $k$-algebra. This remains true if coefficients inside $X$ change, provided products there take values in $X$. The source law has trivial automorphism scheme.
+\end{lem}
+\begin{proof}
+The commutator image equals $X$ by \eqref{h}. For any lift $u$ of the unit of the quotient, $h$ is the unique lift satisfying $X h=0$ and $u h=h$. Indeed a difference $w'$ belongs to $X$, satisfies $X w'=0$ and $u w'=w'$, so $h w'=w'$ contrary to \eqref{h} unless it is zero. The eigenlines for left multiplication by $h$ have distinct eigenvalues whose differences are units. For an automorphism of the source, the two squares fix $a,b$, the marked products then fix $v_1,u_1$, and the chain and the last products fix all other vectors.
+\end{proof}
+
+Every comparison of the encoded tables comes from a law isomorphism and the two scalar factors by \cite[Theorem 1.1]{Exact}. Thus the source has the stated stabilizer. The first two products in \eqref{slots} vanish in the target, preventing an isomorphism over any field.
+
+\section{A rational chart and its normalization}\label{chart}
+We need a choice of coordinates on the closure over the ground field itself. Allowing a separate arbitrary choice of frame on each branch would permit independent changes by roots of unity.
+
+\begin{prop}[The local equation]\label{local}
+In a neighborhood of $T_c$ the affine orbit closure of $T$ is locally a product, up to open restrictions, of a smooth factor of dimension $3N^2-4$ with
+\begin{equation}\label{surf}
+                 x^q=z' y^q,\qquad z'\ne0,
+\end{equation}
+at $x=y=0,\ z'=c$. The normalization of the surface has coordinates $t,y$, $t\ne0$, with $x=t y$, $z'=t^q$. Its fiber over the marked point has algebra $k[t]/(t^q-c)$. In the completed local ring the equation can also be written $x^q=c Y^q$ with the parameter $z'-c$ free.
+\end{prop}
+\begin{proof}
+Work first in the affine closure of the orbit of the source law in rank $m=2l+6$. Near the target the commutator image splits by a nonzero minor, since its rank on both orbits is $m-1$. The quotient is a rank-one unital law. The linear equations for the lift of Lemma \ref{lines} have a full column minor at the target. Solve by this minor. Consistency and the eigenprojection identities hold by density of the source orbit. Thus all the lines and $h$ are regular near the target. Normalize the lines on $a,b$ by making their generators idempotent, which is possible since their square coefficients are units. Normalize $v_1,u_1$ by setting their respective original coordinate equal to one. Use the chain products to choose the remaining $v_n,u_n$ and $b u_q$ to choose $z$. All the vectors form a basis on an open neighborhood, and the construction gives the standard basis at the target.
+
+In that basis only $x,y,z'$ vary. Indeed at a source point the two choices of initial generators multiply the standard ones by some $x,y$, so the chain generators acquire factors $x^n,y^n$ and $z$ acquires $y^q$. This gives $z'=x^q/y^q$. All identities extend to the closure, including \eqref{surf}. Conversely when $y\ne0$ every such triple belongs to the orbit, from exactly these scalings. This open is dense in the integral surface \eqref{surf}, the equation being primitive and linear in $z'$. The frame with the two specified entries one ranges in an open subset of affine space of dimension $m^2-2$. Taking that frame and the three recovered coordinates, and conversely transporting the displayed laws, give inverse regular maps after open restrictions. This can be checked on the dense orbits by uniqueness of every step and then extended by reducedness.
+
+Apply the bundle charts of \cite[Theorem 1.1 and Corollary 1.2]{Limits}. They contribute a smooth factor of dimension $3N^2-m^2-2$. Explicitly this is the chart on the orbit of the encoded zero law, with local sections of the frame torsor. Thus the coordinates of \eqref{surf} are regular on a neighborhood over $k$, after a constant choice of frame at the target. The normalization assertion follows since $t=x/y$ is integral and the displayed ring in $t,y$ is normal. Finally $(z'/c)^{1/q}$ with residue one exists in the completion by Hensel's lemma. Put $Y=(z'/c)^{1/q}y$.
+\end{proof}
+
+To see the geometric equivalence of targets directly, take a root $\alpha^q=c$ and scale the generators of the $v$ chain by $\alpha^n$ in the table with $z'=1$, leaving the others fixed. The new table has $z'=c$. Taking $y$ variable and $x=\alpha y$ gives a line of source points for $y\ne0$ through the new target.
+
+\section{The obstruction on arcs and on curves}\label{arcs}
+\begin{proof}[Polynomial changes in Theorem \ref{main}]
+Apply the chart to $F$ in \eqref{deg} over $E[[t]]$. Its generic point is in the source orbit by concision of the target. Both $x$ and $y$ vanish at zero and are generically nonzero. Equation \eqref{surf} forces equal orders, and the unit $x/y$ reduces to a $q$-th root of $c$ in $E$. The same conclusion holds for formal changes.
+
+For the leading order, the integral model and Smith estimates of \cite[Theorems 6.1 and 6.2]{Limits} apply. In the normalized law frame the generic comparison from the source scales $v_n,u_n$ by $x^{-n},y^{-n}$, fixes $h,a,b$, and scales $z$ by $y^{-q}$. The comparison is unique by Lemma \ref{lines}. Thus its largest absolute elementary divisor exponent is $q\,\ord_t(y)$. Every triple in \eqref{deg} costs at least three times this number. Conversely if $\alpha^q=c$ take $x=\alpha t$, $y=t$, $z'=c$. This diagonal comparison $g$ lifts on the encoded algebra as
+\[
+       H_g\simeq g^{\oplus2}\oplus((g^{-1})^\vee)^{\oplus2}\oplus I_5.
+\]
+Choose $U=V=t^q H_g^{-1}$ and $W=t^q H_g$. These are polynomial and give $e=3q$. The normalized family is a line, so $j+1$ samples suffice. No $j$ suffice since a product of $j$ linear forms can vanish on those samples and be nonzero at the target.
+\end{proof}
+
+\begin{lem}[Branch bound]\label{branch}
+Let $C$ be a geometrically integral projective curve over $\overline E$ through $[T_c]$, invariant under the automorphisms of $\overline E$ fixing $E$, with geometric generic point in the source orbit. The points of its normalization over $[T_c]$ admit an equivariant map to the set of roots of $X^q-c$. In particular if $r_E>1$ then $\deg C\ge r_E+1$.
+\end{lem}
+\begin{proof}
+Normalize the tensor by its unit coordinate in a projective chart through $[T_c]$. Since the orbit is closed under nonzero scalar multiplication, the affine chart of Proposition \ref{local} applies near that point. The functions $x,y,z'$ use the same ground-field choices throughout. At every point of the normalization over the target the quotient $x/y$ is a unit with residue a root, as before. Evaluation commutes with the Galois action. This uses invariance of the curve and the rational chart and needs no assertion about descent of arbitrary invariant subschemes over imperfect fields.
+
+Choose one point over the target, with residue $\alpha$ for $x/y$. Every conjugate of $\alpha$ then occurs at a point over that target. Separability gives at least $[E(\alpha):E]\ge r_E$ distinct points. With two or more the curve cannot be a line. Choose one more geometric point away from the target, and take a hyperplane through these two image points missing at least one point of the curve, possible since it is not a line. On the normalization this hyperplane has at least $r_E+1$ zeros counted even without multiplicities.
+\end{proof}
+
+By \cite[Theorem 6.1]{Interpolation} the slope for projective $E$-orbit samples equals the least degree bound for integral curves through the target with unbounded numbers of those samples. For a finite bound $d$, take a curve with more than $d^2$ distinct allowed samples. It is Galois invariant, since distinct conjugate curves would have at most $d^2$ common points by B\'ezout. Require also more than $d$ times every degree in a finite set of defining equations of the orbit closure. Then the whole curve lies in the closure and, meeting the orbit, has generic point there. This proves the lower bound in \eqref{gap}, even when a different curve is used for each sample count.
+
+\section{Constructing samples over the ground field}\label{carry}
+The chart describes the obstruction, but its inverse does not by itself control curve degree in tensor space. For the upper bound we vary some of the actual chain entries.
+
+\begin{lem}[Two copies of the chain]\label{two}
+Let $P(s)$ be a nonconstant polynomial over $E$ with a nonzero root. Let $L_n(s)$ for the chain entries satisfy $L_1=s$, $L_q=c$, and suppose all are nonzero rational functions. At each addition $i+j=n$ suppose there are nonzero polynomials $A_n,B_n$ such that
+\begin{equation}\label{factors}
+            \frac{A_n}{B_n}=\frac{L_i L_j}{L_n},\qquad
+                        A_n\equiv B_n\equiv1\pmod P .
+\end{equation}
+Then
+\[
+                         D_E(c)\le
+                 \max\big\{1+\deg P,\ \deg A_n,\ \deg B_n:\ n>1\big\}.
+\]
+\end{lem}
+\begin{proof}
+Use the law \eqref{slots} with $x=sP(s)$, $y=P(s)$, $z'=c$. Replace the output coefficients one in the two chains by $A_n,B_n$ respectively. Call the resulting encoded tensor $M(s)$. At every root of $P$ we have $M(s)=T_c$.
+
+To verify membership in the source orbit generically, take generators of the original source lines multiplied by factors $p_n,r_n$. Start with $p_1=sP$, $r_1=P$, and take
+\[
+              p_n=p_i p_j/A_n,\qquad r_n=r_i r_j/B_n .
+\]
+Then $p_n/r_n=L_n$ by induction. Choose the factor of $z$ to be $r_q$. This gives exactly the displayed law since $p_q/r_q=c$. These are invertible operations over $E(s)$. They specialize over $E$ away from finitely many values, giving an unbounded number of distinct allowed samples. The corresponding curve has degree at most the maximum above by the polynomial parametrization.
+\end{proof}
+
+\paragraph{Carries.}
+Take $R=R_E>1$ and choose $\gamma\in E^\times$ with $\gamma^{q/R}=c$. Put
+\[
+ P=s^R-\gamma,\qquad L_n=\gamma^{\lfloor n/R\rfloor}s^{n\bmod R}.
+\]
+Then for an addition $i+j=n$ use $B_n=1$ and
+\[
+  A_n=\begin{cases}
+          1 &(i\bmod R)+(j\bmod R)<R,\\
+          s^R/\gamma &\text{otherwise}.
+       \end{cases}
+\]
+The second case is exactly a carry. Thus \eqref{factors} holds and $D_E(c)\le R+1$ for \emph{any} chosen addition chain. The tensor curve lies in a plane since all changes from the target are multiples of $P$ or $sP$.
+
+\paragraph{Remainders.}
+More generally if $r=r_E>1$ and $P$ is the minimal polynomial of a root of degree $r$, take $L_n$ to be the remainder of $s^n$ modulo $P$, and $H_n$ the inverse of $L_n$ modulo $P$ of degree less than $r$. Use
+\begin{equation}\label{rem}
+                   A_n=L_iL_jH_n,\qquad B_n=L_n H_n.
+\end{equation}
+This proves, also in the exceptional even case,
+\begin{equation}\label{general}
+                  D_E(c)\le\min\{R_E+1,\,3r_E-3\}.
+\end{equation}
+In particular $r_E=2$ gives the exact slope three. For instance over $\Q$ take $q=4$, $c=-4$. The polynomial $s^4+4$ has the quadratic factor $s^2-2s+2$ and no rational root. Here $R_E=4$ but $D_E(-4)=3$. Counting only roots obtained by directly extracting a divisor of the exponent would give a larger upper bound.
+
+\section{Which root degrees occur?}\label{root}
+\begin{prop}\label{arith}
+If $4\nmid q$ or $\sqrt{-1}\in E$, then every root degree is divisible by $R_E$, and one root has degree exactly $R_E$.
+\end{prop}
+\begin{proof}
+Label the roots by $\alpha\zeta^x$ where $\zeta$ is a primitive $q$-th root of unity. The Galois group $G$ of the splitting field acts by $x\mapsto ax+b$ on $\Z/q$. A fixed class modulo $d\mid q$ is equivalent to a $d$-th root of $c$ in $E$, by taking the $(q/d)$-th power of a representative. By the Chinese remainder theorem $d_E$ is the product of the largest prime powers admitting fixed classes.
+
+Fix $p^s\parallel q$ and write $p^h$ for the largest such power of $p$. A Sylow $p$-subgroup $P$ acts modulo $p^s$ with multipliers $a\equiv1\pmod p$. For $p=2$ and $s>1$ they are $1$ modulo four by the hypothesis. For a class $x$ modulo $p^s$ let $u$ be the largest integer in $[0,s]$ such that $P$ fixes its reduction modulo $p^u$. Then $u\le h$. Indeed the sum of the translates of this reduction over $G/P$, divided by $[G:P]$ modulo $p^u$, is fixed by $G$. The averaging works for affine maps since the coefficients sum to one.
+
+The $P$-orbit of $x$ is precisely the class modulo $p^u$ inside $\Z/p^s$. If $u<s$, choose $g(x)=ax+b$ with $gx-x$ of valuation $u$. For $j>0$,
+\[
+                  g^j x-x=(1+a+\cdots+a^{j-1})(gx-x).
+\]
+For odd $p$ the sum in parentheses has valuation $\ord_p j$, using any lift $a\equiv1\pmod p$. The same holds for $p=2$ with $a\equiv1\bmod4$. Indeed for $j$ prime to $p$ the sum is a unit. For $j=p$ it is $p$ modulo $p^2$ by the binomial expansion, and one iterates using the product formula for geometric sums. For $s=1$ one can simply work modulo $p$. The cycle therefore has length $p^{s-u}$, proving the claim.
+
+Every $P$-orbit on the full root set projects onto one such orbit, with fibers of equal size. Thus every $G$-orbit has size divisible by $p^{s-h}$. Combining these divisibilities gives $R_E$. A fixed class modulo $d_E$ gives a nonempty invariant subset of precisely $R_E$ elements. This must be a single orbit.
+\end{proof}
+
+The proposition, Lemma \ref{branch}, the two constructions of \S\ref{carry} and the arbitrary-sample theorem of \cite{Interpolation} finish the proof of Theorem \ref{main}.
+
+\section{Rigidity of minimum expressions}\label{rigid}
+The argument gives information beyond the limiting cost. In the next statement $r=r_E>1$ and we assume $D_E(c)=r+1$, as proved for example for every odd $q$ with no root and for every case $r=2$.
+
+\begin{thm}[Plane curves are forced]\label{planes}
+For all sufficiently large $j$, every minimum expression is supported together with the target on a single geometrically integral plane curve of degree $r+1$. The curve has multiplicity $r$ at the target, with $r$ geometric points over it on the normalization. One has
+\begin{equation}\label{second}
+ (r+1)j-r(r-1)+2\le s_j(E,c)\le (r+1)j-\binom r2+1.
+\end{equation}
+In particular if $r=2$ then $s_j(E,c)=3j$ for all sufficiently large $j$.
+\end{thm}
+
+\begin{proof}
+Put $D=r+1$. We first recall the mechanism of \cite[\S\S2--3,6]{Interpolation}. A minimum expression gives a circuit $Z$ of $s_j+1$ distinct points, including the target. Thus no form of degree $j$ separates any one of them. Write $h_t$ for the first differences of their Hilbert function. They are positive through $j+1$ and $h_{j+1}=1$. If $h_t=h_{t+1}=a\le\min(t,D)$ with $1\le t\le j$, the entire circuit lies on a reduced curve of degree at most $D$ by the constant-pair lemma there.
+
+Such a pair must occur for large $j$. Otherwise once $h_t\le\min(t,D)$ the first differences strictly decrease through $j+1$ by the small-piece lemma there. It follows that
+\[
+        h_t\ge\min(t+1,D+1,j+2-t),
+        \qquad s_j+1\ge(D+1)(j-D+2)
+\]
+when $j\ge2D-1$, contradicting $s_j\le Dj+1$ for large $j$.
+
+For components through the target of degree less than $D$, the number of allowed points is uniformly bounded by the slope characterization. Components missing the target can be cut out away from it by a form of degree at most their degree, by projecting to a plane. Thus unless a component of degree $D$ contains the target, forms of uniformly bounded total degree separate the target from all samples, using one hyperplane per remaining sample. For large $j$ this is impossible. So one integral curve of degree $D$ contains everything.
+
+There are enough samples to apply Lemma \ref{branch} by the same B\'ezout argument. Projection from the target on the normalization uses sections of degree $D$ with at least $r$ fixed points. The image is nonconstant since the curve is not a line. Therefore the fixed divisor has degree exactly $r$, and the projection has degree one onto a line. In particular the curve is planar. In plane coordinates with target $[0:0:1]$ its equation is
+\[
+              F_r(X,Y) Z+F_{r+1}(X,Y)=0,
+\]
+with coprime binary forms of the indicated degrees, since the multiplicity is the fixed degree $r$. The normalization map is
+\begin{equation}\label{plane}
+          [u:v]\longmapsto [uF_r(u,v):vF_r(u,v):-F_{r+1}(u,v)] .
+\end{equation}
+The roots of $F_r$ are distinct, since there are $r$ points over the target.
+
+The upper bound of \eqref{second} follows from independence of the sample powers and the plane Hilbert function $\binom{j+2}2-\binom{j-D+2}2$. For the lower bound put $L=Dj$. Every binary form of degree $L$ divisible by $F_r^{r-1}$ is the pullback of a plane form of degree $j$ vanishing at the target. To see this start at $i=r-1$. Given a remainder divisible by $F_r^i$, divide by that power and match its values at the $r$ roots by
+\[
+                         (-F_{r+1})^{j-i}B_i(u,v)
+\]
+with $B_i$ homogeneous of degree $i$. This is possible because $i\ge r-1$. Subtract the pullback of $Z^{j-i}B_i(X,Y)$ and proceed to $i+1$. At $i=j$ the quotient itself has degree $j$.
+
+Let $Q$ be a product of linear factors vanishing at the $s_j$ sample preimages. If $L-s_j\ge r(r-1)-1$, choose a binary form $H$ of degree $L-s_j$ satisfying
+\[
+                   QH\equiv (-F_{r+1})^j\pmod{F_r^{r-1}} .
+\]
+Indeed dehomogenize away from the roots and invert $Q$ modulo the stated power. A remainder of degree at most $r(r-1)-1$ suffices. The pullback assertion now gives a degree-$j$ form vanishing at the samples and nonzero at the target, a contradiction. It is enough to separate over the algebraic closure since the circuit persists under scalar extension.
+\end{proof}
+
+This proof does not assert a uniform starting power for \eqref{second}. The upper and lower bounds differ by $\binom r2-1$. Determining the attainable constant terms for higher root degrees remains open here.
+
+\section{Rational sample certificates}
+For either case of \S\ref{carry}, use distinct allowed parameters $t_1,\ldots,t_b$ in $E$. If the polynomial curve has degree at most $D$ and $b=Dj+1$, Lagrange interpolation gives an immediate set of weights for the power. Take the constant coefficient of the remainder modulo $P$ of each Lagrange basis polynomial. This linear functional reads the target power since the entire tensor is congruent to the target modulo $P$.
+
+When $M(s)$ has the form $T_c+P(s)(A+s B)$, fewer samples suffice. Use elimination on the scalar functions
+\begin{equation}\label{small}
+             s^k P^a,\qquad
+             0\le a\le j,\quad 0\le k\le
+              \begin{cases}
+                    \min(a,\deg P-1)&a<j,\\
+                    j&a=j .
+              \end{cases}
+\end{equation}
+Read one on the constant and zero on every other listed function. They span all products of at most $j$ of $P,sP$ since $P$ is monic and one can replace $s^{\deg P}$ by $P$ minus lower terms. Their leading degrees are distinct. Both the carries and the quadratic case of \eqref{rem} have the required affine form.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+$q$ & $c$ & side & $D_{\Q}(c)$ & power & samples supplied\\\hline
+3 & 2 & 45 & 4 & 3 & 10\\
+4 & $-4$ & 45 & 3 & 4 & 12\\
+$2^{40}$ & 2 & 349 & $1\,099\,511\,627\,777$ & --- & ---
+\end{tabular}
+\end{center}
+
+The first two rows have arrays, polynomials and weights in \texttt{root-3.json} and \texttt{root-4.json}. The counts there certify upper bounds at those powers. The third file \texttt{root-349.json} contains just the two sparse arrays and their chain. On replacing $c=2$ by $c=1$, the only target entry changed has zero-based indices $(3,45,264)$. The slope drops to one.
+
+Run \texttt{python3 -B check\_branches.py} with the adjacent generator \texttt{root\_branches.py} and \texttt{exact\_stabilizer.py}. The script verifies the rational changes of basis and every ordered product of the distinct scalar coefficient functions for each certificate. It also tests $216$ carry constructions through exponent $64$, and $278\,712$ ordered pairs of affine generators through modulus $20$ under the multiplier hypotheses of Proposition \ref{arith}.
+
+\begin{thebibliography}{9}
+\bibitem{Gaps} \href{https://github.com/Jason1649/Math/blob/01aa08d63a904b4278b612f4d7744fe2ff539de8/research/tensor-galois/tensor-forms/Tensor-Gaps.tex\#L88}{Field extensions and tensor interpolation}, Theorem 1.1.
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L115}{Three-site limits of bilinear products}, Corollary 1.3 and \S\S2--4.
+\bibitem{Interpolation} \href{https://github.com/Jason1649/Math/blob/46ee214db7b83d6d68c5af2e4abeea885ff764fc/research/tensor-galois/tensor-forms/Tensor-Interpolation.tex\#L308}{The cost of interpolating tensor powers}, Theorem 6.1.
+\end{thebibliography}
+\end{document}

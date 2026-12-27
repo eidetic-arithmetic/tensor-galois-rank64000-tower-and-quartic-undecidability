@@ -1,0 +1,10 @@
+73 graph classes in order 1048576; all 5329 coset marks checked
+fine partition: scale=64, compatible orders=[4], surviving orders=[4]
+  gated fixed points by order {1: (352321536, 352321536, 352321536, 352321536, 352321536, 352321536, 352321536, 352321536), 2: (81920, 81920, 81920, 81920, 81920, 81920, 81920, 81920), 4: (512, 640, 768, 896, 640, 768, 896, 512)}
+coarse partition: scale=1024, compatible orders=[2, 4], surviving orders=[2, 4]
+  gated fixed points by order {1: (5549064192, 5549064192, 5549064192, 5549064192, 5549064192, 5549064192, 5549064192, 5549064192), 2: (618496, 622592, 618496, 622592, 622592, 618496, 622592, 618496), 4: (11776, 15872, 11776, 15872, 15872, 11776, 15872, 11776)}
+label partition suppressed by its gate: scale=1024, compatible orders=[2, 4], surviving orders=[]
+  gated fixed points by order {1: (1387266048, 1387266048, 1387266048, 1387266048, 1387266048, 1387266048, 1387266048, 1387266048), 2: (322560, 322560, 322560, 322560, 322560, 322560, 322560, 322560), 4: (4032, 4032, 4032, 4032, 4032, 4032, 4032, 4032)}
+every compared pair: 4 classes over Q, 2 over Q(sqrt(5)), 1 over Q(zeta_5)
+tagged and separate-label constructions agree on both partition comparisons
+decorated disjunction at Q, Q(i), F, F(i), L, L(i): signed neutral counts [2, 2, 4, 0, 0, 0]

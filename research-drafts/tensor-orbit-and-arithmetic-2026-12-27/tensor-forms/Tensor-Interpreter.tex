@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={One comparison interprets arithmetic}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small One comparison}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\et}{\mathrm{et}}
+\title{One tensor comparison interprets integer arithmetic\\[5pt]
+\large A bounded rational linear orbit of five-dimensional products}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give one rational tensor $T$ and one fixed rational linear
+machine producing concise tensors $T_n$ of format $(5,5,5)$.
+The entries remain bounded. All the tensors lie in the geometric
+orbit of $T$, and the stabilizer is connected. Grant the single
+predicate that $T_n$ and $T$ agree under independent rational
+site changes. Together with addition of indices it interprets
+the standard natural numbers with addition and multiplication.
+Consequently the first-order theory is equivalent in decision
+power to true arithmetic. Each individual bit needs only the
+sign of an explicitly given nonzero rational number. The same
+result holds for any one fixed odd field-degree test.
+\end{abstract}
+
+\section{A fixed machine and a fixed question}\label{ti:main}
+
+Use $\N=\{0,1,2,\ldots\}$. For a bilinear product use independent
+invertible maps on its two inputs and output. Denote comparison
+over a field $K$ by $\simeq_K$.
+
+\begin{thm}\label{ti:all}
+There are explicit $T,T_n$ as above with the following properties.
+\begin{enumerate}
+\item The sequence $T_n$ is a linear reading of one rational
+linear orbit in dimension at most $73$. Its update is invertible,
+semisimple, with every eigenvalue of complex absolute value one.
+\item All $T_n$ and $T$ are multiplication tensors of unital
+algebras. They lie in one geometric orbit. The full stabilizer
+of $T$ is the product of two split scalar tori and the unitary
+group of the positive binary Hermitian form over $\Q(i)/\Q$.
+\item Put $A(n)\Longleftrightarrow T_n\simeq_\Q T$.
+The structure $(\N,+,A)$ interprets $(\N,+,\cdot)$ without
+parameters. In fact multiplication of the indices is definable,
+and the two structures have the same definable relations and
+many-one equivalent first-order theories.
+\item At each $n$ the successful positive field degrees are
+all degrees if $A(n)$ holds and exactly the even degrees otherwise.
+\end{enumerate}
+\end{thm}
+
+The quantified objects in the interpretation are just indices.
+In particular there are no variables for rational matrices,
+no real sort and no variably chosen tensor family. This separates
+individual decision of the comparisons \cite{Orbits} from
+first-order arithmetic of their simultaneous answers. Over an
+algebraically closed field the comparison here always succeeds.
+More generally the algebraic comparisons on fixed semiabelian
+progressions admit the elimination of \cite[\S6]{Readings}.
+
+\section{A five-dimensional test of sign}\label{ti:sign}
+
+Let $V=\Q(i)^2$ with underlying rational dimension four.
+Write $J$ for multiplication by $i$ and $S$ for the ordinary
+dot product on its four rational coordinates. On $\Q\oplus V$
+take
+\[
+    B_a(x,y)=a\big(S(x,y)+S(Jx,y)\big),\qquad
+    F_a((s,x),(t,y))=(st+B_a(x,y),\, sy+tx).
+\]
+The entries depend affinely on $a$. The unit is $(1,0)$, which
+also gives conciseness. We use the slice argument of
+\cite[Theorem~1.1]{Norm}, here keeping a repeated eigenvalue.
+
+\begin{lem}\label{ti:spin}
+Over any extension $K/\Q$, for $a,b\in K^\times$, all
+comparisons $F_a\to F_b$ have the form
+\[
+       (cH,dH,cdH),\qquad H(s,x)=(s,hx),
+       \qquad hJ=Jh,\quad S(hx,hy)=(a/b)S(x,y)
+\]
+with $c,d\in K^\times$.
+\end{lem}
+\begin{proof}
+In the output slices the rank-at-most-two locus consists
+precisely of the forms $s\ell(y)+t\ell(x)$. Indeed the
+restriction of any other slice to $V\times V$ has rank four
+since $1+J$ is invertible. The left kernels of nonzero low
+slices span $V$, and so do the right kernels. After dividing
+out the two scalars on the quotient lines, both inputs therefore
+preserve $V$ and fix the scalar coordinate. Pullback of the
+low slices shows that the maps on $V$ are the same $h$ and the
+translations along the unit vectors are opposite, say $u,-u$.
+In the scalar slice the two cross terms must come from one
+linear form on $sy+tx$. Thus $B_b(u,v)=-B_b(v,u)$ for every
+$v$, giving $u=0$. The $st$ coefficient is now one. Comparing
+the remaining terms gives $B_b(hx,hy)=B_a(x,y)$. Its symmetric
+and skew parts give the two displayed conditions. The output
+map is forced by surjectivity and these triples work.
+\end{proof}
+
+Taking $a=b$ gives exactly the stated unitary group with the
+scalars. Indeed preserving $S$ and $J$ is equivalent to preserving
+the Hermitian form as a $\Q(i)$-linear map. Geometrically this
+group becomes $\GL_2$, hence is connected. The description
+also holds on the level of group schemes by smoothness in
+characteristic zero.
+
+For $a\in\Q^\times$ we have
+\begin{equation}\label{ti:bit}
+                        F_a\simeq_\Q F_1
+                                \quad\Longleftrightarrow\quad a>0 .
+\end{equation}
+Negativity prevents the required similarity over $\R$.
+For positive $a$, Lagrange's four-square theorem applied after
+clearing a square denominator writes
+$a=z\bar z+w\bar w$ with $z,w\in\Q(i)$. Use the matrix
+\[
+                    \begin{pmatrix}
+                    z&-\bar w\\ w&\bar z
+                    \end{pmatrix}.
+\]
+Over any extension containing $i$ the two eigenspaces of $J$
+are paired perfectly by $S$ and individually isotropic. Scaling
+one of them supplies any ratio. Thus every even degree works,
+for instance over a field of the required degree containing
+$\Q(i)$. Every odd degree has a real place. This proves the
+field-degree assertion once we have specified the sequence.
+
+\section{Six tests from a single recurrence}\label{ti:rotation}
+
+Use the three rational rotations
+\[
+           \xi_1=\frac{3+4i}5,\qquad \xi_2=\frac{5+12i}{13},
+                   \qquad \xi_3=\frac{15+8i}{17}.
+\]
+Each has absolute value one and is the quotient of a Gaussian
+prime by its conjugate, respectively for $2+i,3+2i,4+i$.
+Valuations at those three primes show that no nontrivial
+monomial in the rotations is a root of unity. By the character
+criterion for density in a compact torus, their joint positive
+powers are dense in the three circles, also after taking any
+fixed nonzero power.
+
+For $j\ge1$ put
+\[
+         b_h(j)=\operatorname{Im}(\xi_h^j),\qquad
+         s_h(j)=\operatorname{Re}(\xi_h^{2j}),\quad 1\le h\le3 .
+\]
+Define $a_{6(j-1)+d}$ for $0\le d<6$ by the following six entries
+in order:
+\begin{equation}\label{ti:list}
+ \big(b_1(j),\,b_2(j),\,b_3(j),\,
+      s_1(j)-s_2(j),\,s_1(j)-s_3(j),\,s_1(j)+s_2(j)-s_3(j)\big).
+\end{equation}
+The first five are nonzero by multiplicative independence modulo
+torsion. Equality of real parts on a circle identifies the points
+up to inversion. Each $s_h(j)$ has odd numerator and odd denominator
+by reduction of the rotations modulo two in the localized Gaussian
+integers. Thus the last entry is nonzero as well.
+
+Take $T=F_1$ and $T_n=F_{a_n}$. All $|a_n|\le3$. A rational
+annihilator of the scalar sequence is
+\begin{equation}\label{ti:rec}
+   \prod_{h=1}^3\ \prod_{e\in\{1,-1,2,-2\}}(X^6-\xi_h^e).
+\end{equation}
+Indeed the sixth power of the shift advances each subsequence
+by one. Conjugation pairs the factors and all roots are simple
+of absolute value one. Use the $72$-dimensional companion
+update, starting with the first $72$ values, and one constant
+register to supply the affine tensor entries. By
+\eqref{ti:bit} the bit $A$ gives all six signs with the indicated
+reindexing. Only positive multiples and fixed congruence classes
+are used, definable with addition.
+
+\begin{lem}\label{ti:cuts}
+Write $s(j)=s_1(j)$ for $j\ge1$. For every fixed polynomial
+$P$ with rational coefficients in $k$ variables the relation
+\[
+                         P(s(j_1),\ldots,s(j_k))>0
+\]
+is definable in $(\N,+,A)$, effectively from $P$.
+\end{lem}
+\begin{proof}
+The signs of $b_h$ give the order among the individual $s_h$
+values. In fact
+\[
+           s_h(i)-s_h(j)=-2 b_h(i+j)b_h(i-j)
+\]
+with the negative arguments read by oddness and zero treated
+separately. Use the fourth and fifth signs to obtain the cross
+orders. For $h=2,3$, for example,
+\[
+ s_1(i)>s_h(j)\quad\Longleftrightarrow\quad
+ \exists l\ge1\quad s_1(i)>s_1(l)>s_h(l)>s_h(j).
+\]
+Joint density proves the forward direction and the reverse
+inequality is treated in the same way.
+
+Consequently $s(i)+s(j)>s(k)$ holds precisely when some $l$
+has
+\[
+          s_1(l)<s(i),\quad s_2(l)<s(j),\quad s_3(l)>s(k),
+                         \qquad s_1(l)+s_2(l)>s_3(l).
+\]
+Use the sixth sign and joint density. All individual values
+are strictly between $-1$ and $1$ and their set $D$ is dense
+there. We henceforth use elements of $D$ as variables, meaning
+their positive indices. The reversed comparison $x+y<z$ is
+also definable. It says $x+y$ does not exceed some element
+of $D$ strictly below $z$. The sign of $x$ follows from
+$x+x>x$. To test $x+y>0$ use a positive element of $D$
+strictly below the sum, and likewise for $x+y<0$.
+
+Test positivity of the sum of any fixed number of elements
+of $D$ by induction. If the signs agree the answer is immediate.
+Otherwise choose an opposite pair $x,y$, so $x+y\in(-1,1)$.
+Replace them by a single $u\in D$ with $u<x+y$ and ask whether
+the shorter sum is positive for some such $u$. Density and
+strictness give the equivalence. Negative summands $-x$ are
+handled by replacing each by an existential $u\in D$ with
+$u+x<0$. Finally for an integer constant $a>0$ and signed sum $L$,
+\begin{align*}
+ L+a>0&\iff\exists t\in D\quad L+at>0,\\
+ L-a>0&\iff\exists \epsilon\in D,\ \epsilon>0
+             \quad\forall t\in D\quad L-at>\epsilon.
+\end{align*}
+Here $at$ means $a$ repeated summands.
+
+Clear positive denominators and use
+\[
+                2s(i)s(j)=s(i+j)+s(|i-j|),\qquad s(0)=1.
+\]
+Iterating reduces the desired comparison to a signed sum with
+integer constant, computably using addition of indices.
+\end{proof}
+
+\section{Coding through a dense sequence}\label{ti:chart}
+
+We give the detail that allows the interpretation to quantify
+only over indices. The construction draws on the finite
+approximation method of Hieronymi \cite[\S4]{H}. Here the scale
+is made from the ordered samples themselves.
+
+\begin{lem}\label{ti:dense}
+Suppose a structure has a definable copy of the linearly ordered
+positive indices and an injective sequence $s_i$ dense in
+$(-1,1)$ whose polynomial sign tests with rational coefficients
+are definable on the indices. Then it interprets standard positive
+integer arithmetic. The interpretation is effective given
+effective sign tests. It needs no parameters if the indicated
+data need none.
+\end{lem}
+\begin{proof}
+The quantities
+\[
+ \rho_i=\min\big(\{1/4\}\cup\{|s_i-s_j|:1\le j<i\}\big),
+ \qquad e_i=\rho_i^3,\qquad I_i=[s_i,s_i+e_i]
+\]
+can be used in any fixed rational inequality. One can quantify
+an index attaining the minimum, handle the cap separately and
+clear positive denominators. We have $\rho_i\to0$ by packing
+in a bounded interval.
+
+\smallskip
+\noindent\emph{Excluding unintended hits.}
+For each $i$,
+\begin{equation}\label{ti:tail}
+             \sum_{j>i,\ I_j\cap I_i\ne\varnothing}e_j
+                          \le 7 e_i^3 .
+\end{equation}
+Indeed $\rho_j\le |s_j-s_i|\le\max(e_i,e_j)$ in the sum,
+and $e_j<\rho_j$, so $\rho_j\le e_i$ and all centers are within
+$e_i$ of $s_i$. For $l\ge0$ the bucket
+$2^{-l-1}e_i<\rho_j\le 2^{-l}e_i$ has at most $1+2^{l+2}$
+centers by their mutual separation. Sum
+$(1+2^{l+2})2^{-3l}e_i^3$ to get the bound.
+
+Fix a positive integer $M$ and a sample value
+$0<\delta<1/(2000(M+1)^2)$. Write $\eta=\delta/2$. We claim
+there are indices $L\le R$ and a sample value $c$ for which
+exactly $M$ indices in $[L,R]$ satisfy
+\[
+      0<c-s_i<e_i,\qquad\text{called hits},\qquad
+      u_i=\frac{e_i}{c-s_i}\quad\text{at a hit}.
+\]
+At the $k$th hit we can arrange $k<u_i<k+\eta$.
+
+Choose the first index $i=L$ with $I_i\subset(-1,1)$ sufficiently
+late that for this and all later indices
+$7e_i^3<\eta e_i/(M+1)^2$. At a selected index $i$ of rank $k$
+allow $c$ to range over the open interval
+\[
+     J=\left(s_i+\frac{e_i}{k+\eta},\ s_i+\frac{e_i}{k}\right).
+\]
+Its length is at least $\eta e_i/(M+1)^2$. If $k<M$, scan later
+indices $j$ in order. Stop at the first $I_j$ entirely contained
+in the current open interval. Until then delete each $I_j$ from
+that interval. The remaining set is still one open interval
+because the deleted interval was not contained in it, and its
+length stays bounded below by a positive number by
+\eqref{ti:tail}. This scan stops. Otherwise the nested residual
+intervals would contain a common open subinterval, and a tail
+sample in its middle with $e_j$ sufficiently small would have
+stopped the scan. Select the stopping $j$ as the next index.
+Its entire allowed interval lies in the preceding one and avoids
+every intervening $I_j$. End at $R$ of rank $M$ and choose a
+sample $c$ in the last allowed interval. This proves the claim.
+
+\smallskip
+\noindent\emph{Recognizing and comparing finite charts.}
+Use any tuple $(L,R,c,\delta)$ with $L\le R$, $c,\delta$ sample
+values, $0<\delta<1/10$, satisfying these definable checks.
+\begin{itemize}
+\item There is a hit. Its first $u$ belongs to $(1,1+\delta)$.
+\item Consecutive hits in index order have successive $u$
+differences in $(1-\delta,1+\delta)$.
+\item For the last value $B$ we have $1000\delta B^2<1$.
+\end{itemize}
+The claim gives such charts of every positive length.
+In \emph{any} accepted chart the $k$th value differs from $k$
+by less than $k\delta$, hence by less than $2B\delta$ since
+$k\le B/(1-\delta)$. In particular two charted hits have equal
+rank precisely when their values differ by less than $1/4$.
+
+Take charted hits modulo this equivalence. For the sum and
+product relations transfer the three arguments to equivalent
+representatives in a single chart and test respectively
+\[
+                      |u+v-w|<1/4,\qquad |uv-w|<1/4.
+\]
+A common chart always exists. The difference between either
+tested expression inside the bars and its integer counterpart
+is at most $8B^2\delta<1/4$, using $B>1$. The definitions
+therefore give exactly the operations on the positive ranks.
+All tests used only the allowed relations.
+\end{proof}
+
+\begin{cor}\label{ti:index}
+In Lemma~\ref{ti:dense} the rank map to the \emph{original}
+positive index set is definable. Thus the ring operations on
+the original indices can be recovered, with zero adjoined if
+present.
+\end{cor}
+\begin{proof}
+For any prescribed open subintervals of $(k,k+\delta)$,
+$1\le k\le M$, we may put the $u$ values in those subintervals.
+Use the two endpoints in place of $k,k+\eta$ in the choice of
+$J$, and start sufficiently late for the smallest of the finitely
+many relative lengths. The accepted chart checks still hold.
+
+For a given positive index $n$, ask for a chart and a positive
+sample $\lambda$ with the following property. Label each hit,
+using the preceding value $v$ (zero at the first hit), by the
+unique $j\in[1,n]$ minimizing
+\[
+                   |u-v-1-\lambda(2+s_j)|.
+\]
+Require uniqueness and that these labels give an increasing
+bijection onto $[1,n]$. These conditions are first-order tests.
+The last hit then has rank exactly $n$. Such a chart exists.
+Choose $M=n$, a sufficiently small $\delta$ as above, and
+$0<\lambda<\delta/(4n)$ from the samples. Aim for the $k$th
+value
+\[
+                   k+\lambda\sum_{j=1}^k(2+s_j).
+\]
+These targets have the prescribed unique labels and belong
+to $(k,k+\delta)$. All requirements persist on small open
+intervals about the targets. This construction uses $n$-term
+sums only in the existence proof. The defining formula uses
+one gap at a time. Compare any given charted hit with this last
+hit by the rank equivalence.
+\end{proof}
+
+
+Apply the lemma to $s(i)$ of Lemma~\ref{ti:cuts}. Injectivity
+follows from the independence already used. By Corollary~\ref{ti:index}, multiplication on the indices
+is definable, treating zero separately. In the reverse direction $A$
+is recursive by \eqref{ti:rec} and \eqref{ti:bit}, hence definable
+in arithmetic, for instance by coding finite rational computation
+histories. This completes the proof of Theorem~\ref{ti:all}.
+
+
+\section{One deleted curve on a split torus}\label{ti:split}
+
+There is also a version with a single smooth boundary on a
+two-dimensional split torus. Here allow four integer inputs in
+place of the single nonnegative index.
+
+\begin{prop}\label{ti:torus}
+On $\Gm^2\setminus\{y=1+x\}$ the regular family
+$F_{1+x-y}$ lies in one geometric orbit. Every point of the
+dense subgroup $\langle 5,9\rangle^2$ avoids the deleted curve.
+On the additive ordered integers the predicate
+\[
+             F_{1+5^i9^j-5^k9^l}\simeq_\Q F_1
+\]
+defines multiplication.
+\end{prop}
+\begin{proof}
+The subgroup is dense even in the positive real quadrant,
+since $\log 9/\log5$ is irrational. The deleted equation is
+impossible modulo two. By \eqref{ti:bit} the test is exactly
+$1+x>y$. Thus on the positive monomials $D'=\langle5,9\rangle$
+we have $u+v>w$ by dividing by $u$. Recover $u>v$ as
+\[
+                   \exists t\in D'\quad u>v+t
+\]
+using the fact that equality $u=v+t$ is impossible by parity.
+In particular $u>v+t$ is just the negation of $v+t>u$.
+
+For clarity, strict inequalities between sums of any fixed
+numbers of positive monomials are definable. For a single
+side, testing $u_1+\cdots+u_a>w$ uses successive lower
+approximations from $D'$ to partial sums, and testing
+$u_1+\cdots+u_a<w$ uses upper approximations. Separate two
+unequal sums by an intermediate monomial. This gives arbitrary
+rational polynomial sign tests by expanding products and
+clearing denominators, since monomial multiplication is
+addition of exponent pairs.
+
+For each positive $j$ the unique integer $i$ with
+$1<5^i9^j<5$ is definable. The values
+\[
+                      s_j=(5^i9^j-3)/2
+\]
+are injective and dense in $(-1,1)$ by irrational rotation.
+Apply Corollary~\ref{ti:index} and extend by signs.
+\end{proof}
+
+The pole-free linear sequence of Theorem~\ref{ti:all} has the
+same type of boundary in its orbit description. On each of
+the six progressions the parameters are regular functions on
+the product of three norm-one tori, evaluated at simultaneous
+positive powers. The deleted locus is where the parameter
+vanishes. None of the sampled points lies on it. The singular
+fibers there are essential to the distinction between these
+examples and families staying in a single orbit everywhere.
+
+\begin{thebibliography}{9}
+\bibitem{Norm} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/f69c49f68/research/tensor-galois/tensor-forms/Tensor-Norms.tex}{A norm equation in a single tensor},
+Theorem~1.1.
+\bibitem{Orbits} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/f69c49f68/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{Arbitrary tensor orbits},
+the number field decision theorem.
+\bibitem{Readings} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/f69c49f68/research/tensor-galois/forced-operations/Semiabelian-Readings.tex}{Semiabelian readings},
+\S6.
+\bibitem{H} P.~Hieronymi,
+\href{https://arxiv.org/pdf/1012.3508}{Expansions of subfields of the real field by a discrete set},
+\S4.
+\end{thebibliography}
+\end{document}

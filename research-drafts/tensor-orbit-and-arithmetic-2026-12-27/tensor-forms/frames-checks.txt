@@ -1,0 +1,9 @@
+Side 49 order 9 section slope 3 coefficients before/after combining 258 197
+Side 57 order 12 section slope 4 coefficients before/after combining 360 235
+Side 73 order 18 section slope 6 coefficients before/after combining 660 311
+Side 105 order 30 section slope 10 coefficients before/after combining 1644 463
+Side 169 order 54 section slope 18 coefficients before/after combining 5148 767
+Side 297 order 102 section slope 34 coefficients before/after combining 18300 1375
+Side 553 order 198 section slope 66 coefficients before/after combining 69180 2591
+Exact interpolation moment identities: 5150
+Pencil solves with simultaneous moving frames: 116 with nonzero extra a-component: 116

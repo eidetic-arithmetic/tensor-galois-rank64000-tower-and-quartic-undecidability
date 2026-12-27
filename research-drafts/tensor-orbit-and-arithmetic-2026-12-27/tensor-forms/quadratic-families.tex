@@ -1,0 +1,1300 @@
+\section{The inverse problem for connected stabilizers}\label{qf:inverse}
+
+Write $k$ for a number field.  We compare finitely many objects
+in one geometric orbit.  An object can be a right $H$-torsor,
+where $H$ is a connected affine $k$-group, or a tensor in the
+orbit of a fixed $k$-tensor with stabilizer $H$.  In the latter
+case take the torsor of changes from the fixed tensor.  We can
+include the fixed object itself.  By \emph{regular arrays}
+we mean ordinary arrays of regular functions on the entire
+parameter variety, with free sites.
+
+Here is the range when we may choose the parameter group, the
+lattice points and the connected group.  We keep the torus $S$
+of the central obstruction prescribed.  A quadratic function
+with values in $H^2(k,S)$ has the form
+\begin{equation}\label{qf:poly}
+ q(n)=a+\sum_j b_j n_j+\sum_j d_j\binom{n_j}{2}
+                       +\sum_{j<l} c_{jl} n_j n_l,\qquad n\in\Z^r .
+\end{equation}
+Call it admissible if
+\begin{equation}\label{qf:even}
+                  (d_j)_v=0\quad\text{at every real place }v .
+\end{equation}
+This is exactly the condition that each real restriction factor
+through parity, since $H^2(k_v,S)$ is killed by two at real $v$.
+Here and below parity means the entire vector in $(\Z/2)^r$.
+
+\begin{thm}[Quadratic functions and real labels]\label{qf:main}
+Let $S$ be any $k$-torus.  Prescribe a finite list $q_i$ of
+admissible functions \eqref{qf:poly}.  At every real place $v$
+also prescribe arbitrary functions
+\[
+             l_{iv}:(\Z/2)^r\longrightarrow D_v
+\]
+with a common finite label set at that place.  There are a
+quasi-trivial parameter torus $X$, points
+$x(n)=x_0+\sum_j n_j x_j$ in $X(k)$ and regular families $A_i$
+of concise three-site tensors in a common geometric orbit with
+connected reductive stabilizer, with the following properties.
+\begin{enumerate}
+\item There is a central resolution of the stabilizer of the
+reference tensor with kernel $S$.  The central classes of the
+families at $x(n)$ are exactly $q_i(n)$.
+\item For every finite extension $K/k$ let $V_K$ be the real
+places of $k$ having a real place above them in $K$.  For all
+$i,j,n,n'$,
+\begin{equation}\label{qf:compare}
+ A_i(x(n))_K\simeq A_j(x(n'))_K
+ \ \Longleftrightarrow\
+ \begin{cases}
+ \res_{K/k} q_i(n)=\res_{K/k} q_j(n'),\\
+ l_{iv}(\bar n)=l_{jv}(\bar n')\quad(v\in V_K),
+ \end{cases}
+\end{equation}
+where bars denote parity.  At a real completion the rule is
+equality of the local central classes and of the labels there.
+A reference object can be
+taken constant with central class zero and a constant label at
+each place.
+\end{enumerate}
+Conversely every list of torsors under one connected affine
+group on any connected algebraic group, evaluated at points
+as in Theorem~\ref{fam:quad}, has this description for the
+$S$ of a central resolution.  The same holds for regular tensor families
+in one such orbit.
+\end{thm}
+
+The converse is Theorem~\ref{fam:quad}, using the real
+isomorphism classes as labels.  By Lemma~\ref{fam:fibers}
+the test applies also when neither of the two classes is
+neutral.
+
+We prove the realization in several steps.  First we work
+on a fixed base.  This also gives a version in which even
+the parameter group and the lattice points have been fixed.
+
+\subsection{A connected group for a torsion class}\label{qf:cover}
+
+Let $X$ be a connected algebraic group over $k$.  Use the
+notation of \eqref{fam:iso}, so $Y=X/U$ and there is a central
+isogeny $\pi:J_0\times C\to Y$.  For $m>0$ form the pullback
+\[
+ X_m=X\times_Y(J_0\times C)
+              \quad\text{using}\quad (j,c)\longmapsto\pi(j,[m]c).
+\]
+Multiplication by $m$ is an isogeny on the connected
+commutative group $C$ in characteristic zero.  Thus
+$X_m\to X$ is a central isogeny with finite kernel $F_m$,
+and $X_m$ is geometrically connected by its projection to
+$J_0\times C$ with connected kernel $U$.  For semiabelian $X$
+we may simply take $X_m=X$ with projection $[m]$.
+
+For $L/k$ finite Galois splitting $F_m$, use the connected
+finite \'etale Galois cover
+\begin{equation}\label{qf:deck}
+             Z=(X_m)_L\longrightarrow X,\qquad
+             \Gamma=F_m(\kk)\rtimes\Gal(L/k).
+\end{equation}
+The right action on a geometric point $(y,\iota:L\hookrightarrow\Omega)$
+is $(y,\iota)(t,\sigma)=(y\iota(t),\iota\sigma)$.  We may
+enlarge $L$ and replace $m$ by multiples, enlarging $L$
+accordingly.
+
+\begin{lem}\label{qf:cocycle}
+Every finite list of torsion classes in $H^2(X,S)$ can be
+represented on one cover \eqref{qf:deck} by group cocycles
+with values in $S[N](L)$ for one $N>0$.  There is a connected
+reductive group $H_0$ with a resolution
+\[
+  1\longrightarrow S\longrightarrow B\longrightarrow H_0
+                               \longrightarrow1
+\]
+of the required kind, and $H_0$-torsors on $X$ with precisely
+these boundaries.  The group $B$ is a product of restrictions
+of general linear groups.  At points over any extension field
+of $k$ the torsors are isomorphic exactly when their boundaries
+are equal there.
+\end{lem}
+\begin{proof}
+Choose a common annihilator $N$ and lift to $H^2(X,S[N])$
+by the Kummer sequence.  Take $L$ also splitting $S[N]$.
+For clarity, the Cartan--Leray spectral sequences of the
+covers \eqref{qf:deck} have terms
+\[
+                 H^p(\Gamma,H^q(Z,S[N])) .
+\]
+In their filtered limit rows $q=1,2$ vanish.  Indeed after
+passing to the algebraic closure, pullback from $X_m$ to
+$X_{mN}$ kills geometric cohomology with these coefficients
+in degrees one and two.  By comparison over $\C$, projection
+to $J_0\times C$ has contractible fibers and is a locally
+trivial bundle.  The $J_0$ factor contributes nothing in these
+degrees by the proof of Lemma~\ref{fam:order}.  The connected
+commutative complex Lie group $C(\C)$ is a quotient of its
+vector space by a discrete lattice, and the map on this
+factor is $[N]$, multiplying degree $q$ by $N^q$.  By continuity, the
+vanishing after pullback of any given geometric restriction
+already occurs over a finite extension of the constants.  Thus
+one can kill any finite list of values of group cochains in
+these rows on a refinement.  The row $q=0$ uses the constant
+sections $S[N](L)$ since $X_m$ is geometrically connected.
+This proves the claimed representation by the edge maps
+in degree two.
+
+Embed $S$ centrally in a quasi-trivial torus
+$P=\prod_t\operatorname{Res}_{L_t/k}\Gm$ by choosing a
+permutation lattice surjecting onto its character lattice.
+Set $h=|\Gamma|$ and
+\[
+          B=\prod_t\operatorname{Res}_{L_t/k}\GL_h,\qquad
+                                H_0=B/S
+\]
+using the center $P$ of $B$.  The determinant quotient of $B$
+is quasi-trivial with semisimple simply connected kernel.
+For a normalized cocycle $c$ written multiplicatively, in each
+factor on $Z$ use the lifts
+\[
+               b_\sigma e_\tau=c(\sigma,\tau)e_{\sigma\tau}
+\]
+in a basis indexed by $\Gamma$, taking the indicated central
+coordinate in each case.  The cocycle identity is exactly
+\[
+             b_\sigma\,\sigma(b_\tau)
+                                 =c(\sigma,\tau)b_{\sigma\tau}.
+\]
+Consequently their images in $H_0$ descend the trivial torsor
+to one with the requested boundary.
+
+The twisted $B$ in comparing two field fibers is a product
+of restrictions of groups of units of central simple algebras.
+Indeed the action used to twist each general linear group is
+by inner automorphisms and descends its matrix algebra.
+These groups have trivial first cohomology by Hilbert~90 for
+central simple algebras and Shapiro.  Exactness for the twisted
+resolution therefore gives the last assertion.
+\end{proof}
+
+\subsection{Independent choices on the real components}\label{qf:real}
+
+The following construction gives the real behavior without
+altering the central obstruction.  It works on a fixed $X$,
+including a proper one.
+
+\begin{lem}\label{qf:sign}
+For each real $v$ assign a label to every connected component
+of $X(k_v)$ for each of finitely many objects.  There is a
+semisimple simply connected $k$-group $J$ and a $J$-torsor
+for each object on $X$ such that real fibers are isomorphic
+exactly at equal labels at that place.  Over a number field
+extension the comparisons of fibers of rational points are
+therefore precisely the real label tests of \eqref{qf:compare}.
+A specified constant reference label at each place can be
+realized by the trivial torsor.
+\end{lem}
+\begin{proof}
+If there are no real places take the trivial group.  At any
+real place the image of $X_2(\R)$ is $X(\R)^\circ$.  Indeed
+the image is an open subgroup.  Its projection to $Y(\R)$
+lies in the identity component since $J_0(\R)$ is connected
+and $[2]C(\R)$ lies in the connected norm image from $C(\C)$.
+The map $X(\R)\to Y(\R)$ is open with connected kernel, so
+the preimage of the identity component is connected, as in
+Lemma~\ref{fam:order}.  Thus for \eqref{qf:deck} with $m=2$
+the conjugation involution of the real fiber over $x$ has
+a representative
+\[
+                  (y^{-1}\tau y,\tau|_L),\qquad y\in X_2(\C)
+                                     \text{ above }x ,
+\]
+where $\tau$ denotes complex conjugation at the chosen
+embedding.  The first entry modulo $(\tau-1)F_2$ distinguishes
+the components by the boundary for this central isogeny.
+
+We can take $L$ so that the conjugacy classes of these
+involutions in $\Gamma$ distinguish all the pairs consisting
+of a real place and a component.  To see this, first use
+$F_2\rtimes\Gal(\kk/k)$.  Conjugations at distinct real places
+are nonconjugate, and the centralizer of a conjugation in
+$\Gal(\kk/k)$ consists of the identity and that conjugation.
+In fact the fixed field of the conjugation is a real closure.
+An automorphism
+preserving that real closure preserves order, hence fixes
+each of its elements by rational cuts.  The same cuts on
+$k$ distinguish the real places.  For a fixed $\tau$,
+conjugating by $F_2$ changes the first entry by an element
+of $(\tau-1)F_2$, and $\tau$ acts trivially on this quotient.
+Thus the classes are distinct in the profinite group.
+Conjugacy classes are compact and the finite quotients in
+question are cofinal, so a finite $L$ suffices.  Include
+$\sqrt{-1}$ in $L$ to retain order two.
+
+For each indicated pair choose the corresponding involution
+$g$ and take the finite \'etale cover $Z/\langle g\rangle$.
+The trace form of its finite locally free algebra on $X$ has
+signature difference, positive dimension minus negative
+dimension, equal to the number of real sheets.  This follows
+from the real and complex factors of an \'etale real algebra.
+That number is the fixed count on $\Gamma/\langle g\rangle$.
+Among the indicated involutions it is positive just on the
+chosen conjugacy class.  The form and its negative therefore
+supply both signs of an integer multiple of one component
+indicator.
+
+Assign distinct integer codes to the different labels at each
+real place, taking zero for the reference.  Orthogonal sums of
+these forms and their negatives realize the codes as signature
+differences after one common scaling.  Take an extra factor
+two to make every rank even, and pad with hyperbolic planes to
+one positive rank.  Use a constant hyperbolic form of this
+rank for the reference.
+
+Now tensor the symmetric bundles with the standard Hermitian
+line for the quaternion algebra $D=(-1,-1)_k$ with canonical
+involution.  Take as $J$ the group of isometries of the
+reference quaternionic Hermitian form.  Over an algebraic
+closure Morita equivalence for the split quaternion algebra
+with its symplectic involution identifies this group with a
+symplectic group.  Equivalently the two by two matrix model
+pairs the symmetric form with the standard alternating form
+in dimension two.  The isometries from the reference to each
+of the new forms are torsors, since the forms are locally
+isometric in the \'etale topology.  Over the reals the
+quaternion algebra is Hamilton's algebra, and diagonalization
+gives the usual signatures with exactly the differences above.
+The Hasse principle and finite-place vanishing for simply
+connected semisimple groups, also after twisting, give the
+comparison statement over number fields.
+\end{proof}
+
+\subsection{Ordinary free arrays on affine groups}\label{qf:arrays}
+
+Passing from a torsor to tensors by twisting a representation
+can give only a vector bundle at first.  The following device
+makes the sites free while keeping the exact stabilizer.
+
+\begin{lem}\label{qf:free}
+Let $U$ be any $k$-torus and $H$ an affine algebraic $k$-group.
+Given a finite list of right $H$-torsors on $U$, there are a
+constant concise multiplication tensor with independent-site
+stabilizer $\Gm^2\times H$ and regular arrays on $U$ representing
+the indicated twists by $H$.  This realizes comparisons even
+over different points, with just the two scalar factors in the
+comparison schemes.  The conclusion also holds for any
+connected affine $U$ if the torsors become trivial on a
+common finite \'etale cover.
+\end{lem}
+\begin{proof}
+Choose a finite-dimensional unital $k$-algebra $B$ with
+$\Aut(B)=H$, by \cite[Theorem~1.2]{Exact}.  Write $E_i$ for its associated vector bundles.
+Let $L/k$ split $U$ and put $h=[L:k]$.  Over $L$ every
+$E_i$ is stably free.  Indeed the coordinate ring there is a
+localization of a polynomial ring inverting the product of the
+variables.  A finite presentation extends to the polynomial
+ring by clearing denominators.  A finite free resolution there
+by the syzygy theorem localizes to a split resolution of the
+projective module, giving stable freeness.  Restricting scalars
+shows that $E_i^{\oplus h}$ is stably free over $U$.  Choose
+$t$ large enough that adding $t$ free lines suffices for all
+these bundles.
+
+For the finite cover variant let $f:V\to U$ be the cover
+of degree $b$, and take $h=b^{1+\dim U}$.  In the Grothendieck
+ring $K_0(U)$, each $[E_i]-\operatorname{rank} E_i$ is
+annihilated by $[f_*\mathcal O_V]$ by the projection formula.
+The difference $[f_*\mathcal O_V]-b$ raised to the power
+$1+\dim U$ is zero.  Indeed on the group of coherent sheaves
+multiplication by a bundle minus its rank lowers the dimension
+filtration.  For the structure sheaf of an integral closed
+subvariety this follows by trivializing on a dense open and
+using localization, and these structure sheaves generate
+each filtration step by Noetherian induction.  This computes
+$K_0$ since $U$ is smooth affine and coherent sheaves have
+finite projective resolutions.  Hence $h$ annihilates
+$[E_i]-\operatorname{rank} E_i$, giving stable freeness of
+$E_i^{\oplus h}$ by adding a complement to a stabilizing
+projective module.  Again choose $t$ as above.
+
+We detail how to add the copies and the lines.  On
+\[
+                B'=k e\oplus\bigoplus_{j=1}^h B_j
+                            \oplus\bigoplus_{\nu=1}^t k f_\nu
+\]
+use copies $B_j$ of $B$, retaining their products.  Take
+$e^2=e$, $f_\nu^2=f_\nu$, and let left multiplication by $e$
+on the other summands be by pairwise distinct nonzero scalars
+different from one.  For $j>1$ put
+$B_1 B_j\subseteq B_1$ using the product of $B$ under the copy
+identifications.  All unspecified products are zero.
+
+Over an algebraic closure $e$ is the unique idempotent with
+invertible left multiplication and right multiplication of
+rank one.  Indeed the coefficient at $e$ must be nonzero by
+left invertibility, testing on $e$.  A nonzero coordinate
+elsewhere then raises the right rank to at least two, by
+testing on the left with $e$ and a suitable $f_\nu$ or copy
+unit.  For a nonzero coordinate in a copy with $j>1$ use its
+unit first, and use the unit in $B_1$ if all those coordinates
+are zero.  The eigenspaces of left multiplication by $e$
+therefore distinguish all summands.  The $f_\nu$ are fixed,
+and the products $B_1 B_j$ force the copy automorphisms to be
+identical, by taking the unit in $B_1$.  Thus $\Aut(B')=H$
+acting diagonally, also as group schemes by smoothness in
+characteristic zero.
+
+The associated modules for $B'$ are now free.  Apply the
+exact comparison construction of \cite[Theorem~1.1]{Exact}
+to $B'$.  Its module is a sum of
+copies of the input, its dual and free lines, and it commutes
+with twisting.  Its independent comparisons are exactly two
+scalars and an algebra isomorphism of the inputs.  Descent
+gives the assertion, choosing bases of the free modules.
+\end{proof}
+
+\begin{cor}[Fixed parameters]\label{qf:fixed}
+On a fixed connected algebraic group $X$ the comparison rule
+for connected torsors is obtained as follows.
+\begin{enumerate}
+\item Choose any $S$, any finite list of torsion classes of
+$H^2(X,S)$ and arbitrary real labels on the components at
+each real place.  Use the class and label tests of
+\eqref{qf:compare} at rational points.
+\item Equivalently for the classes choose $m,N,L$ and finite
+group cocycles as in Lemma~\ref{qf:cocycle}.  Evaluate at
+$x\in X(k)$ by pullback along
+\[
+ \Gal(\kk/k)\longrightarrow\Gamma,\qquad
+          \sigma\longmapsto(y^{-1}\sigma y,\sigma|_L),
+\]
+where $y\in X_m(\kk)$ lies above $x$, and use $S[N]\to S$.
+\end{enumerate}
+Every such choice is realized with the prescribed central
+classes.  For regular tensor arrays the same statement holds
+with $X$ replaced by its affinization and the points projected
+to that group.  In particular the two ranges coincide on any
+fixed connected affine group.
+\end{cor}
+\begin{proof}
+For the necessity use the central resolution and torsion
+bound of the connected case.  Real torsor classes are locally
+constant.  The displayed map describes the Galois action on
+the pointed geometric fiber of \eqref{qf:deck}, so evaluates
+its group cocycles.  For realization take the product of
+$H_0$ and $J$ from Lemmas~\ref{qf:cocycle} and~\ref{qf:sign}.
+The resolution uses $B\times J$ and still has kernel $S$.
+The same holds after adding the two split scalars of
+Lemma~\ref{qf:free} to the group and its resolution.
+
+Both torsors become trivial on a finite \'etale cover.
+For the first this is built into the construction.  For the
+second, pulling back to \eqref{qf:deck} splits the trace forms
+into sums of lines with constant coefficients, and we can
+enlarge the constant field to make the isometries.  Thus on
+a connected affine group Lemma~\ref{qf:free} applies.  For
+arbitrary $X$, the quotient by its anti-affine subgroup is a
+connected affine group by the Rosenlicht decomposition
+\cite[Proposition~3.1]{Brion}.  This quotient is the
+affinization, since every regular function is constant on
+the geometric cosets of the anti-affine subgroup and descends
+by faithful flatness.  Hence all arrays factor through it.
+Geometric orbit membership is preserved by surjectivity.
+Apply the affine case and pull back for the converse.
+\end{proof}
+
+\subsection{Producing the quadratic coefficients}\label{qf:coeff}
+
+\begin{lem}\label{qf:divide}
+For a $k$-torus $S$ the kernel of restriction from $H^2(k,S)$
+to all real places is $2H^2(k,S)$.
+\end{lem}
+\begin{proof}
+The obstruction to division by two lies in $H^3(k,S[2])$ by
+the Kummer sequence.  Restriction in degree three for finite
+modules over a number field is injective to the product over
+real places, by the global cohomological dimension theorem
+with real places \cite[I, Theorem~4.10(c)]{ADT}.  This proves sufficiency.  Necessity
+follows from order two of the real Galois group.
+\end{proof}
+
+By Lemma~\ref{qf:divide}, write $d_j=2d'_j$ in
+\eqref{qf:poly}, and replace $d_j\binom{n_j}{2}$ by
+$d'_j n_j^2-d'_j n_j$.  Thus the apparently more restrictive
+ordinary polynomials of degree at most two already give the
+full admissible range.  The halves can have twice the order
+of the original coefficients.
+
+Use a quasi-trivial covering $P\to S$ inducing a surjection
+$H^2(k,P)\to H^2(k,S)$, as in \cite[\S4]{Orbits}.  Recall that on cocharacters one takes a permutation
+lattice mapping onto the invariants of every subgroup of a
+splitting group.  The kernel lattice has zero first cohomology
+for each subgroup.  Thus the kernel torus has zero third
+cohomology at real places by the exponential sequence and
+periodicity, hence also globally by real detection in degree
+three.  This gives the surjection.  Each coefficient now lifts
+to a list of Brauer classes over the orbit fields $F$ of $P$.
+
+For use here recall an elementary consequence of the number
+field Brauer theorem \cite{Class}.  A class in $\Br(F)$ is a sum of
+corestrictions of symbols
+\begin{equation}\label{qf:symbol}
+          \operatorname{cor}_{E/F}(a,b)_{m,\zeta},
+             \qquad E=F(\mu_m),\qquad a,b\in E^\times ,
+\end{equation}
+where $\zeta$ is a primitive $m$th root.  First remove the
+real invariants by a quaternion class with the required real
+support and at most one auxiliary finite place, using Brauer
+reciprocity.  For the remainder of order $m>1$ put its finite
+invariants at one chosen place of $E$ above each place of
+the support and zero elsewhere.  This is a Brauer class over
+$E$ by the invariant sum, and corestriction returns the
+original remainder since it sums local invariants.  The
+class over $E$ is cyclic of degree $m$, by cyclicity and
+equality of period and index over number fields.  Kummer
+theory makes it a symbol, as also for the earlier quaternion.
+
+For a term \eqref{qf:symbol} multiplying $n_j n_l$ use two
+copies of $\operatorname{Res}_{E/k}\Gm$ with universal entries
+$u,w$ over $E$.  On this product take the Kummer cup
+$(u,w)_{m,\zeta}$, using $\zeta$ to identify
+$\mu_m^{\otimes2}$ with $\mu_m$.  Corestrict from $E$ to
+$F$, apply Shapiro for the factor
+$\operatorname{Res}_{F/k}\Gm$ and push to $S$.  All these
+operations commute with evaluation, equivalently one can sum
+over the geometric embeddings in the transfer.  At the points
+\[
+                              (a^{n_j},b^{n_l})
+\]
+the result is precisely the desired term by bilinearity.  We
+may take $l=j$, or replace either or both exponents by one for
+the lower degree terms.  These are torsion classes on the
+entire product, since the two entries are units everywhere.
+
+Take all slots for all the objects in one product $X$ and add
+the resulting classes separately for each object.  Append
+$r$ split coordinates with values $(-1)^{n_j}$, so that at
+every real place the components distinguish all the parities.
+The classes have the required evaluations and the labels can
+now be specified on the components, giving arbitrary values
+on any unused components.  Corollary~\ref{qf:fixed} finishes
+the proof of Theorem~\ref{qf:main}.  If desired append also
+$2^{n_j}$ in further split coordinates to make the lattice
+injective.
+
+\section{Split parameters and torus stabilizers}\label{qf:split}
+
+Two different restrictions on the groups change the inverse
+problem.  A split parameter torus places a bound on the
+quadratic terms for a fixed central kernel.  A torus as the
+stabilizer removes the quadratic terms altogether for regular
+arrays.
+
+\subsection{The precise bound for a split parameter torus}\label{qf:bound}
+
+Let $C(S)\subseteq H^2(k,S)$ be the subgroup generated by
+\begin{equation}\label{qf:cup}
+     b_*\big((u)_m\cup(w)_m\big),\qquad
+        u,w\in k^\times,\qquad b:\mu_m^{\otimes2}\longrightarrow S
+\end{equation}
+using $k$-homomorphisms and Kummer classes.  If $L/k$ splits
+$S$ one need use only $m=|\mu(L)|$.  Indeed over $L$ the
+pairings to each $\Gm$ are killed by $|\mu(L)|$, since on
+their cyclic source the cyclotomic character acts squared
+and on their target it acts to the first power.  More
+explicitly, the order of any such pairing is a divisor $e$
+of $m$ with every cyclotomic exponent congruent to one
+modulo $e$.  The pairings therefore factor through the
+corresponding tensor square at $\gcd(m,|\mu(L)|)$ by the
+canonical power projections, and the Kummer classes project
+compatibly.  One may then start at $|\mu(L)|$.
+
+\begin{thm}\label{qf:splitmain}
+For a split parameter torus of arbitrary dimension,
+Theorem~\ref{qf:main} holds with admissibility replaced by
+\begin{equation}\label{qf:splitcond}
+                c_{jl}\in C(S),\qquad d_j\in 2C(S).
+\end{equation}
+The constant and linear coefficients remain arbitrary.
+In particular for $S=\Gm$ the group $C(S)$ is precisely
+$\Br(k)[|\mu(k)|]$.
+\end{thm}
+
+\begin{proof}[Necessity]
+Let $X=\Gm^s$ with coordinates $z_1,\ldots,z_s$.  Lift the
+class on $X$ to $H^2(X,S[N])$.  By geometric K\"unneth its
+geometric restriction is uniquely a sum over $i<j$ of
+\[
+              b_{ij*}((z_i)_N\cup(z_j)_N),
+       \qquad b_{ij}:\mu_N^{\otimes2}\longrightarrow S[N] .
+\]
+Invariance under Galois makes the pairings defined over $k$,
+since the coordinates are defined over $k$ and the universal
+Kummer classes give this decomposition equivariantly.
+Subtract these terms and map to $H^2(X,S)$.  The result is
+geometrically zero.  As $H^1(X_{\kk},S)=0$ by vanishing of
+the Picard group of a split torus, Hochschild--Serre identifies
+the geometric kernel with
+\[
+ H^2(k,S(X_{\kk}))=H^2(k,S)\oplus H^2(k,X_*(S))^s .
+\]
+Here the module on the left consists of a constant and a list
+of cocharacters by the description of Laurent units.  Evaluation
+of a cocharacter at a coordinate is multiplicative in that
+coordinate, so on an affine lattice all these remaining
+terms are affine linear.  Each subtracted term gives an
+ordinary polynomial of degree at most two with coefficients
+in $C(S)$ by bilinearity.  This proves \eqref{qf:splitcond}.
+For $\Gm$ the reverse inclusion of $\Br(k)[|\mu(k)|]$ into
+$C(\Gm)$ follows from cyclicity and the Kummer symbol
+description at the order of the class.
+\end{proof}
+
+For sufficiency, realizing the linear coefficients over the
+smaller ground field needs some care.  In a permutation
+lift they lie in $\Br(F)$ for extensions $F/k$, but a
+coordinate of a split parameter torus supplies a value in
+$k^\times$.
+
+\begin{lem}[A parameter in the ground field]\label{qf:ground}
+For a finite extension $F/k$ of number fields, $\Br(F)$
+is generated by the cyclic classes
+\[
+           \chi\cup a,\qquad \chi\in H^1(F,\Q/\Z),\qquad
+                                    a\in k^\times .
+\]
+We use the usual cyclic algebra notation, equivalently the
+cup at a common finite level of a character and a Kummer
+class.
+\end{lem}
+\begin{proof}
+Remove the real invariants by a quaternion class as before.
+When a finite auxiliary place is needed, choose it above a
+place of $k$ split completely in the normal closure of $F/k$.
+Take $a\in k^\times$ negative at every real place and of
+valuation one at that auxiliary base place if present.  Then
+$F(\sqrt a)$ splits the quaternion class, so the assertion
+for it follows from the cyclic relative Brauer group, by
+interchanging symbol slots if necessary.
+
+For the remainder work with a $p$-primary class $\beta$ of
+order $p^s>1$, supported at finite places.  Take
+$a\in k^\times$ of valuation one below every place of the
+support by approximation.  We claim that for all sufficiently
+large $t$, over $E=F(\mu_{p^t})$ adjoining a $p^t$-th root
+of $a$ gives local degree divisible by $p^s$ above every
+place of the support.
+
+Fix such a place $v$ of $F$, put $D=F_v$ and
+$D_t=D(\mu_{p^t})$.  The valuation $e=v(a)>0$ is fixed,
+so the order of the Kummer class over $D$ is at least
+$p^{t-v_p(e)}$ for large $t$.  Write $p^c$ for the number
+of $p$-power roots of unity in $D$.  The kernel of restriction
+on these Kummer classes is killed by $p^c$, independently
+of $t>c$.  Indeed by inflation and restriction it is
+$H^1(\Gal(D_t/D),\mu_{p^t})$.  In the abelian group
+$\Gal(D_t/D)$ take $\sigma$ with cyclotomic exponent differing
+from one by a number of valuation $c$, which exists since
+$\mu_{p^{c+1}}$ is not contained in $D$.  For a cocycle $f$,
+in additive notation,
+\[
+              (\sigma-1)f(\tau)=(\tau-1)f(\sigma).
+\]
+The right hand side is a coboundary as a function of $\tau$,
+so $p^c$ kills the group.  Kummer theory now gives the claim
+by taking $t$ large at the finitely many places.
+
+Lift $\beta$ to $\beta'$ over $E$ by assigning the same
+invariants at one place above each place of its support, as
+in \eqref{qf:symbol}.  This class splits over
+$E(\sqrt[p^t]{a})$ by the local degree claim.  The extension
+is cyclic, with faithful character given by the Kummer class
+of $a$ using a primitive $p^t$-th root in $E$.  The cyclic
+relative Brauer description, then skew symmetry of the cup
+of degree-one classes, thus gives $\beta'=\chi'\cup a$ for
+a character of $E$.  By the projection formula
+$\beta=(\operatorname{cor}_{E/F}\chi')\cup a$, as required.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{qf:splitmain}]
+For a linear coefficient use the permutation lift to the
+orbit fields $F$ as in \S\ref{qf:coeff}.  Each term from
+Lemma~\ref{qf:ground} now varies by taking $\chi\cup z$
+over $F$ with one split coordinate $z$ evaluated at $a^{n_j}$.
+Constants can be taken directly.  The quadratic terms of the
+ordinary polynomial after choosing halves in $C(S)$ are sums
+of \eqref{qf:cup}.  For each such summand take two split
+coordinates evaluated at $u^{n_j},w^{n_l}$, allowing $l=j$.
+Conclude by the real coordinates and the fixed-parameter
+realization exactly as before.
+\end{proof}
+
+\subsection{Only affine functions for torus stabilizers}\label{qf:toric}
+
+\begin{thm}\label{qf:toricmain}
+For regular arrays in a common geometric orbit with torus
+stabilizer $T$ on any connected algebraic group, the fiber
+classes in $H^1(k,T)$ at points as in Theorem~\ref{fam:quad}
+are affine linear.
+For prescribed $T$, any finite list of affine linear functions
+\[
+                  \eta_i(n)=a_i+\sum_j b_{ij} n_j
+                            \quad\text{in }H^1(k,T)
+\]
+can be realized by regular families with exact stabilizer
+$\Gm^2\times T$ over a common parameter torus.  The comparison
+rule over every extension is equality of the restricted
+classes.  Equivalently, allowing the stabilizer torus to vary,
+the rule for all finite extensions is equality of restricted
+affine functions in $H^2(k,S)$ for any torus $S$, with no
+additional real labels.
+\end{thm}
+\begin{proof}
+Factor the arrays through the connected affine group $U$
+given by Corollary~\ref{qf:fixed}.  Let $\alpha\in H^1(U,T)$
+be their torsor class normalized by subtracting the constant
+at the identity.  For the multiplication map $m$ form
+\[
+              \gamma=m^*\alpha-p_1^*\alpha-p_2^*\alpha
+                                 \quad\text{on }U\times U.
+\]
+It restricts to zero on both axes.  Over $\kk$ the Picard
+group of $U\times U$ is generated by pullbacks from the two
+factors.  Indeed $U_{\kk}$ has an open cell which is a
+product of affine space and a split torus, by a Levi
+decomposition and the big Bruhat cell.  Translate it to contain
+the identity.  The product cell has zero Picard group, and
+every boundary divisor of codimension one is pulled back from
+one factor.  The two axis restrictions recover classes in this
+sum.  Since $T_{\kk}$ is split, $\gamma$ is geometrically zero.
+
+By Hochschild--Serre the geometric kernel in degree one is
+$H^1(k,T((U\times U)_{\kk}))$.  Its coefficient module splits
+as constants and two copies of the module of maps $U_{\kk}\to
+T_{\kk}$ normalized at the identity.  In fact over the product
+cell each unit is a product of units in the separate variables
+by Laurent monomials.  Using the restrictions to the axes for
+these factors gives the identity everywhere by density.  This
+normalized splitting is Galois equivariant regardless of the
+chosen cell.  The two axis restrictions therefore detect
+$\gamma$ also over $k$.  It vanishes, so the normalized
+evaluation is a homomorphism.  This proves necessity over
+every extension.
+
+Embed $T$ in a quasi-trivial torus $P$.  The boundary map
+$(P/T)(k)\to H^1(k,T)$ is a surjective homomorphism by
+Hilbert~90.  For each object lift its coefficients to points
+and take the corresponding affine lattice in $P/T$.  Use
+one factor of $P/T$ per object and pull back the universal
+$T$-torsor $P\to P/T$ from that factor.  Lemma~\ref{qf:free}
+gives the arrays.  Even if the original tensor with stabilizer
+$T$ is prescribed one can use this construction without extra
+scalars.  Indeed choose the embedding into $P$ so that each of
+the site representations extends to $P$.  Decompose the sites
+over $k$ into orbits of weights with multiplicities.  For each
+orbit take the torus of scalars of its orbit field, acting on
+the copies of that field.  Descent of a weight space over its
+field of definition gives precisely this description.  The
+product of the tori receives a closed embedding of $T$ since
+the combined representation is faithful.  All the twisted
+site bundles are then trivial by extension of structure group
+to $P$, since the universal torsor becomes trivial there.
+
+Finally a quasi-trivial cover of $T$ with torus kernel $S$
+gives an injection $H^1(K,T)\hookrightarrow H^2(K,S)$ over
+every extension $K/k$.  In reverse, choose $L/k$ finite
+Galois splitting $S$ and killing all the finitely many
+coefficients in $H^2(k,S)$.  Embed $S$ into
+$P=(\operatorname{Res}_{L/k}\Gm)^{\dim S}$ by a choice of
+split coordinates over $L$.  By Shapiro all the coefficients
+go to zero in $H^2(k,P)$, hence lift uniquely to
+$H^1(k,P/S)$.  The same boundary stays injective over every
+extension.  This proves the last assertion.
+\end{proof}
+
+\paragraph{The role of free sites.}
+The assertion about affine linearity for a torus stabilizer
+can fail for families on vector bundles.  Here is an example
+on an abelian variety.  Use
+\[
+ E:\ y^2=x^3-25x,\qquad X=E\times E,\qquad
+ T=\ker\big(\operatorname{Res}_{\Q(i)/\Q}\Gm\to\Gm\big)
+\]
+with the norm map.  Write $O$ for the origin at infinity.
+Over $\Q(i)$ take the divisor
+\[
+ D=\{(P,Q):P=[i]Q\}-\{O\}\times E-E\times\{O\},
+ \qquad [i](x,y)=(-x,iy).
+\]
+The rational function $f=x(P)+x(Q)$ has divisor $D+\bar D$.
+Indeed its zeros are the two graphs counted once at their
+generic points and the poles have order two on the two axes.
+Multiplication by $f$ thus trivializes the norm of the line
+bundle $\mathcal O(D)$, giving a $T$-torsor of vectors of
+norm one.  Away from the displayed divisors its equation is
+$f z\bar z=1$.
+
+Take $P_0=(25/4,75/8)$, $P_1=(-5,0)$ and evaluate at
+$(P_0+n(P_1-P_0),P_0+m(P_1-P_0))$ for $n,m\in\{0,1\}$.
+The four values of $f$ are $25/2,5/4,5/4,-10$.  The first
+three are norms from $\Q(i)$ and the fourth is negative.
+An affine function in the two indices cannot vanish at
+the first three corners only.  Twisting the constant tensor
+of \cite[Theorem~1.2]{Exact} by this torsor gives the same
+example with vector bundles at its three sites.
+
+\section{A finite inverse test for comparison tables}\label{qf:tables}
+
+Over the ground field alone the arithmetic groups can be
+eliminated entirely.  The input is a finite index set $I$ of
+objects and a periodic family of specified equivalence relations
+$E(n)$ on $I$, given by a table modulo $P>0$ on $\Z^r$.
+At $n$ we compare all pairs at that same argument.  One index
+may stand for a constant reference.  We give the test also
+for tables comparing different arguments below.
+
+For $d=2$ use the integral vector
+\[
+        u(n)=\left(1,(n_j)_j,\left(\binom{n_j}2\right)_j,
+                                      (n_jn_l)_{j<l}\right)
+                                      \in\Z^D .
+\]
+For $d=1$ retain just $1$ and the $n_j$.  Join $i$ and $j$
+if $i\,E(n)\,j$ for at least one $n$.  Inside each connected
+component $C$ form
+\begin{align*}
+ W_C&=\left\{(z_i)_{i\in C}\in(\Z^D)^C:
+                                  \sum_{i\in C}z_i=0\right\},\\
+ R_C&=\left\langle (e_i-e_j)\otimes u(n):
+                           i,j\in C,\ i\,E(n)\,j\right\rangle,\qquad
+                       A_C=W_C/R_C .
+\end{align*}
+Here $e_i$ denotes the corresponding basis element in $\Z^C$.
+Declare $i\,F_d(n)\,j$ if they belong to the same $C$ and
+$(e_i-e_j)\otimes u(n)$ has zero image in $A_C$.
+
+For each parity $p$ let $B(p)$ be the equivalence relation
+generated by the union of all $E(n)$ with that parity.  If
+$k$ has no real place use the indiscrete relation for $B(p)$
+instead.
+
+\begin{thm}[Finite inverse test]\label{qf:finite}
+The periodic tables of comparisons over $k$ for regular
+families in one geometric orbit with connected stabilizer
+are exactly those satisfying
+\begin{equation}\label{qf:table}
+                 E(n)= F_2(n)\cap B(n\bmod 2)
+                              \qquad\text{for all }n .
+\end{equation}
+With a torus stabilizer the test is $E(n)=F_1(n)$.
+For semisimple simply connected groups, allowing the two split
+scalar factors of a tensor comparison, it is $E(n)=B(n\bmod 2)$.
+All three tests are finite, and every successful table is
+realized by ordinary concise three-site arrays on a split
+parameter torus.  The number field $k$ need not be changed.
+\end{thm}
+
+\begin{proof}
+For finiteness compute the generators of $R_C$ one residue
+class $a$ at a time.  All values of $u(a+Pz)$ generate the
+same lattice as those for $z\in\{0,\ldots,d\}^r$, by the
+binomial expansion in forward differences, valid also for
+negative arguments.  They span $\Q^D$ since the listed
+polynomials remain linearly independent under this affine
+substitution.  Thus each edge of the connected graph gives
+a full-rank lattice in its difference of two copies of $\Z^D$.
+A spanning tree shows that $A_C$ is finite.  Smith form
+computes it and the test uses only periods $P,2$ and twice
+the exponents of these groups.
+
+For necessity take the central functions of
+Theorem~\ref{qf:main}.  Sending $e_i\otimes u(n)$ to $q_i(n)$
+is induced by a homomorphism on the direct sum.  It kills
+$R_C$, hence all the pairs of $F_2(n)$ agree arithmetically.
+Every pair of $B(p)$ has equal real labels at parity $p$ by
+transitivity.  Thus all pairs on the right of \eqref{qf:table}
+are forced.  The opposite inclusion follows by construction.
+Use Theorem~\ref{qf:toricmain} for the linear version and
+the Hasse principle for the simply connected version.
+
+For sufficiency choose a base index $i_C$ in each $C$ and
+use the functions
+\begin{equation}\label{qf:universal}
+                  f_i(n)=[(e_i-e_{i_C})\otimes u(n)]\in A_C .
+\end{equation}
+Take the product of the $A_C$ and use one extra finite cyclic
+group with distinct constants for the different components.
+Within this finite abelian group $A$, the resulting functions
+have exactly the equalities $F_d(n)$.  If a constant reference
+is specified use it as base in its component and give its
+component constant zero.
+
+For $d=2$ one can embed $A$ in $\Br(k)$ using disjoint pairs
+of finite places with opposite invariants of the chosen cyclic
+orders.  This already gives the admissible quadratic functions
+on a quasi-trivial parameter torus.  To get split parameters,
+put $a=\exp A$ and take $F=k(\mu_{2a})$ and
+$S=\operatorname{Res}_{F/k}\Gm$.  The group $C(S)$ contains
+arbitrarily many independent elements of order $2a$.
+Indeed use the symbols $(u_j,w_j)_{2a,\zeta}$ over $F$ with
+$u_j,w_j\in k^\times$, supplied by \eqref{qf:cup} through
+adjunction.  For each desired generator choose a different
+finite place of $k$ split completely in $F$, of residue
+characteristic prime to $2a$.  There take $u_j$ a uniformizer
+and $w_j$ a unit whose residue generates the multiplicative
+group.  The Kummer extension for the unit is unramified of
+degree $2a$, so the local symbol has order $2a$.  At the
+other chosen places make this symbol trivial by taking $w_j$
+a local $2a$-th power.  These are open conditions obtained
+simultaneously by weak approximation.  Evaluating at the
+chosen places proves independence.  Thus $A$ embeds into
+$2C(S)$, and Theorem~\ref{qf:splitmain} applies to all of
+\eqref{qf:universal}.  When $k$ has a real place give the
+classes of $B(p)$ distinct labels at that place for each $p$,
+using the same reference label at every parity.  The other
+places may have constant labels.  This realizes
+\eqref{qf:table}.  Real labels alone give the simply connected
+case by Lemma~\ref{qf:sign}, using the split sign coordinates.
+
+For $d=1$ it remains to realize a finite abelian target over
+split parameters with a torus stabilizer.  For each nontrivial
+cyclic factor of order $m$ take a cyclic extension $L/k$ of
+degree $m$, for example from a prime cyclotomic field of
+conductor congruent to one modulo $m$ and unramified in $k$.
+The prime cyclotomic field is disjoint from $k$ by total
+ramification.  At an inert unramified place take $a\in k^\times$
+of valuation one.  Its class in $k^\times/N_{L/k}L^\times$
+has order $m$, by the valuation and the norm of the scalar
+$a$.  For each affine function with integer lifts of the
+coefficients $c_0,c_j$ use the norm torsor
+\[
+                  N_{L/k} z=a^{c_0}\prod_j t_j^{c_j}
+                  \quad\text{at}\quad t_j=a^{n_j}
+\]
+under the norm-one torus.  Use separate split coordinates
+for different factors, and take the product.  This gives
+exactly $F_1(n)$ by Hilbert~90, and Lemma~\ref{qf:free}
+gives the required arrays.
+\end{proof}
+
+\paragraph{Comparing different arguments.}
+The same finite test works when the input is one equivalence
+relation on $I\times(\Z/P)^r$ and \emph{all} pairs
+$(i,n),(j,n')$ are to be compared with the prescribed result.
+Use the direct sum $\bigoplus_i\Z^D$ and the subgroup $R$
+generated by $e_i\otimes u(n)-e_j\otimes u(n')$ on all
+positive pairs.  Use equality of their images modulo $R$
+for the arithmetic test.  Generate the real equivalence
+on $I\times(\Z/2)^r$ by the positive pairs as before, using
+one class if there are no real places.  Necessity is unchanged.
+For sufficiency, the direct sum modulo $R$ is finitely
+generated and the indicated vectors have only finitely many
+images, by the prescribed equalities at all lifts of each
+residue.  Map to a finite quotient separating these images,
+using Smith form and reduction modulo a sufficiently large
+integer on the free part.  The same constructions now work,
+subtracting a reference value if a constant reference is
+required and checking its constancy in the input.  The
+forward difference computation of $R$ uses the two sets
+of variables independently.
+
+\subsection{Keeping the central kernel fixed}\label{qf:fixedkernel}
+
+There is also a finite test with a fixed nontrivial central
+torus $S$ in the connected case.  For arbitrary parameter
+tori use \eqref{qf:table} unchanged.  For split parameter
+tori choose a finite splitting field $L$ of $S$ and put
+\[
+  w=|\mu(L)|,\qquad
+  c=\exp\Hom_k(\mu_w^{\otimes2},S),\qquad c'=c/\gcd(c,2).
+\]
+Use exponent one for the trivial group.  This calculation
+uses just the action on the finite modules.  In $A_C$ impose
+the additional relations that the mixed coefficients of
+\eqref{qf:universal} are killed by $c$ and the binomial
+coefficients by $c'$.  Use the resulting quotient to define
+$F_2$.  For the comparison of different arguments impose the
+same annihilators on the corresponding coefficients of
+$e_i\otimes u(n)$ before passing to a separating finite
+quotient.  These are the only changes.  If $S$ is trivial
+use only the real test.
+
+\begin{proof}
+The extra relations are necessary by
+Theorem~\ref{qf:splitmain}, since $C(S)$ has exponent
+dividing $c$.  To prove sufficiency we show that every
+finite abelian group $A$ embeds into $H^2(k,S)$ with
+zero real restrictions in such a way that
+\[
+                      A[c]\subseteq C(S),\qquad
+                      A[c']\subseteq 2C(S)
+\]
+on identifying $A$ with its image.
+
+First $C(S)$ has arbitrarily many independent elements of
+order $c$ with zero real restrictions.  Take a pairing of
+order $c$ in the displayed Hom group, possible by the
+structure theorem for finite abelian groups.  At finite
+places split completely in the normal closure of $L/k$ and
+away from $w$, use the local choices of unit and uniformizer
+in the proof of Theorem~\ref{qf:finite}, with $w$ in place
+of $2a$.  The cup there generates the group of order $w$
+after identifying $\mu_w^{\otimes2}$ with $\mu_w$, and the
+pairing sends it to an element of order $c$.  Indeed in
+split coordinates it acts by a vector of powers of total
+order $c$ on this generator.  Require the unit to be a
+local $w$-th power at all the other chosen places and to
+be positive at every real place.  This proves independence
+and the real condition.
+
+For each cyclic summand of $A$ of order $p^a$ with
+$b=v_p(c)>0$ use a separate such element, projected to its
+part of order $p^b$.  If $a\le b$ take its multiple by
+$p^{b-a}$.  If $a>b$ take a $p^{a-b}$-division point
+with zero real restrictions.  This exists by the proof
+of Lemma~\ref{qf:divide} with any positive integer in place
+of two, which shows divisibility of a class vanishing at
+all real places.  To preserve that vanishing for a division
+point, divide by twice the required integer and then double.
+The resulting element has order $p^a$.  The generators
+remain independent since their subgroups of order $p$ are
+independent.  This construction puts the subgroups of the
+two indicated orders in $C(S)$ and $2C(S)$ respectively.
+
+For $p\nmid c$ take a primitive cocharacter of $S_L$.  Via
+the norm it gives a map $\operatorname{Res}_{L/k}\Gm\to S$.
+Over $L$ use Brauer classes with invariants $1/p^a,-1/p^a$
+at two finite places above distinct completely split base
+places, using fresh places for each generator.  The images
+in $H^2(k,S)$ have the required orders and independence by
+localization, since one local coordinate maps by a primitive
+cocharacter.  This proves the embedding assertion.  With
+arbitrary parameter tori this last construction alone works
+at every prime.  Applying Theorem~\ref{qf:splitmain} or
+Theorem~\ref{qf:main} gives sufficiency.
+\end{proof}
+
+\paragraph{Two separations.}
+Take a Brauer class $\beta$ of even order $m$ supported just
+at two finite places.  The function $\binom n2\beta$ and
+its zero predicate both have least positive period $2m$.
+Indeed the zero predicate at $0,1$ forces any period $t$ to
+satisfy $m\mid\binom t2$ and $m\mid\binom{t+1}2$, whence
+$m\mid t$ and $2m\mid t$.  The reverse follows by expansion.
+This predicate contains $0,1$ and omits $2$, so it cannot
+come from a torus stabilizer, where the zero set is empty or
+a coset.  Over $\Q$ this particular central function with
+$S=\Gm$ also cannot come from a split parameter torus since
+$2C(\Gm)=0$ there.
+
+If $k$ has a real place, take $r=3$ and ask for a comparison
+which fails on just one parity class.  The real labels realize
+it with a simply connected group.  No quadratic equality alone
+can do so.  On $\{0,1\}^3$ the third mixed difference of the
+difference of the two quadratic functions would have exactly
+one nonzero term.
+
+\section{Prescribing tables over several fields}\label{qf:many}
+
+Suppose now that finitely many extensions $K_\alpha/k$ are
+specified and we have a periodic table over each of
+them.  The same objects and the same parameter points must
+work over all the fields.  The following tests keep more of
+the input fixed.  The tori in the input can be given by
+integral lattices with the action of a finite Galois group.
+We allow either convention for arguments in \S\ref{qf:tables},
+using that convention in all the tables.
+
+\begin{thm}\label{qf:fields}
+The simultaneous inverse problem over the specified fields
+is decidable in each of the following cases.
+\begin{enumerate}
+\item The connected stabilizer may vary with prescribed torus
+$S$ as kernel of the central resolution.  We may require a
+split parameter torus, or allow arbitrary parameter tori.
+\item The stabilizer is a prescribed torus $T$ up to the two
+scalar factors.  We may prescribe the parameter torus $U$,
+or allow arbitrary split parameter tori, or allow arbitrary
+parameter tori.  With $U$ prescribed we may also prescribe
+the affine lattice points.
+\end{enumerate}
+In both cases the affirmative instances have regular arrays
+on three sites.
+\end{thm}
+
+The proof uses direct sums in which infinitely many coordinates
+occur in finitely many types.  Coordinates of the same type
+carry the same maps under all the requested restrictions.
+Keeping a single occurrence of each realized tuple of
+coefficients of a given type then preserves simultaneous
+equality tests.  We give the details including the part of
+the calculation that retains classes invisible at all
+completions.
+
+\subsection{A pair of isogenies for the split case}\label{qf:isogenies}
+
+Take $w$ as in \S\ref{qf:fixedkernel}.  Let $D\subseteq S[w]$
+be the sum of the images of the $k$-pairings
+$\mu_w^{\otimes2}\to S$.  For $j=1,2$ one has
+\begin{equation}\label{qf:isoker}
+ j C(S)=\ker\big(H^2(k,S)\longrightarrow H^2(k,S/(jD))\big),
+\end{equation}
+where $jD$ is the image under multiplication by $j$.
+Indeed the right hand side is the image of $H^2(k,jD)$.
+On $D$ the Galois action is scalar by the square of the
+cyclotomic character.  Decompose $D$ into cyclic factors,
+necessarily $k$-subgroups, of the form $\mu_d^{\otimes2}$
+with $d\mid w$.  On each image factor of $jD$, degree-two
+cohomology is generated by Kummer symbols by the
+Merkurjev--Suslin norm residue theorem \cite{MS}.  Each symbol there
+is the image under $j$ of a symbol on the original factor,
+by the power projections for Kummer classes, choosing the
+generator downstairs to be $j$ times the original generator.
+This proves \eqref{qf:isoker} by \eqref{qf:cup}.  The two
+quotient tori and the maps are obtained on character lattices
+by taking the characters trivial on the indicated subgroups.
+
+\subsection{Restriction in degree two}\label{qf:columns}
+
+Take $L/k$ finite Galois containing all $K_\alpha$ and
+splitting all the tori in use.  Write $G=\Gal(L/k)$.  For
+each conjugacy class of cyclic subgroups $D\le G$ fix a
+representative and one unramified finite place with that
+decomposition group, choosing a place of $L$ above it.
+Let $\Sigma$ consist of these places of $k$ together with
+the infinite and ramified places.  At every $v\notin\Sigma$
+choose the place upstairs so that its decomposition group
+$D_v$ is the chosen representative.
+
+For $S$ with cocharacter lattice $M$ there is a decomposition
+\begin{equation}\label{qf:H2sum}
+ H^2(k,S)\simeq H^2_\Sigma(k,S)\ \oplus\
+           \bigoplus_{v\notin\Sigma} M_{D_v}\otimes\Q/\Z ,
+\end{equation}
+where the first term consists of the classes locally zero
+off $\Sigma$ and subscripts on lattices mean coinvariants.
+There are corresponding decompositions over $K_\alpha$ using
+the places above $\Sigma$.  The decomposition is compatible
+with maps of the tori and with restrictions, in the latter
+case grouping all places over each $v$ together.  All groups
+at a single position, including the $\Sigma$ position, are
+of the form $\Hom(B,\Q/\Z)$ for computable finitely generated
+abelian groups $B$, and the maps are induced by computable
+maps of these groups.  For an outside position only $D_v$
+matters.
+
+Here is a verification.  For a permutation cocharacter
+lattice $P$, use the Brauer invariants for its orbit fields,
+with their sum relations.  At a finite place this is the
+coordinate $P_{D_v}\otimes\Q/\Z$, one invariant per orbit.
+At a real place it gives order-two coordinates for the
+individual fixed letters.  The relations say that the sums
+on the global orbits are zero.  For each $v\notin\Sigma$
+insert a coordinate at $v$ and its negative at the chosen
+representative for $D_v$ in $\Sigma$.  This gives the direct
+sum in \eqref{qf:H2sum} for $P$, since these differences
+cancel in every global sum.  Over $K_\alpha=L^H$ the places
+over $v$ are indexed by $H\backslash G/D_v$.  Match each
+with the position of the same index over the representative
+place to make the corresponding differences there.
+
+For restriction at finite places of an orbit field the
+local invariant is multiplied by the relative local degree.
+Equivalently for a double coset represented by $g$ the map
+on coinvariants uses $D'=D_v\cap g^{-1}Hg$ and sends $p$ to
+\[
+                 g\sum_{d\in D'\backslash D_v} d p
+                        \quad\text{in }P_{H\cap gD_vg^{-1}} .
+\]
+Indeed on a single orbit letter the multiplicities are the
+ratios of the stabilizer orders, the indicated relative
+degrees.  Thus the two places of a difference use exactly
+the same map.  Real restriction keeps the invariant at a
+real extension and drops it at a complex one.  Maps of
+permutation lattices use the maps on coinvariants at finite
+places and the maps on fixed letters modulo norms at real
+places, by the restriction and norm formulas.
+
+For general $M$ take a presentation by two permutation
+lattices $P'\to P\to M\to0$ using surjections on invariants
+of every subgroup, first onto $M$ and then onto the kernel.
+By \cite[\S2, equation~(2)]{Genus}, the second cohomology is the cokernel of the
+map on the two permutation terms.  This works for all the
+subgroups at once.  Maps between lattices lift to these
+presentations by the invariant surjections on the stabilizers
+of permutation generators.  The decomposition therefore
+passes to the cokernels, giving the stated outside coordinates
+by right exactness.  At outside places the coordinates agree
+with localization by the same local cokernel formula, so
+the remaining term is precisely the supported group.
+This argument retains its entire kernel of localization.
+
+Finally all operations in the finite part are kernels and
+cokernels of maps given by integer matrices on copies of
+$\Q/\Z$ and order-two subgroups, with insertion of $1/2$ for
+a real generator.  Equivalently take duals
+$\Hom(-,\Q/\Z)$ of the opposite operations on finitely
+generated groups, using injectivity of $\Q/\Z$.  In particular
+all subgroups killed by any given positive integer and the
+induced maps on them, including real localization, are finite
+computations by Smith form.
+
+\subsection{Bounding the coefficients}\label{qf:bounded}
+
+We prove part~1 of Theorem~\ref{qf:fields}.  At each real
+place $v$ use the equivalence generated on objects at parity
+$p$ by all positive pairs at that parity in tables for
+fields having a real place above $v$.  For comparisons at
+different arguments use the same rule on the pairs of object
+and parity.  These are the finest possible real label
+relations.  They preserve all positive entries, and passing
+to them from any realization preserves all negative entries
+as well.  A designated constant reference has the same label
+at every parity.  In the different-argument case include
+these identifications in generating the equivalence.  If $S$
+is trivial, only the label tests remain.
+
+For nontrivial $S$ join indices if they occur together in
+any positive entry in any table.  In a component $C$ and
+with equal arguments, subtract the entire function of a
+chosen base index from all functions there.  In the construction
+of $R_C$ in \S\ref{qf:tables} include each positive generator
+over $K_\alpha$ multiplied by $[K_\alpha:k]$.  The coefficient
+map kills these weighted generators by corestriction of the
+equalities.  The quotient of $W_C$ is still finite by the
+same spanning tree proof.  Its exponent therefore kills
+all normalized coefficients.
+
+For comparisons at different arguments subtract only the
+constant at zero of the chosen base index.  In this case
+use the lattice in $\bigoplus_{i\in C}\Z^D$ defined by the
+vanishing sum of just the constant coordinates, and use the
+weighted generators for positive pairs at different arguments.
+They again have full rank there.  Indeed a rational linear
+functional annihilating all these generators gives one
+polynomial per index.  The positive comparisons between
+all lifts of a fixed residue at the same index make each
+polynomial constant on a full residue class, hence constant.
+The edges then make the constants equal.  This proves the
+rank assertion and gives the same effective exponent bound.
+Here and in the preceding case a designated constant reference
+can be chosen as base and required to have zero function.
+
+Take a common multiple $m$ of these exponents.  For the
+comparisons within components use \eqref{qf:H2sum} with all
+coefficients killed by $m$.  Enumerate their coordinates in
+the finite $m$-torsion of the supported part.  At the outside
+positions of each type $D_v$ enumerate the possible subsets
+of tuples of coefficients in the finite $m$-torsion group
+there, using one position per retained tuple.  Omit all-zero
+tuples.  This is exact because repetitions affect no equality
+under any of the restriction maps.  Conversely every finite
+choice of fresh positions of a given type is available by
+Chebotarev.  Check admissibility in the supported part, or
+for split parameters check both kernels \eqref{qf:isoker}
+at every position.  Evaluate all comparisons within components
+by the restriction maps and real labels.  It suffices to use
+a common multiple of the periods of the input tables and $2m$.
+
+To separate distinct components add a fresh constant in
+a separate outside position with $D_v=1$ for each component
+other than a designated first one.  Take a nonzero element
+of $M\otimes\Q/\Z$ there.  It remains nonzero under every
+specified restriction, since the place is completely split
+in $L$.  This restores every required inequality between
+components without affecting any internal comparison.  The
+constructions of Theorems~\ref{qf:main} and~\ref{qf:splitmain}
+now realize the answer on one parameter torus.
+
+\subsection{The computation for a fixed stabilizer torus}\label{qf:units}
+
+For part~2 let $M=X_*(T)$ and, when the parameter torus
+is prescribed, $N=X_*(U)$.  Again use $G=\Gal(L/k)$ with
+$L$ containing all the fields and splitting the tori.  In
+the prescribed case all the functions to be tested have the
+form
+\begin{equation}\label{qf:toruseval}
+ a_i+\sum_j n_j\, z_i(x_j),\qquad
+ a_i\in H^1(G,M\otimes L^\times),\qquad
+ z_i\in H^1(G,\Hom_{\Z}(N,M)),\qquad
+ x_j\in(N\otimes L^\times)^G .
+\end{equation}
+Here $z_i(x_j)$ is cohomological evaluation, applying the
+homomorphism part of a cocycle to the invariant point.
+The same $x_j$ must be used for all $i$.  The constant term
+absorbs evaluation at $x_0$, even if that point is fixed.
+Indeed the direct sum of modules of Laurent units in
+Theorem~\ref{qf:toricmain} computes all of $H^1(U,T)$ by
+geometric triviality.  Inflation gives the two groups in
+\eqref{qf:toruseval}, using Hilbert~90 for the first and
+absence of continuous homomorphisms from a profinite group
+to a lattice for the second.  Conversely every such pair
+of classes supplies a torsor on $U$.  Its evaluation over
+$K_\alpha$ uses ordinary restriction to $\Gal(L/K_\alpha)$.
+A designated reference uses zero classes.
+
+The groups for the $z_i$ are finite.  Here is a decomposition
+to handle the other data without any bound on the heights
+of points.  Take a finite set $\Sigma$ of places of $k$
+containing infinity and the ramification of $L$.  Enlarge
+it to kill the class groups of the rings of $\Sigma$-integers
+in \emph{every} intermediate field.  This is effective by
+class group calculation and the finiteness of the subgroup
+list.  If points $x_j$ are prescribed include also the
+places below the supports of their coordinates over $L$.
+As integral $G$-modules there is a splitting
+\begin{equation}\label{qf:unitdecomp}
+ L^\times\simeq \mathcal O_{L,\Sigma}^\times
+                      \oplus\bigoplus_{v\notin\Sigma}\Z[G/D_v].
+\end{equation}
+To prove it choose a place $w$ above $v$ with decomposition
+group $D_v$.  In the field $L^{D_v}$ take a generator of the
+prime below $w$ in its ring of $\Sigma$-integers.  There
+is just one place of $L$ over that prime, since $D_v$ fixes
+$w$, and its ramification index is one.  Thus the generator
+is fixed by $D_v$ and its outside valuation vector in $L$ is
+the unit vector at $w$.  Its translates split the valuation
+map equivariantly.  The kernel is exactly the unit term of
+\eqref{qf:unitdecomp}.
+
+After tensoring with $M$ or $N$ this is a common decomposition
+for taking cohomology, evaluating at invariant points, and
+restricting to each subgroup.  Finite group cochains commute
+with the direct sums.  Each position uses a finitely generated
+abelian group $V$, either the explicit $\Sigma$-unit module
+or one of the finitely many permutation module types.  Use
+the finite groups
+\[
+       H^1(G,M\otimes V),\qquad
+       H^1(\Gal(L/K_\alpha),M\otimes V)
+\]
+and the finitely generated group $(N\otimes V)^G$.  These
+groups, the restriction maps and the evaluation pairings
+are computed from finite group cochains by integer linear
+algebra.  In the last group we need only the quotient by
+$|G|$ times the group, since the first cohomology targets
+are killed by $|G|$.  For fixed points their coordinates
+are in the unit term and are given.  Thus for each fixed
+tuple of $z_i$ the simultaneous choices in
+\eqref{qf:toruseval} reduce to finitely many possibilities
+at each position.  Enumerate a single choice at the unit
+position and subsets of the possibilities for the outside
+types, omitting duplicates as in \S\ref{qf:bounded}.  All
+positions of each cyclic type are available in arbitrary
+finite numbers.  Independent choices at them assemble to
+actual points and cocycles by \eqref{qf:unitdecomp}.  Use
+a common period of the input tables and $|G|$ in checking
+the comparisons.  This filters the possibilities exactly.
+
+When any split parameter torus is allowed take $N=\Z^s$
+with trivial action.  A coordinate of this torus contributes
+one tuple in the finite group $\prod_i H^1(G,M)$ and one
+scalar of $k^\times$ for each lattice direction.  Equal
+tuples can be merged by multiplying their scalars in each
+direction, since evaluation is additive in point notation.
+Thus the number of coordinates needed is bounded by the
+size of this finite group.  Finally if any parameter torus
+is allowed, all the slopes in $H^1(k,T)$ may be chosen
+independently by Theorem~\ref{qf:toricmain}.  Use the same
+decomposition \eqref{qf:unitdecomp} for their unrestricted
+choices as for the constants.  Lemma~\ref{qf:free} realizes
+the torsors in arrays, completing the proof of
+Theorem~\ref{qf:fields}.

@@ -1,0 +1,423 @@
+\section{Deciding the additional period condition}\label{ptf:period}
+
+We eliminate the existential Galois extension in
+\eqref{df:period}.  This is a decision procedure for the
+inverse problem in Theorem~\ref{df:periodic} when the pair
+predicates are given in the form \eqref{df:choices}.
+The test uses the supplied finite list of fields, their
+subfields in one normal closure, finitely many completions,
+and three kinds of subgroups of a single finite group.
+
+\subsection{The finite test}\label{ptf:list}
+
+Fix one predicate $P$ of \eqref{df:choices}, a nonempty
+finite set $\Pi$ of primes and bounds $b_p\ge0$ at these
+primes.  Say that a finite group has order prime to $\Pi$
+if its order is divisible by none of these primes.  The
+question for this predicate is whether some finite Galois
+$L/k$ has the property
+\begin{equation}\label{ptf:query}
+ P(L^U)\ \text{holds for every }U\le\Gal(L/k)
+                  \text{ with }v_p(|U|)\le b_p\ (p\in\Pi).
+\end{equation}
+For \eqref{df:period} take each pair with the same index $i$
+and distinct vectors $n,n'$ modulo $q$.  Use the primes
+$p\mid q$ for which the vectors differ modulo $p^{v_p(q)}$,
+and at each of these primes take
+\[
+                        b_p=\min_j v_p(n_j-n'_j)
+\]
+using any integer lifts and $v_p(0)=\infty$.  These bounds
+give exactly the divisibility condition on that pair.  The
+individual successful choices of $L$ can be composed since
+enlarging a successful field preserves \eqref{ptf:query}.
+
+In fact, for tables already known to be equivalence relations,
+it suffices to test pairs with $|\Pi|=1$. Change one primary
+component of the vector at a time by the Chinese remainder
+theorem. Each step still satisfies the premise of
+\eqref{df:period} and transitivity gives the requested pair.
+We prove the test below for arbitrary simultaneous bounds,
+even without the other entries of a table.
+
+Choose a finite Galois extension $M/k$ containing $\sqrt{-1}$
+and every component field $F_s$ in $P$.  Put $G=\Gal(M/k)$.
+For every subgroup $H\le G$ put $F=M^H$ and make the list
+of \emph{all} embeddings $j=(s,\iota:F_s\hookrightarrow F)$.
+For each such alternative use over $F$ its central class
+$\beta_j\in H^2(F,S_j)$ and the set $V_j$ of real places
+where it has no point.  In a presentation by scalar tests
+include in $V_j$ also the real places where the central class
+is nonzero.  We write $\beta_{j,\ell}$ for the $\ell$-primary
+part of the class.
+
+\begin{thm}\label{ptf:main}
+There is no $L$ satisfying \eqref{ptf:query} if and only if
+some $H$ passes at least one of the following tests.
+\begin{enumerate}
+\item \textbf{One prime.}  The order of $H$ is prime to
+$\Pi$.  For some prime $\ell\notin\Pi$, every alternative
+$j$ satisfies
+\[
+            \beta_{j,\ell}\ne0
+                  \quad\text{or}\quad
+             (\ell=2\ \text{ and }\ V_j\ne\varnothing).
+\]
+The empty list passes.
+\item \textbf{One finite place.}  The order of $H$ is prime
+to $\Pi$.  At some finite place $v$ of $F$ the decomposition
+group in $M/F$ is all of $H$, and for each $j$ the local
+class $(\beta_j)_v$ has a nonzero primary part for at least
+one prime outside $\Pi$.  The primes may differ with $j$.
+\item \textbf{One real place.}  We have $2\in\Pi$, $b_2\ge1$.
+There is a real place $v$ of $F$ belonging to every $V_j$.
+For the image $c_0\in H$ of a conjugation at $v$ there is
+a cyclic subgroup $C$ of odd order prime to $\Pi$ such that
+\[
+                H=C\rtimes\langle c_0\rangle,\qquad
+                c_0 x c_0^{-1}=x^{-1}\quad(x\in C).
+\]
+Here $C$ may be trivial.
+\end{enumerate}
+\end{thm}
+
+These tests are finite. After handling the empty list, only
+two and prime factors of orders of the central classes need
+be considered. Check all real places and, at finite places,
+only those supporting one of the permutation lifts in
+\S\ref{qf:coeff}.  All data are effective
+by \cite[\S4]{Orbits} and \cite[\S2]{Genus}.  If no test
+passes, one can find a successful $L$ by enumeration.  The
+hypothesis that the supplied relations are equivalence relations
+over every finite extension is decidable separately by testing
+the finitely many Boolean violations using \cite[\S4]{Compare}.
+
+\subsection{Subgroups and local degrees}\label{ptf:height}
+
+Write $\Gamma=\Gal(\kk/k)$.  Extend $P$ to intermediate
+algebraic fields $K$ by the same definition.  A success
+already occurs on a finite subfield over $k$ by finite
+presentation.  Failure of \eqref{ptf:query} for every $L$
+is equivalent to existence of a closed subgroup $B\le\Gamma$
+such that
+\begin{equation}\label{ptf:pro}
+ P(\kk^B)\ \text{fails},\qquad
+  \text{the Sylow $p$-subgroups of $B$ have order at most }
+                           p^{b_p}\quad(p\in\Pi).
+\end{equation}
+Indeed take an increasing exhaustive sequence of finite
+Galois extensions.  The failing subgroups with the indicated
+bounds project to failing subgroups at the preceding levels.
+An infinite path in this finitely branching tree gives $B$,
+since its images are exactly the subgroups on the path.
+The converse follows by taking images.  Here we use the
+usual Sylow properties for profinite groups, obtained by
+inverse limits of the finite Sylow theorems.  By the
+Artin--Schreier theorem the only nontrivial finite subgroups
+of $\Gamma$ have order two and are generated by a real
+conjugation.  Thus the only possible nontrivial bounded
+Sylow subgroup is a real involution with $2\in\Pi$, $b_2\ge1$.
+
+For an algebraic extension $K/k$ in $\kk$, a finite place
+$\bar v$ of $\kk$ and a prime $\ell$, put
+\[
+  h_\ell(K,\bar v)=
+       \sup_{k\subseteq E\subseteq K,\ [E:k]<\infty}
+                  v_\ell([E_{\bar v}:k_{\bar v}]).
+\]
+The subscript uses the restriction of the indicated place.
+If this supremum is finite, take a finite $E$ where it is
+attained.  Then the image of $B\cap D_{\bar v}$ for
+$B=\Gal(\kk/K)$ in every unramified cyclic local quotient
+of degree $\ell^a$ over $E_{\bar v}$ is the full quotient.
+In fact each further finite completion in $K$ has relative
+degree prime to $\ell$, and the assertion passes to the
+intersection of their absolute local Galois groups by
+compactness.  Here $D_{\bar v}$ is the decomposition group
+in $\Gamma$, identified with the absolute local Galois
+group.  In particular such an $\ell$ cannot be in $\Pi$
+under \eqref{ptf:pro}.  Finiteness persists on adjoining
+any fixed finite extension to $K$, since the additional
+local degrees are bounded by that finite degree.
+
+\begin{lem}\label{ptf:survive}
+Let $F$ be a finite subfield of $K$ over $k$, and let
+$\beta\in H^2(F,S)$ have $\ell$-power order.  If its
+restriction to $K$ is nonzero, then either
+$h_\ell(K,\bar v)<\infty$ at some finite place, or $\ell=2$
+and a real place of $F$ with nonzero local class extends
+to a real place of $K$.
+\end{lem}
+\begin{proof}
+Take a permutation lift over $F$ and keep only its
+$\ell$-primary part.  This is a finite list of Brauer classes
+over finite extensions of $F$, with a finite set of places
+below their supports.  Suppose all the indicated suprema
+are infinite.  At each finite place of $F$ in this set the
+space of prolongations to $\kk$ is compact.  A lower bound
+on the valuation of the local degree at a finite stage
+holds on an open set of prolongations and persists after
+enlarging the stage.  A finite subcover followed by a
+compositum thus gives any required lower bound simultaneously
+on all these prolongations.  This kills every finite
+invariant of the lift after base change.  Indeed for a
+local orbit field $D/F_v$ and a completion $W/F_v$ at
+the new stage, the degree over $D$ of each factor of
+$D\otimes_{F_v}W$ has $\ell$-valuation at least
+$v_\ell([W:F_v])-v_\ell([D:F_v])$.
+
+At a real place where $\beta$ itself is zero the permutation
+lift could still be nonzero.  For clarity, choose the lift
+to vanish at those real places.  The kernel torus $T$ of
+the permutation cover maps $H^2(F_v,T)$ onto the kernel
+on local second cohomology there by exactness.  Moreover
+$H^2(F,T)$ surjects onto all its real local groups together.
+To see this, use a permutation cover for $T$ as in
+\S\ref{qf:coeff}, surjective on second cohomology also
+locally, and assign arbitrary real invariants in its Brauer
+groups, balancing at finite places.  Subtract such a correction
+before the finite-place argument, retaining the primary part.
+If no real place with nonzero $\beta$ extends to $K$, all
+these remaining real places disappear at a finite stage
+by compactness of the sets of real embeddings.  The full
+lift is then zero by Brauer reciprocity, a contradiction.
+\end{proof}
+
+\subsection{Incompatible local permutation actions}\label{ptf:actions}
+
+\begin{lem}\label{ptf:incompat}
+Suppose the orders of Sylow $p$-subgroups of $B=\Gal(\kk/K)$
+are bounded for at least one prime $p$.
+\begin{enumerate}
+\item If $h_\ell(K,\bar v)$ and $h_r(K,\bar w)$ are finite
+for distinct primes $\ell,r$, then $\bar v=\bar w$ and
+$B\le D_{\bar v}$.
+\item If $B$ contains a real conjugation, no
+$h_\ell(K,\bar v)$ for odd $\ell$ is finite.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $P$ be a power of $p$ strictly larger than the bound.
+Suppose first that the two finite places are distinct.  Adjoin
+to $K$ a finite extension on which the places are distinct,
+replacing $B$ by a subgroup.  Both bounds on local degrees
+remain finite.  Take a finite number field $E$ in the enlarged
+$K$ distinguishing the places and attaining both bounds.
+Choose positive $a,b$ with
+\[
+                      (P-1)\ell^a<r^b<P\ell^a .
+\]
+They exist by irrationality of $\log r/\log\ell$ and density
+of irrational rotations.  Put $N=P\ell^a$.  By approximation
+take a separable polynomial of degree $N$ over $E$ giving
+the following two local \'etale algebras.
+At $\bar v$ take $P$ copies of the unramified extension of
+degree $\ell^a$.  At $\bar w$ take one unramified extension
+of degree $r^b$ and split the remaining letters.  Multiple
+copies can use distinct primitive elements.  These local
+types persist on open sets of coefficients by Krasner's
+lemma.
+
+On the roots the image of the new $B$ contains both a product
+of $P$ cycles of length $\ell^a$ and a single cycle of length
+$r^b$, by the unramified quotient observation.  Each orbit
+has size divisible by $\ell^a$.  The orbit containing the
+long cycle must therefore have size $N$.  This forces the
+group order to be divisible by $P$, which is impossible.
+When the places coincide, any element of the original $B$
+moving this place would give the same contradiction by
+transporting the bound for $r$ alone.  This proves part~1.
+
+For part~2 take $E\subseteq K$ attaining the finite bound for
+an odd $\ell$.  Use the real place given by the conjugation
+and the indicated finite place.  Take $N=\ell^a+1$ for
+$a$ even and arbitrarily large.  Prescribe no real roots
+and at the finite place one unramified factor of degree
+$\ell^a$ with one further linear factor.  The image of $B$
+then contains a fixed-point-free involution and an
+$(N-1)$-cycle.  It is transitive, since the involution moves
+the one point outside the cycle.  It is even doubly transitive
+by the cycle in a point stabilizer.
+
+By G.~A.~Jones,
+\href{https://arxiv.org/abs/1209.5169}{\emph{Primitive
+permutation groups containing a cycle}}, Theorem~1.2(2),
+this image contains the alternating group.  Indeed for
+$N>24$ the exceptions require $N$ a prime power or $N-1$
+a prime.  Here $N\equiv2\bmod4$ and $N-1$ is composite.
+For large $a$ the alternating group order is divisible by
+$P$, again impossible.
+\end{proof}
+
+\subsection{Necessity of the three tests}\label{ptf:necessary}
+
+Suppose \eqref{ptf:pro} holds.  Write $K=\kk^B$, take $H$
+to be the image of $B$ in $G$ and $F=M^H=K\cap M$.  All
+embeddings in the predicate over $K$ are on the given list
+over $F$.  Each alternative fails over $K$.  Hence some
+primary part of $\beta_j$ remains nonzero there or some
+place in $V_j$ has a real prolongation to $K$.  Indeed a
+zero restriction in cohomology already vanishes at a finite
+stage by continuity, and a real place without a prolongation
+is lost at a finite stage.  The connected criterion then
+applies over one finite subfield.  A real prolongation is
+equivalent to a conjugation in $B$ over the indicated place.
+
+First suppose $B$ has trivial Sylow subgroups at every prime
+in $\Pi$, so its finite images have order prime to $\Pi$.
+If there is a conjugation in $B$, Lemmas~\ref{ptf:survive}
+and~\ref{ptf:incompat} show that all the failures are witnessed
+by two-primary parts or by real places.  This is test~1 with
+$\ell=2$.  If there is no conjugation, every surviving primary
+part gives a finite local bound by Lemma~\ref{ptf:survive}.
+When a single prime suffices we again have test~1, including
+the case of an empty list.
+
+Otherwise there are two distinct such primes, so
+$B\le D_{\bar v}$ by Lemma~\ref{ptf:incompat}.  At the
+underlying place $v$ of $F$ the decomposition group in $M/F$
+is $H$, since it contains the image of $B$.  For every $j$
+some primary part outside $\Pi$ survives over $K$.  It is
+nonzero already at $F_v$.  To justify this last implication,
+a class locally zero at $F_v$ dies over the fixed field of
+the absolute decomposition group over $F$ at $\bar v$, which
+lies in $K$.  Indeed use the connected torsor of
+Lemma~\ref{qf:cocycle} on a point, with local solubility exactly
+when the class vanishes.  A smooth variety with an $F_v$-point
+has such a point with coordinates algebraic over $F$: use
+an \'etale chart and approximate its parameters in $F$, as
+in \cite[\S4]{Orbits}.  These coordinates are fixed by that
+decomposition group.  This proves test~2.
+
+It remains to treat $2\in\Pi$ with Sylow subgroup of order
+two generated by a conjugation $c$.  All conjugations in $B$
+are conjugate under $B$, hence specify the same real place
+$v$ of $F$.  By Lemma~\ref{ptf:incompat} no odd prime can
+give a finite local bound, and the Sylow bound excludes
+two as well.  By Lemma~\ref{ptf:survive} every failure is
+therefore real at $v$.  In particular $v$ belongs to every
+$V_j$.
+
+We check the group condition in test~3.  The action on
+$\sqrt{-1}$ gives
+\[
+                         B=N\rtimes\langle c\rangle
+\]
+with $N$ pro-odd, by the Sylow condition.  Conjugation by
+$c$ has no nonidentity fixed point on $N$.  Indeed the
+centralizer of $c$ in $\Gamma$ is $\langle c\rangle$ by
+the real closure argument of Lemma~\ref{qf:sign}.  This
+fixed-point assertion descends to every finite quotient of
+$N$ by a $c$-stable open normal subgroup.  A stable coset
+there has a fixed lift, since at every finer finite level
+it has odd cardinality and the lifts form a compact inverse
+system.  In each such quotient the map $x\mapsto
+x^{-1}cxc^{-1}$ is injective, hence surjective.  Its image
+is inverted by $c$, proving that $c$ acts by inversion and
+that $N$ is abelian.
+
+In fact $N$ is procyclic.  Otherwise some odd Sylow subgroup
+$A$ has a quotient $(\Z/\ell)^2$ for an odd prime $\ell$.
+The action of this pro-$\ell$ group on $\mu_\ell$ is
+trivial, and $H^2(A,\mu_\ell)\ne0$.  In coordinates on
+the quotient pull back the cocycle
+$(x,y)\mapsto x_1 y_2$ in additive notation.  It is not
+symmetric, whereas every coboundary on an abelian group
+with trivial action is symmetric.  By Kummer theory there
+is a nonzero $\ell$-torsion Brauer class on $\kk^A$.  It
+comes from a finite subfield by continuity, so
+Lemma~\ref{ptf:survive} gives a finite $\ell$-bound for
+$\kk^A$ at some finite place.  This bounds the same local
+degrees in $K\subseteq\kk^A$, contradicting
+Lemma~\ref{ptf:incompat}.  Thus all finite quotients of $N$
+are cyclic.  Passing to $H$, the conjugation is still
+nontrivial by the choice of $M$.  This proves test~3.
+
+\subsection{Realizing the failures}\label{ptf:sufficient}
+
+We finish Theorem~\ref{ptf:main} by constructing a closed
+$B$ for each passing test.  In each case its image in $G$
+is precisely $H$.  Thus for $K=\kk^B$ there are no extra
+embeddings beyond those listed over $F$.
+
+\paragraph{Test 1.}
+In $\Gamma_M=\Gal(\kk/M)$ take a Sylow pro-$\ell$ subgroup
+$A$.  Its normalizer in $\Gamma_F$ surjects onto $H$ by
+conjugacy of Sylow subgroups in $\Gamma_M$.  Take a minimal
+closed subgroup $B_0$ of the normalizer still mapping onto
+$H$, possible by compactness on descending chains.
+Every finite image of $B_0$ has order prime to $\Pi$.
+Indeed we can refine the image to a finite quotient mapping
+onto $H$, with no proper subgroup mapping onto $H$ by
+minimality.  For any $p\in\Pi$ a Sylow $p$-subgroup lies
+in the kernel.  Its normalizer still maps onto $H$, by
+Sylow conjugacy in the kernel, so the Sylow subgroup is
+normal.  A nontrivial such subgroup would admit a complement
+by Schur--Zassenhaus, again contradicting minimality.
+
+Set $B=A B_0$.  This is a closed subgroup with finite images
+of order prime to $\Pi$.  For each finite $F\subseteq E
+\subseteq K$ we have
+\[
+                          [E:F]=[EM:M]
+\]
+since $E\cap M=F$ and $M/F$ is Galois.  This degree is
+prime to $\ell$ since $A$ fixes $EM$.  Thus all the nonzero
+$\ell$-primary obstructions persist by corestriction.
+For $\ell=2$ each real place of $F$ has a real prolongation
+to every such odd-degree $E$.  Consequently $P(K)$ fails.
+
+\paragraph{Test 2.}
+Choose an absolute place over $v$ and work in the absolute
+local decomposition group over $F$.  Take a Hall subgroup
+$B$ for the primes outside $\Pi$.  This exists since each
+finite quotient is solvable, by the inertia and wild inertia
+sequences.  More explicitly take Hall subgroups in finite
+quotients by Hall's theorem and pass to an inverse limit,
+using that their images are Hall subgroups and using compactness.
+The image in $H$ is all of $H$.  For every finite $E/F$
+in $K$ the relative local degree at the chosen place has
+all prime factors in $\Pi$, since it is the index of an
+open subgroup of the decomposition group containing $B$.
+Thus each indicated local obstruction persists by
+corestriction.  No alternative succeeds.
+
+\paragraph{Test 3.}
+Choose an absolute conjugation $c\in\Gamma_F$ above $v$
+with image $c_0$, and take $x\in\Gamma_F$ mapping to a
+generator of $C$.  The element $g=xcx^{-1}c$ maps to the
+square of that generator, again a generator, and is inverted
+by $c$.  In the procyclic closed group generated by $g$
+keep only the factors at primes outside $\Pi$, giving
+a subgroup $A$.  It is still inverted by $c$ and maps onto
+$C$.  Thus $B=A\rtimes\langle c\rangle$ has the required
+image and Sylow bounds.  Its fixed field stays inside the
+real closure specified by $c$, so every alternative fails
+at the indicated real place.  This completes the proof.
+
+\subsection{Why separate tests are needed}\label{ptf:examples}
+
+Over $\Q$ use $\Pi=\{5\}$ and two alternatives already over
+$\Q$, splitting a Brauer class of order two or splitting one
+of order three.  Give each class opposite invariants of the
+indicated order at two finite primes and zero elsewhere.
+Test~1 cannot pass since the two primary parts are different
+and there are no real obstructions.  Test~2 passes if the
+supports meet at a prime split in $\Q(i)$, using $M=\Q(i)$
+and $H=1$.  For disjoint supports it cannot pass at any
+subgroup, so in that case a successful $L$ exists.
+
+For a different example take $\Pi=\{2\}$ over $\Q$ and ask
+whether $E$ contains $\sqrt{-1}$ or a root of
+\[
+                              x^3-3x-4 .
+\]
+The cubic is irreducible by the rational root test and has
+discriminant $-18^2$.  Its splitting field $M$ has group
+$\mathfrak S_3$ and contains $\Q(i)$.  Every proper subgroup
+fixes a root or fixes $\sqrt{-1}$.  For $b_2=0$ the extension
+$M$ works.  For $b_2\ge1$ test~3 applies with $H=\mathfrak S_3$
+and empty list of embeddings.  Neither test~1 nor test~2
+applies, and the subgroup of a conjugation alone would already
+fix a root.  The whole odd cyclic subgroup inverted by that
+conjugation is relevant.

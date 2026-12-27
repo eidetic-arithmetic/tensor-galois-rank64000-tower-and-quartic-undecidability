@@ -1,0 +1,21 @@
+time 1 selected odd factors [3] character -1
+time 2 selected odd factors [3] character 1
+time 3 selected odd factors [17] character -1
+time 4 selected odd factors [3] character -1
+time 5 selected odd factors [3] character -1
+time 6 selected odd factors [17] character 1
+time 7 selected odd factors [3] character -1
+time 8 selected odd factors [3] character 1
+time 9 selected odd factors [3, 17, 6823] character -1
+time 10 selected odd factors [3] character 1
+time 11 selected odd factors [3] character -1
+time 12 selected odd factors [17] character -1
+time 13 selected odd factors [3, 337, 3121273] character -1
+time 14 selected odd factors [3] character 1
+time 15 selected odd factors [17] character -1
+time 16 selected odd factors [3] character -1
+time 17 selected odd factors [3] character -1
+Rotation identities through 500. Checked 221 odd inert primes below 3000.
+One shift, 16 dilates: parity for 160 times. All 65536 valuation comparisons.
+Side 7: four full comparisons, three homogeneous readings, Lie dimension 5.
+Side 11: four full comparisons, three homogeneous readings, Lie dimension 9.

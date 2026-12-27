@@ -1,0 +1,15 @@
+C2, q=4 (dihedral): |Gamma|=8, 10 ambient subgroups, scale=4, sizes={'A': 24, 'B': 24}
+  (|H|, restriction classes) [(1, 1), (2, 2)]
+  (fixed points, two-cycles) at A0, A1, B0, B1: [(4, 10), (8, 8), (8, 8), (4, 10)]
+an unsymmetrized common orbit distinguishes graph slopes on its own
+the signed C2 gate gives equal degrees after repadding and retains distinct top marks
+all 256 two-label binary code tables agree with actual D8 restrictions
+C2, q=2, r=2: |Gamma|=8, 16 ambient subgroups, scale=8, sizes={'A': 72, 'B': 72}
+  (|H|, restriction classes) [(1, 1), (2, 3)]
+C3, q=3: |Gamma|=27, 19 ambient subgroups, scale=3, sizes={'A': 54, 'B': 54}
+  (|H|, restriction classes) [(1, 1), (3, 3)]
+C4, q=4: |Gamma|=256, 7 graph classes, scale=4, sizes={'A': 768, 'B': 768}
+  (|H|, restriction classes) [(1, 1), (2, 1), (4, 4)]
+per-label consistency falsely separates equal codes by order-two marks (416, 384)
+S3, q=2: |Gamma|=192, 6 graph classes, scale=16, sizes={'A': 4992, 'B': 4992, 'C': 4992}
+  (|H|, restriction classes) [(1, 1), (2, 3), (2, 3), (2, 3), (3, 1), (6, 3)]

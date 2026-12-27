@@ -1,0 +1,364 @@
+\section{Transport by injections of the colors}\label{iw:section}
+
+There is no need to exclude loops of partial identifications
+in Theorem~\ref{rw:test}.  We first give the general lifting
+result used to remove that restriction.
+
+Take a finite diagram of finite nonempty alphabets, with
+arbitrary letter maps $f:X_i\to X_j$.  Give it finite readings
+$q_i:X_i\to Y_i$ and for each arrow an \emph{injection}
+$\alpha_f:Y_i\to Y_j$ with
+\[
+                         q_j f=\alpha_f q_i .
+\]
+The $q_i$ need not be surjective.  Put
+$N_i=\ker(E(X_i)\to E(Y_i))$.  Transport along a loop
+can permute colors, including those in the image of a
+reading.
+
+\begin{thm}\label{iw:main}
+Let $\widehat w_i$ be compatible profinite odd words.
+For every $d\ge1$ there are ordinary odd words $w_i$ with
+\[
+                   f(w_i)w_j^{-1}\in\gamma_d N_j
+                                \qquad(f:i\to j).
+\]
+The $w_i$ can be required to match the given words in
+arbitrary prescribed finite group readings.
+\end{thm}
+
+Here we allow nonnilpotent finite groups.  As usual one
+reads odd words by dividing on the right by fixed origins.
+The same statement holds for the full free groups with
+their corresponding kernels.  We will prove this version
+first for words of trivial projection, which is the case
+needed for the theorem.
+
+\subsection{Paths for the finite states}\label{iw:paths}
+
+Embed all $Y_i$ into a fixed finite set $U$.  Every injection
+on a diagram arrow is the restriction of a permutation of
+$U$.  For this subsection work with the full free groups
+and a fixed finite group $B$.  Write
+\[
+ G=F(U)\bigg/\bigcap_{\rho:F(U)\to B}\ker\rho .
+\]
+All the quotients on $U$ used below are stable under all
+substitutions of letters by letters or by the identity.
+In particular for $T\subseteq U$ we can use the retraction
+$\rho_T$ deleting the letters outside $T$.  Denote the
+permutation group of $U$ by $\Sigma$.
+
+\begin{lem}\label{iw:states}
+There is a finite quotient $Q$ of $F(U)$ mapping to $G$
+with the following data.  Each state $s\in Q$ has a subset
+$T(s)\subseteq U$ and a path from $1$ to its image in
+$G$ in the directed Cayley graph on $G$, allowing both
+directions of traversal.  These data commute with $\Sigma$.
+They have the following properties.
+\begin{enumerate}
+\item If a word representing $s$ uses only the letters
+of $Y\subseteq U$, then $T(s)\subseteq Y$.
+\item Every step of the chosen path has label in $T(s)$.
+Its edge is traversed an odd number of times, counting
+both directions, by the path of \emph{any} word representing
+$s$ after applying $\rho_{T(s)}$.
+\item The chosen path is empty when the image in $G$ is $1$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+First take a finite quotient refining $G$ with the following
+property for every subgroup $\Delta\le\Sigma$.  Each state
+fixed by $\Delta$ maps in $G$ into the subgroup generated
+by $U^\Delta$.  This is possible by Lemma~\ref{cw:fixed}
+and its proof for full free groups.  Indeed the profinite
+words mapping outside that subgroup form a compact set
+with no $\Delta$-fixed point.  Each of them is separated
+from some translate by a finite quotient.  Use a finite
+subcover and take the common refinement over all $\Delta$.
+
+Refine further to record for every $T\subseteq U$ the parity
+of traversals of every directed edge in the Cayley graph on
+$G$ along the word after applying $\rho_T$.  This is finite
+group data by the path chain construction in
+Lemma~\ref{cw:fixed}.  Take the intersection of the kernels
+pulled back under all substitutions of the indicated type
+to obtain $Q$.  In particular $Q$ records every edge parity
+for each $T$, and a state fixed by $\Delta$ still has the
+required image in $G$.
+
+For $s\in Q$ let $S$ be the smallest subset with
+$\rho_S(s)=s$.  It exists because the retractions commute
+and compose by intersection.  The stabilizer $\Delta$ of
+$s$ in $\Sigma$ preserves $S$.  Put $T(s)=S\cap U^\Delta$.
+If $g$ is the image of $s$ in $G$ then
+$\rho_S(g)=\rho_{U^\Delta}(g)=g$, so $\rho_{T(s)}(g)=g$.
+The recorded edge parities for $T(s)$ therefore have boundary
+$g-1$ modulo two.  Use a path from $1$ to $g$ in the
+support of this chain, empty for $g=1$.  Its vertices are
+words on $T(s)$, so it is fixed step by step by $\Delta$.
+Choosing one path per orbit of states and transporting it
+proves the lemma.
+\end{proof}
+
+\subsection{A fold to the full kernel}\label{iw:fold}
+
+At a vertex suppress the index and put
+\[
+    L=\ker(F(X)\stackrel q\longrightarrow F(U)),\qquad
+    L_0=\ker(F(X)\stackrel q\longrightarrow F(U)\to Q).
+\]
+We construct a map of sets
+\[
+                             S:L_0\longrightarrow L .
+\]
+These maps commute with the diagram arrows and preserve
+the readings under all homomorphisms $F(X)\to B$.
+The key property is that $S$ modulo $\gamma_d L$
+factors through a finite-class nilpotent quotient of $L_0$.
+
+Along the input word follow the state $s\in Q$.  For every
+$T\subseteq U$ also follow the path on $G$ using $\rho_T q$.
+For each directed edge of each of these graphs retain the
+letters of $X$ traversing that edge, in either direction.
+Use alternating signs, starting with a positive sign,
+independently of the direction of traversal.  Thus
+backtracking cancels.  Call the resulting word the register
+of that edge.  At any prefix the chosen path for $s$ from
+Lemma~\ref{iw:states} now gives a word $W$ on $X$.  For
+each step use the odd register of its edge in the graph
+for $T(s)$, taking the inverse for a reversed step.  Its
+$q$ image is the word of the chosen path.  At state $1$
+we have $W=1$.
+
+At a positive traversal of $x$ use $W,W'$ from the two
+ends and put
+\[
+               D=W x(W')^{-1},\qquad r=q(D).
+\]
+The word $r$ has image one in $G$ since the two paths
+end at the images of the corresponding states.  Lift $r$
+back to $F(X)$ as follows.  Use its displayed path expression,
+with the two chosen paths and the middle step, before
+cancellation.  For each color occurring therein choose its
+first occurrence.  Use the odd register of this step, or $x$
+for the middle step, as substitution for that color, with
+the register itself regardless of the sign of the step.
+This gives a lift $R$ with $q(R)=r$.  Every homomorphism
+to $B$ kills $R$, since after substitution the reading of
+$r$ is given by a homomorphism $F(U)\to B$.
+
+Use output $D R^{-1}$ for this traversal.  It belongs to
+$L$.  For a negative traversal invert the output obtained
+by the positive rule for the reverse step.  Multiply all
+the outputs to give $S$.  The updates of the states and
+registers are reversible, so the definition respects
+cancellation.  For a word in $L_0$ the $D$ factors
+telescope to the input word.  Thus all the specified
+readings are preserved.  The construction commutes with
+the diagram maps by equivariance of the paths, extending
+each $\alpha_f$ to a permutation of $U$.  The first
+property in Lemma~\ref{iw:states} ensures no unavailable
+color outside the transported alphabet is needed.
+
+\begin{lem}\label{iw:depth}
+Put
+\[
+                    D_d=d+\sum_{j=1}^{d-1}(j+1).
+\]
+If $h,h'\in L_0$ agree modulo $\gamma_{D_d} L_0$ then
+$S(h),S(h')$ agree modulo $\gamma_d L$.
+\end{lem}
+\begin{proof}
+Let $A$ be the product, over the registers, of the even
+groups on the corresponding fibers of $X$, omitting
+empty fibers.  These groups embed separately in $L$.
+Every loop in $L_0$ leaves all register parities even, by
+the definition of $Q$.  Starting the registers at $a\in A$
+instead of the identity changes each intermediate register
+by multiplying it on the left by its initial value.
+Consequently a loop $h$ updates $a$ to $a a_h$ with
+$a_h\in A$, and its accumulated output is a function
+$S_h(a)$ with values in $L$.
+
+Let $P$ be the group of functions $A\to L$ generated under
+pointwise multiplication by the constants and the functions
+\[
+                       a\longmapsto u a_e u^{-1}
+                  \qquad(u\in F(X),\ e\text{ a register}).
+\]
+The function $S_h$ belongs to $P$.  In fact the output
+is a word in the register inputs and fixed words, since
+the choices of paths and occurrences do not depend on
+the initial even registers.  Move all fixed factors to
+the right.  Their product belongs to $L$ since the output
+does when $a=1$.  Right translation of the argument by
+$b\in A$ preserves $P$, multiplying each displayed generator
+on the right by the constant $u b_e u^{-1}$.  In particular
+\[
+        h\longmapsto (S_h,a_h)
+\]
+is a homomorphism to $P\rtimes A$, by concatenating loops.
+
+Pass to the image $\bar P$ of $P$ on reducing function
+values modulo $\gamma_d L$.  The translation action factors
+through $\bar A=A/\gamma_d A$ by the formula on generators.
+Both groups have class at most $d-1$.  In the abelianization
+of $\bar P$ the action of $\bar A$ fixes the image of the
+constants and is trivial modulo it.  On the $j$th lower
+central layer of $\bar P$ it therefore admits a filtration
+of length at most $j+1$ with trivial action on the successive
+quotients.  Indeed this layer is an equivariant quotient
+of the $j$th tensor power of the abelianization by the
+commutator map.  Filter the tensor power by the number
+of entries from the constants.  The action of $\bar P$
+on each layer is trivial.  Combining these filtrations
+with the central series of $\bar A$ gives a central
+series of length at most $D_d-1$ for
+$\bar P\rtimes\bar A$.  Evaluation at $a=1$ proves the lemma.
+\end{proof}
+
+\subsection{Matching the finite readings}\label{iw:proof}
+
+\begin{lem}\label{iw:null}
+In the situation of Theorem~\ref{iw:main} let $\widehat z_i$
+be compatible profinite words in the full free groups with
+$q_i(\widehat z_i)=1$.  There are ordinary words $z_i\in L_i$
+matching any prescribed finite readings and satisfying
+\[
+                f(z_i)z_j^{-1}\in\gamma_d L_j
+                              \qquad(f:i\to j),
+\]
+where $L_i=\ker(F(X_i)\to F(Y_i))$.
+\end{lem}
+\begin{proof}
+Use for $B$ the product of the finite reading groups and
+take the construction of \S\ref{iw:fold}.  Write $L_{0,i}$
+for the corresponding finite-index groups.  First find
+ordinary $h_i\in L_{0,i}$ matching the finite readings
+with agreements modulo $\gamma_{D_d}L_{0,j}$ on the
+arrows.  For this, at each vertex restrict $h_i$ to the
+coset giving its required readings.  This coset is nonempty
+and has $\widehat z_i$ in its profinite closure.  Indeed
+the full topology on $L_{0,i}$ is induced, since its index
+is finite.
+
+Use the images of these cosets in the products of the
+class-$(D_d-1)$ quotients for all the comparisons.  These
+are finitely generated nilpotent ambient groups, since the
+$L_{0,i}$ are finitely generated.  Apply the coset argument
+of Theorem~\ref{nw:test} with the simultaneous diagonals.
+The $\widehat z_i$ give the required point in the closures.
+This use of individual cosets for the finite readings
+works also for nonnilpotent finite targets.  Taking
+$z_i=S(h_i)$ now proves the lemma by naturality and
+Lemma~\ref{iw:depth}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{iw:main} and the full free group assertion]
+Work on one connected component.  The support of a
+projected profinite word is its smallest subalphabet,
+using the commuting retractions of Lemma~\ref{cw:fixed}.
+The injections $\alpha_f$ identify the supports bijectively,
+since a free factor embeds also on passage to the completions.
+Moreover any loop of these identifications fixes the projected
+word and hence fixes its whole support pointwise, by that
+lemma.  We can thus identify all supports with a common
+alphabet $A$, on which we have one projected word
+$\widehat u$.  If $A$ is empty in the full free group
+case apply Lemma~\ref{iw:null} directly.  For odd words
+$A$ is nonempty.
+
+For every color $y$ of $A$ there is a compatible profinite
+odd tuple $\widehat b_i^y$ in the corresponding fibers.
+Indeed follow the crossing argument of Theorem~\ref{rw:common}
+after deleting the colors outside $A$ in the projected
+path.  The deletion commutes with every diagram arrow
+because the color maps are injective and identify the
+supports.  The retained letters are in the required fibers.
+
+Substitute these sections for the letters of $\widehat u$,
+obtaining $\widehat c_i$.  The compatible words
+$\widehat z_i=\widehat w_i\widehat c_i^{-1}$ project to
+the identity.  For the factor $\widehat c_i$ use ordinary
+odd sections $b_i^y$ agreeing on the arrows modulo
+$\gamma_d$ of the even fiber groups and retaining the
+required finite readings of the sections.  Such choices
+follow from the nilpotent coset argument on the even
+fiber groups, restricting the individual choices to
+cosets for the finite readings as in Lemma~\ref{iw:null}.
+Substitute in an ordinary approximation of $\widehat u$,
+odd in the odd case, to obtain $c_i$ with the desired
+finite readings.  For odd words one uses the readings of
+the sections at the same origin for all colors.  In both
+cases the discrepancy on the arrows belongs to
+$\gamma_d$ of the appropriate kernel, by normality.
+
+In the full free group case apply Lemma~\ref{iw:null}
+to $\widehat z_i$ and take $z_i c_i$.  In the odd case
+fix $y_0\in A$ and use the retractions
+\[
+   r_i:F(X_i)\to E(X_i),\qquad x\longmapsto x(b_i^{y_0})^{-1}.
+\]
+They take $L_i$ into $N_i$, and commute with the arrows
+modulo $\gamma_d N_j$ by the choice of sections.  Apply
+Lemma~\ref{iw:null} to $\widehat z_i$ with the finite
+readings composed with $r_i$.  Then $r_i(z_i)c_i$ has
+the required properties, since $r_i$ fixes even words.
+\end{proof}
+
+\subsection{Arbitrary loops of partial identifications}\label{iw:rows}
+
+\begin{thm}\label{iw:test}
+In the presentation of \S\ref{rw:rows} assume only that
+at each unknown any two distinct collected nonconstant
+partitions have indiscrete common coarsening.  Then existence
+of compatible profinite odd words is equivalent to existence
+of compatible ordinary odd words and is decidable.
+\end{thm}
+
+\begin{proof}
+Use one copy of each unknown per distinct nonconstant
+partition, and separate copies for constant occurrences.
+Take the blocks of the partition as the colors at each such
+copy.  For each record in \eqref{rw:occ} use a fresh target
+$Y_{a,l}$ with its colors $Z_{lm}$ and the two incoming
+arrows of the equation.  Each induces an injection on colors
+since the source colors are the blocks of the induced
+partition.
+
+Given a profinite solution, take its repetitions and
+readings on this diagram.  Theorem~\ref{iw:main} gives the
+relative agreements and arbitrary absolute finite nilpotent
+readings used in the proof of Theorem~\ref{rw:test}.  The
+rest of that proof applies.  More explicitly take $d$ at
+least $2^{r_a-2}$ for every row of arity $r_a\ge2$ and
+take $D$ at least $b_{s+1}(d)$ of
+Theorem~\ref{cu:simultaneous} at every unknown with $s$
+different nonconstant partitions.  In the absolute
+class-$(D-1)$ quotients impose agreement of the copies of
+each unknown and all equations \eqref{rw:occ}, using the
+image of the tuples with relative agreement to depth $d$
+on the new diagram.  This image is a coset and the given
+profinite readings are in its closure.  The nilpotent coset
+argument gives ordinary representatives.  At each unknown
+apply Theorem~\ref{cu:simultaneous} to these representatives
+and a single absolute one, since the pairwise common
+coarsenings are indiscrete.  Each equation discrepancy now
+lies in $\gamma_d$ of every required kernel at its target,
+using absolute agreement for constant readings.
+The correction in \S\ref{cu:row} supplies the ordinary
+row words.  The ordinary and finite obstruction searches
+therefore decide existence.
+\end{proof}
+
+For example, let a row use the same variable twice, with
+rows $(x,\sigma x)$ for a permutation $\sigma$ of its
+alphabet.  When $\sigma$ is nontrivial and has a fixed
+letter, there is a solution and the induced partitions
+are discrete.  The old condition on identifications fails,
+since it identifies the components for $x$ and $\sigma x$.
+The new test permits such identifications in the presence
+of further partitions, subject to the stated condition on
+their common coarsenings.

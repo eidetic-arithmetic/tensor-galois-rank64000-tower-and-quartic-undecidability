@@ -1,0 +1,4 @@
+6 edges, group order 2, 0 sites with an odd action: 256 supports
+8 edges, group order 4, 1 sites with an odd action: 192 supports
+8 edges, group order 8, 0 sites with an odd action: 64 supports
+Supports checked 512

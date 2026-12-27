@@ -1,0 +1,121 @@
+\section{Periodic marks and small witnesses}\label{pm:examples}
+
+Write $A=(\Z/q)^r$ and $D=(\Z/q)\times A$. In $H_n=\langle(1,n)\rangle$
+write $H_{n,d}=\langle(q/d)(1,n)\rangle$ for the subgroup of order $d$.
+For each subgroup $K\le D$, the transitive set $D/K$ has mark
+$[D:K]$ at a subgroup contained in $K$ and zero at all other
+subgroups. In particular the virtual set
+\[
+ \frac1{|D|}\sum_{d\mid q}d\,\mu(q/d)[D/H_{n,d}]
+\]
+has mark one at $H_n$ and zero elsewhere. Indeed a subgroup
+contained in $H_n$ is some $H_{n,e}$, and its mark is the sum of
+$\mu(q/d)$ over $e\mid d\mid q$.
+
+Here is a direct normalization that avoids enumerating arbitrary
+subgroups. Give the colors distinct integer labels $c(n)$ and
+allow a vertical period subgroup $U\le A$ preserving every color.
+Work in $(\Z/q)\times(A/U)$ of order $M$. For each $d\mid q$ and
+each $v$ in the image of multiplication by $q/d$ on $A/U$, put
+\[
+ T_d(v)=\mu(q/d)\!
+        \sum_{(q/d)\bar n=v} c(n),
+ \qquad
+ \tau_d=\min_v T_d(v).
+\]
+Use $Ld(T_d(v)-\tau_d)/M$ copies of the orbit with stabilizer
+$H_{n,d}$ for one lift of $v$, then inflate to $D$. Choose the
+least positive integer $L$ making all these counts integral.
+Equivalently $L$ is the least common multiple of
+$M/\gcd(M,d(T_d(v)-\tau_d))$.
+
+Before subtracting the minima, the formula is the sum of the
+virtual indicators with coefficients $Lc(n)$. The maps
+$(a,b)\mapsto(a,b+at)$ permute the orbit stabilizers at each
+$d$ transitively. Subtracting a constant from their counts
+therefore changes the marks by the same amount on every slope
+at each divisor. Thus the
+proper restrictions agree, and the full marks distinguish the
+colors. The normalization is minimal among these graph stabilizers
+for the prescribed full marks up to a common shift. This follows
+by descending through the divisors, since any difference with
+constant marks at a fixed order has constant remaining orbit
+coefficients at that order after the larger orders are removed.
+For one color a single trivial point suffices.
+
+\paragraph{Cycle multiplicities.}
+If $F_d$ is the mark at $H_{n,d}$, the number of cycles of
+length $\ell$ for $(1,n)$ is
+\[
+                  \frac1\ell\sum_{e\mid\ell}\mu(\ell/e)F_{q/e}.
+\]
+For two full restrictions with the same proper marks and
+full-mark difference $T$, their $\ell$-cycle counts differ by
+$T\mu(\ell)/\ell$. In particular $T$ is divisible by
+$\operatorname{rad}(q)$, and each side has at least
+$|T|2^{\omega(q)-1}$ points. Here $\omega(q)$ is the number
+of distinct prime factors of $q$.
+
+\paragraph{Two composite moduli.}
+For $q=4$, color a slope by the parity of the sum of its coordinates.
+The index-two subgroup of $A$ with even sum is a vertical period
+subgroup. A single two-point orbit gives the cycle types $2$
+and $1^2$, with identical proper restrictions. For $q=6$ and
+$r=1$, use the parity color and quotient the vertical coordinate
+by its order-three subgroup. One orbit with stabilizer $H_{0,2}$
+and three with stabilizer $H_{1,6}$ have size $6+3\cdot2=12$
+in the quotient. The two full types are $2^3 3^2$ and $1^6 6$.
+The proper marks are $F_1=12$ and $F_2=F_3=6$ on both colors.
+The cycle bound proves optimality in both examples.
+
+For $q=4$, $r=1$, consider instead the singleton color $n=3$.
+The graph formula uses
+$[D/H_{0,2}]+2[D/H_3]$, with $L=8$ and size $16$. The two
+types are $2^4 4^2$ and $1^8 4^2$. To see sharpness even with
+arbitrary stabilizers, let $a_n$ count orbits with stabilizer
+$H_n$. Each such orbit contributes four to the full mark of
+its own slope. A size-two orbit contributing to full marks adds
+two at both slopes of one parity. Size-one orbits add a constant.
+Hence $a_0=a_2=A$, and if $a_1=B$ and $a_3=C$, then $B\ne C$.
+The order-two marks differ between the two parities by
+$4(2A-B-C)$ from the $H_n$ orbits. Apart from contributions
+common to both parities, a correction must use orbits with
+stabilizer $H_{n,2}$ of size eight. Indeed a nonzero vertical
+subgroup contains $(0,2)$ and hence cannot distinguish the two
+order-two subgroups. Therefore $B+C$ is even.
+If fewer than sixteen points were used, one would have $A=0$
+and $B+C=2$, and the required order-two correction would
+already bring the size to sixteen.
+
+For all four colors at $q=4$, the least graph construction has
+size $24$, since four distinct nonnegative counts sum to at
+least six, attained by balancing parity sums. With a noncyclic
+stabilizer one may take
+\[
+ [D/H_0]+[D/H_1]+[D/(H_0+\langle(0,2)\rangle)] .
+\]
+Its size is ten. The full marks in slope order are $(6,4,2,0)$
+and the order-two mark is always six. The four cycle types are
+$1^6 4$, $1^4 2\,4$, $1^2 2^2 4$, and $2^3 4$. Minimality follows because each pair of slopes of the same parity requires at least one
+size-four orbit to distinguish them. Two size-four orbits,
+even with an added fixed point, give at most two full marks.
+
+\paragraph{Changing the extension.}
+Inflation from a modulus $q_0\mid q$ sends the subgroup of
+order $d$ in a lifted $H_n$ onto the subgroup of order
+$q_0/\gcd(q_0,q/d)$ in the old $H_{n\bmod q_0}$. Thus if
+$q_0$ and $q$ have the same prime divisors, a nonconstant
+partition at $q_0$ can be used unchanged at $q$. For example
+the two-point parity set at modulus two inflates to modulus
+four, eight and sixteen. At modulus six the subgroup of order
+two still sees the full old action, so its restrictions differ.
+
+Over $\Q$, the degree-four cyclic subfields of the cyclotomic
+fields of prime conductors $5,13$ give a compositum with Galois
+group $(\Z/4)^2$. Conductors $17,29$ give another such extension.
+The Chinese remainder decomposition of the unit groups at each
+pair of conductors gives the required independent quotients.
+The same finite $D$-set can therefore be used over either
+extension. The accompanying \texttt{check\_periodic\_marks.py}
+checks the cycle counts by literal permutations and checks the
+small cardinality minima by enumerating stabilizer signatures.

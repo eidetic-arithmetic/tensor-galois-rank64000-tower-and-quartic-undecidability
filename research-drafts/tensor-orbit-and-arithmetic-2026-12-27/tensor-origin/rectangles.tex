@@ -1,0 +1,79 @@
+\section{One rotation cannot carry arithmetic}\label{sec:rectangle}
+The following obstruction concerns first-order interpretations.
+It does not assume a decision procedure for the continued fraction.
+
+\begin{thm}[One circle]\label{thm:rectangle}
+Fix $\alpha\in\R$. Expand $(\N,+)$ by finitely many predicates
+of the form $\{n\alpha\}\in U$ for finite unions $U$ of intervals
+and points, and by any finite collection of periodic predicates
+and finite sets. The result does not interpret $\ar$, even with
+parameters.
+\end{thm}
+\begin{proof}
+The rational case is Presburger. In the irrational case take
+arbitrarily large coprime $p,q$ with $|\alpha-p/q|<1/q^2$.
+Write $\|\,\|$ for distance to the nearest integer. Put
+\[
+           L_q=[0,q)\cap\N,\qquad
+           H_q=\{h\in\N:\|h\alpha\|\le 2/q\}.
+\]
+The sum map $L_q\times H_q\to\N$ is onto. A small index uses
+$h=0$. For $n\ge q$ choose $l<q$ whose $lp/q$ is nearest
+to $n\alpha$ modulo one, and take $h=n-l$.
+
+For each formula $\varphi$ in $k$ free variables, its pullback
+under the coordinatewise sum is a union of at most $C_\varphi$
+rectangles
+\[
+                           A\times B\subseteq L_q^k\times H_q^k
+\]
+uniformly in $q$. Here the factors can be arbitrary sets.
+For addition $x+y=z$ the low residual
+$r=l_x+l_y-l_z$ lies in $(-q,2q)$ and satisfies
+$\|r\alpha\|\le 6/q$ at any solution. Thus
+$\|rp/q\|\le 8/q$, allowing only a bounded number of $r$ by
+coprimality. For each such $r$ check the two residuals separately.
+Equality is the same argument with two variables. A unary circle
+test depends only on $l$ except when $l\alpha$ is within $2/q$
+of a boundary point. There are boundedly many such $l$, since
+then $lp/q$ is within $3/q$ of that point. For each exceptional
+$l$ use a separate rectangle. Congruences separate by residues,
+and constants and finite sets can be defined with addition.
+Use the graph of addition in place of function terms.
+Unions and intersections preserve a uniform bound, and the
+complement of one rectangle is the union of two. Existential
+projection removes the corresponding low and high coordinates
+independently, by surjectivity. This proves the claim by induction.
+
+In arithmetic a single formula $R(x,y,z)$ can code every finite
+binary relation by varying $z$, for instance by bits at the
+Cantor pairing positions. Suppose that arithmetic is interpreted
+on tuples of length $k$ modulo a definable equivalence relation.
+Apply the rectangle bound to the translation of $R$ on
+representatives, including any fixed parameters.
+Take $m$ greater than the bound. First choose $m$ inequivalent
+row representatives, then $q$ so large that they all have high
+part zero in a chosen presentation. With this $q$ fixed,
+infinitely many inequivalent representatives have the same
+low tuple in some presentations, by pigeonhole. Choose $m$
+of these as columns. Choose a code giving the identity matrix
+on the selected row and column classes. Fix any presentation
+of this code and of the parameters. All row variation is low
+and all column variation is high, so the identity matrix is a
+union of fewer than $m$ rectangles. A rectangle contained in its
+ones contains at most one diagonal position. This is impossible.
+\end{proof}
+
+\begin{cor}\label{cor:three}
+In dimension at most three, any unit spectrum real linear
+update with any fixed finite list of unary semialgebraic
+readings gives no interpretation of arithmetic with addition.
+\end{cor}
+\begin{proof}
+Besides eigenvalues $\pm1$ there is at most one conjugate pair.
+On each parity the state is an affine image of a single rotation.
+A semialgebraic subset of the circle is a finite union of arcs
+and points. Apply Theorem~\ref{thm:rectangle}. Real tensor orbit
+membership is semialgebraic by real closed field elimination.
+This proves the real lower bound in Theorem~\ref{thm:summary}.
+\end{proof}
