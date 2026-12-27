@@ -106,3 +106,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Tensor comparisons: local/global degree monoids, linear readings and limits (27 December 2026)](research-drafts/tensor-field-degrees-2026-12-27/README.md): exact dated source and finite-check material, including sharp first local discrepancy and arithmetic cancellation extensions.
 
 - [Tensor origin of arithmetic and orbit geometry (27 December 2026)](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/README.md): sharp connected Hasse-format result, arithmetic interpretation, interpolation and permutation-symmetric tensor rank, exact dated source and verification scope.
+
+- [Connected tensor formats and simultaneous word transport — 27 December 2026](research-drafts/connected-formats-and-word-transport-2026-12-27/README.md): sharp concise exchange formats (4,5,6), (4,4,8), two-register Hasse arithmetic and simultaneous word comparison/cancellation drafts.

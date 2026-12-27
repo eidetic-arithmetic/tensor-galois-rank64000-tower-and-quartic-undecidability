@@ -1,0 +1,899 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Deciding simultaneous word comparisons},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Simultaneous word comparisons}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\et}{\mathrm{et}}
+
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\wm}[3]{\href{https://github.com/Jason1649/Math/blob/e409f80be/research/tensor-galois/tensor-forms/#1.tex\#L#2}{#3}}
+\title{Deciding simultaneous word comparisons\\[4pt]
+\large From finite quotients to ordinary witnesses for tensor cancellation}
+\author{Jason Gray and Nick Etz\\[3pt]\small Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For free groups on finite alphabets, take any finite system of
+equalities between images of single unknown words under letter
+maps. Allow prescribed words, finite group tests, cycles
+and repeated variables. Ordinary solutions are dense in the full
+profinite solution space. The same holds for comparisons modulo
+lower central subgroups of kernels of further letter maps.
+Consequently existence is decidable, also for exact diagrams of
+odd alternating words. This gives a terminating test for universal
+cancellation by every zero-class shared-label tensor in
+characteristic zero. The proof presents natural operations by
+their values on formal words. A correction along adjacent
+cancellations lets us impose the relations on these values
+at strictly fewer colors, retaining all the earlier comparisons.
+\end{abstract}
+
+\section{The decision theorem}\label{sec:main}
+
+Write $F(X)$ for the free group on a finite alphabet $X$.
+A letter map $f:X\to B$ also denotes the induced homomorphism
+and its continuous extension to profinite completions. Use
+\[
+                    K_f=\ker(F(X)\to F(B)),\qquad
+      \gamma_1 K=K,\quad \gamma_{d+1}K=[K,\gamma_d K].
+\]
+Take finitely many unknowns $v_i\in F(X_i)$ and any finite
+list of comparisons
+\begin{equation}\label{eq:comparison}
+            f(v_i)g(v_j)^{-1}\in\gamma_d K_h,
+            \qquad X_i\xrightarrow{f}B\xleftarrow{g}X_j,
+                      \quad B\xrightarrow{h} Z .
+\end{equation}
+Each comparison has its own letter maps and positive depth $d$.
+We may replace $g(v_j)$ by a prescribed $b\in F(B)$.
+The identity reading $h$ gives exact equality. Indices can
+coincide, the maps need not be onto and the alphabets can differ
+at every occurrence. In profinite groups use the closure of
+$\gamma_d K_h$ in $\widehat{F(B)}$.
+
+\begin{thm}\label{th:main}
+Every profinite solution of \eqref{eq:comparison} can be matched
+in any specified finite list of finite group readings by an
+ordinary solution. Existence is decidable, including with
+prescribed finite group readings of the unknowns.
+\end{thm}
+
+For example a variable may be required to be fixed by every
+permutation in a given group. Several variables may have
+prescribed joint images in a finite group. The order and size
+of the groups to test are unrestricted. The statement concerns
+maps of \emph{letters}. It does not allow arbitrary words
+as the images of letters.
+
+\begin{cor}\label{cor:odd}
+For exact comparisons one may require odd or even alternating
+words, with matching parities in each comparison and alternating
+prescriptions of the indicated kind. Again there is full density
+and existence with any finite group readings is decidable.
+\end{cor}
+
+We prove density by induction on the maximum number of
+colors $|h(B)|$. For a variable with several readings we first
+take one copy per distinct partition pulled back from its
+comparisons. Gluing two copies requires only a sufficiently
+deep comparison at their common coarsening, which uses strictly
+fewer colors. The problem is to impose these new comparisons
+while retaining the old ones.
+
+The old solution coset is closed under natural operations fixing
+diagonals. We show that at any finite relative depth all of it is
+generated under such operations by one finite list of inputs.
+The operation itself can therefore serve as a new unknown.
+Its values on formal words must satisfy exact identities along
+the faces obtained by cancelling adjacent letters. A retraction
+lets us replace those exact identities by relative comparisons
+using only the smaller number of colors. This avoids any need
+for a common hierarchy of partitions.
+
+\section{Three lifting results}\label{sec:inputs}
+
+Here and throughout, ambient closure means closure in the product
+of the profinite completions of the individual free groups. The
+ordinary solutions to any simultaneous comparisons form an empty
+set or a coset of a subgroup. Indeed a comparison is the inverse
+image of a diagonal under two homomorphisms to the same quotient,
+or a fiber of a homomorphism. One may intersect these conditions
+with an initial coset. We write cosets with the fixed element on
+the right.
+
+\paragraph{A common coloring.}
+Suppose all source and target alphabets are colored in a
+single finite set $Y$. Each map $f,g$ carries colors by a
+permutation of $Y$, which can depend on the map. Some colors
+can be unused. Suppose also that the color partition of each
+target $B$ is exactly the partition of its $h$.
+Then ordinary solutions are dense in the profinite solutions.
+This is the one-stage case of
+\wm{open-paths}{95}{Theorem 44.2} of \cite{Marginals}.
+
+Recall the reason for this input. A bounded operation on paths
+retains prescribed finite readings, commutes with the color
+permutations, preserves every required relative congruence and
+fixes each prescribed word by retaining its tree. Its finite
+output tests, including the color endpoints, are controlled by
+ambient finite group readings. One can therefore work on a
+single finite tree with fixed endpoints. The comparisons on that
+tree reduce to a coset intersection in finitely generated
+nilpotent groups, where agreement in finite quotients suffices.
+This is the step in which whole finite readings, including
+nonsolvable groups, have to survive shortening.
+
+\paragraph{Extra directions of finite index.}
+Let $x$ be in the ambient closure of any coset $S$ in a finite
+product of finitely generated free groups. Suppose several pairs
+of homomorphisms to finitely generated free groups satisfy
+$f(x)=g(x)$. Given a finite-index normal subgroup $J$ of each
+target and a depth $n$, possibly different for different pairs,
+$x$ is still in the closure of the points in $S$ satisfying
+\[
+                      f(v)g(v)^{-1}\in\gamma_n J .
+\]
+See \wm{exact-rows}{50}{Lemma 46.2} of \cite{Marginals}.
+After fixing the finite quotient readings this is again a
+nilpotent coset intersection, since $J$ is finitely generated.
+The hypothesis here is equality at $x$, even though we impose
+only a congruence in the approximations.
+
+\paragraph{Simultaneous gluing in a free group.}
+For any $s,d\ge1$ there is a number $b_s(d)$ such that for
+arbitrary normal subgroups $K_1,\ldots,K_s$ of a free group,
+\begin{equation}\label{eq:cube}
+ a_i a_j^{-1}\in\gamma_{b_s(d)}(K_iK_j)\ \ (i\ne j)
+ \quad\Longrightarrow\quad
+ \exists w\quad w a_i^{-1}\in\gamma_d K_i\ \ (1\le i\le s).
+\end{equation}
+See \wm{cubical-words}{219}{Theorem 13.4} of \cite{Cancellation}.
+For partitions $p,q$ of the same alphabet let $p\vee q$ be the
+equivalence relation generated by both. Then
+\begin{equation}\label{eq:join}
+                         K_p K_q=K_{p\vee q}
+\end{equation}
+since these kernels are normally generated by differences of
+identified letters. The other normal subgroup we will use in
+\eqref{eq:cube} is a finite-index kernel. It will keep the
+reading of the answer itself.
+
+\section{Finitely many inputs for arbitrary natural operations}
+\label{sec:finite}
+
+Fix a finite set $Y$ of colors and write $\Gamma=\sym(Y)$.
+A natural operation of arity $a\ge1$ gives functions
+\[
+                T_X:F(X)^a\longrightarrow F(X)
+\]
+for all finite alphabets $q:X\to Y$, including the empty one,
+commuting with all letter maps over $Y$. It is equivariant if
+it commutes also with relabeling the colors by any member of
+$\Gamma$. Equivalently it commutes with letter maps carrying
+colors by permutations. It is idempotent if
+$T_X(u,\ldots,u)=u$ for every $X,u$. Every natural operation
+takes the tuple of identity words to the identity, by naturality
+from the empty alphabet.
+
+A tuple has one word at each of a finite list of alphabets
+$q_i:X_i\to Y$. Apply the same operation at all alphabets.
+We call a nonempty coset $S$ of tuples stable if it is closed
+under all equivariant idempotent natural operations.
+
+\begin{lem}\label{lem:stable}
+The nonempty ordinary solution coset in the common coloring
+case of \S\ref{sec:inputs} is stable. If $S=Ht$ is stable,
+the subgroup $H$ is closed under \emph{all} equivariant
+natural operations.
+\end{lem}
+
+\begin{proof}
+A natural operation preserves congruence modulo $\gamma_d K_q$
+on ordinary words. Here is the argument of
+\wm{prefix-marginals}{16}{Theorem 30.1} of \cite{Marginals}.
+Put $I_q=\ker(\Z[F(X)]\to\Z[F(Y)])$. The linear extension
+of the operation on tuples carries total $I_q$-degree at
+least $d$ into $I_q^d$. Indeed the ideal is generated by
+differences of letters with equal color. Expand a product
+with $d$ such differences across the arguments by substituting
+at $d$ positions independently, keeping the rest fixed. Give
+every position a distinct formal letter with its indicated
+color. By naturality all the outputs come from a single word
+on these letters, even for substitutions creating cancellations.
+In the alternating sum of outputs every surviving term must
+use a difference from each of the $d$ designated positions.
+The same holds for inverse letters, proving the assertion.
+
+Congruent inputs have differences in $I_q^d$ in the group
+ring. The output discrepancy minus one therefore lies in
+$I_q^d$, so the discrepancy belongs to $K_q$. By decomposing
+into cosets of $K_q$ one has
+$\Z[K_q]\cap I_q^d=I(K_q)^d$, with $I(K_q)$ the augmentation
+ideal. The Magnus criterion for the free group $K_q$ gives
+the claimed congruence. Now use equivariance at each map and
+idempotence at each prescription.
+
+For the second assertion, given an equivariant natural
+operation $A$, the operation
+\[
+       (u_0,u_1,\ldots,u_a)\longmapsto
+             A(u_1u_0^{-1},\ldots,u_au_0^{-1})\,u_0
+\]
+is idempotent. Use $u_0=t$, $u_j=h_jt$ with $h_j\in H$.
+\end{proof}
+
+\begin{thm}\label{th:finite}
+Let $S=Ht$ be stable, $d\ge2$, and fix a finite list of
+ambient finite group readings. There are finitely many
+inputs $s_1=t,s_2,\ldots,s_a\in S$ such that for every
+$u\in S$ there is an equivariant idempotent natural operation
+$T$ for which $T(s_1,\ldots,s_a)$ has the same specified
+finite readings as $u$ and
+\begin{equation}\label{eq:finite}
+          T(s_1,\ldots,s_a)u^{-1}
+                          \in\prod_i\gamma_d K_{q_i}.
+\end{equation}
+The inputs are fixed independently of $u$.
+\end{thm}
+
+\begin{proof}
+We first do this for $H$ without the idempotence requirement,
+using Lemma~\ref{lem:stable} at the end.
+
+\paragraph{The endpoints.}
+For $h\in H$ write $\xi_i(h)=q_i(h_i)\in F(Y)$.
+Select finitely many tuples $h^1,\ldots,h^l$ as follows.
+For each $i,y$ for which $y$ occurs in some reduced
+$\xi_i(h)$, take one such witness. For each $i,j,\sigma$
+with $\sigma\in\Gamma$ for which $\xi_j(h)\ne\sigma\xi_i(h)$
+is possible, take one such witness too. Include the identity
+tuple. Put $P_i=(\xi_i(h^1),\ldots,\xi_i(h^l))$.
+
+For any $h\in H$ the prescription $P_i\mapsto \xi_i(h)$
+extends equivariantly to the orbits of all $P_i$, including
+at stabilizers, by the second set of witnesses. Every letter
+needed in an output occurs in the reduced input words, by
+the first set. Off these orbits prescribe the identity word.
+This rule on color endpoints lifts to an equivariant natural
+operation on ordinary words. For each needed color take its
+first occurrence in the reduced color paths, ordered by input
+index and then position. In the full unreduced path of that
+input read all actual letters traversing this unoriented edge
+of the color tree, with alternating signs beginning positive.
+They form an odd list since the edge separates the origin
+from the endpoint. Use that list as a lift of the color and
+its inverse for the inverse color. Cancelling two adjacent
+inverse letters either does not affect the list or removes
+an adjacent inverse pair. The operation therefore commutes
+with all the required maps.
+
+Its value $v$ on the chosen tuples belongs to $H$ and has
+precisely the endpoints of $h$. It remains to treat
+$h v^{-1}$ in
+\[
+                 H_0=H\cap\prod_i L_i,\qquad L_i=K_{q_i}.
+\]
+
+\paragraph{Loops.}
+The group $H_0$ is stable under equivariant natural operations
+on loops. Extend such an operation to words by giving the
+identity whenever some input has nontrivial color endpoint.
+We use the word families of
+\wm{template-marginals}{62}{Theorem 21.1} of \cite{Marginals}.
+We detail why its finite generation applies to this subgroup,
+including when the color names are permuted and some colors
+are absent.
+
+A role is an orbit of edges in the rooted $Y$-tree under
+$\Gamma$. At a representative edge choose finitely many
+strict ancestors as tags. These choices transport to every
+edge of the orbit, since a stabilizer fixes the whole path
+from the root. As an input loop traverses an edge away from
+the root, keep its odd list $D$ of letters on all traversals
+so far, beginning positive. Use the corresponding odd lists
+of its strict ancestors to lift a word in the tag names to
+a path $U$. With $\epsilon$ the sign of the outward edge
+and $x$ the letter just used, emit
+\[
+                        U\, x^\epsilon D^{-\epsilon}\,U^{-1}.
+\]
+On return use the inverse of this expression with the actual
+return letter and the lists just before returning. Keep the
+lists on every edge even when omitting its emissions.
+Use the same word in tags on all lifts of the role.
+The outputs are loops and this is an equivariant natural
+operation. Consecutive backtracks have inverse emissions and
+leave the lists unchanged after reduction. In particular every
+parameter value of every such family on $H_0$ belongs to $H_0$.
+
+For each tuple one recovers it by retaining all its roles
+and using the ancestor paths themselves. The lifts of paths
+at consecutive endpoints telescope. By the two mask arguments
+of \wm{template-marginals}{79}{the selection proof} in \cite{Marginals},
+modulo $\prod_i\gamma_d L_i$ the outputs
+with at most $d-1$ roles and at most $|Y|+d-1$ tags per role
+generate. More explicitly, switching whole roles on and off
+gives bit degree at most $j$ in Magnus degree $j$, since each
+emission is a loop. Next, switching any one tag to a reference
+tag of the same color leaves every untagged position fixed.
+In the basis of non-tree edges every traversal in a slot then
+depends on at most its one bit. The same degree bound applies.
+Thus in both calculations successive normalized differences
+on at least $d$ bits vanish at depth $d$, so it suffices to
+turn on at most $d-1$ bits. These switches are transported
+on whole orbits.
+
+There are finitely many role and tag types, since
+$\Gamma$ is finite. For each type the pointwise group of
+families at the indicated depth is finitely generated
+nilpotent by the
+\wm{template-marginals}{141}{coefficient lemma} of \cite{Marginals}.
+That calculation uses only the finitely many alphabets, the
+types and the depth. It records the order, signs and equalities
+of fewer than $d$ traversals, with their positions given by
+the parameter words. One can omit the power parameters, or
+restrict the functions to the parameters used here. No diagram
+equations are used. If an alphabet lacks a color, use tree
+letters just on its image. Every emitted path there uses only
+colors actually traversed. Choose finitely many of the families
+on our subgroup generating each pointwise group. Their finitely
+many input tuples now suffice, since a product of evaluations on
+this fixed list is itself one equivariant natural operation.
+This proves the assertion for loops modulo the stated depth.
+
+\paragraph{Finite readings and translation.}
+Multiplying the loop approximation by $v$ gives an output $h'$
+with $h(h')^{-1}\in H\cap\prod_i\gamma_d L_i$. Add to the
+input list one tuple in this intersection for each of its
+possible joint finite readings. Multiplication on the left by
+the appropriate tuple attains the finite readings of $h$ as
+well. Finally translate each input to $S$ by $t$ on the right,
+put $t$ first, and use the operation of Lemma~\ref{lem:stable}.
+This proves the theorem.
+\end{proof}
+
+The list in Theorem~\ref{th:finite} only serves in the proof
+of density. The decision procedure will not have to extract
+a generating list from an enumeration.
+
+\section{The faces of a formal word}\label{sec:faces}
+
+Fix the arity $a$. A pattern $\alpha$ is an $a$-tuple of
+strings of signed colors in $Y$, with no reduction. Its
+alphabet $X_\alpha$ consists of the slots of the strings,
+all distinct, with their indicated colors $q_\alpha$.
+Reading the actual slot names with the given signs gives
+an input to any natural operation. Write its value
+$w_\alpha\in F(X_\alpha)$. The empty pattern has value one.
+We order the slots by component and then from left to right.
+
+A face $e$ is a pair of adjacent slots in one string of the
+same color and opposite signs. Use two maps
+\[
+       d_e:X_\alpha\to X_\alpha,\qquad
+       j_e:X_{\alpha/e}\to X_\alpha .
+\]
+Here $d_e$ sends the right slot to the left and fixes all
+others. The pattern $\alpha/e$ deletes the pair and $j_e$
+includes the surviving slots. The necessary relations are
+\begin{align}
+              d_e w_\alpha&=j_e w_{\alpha/e}, \label{eq:face}\\
+              w_{\sigma\alpha}&=w_\alpha
+                          \qquad(\sigma\in\Gamma), \label{eq:sym}
+\end{align}
+where the second relation, for equivariance, uses the
+identical numbering of slots. In particular a stabilizer
+of a pattern acts trivially on its slots.
+
+\begin{lem}\label{lem:faces}
+Use all patterns of total length at most $L$.
+The values of equivariant natural operations on these patterns
+are exactly the arrays satisfying \eqref{eq:face}--\eqref{eq:sym}.
+There is a retraction $R$ onto these arrays formed by a finite
+number of letter maps, products and inverses.
+\end{lem}
+
+\begin{proof}
+First impose \eqref{eq:sym} by copying the value of one
+representative throughout each orbit. Process patterns in
+increasing length. At a pattern $\alpha$ correct the current
+word $v$ along all its faces from left to right by
+\begin{equation}\label{eq:correction}
+                    v\ \longleftarrow\
+               (j_e w_{\alpha/e})(d_e v)^{-1}v ,
+\end{equation}
+using the already corrected shorter words. Since $d_e$ fixes
+$j_e$ and is idempotent, the new face is correct.
+
+To check a previous face $f$, first take disjoint pairs.
+The two mergers commute. The image $d_f j_e w_{\alpha/e}$
+is the inclusion of the doubly shortened word, using the
+shorter face relation. It equals
+$d_e j_f w_{\alpha/f}=d_f d_e v$.
+If the pairs overlap, their slots are $i,i+1,i+2$
+with the first pair $f$. The map $d_f d_e$ collapses all
+three onto $i$ and factors through $d_f$. The two shorter
+patterns are identical, since the outside signed colors
+are the same. The inclusion from $\alpha/f$ followed by
+sending slot $i+2$ to $i$ is exactly the inclusion from
+$\alpha/e$. Thus again $d_f d_e v=d_f j_e w_{\alpha/e}$.
+This proves that every previous relation survives.
+
+The correction commutes with relabeling the colors,
+and a satisfied relation needs no change.
+The same rule starting with identity words at larger lengths
+extends any corrected finite array to all lengths.
+To evaluate on actual words take any spellings and substitute
+the actual letters at the corresponding slots.
+Relation \eqref{eq:face} makes this independent of adjacent
+cancellations, including new cancellations under any letter
+map. Thus the evaluation gives a natural operation and
+\eqref{eq:sym} gives equivariance.
+\end{proof}
+
+We next record what survives if all these relations are read
+only at smaller color partitions. For a positive integer $r$,
+a partition $p$ of $Y$ with at most $r$ classes, and a depth
+$d$, use the following normal subgroups:
+\[
+            D_\alpha(p)=\gamma_d K_{p q_\alpha},\qquad
+            D_\alpha=\bigcap_{|Y/p|\le r}D_\alpha(p).
+\]
+Only finitely many subgroups are intersected. We take the whole group
+when the family is empty. Permuting the colors leaves
+$D_\alpha$ unchanged under slot numbering, and a letter
+map over $Y$ carries each such intersection into that of
+the target.
+
+\begin{cor}\label{cor:approx}
+If the relations \eqref{eq:face}--\eqref{eq:sym} are imposed
+only modulo $D_\alpha$ at each target, then
+\[
+                  R(w)_\alpha w_\alpha^{-1}\in D_\alpha
+                                        \quad\text{for all }\alpha.
+\]
+\end{cor}
+\begin{proof}
+The initial copying changes the words only within the prescribed
+cosets. Induct on the individual changes in \eqref{eq:correction}.
+Both maps there carry the relevant normal subgroups into
+$D_\alpha$. Thus the two words in the left correction still
+agree modulo $D_\alpha$, proving the assertion.
+\end{proof}
+
+For example, with colors $a,b,c$ suppose an earlier operation
+uses only slots of colors $a,c$. Identifying $a,b$ and
+identifying $b,c$ have the same restriction on these slots.
+Their join on all colors identifies $a,c$. Using that join on
+the slots would forget the distinction between them. The
+relations above use every required individual restriction,
+including the one that distinguishes $a,c$ in this example.
+No common choice of paths through missing colors is needed.
+
+\section{Descent in the number of colors}\label{sec:descent}
+
+Write $P(r)$ for the density assertion of Theorem~\ref{th:main}
+whenever every comparison uses at most $r$ colors, meaning
+$|h(B)|\le r$. We first enlarge its scope without increasing $r$.
+
+\begin{lem}\label{lem:coset}
+Suppose $P(r)$ holds. Let $S$ be a stable coset over an arbitrary
+finite color set $Y$ on the alphabets $q_i:X_i\to Y$. Take any
+finite list of comparisons with at most $r$ colors such that
+$hf$ factors through $q_i$ and $hg$ factors through $q_j$
+in every comparison, omitting the second condition for a
+prescription. Then every point of $\overline S$ satisfying
+these comparisons profinitely belongs to the closure of
+their ordinary solutions in $S$.
+\end{lem}
+
+\begin{proof}
+There is nothing to prove for $r=0$, since every target would
+be empty. Take $r\ge1$, a profinite point $x$ as stated and
+finite readings to retain. Let $d$ be at least two and at least
+every depth in the list. Take the inputs $s_1=t,\ldots,s_a$
+from Theorem~\ref{th:finite} for this $d$ and these finite
+readings. At each alphabet $X_i$ take fixed spellings of
+\[
+          (s_{1,i},\ldots,s_{a,i}),\qquad
+          (t_i,\ldots,t_i).
+\]
+Use all patterns up to a total length covering these lists.
+Denote the two evaluations of an array $w$ at $X_i$ by
+$A_i(w)$ and $B_i(w)$ respectively. Each is the image of
+one of the unknowns $w_\alpha$ by a letter map over $Y$.
+In particular both are continuous on ambient completions.
+
+\paragraph{Obtaining the profinite input.}
+Approximate $x$ by ordinary points $u$ of $S$, taking their
+prescribed finite readings equal to those of $x$. Replace
+each by an evaluation as in Theorem~\ref{th:finite}. We get
+ordinary arrays $w$ with exact faces and symmetries and with
+$B_i(w)=t_i$ by idempotence. Also $A_i(w)$ agrees with $u_i$
+modulo $\gamma_d K_{q_i}$ and in the finite readings.
+Take a cluster point $w^*$ of these arrays in the compact
+product of profinite slot groups as $u$ tends to $x$. The evaluations
+$A_i(w^*)$ need not equal $x_i$. But they have all the
+desired finite readings, and
+\[
+                A_i(w^*)x_i^{-1}\in\overline{\gamma_d K_{q_i}}.
+\]
+As $hf$ factors through $q_i$, the map $f$ takes $K_{q_i}$
+into $K_h$, and likewise at the other end. Hence
+$A(w^*)$ satisfies the comparisons profinitely.
+
+\paragraph{The new comparisons.}
+Use free unknowns $w_\alpha$ with only the following equations.
+\begin{enumerate}
+\item Impose the original list of this lemma on $A(w)$.
+\item Impose \eqref{eq:face}--\eqref{eq:sym} at each target
+$\alpha$ modulo $D_\alpha$, one comparison for each $p$.
+\item Impose $B_i(w)t_i^{-1}\in\gamma_d K_{p q_i}$ for each
+$i$ and each partition $p$ of $Y$ into at most $r$ classes.
+\end{enumerate}
+Every condition is of the prescribed form on single free
+unknowns, using at most $r$ colors. This is why the fixed
+diagonal evaluations have their own comparisons. There is
+no product of two different unknowns inside a letter map.
+The point $w^*$ satisfies all the conditions profinitely.
+
+\paragraph{Recovery.}
+For an array $w$ define
+\begin{equation}\label{eq:recover}
+          C_i(w)=A_i(R(w))\,B_i(R(w))^{-1}t_i .
+\end{equation}
+The rule is continuous on the product of the profinite
+completions, being a fixed finite calculation by letter maps
+and group operations. At $w^*$ the exact faces, symmetry
+and diagonal values persist, so $C_i(w^*)=A_i(w^*)$.
+Use $P(r)$ to obtain an ordinary solution $w$ of the new
+comparisons sufficiently close to $w^*$ that $C(w)$ has
+the required finite readings.
+
+The array $R(w)$ defines an equivariant natural operation $T$
+by Lemma~\ref{lem:faces}. The operation
+\[
+      (v_1,\ldots,v_a)\longmapsto
+         T(v_1,\ldots,v_a) T(v_1,\ldots,v_1)^{-1}v_1
+\]
+is equivariant, natural and idempotent. Evaluating it on our
+inputs gives exactly $C(w)$, which therefore belongs to $S$.
+For each $i$ and each $p$ used in part 3, Corollary~\ref{cor:approx}
+and the two evaluation maps show
+\[
+                       C_i(w) A_i(w)^{-1}\in\gamma_d K_{p q_i}.
+\]
+Indeed $A_i$ and $B_i$ are unchanged in that quotient and
+$B_i(w)=t_i$ there. In each comparison take $p$ restricting
+on $q_i(X_i)$ to the partition induced by $hf$. It extends
+to $Y$ with at most $r$ classes by assigning unused colors
+freely. Thus the last error maps into $\gamma_d K_h$, and
+one can take a different $p$ at every end. Normality and
+the choice of $d$ now show that $C(w)$ satisfies the list
+in the lemma. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of density in Theorem~\ref{th:main}]
+The assertion $P(0)$ holds by ordinary density in the completions.
+Suppose $k\ge1$ and $P(k-1)$ holds. Fix a system with at most
+$k$ colors, a profinite solution $x$ and finite-index normal
+subgroups $J_i$ for the readings to retain. Drop vacuous
+comparisons with empty target and set aside variables having
+no occurrences. An empty source alphabet gives the fixed
+identity and can be omitted.
+
+\paragraph{Splitting.}
+At each occurrence of $v_i$ take the partition of $X_i$
+induced by $hf$ or $hg$, as appropriate. Write $\mathcal P_i$
+for the distinct partitions so obtained. Use one variable
+$v_{i,p}$ for each $p\in\mathcal P_i$ and replace each
+occurrence by the corresponding variable. Take $Y$ of size
+$k$. Label the classes of each $p$ injectively in $Y$,
+giving the coloring $q_{i,p}$ on this copy. Color each
+target according to $h$ in the same fashion. Every map
+now carries colors by a permutation of $Y$ because it
+induces an injection on the colors in use at its source.
+
+By the common coloring result of \S\ref{sec:inputs}, the
+repeated profinite point $x'$ belongs to the ambient closure
+of the ordinary solutions $S$ of this split system.
+Moreover $S$ is a stable coset by Lemma~\ref{lem:stable}.
+
+\paragraph{The comparisons left between copies.}
+Take $d$ at least one and at least all the original depths.
+For each $i$ put $s_i=|\mathcal P_i|+1$ and $D_i=b_{s_i}(d)$.
+Impose on $S$ the comparisons
+\begin{equation}\label{eq:pairs}
+         v_{i,p}v_{i,p'}^{-1}\in\gamma_{D_i}K_{p\vee p'}
+                   \qquad(p,p'\in\mathcal P_i,\quad p\ne p').
+\end{equation}
+Each join factors through both of its readings. It has at
+most $k-1$ classes. Indeed a coarsening with $k$ classes
+would force each of the two partitions to be that same
+partition. This strict drop uses the identification of
+coincident pullbacks at the splitting step.
+
+Apply Lemma~\ref{lem:coset} at $r=k-1$ to $S$ and
+\eqref{eq:pairs}. The point $x'$ satisfies all these
+comparisons, even with exact equality. Thus it lies in the
+closure of the ordinary solutions including \eqref{eq:pairs}.
+For $k=1$ there are no such comparisons.
+
+\paragraph{One last copy for the finite reading.}
+Adjoin an unrestricted variable $z_i$ to each family, with
+profinite value $x_i$. Use the finite-index result of
+\S\ref{sec:inputs} on the resulting coset, with the exact
+equalities at this point between $v_{i,p}$ and $z_i$.
+It gives an ordinary solution of the conditions so far with
+$z_i$ agreeing with $x_i$ modulo $J_i$, and
+\[
+                   v_{i,p} z_i^{-1}\in\gamma_{D_i}(K_p J_i)
+                                          \qquad(p\in\mathcal P_i).
+\]
+These are finite-index directions since $J_i$ has finite index.
+By \eqref{eq:join}, \eqref{eq:pairs} and the last display,
+all hypotheses of \eqref{eq:cube} hold on the $s_i$ copies
+with normal subgroups $K_p$ and $J_i$.
+
+Take the resulting single word $v_i$ for each family.
+It has the right finite reading, since $\gamma_d J_i\subseteq J_i$.
+It agrees with each $v_{i,p}$ modulo $\gamma_d K_p$.
+At its original occurrence the corresponding map sends $K_p$
+into $K_h$. Thus all original comparisons hold at their
+required depths. This proves $P(k)$ and completes the induction.
+\end{proof}
+
+The depth at a later step can be very large. The induction
+uses only the strict decrease of the number of colors. There
+is no decrease requirement for the number of unknowns, the
+lengths of the formal inputs or the depths.
+
+\section{Decision and alternating words}\label{sec:decision}
+
+\begin{proof}[Proof of decision in Theorem~\ref{th:main}]
+Enumerate ordinary tuples. Each comparison is decidable on
+such a tuple. First check equality after $h$. When the
+discrepancy is a loop, use a spanning tree in the cover of
+the bouquet with vertices $F(h(B))$, by choosing one letter
+of each color. Reading the finitely many non-tree traversals
+gives the loop in a free basis of $K_h$. Truncated Magnus
+expansion through degree $d-1$ tests membership in
+$\gamma_d K_h$. Only the finitely many letters of this basis
+seen in the word are needed.
+
+In parallel enumerate finite groups and assignments to each
+target alphabet. In any such test the image of $K_h$ is the
+normal closure, inside the image group, of the differences of
+identified letters. Take its lower central term at the stated
+depth. Test all comparisons in this way, accumulating tests and
+including all prescribed readings. Each finite simultaneous
+test is decidable by mapping every source free group to the
+product of the finite groups used at its occurrences and
+computing its finite image.
+
+A failed test rules out an ordinary solution. If no test fails,
+compactness gives a profinite solution, since the closure
+of a subgroup is detected by all finite quotients. The density
+theorem then gives an ordinary solution with the readings
+specified. Exactly one of the searches finds a certificate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:odd}]
+For a nonempty alphabet $X$ let
+\[
+     E(X)=\langle x y^{-1}:x,y\in X\rangle,\qquad
+     O(X)=E(X)o\quad(o\in X).
+\]
+These are exactly the even and odd alternating words starting
+with a positive sign. The group $E(X)$ is a free factor of
+$F(X)$, by the change of basis to $x o^{-1}$ for $x\ne o$
+and $o$ itself. Thus the intrinsic completions embed in the
+ambient completions, using a coset for the odd words.
+
+Project $F(X)$ to the free product of the order-two groups
+generated by its letters. Read a reduced word there with
+alternating signs starting positive. This gives a retraction
+to the alternating words, natural for every letter map,
+since adjacent identical letters cancel at opposite signs.
+It preserves parity and on each parity class every finite
+reading of the result is controlled by an ambient finite
+group reading. Indeed the even subgroup of the free product
+is free on the $x o$, $x\ne o$, by the inverse alternating
+substitution. It has index two, so a finite-index subgroup
+of it contains a finite-index normal subgroup of the whole
+free product. Use the odd coset for the other parity.
+
+Given an alternating profinite solution, apply ordinary density
+retaining the parity and the finite tests just described, then
+use the retraction. This preserves every exact comparison and
+the alternating prescriptions. For decision the same tests
+can be constructed directly. Keep parity while multiplying
+the image of each successive letter with sign determined by
+the preceding parity, ignoring the input sign. Each update
+is an involution on a finite set. The finite permutation
+group of these updates suffices. Thus one can apply
+Theorem~\ref{th:main} with these finite conditions and
+retract the ordinary solution. Empty alphabets allow only
+the identity of even parity.
+\end{proof}
+
+\section{Consequences for tensor cancellation}\label{sec:tensor}
+
+Use the shared-label forms of \cite{Cancellation} on at least
+three sites. A multiplier $A$ over a field $k$ of characteristic
+zero is a form of a product of the split diagonal digits, with
+a finite diagram $P$, pair sizes and a descent class $\xi_A$.
+Let $G$ be a finite quotient through which the Galois action on
+$P$ factors. At a set of sites $I$ let $P_I$ record the digit
+assignments on supports containing $I$. Projection $P_I\to P_J$
+for $I\subseteq J$ forgets the other digits. The action can be
+conditional on all the containing supports.
+
+\begin{thm}\label{th:tensor}
+For $\xi_A=0$, the following are equivalent.
+\begin{enumerate}
+\item For all nonzero concise tensors $R,S$ over $k$,
+$AR\simeq AS$ implies $R\simeq S$.
+\item The same implication holds for permutation forms.
+\item For every $I$ with $|I|\ge3$ there is an ordinary odd
+alternating word on $P_I$ made of $G$-fixed letters, and
+these words can be chosen simultaneously so that all projections
+agree after free reduction.
+\end{enumerate}
+This is decidable from the finite diagram with its action.
+A negative answer gives a finite pair of permutation witnesses
+working for every class on that diagram. No chain condition
+on the supports, or bound on the sizes of $R,S$, is required.
+\end{thm}
+\begin{proof}
+By \wm{cancellation-words}{49}{Theorem 1.1} of
+\cite{Cancellation}, items 1 and 2 are equivalent to the
+existence of compatible $G$-fixed profinite odd words.
+The action equations as well as the projection equations
+are exact comparisons by letter maps. Apply
+Corollary~\ref{cor:odd}. An ordinary reduced word fixed by
+every permutation has every letter fixed, by uniqueness of
+its spelling. Conversely such a word is fixed.
+
+The two searches can use ordinary words for success and the
+finite levels of \wm{cancellation-words}{32}{the compatible
+word test} for failure. The latter are cofinal and the
+\wm{cancellation-words}{72}{failed-level construction} there
+gives the stated witnesses. This proof also gives a shorter
+route from all finite tests to cancellation. After lifting to
+ordinary words one needs only the ordinary comparison
+argument in \wm{cancellation-words}{214}{the ordinary word corollary} there.
+\end{proof}
+
+For example take the conditional permutation form of
+\wm{cancellation-words}{230}{the four-vertex example} there built
+on the edges of the complete graph on four vertices. A fixed
+assignment would be a three-coloring. But on each edge the
+three pairs in the word
+\[
+                        (1,2)(3,2)^{-1}(3,1)
+\]
+have different entries and admit fixed child letters. Both
+endpoint projections reduce to $1$. The criterion shows why
+even when there is no simultaneous assignment, a search for
+finite ordinary words always suffices on the positive side.
+
+\begin{cor}\label{cor:upper}
+Over a number field allow arbitrary supports, Galois actions
+and descent classes. Suppose the product comparison is required
+to preserve the multiplier labels shared by at least four sites,
+leaving all the input labels and the multiplier's triple labels
+free. Universal cancellation for these comparisons is decidable
+given the finite character data of \cite[\S8]{Cancellation}.
+Failure disproves ordinary cancellation as well.
+
+The same test decides ordinary cancellation if the class has a
+presentation by triangle colors with zero residual upper class
+in which, in each character coordinate, no two distinct
+nonzero sums differ by a root of unity.
+\end{cor}
+\begin{proof}
+In \wm{colored-ancestry}{69}{the character diagram} use
+one upper word per support, equivariant and compatible on
+projections. For each triple, subgroup and character take one
+more word on the set of upper contexts with nonzero character
+sum. Its projections to strictly larger supports are prescribed
+by the upper words. These are all exact comparisons by letter
+maps. Use Corollary~\ref{cor:odd} with
+\wm{colored-ancestry}{102}{Theorem 8.2} and
+\wm{colored-ancestry}{544}{Corollary 10.2} of \cite{Cancellation}.
+\end{proof}
+
+\begin{cor}\label{cor:five}
+Over a number field with five sites and one full letter,
+apply the preliminary tests of \cite[\S25]{Cancellation}.
+For arbitrary sizes of the other alphabets, supports and
+actions the following tests terminate.
+\begin{enumerate}
+\item The necessary support test of
+\wm{support-words}{29}{Theorem 32.1} of \cite{Cancellation}.
+It decides cancellation if within each individual table no
+two distinct nonzero entries differ by a root of unity.
+\item Both the necessary and the sufficient tests of
+\wm{transport-words}{100}{Theorem 70.1} there on surviving
+classes. In particular cancellation is decidable if all
+components are separated in the sense of that theorem,
+or if the finite incidence congruences of
+\wm{incidence-phases}{78}{Theorem 71.1} are solvable.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+All these diagrams use finite alphabets and maps of letters,
+with the relevant coefficients already used in choosing the
+alphabets. Apply Corollary~\ref{cor:odd} to the indicated
+diagrams and use the implications of the cited theorems.
+\end{proof}
+
+The argument does not turn arbitrary equations in profinite
+matrix algebras into letter comparisons. In particular the
+general phase test of \cite[\S54]{Cancellation} involves matrix
+entries of products, beyond the hypotheses of
+Theorem~\ref{th:main}.
+
+\paragraph{Reproducible checks.}
+The companion \texttt{check\_word\_faces.py} exercises
+\eqref{eq:correction} on 305 loop patterns and 1,593
+unrestricted patterns. It also computes the corrections
+directly in finite readings, checks approximate faces
+at relative depths through three, and tests the effect
+of creating new cancellations by letter maps.
+The order of correction matters. On a single alternating
+string of four slots of the same color, use the shorter
+value $x_1 x_2^{-1}$ and start the long row at one.
+Left-to-right correction gives
+$x_1x_2^{-1}x_3x_4^{-1}$. Reversing the order while
+still merging the right slot onto the left gives
+$x_3x_4^{-1}$, losing the middle and right faces.
+
+\begin{thebibliography}{9}
+\bibitem{Marginals} Tensor Galois,
+\wm{Word-Marginals}{47}{An integral basis for free group comparisons},
+especially \S\S21, 30, 37, 42, 44 and 46.
+\bibitem{Cancellation} Tensor Galois,
+\wm{Tensor-Cancellation}{26}{Cancellation by conditional labels},
+especially \S\S1, 13, 32 and 70--71.
+\end{thebibliography}
+
+\end{document}

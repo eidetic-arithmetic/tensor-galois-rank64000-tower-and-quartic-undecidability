@@ -1,0 +1,3 @@
+Paired lists: 7381 words and 59048 identifications
+Sharp switch witnesses: 80 pairs of depths through t=9, d=10
+Priority paths: 10000 ordered systems, 60000 pair bounds, 7584 attaining Q-2

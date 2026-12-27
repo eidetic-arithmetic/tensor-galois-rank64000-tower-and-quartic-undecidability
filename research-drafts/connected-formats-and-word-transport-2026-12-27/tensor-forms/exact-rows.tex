@@ -1,0 +1,267 @@
+\section{Recovering exact rows with prescribed finite readings}
+\label{xr:section}
+
+We give a sufficient relative problem for exact
+lifting, including density. In contrast with a
+test just for existence, the row words themselves
+may have prescribed readings in arbitrary finite
+groups. We also solve the relative problem for
+one class of presentations.
+
+All alphabets in this section are finite and
+nonempty. Take variables $v_i\in F(X_i)$, and row
+words $w_a\in F(R_a)$, where a row $a$ has
+$r_a\ge1$ positions. At position $l$ of this row
+use letter maps
+\[
+       R_a\xrightarrow{f_l}Y_l\xleftarrow{g_l}X_{i(l)},
+                  \qquad f_l\ \text{surjective}.
+\]
+We suppress the row index on its maps and sets.
+The exact equation is $f_l(w_a)=g_l(v_{i(l)})$.
+One can use a fixed second value instead.
+One can also impose extra equations on the $v_i$
+alone as in \S\ref{oa:section}. Use full profinite
+completions, taking closures of all indicated
+normal subgroups.
+
+At $l,m$ in a row let $Z_{lm}$ be the components
+of the bipartite graph with edges
+$(f_l(x),f_m(x))$ for $x\in R_a$. Denote the
+reading $Y_l\to Z_{lm}$ by $h_{lm}$.
+
+\begin{thm}\label{xr:recover}
+Take an exact profinite solution. Put $d_a=2^{r_a-1}$.
+To approximate that point by exact ordinary
+solutions in every finite reading, it is necessary
+and sufficient to approximate it by ordinary
+solutions of the extra equations and the following
+relative comparisons:
+\begin{equation}\label{xr:row}
+   f_l(w_a) g_l(v_{i(l)})^{-1}\in
+          \gamma_{d_a}\ker F(h_{lm})\qquad (m\ne l).
+\end{equation}
+Use the same fixed second values where applicable.
+For a one-position row there are no comparisons.
+\end{thm}
+
+\subsection{Adding directions of finite index}
+
+\begin{lem}\label{xr:direction}
+Let $S$ be a coset of a subgroup of a finite
+product of finitely generated free groups. At a
+point of its ambient profinite closure suppose
+we have finitely many exact equalities
+$f(x)=g(x)$ in completed finitely generated
+free groups, for homomorphisms of the product
+or constant maps. To each attach a finite-index
+normal subgroup $J$ of its ordinary target
+and a depth $n\ge1$. The point remains in the
+closure of the ordinary elements of $S$ satisfying
+all the conditions
+\[
+                     f(x)g(x)^{-1}\in\gamma_n J.
+\]
+\end{lem}
+\begin{proof}
+Impose any desired finite readings of the point
+on $S$, including the common values in the
+corresponding quotients modulo $J$. This still
+gives a coset with the point in its closure.
+Write its elements as $ku$ with $u$ fixed and
+$k$ in its direction subgroup. For each pair
+of maps the two varying parts are homomorphisms
+of that subgroup into $J$, taken trivial at
+constant maps. Modulo $\gamma_n J$ the condition
+compares these two parts with the fixed right
+factor $f(u)g(u)^{-1}$ on the first. Thus in
+a finite product of the groups $J/\gamma_n J$
+we need a subgroup to meet a coset of a product
+of diagonals. These groups are finitely generated
+nilpotent by finite index. Every finite test of
+this intersection succeeds by the closure hypothesis:
+each finite test on $J$ is controlled by a finite
+test on its ambient group, taking the core of
+the kernel. Apply the nilpotent coset theorem
+as in Theorem~\ref{oa:stages}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{xr:recover}]
+Only sufficiency requires proof. Fix all finite
+readings to retain and let $J_a$ be the kernel
+of the combined readings of $w_a$. For each $l$,
+$f_l(J_a)$ is normal of finite index. Apply
+Lemma~\ref{xr:direction} to the coset of ordinary
+solutions of the relative problem, with the exact
+row equations and these finite-index groups at
+depth $d_a$. Fix the original readings as well.
+
+Now at position $l$ the required left correction
+belongs to the intersection of the $\gamma_{d_a}$
+of the following $r_a$ normal subgroups of $F(Y_l)$:
+\[
+              f_l(J_a),\qquad
+              f_l(\ker F(f_m))=\ker F(h_{lm})
+                           \quad(m\ne l).
+\]
+Indeed along any path joining two letters of $Y_l$
+their difference lifts with trivial $m$-reading,
+by multiplying row differences along consecutive
+pairs. Such differences normally generate the
+kernel, and the opposite inclusion is immediate.
+By \cite[\S13, Theorem 13.1]{Cancellation} the
+correction is a product of bracketed commutators
+with an entry from each subgroup, using all orders
+and bracketings and counting a single entry when
+$r_a=1$. Lift each entry in the indicated subgroup
+of $F(R_a)$. The resulting product belongs to
+$J_a$, corrects position $l$ and is trivial in
+every other position. Use these left corrections
+successively. This yields the required exact
+ordinary solution.
+\end{proof}
+
+
+\subsection{Separate trees at the variables}
+
+Consider now any list \eqref{oa:comparison},
+including prescriptions. Exact equalities can be
+written at depth one with $h$ the identity. Make
+a separate copy of each variable at each of
+its occurrences, with the partition of its
+alphabet pulled back from the target reading.
+
+At every variable put the copies at the leaves
+of a rooted tree, labeled by those partitions.
+Pad with unary nodes so all leaves are at level
+zero and the roots are at a common level $L\ge1$,
+increasing toward the roots. Each node coarsens
+all its children. Whenever two leaves have this
+node as their first common ancestor, their own
+partitions must have join equal to the node's
+partition.
+For each comparison require successive coarsenings
+of its target partition, one per level starting
+at the specified partition. At each level these
+must pull back at both ends to the partitions
+of the nodes then containing those leaves.
+For a prescription use just its variable end.
+Thus separate comparisons can use separate
+coarsenings, even on the same target alphabet.
+
+\begin{thm}\label{xr:tree}
+Under this tree condition ordinary solutions are
+dense among profinite solutions. Existence is
+decidable, including with prescribed finite group
+readings. In particular this holds if at each
+variable any two distinct nonconstant partitions
+pulled back along the comparisons have constant
+join.
+\end{thm}
+\begin{proof}
+Fix a profinite solution and a finite-index
+normal subgroup $J$ at each variable for the
+desired approximation. Denote the kernel of a
+partition $p$ on that variable by $K_p$. Recall
+$K_p K_q=K_{p\vee q}$ since these kernels are
+normally generated by the differences of
+identified letters.
+
+Use the bound $b_r(d)$ of
+\cite[Theorem 13.4]{Cancellation}: pair
+agreement modulo $\gamma_{b_r(d)}(K_iK_j)$,
+for any $r$ normal subgroups of a free group,
+allows simultaneous agreement modulo
+$\gamma_d K_i$. Choose $d$ at least the
+largest given depth and at least one, and $D$
+at least $b_{r+1}(d)$ for each number $r$ of
+occurrences of one variable.
+
+Keep the original comparisons on the separate
+copies. At each parent add comparisons
+between every two leaves in different children,
+using the identity maps and the parent
+partition at depth $D$. This expanded problem
+has the repeated profinite solution. It satisfies
+Theorem~\ref{oa:stages}: use the original
+comparisons at level zero, then the added
+comparisons at each successive level. Earlier
+added comparisons carry the current ancestor
+partition. Consequently the repeated point
+is in the closure of the ordinary solutions of
+the expanded problem.
+
+Adjoin one free variable $z$ at each original
+variable, with that same profinite value. By
+Lemma~\ref{xr:direction} obtain an ordinary
+solution in which $z$ has the desired readings
+and each leaf value $a$ of partition $p$ satisfies
+\[
+                         a z^{-1}\in\gamma_D(K_pJ).
+\]
+Indeed these are finite-index directions. At
+each variable glue all its leaf values and $z$
+simultaneously, for their kernels $K_p$ and
+the subgroup $J$. The required agreements hold
+by the extra comparisons at the first common
+ancestors and the last display. The resulting
+ordinary word has the required finite readings
+and differs from each leaf value by an element
+of $\gamma_d K_p$. This preserves each original
+comparison because the partition there pulls
+back to $p$. This proves density. For the
+decision procedure again enumerate ordinary
+solutions and finite obstructions.
+
+For the last assertion group occurrences by
+their partitions at level one, using the original
+target readings. At level two take the constant
+partitions everywhere. This is an allowed
+coarsening even when a root has just one child.
+\end{proof}
+
+\begin{cor}\label{xr:consequence}
+In Theorem~\ref{xr:recover} apply the tree
+condition just to the relative comparisons and
+the extra equations on the $v_i$. If it holds,
+ordinary exact solutions are dense in all
+profinite solutions and the exact problem is
+decidable. For instance it suffices that all
+the two-position graphs have at most two
+components, in the absence of extra equations.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{xr:tree} first, then
+Theorem~\ref{xr:recover}. For the example all
+pullbacks have at most two classes. Distinct
+partitions into two classes have constant join.
+\end{proof}
+
+\paragraph{Odd words.}
+For the exact equations we can require all words
+to be odd alternating words, with prescriptions
+of this kind. Indeed these words embed in the
+ordinary free groups and their completions as in
+\cite[\S1]{Cancellation}. Approximate there,
+preserving length parity. Map $F(X)$ to the
+free product of the order-two groups generated
+by its letters. Odd elements there identify
+naturally with odd alternating words, by taking
+a reduced expression with alternating signs
+starting positive. This identification commutes
+with letter maps, since two adjacent equal letters
+then cancel with opposite signs. It also respects
+the required profinite topologies: the even
+subgroup of the free product is free on the
+products $x x_0$ for $x\ne x_0$, as is seen by
+the inverse alternating substitution, and has
+index two. Each finite test of the even group
+can therefore be imposed by retaining a finite
+reading before the map, using the core of the
+kernel and a fixed odd origin. Thus the corrections
+also yield density for odd words. The same
+argument works with an even requirement at any
+of the variables. Here these parity conclusions
+are for the \emph{exact} equations alone, with
+the tree condition applied to a sufficient system
+of relative comparisons.

@@ -1,0 +1,963 @@
+\section{Conditional lists and rectangular Fourier supports}\label{cp:lists}
+
+We use the five sites, singleton full digit, fields $K_H$, color
+groups $C_H$ and tables $m_{ij,H,\chi}$ of \S\ref{hp:conditional}.
+In particular the multiplier can have arbitrary Galois sets on
+the facets, and the conditional list at a triple can vary with
+both facet letters.  First apply Lemma~\ref{hp:rational} and the
+identically zero test of Theorem~\ref{hp:lists-main}.  Write
+$B^\vee=\Hom(B,\Q/\Z)$.
+
+\begin{thm}\label{cp:all}
+Over a number field, on five sites with a singleton full digit,
+failure of cancellation against arbitrary concise tensors is
+equivalent to failure against forms with singleton full digits.
+It is also equivalent, after the preliminary tests, to the
+matrix discrepancy in \S\ref{cp:graph}.  This allows all
+conditional lists, including arbitrary patterns of zeros.
+In the matrix condition there is no bound on the sizes of the
+permutations.
+\end{thm}
+
+\begin{thm}\label{cp:main}
+In this setting suppose that, for all $i<j$, $H\le G$ and
+$\chi\in C_H^\vee$, the nonzero entries of $m_{ij,H,\chi}$
+have rectangular support.  That is, for subsets $A\subseteq
+Y_i^H$ and $B\subseteq Y_j^H$ depending on the table,
+\begin{equation}\label{cp:nonzero}
+        m_{ij,H,\chi}(a,c)\ne0\quad\Longleftrightarrow\quad
+                                a\in A,\ c\in B .
+\end{equation}
+Then cancellation is decidable by finite computations on the
+multiplier data.  In particular this covers all nowhere zero
+tables.  There is no restriction on the ratios of the nonzero
+entries.
+\end{thm}
+
+A useful change in the proof is to apply the path criterion
+\cite{Paths} before taking Fourier coordinates.  Its finite paths
+over a pair of facets provide a separate matrix for each edge.
+For rectangular supports this gives individual equations for
+the two one-variable factors of each matrix.  They may take
+infinitely many possible values.  We record their free abelian
+coordinates by Laurent variables and compare weighted models
+using a finite list of generators.  Partial supports require
+matching only some of the coordinates on any given transition.
+
+\subsection{The groups for the vertex equations}\label{cp:groups}
+
+Use the finite orbit graphs of \S\ref{ap:gd}.  A vertex $v$ of type $i$
+stands for a $G$-orbit $G/H$ of geometric vertices, with the
+identity coset as representative.  An edge $e$ between two
+vertices of types $i<j$ stands for a $G$-orbit $G/J$ of geometric
+edges with its representative running from a specified coset $z$
+to a specified coset $w$, where $J\le G_z\cap G_w$.  The edges
+are directed from smaller to larger type and may be parallel.
+Write
+\[
+                \partial_e\beta=
+               \operatorname{res}_J\beta_z-\operatorname{res}_J\beta_w
+\]
+for equivariant vertex values over the vertex fields.  Transport
+all data when changing representatives.
+
+Choose $m\ge2$ even and killing all $C_H$.  There are computable
+finite groups $B_H\subseteq\Br(K_H)$ containing $C_H$, closed
+under transport and restriction, with the following property.
+They depend only on $L/k,m$ and the supports of the $C_H$.
+
+\begin{lem}\label{cp:bound}
+Suppose the graph has all five types, and for each geometric pair
+of distinct types has at least one geometric edge of stabilizer
+$1$.  If a family of values in $C_J$ on its edge orbits is of
+the form $\partial_e\beta$ for arbitrary equivariant Brauer
+classes at the vertices, then it is already of this form using
+$\beta_z\in B_{G_z}$.
+\end{lem}
+\begin{proof}
+By the edges of stabilizer $1$, all $m\beta_z$ have the same
+restriction $u$ to $L$.  It is $G$-invariant.  Put $g=|G|$ and
+$t=\operatorname{cor}_{L/k}u$, so the restriction of $t$ to $L$
+is $gu$.  Thus $gm\beta_z-\operatorname{res}_{G_z}t$ restricts
+to zero in $L$ and is killed by $g$.  Put $N=2g^2m$.  There is
+$c\in\Br(k)$ with $Nc=2gt$.  Indeed the right hand side has
+zero real invariants.  Take preimages at the finitely many
+nonarchimedean places of its support and correct their sum by an
+$N$-torsion invariant at one fresh finite place.  Apply Brauer
+reciprocity \cite[Ch.~VIII]{Class}.  Subtracting the restrictions
+of $c$ leaves the edge values unchanged and puts all vertex
+classes in $N$-torsion.
+
+Take a list of places of $k$ containing the ramified and infinite
+places and all places under the supports of the $C_H$.  Adjoin
+one unramified representative for every conjugacy class of cyclic
+decomposition subgroups in $G$, using Chebotarev.  Use for $B_H$
+the $N$-torsion supported over this list.  At any omitted place
+move the whole family of local invariants into the corresponding
+representative, adding there.  More explicitly, identify the two
+$G$-sets of places of $L$ by choosing places with equal decomposition
+group, and use the induced bijections on subgroup orbits.  All
+local restriction degrees are preserved since these are unramified
+places with the same stabilizers.  This operation preserves transport
+and totals and contributes zero to every edge difference, as the
+differences were zero over the omitted place.  This proves the
+claim.
+\end{proof}
+
+At an edge use $\chi_e\in B_J^\vee$, with the equation
+\begin{equation}\label{cp:flow}
+           \sum_e\chi_e(\partial_e\beta)=0
+        \qquad\text{for all equivariant }\beta_z\in B_{G_z}.
+\end{equation}
+Only $\chi_e|_{C_J}$ will enter the tables.  The larger groups
+let us use edges of stabilizer $1$ to keep the geometric vertices
+distinguishable even when a required list has no points over a
+larger field of definition of its labels.
+
+\subsection{A discrepancy on an orbit graph}\label{cp:graph}
+
+At each vertex $v$ with representative of stabilizer $H$ take
+finite $H$-sets $X_v^-,X_v^+$ and an $H$-equivariant bijection
+\begin{equation}\label{cp:perm}
+ Y_i\times X_v^-\longrightarrow Y_i\times X_v^+,\qquad
+                              (a,x)\longmapsto(b,y).
+\end{equation}
+This gives the two sides of a bipartite graph with transitions
+$x\to y$ labeled by $\lambda=(a,b)\in P_i=Y_i\times Y_i$.
+Require at least one state fixed by $H$ on each side.
+Transport these sets and transitions to the other cosets in
+the orbit.  At $e$ of stabilizer $J$ take matrices $U_e,V_e$
+over $\Q(\zeta_m)$, $\zeta_m=\exp(2\pi\sqrt{-1}/m)$, indexed
+respectively by the two left and the two right state sets
+fixed by $J$ at $z,w$.  Require
+\begin{equation}\label{cp:matrix}
+      M(a,c)U_e(x,x')=M(b,d)V_e(y,y'),\qquad
+                         M=m_{ij,J,\chi_e|_{C_J}},
+\end{equation}
+on every pair of $J$-fixed transitions at these endpoints,
+with labels $\lambda=(a,b)$ and $\mu=(c,d)$.  Transport this
+equation and the matrices on the orbit of geometric edges.
+
+For every geometric pair $z,w$ of types $i<j$ and subgroup $I\le G_z\cap G_w$
+use one auxiliary pair of nonnegative rational matrices,
+denoted $U_{z,w,I},V_{z,w,I}$, required to respect transport.
+Use \eqref{cp:matrix} at $I$ with these matrices and with
+$M=m_{ij,I,0}$.  Require the following support conditions on
+each side.
+\begin{enumerate}
+\item A nonzero entry at a geometric edge of stabilizer $J$
+requires a positive auxiliary entry at $J$ on the same states.
+\item Positive auxiliary entries at $I$ require positive
+auxiliary entries at every subgroup of $I$ on the same states.
+\item At $1$ all auxiliary entries are one.  This is compatible
+with the equation since $m_{ij,1,0}$ is the geometric size of
+the conditional alphabet and is constant.
+\end{enumerate}
+
+The discrepancy required, in addition to \eqref{cp:flow} and
+all these equations, is
+\begin{equation}\label{cp:distinguish}
+      \sum_{(x_v)}\prod_e U_e(x_z,x_w)
+          \ne
+      \sum_{(y_v)}\prod_e V_e(y_z,y_w) .
+\end{equation}
+Here the sums choose states fixed by the whole vertex group
+at each representative, on the indicated side.  Transport the
+choices to the specified cosets.  Take one factor per edge
+orbit, omitting the auxiliary equations.  Multiplying both
+matrices of one edge by the same nonzero scalar has no effect
+on the distinction.
+
+\begin{lem}\label{cp:extract}
+Failure of cancellation gives a graph with such a discrepancy.
+\end{lem}
+\begin{proof}
+Use the path criterion of \cite[\S2]{Paths}.  Lift each triple
+color to a cocycle killed by $m$, using surjectivity of the power
+map on geometric points, and use the actual triangle boundary
+for the coefficient cocycle.  A failure gives separated diagrams
+$X,Y,Q$ and a diagram comparison $P\times X\to P\times Y$,
+where $P$ is the multiplier diagram.  The counts of outgoing
+arrows by weight ending on the two sides differ at a finite
+level.  This continues to hold at arbitrarily high levels for
+some start, by the postcomposition argument in the passage to
+the limit in \cite[\S2]{Paths}.
+
+We record two details about taking the level high enough.  Start
+at an object, an equivariant map into $X$ or $Y$.  Use the finite
+path graphs of the comparison.  Choose equivariant paths from
+the given starting readings on all supports of size at least
+three, agreeing under projection, and ending on a common side.
+At high enough level their endpoints automatically give a unique
+object on that side.  In fact for profinite paths the geometric
+lifting by successive corrections in \cite[\S4]{Paths} uses
+only the starting map and the common final side.  It gives a
+full path, hence an endpoint map.  The endpoint on every vertex
+is determined by the triple projections by separation, and thus
+the map is unique and equivariant.  There are only finitely many
+possible bad tuples of endpoints.  Existence at arbitrarily
+high levels would give one at the profinite level by compactness.
+
+Secondly, at a triple component $r$ of $Q$ a path fixed by
+its absolute stabilizer $\Gamma_r$ has the same signed reading
+counts modulo $m$ as an ordinary path fixed by that stabilizer,
+once the level is high enough.  This follows in the profinite
+limit by the fixed path lemma of \cite[\S5]{Paths}, and at high
+enough level by the same compactness argument for the finite
+set of count vectors.  An ordinary fixed path after reduction
+uses only fixed steps.  In particular its signed evaluation of
+the triple colors is the restriction of a class in $C_J$ where
+$J$ is the image of $\Gamma_r$ in $G$.  The evaluation before
+restriction is determined by these counts.  This assertion
+uses the chosen torsion cocycles and the usual evaluation of
+an equivariant list at a fixed reading, or Shapiro's isomorphism
+on its orbit.
+
+Now fix such a level and a starting object witnessing failure.
+Use one graph vertex for an orbit of components of $Q$ on $J_i$
+and one edge for an orbit on $F_{ij}$.  Use images of absolute
+stabilizers and the cosets given by projection as in
+\S\ref{ap:gd-extract}.  The map on the full digit is a matching
+since $P_V$ is a singleton.  Thus the path on each full component
+is determined by the side of the end.  The remaining choices
+of paths are independent facet paths, one per vertex orbit,
+then independent triple paths, one per edge orbit with prescribed
+projections to the two chosen facet paths.  In both cases the
+paths are fixed by the absolute stabilizer of the chosen component.
+Indeed all projection equalities to larger supports are exactly
+those just imposed, and the endpoint assertion supplies the
+object.  These choices therefore count the arrows with their
+full multiplicities.
+
+Use the group of normalized array classes on $Q$ generated by
+individual triangle actions of the $B_J$ restricted to the actual
+component fields.  It is finite abelian and contains all the
+outgoing weights by the signed evaluation just proved.  Take a
+complex character detecting the unequal multisets.  Pulling it
+back to the individual factors gives $\mathbf e\circ\chi_e$,
+and $d_3d_4=0$ gives \eqref{cp:flow}, since vertex classes can
+be pulled back from the vertex fields.  The character of an
+arrow is the product over the edge orbits of the evaluations
+on their signed triple counts.
+
+At each vertex of group $H$ take the two sets of facet paths
+from the specified start, according to their end side, fixed
+by the kernel of the absolute vertex stabilizer's map to $H$.
+This gives $H$-sets, and the $I$-fixed states use exactly the
+paths fixed by the preimage of $I\le H$.  Appending a step
+is a bijection on paths with a multiplier letter, with inverse
+given by appending the reverse step using the output letter.
+Since the kernel fixes all letters this gives \eqref{cp:perm}.
+There is a fixed state at the whole vertex stabilizer from
+the empty path, and on the other side by a rational letter.
+At a transported vertex the identification uses the actual
+Galois transport on paths.  This is well defined over the
+geometric cosets with the specified stabilizer action.
+
+For each edge take $U_e,V_e$ to be the sums of the character
+evaluations over the fixed triple paths with the two prescribed
+facet paths as projections, on the respective sides.  These
+are defined on all pairs of $J$-fixed states at the two geometric
+endpoints, since the absolute edge stabilizer fixes both paths.
+On choices fixed by the whole vertex groups the two total
+counts after applying the character are exactly the sums of
+\eqref{cp:distinguish}.
+
+For two transitions as in \eqref{cp:matrix}, append to each
+fixed triple path on the left a step with any fixed multiplier
+triple letter over $(a,c)$.  This is a bijection to the fixed
+triple paths on the right equipped with a fixed output letter
+over $(b,d)$.  The inverse appends the reverse step.  The upper
+projections are correct in both directions by the given facet
+transitions.  The signed evaluation adds the start color minus
+the finish color.  Consequently
+\[
+              m_{ij,J,\chi_e|_{C_J}}(a,c)\,U_e(x,x')
+         =    m_{ij,J,\chi_e|_{C_J}}(b,d)\,V_e(y,y').
+\]
+For each $I\le J$ use the preimage of $I$ in the absolute
+edge stabilizer and just count the fixed triple paths there.
+The same bijection proves the auxiliary equation.  At each
+geometric pair and $I$ sum these counts over all geometric
+edges above the pair with stabilizer containing $I$.  This
+gives a transported family.  The count for a geometric edge
+is well defined since its stabilizer fixes all the given states
+at its own subgroup, and changing the transport by that stabilizer
+acts on the counts at smaller subgroups by the prescribed
+transport.  Both support implications follow by inclusion of
+fixed sets.  At $1$ use constant entries one instead.  This
+proves the lemma.
+\end{proof}
+
+\subsection{Restricting to rectangles}\label{cp:restrict}
+
+We will prove the converse of Lemma~\ref{cp:extract} in
+\S\ref{cp:realize}.  For now assume \eqref{cp:nonzero} and
+that the preliminary tests have passed.  For each type $i$
+intersect all the projections to $Y_i$ of the nonempty
+rectangles in \eqref{cp:nonzero}.  If this intersection is
+empty, cancellation fails by Theorem~\ref{ca:main}.  Indeed
+the word at $J_i$ has to project from a word on every one of
+these rectangles.  Its counts modulo two would be supported
+on the intersection and have odd total.  If the theorem uses
+a larger splitting field, take the preimages of our subgroups
+there and extend the characters.  Their fields are unchanged.
+The witnesses of \S\ref{ca:necessity} have singleton full
+digits here since the multiplier does.  Otherwise choose the
+origins $0_i$ in these intersections.  They are rational, by
+the tables at $G$.
+
+At an incidence of $e$ at $z$ require the subgroup $J$ and the
+subset $A$ of its letters in \eqref{cp:nonzero}.  At $w$ use
+$J,B$.  Include also the corresponding requirements from the
+auxiliary equations at every $I\le J$.  The latter subsets
+contain the respective original ones, since a nonzero Fourier
+entry implies existence of a fixed letter, which persists at
+smaller subgroups.  Transport these requirements to the vertex
+representatives and include all transports under their groups.
+Include $(I,Y_i^I)$ there for each $I\le H$.
+
+At a vertex take the graph of \eqref{cp:perm} fixed by $I$.
+For a requirement $(I,A)$ use its subgraph of transitions
+with \emph{both} letters in $A$, retaining isolated states.
+A connected component is called complete here if it uses
+every letter of $A$ once at each state in the direction out
+of that state.  A component at $(I,A)$ lies in a component at
+$(I',A')$ if $I'\le I$ and $A\subseteq A'$.
+
+\begin{lem}\label{cp:rect}
+Given a discrepancy, we may choose one $H$-fixed transition at
+each vertex as anchor.  Its component for every requirement
+there is complete, contains that transition and transports
+equivariantly.  In the sums restrict the states at each vertex
+to the full alphabet component of the anchor at $H$.  Replace
+each edge matrix by zero outside the product of the two
+corresponding anchor components, keeping all entries on that
+product, which are nonzero.  The anchors can be chosen so the
+distinction persists with these changes, and the corresponding
+auxiliary matrices restrict the same way for the required pairs
+and subgroups.
+\end{lem}
+\begin{proof}
+Consider any occurrence of \eqref{cp:matrix} with a nonzero
+entry, say at $(x,x')$ on the left.  For all $a\in A,c\in B$,
+the transitions out of those states then have $b\in A,d\in B$
+and the resulting right entry is nonzero.  The same holds
+backwards.  This propagates to the whole product of the
+components on the two sides of matching parity.  Indeed the
+component at each endpoint has an incident transition at the
+given state and paths of the same parity can be made equally
+long by reversals.  Thus both components are complete, and
+the entries are nonzero throughout the indicated product.
+
+Partition the states fixed by each whole vertex group, on the
+two sides together, by the tuple of their components for all
+the requirements there.  Split the difference of sums by the
+resulting tuples at all vertices, and take a part with nonzero
+difference.  Some choice of states in this part contributes a
+nonzero product.  Apply the preceding paragraph to its entries
+and to the positive auxiliary entries on the same states.
+All required components are therefore complete, also for the
+transports and the full alphabets.  Use the transition out of
+each chosen state with the rational origin as anchor.  It is
+fixed by the vertex group and lies in all these components.
+Their choice is equivariant by fixedness of the anchor.
+
+For the full alphabets retain the anchor component of the
+whole graph at $I=1$ and within its fixed graphs at $I\le H$
+use the full alphabet anchor components.  For the sums use
+the latter at $H$.  Among these states the product of the
+restricted edge entries is zero off the chosen part.  In fact
+membership in the components at the edge incidences forces
+membership also for their transports on fixed choices and
+for their larger auxiliary components by inclusion.  The
+full alphabet components at lower subgroups already contain
+the one at $H$.  This proves the distinction.  Equations with
+the matrices restricted to the components remain valid since
+an allowed letter at a state in a complete component is matched
+to an allowed letter and a state in the same component, in
+both directions.  The two support implications follow from
+the component inclusions.  Unused auxiliary matrices may be
+taken zero, with entries one at $1$ throughout.
+\end{proof}
+
+In using this lemma, fixed graphs at lower subgroups mean the
+chosen full alphabet components.  We need not identify them
+with all fixed states of a single new action.  We will construct
+such an action from their counts.  In particular all prescribed
+components at $(I,A)$ lie in the chosen full alphabet graph
+at $I$.  On the two components at an edge equation
+\eqref{cp:matrix} becomes
+\begin{equation}\label{cp:transfer}
+ \frac{V_e(y,y')}{U_e(x,x')}=
+      D_e(\lambda,\mu):=\frac{M(a,c)}{M(b,d)} .
+\end{equation}
+Normalize by dividing both matrices by the entry at the two
+left anchors.  The matrices on the components are now unique
+by the same parity argument.  This applies to the auxiliary
+matrices too, where they are positive rational.
+
+\subsection{Separating the unbounded coordinates}\label{cp:record}
+
+At each occurrence of \eqref{cp:transfer}, including the auxiliary
+ones, decompose at the two anchor labels $\lambda^0,\mu^0$ by
+\begin{equation}\label{cp:pieces}
+ D(\lambda,\mu)=d\,p(\lambda)q(\mu)K(\lambda,\mu),
+ \qquad
+ d=D(\lambda^0,\mu^0),\quad
+ p(\lambda)=D(\lambda,\mu^0)/d,\quad
+ q(\mu)=D(\lambda^0,\mu)/d.
+\end{equation}
+Thus $K$ is one whenever either argument is its anchor.
+For any state $x$ at a vertex record the label $h_x$ of the
+transition incident there using the rational origin in the
+direction out of $x$.  At a right state this means output letter
+equal to the origin.  This label commutes with transport and
+does not change on passage to smaller stabilizers.
+
+\begin{lem}\label{cp:split}
+On the components of Lemma~\ref{cp:rect} the normalized
+matrices have the form
+\begin{align}
+ U(x,x')&=r_p(x)r_q(x')L^-(h_x,h_{x'}),\nonumber\\
+ V(y,y')&=d\,s_p(y)s_q(y')L^+(h_y,h_{y'}),\label{cp:form}\\
+ s_p(y)&=p(\lambda)r_p(x),\qquad
+ s_q(y')=q(\mu)r_q(x'),\nonumber\\
+ L^+(h_y,h_{y'})&=K(\lambda,\mu)L^-(h_x,h_{x'}).\nonumber
+\end{align}
+The one-variable functions take value one at their respective
+anchors.  They depend just on the endpoint transition graph at
+the indicated subgroup and the displayed function $p$ or $q$.
+The mixed matrices $L^\pm$ are determined by the two graphs
+projected to the labels $h$, with transition labels retained,
+and by $K$ and the projected anchors.
+\end{lem}
+\begin{proof}
+Set the second transition to its anchor.  Use $U$ at the second
+left anchor and $V/d$ at the second right anchor for $r_p,s_p$.
+The first equation of one variable follows.  Normalization and
+connectedness give uniqueness.  Do the same at the other endpoint.
+Dividing out these factors gives matrices with ratio $K$, equal
+to one whenever one state is its anchor.  Keep the transition
+at the second endpoint fixed at the one with label $h_{x'}$.
+Follow any even path from the left anchor to $x$ at the first
+endpoint, alternating that second transition and its inverse.
+The resulting mixed value depends on $x'$ only through $h_{x'}$.
+The symmetric argument gives dependence on $x$ only through
+$h_x$.  Both arguments apply also on the right.  Projecting
+connected graphs preserves connectedness, so the last equation
+of \eqref{cp:form} with the left anchor value one determines
+the mixed matrices on the projected graphs.
+\end{proof}
+
+We now specify finite choices at a vertex.  Besides its type,
+stabilizer $H$ and anchor label, record the two $h$ labels at
+its anchor endpoints.  Choose an $H$-stable family of requirements
+$(I,A)$ as above, including the full alphabets and with both
+anchor letters in every $A$.  Use an $H$-stable subset of the
+following finite list of requests.  A request consists of a
+requirement $(I,A)$ and a function $p$ on $A\times A$ occurring
+at this endpoint in \eqref{cp:pieces}, with an indication
+whether the equation is auxiliary.  Use only requests on
+chosen requirements.  Transport requests from incident cosets
+back to the representative.  These lists are finite since all
+alphabets, subgroups, characters and anchors are finite in
+number.  For the function identically one always use $r=s=1$
+without a request.  An edge is permitted only if the requirements
+and requests for itself and all its auxiliary equations are
+present at both endpoints.
+
+For each possible $p$ use the subgroup $\Lambda_p$ of
+$\Q(\zeta_m)^\times$ generated by its values.  Use the same choice of
+coordinates for transported functions.  Its torsion and free
+abelian coordinates are effective.  For example use the valuations
+at the finitely many primes involved and the logarithms of the
+absolute values at the archimedean embeddings.  The image of
+the group generated by the values in these real coordinates is
+discrete by the unit theorem and the integral finite valuations,
+with kernel the roots of unity.  Enumerate integer relations
+modulo roots of unity and certify independent columns by nonzero
+real minors using successive approximations.  The ranks so
+certified eventually add to the number of generators, since a
+discrete group in a real vector space is a lattice in its span.
+Saturating the found relations gives the entire kernel modulo
+roots of unity.  Integer basis changes and the actual products
+on those relations give the free basis lifts and torsion group.
+An auxiliary function uses only positive rational values, hence
+all its possible one-variable entries are positive rational.
+
+At $J\le H$ a left or right state has the following record.
+\begin{itemize}
+\item It has a label $h\in P_i^J$.
+\item For each requirement $(I,A)$ with $I\le J$ use a bit
+$\epsilon_{I,A}$ indicating membership in its component.
+Require invariance under $J$, value one for full alphabets
+and $\epsilon_{I,A}\le\epsilon_{I',A'}$ for $I'\le I$,
+$A\subseteq A'$.
+\item For each request $(I,A,p)$ with $I\le J$, including
+its auxiliary indication, use a value in $\Lambda_p$.  These
+coordinates are required to be invariant under $J$, so one
+uses one value per $J$-orbit of these requests.  When the
+corresponding bit is zero, this value is unused.
+\end{itemize}
+For $J'\le J$ project records by retaining just the bits and
+requests at $I\le J'$, with the same values.  This duplicates
+a coordinate when an orbit splits.  A transition record
+consists of left and right records and a label
+$\lambda=(a,b)\in P_i^J$.  Projection keeps $\lambda$.  Require
+for each indicated $(I,A)$
+\begin{equation}\label{cp:active}
+      \epsilon^-_{I,A}\mathbf 1_{\{a\in A\}}=
+                        \epsilon^+_{I,A}\mathbf 1_{\{b\in A\}} .
+\end{equation}
+When this common value is one call the transition active for
+that requirement, and require $s=p(\lambda)r$ for the values
+of each of its requests.  This is well defined on request
+orbits since $\lambda$ is fixed by $J$.  For an inactive
+requirement the two values are unrestricted.
+
+Call the label $h$, bits and all the torsion coordinates the
+finite part of the record.  At each $J$ prescribe nonempty
+supports of finite parts of left states, right states and
+transitions.  Here a transition includes the two finite parts
+and $\lambda$.  Require \eqref{cp:active}, the active torsion
+equations, and agreement with the $h$ convention on any
+transition whose start or finish letter is the origin.
+Require transport under $H$ and inclusion of projected supports
+at smaller subgroups.  Require the prescribed anchor transition
+with all bits one at $H$.  For every $(I,A)$ project the
+active transitions at $I$ to the graph on the occurring $h$
+labels of the states with bit one, still keeping the two sides
+separate.  Require this graph connected with the projected
+anchor present.  At an edge check the last equation of
+\eqref{cp:form} for its ordinary and auxiliary requirements
+on the respective pairs of these projected graphs.  This is
+a finite check.  Propagate values from the left anchors by
+multiplication and division by $K$ and check consistency on
+every transition pair.  Thus all mixed entries belong to
+$\Q(\zeta_m)^\times$, with positive rationals for the auxiliary
+matrices.  The normalized propagation also gives the same
+auxiliary matrices for coincident requests.
+
+It remains to record the free coordinates.  At $J$ they form a
+single lattice $\Z^b$ for a computable $b$ depending on the
+requests at this vertex and subgroup.  Use Laurent monomials
+$T^u$, $u\in\Z^b$.  Write $\alpha,\beta$ for finite parts
+on the left and right.  Each transition
+$t=(\alpha,\beta,\lambda)$ specifies a set $E_t$ of coordinates,
+those of the active requests, and the translation $\delta_t$
+on them given by the free coordinates of their $p(\lambda)$.
+Write $\pi_t$ for setting all variables outside $E_t$ to one.
+Use Laurent polynomials $n^-_\alpha,n^+_\beta$ for the state
+multiplicities and $N^-_t,N^+_t$ for the two marginals of
+transition multiplicities in the source and target free
+coordinates.  Require
+\begin{align}
+  \sum_{\beta,d'} N^-_{\alpha,\beta,(a,d')}&=n^-_\alpha
+                                      &&(a\in Y_i^J),\nonumber\\
+  \sum_{\alpha,a} N^+_{\alpha,\beta,(a,d')}
+                               &=n^+_\beta &&(d'\in Y_i^J),\nonumber\\
+               \pi_t N^+_t&=T^{\delta_t}\pi_t N^-_t
+                                            &&(\text{all }t).
+                                                   \label{cp:Laurent}
+\end{align}
+Use nonnegative rational coefficients, zero polynomials off
+the prescribed supports and nonzero polynomials everywhere on
+them.  The last equality permits the two marginals to be
+matched respecting the shifts.  Within each fiber of the active
+coordinates on one side match the multiplicities arbitrarily
+to those in the translated fiber on the other, which have the
+same total.  We require existence separately at each $J$.
+Solutions can be averaged over $N_H(J)$, with its action also
+on the free coordinates, and transported at conjugate subgroups.
+
+All these conditions hold for the discrepancy of
+Lemma~\ref{cp:rect}.  Use only the requirements and requests
+specified by the edges, the full alphabets and their transports.
+At $J$ count the states of the chosen full alphabet component
+and its transitions.  On a state there the value on a request
+at $I\le J$ with bit one is its value in that component for
+$(I,A)$ from Lemma~\ref{cp:split}.  Use one for unused values.
+Thus the records project as asserted and are equivariant by
+uniqueness.  Completeness gives \eqref{cp:active} and counting
+actual occurrences gives \eqref{cp:Laurent}.  In our finite
+choices we have kept the anchor normalization for the mixed
+matrices.  We do not impose
+a specified free or torsion value at a particular occurrence
+of the anchor.  For the converse we only need the equations
+of \eqref{cp:form} on active transition pairs, which follow
+directly from these conditions.
+
+\subsection{A finite comparison of sums}\label{cp:finite}
+
+Existence in \eqref{cp:Laurent} is decidable.  Drop the zero
+coordinates.  The last equations are Laurent linear congruences
+since $\ker\pi_t$ is the ideal generated by $T_j-1$ for
+$j\notin E_t$.  Extend $\delta_t$ by zero and replace each
+such congruence by the equality
+\[
+       N^+_t-T^{\delta_t}N^-_t
+             =\sum_{j\notin E_t}(T_j-1)(Z^+_{tj}-Z^-_{tj}).
+\]
+Here one can require both new unknowns in each difference
+nonnegative and nonzero by adding the same positive polynomial
+to both after splitting a signed coefficient vector.  This
+gives an ordinary homogeneous system.  Compute generators
+for its kernel over the rational Laurent ring by module syzygies,
+using inverse variables
+and the inverse relations.  These also generate the real kernel
+by flatness.  Apply \cite[Theorem~3.9 and \S6]{Dong} with both
+index sets equal to the full coordinate set and with all
+auxiliary vectors zero.  The face condition is automatic since
+a maximizing coordinate exists.  Positivity is exactly a nonzero
+polynomial in each coordinate with nonnegative coefficients.
+A real solution gives a rational one by fixing its finite monomial
+supports and using rational approximation in the resulting
+rational nullspace.  With no indeterminates use ordinary linear
+feasibility.
+
+For the sums \eqref{cp:distinguish} we now use all the records
+at $J=H$ with multiplicities in the top solution, and the
+functions of \eqref{cp:form} evaluated on their projections
+at each incidence.  Use the formula on the two states when
+both bits of the corresponding requirements are one and use
+entry zero otherwise.  The value of an edge uses its own
+subgroup for the two requests.  On the right include the factor $d$.
+A coefficient at $T^u$ counts the state with those free
+coordinates, so both sums are finite for fixed solutions.
+At each vertex take a finite list of generators of the rational
+Laurent kernel for \eqref{cp:Laurent} at $H$ on the prescribed
+supports.  Allow these generators as the top solutions for the
+comparison, \emph{with signed coefficients}.
+
+\begin{lem}\label{cp:span}
+For fixed graph and finite choices passing the preceding tests,
+a discrepancy using nonnegative solutions nonzero on the prescribed
+supports exists if and only if it exists using one such generator
+at each vertex.
+\end{lem}
+\begin{proof}
+The difference is multilinear over $\Q$ in the multiplicity
+vectors.  A common monomial shift of one vector scales both
+sums by the same nonzero number, since the same coordinates
+of that vertex enter on both sides of each incident edge by
+\eqref{cp:form} wherever the entry is nonzero, and the bits
+are unchanged by a shift.  Expanding in Laurent generators at
+each vertex now yields a discrepancy on generators.
+
+Conversely any signed solution is a difference of two solutions
+nonnegative and nonzero on the prescribed supports.  Take a
+solution positive in this sense, already known to exist.  Add
+finitely many positive multiples of its monomial shifts to
+dominate all negative coefficients of the signed solution,
+then one further copy to ensure nonvanishing in every coordinate.
+Subtract the vector added.  Multilinearity gives the claim.
+At the top subgroup the transport condition needs no further
+averaging since $H$ acts trivially on all its fixed records.
+\end{proof}
+
+This gives finite vertex labels by adjoining the chosen generator
+to the finite data.  The edge label specifies the two cosets,
+subgroup and character, with only finitely many possibilities.
+Use states on each side given by the finite parts and monomials
+of nonzero coefficient in the corresponding state polynomials,
+with that coefficient as signed weight.  To impose \eqref{cp:flow}
+take in addition at each state a choice of $u\in B_H$ and divide
+its weight by $|B_H|$.  The edge weights are $U_e$ and $V_e$
+as above times
+\[
+                        \mathbf e\big(\chi_e(\partial_e u)\big)
+\]
+using the two transported choices.  Put zero matrices on both
+sides for forbidden edges.  Orthogonality enforces
+\eqref{cp:flow}.  This reduces the question to equality of two
+finite models on all labeled multigraphs.
+
+Lemma~\ref{ap:models} holds also for signed rational vertex
+weights.  Merge identical rows as there and delete states of
+zero total weight, repeating to stability.  A label may have
+no remaining states.  The only place in that proof needing
+care is nonvanishing for the prescribed full table of the first
+reduced model.  Any assignment in that model giving the full
+table must be injective at each label by the separating rows,
+thus bijective.  All its contributions are the same nonzero
+product of the vertex weights, so their sum is nonzero.  The
+rest of the interpolation argument uses only nonvanishing.
+This proves that existence of a discrepancy in the finite data
+is decidable.
+
+\subsection{From a discrepancy to two forms}\label{cp:realize}
+
+Suppose the finite models differ.  Take a distinguishing graph
+and nonnegative solutions of the required supports using
+Lemma~\ref{cp:span}.  We explain first how to realize actual
+bijections.  The resulting transition graphs may be disconnected.
+We use the entire fixed graphs at each subgroup, with the equations
+from the records, and the entire fixed sets in
+\eqref{cp:distinguish}.
+
+\paragraph{Realizing records.}
+At a vertex of group $H$ construct three $H$-sets, two of states
+and one of transitions.  Each point carries a record at its
+stabilizer, transported around the orbit.  In a fixed-point
+mark at $J$ it contributes the projection of that record to
+$J$.  Use the solution at $H$ first.  In decreasing order of
+subgroup size, up to conjugacy, choose a solution at each
+proper $J$ that dominates all contributions at $J$ already
+placed in the state sets and both marginals for every transition
+type.  This is possible since finite parts lie in the allowed
+supports by projection, and one can cover any prescribed finite
+list of free coordinates by adding monomial shifts of a solution
+nonzero on every allowed finite part.  Each shift acts on the
+entire solution, but one may include shifts covering any
+specified term in either marginal.  Sum over the normalizer
+and scale up as needed.  Previously placed transitions still
+obey all active shifts after projection.  Subtract both their
+marginals, match the remaining marginals along the fibers in
+\eqref{cp:Laurent}, and average the resulting joint counts
+over the normalizer.  Each remaining nonnegative
+normalizer-invariant mark can be supplied by rational multiples
+of $H/J$ with specified records at the representative, since
+the $J$-fixed points of $H/J$ are the normalizer cosets.
+Clear all denominators by common scaling at this vertex.
+
+The source projection of the transition set, with its state
+record and input letter, has the same marks as the left state
+set times $Y_i$ by \eqref{cp:Laurent}.  This is equality with
+projected records at each subgroup.  It gives an equivariant
+isomorphism preserving those records.  Indeed descending on
+stabilizer size, previous matches contribute equally after
+projection, and the remaining points fixed by the current
+subgroup have exactly this stabilizer and can be matched in
+normalizer orbits.  The same argument applies at the target.
+Thus there is an actual bijection \eqref{cp:perm}.  On every
+fixed transition at every subgroup the corresponding projected
+records occur in the prescribed supports and obey the shifts
+and the torsion equations when active.  Define the matrices by
+\eqref{cp:form} on the indicated bits, extended by zero as above.
+Equation \eqref{cp:matrix} follows on pairs active at both
+endpoints by \eqref{cp:transfer}.  Otherwise both sides vanish
+by \eqref{cp:active} and rectangularity.  The same applies at
+the auxiliary equations for each required geometric pair and
+subgroup.  Use zero matrices for unrequired auxiliary equations
+except at $1$, where the full alphabet bits and the constant
+table give matrices of ones.  The support implications follow
+from nesting of the bits and the corresponding inclusions of the
+letter subsets.  At the whole vertex stabilizer the two sums
+have only been scaled by the same positive integer.
+
+\paragraph{Using arbitrary matrix discrepancies.}
+We have obtained all the data of \S\ref{cp:graph}.  From this
+point use any such data, without a support hypothesis on the
+tables.  This will prove the converse of Lemma~\ref{cp:extract}
+at the same time.  Include a rational vertex in each type if
+needed, with singleton state sets and identity comparison.
+Use auxiliary matrices of ones at $1$ and zeros at the other
+subgroups for the new pairs.  Over each orbit of geometric
+pairs of distinct types add a geometric edge orbit of stabilizer
+$1$ with character zero.  The geometric size is constant, so
+the new matrices can all be one with no change to the sums
+or equations.
+
+\paragraph{Fresh coordinates and the vertex equations.}
+Use the circulation groups $D_J$ of \eqref{hp:extra} and the
+characters $\theta_e$ of \eqref{hp:theta} on this geometric
+multigraph, choosing the split primes outside the support of
+the $B_H$.  On $C'_J=C_J\oplus D_J$ use
+\[
+                 \chi'_e=\chi_e|_{C_J}\oplus\theta_e .
+\]
+As in \S\ref{ap:gd-realize}, at each geometric edge $l$ the
+transported character $\chi'_l$ has order $m$, and the unit
+multiples of these characters are disjoint for different
+geometric edges of the same stabilizer.  The triangle circulation
+used there can be completed with the new edges of stabilizer
+$1$, since it is a circulation on the geometric graph.
+
+We need the following consequence of \eqref{cp:flow} even for
+vertex classes outside the finite color groups.  For arbitrary
+equivariant Brauer classes $\beta_z$ with every
+$\partial_e\beta\in C'_J$ we have
+\begin{equation}\label{cp:bigflow}
+                    \sum_e\chi'_e(\partial_e\beta)=0 .
+\end{equation}
+Project the vertex classes to the fresh coordinates by retaining
+their local invariants over the first prime of each fresh pair,
+putting the opposite invariants at the corresponding places
+over the second prime and zero everywhere else.  This gives
+Brauer classes by reciprocity and commutes with transport and
+restriction.  It keeps precisely the $D_J$ summands of the
+differences, though individual projected vertex classes can
+have arbitrary denominators.  Subtract these projections.
+The resulting differences lie in $C_J$, so their total evaluation
+is zero by Lemma~\ref{cp:bound} and \eqref{cp:flow}.  For the
+projected classes lift each circulation modulo $m$ to an
+integral circulation.  This is possible by lifting freely on
+the edges outside a spanning tree, then solving for the tree
+edges.  In \eqref{hp:theta} use those integer coefficients
+on the actual local invariants in $\Q/\Z$.  This gives the
+same evaluations on the differences, since these are killed
+by $m$.  Summation is now zero by the integral boundary equations
+at each geometric vertex.  This proves \eqref{cp:bigflow}.
+
+\paragraph{Conditional lists.}
+Use as facet labels all the actual states on the respective
+sides, retaining the geometric vertex as part of each label.
+At any pair of labels above $z,w$ prescribe the fixed-point
+marks of the two colored triple lists as follows.  For every
+subgroup $I$ of the stabilizer of the pair, call the mark
+active if its auxiliary entry on the chosen side and labels
+at $I$ is positive.  Otherwise set the
+entire mark to zero.  For an active mark prescribe the following
+Fourier entries on $C'_I$.
+\begin{itemize}
+\item For each geometric edge $l$ above $z,w$ of stabilizer
+exactly $I$ prescribe at $\chi'_l$ the two respective entries
+$U_l(x,x')$, $V_l(y,y')$ evaluated on the corresponding
+labels.  Include all cyclotomic conjugates and take zero at
+every unused nontrivial character.
+\item For the trivial entry use a common sufficiently large
+positive scalar times the corresponding auxiliary entries
+$U_{z,w,I}(x,x')$, $V_{z,w,I}(y,y')$.  Use one scalar for
+the geometric pair and subgroup and all their transports,
+on both sides.  At $1$ use a common scalar over all contexts
+of this triple.
+\end{itemize}
+These rules are consistent.  The first support implication
+ensures that every nonzero prescribed edge entry has active
+mark.  All entries there belong to $\Q(\zeta_m)$, and order
+$m$ and disjointness of unit multiples ensure compatibility,
+including conjugation and transport.  The auxiliary entries
+at active marks are positive rational.  At $1$ they are one.
+By the second support implication a larger stabilizer with active mark
+forces activity at smaller subgroups, so there is never a
+contribution to be subtracted at an inactive mark.  Apply
+the descending Fourier inversion construction following
+Theorem~\ref{hp:lists-main}.  Choose rational scalars at each
+stage large enough to dominate all existing contributions and
+give strictly positive counts for all colors at active marks.
+There are only finitely many requirements.  Clear denominators
+together, giving equal geometric sizes on the two sides.
+
+Take the triangle boundaries of these colors and use common
+sufficiently divisible pair sizes, giving two forms by
+\cite[Theorem~1.1]{Forms}.  Compare their products with the
+multiplier by the constructed bijections at the facets.  On each
+triple, at each combined context and subgroup of its stabilizer,
+the colored marks of the products agree.  Indeed at a prescribed
+nontrivial character this is \eqref{cp:matrix}, including the
+cases of zero entries.  The conjugates follow by cyclotomic
+conjugation.  At a trivial character it is the auxiliary
+equation with the same scalar, and the remaining entries
+are zero on both sides.  By Fourier inversion and descending
+subtraction of matched orbits this gives a comparison of the
+colored lists at the combined contexts, hence an isomorphism
+of products.
+
+\paragraph{Distinguishing the inputs.}
+An isomorphism of inputs must match the facet labels and the
+conditional lists up to differences of equivariant facet classes,
+by Lemma~\ref{hp:rational}.  There is a rational label above
+each added or existing rational vertex by the nonzero top
+multiplicities.  At subgroup $1$ all geometric pair marks are
+active.  Any translating class there belongs to $C'_1$ by
+subtraction of matched colors.  Since translation preserves
+Fourier support, the extra edge characters at $1$ force the
+geometric pair to stay the same.  Thus every facet label is
+matched above its own geometric vertex.
+
+Choose one label above each orbit representative fixed by its
+whole vertex group and transport the choices.  The corresponding
+facet classes give equivariant $\beta_z$ over the vertex fields.
+If the product of the entries on these choices on either side
+is nonzero, the mark at each edge representative is active,
+so $\partial_e\beta\in C'_J$ by subtraction of matched colors.
+Evaluating at the indicated characters and multiplying once
+per edge orbit cancels the translations by \eqref{cp:bigflow}.
+Thus the products of the entries of $U_e$ and $V_e$ on matched
+choices agree, with common scaling canceled.  This is automatic
+if both products are zero.  The comparison is a bijection also
+on the labels fixed by the vertex groups.  Summing contradicts
+\eqref{cp:distinguish}.  This proves both
+Theorems~\ref{cp:all} and \ref{cp:main}.
+
+\subsection{A single size parameter for arbitrary zeros}\label{cp:size}
+
+Even without \eqref{cp:nonzero} one can eliminate the graph,
+the auxiliary matrices and the choices of matrix coefficients
+from Theorem~\ref{cp:all}.  The remaining parameter bounds only
+the state sets of individual bijections.
+
+For $n\ge1$ list all types, subgroups $H$ and bijections
+\eqref{cp:perm} of \S\ref{cp:graph} with $|X_v^-|=|X_v^+|\le n$,
+up to renaming the states.  Call these the vertex labels.
+For each two labels of distinct types and each possible edge
+specification (cosets, $J$ and $\chi_e$), compute the space
+of pairs $U_e,V_e$ satisfying \eqref{cp:matrix} for which
+the auxiliary requirements can be met on these two vertex
+orbits alone.
+
+This is a linear space over $\Q(\zeta_m)$.  Indeed auxiliary
+families can be added, using the union of their positive supports,
+and then reset to one at $1$.  Thus among feasible auxiliary
+supports there is a largest, also usable simultaneously for
+all edge specifications on this pair of labels.  Determine it
+by enumerating supports satisfying transport and nesting, using
+rational linear feasibility with strict positivity on the
+indicated entries.  At least the supports concentrated at $1$
+are feasible.  For the largest support impose the corresponding
+zeros on $U_e,V_e$ and solve the linear equations.  Use one
+basis for each resulting space.
+
+\begin{cor}\label{cp:universal}
+After the preliminary tests, cancellation is equivalent to the
+following finite condition at every $n$.  At every vertex label
+choose a bijection and a function
+\[
+       \pi_v:(X_v^-)^H\longrightarrow (X_v^+)^H,\qquad
+       \delta_v:(X_v^-)^H\longrightarrow B_H .
+\]
+For every indicated basis pair at every edge specification and
+all choices $x_v,x_{v'}$ of fixed states at its endpoint labels,
+require
+\begin{equation}\label{cp:universal-shift}
+ U_e(x_z,x_w)=\mathbf e\big(\chi_e(\partial_e\delta(x))\big)
+       V_e\big((\pi_v x_v)_z,(\pi_{v'}x_{v'})_w\big).
+\end{equation}
+Subscripts $z,w$ indicate transport to the specified cosets,
+also for the two values of $\delta$.  Equivalently, a single
+family of such bijections and functions can be chosen for all
+finite vertex labels at once.
+\end{cor}
+\begin{proof}
+For fixed $n$ any discrepancy with the given size bound yields
+one using basis pairs, by multilinearity in the individual edge
+matrices.  Conversely every graph using the basis pairs admits
+the required auxiliary families by the maximal support construction.
+As in \S\ref{cp:finite}, take two finite models with states
+$(x,u)$, $u\in B_H$, on each side, using only $H$-fixed states
+$x$.  Use weights $1/|B_H|$ and edge weights given by the
+basis entries times $\mathbf e(\chi_e(\partial_e u))$.  As
+before one can use zero matrices for choices inapplicable to
+a pair of labels.  Orthogonality imposes \eqref{cp:flow}.
+Thus absence of a discrepancy with this bound is equality
+of the two models on all graphs.
+
+By Lemma~\ref{ap:models} the reduced models then have
+weight-preserving bijections preserving all edge matrices.
+These lift to bijections on the original states.  Indeed the
+weight counts the cardinality of a merged set divided by the
+same $|B_H|$ at a label, and rows within a merged set agree
+against all original states.  At one label project the bijection
+onto pairs of states $x,y$ by forgetting the two $B_H$ entries.
+The resulting bipartite multigraph is regular of degree $|B_H|$.
+Take a perfect matching by Hall's theorem, defining $\pi_v$.
+For each chosen pair use the matched edge's actual group entries
+$u,u'$ and put $\delta_v(x)=u'-u$.  Preservation of every edge
+matrix on these choices gives \eqref{cp:universal-shift}.
+Conversely that equation gives a bijection of model states
+by $(x,u)\mapsto(\pi_v x,u+\delta_v(x))$ preserving all weights.
+This proves the finite equivalence.  Every finite graph uses
+some size bound, and compactness of products of finite sets
+gives the final assertion.
+\end{proof}

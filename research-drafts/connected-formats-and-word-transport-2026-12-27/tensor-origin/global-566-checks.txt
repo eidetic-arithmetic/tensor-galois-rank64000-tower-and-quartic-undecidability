@@ -1,0 +1,4 @@
+All five slices descend linearly over Q. Both conjugate determinants and four normalizations verified.
+Parity of valuations through 400 and full character through 12. Seed 601 * 29881 verified.
+Inert ranks 311 valuation divisibility comparisons 7775
+Missing classes 29 first q -> (r,e) [(181, (9, 1)), (421, (21, 1)), (541, (27, 1)), (821, (41, 1)), (941, (47, 1))]

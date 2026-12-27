@@ -1,0 +1,234 @@
+\section{Simultaneous interpolation by finite folds}\label{di:section}
+
+Let $Y,G,\ell,H_a$ be as in \S\ref{la:section}.
+A fold here is a function $r:G\to F(Y)$ through a
+finite $\ell$-group quotient, taking $1$ to $1$ and
+satisfying \eqref{fm:line}.  Its range is contained
+in some finite rooted subtree.  For $a\in Y$ put
+\[
+          e^r_a(g)=\text{exponent of }a\text{ in }r(g).
+\]
+This integer is constant on right $H_a$-cosets and
+\begin{equation}\label{di:increment}
+                  k(g,a)= e^r_a(ga)-e^r_a(g).
+\end{equation}
+Write $e_a(g)\in\Z_\ell$ for the exponent of $a$ in
+$g$ itself, using the $\ell$-adic integers.
+
+For any laminar list of sets $B_i$ of colors $a_i$
+as in Theorem~\ref{la:main}, and arbitrary integers
+$t_i$, take
+\begin{equation}\label{di:fold}
+            r(g)=\prod_i a_i^{\,t_i 1_{B_i}(g)},
+\end{equation}
+ordered with strict supersets first, breaking other
+ties arbitrarily.  This is a fold.  Indeed in going
+from $g$ to $ga$ only terms of color $a$ can change.
+After the first changing term no term of another color
+can be active.  Its set would meet the changing set
+and so be contained in it, which is impossible since
+its membership is unchanged.  Thus \eqref{fm:line}
+holds.  In particular
+\[
+                     e^r_a(g)=\sum_{i:a_i=a} t_i1_{B_i}(g).
+\]
+
+\subsection{All bounded digit moments}\label{di:moments}
+
+Let $[z]_j\in\F_\ell$ be digit $j$ of an $\ell$-adic
+integer $z$, starting at $j=0$.  Equivalently
+\[
+                    [z]_j=[T^{\ell^j}](1+T)^z
+                                      \pmod\ell
+\]
+by expanding the product of the contributions of
+the digits, with the identity for all integers
+following also by continuity.  Give digit $j$
+weight $\ell^j$.
+
+\begin{thm}\label{di:main}
+For every $D\ge0$ there are finitely many folds
+of the form \eqref{di:fold} and coefficients
+$\lambda_r\in\F_\ell$, computable from $Y,\ell,D$,
+such that
+\begin{equation}\label{di:moment}
+          \sum_r\lambda_r
+               \prod_{\nu=1}^s [e^r_{a_\nu}(g_\nu)]_{j_\nu}
+                 =
+               \prod_{\nu=1}^s [e_{a_\nu}(g_\nu)]_{j_\nu}
+\end{equation}
+for every list of total weight at most $D$.  This
+includes the empty list.  The arguments are arbitrary
+in $G$, with all coincidences allowed.
+\end{thm}
+\begin{proof}
+Begin with weight zero, using the constant fold to
+the root with coefficient one.  At each successive
+positive weight process the lists in order of
+\emph{decreasing} number of factors.  Within one
+size treat each multiset of pairs $(a,j)$ once.
+The right side minus the current left side of
+\eqref{di:moment} is a continuous function $f$ on
+the indicated product of coset spaces, zero on
+the root faces.  It is invariant under the group
+$\Sigma$ permuting slots with identical pairs $(a,j)$.
+
+If at least $\ell$ slots of identical type have the
+same argument in their coset space then $f=0$ there.
+Indeed the product of those $\ell$ identical digits
+equals just one copy and we have already achieved
+the smaller weight.  Consequently $f$ is the sum of
+all $\Sigma$ translates of a continuous function
+$h$ vanishing on the root faces.  To check this
+without dividing by $|\Sigma|$, take a common finite
+quotient defining $f$.  Its coset spaces still
+have the indicated vanishing property, since one
+may lift equal coordinates to identical cosets.
+Each point of nonzero value has stabilizer order
+prime to $\ell$, being a product of factorials of
+multiplicities less than $\ell$.  Specify $h$ on
+one representative of each such orbit by dividing
+its value by this stabilizer order and set it zero
+elsewhere.  Pull back to obtain the assertion.
+
+Expand $h$ by Theorem~\ref{la:main}.  For a single
+rectangle with sets $B_i$ and coefficient one,
+use in \eqref{di:fold} the amplitudes
+\[
+                      t_i=\ell^{j_i}\epsilon_i
+                         \qquad(\epsilon_i=0,1)
+\]
+and take the signed sum of these folds with coefficients
+$(-1)^{s-\sum_i\epsilon_i}$.  Thus a term independent
+of any bit disappears.  We verify the effect of this
+sum on any digit product.  For an individual digit
+of type $(b,k)$ at $g$ use the coefficient of
+$T^{\ell^k}$ in
+\[
+              \prod_{i:a_i=b}
+                    \left(1+\epsilon_i1_{B_i}(g)T^{\ell^{j_i}}\right).
+\]
+The chosen bits in that factor have total weight
+exactly $\ell^k$.  In the full product every bit must
+occur.  Hence the total weight must be at least the
+current weight.  At equality every bit occurs once,
+so the number of factors is at most $s$.  With
+exactly $s$ factors each must take one bit of its own
+type.  The only affected multiset at this step is
+therefore the current one, on which the result is
+the sum of all $\Sigma$ translates of the given
+rectangle.  Sum with the coefficients of $h$ to
+correct \eqref{di:moment}.  This proves the induction.
+\end{proof}
+
+\subsection{Uniform finite tests on words}\label{di:tests}
+
+For a letter map $q:X\to Y$ let $C_r$ mean the
+stepwise operation of \S\ref{fm:retract}, taking
+powers \eqref{di:increment} on actual letters.
+On the full free group it is a function, and on
+$K_q$ a homomorphism.  It commutes with every letter
+map over the same $Y$.
+
+\begin{thm}\label{di:tests-main}
+Take finitely many readings $q_i:X_i\to Y$ and
+homomorphisms $\psi_i:F(X_i)\to P_i$ to finite
+$\ell$-groups.  Also fix a finite rooted subtree
+$T$ of the $Y$-tree.  There is an effective finite
+list of folds, all fixing $T$, such that for
+\emph{every} tuple of ordinary words $w_i\in F(X_i)$
+some one fold on the list satisfies
+\begin{equation}\label{di:preserve}
+                       \psi_i(C_r(w_i))=\psi_i(w_i)
+                               \quad\text{for all }i .
+\end{equation}
+The same holds for pro-$\ell$ words, using the
+continuous extensions to these finite tests.
+\end{thm}
+\begin{proof}
+First omit the condition of fixing $T$.  Put
+$P=\prod_i P_i$ and let $J$ be the augmentation ideal
+of $\F_\ell[P]$.  Write $J^N=0$, using the nilpotence
+recalled in the proof of Theorem~\ref{em:main}.
+For a step of a word $w_i$ with its signed actual
+letter giving $u\in P$ and its directed starting
+vertex $g$ and color $a$ in the $Y$-tree, the
+folded contribution to the group algebra is
+\[
+              u^{k(g,a)}
+                 =\sum_{h=0}^{N-1}
+                     \binom{k(g,a)}h (u-1)^h .
+\]
+Use the directed start also for an inverse step,
+taking $u$ inverse.  The binomial coefficient modulo
+$\ell$ is a polynomial of weight at most $h$ in
+the digits of $e^r_a(ga), e^r_a(g)$.  Indeed take
+the coefficient of $T^h$ in
+$(1+T)^{e^r_a(ga)}(1+T)^{-e^r_a(g)}$.
+A single digit $z_j$ uses factors
+$(1+T^{\ell^j})^{\pm z_j}$, whose coefficient at
+$T^{l\ell^j}$ has ordinary polynomial degree at most
+$l$ in $z_j$.  For $l<\ell$ use the binomial formula
+and for $l\ge\ell$ interpolate on $\F_\ell$.
+
+On multiplying over the words, contributions with
+$\sum h\ge N$ vanish.  Thus the basis vector in
+$\F_\ell[P]$ of the folded readings is a polynomial
+of weight at most $N-1$, independently of the lengths
+of the words.  Substituting the original exponents
+$e_a$ gives the desired basis vector since every
+increment is then one.  Apply Theorem~\ref{di:main}
+to all the monomials.  The original basis vector is
+a linear combination of the ones for the folds.
+It must occur among them, proving the assertion
+without $T$.
+
+To include $T$, choose $L$ so that $\ell^L$ kills
+the exponents of all the groups $P_i$ and is larger
+than twice the radius of $T$.  Multiply the polynomial
+of basis vectors above by the indicator of the
+conditions
+\[
+          e^r_a(t)\equiv e_a(t)\pmod{\ell^L}
+                                  \quad(t\in T,\ a\in Y).
+\]
+These are polynomial conditions of bounded weight by
+the first $L$ digits, using the indicator of equality
+in $\F_\ell$.  Use the resulting larger bound in
+Theorem~\ref{di:main}.  The desired vector still
+occurs, now with the congruences.  Discard all folds
+on the list failing them.
+
+For each remaining fold we can make the equalities
+exact on $T$.  For one color $a$, combine amplitudes
+of identical sets.  Its nonempty sets are laminar.
+The exponent at a point depends only on the smallest
+set of this color containing it, and is zero if there
+is none.  At vertices of $T$ with the same smallest
+set, the desired exponents are equal because they
+are congruent and differ by less than $\ell^L$.
+Those with no such set require zero.  Starting with
+the largest sets, change the amplitude of each by a
+multiple of $\ell^L$ to obtain the required sum along
+its containing sets, whenever that sum is prescribed.
+Use a fixed occurrence for each adjustment.  This
+preserves \eqref{di:preserve} for every input, by
+\eqref{di:increment}.  Now every step of $T$ has
+increment one and the root is fixed, so the whole
+tree is fixed.
+
+Finally each finite reading of $C_r$ is continuous
+by the same finite-state calculation as in
+Theorem~\ref{fm:main}, recording here the actual
+outputs in $P_i$.  The finite union of the closed
+sets specified by \eqref{di:preserve} contains the
+dense set of ordinary tuples, proving the final
+assertion.
+\end{proof}
+
+The list is uniform in the input words.  The fold
+selected from it may depend on those words.  The
+common alphabet $Y$ in Theorem~\ref{di:tests-main}
+also matters. The construction uses the individual
+colors to order the sets and imposes no equivariance
+under return permutations.

@@ -1,0 +1,486 @@
+\section{Finite transition patterns and profinite lifts}\label{tp:chapter}
+
+We now allow unrelated partitions, disconnected supports
+and arbitrary phases. We give a single finite diagram of
+profinite path conditions for comparisons whose vertex
+permutations have specified finite quotients. The fibers
+of the quotients may be arbitrarily large. In particular
+the diagram tests for discrepancies with sufficiently many
+connected incidences to distinguish the letters. All other
+edges at the same vertices can have arbitrary supports.
+
+Use $G=1$ in \S\ref{cp:graph}, after the preliminary tests,
+and write $B=B_1$ for the finite group of \S\ref{cp:groups}.
+At a vertex of type $i$ a \emph{pattern} consists of two
+nonempty finite sets $I^-,I^+$ and a bijection
+\[
+            Y_i\times I^-\longrightarrow Y_i\times I^+.
+\]
+Make this a bipartite graph $T$ on the two sets, with
+one edge $p\to q$ labeled $a,b$ for every transition
+$(a,p)\mapsto (b,q)$. We require $T$ connected.
+A comparison lifts $T$ at the vertex if its states on
+both sides are partitioned into nonempty fibers over
+the specified sets and each such transition lifts by a
+bijection from the fiber at $p$ to that at $q$, with
+the very same $a,b$. These bijections can be arbitrary
+and are part of the unknown comparison.
+
+We describe the path condition for any finite collection
+of patterns, with their types. We allow arbitrary repeated
+uses of each pattern, and every graph and flow as in
+\S\ref{cp:graph}. For a finite graph $T$ use the free
+path groupoid $\Pi T$ (immediate reversals cancel) and
+its profinite completion $\widehat\Pi T$. Explicitly,
+in each connected component choose a base point and paths
+to all vertices. This identifies paths between any two
+points with the free group of loops at the base point,
+using the paths to change the endpoints. Use its profinite
+completion on every such set, with composition given by
+multiplication. Finite levels can use the quotients by the
+intersection of kernels of all homomorphisms into groups
+of order at most $n$. These are effective finite groups
+and cofinal among finite quotients.
+
+\subsection{Graphs of simultaneous transitions}\label{tp:simul}
+
+For every pair $T,T'$ of the given patterns of distinct
+types in increasing order, and for every edge character
+$\chi\in B^\vee$, use the corresponding multiplier
+matrix $M$. Make a graph $R$ with two sets of vertices
+\[
+                 I^-\times I'^-,\qquad I^+\times I'^+.
+\]
+For a pair of transitions with labels $a,b$ and $c,d$
+from the two graphs apply these rules.
+\begin{enumerate}
+\item If $M(a,c),M(b,d)$ are both nonzero, put an
+edge from the pair of sources to the pair of targets.
+Give it scalar $M(a,c)/M(b,d)$.
+\item If just $M(a,c)$ is nonzero mark the pair of
+sources. If just $M(b,d)$ is nonzero mark the pair of
+targets.
+\item If both entries vanish do nothing.
+\end{enumerate}
+The graph $R$ has two maps to $T,T'$ respecting directions.
+Multiply the scalars along paths, using inverses on reversed
+steps. Write $s$ for this multiplicative function.
+Mark an entire connected component if it contains a marked
+vertex or has a loop with scalar outside $\mu_m$. Both
+checks are finite using a spanning tree. On any remaining
+component $s$ has finite image and extends continuously
+to the profinite paths.
+
+\subsection{The finite diagram}\label{tp:condition}
+
+At every $T$ choose a bijection $\rho_T:I^-\to I^+$,
+a value $\delta_{T,p}\in B$ and a path
+\[
+             w_{T,p}\in \widehat\Pi T(p,\rho_T p)
+                                       \qquad(p\in I^-).
+\]
+For every graph $R$ as above and every unmarked left vertex
+$z=(p,p')$ require at least one of the following two conditions.
+\begin{enumerate}
+\item There is a profinite loop at $z$ projecting to
+the identity paths at $p,p'$ with scalar different from one.
+\item There is a profinite path from $z$ to
+$(\rho_T p,\rho_{T'}p')$ with projections $w_{T,p},w_{T',p'}$
+and scalar
+\[
+                \mathbf e\big(-\chi(\delta_{T,p}
+                                      -\delta_{T',p'})\big).
+\]
+\end{enumerate}
+All path variables use the indicated finite graphs. In
+particular this is a finite disjunction of finite systems
+of equations between profinite free groups, with endpoint
+choices and finite quotient conditions. Existence can also
+be expressed by success at every finite level, using the
+same variables and approximating all maps and finite
+conditions simultaneously. This follows by compactness,
+since even the disequality of scalars is a closed condition
+in a finite set.
+
+\begin{thm}\label{tp:main}
+There is no discrepancy in \S\ref{cp:graph} lifting the
+given collection of patterns at the vertices if and only
+if the diagram of \S\ref{tp:condition} has a solution.
+In particular the pattern sizes are the only bound needed.
+The number of vertices, the number of edges and the sizes
+of the fibers do not enter this diagram.
+\end{thm}
+
+\subsection{Regular actions}\label{tp:regular}
+
+At level $n$ of $T$, fix a base point $o$ and take as
+states over a vertex $p$ all level-$n$ paths $g:o\to p$.
+Use right concatenation with the corresponding transition
+for the bijections on fibers. These are finite actions,
+with the same number of states in each fiber, including
+both sides.
+
+\begin{lem}\label{tp:pull}
+In searching for a discrepancy it suffices to use these
+regular actions at a common finite level. Any larger
+level works as well.
+\end{lem}
+\begin{proof}
+The given fiber bijections define an action of $\Pi T$.
+It splits into orbits, each meeting every fiber over
+the connected graph $T$. Partition the sums over choices
+of one orbit at every vertex and retain a tuple giving
+a nonzero difference. The matrix equations hold on the
+restrictions since whole orbits were used. In each chosen
+orbit fix a state above $o$. Reading paths from that state
+gives a surjection onto the orbit. It factors through the
+level-$n$ paths for large enough $n$, since the loop group
+acts by permutations of the finite fiber at $o$. Each
+state has the same number of preimages, by transitivity
+and transport by paths. Pull back all the state matrices
+along these surjections. The two sums are multiplied by
+the same positive number and the comparisons and the
+flow equation are preserved. We can take the maximum
+of the finitely many levels used.
+\end{proof}
+
+At a fixed level take the two spaces of states just
+constructed at every pattern. For every $R$ allow all
+matrix pairs $U,V$ on these states satisfying
+\eqref{cp:matrix}. There are no auxiliary constraints
+at $G=1$. Write $U,V$ also for the values at a pair
+of states on the respective sides. For an edge of $R$
+from $z$ to $z'$, propagation along the two indicated
+transitions multiplies the old value by the edge scalar
+to give the value at the new pair of states. A marked vertex
+forces zero on all pairs over it. So does a loop with
+scalar outside $\mu_m$, by iterating until each state
+returns.
+
+For an unmarked $z$ let $N_n(z)$ be the loops there
+whose projections are trivial at level $n$ of $T,T'$.
+Values above $z$ are forced zero exactly when $s$ is
+nontrivial on $N_n(z)$. Indeed any such loop preserves
+the pair of states, forcing zero. Conversely, when $s$
+is trivial on these loops, one may prescribe an arbitrary
+value at one pair of states above $z$ and propagate along
+the edges of $R$, setting all values outside the resulting
+orbit to zero. This is consistent by the loop condition.
+Different orbits are independent.
+
+\subsection{Reading the path witnesses}
+
+\begin{proof}[Proof of Theorem~\ref{tp:main}]
+At any fixed $n$, absence of discrepancies on all graphs
+using the regular actions is equivalent to
+\eqref{cp:universal-shift} for the finite list of these
+actions, using one label per pattern. This is the proof
+of Corollary~\ref{cp:universal} with just those vertex
+labels. In particular the bijection and the shift at
+a label must work for all edge specifications and every
+solution of the matrix equations. Recall that basis pairs
+suffice by linearity.
+
+Call an unmarked component active at this level if $s$
+is trivial on $N_n(z)$ for a vertex $z$ in it. This is
+independent of $z$ by conjugating along paths. The active
+components have equally many left and right vertices.
+Indeed at every left vertex of such a component the number
+of outgoing edges, counting repetitions, is the support
+size of $M$. The incoming degree at every right vertex is
+this same number, since no vertex in the component forces
+zero. This number is positive by the preliminary tests.
+
+Consider the universal equation at a pair of left states
+above an active $z=(p,p')$. For a proposed state bijection,
+write $g$ and $g_1$ for a state and its proposed image at
+$T$, and write $g',g'_1$ at $T'$. By independent prescription
+on orbits, the two images must be reached by a single
+path of $R$ from $z$, with scalar the inverse of the
+factor on the right of \eqref{cp:universal-shift}.
+Equivalently the path must project at level $n$ to
+$g^{-1}g_1,(g')^{-1}g'_1$ and have the indicated scalar.
+These conditions suffice for the equation at this pair.
+
+The state bijection at $T$ gives a regular bipartite
+multigraph between $I^-$ and $I^+$, one edge per state
+from its fiber to the image fiber. The degree is the
+common fiber size. Choose a perfect matching by Hall's
+theorem and for each matching edge keep one actual state
+and its image. This gives $\rho_T$, a shift $\delta_{T,p}$
+and a level-$n$ displacement $w_{T,p}=g^{-1}g_1$ at
+every $p$. The path conditions just obtained hold on
+all pairs of these choices since the universal equations
+hold on every pair of states at distinct types.
+
+Conversely, given these data and the indicated level-$n$
+path conditions at every active $z$, send every $g$
+at $p$ to $g w_{T,p}$ and use the shift $\delta_{T,p}$.
+The fiber matching and right multiplications are bijective.
+The universal equations hold over the active components.
+For a fixed $R$, the matching of pairs of fibers sends
+all active left vertices into active right vertices, hence
+onto them by the equal counts. All remaining pairs therefore
+have both values forced zero, so the equations hold there
+too.
+
+Finally an unmarked component is inactive at every level
+exactly when the first condition in \S\ref{tp:condition}
+holds at a vertex in it. One direction uses density of
+ordinary paths to realize the two finite projections
+and the finite scalar at every level. For the other,
+take loops in $N_n(z)$ with nonidentity scalars at all
+levels and use compactness on the nested closed conditions.
+Consequently for all large enough levels the active
+components are precisely the unmarked ones where the first
+condition fails. Given the finite-level choices at every
+level, compactness now gives the indicated profinite
+choices and paths on all those components. A profinite
+solution in turn gives the required finite choices at every
+level by projecting the paths and realizing their finite
+projections and scalars by ordinary paths. The equivalence
+follows by Lemma~\ref{tp:pull}.
+\end{proof}
+
+\subsection{When the pattern sizes are bounded}\label{tp:anchors}
+
+There is a useful sufficient condition on a discrepancy for
+it to be detected using just one diagram as above. Call a
+selection of its edges separating if the following hold.
+\begin{itemize}
+\item Every selected multiplier matrix has connected
+support on the entire alphabets of its two endpoints.
+\item At every vertex, two distinct letters have different
+support neighborhoods at some selected incidence, using
+rows or columns as appropriate.
+\end{itemize}
+This condition restricts only the selected edges. Every
+other matrix can have arbitrary support.
+
+\begin{cor}\label{tp:separate}
+Take the finite collection of all connected patterns with
+$|I^-|=|I^+|\le |Y_i|$ at type $i$, up to isomorphism.
+Failure of its diagram gives failure of cancellation.
+Success excludes every discrepancy admitting a separating
+selection of edges.
+\end{cor}
+\begin{proof}
+Failure follows from Theorems~\ref{tp:main} and
+\ref{cp:all}. For the other assertion restrict any
+such discrepancy to one connected component of the
+transition graph at each vertex, retaining a nonzero
+difference. This preserves the product equations on
+every edge. At every selected edge the restricted state
+matrices are nonzero, since some product contributes,
+and both state supports are connected on their entire
+state sets by \S\ref{cs:metric}.
+
+At each vertex partition the states on each side by
+equality of their support neighborhoods at all selected
+incidences, writing $I^-,I^+$ for the resulting sets of
+classes. By Lemma~\ref{cs:slices} the class of the
+right endpoint of any transition is a function of the
+input letter alone, since this holds at each selected
+incidence separately. Similarly the left class depends
+only on the output letter. In particular each number
+of classes is at most $|Y_i|$.
+
+The same joint partition on the product states is exactly
+the set of pairs of a multiplier letter and a state class.
+Indeed equality of two nonempty products of neighbor sets
+forces equality of both factors, and the selected incidences
+separate the multiplier letters. The original comparison
+therefore maps these product classes bijectively and uses
+a bijection on each of them. This gives the required
+pattern and its lift, with connected pattern by projection.
+At an unselected vertex the multiplier alphabet must be
+a singleton and the single class on either side works
+directly. This proves the claim.
+\end{proof}
+
+For the one-vertex-set pattern on each side with letters
+unchanged, the paths in $R$ are the alternating words on
+the supported pairs and their scalars are all one.
+More generally, the condition at the unmarked components
+retains precisely the scalar of a path and tests whether
+it already changes on a loop with both projections trivial.
+This accounts for phases while allowing different letters
+at the two ends of a transition.
+
+\subsection{Detecting separation by counted extensions}\label{tp:extensions}
+
+One can construct the separating matrices from the original
+supports even when none of the original edges separates the
+letters. Fix the graph of a possible discrepancy and use
+a sort for each of its vertices. Write $A$ for its system
+of multiplier matrices. Choose a multiplicative function
+$\ell:F^\times\to\mathbb R_{>0}$, extended by zero at
+zero, taking positive rational values on the nonzero
+entries of $A$. One can take $\ell=1$ on $F^\times$, or
+choose it injective on the subgroup generated by these
+entries modulo $\mu_m$. Indeed use \S\ref{cp:record} and
+map a free basis to distinct rational primes, then extend
+using divisibility of the positive reals. Only its effective
+values on the multiplier are needed in the following test.
+
+Use finite tests $D$ of these sorts with occurrences at the
+edge labels of this graph, as in Lemma~\ref{sw:hom}. Give
+a test two distinguished elements of sorts $v,u$, which
+can be the same sort. Let $N_D(A)(a,c)$ count the maps
+of the test into $A$ sending its two distinguished elements
+to $a,c$, weighted by the product of $\ell$ of the
+multiplier entries at the occurrences. We use only tests
+whose resulting matrix has connected support on all the
+letters of the two sorts.
+
+\begin{prop}\label{tp:effective}
+Suppose on this graph every two distinct letters at each
+sort are distinguished by nonproportional rows in one
+of these matrices with that first sort. Then a discrepancy
+on this graph gives a discrepancy lifting the patterns
+in Corollary~\ref{tp:separate}. The hypothesis is decidable
+by finite computations on the graph and the multiplier.
+\end{prop}
+\begin{proof}
+Restrict the original comparison as in
+Corollary~\ref{tp:separate}. For each selected test $D$
+the given bijections identify the two products
+\[
+                 N_D(A) N_D(X)\simeq N_D(A) N_D(Y)
+\]
+with Kronecker products of matrices, writing $X,Y$ for
+the two state systems and using $\ell$ also on their
+entries. Indeed maps into products are pairs of maps,
+also with prescribed roots, and their weights multiply.
+At least one state system has a supported assignment.
+Mapping every element of each sort to its assigned
+state gives a map from every test. Thus both state
+matrices are nonzero by the product comparison.
+They have connected support on their full state sets
+as in \S\ref{cs:metric}. This argument applies also
+with the same permutation used on the two sides of
+a bipartite support when $u=v$.
+
+Use proportionality classes in place of equal-neighborhood
+classes. For nonnegative matrices the class argument of
+Lemma~\ref{cs:slices} holds with lengths on rows $r,s$
+given by
+\[
+                      -\log\frac{\langle r,s\rangle}
+                                        {\|r\|\,\|s\|}.
+\]
+Indeed these lengths have value zero exactly on proportional
+rows, are finite on rows sharing a neighbor, and add on
+products. Two nonzero tensor product rows are proportional
+exactly when both pairs of factors are proportional.
+The proof by convex slices and nearest-point maps is
+then unchanged. At a vertex take the simultaneous classes
+of the states given by all selected matrices at which
+it is a first sort. Each right class is again determined
+by the input letter and each left class by the output
+letter, whereas the product classes retain the entire
+multiplier letter by hypothesis. This proves the first
+assertion by the proof of Corollary~\ref{tp:separate}.
+
+For effectiveness fix sorts $v,u$ and letters $a,a'$ at
+$v$. Enumerate all connected relations $S$ on the full
+alphabets of $v,u$, and all $c,c'$ at $u$. Form the
+finite product $P$ of $S$ copies of the support system
+of $A$, with two distinguished elements $s,t$ consisting
+of the first and second coordinates of the members of $S$.
+A test has a supported map to this rooted system if and
+only if its matrix $N_D(A)$ is supported at least on $S$,
+by taking one map for each specified pair.
+
+Now compare the same finite system $P\times\ell(A)^2$ with
+two different pairs of roots
+\[
+      (s,a,a'),\ (t,c,c')\qquad\text{and}\qquad
+      (s,a,a'),\ (t,c',c).
+\]
+The difference of its two weighted rooted counts from
+any test is the count into the rooted $P$ times
+\[
+ N_D(A)(a,c) N_D(A)(a',c')
+             -N_D(A)(a,c') N_D(A)(a',c).
+\]
+A nonzero difference thus gives the desired nonproportional
+rows with full connected support. Conversely any such
+test gives a nonzero difference for some enumeration,
+using its support as $S$ and a nonzero minor. Equality
+of all weighted rooted counts is equivalent to rooted
+isomorphism by the usual injective-count proof.
+Interpolate prescribed entries using repetitions for
+powers and omission for constants. Take quotients by
+identifications retaining both roots, apply inclusion-exclusion
+and use the two rooted systems themselves as tests.
+This includes coincidence of the roots when the sorts
+agree. Isomorphism is a finite test, proving effectiveness.
+\end{proof}
+
+For instance, suppose a sort consists of the three pairs
+$(0,0),(0,1),(1,0)$ and two other sorts are binary, each
+joined to it by the support equating one corresponding
+bit. Both original supports are disconnected. The length-two
+test between the binary sorts gives the three supported
+pairs themselves, so distinguishes both binary alphabets.
+From the first sort go to the first bit, to a second copy
+of the first sort and then to the second bit. This gives
+rows distinguishing the first bit of the starting letter,
+with connected support. The analogous test in the opposite
+order distinguishes its second bit. Thus the proposition
+applies even with just these two original support labels.
+
+\subsection{Using the actual phases}\label{tp:marginal}
+
+Another source of separating rows uses finite contractions
+on the graph itself. For a sort $v$ take a subset of
+the edges and retain a set of vertices containing $v$
+and all vertices incident to both a chosen and an
+unchosen edge. Include all other vertices incident to
+chosen edges in the calculation but sum over their
+letters. Take the product of the chosen entries, with a
+sum over those internal letters. Use $v$ for the rows
+and the other retained vertices together for the columns.
+Use $v$ incident with a chosen edge and include only
+retained vertices incident with chosen edges.
+
+\begin{prop}\label{tp:complex}
+In the separation hypothesis of Proposition~\ref{tp:effective}
+one can also use these matrices of the actual multiplier
+entries whenever they have nonzero rows and the graph on
+rows joining pairs with nonzero Hermitian inner product
+is connected. The calculation permits parallel edges
+and arbitrary phases.
+\end{prop}
+\begin{proof}
+After restriction as before, one state system has nonzero
+sum. Its corresponding contraction is a nonzero matrix,
+since the sum over the whole graph can be obtained by
+multiplying by the remaining factors and summing over
+their variables and the retained ones. Products give
+Kronecker products of contractions, and the comparison
+still gives permutations on their rows and columns, by
+summing over the internal product letters. Consequently
+the other state contraction is nonzero too.
+
+The graph of nonorthogonality on nonzero product rows is
+the product of the two such graphs, using loops on each
+row. Its components are the products of components by
+the loops. Thus any nonempty component on the state rows,
+times all multiplier rows, maps onto another such product.
+The two corresponding sets of state rows are closed under
+every transition in both directions. The transition graph
+at $v$ is connected, so each state contraction has nonzero
+rows everywhere and a connected nonorthogonality graph.
+
+Now use the length in the preceding proof with the absolute
+value of the Hermitian inner product in the numerator.
+Again zero length means proportionality and the lengths
+add on products. The row metric and the argument of
+Lemma~\ref{cs:slices} use only the isometry on the row
+classes and connectedness of the transitions at $v$.
+In particular no connectedness at the joint column index
+is required. This gives the additional classes in the
+same pattern construction.
+\end{proof}

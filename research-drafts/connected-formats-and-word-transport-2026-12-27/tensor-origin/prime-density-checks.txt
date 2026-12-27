@@ -1,0 +1,4 @@
+p=2, m=2: 14229 ordered edges within 1..400, all preserve valuation.
+p=2, h=4: anchor 5, 14 neighbors, 34 linked, 289 signed sums, gcd 18, 869 witnesses with at most 8 terms.
+p=3, m=3: 17849 ordered edges within 1..400, all preserve valuation.
+p=3, h=6: anchor 509, 3 neighbors, 9 linked, 201 signed sums, gcd 24, 901 witnesses with at most 12 terms.

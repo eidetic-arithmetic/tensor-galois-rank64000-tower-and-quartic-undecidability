@@ -1,0 +1,967 @@
+\section{Arbitrary supports on rational ternary facets}\label{tds:chapter}
+
+\begin{thm}\label{tds:main}
+On five sites over a number field, take one full
+letter, rational facet alphabets of sizes at most
+three and nonzero constant trivial character tables.
+Then cancellation against all concise tensors is
+decidable, with arbitrary conditional Fourier supports
+and coefficients.
+\end{thm}
+
+There are two cases to add to Theorem~\ref{tpr:main}.
+A disconnected support with a proper projection
+must have a projection of size two in a ternary
+alphabet. If the other projection has size two
+it is a partial matching. If the other projection
+has size three the support is the graph of a
+surjection onto the pair. Such surjections will
+use the star argument. Partial matchings use
+either that same argument or a simultaneous
+comparison on their two-letter projections.
+
+\subsection{Two kinds of binary comparisons}\label{tds:two}
+
+Use the origin test of \S\ref{pc:chapter}, including
+all partial matchings. Contract the full matchings
+as in \S\ref{tpr:parts}, using connected full
+transition components. Use the splitting of
+\S\ref{bi:local}, including support degrees and
+component sizes as in \S\ref{sx:separate}. At
+a surjection with a proper projection the two
+block sizes are different as before. At the ternary
+end every state occurs in some nonzero entry,
+by the full projection there and connectedness
+of the full transition graph. Consequently the singleton
+at the ternary end is preserved globally.
+Include these singletons in declaring activity
+and conflicts. Also declare a binary vertex
+active if its whole transition preserves the
+letters individually. Use the origin for its
+distinguished letter. It can be an isolated
+interior vertex among the chosen components.
+The only binary vertices left inactive thus
+have some transition changing a letter.
+These conventions are compatible with the
+full-projection reductions.
+
+Make the conflict folds of \S\ref{tpr:parts}.
+Use the same projection choices there, now also
+at the new tables. Indeed the component restriction
+by occurrence in a nonzero row or column needs
+only the two projections, even at matchings.
+At each selected complete component every state
+has a partner in the state support of each
+corresponding incident matrix. One contributing
+tuple gives a nonzero entry, and the product
+equation propagates occurrence through the
+component in both directions. Include translated
+projections with their selected components using
+the return actions. All binary projections are
+labeled with the origin first. Thus a matching
+between two of them is the identity in these
+coordinates.
+
+Call a two-letter projection at a vertex rigid
+if the transitions on its selected component
+preserve each letter individually. This includes
+an active full binary alphabet and every pair
+$\{s,a\}$ of \S\ref{tpr:parts}. At the binary
+end of a surjection it also holds, by the split
+block labels. On a partial matching rigidity at
+one projection implies it at the other. Take a
+state partner at a nonzero entry and use the
+matched input letters in the product equation.
+The same argument works in reverse. We thus
+have two kinds of partial matchings.
+\begin{enumerate}
+\item Between rigid projections take the
+eigenvalue decomposition of \S\ref{bi:local}
+as for stars, with the already proved preservation
+of blocks replacing the size argument. The
+individual ratios of matching coefficients
+are one on the occurring letter pairs.
+\item Between the remaining projections we
+use a genuine matching comparison below.
+Its endpoints can only be the sets in
+\eqref{tpr:branch}, or binary projections at
+inactive vertices. At the latter vertices
+this includes a whole binary alphabet.
+\end{enumerate}
+Use the same eigenvalue decomposition on all
+surjections and the other stars. These operations
+are on the two selected components of each
+table. They are connected and all their states
+participate, so all the separated factors are
+nowhere zero there. Extend by zero off the
+prescribed components. Keep one eigenvalue
+contribution for each such edge by multilinearity.
+Use the notation $\alpha_{v,e},z_e,s_{v,e}$
+of \eqref{ts:ratio}, now including the two
+kinds of additional separated edges. Every
+signed block index on a rigid binary projection
+is constant at each of its two letters.
+
+\subsection{Parameters at the different projections}\label{tds:parameters}
+
+Make the additions of \S\ref{ts:add} on all
+the separated edges. In a specification keep
+also the projection and the occurring letter
+pairs on that projection, with the coordinates
+at the original endpoint as in \S\ref{ts:matching}.
+New copies only use vertices carrying that
+incidence, with the same selected set on its
+projection. On a rigid binary projection use
+constant factors one there initially since
+$z_e=1$ for the additions and its letters
+are preserved. The extra coordinates needed
+at a full ternary end are precisely those in
+\S\ref{ts:add}, including the return action.
+Use the lifts of \S\ref{tpr:parts}. The additions
+have no effect on the incidences chosen for
+the matching comparisons in the second case
+above. The letter conditions for the separated
+edges will persist. At a full ternary end use
+the same allowed block and coefficient rules
+as in \S\ref{ts:common}. At a rigid binary end
+retain preservation of the letters at its
+restriction. Use the following rules for the
+parameters.
+\begin{enumerate}
+\item At a full active alphabet the treatment
+of \S\ref{ts:stars} applies, with its $\omega$
+in $\Omega$ and its $\lambda$ at interiors or
+character at conflicts.
+\item On a rigid pair $\{s,a\}$ of
+\S\ref{tpr:parts} use exactly the same convention
+on that pair. The positive unary is the negative
+one times $\omega=z_e^{s_{v,e}(s)}$ on $Z_a$,
+and the negative unary changes under $a$ by
+\[
+                \lambda=z_e^{s_{v,e}(a)-s_{v,e}(s)}.
+\]
+Include $\omega$ in $\Omega$. At an interior
+include $\lambda$ in the denominator of
+$\eta_D$ as in \eqref{ts:eta}, since all
+evaluations use that membership. At a conflict
+use the power of $\lambda$ on the cyclic subgroup
+of $p_a$ through the chosen base state. The
+initial scalar is normalized to one. Include
+$\lambda$ in the cyclic character for
+\eqref{tcy:factor} when the sum is a cyclic
+average. A single evaluation uses just the
+base value. For reconstruction the cyclic
+subgroup can be taken of order divisible by
+the order of every such $\lambda$ as in
+\S\ref{tcy:join}.
+\item At a remaining rigid binary projection
+use two state sets with the original unary
+ratio $z_e^{s_{v,e}(c)}$ from one side to the
+other at each of its two letters $c$. These
+are precisely the rigid cases of
+\eqref{tpr:branch} and the rigid proper binary
+projections of inactive vertices. They will
+be treated on a single comparison.
+\end{enumerate}
+
+We justify the second rule in the independent
+comparisons. At an interior keep the set
+condition and cyclic label of \S\ref{tpr:compare}.
+For the additional unary on this set require
+equality on the restricted $a$ transition in
+each independent comparison. For the original
+comparison over $l$ consecutive steps this
+holds after multiplying the target factor by
+$\lambda^{-l}$. Every such factor is evaluated
+in each nonzero term on either side, which gives
+the stated contribution to $\eta_D$. The same
+sector scalings by $\lambda^i$ as in
+\S\ref{ts:common} restore all the shifts in a
+common system.
+
+Arbitrary complex values of the new equal
+factors in an independent comparison do not
+affect the bounded span. Indeed expand the
+two sums together according to one actual
+transition from $Z_{a,X}$ to $Z_{a,Y}$ at
+letter $a$. Use the prescribed bijection on
+these sets. In each summand shrink the two
+memberships to the source and target of that
+transition. The additional factors on this
+incidence have the same value on both sides
+and can all be replaced by one, with their
+common product as a coefficient outside.
+This expansion holds also for the vector sums
+of \S\ref{tpr:step}, since membership is tested
+in every term. Multiple projections may be
+expanded in succession, and the identity and
+product comparisons with the normalized rule
+still work. The individual memberships require
+no invariance under the return group. For
+an independent comparison carrying a prescribed
+origin transition on a set meeting $Z_a$ one
+uses the same transition in this expansion if
+it is the required one. The next subsection
+specifies this choice on the simultaneous
+comparisons.
+
+\subsection{Prescriptions on binary projections}\label{tds:prescribe}
+
+For the remaining two-letter projections use
+one comparison on the two letters, with both
+sides of \eqref{tpr:branch} where applicable.
+At an active interior this is the special step
+of \S\ref{tpr:step}. At an inactive vertex it
+is the restriction at the indicated projection.
+We include the whole binary alphabet of an
+inactive binary vertex in this convention.
+At a vertex with more than one such restriction
+include also the images under its return group.
+A proper binary subset of a ternary alphabet
+has trivial stabilizer in the return group,
+since that group fixes the origin.
+
+There are instances where just one transition
+at the origin is needed for evaluating a
+binary comparison.
+\begin{enumerate}
+\item Use one if a singleton at that vertex
+is already prescribed.
+\item At an inactive ternary vertex with two
+distinct binary projections also use one.
+In the intersection the origin must go to
+the origin. Indeed the transition and its
+inverse preserve both projections on their
+respective selected sets. Thus on the intersection
+we have a bijection of the origins on the
+two sides, including on the fixed states.
+\item At \eqref{tpr:branch} use one if a set
+$Z_a$ is required there. Necessarily $a=o$,
+and the restricted origin transitions give
+a bijection on the intersections. Such a vertex
+has trivial return group.
+\end{enumerate}
+In the second rule include translated projections.
+The evaluation of a fixed state automatically
+lies in the translates of all its required
+sets.
+
+Propagate the requirement of a single evaluation
+along each remaining matching and along return
+actions. The justification on a matching uses
+a nonzero entry in an assignment. If one end
+preserves the origin at that state, the matched
+input forces the other to preserve it as well.
+The resulting pair of states has nonzero entry
+on the other side. The inverse argument applies
+to the matched outputs. Thus on a whole linked
+set of these requirements one can partition
+the terms by the actual tuple of prescribed
+origin transitions. More explicitly, start
+with a tuple of states used on one side, with
+the membership tests and all nonvanishings
+on these matchings. At each vertex reached
+by the requirement the transition at $o$ is
+forced to have output $o$ by the three rules
+and this propagation. The prescribed state
+on the other side is therefore uniquely determined.
+It has the required memberships and matching
+nonvanishings and is fixed if the starting state
+was fixed. The inverse procedure gives the
+same tuple of transitions. Other entries in
+a sum can simply be zero. This gives a common
+partition of the two sums. At interiors this
+partition is made on the special step, using
+the two readings there. Thus if the two
+readings are used, the partition of the
+coefficient vectors is simultaneous. With
+only one reading required take its nonzero
+part and still record the indicated transitions
+on the other side. In the case involving $Z_o$
+use the same transition for the expansion of
+\S\ref{tds:parameters}. The other projection
+at this vertex and each other membership
+test are then imposed as in \S\ref{tpr:step}.
+
+An additional prescription on an inactive
+vertex in the second rule is implemented by
+making the intersection exactly the two
+specified states, one on each side. We give
+the construction below. At \eqref{tpr:branch}
+with $Z_o$ use the singleton sets in the special
+comparison from the expansion at letter $o$.
+Their products with the selected states of
+the other factors in \S\ref{tpr:step} have
+the required intersection with the special
+restriction. In fact the ordinary factors
+use just one state each in that restriction.
+An original singleton prescription tests its
+specified states directly. Thus on any group
+of projections requiring these evaluations
+there is at least one actual such test. The
+new matching supports will impose the propagated
+ones in the sums.
+
+\subsection{The remaining matching comparisons}\label{tds:synchronize}
+
+Make a graph on the binary projections of the
+second matching case in \S\ref{tds:two}. Link
+them by these matchings and by the isomorphisms
+from the return actions. Use the binary alphabet
+with the origin first, so every link acts as
+the identity on that alphabet. The groups acting
+on a whole binary alphabet are trivial. For
+one component take one array of states, one
+coordinate per projection in the component.
+Require the indicated transports at the group
+links and nonzero state entries at all matching
+links. Apply each transition with the same
+input letter. The product equation forces
+a common output letter, and the new tuple
+satisfies the conditions. The inverse argument
+gives a comparison on the binary alphabet.
+For a matching the state entry is a nowhere
+zero unary factor on these arrays with ratio
+$c(a)/c(b)$ as in \eqref{mc:ratio}, using the
+coefficient of its matched pair. We keep
+every such unary factor. At a component with
+prescriptions use the single prescribed transition
+of the array, which exists by the partition
+of \S\ref{tds:prescribe}. At other components
+sum over all the arrays. This gives exactly
+the same evaluations. In particular a ternary
+inactive vertex in two of the projections
+uses the prescribed states at both, and these
+states agree. A vertex with a single proper
+binary projection and no prescription uses
+the entire state variable of that projection,
+since its required entries already vanish
+elsewhere. This also holds at a vertex in
+\eqref{tpr:branch} on the special step.
+
+Pull back all other entries, or their labels,
+by projection. At an active occurrence of
+\eqref{tpr:branch} the array comparison now
+provides the full remaining comparison in
+the special factor. This is possible because
+\eqref{tpr:branch} already uses both remaining
+letters on a complete component, and only
+these sets occur in both sums. If a $Z_o$
+membership is required there use the two
+prescribed states of the array with the indicated
+labels, as above. The prescribed origin transition
+satisfies the rule on them. In particular no
+list of unrelated membership bits has to be
+kept on the other states of this array.
+
+The bounded span at the special step is now
+taken jointly over the components $D$ having
+such steps and the inactive vertices involved
+in the arrays. We detail why this gives uniform
+local bounds. For a comparison with two readings
+at a component of increment one use the same
+target rescalings as in \eqref{tpn:pair}. At
+a component needed on only one side one may
+use the same rescaling if the negative side
+is kept or rescale the source instead if the
+positive side is kept. This makes all the
+ordinary scalar ratios lie in $\mu_m$. The
+matching unaries already have ratios in $\mu_m$
+by splitting, using the original entries.
+At an array use one connected transition component
+at a time, using the prescribed transition if
+applicable. Partition similarly at every ordinary
+vertex of the special comparisons. Restrict
+the binary matrices of the chosen edges to the
+resulting components. In a term with a nonzero
+sum on one of the required sides they have
+nonzero entries. Their multipliers are connected
+blocks, so their row and column labels are
+bounded by \S\ref{pc:rows}, also when a matrix
+now has both ends on one array. All their
+equations use independent transitions at
+the two ends.
+
+The additional labels on an array are those
+of \S\ref{tpr:step} at the active occurrences
+and those of \S\ref{tpr:inactive} at the inactive
+ones. At the latter keep the labels on that
+projection and the labels on the whole alphabet
+of its vertex. Each of these propagates in
+both directions for a fixed binary letter
+pair. Include the translated labels on a full
+alphabet where necessary. The unary factors
+and the group or scalar labels of
+\S\ref{tc:compare} also have this propagation.
+After the scalar normalizations these labels
+therefore have uniformly bounded simultaneous
+cardinality by \S\ref{pc:records}. This holds
+even if the array has many occurrences. The
+only additional data supported just at an
+origin transition have a single common test
+on that array. They can be read at the prescribed
+transition itself. Require the occurrence of
+that labeled transition in the counts and
+assign those labels there. Its two labels give
+all conditions required at that test.
+
+Use the count argument of \S\ref{tpn:step}
+on these bounded labels. Keep separate coordinates
+for all the ordinary external labels that
+will be read against other choices, jointly if
+they are on an array. Evaluate all the other
+entries in the special sums as before. A
+coordinate sum uses just one state per array,
+so multilinearity in its counts is unchanged.
+If there is a prescription keep the required
+individual transition by a bounded generator
+and use only its evaluations. These arguments
+give a bounded span simultaneously for the
+two required vectors after the indicated
+rescalings. At any rigid projection with
+additional unary powers of the third rule
+in \S\ref{tds:parameters}, use instead the
+linear counts of the next subsection. Such
+a projection cannot belong to the arrays here.
+
+The ordinary prefix comparisons in
+\S\ref{tpr:step} remain separate on each $D$.
+Indeed they have no conditions on these
+binary restrictions, using only one chosen
+source state at the respective vertices.
+A nonzero term still gives the needed choices
+by fixing all states on the special binary
+restrictions. In a special step the common
+comparison from an array acts on the special
+factor in all its active occurrences. All
+other factors act by identity on that step.
+This holds also when using the last prefix
+at some components and the first at others,
+since the actual step from negative to positive
+uses the indicated comparison in either case.
+Use the whole binary set in its special factor
+times the prescribed spectator states in the
+other factors, exactly as in \S\ref{tpr:step}.
+At each matching use the diagonal on the
+array states, with its unary factor, zero
+elsewhere. This gives the product equation
+by \eqref{mc:diag} on the indicated projections.
+The matching components now force the same
+single array state and the propagated prescriptions
+in each sum. The ordinary factors contribute
+their same nonzero scalar on any two paired
+readings, and we get the same powers of the
+parameters as in \eqref{tpn:result}, one factor
+per applicable $D$. This is the joint version
+of that formula.
+
+\subsection{The rigid binary restrictions used on one step}\label{tds:weights}
+
+It remains to supply the third rule of
+\S\ref{tds:parameters}. Here the two letters
+are always preserved at the binary restriction.
+There is no nonseparated matching on it. For
+an incidence $l$ there write $z_l$ for the
+parameter of its edge and $s_l$ for its
+signed index function.
+
+First suppose the origin transition is prescribed
+as in \S\ref{tds:prescribe}. At this transition
+take all the negative factors one and the
+positive factors $z_l^{s_l(o)}$. This is
+up to common nonzero scaling since only
+this transition is evaluated. Use the same
+ordinary labels and prescribed-transition count
+argument as before. To supply these factors
+on the entire selected comparison after choosing
+the new roots, take all coordinate vectors
+in the common finite cyclic group of roots,
+one coordinate per incidence. Multiply the
+coordinates by $z_l^{s_l(c)}$ on a transition
+at $c$. Pull back all other entries and labels
+and prescribe the lift just indicated at the
+origin. If the prescription at
+\eqref{tpr:branch} is from $Z_o$, use precisely
+the two lifted states for that membership in
+the special comparison. A prescribed singleton
+can likewise use the specified lift. At an
+inactive vertex the intersection test is supplied
+by the embeddings below. Thus the lift is used
+in the sum only at those two states.
+
+If the number of incidences is large we can
+compress these lifts after choosing the roots.
+On one connected component of the lifted
+comparison the simultaneous extra values are
+bounded by \S\ref{pc:records} with the new
+common root order as alphabet bound for the
+values. Retain the component with the prescribed
+transition, and that transition by the degree
+argument. This leaves the evaluation and
+all labels needed for entries unchanged.
+
+Next suppose there is no prescription. The
+restriction is either an inactive proper
+projection with no other proper projection,
+or a set \eqref{tpr:branch} with neither an
+origin prescription nor a membership $Z_a$.
+In particular in both cases we are working
+on the whole of a binary comparison for this
+part of the sum. The return group is trivial.
+The factors with powers of $z_l$ can have
+large orders. Keep the remaining labels and
+occurring transition labels as in the proof
+of \S\ref{tds:synchronize}, now on this
+individual comparison. Their state and transition
+sets of labels have bounded size independently
+of these orders. In particular one first uses
+connected transition components and, when
+applicable, the rescalings for the other
+factors of the special comparison. At an
+inactive vertex the labels for a full alphabet
+are carried on the restriction just as before.
+
+Write $n_r^-,n_t^+$ for the counts on these
+ordinary state labels weighted by the product
+of the additional factors, and $l_{crt}$ for
+the transition counts at letter $c$ weighted
+at the source. On the occurring labels impose
+the equations over $\C$
+\begin{equation}\label{tds:linear}
+       \sum_t l_{crt}=n_r^- ,
+       \qquad
+       \sum_r\left(\prod_l z_l^{s_l(c)}\right)
+                                  l_{crt}=n_t^+ .
+\end{equation}
+There is one equation of each kind at each
+letter and corresponding state label. The
+actual weighted counts are a solution. The
+required sums are multilinear in these vectors
+since one state is used and all the other
+entries can be read from the ordinary labels.
+
+Conversely use the coordinate lifts just
+described, with all lifts allowed and all
+ordinary labels as at the original transitions.
+For new roots this gives a positive solution of
+the ordinary degree equations on the lifted
+labels and transitions. The complex solution
+space of those equations maps onto
+\eqref{tds:linear}, by distributing each
+count uniformly times the inverse product
+of the coordinates as in Lemma~\ref{bi:realize}.
+The weighted target equation is precisely what
+is needed for the ordinary target equation on
+each lift. The complex space is spanned by
+nonnegative integral solutions by the positive
+solution argument there. Thus solution vectors
+in \eqref{tds:linear} can be used in the span
+calculation. Any needed nonzero multilinear
+value can be retained with actual lifted
+comparisons. After the order bound the same
+component and degree argument as above gives
+bounded witnesses, now by multilinearity
+instead of a prescribed transition. These
+lifts require no extra comparison at any
+other step of a component $D$.
+
+\subsection{The order calculation with all the parameters}\label{tds:orders}
+
+We verify the uniformity in this use of the
+linear equations. After separating the edges
+and making the additions, use the products
+of $z_e$ at each endpoint for each specification
+and role. The total products have to agree,
+one equality per specification, and this is
+sufficient by \S\ref{bi:add}. For a rigid
+projection use also its location and the
+signed index function in grouping the products.
+There are only boundedly many specifications
+and functions. As in \S\ref{ts:matching}, keep
+the original endpoints for the complete
+bipartite lists and allocate a group product
+to one such endpoint.
+
+At each unrestricted binary comparison of
+\S\ref{tds:weights} keep its products for
+\eqref{tds:linear}. The number of variables,
+the numbers of labels and equations, and the
+monomial exponents are bounded there. At a
+prescribed binary comparison of that subsection
+the powers in its two evaluations involve
+only the products of its own parameters.
+The only other occurrence of those parameters
+is in the global equations of total products.
+These parameters can therefore use a separate
+bounded list per such comparison. For the
+first and second rules of \S\ref{tds:parameters}
+group as in \S\ref{ts:orders}, using also the
+two signed indices of each rigid pair with
+distinguished letter. This suffices for all
+$\eta_D$, $\Omega$ and the character factors
+on the cyclic averages. The exponents are
+bounded within each list. Use the additional
+bounded list for the conflicts, their parameters
+and all components with boundary, as in
+\S\ref{tcy:roots}.
+
+Here is the order of the span and nonvanishing
+arguments. Use the original evaluations with
+the Fourier projections and position selections
+of \S\ref{tcy:chapter}, including the marked
+step choices of \S\ref{tpr:step}. When sums
+involve a matching array on special steps we
+keep its single joint variable, as in
+\S\ref{tds:synchronize}. In particular the
+additional row and column labels at a comparison
+\eqref{tpr:branch} are read from this variable
+or from the individual binary comparison.
+They occur in the sums over the special
+restrictions, not in the ordinary prefix factors.
+This has no effect on the time selections.
+A moving or anchored time at each such restriction
+is fixed by the indicator one at its vertex,
+and all the states of the original binary
+component have the same visible position on
+each side. At an additional origin prescription
+the readings are the two ends of the same
+step. With only one side used all the choices
+can be made for a nonzero term there, retaining
+the prescribed transitions as in
+\S\ref{tds:prescribe}. The nonvanishings and
+couplings for a remaining matching can always
+be imposed on the two restricted readings,
+since its entry is itself a factor there.
+At a component with an ordinary orbit vector
+use the previous span calculations. The
+external coefficients may still depend on
+all additional labels, and hence couple the
+coordinate sums linearly in each vector. This
+uses no bound on their joint number.
+
+Use the bounded comparison choices, the
+indicated bases and one choice of actual
+ordinary labels at all these stages, retaining
+nonvanishing by multilinearity. With the
+rescalings of the special comparisons the
+only parameter factors at them are the
+monomials of \eqref{tpn:result}, the additional
+ones of \S\ref{tds:weights}, and the weighted
+vectors \eqref{tds:linear}. In particular the
+ordinary special labels after normalization
+are independent of subsequent choices of the
+roots. The chosen nonvanishing is now a
+multilinear function of the solution vectors
+of \eqref{tds:linear} with Laurent polynomial
+coefficients. In each term of a contraction
+there is one entry per component and one
+variable per binary evaluation, so the degrees
+are bounded in each grouped variable, even
+when the sum is long. The new local systems
+are separate from the local conditions on
+$\eta_D$, since the latter have already removed
+the two evaluations using the third rule in
+\S\ref{tds:parameters}. The local monomial
+conditions at the other lists, and the bounded
+number of global equations, are exactly of
+the kind in \S\ref{bi:orders}. The Laurent
+coefficients here are allowed in that proof
+because substitution of a kernel vector from
+the chosen minors still gives bounded individual
+degrees, adding just the initial degree bound
+to the bound there. Thus the same linear
+system and interpolation proof gives uniformly
+bounded root orders. Restore the individual
+parameters by the tree argument without
+increasing their common order.
+
+Use the span and lift arguments at the new
+roots. The products on the components $D$
+with special steps use actual joint special
+comparisons in the step and separate ordinary
+prefix comparisons with one chosen source
+state at the prescribed interiors. The latter
+exist by the prefix argument before changing
+the roots. Their ordinary rules are independent
+of the roots, including the normalized rule
+on $Z_a$. The corresponding spectator factors
+still have a common nonzero contribution on
+paired readings. The proof of
+\S\ref{tcy:chapter} supplies all other sector
+and boundary constructions with their bounded
+lengths. The affine shifts by the group labels
+of \S\ref{tpr:rows} apply unchanged at the end.
+
+\subsection{Completing the inactive transitions}\label{tds:embed}
+
+We detail how to realize all the selected
+binary comparisons inside the full alphabets
+at inactive vertices. A full binary comparison
+is already a whole transition. At an inactive
+ternary vertex consider all its selected proper
+binary projections and their translates. They
+all contain the origin. If such a projection
+participates in a matching array use the whole
+array comparison there, with the indicated
+original labels. For an individual projection
+use its bounded comparison, including the
+lift of \S\ref{tds:weights} when needed.
+Use one choice per orbit of projections and
+transport it under the return action, which
+has trivial stabilizer at any such projection.
+At translated occurrences on a matching
+array this is the same transport used there.
+When several individual unary parameters must
+be read at translates of the same projection
+one can include all the coordinates at once.
+In this case the origin is prescribed by the
+two distinct projections. The translated
+incidences are read from their corresponding
+coordinates at the prescribed states.
+
+Every such comparison has labels and transition
+labels at the full alphabet coming from original
+ones by projection. In particular the lift
+has not changed those labels. With a prescription,
+the two full labels and the transition label
+at the prescribed origin are the actual ones
+fixed in \S\ref{tds:prescribe}, including all
+their translates. At an inactive vertex with
+a prescribed singleton and no binary projection
+use just its one labeled transition at the
+origin as the smaller comparison. If there
+are two distinct binary projections, glue
+their specified origin transitions and incident
+states, leaving their other states disjoint.
+If there is also a prescribed singleton use
+this same transition. Thus the intersection
+is exactly the prescribed one. This partial
+comparison is equivariant under the return
+action, and the origin states and transition
+where glued have labels realized with the
+required stabilizers. No other smaller state
+or transition needs a nontrivial stabilizer
+at a ternary vertex. With just one binary
+projection its return action is trivial.
+With a pair of interchanged projections the
+other states occur in free orbits.
+
+Complete this diagram at the full alphabet by
+the construction of \S\ref{pc:embed}. Use the
+original full labels, transitions, translates
+and their allowed stabilizers. The original
+full transition component provides their
+positive solution after allowing the smaller
+stabilizers as there. In particular every
+glued orbit over the full labels is allowed.
+A bounded multiple fits all the smaller counts,
+and matching the complements over the two
+bases completes the transition. This completion
+uses no labels for the proper comparisons
+outside their own copies. If no proper projection
+occurs, use the usual ordinary count argument
+on the full alphabet with the external labels.
+With a proper projection the sum at this
+vertex is already restricted to its copy, or
+to the intersection when more than one is
+required. A requirement at a translate of an
+occurring projection holds in the sum on
+fixed states. Thus no extra contributions
+are introduced, and the origin prescriptions
+are realized as claimed.
+
+The size of each completed alphabet is uniformly
+bounded, since at most two proper binary
+projections and one origin can be present
+at a given ternary vertex. The restored entries
+satisfy the original equations on their
+selected sets by the indicated transitions.
+The zero extensions work by completeness
+in both directions. The reconstructed sums
+agree with those in the proof up to the stated
+common scalars, with the multiplicities at
+matching arrays imposed by their diagonals.
+Restore the full matchings and the original
+coefficient field, with trivial vertex actions
+for the rational-letter reduction. All folds
+and additions respect the flow on the original
+orbit graph. This proves Theorem~\ref{tds:main}.
+
+\subsection{Connected trivial character tables}\label{tds:trivial}
+
+\begin{cor}\label{tds:connected}
+Theorem~\ref{tds:main} holds for arbitrary
+Galois actions on the facet letters if every
+trivial character table is connected on its
+participating letters. The other Fourier tables
+are unrestricted.
+\end{cor}
+\begin{proof}
+Apply the preliminary and origin tests including
+all the projections and matching steps. Use the
+kernel restriction and the family and matching
+conventions of \S\ref{tpn:marks}. All full
+matchings are primary here. On any projection
+of size at least two the subgroup fixing it
+pointwise fixes the entire facet alphabet
+since its size is at most three. Hence on that
+end the equation is tested on all states after
+restriction. At a proper singleton we use
+only the prescribed origin transition of
+\S\ref{tpn:marks}, fixed by the whole vertex
+group. Make the complete component selections
+for the auxiliary tables too, including their
+transports. On the same states an inclusion
+of projections in one family gives inclusion
+of the selected components. Indeed use the
+same contributing state and follow its paths
+with the smaller set of letters. These inclusions
+will be preserved. For a strict inclusion the
+larger projection is either full, or the
+smaller is the singleton at the origin and
+its transition belongs to the designated
+larger component. In the latter case keep
+that prescribed transition just as in
+\S\ref{tds:prescribe}. Every nonzero primary
+contribution already uses the memberships
+required by these auxiliaries.
+
+Use the zero-one splitting of the auxiliary
+entries. At an auxiliary with a singleton
+projection use \S\ref{tpn:marks} on the
+respective selected components, since the
+opposite projection is connected there.
+This gives the full product of the two selected
+sets as state support. The same full product
+holds if either end is a full active alphabet
+or a selected $\{s,a\}$ at an active vertex,
+by \S\ref{tc:full}. Its auxiliary table must
+be preserved on every pair of the occurring
+projected letter pairs. These conditions
+persist since on a full active alphabet no
+new pairs are used, on $\{s,a\}$ the two
+letters are preserved, and on any other
+projection the labeled transitions used are
+original ones. Use the full product of the
+respective new sets, extended by zero.
+
+On the remaining auxiliaries both ends are
+of the kinds in \eqref{tpr:branch} or at
+inactive vertices. Keep their actual row and
+column labels as for connected primary tables
+in \S\S\ref{tpr:rows} and \ref{tds:synchronize},
+also on any binary restrictions carried by
+the larger components. In particular use
+the ordinary labels for the full alphabet
+of an inactive vertex on every smaller
+comparison there. These are all bounded
+and propagate on the respective letter pairs
+by \S\ref{pc:rows}. They impose the auxiliary
+equations on every pair of transitions tested
+at the two indicated restrictions. Zeros
+outside them are valid by completeness.
+When both endpoints are inactive and the
+primary is a full matching, retain the tests
+on the translated full labels over the matched
+pairs as in \S\ref{tau:pre}. This is a condition
+on every state label on the full alphabet
+and is also preserved in completing it.
+
+We check the other support implications.
+For two matrices both read from ordinary
+labels, the implications hold on the retained
+labels on the smaller projections by the
+original tests. Each side uses the simultaneous
+label on that side of each smaller restriction,
+including any labels from its larger occurrences.
+For a matching on an array the two labels used
+on the matched states occur in the original
+array, so again satisfy the implication. A
+singleton end uses its original prescribed
+label wherever a larger auxiliary is read.
+In particular a unary row supported against
+an entire opposite restriction required
+positivity against all the corresponding labels
+there. The same argument applies to an
+auxiliary with full state support on the
+selected sets requiring positivity in a larger
+one. In the active cases above, a larger
+projection than $\{s,a\}$ at that vertex
+is itself full, so the larger auxiliary also
+has full state support on its components.
+Thus no condition was lost by the group
+label shifts or the scalar replacements.
+
+There is one point about a separated matching.
+Its primary support on states can enlarge
+to the whole product of the two selected sets
+in the eigenvalue decomposition. To see that
+this is harmless, take any required connected
+auxiliary and apply Lemma~\ref{cs:slices} on
+its two selected components. All the states
+of the smaller rigid projection on a given
+side have the same support row there. Indeed
+on the smaller sets every input letter is
+preserved and a single one reaches all the
+positive states, with the reverse assertion
+on the negative states. This argument also
+works for columns. The auxiliary contains
+a contributing pair, so contains the entire
+product of the two smaller sets. The inclusion
+is retained on ordinary labels by the preceding
+argument. For a surjection or star the full
+ternary end is active, and the auxiliary
+already has full state support. Additions
+of separated edges use only the corresponding
+memberships and occurring letter pairs. At
+a new separated matching one may have an
+auxiliary with larger projections whose labels
+were not tested against the new opposite
+endpoint. We give the precise convention to
+ensure these tests.
+
+Refine the specification for such additions
+by the following finite data at each endpoint
+for every required auxiliary. Include the
+numbered sets of its row or column labels on
+its two selected components, their transition
+labels there, and the subsets of those labels
+on the smaller matching projection. Include
+the auxiliary zero-one tables on these labels
+on both sides. For a full-product auxiliary
+one label per side suffices. These data are
+bounded by \S\ref{pc:rows}. They give finitely
+many refined specifications independently of
+the graph, using the original identifications
+of letters as well. At endpoints from any
+two occurrences with the same specification
+reuse these labels and the indicated tables
+for the new auxiliary. Their equations hold
+against one another since each label pair
+of transitions was tested in the old specification.
+For an implication among the auxiliaries keep
+also the pairs of labels on the smaller of
+their two restrictions at each endpoint.
+These bounded sets give the same support test.
+The inclusion just proved gives positivity
+on the entire smaller matching product of
+the new endpoints. Thus all new edges have
+their own valid auxiliary families. Equivalently
+make this refinement for every separated
+specification, using just the ambient letter
+pairs and the membership at a full-product
+auxiliary. The refinement does not affect the
+bounded grouping and order calculation.
+
+This proves every implication before the
+translated sums of auxiliaries. The bounded
+label arguments at special comparisons and
+inactive vertices keep exactly these additional
+labels. The only needed tests involving a
+proper singleton are on its prescribed fixed
+state. Restore the vertex actions through
+their images, and the primary coefficient
+field using solutions vanishing off the
+retained supports, as in \S\ref{tpn:end}.
+All bounds remain effective.
+\end{proof}

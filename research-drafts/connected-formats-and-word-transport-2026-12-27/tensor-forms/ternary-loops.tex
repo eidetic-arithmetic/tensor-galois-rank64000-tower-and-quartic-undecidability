@@ -1,0 +1,527 @@
+\section{Allowing permutations on three-color charts}\label{tl:section}
+
+Write $(\mathrm A_4)$ for condition (A) of
+\S\ref{ow:decision} restricted to charts of rank at
+least four.  Retain $(\mathrm B_4)$ of \S\ref{tag:section}.
+
+\begin{thm}\label{tl:main}
+On a finite surjective diagram assume $(\mathrm A_4)$ and
+$(\mathrm B_4)$.  The ordinary and profinite odd word
+questions are equivalent and decidable.  Every compatible
+profinite odd tuple can be matched by compatible ordinary
+odd words in prescribed finite nilpotent readings.
+\end{thm}
+
+Consider an unlabeled three-color chart, using the convention
+of Lemma~\ref{rf:step}.  If there is a compatible profinite
+odd tuple, then by Lemma~\ref{cw:fixed} the permutations
+induced by loops fix the support of the projected word
+pointwise.  In particular if the permutation group is
+nontrivial it interchanges two colors $b,c$ and fixes the
+remaining color $a$.  The projected word in this case is
+$a$.  The names $b,c$ are local and can be interchanged
+on a chart arrow.  We handle this case below.  The two
+colors may have sections on a labeled cover.
+
+Use $X_i^*$ and $p_0,p_1,p_2$ of \S\ref{tm:setup}.
+Thus the interchange swaps $0,2$ in the list of readings
+and fixes $1$.  Use the alphabets $Y_i$ of
+\S\ref{tm:witness}, with one change.  In the list $D$ use
+\emph{two} copies of the letters on side $1$ alone, one
+marked $b$ and one marked $c$.  Under the interchange
+transport the marks along with the colors.  Thus every
+letter except $*$ and the common letters of color $a$
+has a type distinguishing one of $b,c$.  For example
+a letter on side $0$ alone distinguishes $b$.  Use
+the same maps $\pi_j:Y_i\to X_i^*$ and write
+$\rho:Y_i\to X_i^*$ for the map sending all letters
+in $D$ to $*$ and every other letter to its value.
+Use $*$ as origin at both alphabets, identifying the even
+groups with the free groups on the remaining letters.
+In formulas for those groups a letter mapping to $*$
+maps to the identity.
+
+Let $H$ and $J$ be the compatible ordinary tuples on this
+unlabeled chart in $E(X_i^*)$ and $E(Y_i)$, respectively.
+There is a common-letter inclusion $\iota:H\to J$ with
+$\rho\iota=1_H$.  Every $v\in H$ reads on the original
+three colors in $F(\{a,b,c\})$ as a word on $a$, by the
+return permutation.  For $h\in J$ the
+type word has the corresponding fixed-letter property.
+Indeed refine the list of types to record the original
+color of the value, the list of its sides and the mark if
+present.  On these types the only fixed nondummy type is
+the common $a$ type.  Thus $\pi_j(h_i)$ has binary
+exponent zero, even for a locally specified $j$.
+
+Put $K_{i,j}=\ker p_j$ in $E(X_i^*)$, using the binary
+exponent.  Our aim is the following replacement for
+Proposition~\ref{tm:quotient}.
+\begin{prop}\label{tl:quotient}
+For each $d\ge2$ there is a homomorphism $\chi$ of $J$
+to a finitely generated nilpotent group with the following
+properties.
+\begin{enumerate}
+\item If $\chi(h)=1$, one $v\in H$ satisfies
+\[
+                v_i\pi_j(h_i)^{-1}\in\gamma_d K_{i,j}
+                           \quad\text{for all }i,j .
+\]
+\item Its finite readings are continuous on $J$ for the
+profinite topology induced from $\prod_i E(Y_i)$.
+\end{enumerate}
+\end{prop}
+
+We prove this by reducing the three discrepancies to words
+whose integer heights stay in a fixed finite interval.
+For each reading we replace long conjugations by short
+ones, retaining the other two readings to the required
+depth.  The order of the corrections matters since
+interchange of the colors must respect the output word
+itself.
+
+\subsection{Keeping one height bounded}\label{tl:height}
+
+We first work at a single vertex on the free group $F(X)$,
+with $*$ implicit as origin, and suppress $i$.  Put
+$n_j=p_j$ for the three integer heights.  The width for
+$j$ of a word is the largest absolute value of $n_j$ on
+its prefixes using reduced words.  Reduction can only
+decrease this bound.  Fix an ordering $j,k,l$ of the
+three indices, and take an anchor $t$ of width at most
+one for $j$ with
+\[
+             n_j(t)=0,\qquad |n_k(t)|=|n_l(t)|=1.
+\]
+We use
+\[
+                             C=\gamma_d K_k\cap\gamma_d K_l .
+\]
+
+\begin{lem}\label{tl:compress}
+The following constructions commute with letter maps
+preserving the three colors and transporting the parameters.
+The outputs are in $K_j$, have width for $j$ at most
+$10d+10$, and depend continuously on the inputs and
+parameters in the profinite topology induced from $F(X)$.
+\begin{enumerate}
+\item For $V\in K_j$ of width at most one and any $P\in F(X)$
+one can produce a word $M_t(P,V)$ congruent to
+$P V P^{-1}$ modulo $C$.
+\item Given also an anchor $u$ of width at most one with
+$n_j(u)=1$, one can produce for any $V\in K_j$ a word
+$M_{u,t}(V)$ congruent to $V$ modulo $C$.  This map takes
+the identity to the identity.  For any prescribed finite
+output reading a single finite input test on $V$ suffices
+uniformly in $u,t$ when their finite readings are given.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Write \({}^g v=g v g^{-1}\) and use the convention that
+$\gamma_0 K$ in the next formula is the whole ambient
+group.  For $0\le r<2d$ use free symbols $E_{r,v}$ for
+\[
+ v\in K_j\cap\gamma_{\min(r,d)}K_k
+                \cap\gamma_{\max(r-d,0)}K_l .
+\]
+At level $2d$ interpret the symbol as the identity.
+Evaluation sends $E_{r,v}$ to $v$.
+
+For $y$ a positive generator, or $y=u$ in the second
+construction, define an automorphism $T_y$ by
+\[
+ \begin{split}
+       g&=t^{n_s(y)/n_s(t)},\qquad
+                s=k\ \text{if }r<d,\quad s=l\ \text{otherwise},\\
+ T_y(E_{r,v})&= E_{r+1,[y g^{-1},{}^g v]}\ E_{r,{}^g v}.
+ \end{split}
+\]
+The commutator is $[a,b]=aba^{-1}b^{-1}$.
+The first factor belongs at the indicated level because
+$y g^{-1}\in K_s$, and conjugation preserves all the
+other conditions.  At a fixed level the last factor just
+permutes the symbols.  This triangular rule is invertible
+by descending through the levels.  Explicitly the inverse
+on $E_{r,v}$ is
+\[
+              T_y^{-1}(E_{r+1,[y g^{-1},v]})^{-1}
+                            E_{r,{}^{g^{-1}}v}.
+\]
+Modulo $C$, evaluation after $T_y$ agrees with conjugation
+by $y$ after evaluation, including at the last level.
+
+For the first construction take the composition $T_P$
+determined by the free generators, and evaluate
+$T_P(E_{0,V})$.  For the second, along $V$ each positive
+traversal $x$ at height $n$ contributes
+\[
+                    {}^{u^n}(x u^{-n_j(x)})
+\]
+to a product giving $V$ by telescoping, with inverse
+contributions for reverse traversals.  Replace this
+contribution by the evaluation of
+$T_u^n(E_{0,x u^{-n_j(x)}})$.  Multiply as before.
+The rule respects cancellation and gives the required
+congruence.  The use of $T_u$ here means the single
+automorphism defined by the displayed formula for $y=u$.
+
+For the width estimate the initial entries at level zero
+have width at most two.  All powers of $t$ have width at
+most one since $n_j(t)=0$.  At a fixed level conjugation
+by these powers does not increase a bound of at least one.
+A move up one level in either rule increases the bound by
+at most four, since $y$ has width at most one.  All the
+entries have $j$-height zero, so a product or inverse of
+the resulting entries still has the claimed bound.
+
+Finally for a finite output group $B$ index the symbols
+only by the level and the value of $v$ in $B$, allowing
+all elements of $B$ at each level.  The same triangular
+rules are automorphisms on the free group on this finite
+list.  They act by permutations on the finite set of
+assignments of those symbols in $B$.  For the first
+construction this gives a finite group test of $P$.
+For the second it suffices to record $n$ modulo the order
+of the permutation for $T_u$ and the accumulated product
+in $B$.  These updates are reversible.  Here the readings
+of $u,t$ in $B$ suffice together with their heights $n_s$
+modulo the exponent of $B$ and the signs $n_s(t)$, which
+can also be read in a finite quotient.  Only finitely
+many such choices occur, so the finite test of $V$ is
+uniform.  Both constructions are natural by the formulas.
+\end{proof}
+
+\subsection{A correction for the three sides}\label{tl:sides}
+
+Continue locally, with each input word on the nondummy
+letters of $Y$.  We use the following anchor choices.
+If both tags $\beta,\gamma$ are available, they may also
+be odd words on $b,c$ respectively.  For $j=0$ use
+$u=\beta$, $t=\gamma$, with $k=1,l=2$.  For $j=2$
+use the interchanged choices.  For $j=1$ distinguish
+one color, say $b$, and use
+\[
+             u=\beta,\qquad t=\beta\gamma^{-1},
+                         \qquad k=0,\quad l=2 .
+\]
+Interchange for the other choice.  These anchors meet
+Lemma~\ref{tl:compress}.  Use the mark on a side-$1$
+letter in $D$ to specify the distinguished color.
+
+For each prefix $P$ of the input put
+\[
+               m_j(P)=n_j(\pi_j P)-n_j(\rho P).
+\]
+This counts just the signed active letters of side $j$
+in $D$, where active means that the value has $n_j=1$.
+For a nonzero count $n=m_j(P)$ obtain both tags and,
+when required, a distinguished color as follows.  Use the
+least $m\ge2$ not dividing $n$.  Keep the types of these
+active letters in the prefix, deleting other letters.
+Apply Lemma~\ref{iw:states} to their alphabet of types,
+using $B=\Z/m$ there.  The image in $G$ is nonidentity
+by the total exponent test.  The first edge of the chosen
+path gives an odd list of actual traversals of that edge
+after the indicated deletion in that lemma.  Use the two
+odd words of their tags as in \S\ref{iw:fold}, and the
+mark of this type for $j=1$.  This procedure is natural
+under interchange of $b,c$, using transported choices for
+sides $0$ and $2$.  Define
+\[
+       U_j(P)=u^n\quad\text{with these tags if }n\ne0,
+                 \qquad U_j(P)=1\quad\text{if }n=0 .
+\]
+In any finite reading this is computed by a finite group
+test on $P$.  Indeed if $n$ is divisible by the exponent
+of the output group the result is one.  Otherwise $m$
+is at most that exponent, so a finite list of the
+reversible path tests and registers of \S\ref{iw:fold}
+suffices.
+
+For a positive traversal of $x$ from prefix $P$ put
+\[
+       V_j={}^{\rho P}\!
+       \left(U_j(P)\pi_j(x) U_j(Px)^{-1}\rho(x)^{-1}\right).
+\]
+Then $V_j\in K_j$.  Use the inverse for a reverse traversal.
+For $h\in J$ the products telescope to
+\[
+                  \prod V_j=\pi_j(h)\rho(h)^{-1}
+\]
+at the vertex in question, since $m_j$ is zero at both
+ends.  We replace each $V_j$ by a bounded-width $Z_j$
+congruent to it modulo $\gamma_d K_k\cap\gamma_d K_l$.
+
+If $x$ is on side $j$ in $D$, simply use $M_{u,t}(V_j)$
+with its own tags and mark.  Otherwise $m_j$ and $U_j$
+are unchanged in the step.  Take
+\[
+                     V_j^0={}^{\rho P}(\pi_j(x)\rho(x)^{-1}).
+\]
+This is trivial unless $x$ is a singly tagged letter
+omitted on side $j$.  In the nontrivial case $j=0$ or
+$2$ and its single tag gives the anchor $t$.  Replace
+$V_j^0$ by $M_t(\rho P,\rho(x)^{-1})$, using the identity
+for the trivial case.  For the remaining factor
+$V_j(V_j^0)^{-1}$ use $M_{u,t}$ with the tags from the
+prefix when $m_j(P)\ne0$, and the identity otherwise,
+since the factor is then trivial.  Take the product of
+the two replacements in the order of the remaining
+factor followed by $V_j^0$.  This defines $Z_j$.  Invert
+it on reverse traversals.
+
+We verify that for any fixed finite reading on $F(X)$
+the value of $Z_j$ at a positive traversal depends only
+on $x$ and finite group tests of $P$.  The only question
+left by Lemma~\ref{tl:compress} and the test for $U_j$
+is the choice of tags from the prefix for the remaining
+factor.  Take a uniform finite input test of that factor
+as in the lemma.  Whenever $m_j(P)$ is divisible by the
+exponent of this test, $U_j(P)$ reads as one in the test,
+and the remaining factor does too.  Its replacement then
+reads as one regardless of the tags.  Otherwise the
+least nondivisor is bounded and the required tags in
+finite groups are again computed by finite group tests.
+Consequently the product of the $Z_j$ along the word
+has continuous finite readings.  Indeed keep the finite
+prefix tests together with the accumulated output, using
+the reverse transitions on inverses.
+
+To lift the discarded corrections simultaneously, let $A_j$
+be the product of the $Z_j$ along the prefix before a
+positive step.  At this step output the product over $j$
+of
+\[
+                   {}^{A_j}(V_j Z_j^{-1}).
+\]
+Use the order $0,1,2$ or $2,1,0$ according to a
+distinguished one of $b,c$.  We can choose this naturally.
+Use the first type distinguishing a color in the reduced
+word of types of the prefix, or the type of $x$ itself
+if necessary.  If neither is available all three factors
+are trivial, since then all $m_j$ vanish and the step
+is common.  For a reverse traversal use the inverse of
+the whole output for the corresponding forward step.
+In particular the order is reversed.  Every rule respects
+cancellation, including cancellations after a letter map.
+For example, on reversing a positive step $A_j$ becomes
+$A_j Z_j$ and the new discrepancy $V_j^{-1} Z_j$ gives
+the inverse conjugated correction.
+
+Thus for a compatible tuple $h\in J$ the outputs give a
+compatible ordinary tuple $W(h)\in H$.  Write $Z_j(h)$ for
+the accumulated bounded-width words, restoring the vertex
+indices when needed.  Each discarded correction is trivial
+to the required depth on both other sides.  On side $j$
+their product times $Z_j(h)$ equals the product of the
+$V_j$, by the running conjugations.  We obtain
+\begin{equation}\label{tl:transfer}
+       \pi_j(h_i)\equiv W(h)_i\, Z_j(h_i)\,\rho(h_i)
+                                      \pmod{\gamma_d K_{i,j}}.
+\end{equation}
+The accumulated $Z_j(h_i)$ still have the fixed width
+bound since each factor has height zero.  The choice of
+order for the discarded corrections was needed only for
+$W(h)$, whose continuity is immaterial.
+
+\subsection{A nilpotent group acting on cosets}\label{tl:group}
+
+\begin{lem}\label{tl:cosets}
+Suppose a nilpotent group $R$ has a factorization as a
+set $R=P U$ by two subgroups with $U$ finitely generated.
+Let $N$ be the intersection of the conjugates of $P$.
+Then $R/N$ is finitely generated.
+\end{lem}
+\begin{proof}
+Use induction on nilpotency class, the abelian case being
+immediate.  Let $Z$ be the center of $R$ and $K$ the
+intersection of the conjugates of $PZ$.  Applying induction
+modulo $Z$ shows $R/K$ finitely generated.  Also
+$PZ/P$ is finitely generated abelian, since it is the
+image of $U\cap PZ$ and subgroups of a finitely generated
+nilpotent group are finitely generated.
+
+For $h\in K$ use the values
+\[
+                   u h u^{-1}\bmod P\ \in PZ/P
+                         \qquad(u\in U).
+\]
+These are homomorphisms on $K$, with common kernel $N$
+since $R=P U$.  Finitely many values suffice.  Indeed take
+a finite symmetric generating set of $U$.  If all the
+conjugates by words of length at most the nilpotency
+class belong to $P$, then so do all iterated commutators
+of $h$ with those generators, by expansion for these
+lengths and by nilpotence thereafter.  The subgroup
+generated by $h$ and these commutators is stable under
+conjugation by $U$, proving the assertion.  Thus $K/N$
+embeds in a finite power of $PZ/P$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{tl:quotient}]
+Let
+\[
+              R=\im\left(J\longrightarrow
+                    \prod_{i,j} K_{i,j}/\gamma_d K_{i,j}\right)
+\]
+using all the $\pi_j$, and let $P$ be the image of
+$\iota H$.  Each $K_{i,j}$ has a finitely generated
+subgroup consisting of the words of width at most $10d+10$
+for that reading.  Indeed this is the group of loops
+in the corresponding finite interval in the covering
+graph on $\Z$.  Moreover its full profinite topology
+is induced by the original free group.  Embed the finite
+interval subgraph in the cyclic cover of sufficiently
+large order.  The subgroup is a free factor of the group
+of this finite cover, by extending a spanning tree.
+Finite-index subgroups have the full topology induced.
+
+Take $U$ to be the intersection of $R$ with the product
+of the images of these bounded-width subgroups in the
+respective nilpotent quotients.  This is finitely generated.
+For $h\in J$ apply \eqref{tl:transfer} to
+$h'=(\iota\rho(h))^{-1}h$, so $\rho(h')=1$.
+Thus the image of $h$ belongs to $P U$, with the factor
+in $U$ given by the $Z_j(h'_i)$.  In particular $R=P U$.
+If $h$ tends to one in the induced profinite topology
+of $J$, the indicated factor tends to one in the profinite
+topology of $U$.  Indeed the $Z_j$ have continuous finite
+readings in the original free groups.  Use first the
+induced topology on the bounded-width subgroups, and
+then the induced topology on subgroups of finitely
+generated nilpotent groups from \S\ref{tm:setup}.
+
+Let $N$ be the intersection of the conjugates of $P$.
+Take $\chi$ to be the map from $J$ onto $\bar R=R/N$,
+finitely generated by Lemma~\ref{tl:cosets}.  Since
+$N\subseteq P$ we have the first assertion.  For the
+second, any limit point of $\chi(h)$ in the profinite
+completion as $h$ tends to one belongs to the closure
+of $\bar P=P/N$ by the factorization just proved.
+Applying the same argument after conjugating $h$ by
+fixed elements of $J$ puts this point in the intersection
+of all conjugates of that closure.  This intersection
+is trivial.  Indeed finitely many conjugates of $\bar P$
+already have trivial intersection in $\bar R$, by the
+finite list argument in Lemma~\ref{tl:cosets}.  The
+closures of these finitely many subgroups intersect in
+the closure of their intersection.  To see this, for
+any point common to the closures, impose also its coset
+in any finite quotient.  The simultaneous nilpotent
+coset argument of Theorem~\ref{nw:test} supplies an
+ordinary point in all the subgroups with that coset.
+This proves the assertion on closures and finishes the
+proof of continuity by compactness.
+\end{proof}
+
+\subsection{Assembly in the presence of an interchange}\label{tl:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{tl:main}]
+Suppose compatible profinite odd words are given.  Use
+the construction of \S\ref{tm:assembly} on all unlabeled
+three-color charts with trivial return permutations.
+On these charts the local product argument in
+\S\ref{tag:binary} uses (A) and (B) only at rank at
+least four.  Indeed any nontrivial transported partition
+on such a product forces a strict refinement of the three
+colors by the one-coordinate argument in
+Lemma~\ref{tw:product}.  For the orientations at rank two
+the presence of the given words suffices as before.
+
+On each remaining unlabeled three-color chart use the
+notation of this section.  We have an ordinary compatible
+section on $a$.  More precisely, Theorem~\ref{rf:main}
+applies with the three-color partition as initial one.
+Its required higher refinements satisfy the hypotheses
+by projection to the original diagram.  A compatible
+profinite section on $a$ exists by the crossing argument
+after merging $b,c$.  An ordinary one follows from the
+second consequence in the proof of Lemma~\ref{rf:links}
+on this single piece.
+
+For this chart make just one piece on its $Y_i$ with
+all its chart arrows exact.  At each vertex $i$ use
+three separate copies of the enlarged alphabet $X_i^*$,
+one per local binary reading.  Link $Y_i$ to those copies
+by the three $\pi_j$ and link the original single-alphabet
+pieces of step 1 in \S\ref{tag:assembly} into the respective
+copies by inclusion.  Thus no separate choice of a labeling
+of this chart is required.  All these links occur in zero
+collections, since the common-letter copy of the given
+words has all three binary projections equal to the
+letter zero.
+
+For the local approximants required in \S\ref{tm:assembly}
+take exactly compatible ordinary odd words on this chart
+by Theorem~\ref{rf:main}.  They can be chosen to approximate
+the given tuple simultaneously in the finite nilpotent
+readings on the cyclic covers $K_m$ of all three binary
+projections for every $m$, as well as in the absolute
+finite nilpotent readings.  Indeed each $K_m$ contains
+the kernel of the local three-color projection in the
+even group, and the core argument at the start of
+Lemma~\ref{rf:links} applies also to the even groups.
+All the ordinary approximants have three-color projection
+$a$ by the return permutation, so the integer binary
+exponents are zero.  Use their common-letter copies on
+$Y_i$ and the original letters on $X_i^*$.  Use $d=d_3$
+of \S\ref{tm:assembly} in Proposition~\ref{tl:quotient}.
+Pass to a subsequence on which the $\chi$ readings of the
+common copies, with origin $*$, converge in the profinite
+completion of $\bar R$.  Their limit belongs to the
+closure of $\chi(\iota H)$.
+
+We explain two details of the zero collection argument
+needed for these pieces.  First include arbitrary finite
+readings of $\chi$ in the requirements to be matched
+in that argument, using the limits just chosen.
+They are finite nilpotent readings since $\bar R$ is
+nilpotent.  In choosing the cyclic length $m$ require
+also divisibility by the exponents of finite groups on
+the $E(Y_i)$ which control those readings on $J$,
+by Proposition~\ref{tl:quotient}.  These controlling
+groups may be nonnilpotent.  Only the readings of
+$\chi$ itself need be included in the nilpotent coset
+argument modulo $\gamma_D K_m$, since the initial
+approximants give the point of the closures including
+those readings.  The folding iterations preserve the
+readings of the controlling groups by the choice of $m$.
+
+Second, the simultaneous witness lift in \S\ref{tm:fold}
+works on the modified $Y_i$ and commutes with interchanges.
+For the rule with active sides $0,1$, mark newly created
+side-$1$ letters by $b$, and in the symmetric rule with
+active sides $1,2$ use $c$.  Keep the order of the two
+factors for a split common letter transported under the
+interchange, first the outside side and then side $1$.
+For the rule with side $1$ alone use its own mark when
+forming new side-$1$ letters.  All projections are unchanged
+by the marks.  These conventions respect cancellations
+and give the exact chart arrows at every iteration.
+
+The zero collection argument of \S\ref{tm:assembly} thus
+matches all the required readings with link agreements
+to depth $D$.  In the absolute comparison there impose
+also $\chi(u*^{-1})\in\chi(\iota H)$ at each new piece
+$u$ on $Y_i$.  The preceding construction supplies the
+point of the simultaneous closures for this additional
+condition.  With the ordinary choices obtained from the
+coset argument, take $v_0\in H$ realizing that value
+through $\iota$.  Proposition~\ref{tl:quotient} applied
+to $u*^{-1}(\iota v_0)^{-1}$ gives a single compatible
+tuple $v$ on the unlabeled chart.  Then $v v_0 *$ agrees
+with all three projections of $u$ to depth $d_3$ over
+their respective readings.  Retract the dummy to the
+section of $a$.  The links through the enlarged alphabets
+give exactly the required agreements with the binary
+pieces.
+
+This supplies the same input at rank three as in
+\S\ref{tm:assembly}, invariant under relabeling.  The
+higher-rank induction uses just $(\mathrm A_4)$ and
+$(\mathrm B_4)$, giving the claimed ordinary words.
+The hypotheses can be checked by the same arguments
+as in Theorem~\ref{tm:main}.  The two searches for a
+solution and a finite obstruction prove decidability.
+\end{proof}

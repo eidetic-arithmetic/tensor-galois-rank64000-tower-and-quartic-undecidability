@@ -1,0 +1,84 @@
+\section{A cut between two lists of partitions}\label{pw:section}
+
+The intersection in \eqref{pg:condition} can be removed.
+In fact we can separate two entire lists, using only
+joins across the cut. The choices of paths through
+the identifications can depend on choices already made
+in other tensor slots.
+
+Keep the abstract free parameter group and the subgroups
+$D_p(d)$ from \S\ref{pg:weights}. These make sense
+without using the evaluation $\Phi$. Partition a list
+of readings $p_i$ into two nonempty sets of indices
+$I,J$, and put $m=|I|+|J|$. Let $\kappa$ be a common
+coarsening. Suppose that for every $i\in I$, $j\in J$
+and every set $S=S_{\tau s}$ of available tag colors,
+\begin{equation}\label{pw:cut}
+                \kappa|_S=p_i|_S\vee p_j|_S .
+\end{equation}
+
+\begin{lem}\label{pw:join}
+For $d\ge2$ one has
+\[
+ D_\kappa\big(m(d-1)\big)\ \subseteq\
+  \left(\bigcap_{i\in I}D_{p_i}(d)\right)
+  \left(\bigcap_{j\in J}D_{p_j}(d)\right).
+\]
+\end{lem}
+\begin{proof}
+Put $N=m(d-1)$. As in Theorem~\ref{pg:distribution}
+start with $u\in D_\kappa(N)\cap\gamma_c B$ and
+consider its leading Lie tensor for $1\le c<d$.
+Use the basis there with \emph{any} trees in the
+$\kappa$-fibers. Each bracket monomial has at least
+$N-c$ marks altogether in its $c$ entries.
+A mark is a deleted letter or a difference of two
+letters with the same $\kappa$-image.
+
+Give each of the $m$ indices a quota of $d-c$ marks.
+Until the quotas on one whole side are met, take
+an unmet index on each side, say $i,j$. Use the
+next mark. A deleted letter counts for either index.
+For a difference, expand it along a path of edges
+identified by $p_i$ or $p_j$, possible by
+\eqref{pw:cut} on the tag set in this particular
+role. Equal colors also allow repeated tags.
+Use multilinearity, credit each new difference to
+one of the two chosen indices identifying its ends,
+and continue separately in every summand. Negative
+positions of the $P$ basis use the same operation
+in the letter module before applying $P$.
+All the new marks remain $\kappa$-marks.
+
+If both sides still have a deficit, at most
+$m(d-c)-2$ marks have been used. But
+\[
+                N-c\ \ge\ m(d-c)-1 .
+\]
+Thus in every term one whole side is satisfied.
+No common choice of basis for the new marks is
+required, even within one bracket. Lift each entry
+by multiplicative differences as in the proof of
+Theorem~\ref{pg:distribution}. An entry with $l$
+marks credited to $i$ lifts into $D_{p_i}(1+l)$
+and retains its original $\kappa$-weight. The
+commutator lift of the bracket therefore belongs
+to every $D_{p_i}(d)$ on the satisfied side, and
+to $D_\kappa(N)$. Its leading term is the stated
+bracket. Removing all these lifts leaves the two
+inductive conditions at $c+1$. Finally $\gamma_d B$
+lies on both sides, and the two intersections are
+normal. This proves the inclusion.
+\end{proof}
+
+For example take the three mergers of pairs on a
+three-element set, with all colors available at each
+role. Every two have indiscrete join. No merger
+together with the intersection of the other two
+has indiscrete join. Lemma~\ref{pw:join} works for
+each cut. More generally it suffices to organize the
+readings at the leaves of a rooted binary tree.
+One needs \eqref{pw:cut} only between the two children
+of each internal node, using the \emph{local} common
+coarsening there. We next prove the lifting theorem
+for these trees, allowing nontrivial transport.

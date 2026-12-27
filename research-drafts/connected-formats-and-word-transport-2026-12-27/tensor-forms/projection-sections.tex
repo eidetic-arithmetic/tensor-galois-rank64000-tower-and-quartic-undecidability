@@ -1,0 +1,559 @@
+\section{Independent state projections and translated sections}
+\label{ppj:chapter}
+
+There is a further finite source of bounded patterns.
+We can make certain projections of the state relation
+full, using only connectedness of the corresponding
+multiplier projections. It suffices to connect one
+coordinate to a \emph{proper} subset of the others.
+For example, a partial Latin square on any alphabets
+with all three pair projections connected admits the
+test below, even when none of the projections is full.
+
+\subsection{The local comparison}\label{ppj:local}
+
+Take a relation $P$ on a finite list of alphabets $E_j$,
+using only its participating letters. At each coordinate
+we have a bijection on letter and state, inducing
+\[
+                        P\times Q^-\longrightarrow
+                             P\times Q^+
+\]
+bijectively on these products, for nonempty state
+relations $Q^\pm$. As usual the transitions at different
+arguments here are independent. Only the restrictions
+to participating states and letters are needed. These
+are bijections, since any input letter and state at
+an argument extend independently to supported tuples
+and the reverse assertion holds as well. Write
+$f_{j,x}$ for the map on letters at state $x$ in
+the direction of travel. Use either side separately.
+
+Call $j$ available when its graph of transitions on
+the participating states is connected and uses all the
+states of interest at this argument. We specify the
+applications, and justify simultaneous use of the
+splittings below. One may use the relation $P$ itself
+as a test. More generally take a finite test $\Gamma$
+with one sort per coordinate, arbitrary elements of
+these sorts and occurrences of $P$ at tuples in
+the indicated order. Distinguish one element of sort
+$j$ and one of each of a nonempty list $L$ of other
+sorts without repetition. Use $P_\Gamma$ for the
+possible boundary assignments under maps into $P$.
+Thus $P_\Gamma$ is a bipartite relation from sort $j$
+to tuples at $L$. Use $Q_\Gamma^\pm$ analogously,
+on the participating state sets. Applying the
+transitions to maps gives a bijection on products
+of these boundary relations. Every tuple of $Q^\pm$
+gives a map by using the same state throughout each
+sort.
+
+\begin{lem}\label{ppj:full}
+Suppose $j$ is available, $P_\Gamma$ is connected
+on its participating vertices and its projection at
+$j$ is all of $E_j$. Include the pair-overlap
+observation of \S\ref{ipe:chapter} for the rows of
+this boundary relation, so that at a supported
+observation the two individual factor labels are
+preserved. Then $Q_\Gamma^\pm$ are full products
+of their participating sets.
+\end{lem}
+\begin{proof}
+Every participating state at $j$ in $Q^\pm$ belongs
+to the boundary projection, by the constant maps
+within sorts. Fix one such state on the negative
+side. As the input letter varies, all states reached
+in one step have equal sets of neighbors in
+$Q_\Gamma^+$. Indeed this holds for two letters
+sharing a neighbor in $P_\Gamma$, since the input
+state is repeated and the state label is one.
+Chain through $P_\Gamma$. Consequently all positive
+states sharing a negative transition neighbor have
+equal neighborhoods in the boundary relation.
+Connectedness of the transition graph at $j$ gives
+the assertion on the positive side. Reverse for
+the negative side.
+\end{proof}
+
+\subsection{Testing all projected relations at once}
+\label{ppj:finite}
+
+Make a list of the tuples of functions
+$(f_j:E_j\to E_j)_j$ which take $P$ into itself.
+One may include the further restrictions on sections
+in the respective applications. Enumerate all
+nonempty subsets $\mathcal H$ of this list. Regard
+$\mathcal H$ as a relation on finite sets of functions,
+with projections $\mathcal H_j,\mathcal H_L$ to a
+coordinate and to a list of coordinates. Retain
+$\mathcal H$ only if it passes the following finite
+test.
+
+For each available $j$, each nonempty list $L$ of
+other sorts without repetitions, and every connected
+bipartite relation
+\[
+            S\subseteq E_j\times\prod_{i\in L} E_i
+\]
+projecting onto $E_j$, use the structure $P^S$ with
+sets $E_i^S$ and relation given by membership in $P$
+at every coordinate of $S$. In this structure
+distinguish the vectors of the corresponding entries
+of $S$ at $j,L$. Require that for every
+\[
+                    h\in\mathcal H_j,\qquad
+                    u\in\mathcal H_L
+\]
+there is a map $P^S\to\mathcal H$ sending the
+distinguished vectors to $h,u$. Connectedness here
+and below ignores unused tuples of the second
+alphabet.
+
+\begin{lem}\label{ppj:all}
+With the splittings of Lemma~\ref{ppj:full} on the
+finitely many tests $P^S$, the set
+\[
+       \mathcal H=\{(f_{j,x_j})_j:(x_j)_j\in Q^\pm\}
+\]
+passes this test. Moreover the finite test on a
+candidate $\mathcal H$ is equivalent to the same
+extension requirement on every $\Gamma$ for which
+$P_\Gamma$ satisfies Lemma~\ref{ppj:full}.
+\end{lem}
+\begin{proof}
+For $\Gamma=P^S$, projections to individual coordinates
+of $S$ give $S\subseteq P_\Gamma$. Hence $P_\Gamma$
+is connected on its participating sets, since every
+row already occurs. Given $h,u$, take supporting
+state tuples giving them separately. Constant maps
+within sorts show that their respective boundary
+assignments occur separately in the projections of
+$Q_\Gamma^\pm$. By Lemma~\ref{ppj:full} they occur
+together. At every element of $\Gamma$ replace the
+state of such a map by its function on letters.
+This gives the desired map into $\mathcal H$.
+
+Conversely for an arbitrary test as in the lemma put
+$S=P_\Gamma$ and take one map into $P$ for each
+boundary assignment of $S$. Together they give a
+map $\Gamma\to P^S$ preserving the distinguished
+data. Compose with the map in the finite test.
+\end{proof}
+
+For a quick consequence use a single occurrence of
+$P$. Whenever the projection to $j,L$ of $P$ is
+connected and $j$ is available, every retained
+$\mathcal H$ has
+\begin{equation}\label{ppj:independent}
+       \operatorname{pr}_{j,L}\mathcal H=
+                         \mathcal H_j\times\mathcal H_L .
+\end{equation}
+At any available $j$ test whether, for every retained
+$\mathcal H$, two functions in $\mathcal H_j$ agreeing
+at one letter must agree everywhere. By
+Lemma~\ref{ppj:all} this gives the one-step condition
+used for bounded patterns in \S\ref{ppat:chapter}.
+It applies to each direction since the same test
+and splittings work in reverse.
+
+\begin{prop}\label{ppj:code}
+Here is one sufficient condition for this last test
+at an available $j$. Partition the remaining coordinates
+into two nonempty lists $K,L$ so that both projections
+to $j,K$ and to $j,L$ are connected. Suppose that in
+$P$ the coordinate $j$ is determined by the others,
+and the whole tuple on $K$ is determined by $j,L$.
+\end{prop}
+\begin{proof}
+For two functions at $j$, lift them to two tuples of
+$\mathcal H$ with the very same functions throughout
+$L$, by \eqref{ppj:independent}. At an input of $j$
+where they agree, apply the two tuples of functions
+to all tuples of $P$ with this input. Their outputs
+agree at $j,L$, hence on $K$. So the functions on
+$K$ agree at all neighboring tuples in the projection
+to $j,K$. At each of those tuples agreement throughout
+$K,L$ gives agreement at all neighboring inputs of $j$.
+Chaining in the connected projection proves the test.
+\end{proof}
+
+In particular use singleton $K,L$ at a ternary
+relation in which any two coordinates determine
+the third and which has connected pair projections.
+For example take the triples
+$(x,y,x+y)$ over $\Z/5$ with $y-x\in\{0,1\}$.
+The first two coordinates are adjacent by the two
+offsets zero and one. At a fixed first or second
+coordinate the third varies by one, and multiplication
+by two is invertible, so all three pair projections
+are connected. Each has only ten of the twenty-five
+possible pairs.
+
+\subsection{Applying the test to the comparisons}
+\label{ppj:applications}
+
+We give three versions. In each one we may first
+choose a discrepancy minimizing the total number
+of states on a fixed comparison graph. In a comparison
+with group actions requiring fixed assignments, retain
+components containing fixed states. Partitioning the
+sums by components preserves a difference on at least
+one selection, and each selected component is stable
+under the action. In the setting of \S\ref{ig:chapter}
+the fixed color gives fixed states on both sides.
+Thus the transition graphs are connected, and still
+connected after any change of comparison leaving
+the state sets and discrepancy unchanged.
+
+\paragraph{Readings on the original letters.}
+Use the setting and the readings of \S\ref{pof:patterns}
+at a vertex. Take $P$ to be the simultaneous readings
+of a multiplier letter and $Q^\pm$ those of a state.
+The transitions on products of readings give the
+local comparison, by projection of the original
+transition on letters and states. All arguments are
+available since the graphs are images of the connected
+transition graph. Use the restrictions on sections
+of \S\ref{pof:patterns}.
+
+The boundary observations used here may be included
+in the simultaneous splitting at the original vertex.
+At the input elements of that vertex take the two
+readings at $j$ and apply the pair-overlap observation
+on the rows of $P_\Gamma$ or $Q_\Gamma^\pm$. On the
+product the readings at each argument are pairs of
+readings by the definitions and Lemma~\ref{pof:product}.
+The simultaneous relation on them is the product,
+and so is every boundary relation. For any original
+comparison the induced reading maps are bijective by
+the definition of the positions and the conjugation
+of the scaling groups. They therefore preserve the
+product observation. This justifies the additional
+splittings as in \S\ref{ipe:chapter}.
+
+Thus in Corollary~\ref{pof:anchor} we can use the
+test of \S\ref{ppj:finite} at any of the selected
+coordinates in place of the section test there.
+Indeed if the two output letter functions agree
+at an input letter, the corresponding reading
+functions agree at its reading, so agree throughout
+that coordinate. The proof using joint separation
+then applies unchanged.
+
+\paragraph{The color comparisons of \S\ref{ig:chapter}.}
+Use either color relation of \eqref{ti:arrays} at
+a star, with the supporting state tuples of $Q$
+or $B$ respectively. For an available argument
+require full projection onto its color set. Then
+every state participates, by propagation in both
+directions and connectedness. The test of
+\S\ref{ppj:finite} can replace the section condition
+at that argument in Proposition~\ref{ig:bounded}.
+Consequently Theorem~\ref{ipa:main} gives the same
+finite path criterion with this enlarged test.
+
+For the splittings, take the variables as sorts.
+Encode \eqref{ig:relations} by ordinary product
+relations, with one occurrence label per $N_j$
+and $A_j$, extending by zero at invalid indices.
+Also use separate support relations for each value
+of $\overline{A_j}$ at nonzero entries, with state
+supports those of $B$. These give precisely the
+quotient requirement. Encode the local restrictions
+on color changes by equality of the finite unary
+records in \S\ref{ig:comparison}, with constant
+state records. The group actions are those of the
+sorts. The products of the two support relations
+in the argument are given by existence of a supported
+index choice, since $Q$, respectively $B$, is common
+to the index choices. Thus the comparison on either
+product of supports preserves the product boundary
+observations. Apply the same splitting, now with
+the equivariant tests of Lemma~\ref{sw:hom}. Repeated
+sorts at one relation cause no change, since arguments
+take independent elements of their indicated sorts.
+This changes neither the state arrays nor the sums.
+
+\paragraph{The index comparisons of \S\ref{idg:chapter}.}
+One may start the marking procedure in
+\S\ref{idg:propagate} by marking any eligible argument
+passing the finite test of \S\ref{ppj:finite} on
+$P_N$ or $P_A$ there, with the following conventions.
+Include the restrictions on one-step functions and
+preservation of the label in that procedure. At an
+eligible argument it suffices that two such functions
+agree on all indices of one color to imply equality
+everywhere. Availability requires that all colors
+occur in the projection, since the transitions on
+states use colors alone. In fact the graph over the
+participating letters uses then every transition on
+states. With the stated test the one-step functions
+determine a bounded pattern as in \S\ref{ppat:chapter}.
+Indeed the function determines the entire transition
+label at every color by eligibility. At a transition
+the inverse function is prescribed on the entire
+output color, so is determined too. This supplies
+the bounded behaviors required for continuing
+Proposition~\ref{idg:mark}. Thus Corollary~\ref{idg:finite}
+extends with this initialization.
+
+We verify that the needed product splittings respect
+the allowed transition labels. First allow any
+solutions $k,l$ in \eqref{idg:iso} on each transition.
+For this more general system choose a discrepancy
+with minimal total state size. At a variable use the
+expanded alphabet with one fiber per color consisting
+of the disjoint union of its two sets of indices, each
+index equipped with an extra entry $u\in\mu_m$. A
+transition takes $(r,u)$ to $(\sigma r,k(r)u)$ on
+the first set and uses $\tau,l$ on the other. All
+these allowed maps of fibers contain the identities
+and are closed under inversion and composition by
+\eqref{idg:iso}.
+
+The requirement on the expanded permutations can
+itself be imposed by product relations. Use equality
+of color on the multiplier with equality on the state
+side. This identifies the blocks consisting of one
+fiber and one fixed state. To specify their maps,
+for each fiber list its elements in order, and take
+the relation of all images of the list by allowed
+maps, including to the other fibers. On states use
+the diagonal of that arity. The product relations
+are preserved by the required maps, and conversely
+the list at any block forces its map to be allowed.
+For each star use on the expanded letters of the
+indicated ends the two multipliers
+\[
+                   N_j(p),\qquad
+                   A_j(p)\prod_d u_d^{-\nu_d},
+\]
+zero at wrong ends, with the original state arrays.
+Also use the indicator relations for the nonzero
+quotient values of the second multiplier with
+state support that of $B$. These are exactly
+\eqref{idg:equations} and its quotient restriction,
+since the tag updates move the displayed powers
+to the other side. Forgetting the tags induces
+the product comparisons on $P_N,P_A$ with their
+participating states. The boundary observations
+therefore pull back to the expanded alphabet as
+multiplicative observations. The splitting preserves
+all the required relations and the resulting
+permutations still have the prescribed form.
+
+Finally return to the chosen $k,l$ of
+\S\ref{idg:index}. On each transition the factors
+just obtained differ from the chosen ones by a
+scalar $\eta$ and its reciprocal. Attach one state
+tag $u\in\mu_m$ at this variable updated to
+$\eta^{-1}u$. Multiply the state coefficient at
+each star by the product of $u^{\partial_d}$ over
+its arguments. The factors now agree with the
+chosen ones, and the sums scale equally by
+\eqref{idg:charge}. This is a cover of the same
+color transitions with their canonical labels,
+so all bounds on the behaviors obtained using
+those labels persist. As usual one may restrict
+the covers to connected components retaining a
+difference.
+
+\subsection{Closing the finite test under partitions}
+\label{ppj:close}
+
+One can use the same method on a finite family of
+quotients of $P$, and combine information from
+different quotients. We give the details since
+some of the quotients can be nontrivial even when
+all pair projections are full.
+
+At each sort start with the discrete and indiscrete
+partitions. Close the lists under meets and joins.
+Also use the following operation, with any one
+listed partition per sort and any projection to
+a subset of the sorts. On the corresponding relation
+of quotient letters, take one coordinate against
+the rest. Pull back to its original letters either
+the partition by equality of neighbors or the
+partition by support components. Add these to the
+list there. Repeat to closure. This terminates on
+the finite multiplier alphabets. Keep one construction
+per listed partition.
+
+\begin{lem}\label{ppj:quotients}
+Each of the constructed partitions at sort $j$
+can be paired with a partition of the participating
+state sets on each side so that the transition
+induces a bijection on products of the two quotient
+sets. Using any list of the partitions and projecting
+the relation gives again the local comparison on
+the quotient letters and state classes. Availability
+passes to these comparisons.
+\end{lem}
+\begin{proof}
+Apply the very same constructions to $Q^\pm$.
+This works first for the two initial partitions,
+using the matching choice, discrete with discrete
+and indiscrete with indiscrete. Meets of product
+partitions give products of meets. Joins give
+products of joins since a generating step in
+either coordinate can keep the other coordinate
+fixed. When taking a projected relation on classes,
+its product description follows by choosing the
+two realizing tuples independently. Equality of
+nonempty product neighborhoods gives equality of
+the two individual neighborhoods. Components of
+the product are pairs of components by equalizing
+path lengths with reversals. Thus the operations
+all give product partitions preserved by the
+comparison in both directions. Use the retained
+construction even if other constructions give
+a different state partition. Finally the graph
+on the state classes is the image of the original
+graph at the argument.
+\end{proof}
+
+At an available argument consider the behavior given
+by the output partition classes along all walks,
+with the \emph{original} sequence of input letters
+at the argument prescribed. For each side we want
+a bounded number of different behaviors as the
+initial state varies. Make the following markings
+on the lists of partitions.
+\begin{enumerate}
+\item Mark the indiscrete partition. On any of the
+quotient comparisons mark the partitions at which
+the one-letter agreement test of \S\ref{ppj:finite}
+succeeds. Use arbitrary maps on the quotient
+alphabets in that test unless further restrictions
+have been established for the quotient. One may
+also use Proposition~\ref{ppat:sharp}.
+\item In any of the operations using a connected
+bipartite projection mark the resulting partition
+by equality of neighbors on the selected side.
+\item Mark a partition if its value on $P$ is a
+function of any collection of marked values, at
+the same or other available arguments.
+\end{enumerate}
+In these rules use only available arguments for
+the new marks. For the second rule include the
+pair-overlap observation in both directions on the
+specified side, as in Lemma~\ref{ppj:full}. All the
+additional splittings are possible simultaneously.
+Indeed each quotient reading has the product
+description of Lemma~\ref{ppj:quotients}, so each
+new observation pulls back to a multiplicative one
+just as for \S\ref{ppj:applications}.
+
+\begin{prop}\label{ppj:bounded}
+Every marked partition has a computable bound on
+the number of behaviors. In particular a mark on
+the discrete partition suffices to bound the
+pattern at that argument. In the index comparisons
+use this conclusion at eligible arguments, with
+the full transition labels.
+\end{prop}
+\begin{proof}
+The first rule follows from the bounded patterns
+on the quotient transitions, since prescribed
+original inputs prescribe the quotient inputs.
+For the second rule the state projection is full
+by Lemma~\ref{ppj:full}. Thus any two states at the
+argument have a common neighbor in the projected
+state relation. Fix a multiplier input and use this
+pair of states. The multiplier overlap label is one,
+and hence the two output letters have the same
+multiplier neighborhood. This holds at every step
+and in either direction. Thus even the current input
+alone, with its direction, determines the indicated
+output class.
+
+For the last rule complete a given initial state at
+the argument to a tuple of the state relation, and
+record the already bounded behaviors in the rule
+at this tuple. For each original input letter choose
+a fixed completion to $P$. Apply these input tuples
+to the state tuple successively. At every step the
+outputs are in $P$ and the new state tuple belongs
+to the opposite relation. The recorded behaviors
+therefore supply the marked values determining the
+new output class. The product of their bounds gives
+a bound for the number of new behaviors. This also
+works with several different marked partitions at
+the same argument.
+
+For the discrete partition the entire output behavior
+is bounded. Its values at the next letter recover
+the one-step function. In the index comparisons
+these functions at an eligible argument determine
+the full chosen label over each color, by the allowed
+restrictions. Any sequence of colors can be followed
+with fixed participating index choices. Thus the
+behaviors of Proposition~\ref{idg:mark} are bounded
+as well. Use the quotient by behaviors as in that
+proof.
+\end{proof}
+
+\subsection{When no proper partition occurs}
+\label{ppj:simple}
+
+Here is a consequence for arbitrary arities. In every
+projection of $P$ to a subset of its coordinates,
+consider a coordinate against the others. Suppose
+both partitions at that coordinate, by equality of
+neighbors and by connected components, are always
+discrete or indiscrete. In this assertion it suffices
+to use ordinary projections before any quotients.
+
+\begin{prop}\label{ppj:simplecriterion}
+Assume this condition, with all coordinates available
+and no pair of nonconstant coordinates determining
+one another in both directions. Then every coordinate
+which is not independent of the rest admits a bounded
+pattern. Independence means that $P$ is a full product
+of this alphabet and its projection to the remaining
+coordinates.
+\end{prop}
+\begin{proof}
+Apply the markings of \S\ref{ppj:close} to closure.
+At any unmarked coordinate, meaning that its
+discrete partition is unmarked, every projection
+containing that coordinate has one of two properties.
+The coordinate is independent of the others in the
+projection, or is determined by them. Indeed if the
+projection is connected there, the neighbor partition
+is marked and therefore indiscrete. This gives
+independence. Otherwise the component partition
+is discrete, giving determination.
+
+Now let $j$ be unmarked and not independent in $P$.
+Choose a minimal set $D$ of other coordinates determining
+$j$. Some $k\in D$ is unmarked by the last marking rule.
+On the projection to $j,D$ this $k$ cannot be independent.
+Otherwise any value at $k$ could be used with any
+occurring tuple on the other coordinates, so $D$
+without $k$ would determine $j$ as well. Thus $k$
+is determined by the remaining coordinates in this
+projection. The list $L=D\setminus\{k\}$ is nonempty
+by the hypothesis on pairs. By minimality and the
+dichotomy at $j$, both projections to $j,k$ and to
+$j,L$ have $j$ independent of the other side. They
+are connected, so Proposition~\ref{ppj:code} on the
+projection to $j,D$ with $K=\{k\}$ marks $j$.
+This is a contradiction.
+\end{proof}
+
+For example in Theorem~\ref{ig:main} suppose the
+two supports in \eqref{ti:arrays} always agree,
+and at each type the relation of all its distinct
+readings satisfies the condition of this subsection.
+Each star uses a projection of that relation, and
+the exclusion of equivalent nonconstant coordinates
+holds by the definition of distinct readings.
+Independent coordinates have connected flattenings
+on both supports. The proposition supplies bounded
+patterns at the remaining arguments. Hence
+Theorem~\ref{ipa:main} gives a single finite path
+diagram in this case. This works also under the
+hypotheses of Corollary~\ref{iin:rigidtest}.

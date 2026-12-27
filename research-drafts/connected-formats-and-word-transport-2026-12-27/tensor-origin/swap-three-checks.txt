@@ -1,0 +1,8 @@
+All 8385 unordered pairs among 130 samples verified by exact divided differences and local tests.
+EE False 1048
+EE True 1032
+EO False 2080
+EO True 2145
+OO False 771
+OO True 1309
+Odd-row separation verified for all pairs of odd indices in [1,41], using probes in [1,999].

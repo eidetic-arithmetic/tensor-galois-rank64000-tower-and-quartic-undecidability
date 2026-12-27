@@ -1,0 +1,329 @@
+\section{Gluing tagged loops in a common free basis}\label{dg:section}
+
+Here the inputs and the corrections are actual tagged
+loops. The operation for one reading is a homomorphism
+on the normal closure of a set of letters, extended to
+all words by taking that part first. It preserves the
+depths for other deletions. There is no choice of a
+distinguished tag.
+
+\subsection{The setting}
+
+For a finite alphabet $S$ and varying nonempty sets $Z$
+use
+\[
+        A(Z)=F(S\times Z),\qquad
+        L(Z)=\ker(A(Z)\to F(S)).
+\]
+For a partition $p$ of $S$ write $K_p(Z)$ for the
+kernel of the map to $F(S/p)$ forgetting the tags.
+A subgroup $U\subseteq\prod_a L(Z_a)$ is assumed
+stable under all functions $L(Z)\to L(Z)$ natural in
+the tag set $Z$, applied simultaneously. For example
+the fully tagged group $V[E_S]$ of \S\ref{ps:tagged}
+has this property, by composing with the operations
+of its definition.
+
+Call a list of partitions adapted to a free basis
+$B$ of $F(S)$ if for each $p$ in the list some
+$D_p\subseteq B$ normally generates the kernel on
+$F(S)$ of that partition. Equivalently the letters
+of $D_p$ have trivial image and the images of the
+others form a free basis. In $A(Z)$ use the corresponding
+basis $B\times Z$, making the same free substitution
+separately at each tag. Then $K_p(Z)$ is the kernel
+of deleting the letters over $D_p$ and forgetting the
+tags on the other letters. The join of two adapted
+partitions is adapted, with the union of their two
+sets of deleted letters, since the kernel on $F(S)$
+is the product of the two kernels.
+
+One sufficient condition is a tree on $S$ with
+every block of every partition connected in the
+tree. Use one letter at a root and the differences
+of child and parent letters as the basis. The old
+letters are recovered successively from the root.
+For each partition, contracting the subtrees gives
+the same description of a basis in the quotient.
+
+Write
+\[
+             U_p(d)=U\cap\prod_a\gamma_d K_p(Z_a),
+   \qquad    n(d)=(8d-7)(d-1)+1\quad (d\ge2).
+\]
+
+\begin{thm}\label{dg:main}
+If $\kappa,p_1,\ldots,p_m$ are adapted to a common
+free basis, $m\ge1$, and $z_i=\kappa\vee p_i$, then
+\[
+          \bigcap_{i=1}^m U_{z_i}(n(d))
+                 \ \subseteq\
+            U_\kappa(d)\cdot\bigcap_{i=1}^m U_{p_i}(d).
+\]
+It suffices that for each $i$ there is a free basis
+adapted to
+$\kappa,p_1,\ldots,p_i,z_{i+1},\ldots,z_m$.
+\end{thm}
+
+\begin{cor}\label{dg:pair}
+Suppose $p_1,\ldots,p_m$ are adapted to a common
+free basis. For $a_i\in U$, if
+\[
+        a_i a_j^{-1}\in U_{p_i\vee p_j}
+                           (n^{\circ(m-1)}(d))
+                          \qquad(i\ne j),
+\]
+there is a single $a\in U$ with $a a_i^{-1}\in
+U_{p_i}(d)$ for all $i$. Here the superscript
+denotes iteration and $d\ge2$.
+\end{cor}
+\begin{proof}
+For $m=1$ take $a=a_1$. For larger $m$ first
+meet the first $m-1$ values at depth $n(d)$ by
+induction, obtaining $v$. Then $v a_m^{-1}$ is
+in every $U_{p_i\vee p_m}(n(d))$ for $i<m$.
+Apply Theorem~\ref{dg:main} with $\kappa=p_m$,
+and remove on the left a factor in the intersection
+of the first $m-1$ subgroups at depth $d$.
+All these subgroups are normal in $U$.
+\end{proof}
+
+In particular the two-reading case holds for
+arbitrary partitions.
+
+\begin{lem}\label{dg:two}
+Every pair $\kappa,p$ admits a common adapted basis.
+\end{lem}
+\begin{proof}
+Work in each component of the bipartite graph with
+vertices the $\kappa$- and $p$-blocks and an edge for
+each letter. Choose a spanning tree and a root edge
+$x$. Keep $x$ as a basis element. Process the other
+tree edges $y$ outwards. If $v$ is a previous edge
+at the old endpoint of $y$, use $y v^{-1}$ as basis
+element. Under the reading at the old endpoint this
+dies. Under the other reading it is a new letter
+times the inverse of a previous letter. Thus at
+each side the surviving images so far give a free
+basis on the vertices reached, by triangularity.
+
+For any remaining edge $e$ the path in the bipartite
+tree joining its endpoints has odd length. The
+alternating word on that path starting positively
+has precisely the two readings of $e$, by cancellation
+at the intermediate vertices. Use $e$ times the
+inverse of that word as new basis element. Both
+readings kill it. All the basis changes on the
+original alphabet are invertible successively.
+\end{proof}
+
+\subsection{Cutting a commutator of an address with a letter}
+\label{dg:cut}
+
+Let $D$ be any alphabet, $a$ a new letter, and
+$N$ the normal closure of $a$ in $F(D)*\langle a\rangle$,
+with generators $[u,a]=u a u^{-1}$ as in
+\S\ref{nm:section}. Here the square brackets
+name a generator, without the final $a^{-1}$.
+Use $R_l$ of Theorem~\ref{nm:main} at even length
+$l>0$ on the addresses $F(D)=E(D\sqcup\{*\})$.
+For a free group $G$, a normal subgroup $J$,
+a homomorphism $\sigma:F(D)\to J$ and an element
+$t\in G$ define a homomorphism $e_t:N\to J$ by
+\[
+             e_t([u,a])=\sigma(u)t\sigma(u)^{-1} t^{-1}.
+\]
+There is no requirement that $t\in J$.
+
+\begin{lem}\label{dg:cocycle}
+For every $u\in F(D)$ one has
+\[
+           e_t(R_l[u,a])\,e_t([u,a])^{-1}
+                                    \in\gamma_{1+l/2}J.
+\]
+\end{lem}
+\begin{proof}
+Compare the two sections of \S\ref{nm:agreement},
+in the group on all finite strings before applying
+$\rho_0^\infty$. The expansion of their discrepancy
+minus one has weight at least $l+1$ by
+\eqref{nm:comparison}, with one per variable and
+one per marked color slot. Here all colors in
+$D\sqcup\{*\}$ are identified for counting marks,
+and the short formula uses the restriction of
+$\rho_0^\infty$.
+
+On each variable apply $\rho_0^\infty$ followed by
+$e_t$. The image of the variable minus the identity
+has augmentation degree at least one in $\Z[J]$.
+With $b$ marked slots the degree is also at least
+$b$. Indeed the address words in the image are given
+by fixed formulas in the slots, by naturality on
+distinct formal letters, as in the proof of
+\eqref{lm:power}. One may use $*$ as origin in
+decoding the even addresses. The map $e_t$ uses
+words in images under $\sigma$ and their conjugates
+by $t$, all in $J$. A difference in a slot marks
+one copy in this formula by telescoping, and distinct
+slots have disjoint sets of copies. This gives
+the claimed augmentation estimate. Thus the image
+of a term has degree at least half its weight.
+All substitutions in the completion are valid since
+each variable contributes at least one. The free
+group Magnus criterion in $J$ gives the conclusion.
+\end{proof}
+
+\subsection{A single step}
+
+Fix a basis adapted to $\kappa,p$ and put
+$z=\kappa\vee p$. Work at a tag set $Z$ and write
+\[
+  P=D_\kappa\times Z,\qquad
+  Q=(D_p\setminus D_\kappa)\times Z,\qquad
+  R=(B\times Z)\setminus(P\cup Q).
+\]
+Thus the three readings delete respectively $P$,
+a subset of $P$ together with $Q$, and $P\cup Q$,
+always forgetting tags. Let $\pi$ delete $P$,
+retaining the tags. Its kernel is free on
+\[
+             A_{g,x}=g x g^{-1},\qquad
+                     g\in F(Q\sqcup R),\quad x\in P .
+\]
+Write $g=u c$, where $c$ is obtained by deleting
+$Q$. Here $u$ belongs to the normal closure of $Q$
+in $F(Q\sqcup R)$, which has free basis
+\[
+              D=\{h y h^{-1}:y\in Q,\ h\in F(R)\}.
+\]
+These free basis assertions use the same free
+product calculation as in Theorem~\ref{sm:extend}.
+
+Take $l=2d-2$. With $t=A_{c,x}$ set
+\[
+       \psi(A_{g,x})= e_t(R_l[u,a])\,t,\qquad
+       T(w)=\psi\big(w\pi(w)^{-1}\big),
+\]
+extending $\psi$ homomorphically on $\ker\pi$.
+Use $\sigma$ the inclusion of the free group on
+$D$ into $K_p(Z)$ in Lemma~\ref{dg:cocycle}.
+Here $G=A(Z)$ and $J=K_p(Z)$. In particular
+\begin{equation}\label{dg:agreement}
+                     \psi(A_{g,x})\equiv A_{g,x}
+                                       \pmod{\gamma_d K_p(Z)}.
+\end{equation}
+The word $\psi(A_{g,x})$ is a product of
+$A_{b,x}^{\pm1}$ with $b$ having at most $l$
+occurrences from $Q$, counting inverse letters
+too. Indeed the cut uses generators $[v,a]$ with
+$v$ of length at most $l$ on $D\sqcup\{*\}$ in
+the involution convention. Its usual word on $D$
+has length at most $l$, with one $Q$ occurrence
+per letter. Each such generator gives
+$A_{vc,x} A_{c,x}^{-1}$.
+
+\begin{lem}\label{dg:preserve}
+The operation $T$ is natural in $Z$, maps
+$L(Z)$ to itself and preserves
+$\gamma_b K_q(Z)$ for all $b\ge1$ and every
+reading $q$ adapted to $B$.
+\end{lem}
+\begin{proof}
+The formula on words commutes with letter maps
+within the three sets $P,Q,R$, allowing individual
+deletions in each. Indeed a letter of $D$ maps to
+a letter of the corresponding new basis or is
+deleted. The cut is natural for these maps, since
+a deleted letter of $D$ can be sent to $*$ on
+the involutions. Deleting $x$ makes $t$ trivial
+and kills the entire substituted generator.
+The other operations in the formula also commute
+with these maps. In particular the simultaneous
+tag maps are allowed. Collapsing all tags to a
+singleton proves the assertion on $L(Z)$.
+
+For the remaining assertion let $I_q$ be the
+kernel ideal of the reading in the group ring of
+$A(Z)$. The linear extension of $T$ preserves
+$I_q^b$. In fact this power is spanned by products
+of $b$ differences of letters with the same
+$q$-reading, or of differences of a deleted letter from the identity, with
+words interspersed. Differences of two deleted
+letters can be split at the identity. Thus every difference
+may be taken within one of the three sets, or
+between a letter and the identity. Give every
+position in such a product its own formal letter
+in the appropriate set, with one position for each
+difference. By the naturality just proved, every
+choice in the differences is evaluated by substitution
+in one fixed output word. The mixed difference of
+these evaluations lies in $I_q^b$, by telescoping
+over disjoint sets of copies. Applying this to
+$w-1$ and using the free group dimension criterion
+of \S\ref{nm:marks} proves the lemma.
+\end{proof}
+
+\begin{lem}\label{dg:transfer}
+If $w\in\gamma_{n(d)} K_z(Z)$, then
+\[
+            T(w)\in\gamma_d K_\kappa(Z),\qquad
+            T(w)w^{-1}\in\gamma_d K_p(Z).
+\]
+\end{lem}
+\begin{proof}
+The projection $\pi$ sends $K_z(Z)$ into $K_p(Z)$,
+since on a word avoiding $P$ the two readings have
+the same kernel. This and \eqref{dg:agreement}
+give the second assertion.
+
+For the first use the $P$-basis of
+Theorem~\ref{wm:main} on $B\times Z$, where in this
+paragraph $P$ in the name of the basis refers to
+\eqref{wm:formula}. Count the slots in $Q$. Every
+power of either kernel ideal $I_z,I_\kappa$ is graded
+by this count. Indeed the corresponding kernels on
+the letter modules are direct sums by membership in
+$Q$, and the mark description applies. On the
+complement of $Q$ the two letter kernels coincide.
+Consequently at count at most $b$ the projection of
+$I_z^n$ lies in $I_\kappa^{n-b}$ for $n\ge b$.
+
+Write $T(w)$ as a product of bounded conjugates
+$A_{v,x}^{\pm1}$ as above. In the group ring
+expand each factor as one plus its difference
+from one. Each difference belongs to $I_\kappa$
+since $x\in P$. The terms with at least $d$
+differences already lie in $I_\kappa^d$. The others
+are combinations of ordinary words with at most
+$2l(d-1)$ occurrences from $Q$. Their basis
+expansions have at most $4l(d-1)$ slots in $Q$.
+Indeed append the signed letters one at a time
+using Proposition~\ref{wm:product}. A positive
+letter introduces at most two slots of its color.
+For an inverse use $x^{-1}=1-P(x)+P(xx)$, where
+the derivation there kills $xx$.
+
+Set $b=4l(d-1)$, so $n(d)=b+d$.
+By Lemma~\ref{dg:preserve} the entire difference
+$T(w)-1$ lies in $I_z^{n(d)}$. Its part with at
+most $b$ slots in $Q$ therefore lies in
+$I_\kappa^d$. The remaining part comes only from
+the terms with at least $d$ differences, and so
+lies in $I_\kappa^d$ too by the grading. Apply
+the same dimension criterion to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dg:main}]
+Start with the given tuple $w$ on the left side.
+At step $i$ use the indicated basis for that step
+and $p=p_i$, applying the operation coordinatewise.
+Replace $w$ by $w T(w)^{-1}$. This stays in $U$
+by naturality and Lemma~\ref{dg:preserve}. All
+earlier conditions at $p_j$ and all remaining
+high conditions at $z_j$ persist by that lemma.
+The current high condition at $z_i$ allows
+Lemma~\ref{dg:transfer}, so the new tuple is in
+$U_{p_i}(d)$ and agrees with the previous one
+modulo $U_\kappa(d)$. The final tuple gives the
+asserted factorization.
+\end{proof}

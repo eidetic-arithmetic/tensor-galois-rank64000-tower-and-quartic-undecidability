@@ -1,0 +1,2 @@
+Bidegree extraction, common linear swaps and two-error interpolation verified on 21 pairs.
+Upper triangular test algebra. Both block identities verified on 21 pairs.

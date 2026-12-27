@@ -1,0 +1,429 @@
+\section{A terminating test with at most four letters}\label{fl:section}
+
+The following bound concerns the number of possible letters in a
+reading.  The number of readings, their incidence pattern and the
+number of sites are unrestricted.  In this range we can handle
+nontrivial common quotients of different projections at the same
+variable.
+
+\begin{thm}[Four letters]\label{fl:main}
+Take finitely many variables $w_i$ on nonempty alphabets $X_i$ of
+size at most four.  Impose any finite list of equations
+\[
+                         f(w_i)=g(w_j)
+\]
+for set maps to a common alphabet, allowing constants by using
+one-letter alphabets.  The existence of compatible ordinary odd
+words is equivalent to the existence of compatible profinite odd
+words.  It is decidable by reductions on sets, integer linear
+systems and one test in finitely generated nilpotent groups of
+class at most four.
+
+In particular Theorem~\ref{cw:main} has a terminating test if every
+triple has at most four fixed readings.  The same conclusion holds
+for the presentation of \S\ref{nw:presentation} if every row set
+has size at most four, after discarding unused letters at variables.
+\end{thm}
+
+For the first application use one variable on the fixed letters of
+each triple and compare on pairwise unions, as in Lemma~\ref{cw:fixed}.
+For the second use one word on each row set, comparing its projections
+at repeated occurrences of each variable.  In both applications an
+empty required alphabet gives failure.  A common target of comparison
+in the theorem may have arbitrarily many letters.
+
+\subsection{Keeping track of a two-letter reading}\label{fl:track}
+
+Fix a surjection $q:X\to\{0,1\}$.  Read an alternating word as a path.
+The starting point is the left vertex $0$.  The edge for $x$ at the
+left vertex $k\in\Z$ goes to the right vertex $k+q(x)$.  A positive
+letter traverses an edge forwards, a negative letter backwards.
+Write $n(w)$ for the integer at the endpoint, on the right for an
+odd word and the left for an even one.  Define
+\[
+ P_x(w)=\sum_k p_x(k)t^k\in\Lambda=\Z[t,t^{-1}],
+ \qquad T=t-1,
+\]
+where $p_x(k)$ counts traversals with sign at the edge for $x$
+with \emph{left} vertex $k$.  The counts are unchanged by free
+reduction and push forward by addition under any letter map over
+$\{0,1\}$.  For an odd word the projected word is
+$(1\,0^{-1})^{n(w)}0$, using $0,1$ as letter names.  The sums over
+the two colors are
+\begin{equation}\label{fl:counts}
+ \sum_{q(x)=1}P_x(w)=h_1(n)=\frac{t^n-1}{t-1},\qquad
+ \sum_{q(x)=0}P_x(w)=h_0(n)=1-h_1(n).
+\end{equation}
+This follows by reading the projected word.  If the letter map to
+$\{0,1\}$ is constant, all counts of an odd word occur at left
+vertex zero and are just the ordinary signed counts of its letters.
+
+On $E(X)$ the rule $w\mapsto (P(w),n(w))$ is a homomorphism into
+$\Lambda^X\rtimes\Z$, with $1\in\Z$ acting by multiplication by $t$.
+For even $v$ and odd $w$ we likewise have
+$P(vw)=P(v)+t^{n(v)}P(w)$.  Write $N_q=\ker n$ on $E(X)$.
+Then
+\begin{equation}\label{fl:kernel}
+ \ker(P|_{N_q})=N_q',\qquad
+ P(\gamma_{d+1}E(X))\subseteq T^d\Lambda^X\quad(d\ge1),
+\end{equation}
+where a prime denotes the commutator subgroup.  Indeed choose
+$b_0,b_1$ above the two colors.  A free basis of $E(X)$ consists
+of $s=b_1 b_0^{-1}$ and the $x b_{q(x)}^{-1}$ for $x\ne b_0,b_1$.
+The conjugates of the latter generators by $s^k$ for $k\in\Z$
+freely generate $N_q$, by the free product normal form.  Their
+count vectors $t^k(e_x-e_{b_{q(x)}})$ are linearly independent
+over $\Z$.  This proves the first assertion.  Modulo $T$ the
+semidirect product becomes abelian, and each further commutator
+with an element of the group introduces a factor $T$ on the
+additive part.  This gives the second assertion.
+
+We will use all partitions isolating one letter on a three- or
+four-letter alphabet, with either orientation on each partition.
+Call these the directions of the alphabet.  A two-letter alphabet
+has one direction, the two singletons.  In counts for more than
+one direction the subscript $q$ specifies the direction used.
+
+\begin{lem}\label{fl:adjust}
+Let $|X|=3$ or $4$ and fix an ordinary odd word $w$ on $X$.
+For each direction $q$ prescribe a vector of Laurent polynomials
+with the same two sums \eqref{fl:counts} as $P_q(w)$ and agreeing
+with $P_q(w)$ modulo $T^4$.  All these vectors are realized by
+one word in $\gamma_5 E(X)w$.
+\end{lem}
+\begin{proof}
+For the direction $q$ isolating $p$, the required changes are
+generated additively by $t^k T^4(e_x-e_{x'})$ for $x,x'\ne p$.
+Start with $x(x')^{-1}$.  Take four successive commutators with
+letter differences $u$ of $q$-value $n(u)=1$, using the convention
+$v\mapsto uvu^{-1}v^{-1}$.  In this direction each step multiplies
+the count by $T$.  Choose the other end of each difference from
+$X\setminus\{p\}$, using each such letter at most twice.  For
+every other direction $r$ at least two of the four differences
+then belong to $N_r$.  After the first of these the intermediate
+word belongs to $N_r$, and after the second it belongs to $N_r'$.
+Conjugation by a word of $q$-value $k$ supplies $t^k$.  These
+corrections lie in $\gamma_5 E(X)$ and have even endpoint zero
+in every direction.  Their products on the left of $w$ therefore
+give all the changes independently.
+\end{proof}
+
+\subsection{The six projections of a four-letter word}\label{fl:six}
+
+For a pair $e$ of letters write $\pi_e:X\to X/e$ for its merger.
+The following free group calculation will let us correct one
+merger at a time while preserving the other five.
+
+\begin{lem}\label{fl:mixed}
+Let $F$ be free on $x,y$.  Let $A,B,C$ be the normal closures of
+$x,y,xy^{-1}$, respectively.  Let $D$ be generated by all bracketings
+and orderings of commutators with five entries, two from $A$, two
+from $B$ and one from $C$.  Then
+\[
+                         \gamma_5 F\cap A'\cap B'\ \subseteq\ D .
+\]
+\end{lem}
+\begin{proof}
+Write $D_{abc}$ for the analogous subgroup with multiplicities
+$a,b,c$.  These subgroups are normal.  Adding a commutator entry
+can only decrease the subgroup, by normality of the participating
+subgroups.  Put $L_A=D_{121}$ and $L_B=D_{211}$.  Thus $D=D_{221}$
+and
+\[
+            [L_A,A],\ [L_B,B]\ \subseteq D,\qquad
+                   L_A\subseteq B',\quad L_B\subseteq A'.
+\]
+Any two of the three indicated generators form a free basis.
+Consequently $F'=[A,B]=[A,C]=[B,C]$.  Expanding with $F=AB$
+gives
+\[
+        \gamma_3 F=D_{111},\qquad \gamma_4 F=L_A L_B.
+\]
+For the first equality, commute $[B,C]$ with $A$ and $[A,C]$ with
+$B$.  For the second commute $D_{111}$ with $A$ and $B$.
+
+We claim $\gamma_4 F\cap A'\subseteq L_B$.  Modulo $L_B$ the
+image of $\gamma_4 F$ is abelian and centralized by $A$, since
+$[\gamma_3 F,A]\subseteq L_B$ and $\gamma_4 F\subseteq A$.
+It is a cyclic $\Lambda$-module with $t$ acting by conjugation by
+$y$.  In fact $\gamma_4 F$ is normally generated by
+$[[[x,y],u],v]$ with $u,v\in\{x,y\}$.  This follows successively
+from the fact that centralizing normal generators centralizes the
+subgroup they normally generate.  Whenever one of $u,v$ is $x$
+this commutator lies in $L_B$.  If both are $x$ use
+$[x,y]\in[B,C]$, and if just one is $x$ use $[x,y]\in[A,C]$.
+The remaining generator has image $(1-t)^3$ in
+$A/A'\simeq\Lambda$, with $x$ giving $1$ and
+$[u,v]=uvu^{-1}v^{-1}$.  This module description follows from
+the free basis $y^kxy^{-k}$ of $A$.  As $(1-t)^3$ has zero
+annihilator, the claim follows.  Interchanging $x,y$ gives
+$\gamma_4 F\cap B'\subseteq L_A$.
+
+Modulo $D$, both $L_A$ and $L_B$ are abelian and commute with
+each other.  The image of $\gamma_5 F=[L_A L_B,F]$ consists of
+products $[a,y][b,x]$ for $a\in L_A$, $b\in L_B$.  Indeed the
+actions on these two abelian groups factor through the cyclic
+groups $F/A,F/B$, respectively.  If the product belongs to $A'$
+modulo $D$, the image of $a$ in $A/A'$ is killed by $1-t$,
+so $a\in A'$.  By the claim $a\in L_B$, and $[a,y]\in D$.
+Membership in $B'$ gives $[b,x]\in D$ in the same way.
+\end{proof}
+
+\begin{cor}\label{fl:lift}
+Let $|X|=4$.  Suppose an ordinary odd word $w$ on $X$ and words
+$v_e$ on the six $X/e$ satisfy the following conditions.
+\begin{enumerate}
+\item Each $v_e$ agrees with $\pi_e(w)$ modulo $\gamma_5 E(X/e)$.
+\item For each direction on $X$ isolating a letter outside $e$,
+      the counts of $v_e$ in the induced direction agree exactly
+      with the counts pushed forward from $w$.
+\end{enumerate}
+Then some ordinary odd word on $X$ has all six projections $v_e$.
+\end{cor}
+\begin{proof}
+For fixed $e$ call the merged letter $p$ and the two others $u,v$.
+In $E(X/e)$ take $x=u p^{-1}$ and $y=v p^{-1}$.  The kernels
+of the two directions in condition 2 on even words are $A,B$
+of Lemma~\ref{fl:mixed}.  Thus $v_e\pi_e(w)^{-1}$ lies in
+$\gamma_5 F\cap A'\cap B'$ by \eqref{fl:kernel}.
+The images under $\pi_e$ of the five other merger kernels are
+$A,A,B,B,C$.  Indeed each kernel is normally generated by the
+corresponding letter difference.  In every commutator giving $D$
+we can lift the five entries to these five kernels, using each
+once.  Its lift is trivial at all five other mergers.  Thus the
+desired correction lifts, and all six corrections can be made
+independently.
+\end{proof}
+
+\subsection{The algorithm}\label{fl:algorithm}
+
+We give the reductions and the proof of Theorem~\ref{fl:main}
+together.  Throughout, two readings in a common target can agree
+only on the intersection of their image alphabets.  This holds also
+for profinite words by the free factor argument in
+Lemma~\ref{cw:fixed}.
+
+\paragraph{Reduction to six mergers and two-letter comparisons.}
+If one side of an equation uses an injective map, restrict that
+variable to the preimage of the intersection whenever this reduces
+its alphabet.  An empty alphabet means failure.  If both maps are
+injective with equal image, identify the variables by the bijection.
+For a relation of a variable to itself restrict to the letters fixed
+by the resulting permutation, using Lemma~\ref{cw:fixed}, and
+discard the relation.  Repeat these operations until none applies.
+At that point every map applied to a four-letter variable has
+image size at most three.
+
+For each remaining four-letter variable $w_i$ introduce six fresh
+variables on the $X_i/e$, with defining equations
+$\pi_e(w_i)=v_{i,e}$.  In the old equations factor each map on
+$X_i$ through any merger it respects, using $v_{i,e}$ in its place.
+Repeat the preceding reductions on the old equations alone, carrying
+all substitutions into the definitions.  Each reduction either
+restricts an alphabet, eliminates a variable or drops an equation.
+At termination the definitions have the form
+\begin{equation}\label{fl:def}
+               \pi_e(w_i)=\iota_{i,e}(u_j)
+\end{equation}
+with $\iota_{i,e}$ injective, where $u_j$ is on at most three
+letters.  In the remaining old equations both images have size
+at most two.  If they intersect in just one letter require each
+side to equal that letter.  An empty intersection gives failure.
+Thus the old equations only compare two-letter readings or
+prescribe a letter.  All these operations preserve solvability
+for ordinary and profinite words.
+
+\paragraph{Orienting the directions.}
+Use a vertex for each direction of each variable in this reduced
+system.  An old comparison between surjective two-letter readings
+identifies the two directions with a specified correspondence
+between their colors.  A comparison with a constant prescribes a
+letter in that direction.  For \eqref{fl:def} use each of the two
+directions $q$ on $X_i$ isolating a letter outside $e$.  It factors
+through a direction $\bar q$ on $X_i/e$.  Identify $q$ with the
+direction $\bar q\iota_{i,e}$ of $u_j$ if the latter map is onto.
+Otherwise prescribe the corresponding constant for $q$.
+
+Orient the colors in each connected component consistently as $0,1$.
+A contradiction gives failure, since an odd two-letter word cannot
+be fixed by interchanging the letters, even profinitely.  Its two
+signed counts would be equal and sum to one modulo two.
+Contradictory prescriptions likewise give failure.  Each component
+now has one common two-letter reading with exponent $n$, in $\Z$
+or $\widehat{\Z}$ as appropriate.  A prescribed letter fixes
+$n=0$ or $n=1$.
+
+\paragraph{One linear system per color.}
+Consider the count arrays for all the directions in one component.
+For each color $b$ use one unknown $P_{q,x}$ for each letter in
+that color at each vertex.  Impose its color total $h_b(n)$ at
+each vertex by \eqref{fl:counts}.  For the directions just used
+at \eqref{fl:def}, equate the two arrays on $X_i/e$ by pushing
+the counts forward along $\pi_e$ and $\iota_{i,e}$.  When
+$\bar q\iota_{i,e}$ is constant the right side uses the signed
+letter counts of $u_j$ at left vertex zero, as observed after
+\eqref{fl:counts}.  Such a component already has a prescribed
+letter.  The old comparisons need only equality of the two-letter
+readings, already recorded.
+
+For a component without a prescribed letter the array equations for
+each color have the form
+\begin{equation}\label{fl:linear}
+                          M P=b_0 h_b(n)
+\end{equation}
+with an integer matrix $M$ and an integer column $b_0$.  Test
+$M z=b_0$ over the integers.  If it has no solution, prescribe the
+\emph{opposite} letter $1-b$ in the component.  Test both colors
+using the original system.  If both fail, the word test fails.
+No further linear tests are needed for components that already had
+a prescription.
+
+To prove necessity of this step for profinite solutions, count
+at left vertices modulo $m$ with coefficients modulo $l$, for
+any $m,l\ge2$.  These are continuous data by the finite
+semidirect product obtained by reducing $n$ modulo $m$ and the
+counts modulo $(l,t^m-1)$.  For odd words use an origin letter
+as in \S\ref{nw:main}.  In particular all pushforwards and
+\eqref{fl:counts} remain valid by continuity, with $h_b$ read
+by this finite procedure.  If $n\ne 1-b$ in $\widehat{\Z}$,
+choose $m$ distinguishing them.  Two coefficients of $h_b(n)$
+then differ by one modulo $l$, for every $l$.  Indeed, writing
+an ordinary exponent as $m a+r$, $0\le r<m$, the coefficients
+of $h_1$ are $a$ plus the indicator of $0,\ldots,r-1$, and
+$h_0=1-h_1$.  For $b=1$ use $r\ne0$, and for $b=0$ use
+$r\ne1$.  The coefficient differences depend only on $r$.
+Taking this difference in \eqref{fl:linear} solves $Mz=b_0$
+modulo every $l$, hence over $\Z$ by Smith normal form.  This
+proves the necessity of the prescriptions.
+
+\paragraph{The nilpotent test and the lift.}
+Test the reduced word equations including \eqref{fl:def} and all
+prescribed two-letter readings in class four.  This is a decidable
+coset intersection as in Theorem~\ref{nw:test}.  More explicitly,
+use two copies of each equation's target even group modulo
+$\gamma_5$, with origins chosen to be the same letter on the two
+sides.  The simultaneous readings of all variables form a coset
+of a finitely generated subgroup in the product, by applying all
+occurrence maps to each variable at once.  The required agreements
+form the product of the diagonals.  The double coset argument
+in that theorem shows both decidability and necessity for a
+profinite solution.  A failed test therefore gives failure.
+
+Suppose it succeeds.  Choose ordinary representatives of its
+variable words.  Their two-letter readings already agree exactly,
+since the even group on two letters is cyclic.  In each component
+the array equations hold modulo $T^4$, by \eqref{fl:kernel}.
+Indeed an even discrepancy in $\gamma_5$ has endpoint zero and
+counts divisible by $T^4$.  We now lift these arrays to exact
+solutions in $\Lambda$, preserving them modulo $T^4$.
+
+If the component has a prescribed letter, including one added by
+the linear tests, then $n=0$ or $1$.  All right sides are integer
+constants, including any signed letter counts from constant maps.
+Replace every array entry by its representative of degree less than
+four in $T$, using $\Lambda/(T^4)=\Z[T]/(T^4)$.  The equations
+then hold exactly.  Otherwise for each color choose $Mz=b_0$.
+Subtract $z h_b(n)$ from the approximate solution, take the same
+representatives for this homogeneous system, and add $z h_b(n)$
+back.  This gives the required exact arrays.  The two-letter
+variables themselves need no correction, as both their counts are
+determined by the endpoint.
+
+Apply Lemma~\ref{fl:adjust} at every three- and four-letter
+variable.  All two-letter readings and signed letter counts are
+preserved.  The old equations therefore hold exactly.  In each
+family \eqref{fl:def}, the six right sides now meet the hypotheses
+of Corollary~\ref{fl:lift}, because the arrays agree and the
+class-four words have not changed.  Lift the six right sides
+simultaneously and replace $w_i$ by this lift.  The variable $w_i$
+has no other occurrences.  This gives an ordinary solution and
+finishes the proof of Theorem~\ref{fl:main}.
+
+\section{Gluing modulo derived subgroups}\label{fl:derived}
+
+For larger alphabets there is a general simultaneous lifting
+statement if sufficiently much agreement in the derived series
+is available.  Write $\delta_0 H=H$ and
+$\delta_{d+1}H=(\delta_d H)'$.  The following argument places no
+bound on the ranks or on the number of projections.
+
+\begin{lem}\label{fl:intersection}
+For normal subgroups $R,S$ of a free group,
+$R'\cap S'\subseteq[R,S]$.
+\end{lem}
+\begin{proof}
+The subgroup $RS$ is free.  For each free generator of $RS$ choose
+a factorization $rs$ and let $p:RS\to R$ send that generator to
+$r$.  Then $p$ agrees with the identity modulo $S$, so $p(S)$
+lies in $R\cap S$ and $p$ on $R$ differs from the identity by
+elements of $R\cap S$.  These are central in $RS/[R,S]$.
+Thus $p$ agrees with the identity on $R'$ modulo $[R,S]$ and
+takes $S'$ into $[R,S]$.  This proves the inclusion.
+\end{proof}
+
+\begin{prop}\label{fl:simultaneous}
+Let $K_0,\ldots,K_s$ be normal subgroups of a free group $F$,
+where $s\ge2$.  For $d\ge0$ put
+\[
+  P=\bigcap_{i=1}^s\delta_{2d+1}(K_0 K_i),
+            \qquad h=\lceil\log_2 s\rceil .
+\]
+Then
+\begin{equation}\label{fl:distribution}
+             \delta_{h-1} P
+ \ \subseteq\ (\delta_d K_0)\bigg(\bigcap_{i=1}^s\delta_d K_i\bigg).
+\end{equation}
+In particular if $v$ already meets conditions
+$v b_i^{-1}\in\delta_d K_i$ for $1\le i\le s$ and
+$v b_0^{-1}\in\delta_{h-1} P$, one can impose the condition at
+$0$ as well while keeping all the others.
+\end{prop}
+\begin{proof}
+For normal subgroups $U,V$ we have
+$\delta_{2d}(UV)\subseteq(\delta_d U)(\delta_d V)$.
+Indeed $\delta_d(UV)\subseteq U(\delta_d V)$ by taking the
+quotient by $U$, and taking $d$ further derived groups gives
+the assertion modulo $\delta_d V$.
+
+Repeat factors to give $2^h$ leaves of a complete binary tree.
+Put $\delta_{2d}(K_0 K_i)$ at each corresponding leaf and take the
+commutator subgroup of the two child groups at each internal
+vertex.  At every node of height one the group contains $P$
+by Lemma~\ref{fl:intersection}.  Inductively at a node of
+height $a\ge1$ the group contains $\delta_{a-1}P$.  Modulo
+$\delta_d K_0$ each leaf group is contained in the image of
+$\delta_d K_i$ by the first observation.  The root is thus
+contained modulo $\delta_d K_0$ in the image of the same
+commutator tree on the $\delta_d K_i$.  This last tree in $F$
+lies in every $\delta_d K_i$ by normality, proving
+\eqref{fl:distribution}.  For the last assertion multiply $v$
+on the left by a suitable element of $\bigcap_{i=1}^s\delta_d K_i$.
+\end{proof}
+
+\begin{cor}\label{fl:three}
+Let $K_0,K_1,K_2$ be normal subgroups of a free group $F$.
+If $b_0,b_1,b_2\in F$ satisfy
+\[
+          b_i b_j^{-1}\in\delta_{4d+2}(K_iK_j)
+                           \qquad (i\ne j),
+\]
+there exists $w\in F$ with $w b_i^{-1}\in\delta_d K_i$ for
+all three indices.
+\end{cor}
+\begin{proof}
+By the first observation of the preceding proof, with $2d+1$
+in place of $d$, we can solve the conditions at $1,2$ to depth
+$2d+1$, obtaining $v$.  Thus $v b_0^{-1}$ lies in $P$ of
+Proposition~\ref{fl:simultaneous} with $s=2$, where $h=1$.
+\end{proof}
+
+For mergers or other surjective readings of an alphabet, use
+$K_i$ equal to the kernel on even words.  The product $K_iK_j$
+is the kernel for the common coarsening generated by the two
+partitions, since letter differences within the parts normally
+generate each kernel.  Taking $d=0$ in the corollary gives a
+sufficient condition for exact lifting of three readings.
+For more than three the order of taking intersections and derived
+groups in \eqref{fl:distribution} matters.  The bound there uses a
+derived group of the intersection.  These sufficient conditions
+do not give a terminating test in general.

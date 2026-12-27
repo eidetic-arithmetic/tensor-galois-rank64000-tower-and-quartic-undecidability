@@ -1,0 +1,191 @@
+\section{Bounded paths with arbitrary endpoints}\label{oa:section}
+
+We can drop the requirement that the input words
+be loops. This is useful for exact equations, whose
+common projected word can be unknown. We work here
+with full profinite completions.
+
+\begin{prop}\label{oa:operation}
+In Theorem~\ref{sr:operation} there is an extension
+of the operation to all of $F(X)$, natural over
+the colors and equivariant under their permutations
+in $\Gamma$. It retains every specified finite
+reading, fixes every word whose color path stays
+in the prescribed tree, and its output paths lie
+in a single finite tree. The output endpoint in
+the color tree is a function of the input color
+word, factoring through the finite state group.
+For any finer letter reading $q$ on $X$ it preserves
+\[
+                         uv^{-1}\in\gamma_d K_q
+                            \qquad(u,v\in F(X)).
+\]
+Finite path tests on the output are controlled by
+ambient finite-group tests. These can include the
+endpoint and any finite readings of the non-tree
+edges in the bounded covering graph.
+\end{prop}
+\begin{proof}
+After the last emission append $U_g$ at the final
+state $g$. The telescope of \S\ref{sp:state}
+now works also for a nonloop. The projected
+endpoint is $w_g$. The same cancellation and
+naturality arguments work, and on a prescribed
+path the corrections are identities before
+taking any test. On an input loop the final
+addition is trivial. The subtree need only
+include also the finitely many representative
+paths. For finite tests the final list of
+registers suffices to read the added word,
+using exactly the non-tree edge assignments of
+\S\ref{sp:state}.
+
+By Theorem~\ref{ps:augmentation}, part 1,
+$u-v\in I_q^d$ implies the same for the two
+outputs. Multiplying on the right by the inverse
+of the second output puts their discrepancy
+minus one in $I_q^d$. In particular the
+discrepancy lies in $K_q$, and
+$\Z[K_q]\cap I_q^d=I(K_q)^d$ by the coset
+decomposition. The Magnus criterion gives the
+assertion, without requiring either input to
+lie in the finer kernel.
+\end{proof}
+
+\subsection{Which comparisons can be imposed in sequence?}
+
+Take unknowns $v_i\in F(X_i)$ on finite alphabets.
+A comparison uses letter maps $f:X_i\to B$ and
+$g:X_j\to B$ and a reading $h:B\to Z$ and asks
+for
+\begin{equation}\label{oa:comparison}
+        f(v_i)g(v_j)^{-1}\in\gamma_d K_h,\qquad
+                    K_h=\ker(F(B)\to F(Z)).
+\end{equation}
+One may also replace the second value by a fixed
+word $b\in F(B)$. Use separate target alphabets
+for separate comparisons if desired. A list of
+exact equalities of the same form can be imposed
+from the start. Write $S_0$ for its ordinary
+solution set, taking the full product if this
+list is empty.
+
+Divide the remaining comparisons into successive
+stages. At a stage require a coloring into one
+finite set $Y$ of each source and target alphabet
+in use up to that point, with the following properties.
+\begin{enumerate}
+\item Every map $f,g$ used so far, including the
+exact maps, carries colors by a permutation of
+$Y$, which may depend on the map.
+\item On each target introduced at this stage
+the coloring induces exactly the partition of
+$h$. On each earlier target with a reading it is
+a coarsening of that reading.
+\end{enumerate}
+The colorings can have unused colors and can be
+chosen anew at each stage. These are finite
+conditions, since one needs at most the sum of
+the alphabet sizes as the size of $Y$. Equivalently
+each map pulls the current target partition back
+to the current source partition. The induced
+injection on used colors extends to a permutation
+after putting all the colors in one finite set.
+
+\begin{thm}\label{oa:stages}
+Under these conditions the ordinary solution set
+is dense in the profinite solutions of
+\eqref{oa:comparison} inside $\overline{S_0}$,
+using closures of the indicated lower central
+subgroups. With no initial equations, the
+existence problem is decidable. The density
+conclusion includes arbitrary specified finite
+group readings of all the words.
+\end{thm}
+\begin{proof}
+Use induction on the stages, starting with the
+given point $x$ in $\overline{S_0}$. Suppose it
+is in the closure of the ordinary solution set
+$S'$ so far. This set is a coset. Fix finite
+readings to retain and apply
+Proposition~\ref{oa:operation} for the current
+colors, using the whole permutation group.
+Take a prescribed tree containing the paths of
+all fixed words needed so far, including the
+current stage. Apply the operation to every
+word. It preserves $S'$ by naturality and
+preservation of finer congruences. Take the
+bounded output tree $T$ invariant under all
+the permutations.
+
+We describe precisely the finite information
+to hold fixed on $S'$. Keep the specified finite
+readings of $x$ and the output color endpoints
+at $x$. These endpoints are ordinary words
+in $Y$. They agree along each new comparison,
+with the indicated transport, because the
+input projected words agree in the profinite
+group and the rule on endpoints is continuous.
+The same holds for a prescription. Restrict
+$S'$ to the elements with those readings and
+those ordinary endpoints and with paths in
+$T$. The result $S_T$ is nonempty by applying
+the operation to ordinary approximants. It
+is a coset since the words with one specified
+endpoint and paths in $T$ form a coset of
+the bounded loop group. Indeed the path of
+one such word followed by the reverse of
+another stays in $T$.
+
+Fix $u\in S_T$ and write its other elements
+as $(k_i u_i)_i$ with $k$ in a subgroup of the
+product of the bounded loop groups. Each new
+comparison in the bounded target loop group
+modulo its depth now reads
+\[
+             f(k_i)\big(f(u_i)g(u_j)^{-1}\big)=g(k_j).
+\]
+The parenthesized word is a bounded loop, and
+for a prescription we use $b$ and omit $g(k_j)$.
+Here the bounded lower central subgroup is the
+intersection with the original one because the
+bounded loop group is a free factor. In the
+product of these finitely generated nilpotent
+targets, using separate coordinates at the two
+ends, we therefore need a subgroup to meet a
+coset of a product of diagonals and point
+conditions.
+
+Every finite test of this intersection succeeds.
+Indeed approximate $x$ by elements of $S'$ and
+take their bounded outputs, eventually in $S_T$.
+Their path readings converge by
+Proposition~\ref{oa:operation}. The limiting
+readings satisfy the comparison at the indicated
+depth. To verify this directly on the target
+alphabet, approximate the second input and the
+discrepancy in $\overline{\gamma_d K_h}$ separately
+by ordinary words and ordinary discrepancies.
+Use their product for the first input. On these
+approximations the bounded outputs agree to the
+required depth, and the same finite path readings
+are obtained in the limit. Naturality identifies
+these target calculations with the readings on
+the original approximants. The nilpotent coset
+criterion now gives an ordinary solution in $S_T$.
+This proves the induction step.
+
+If $S_0$ is unrestricted, enumerate ordinary
+solutions and failures in finite groups. The
+images of the lower central subgroups there
+are computable from the letter identifications
+by taking normal closure and then commutators.
+Compactness and the density assertion show
+that one search terminates.
+\end{proof}
+
+For one stage this includes arbitrary injections
+on colors, even around cycles, with no prescribed
+value of the common projected word. On several
+stages it permits comparisons between words
+with nontrivial projections at all earlier levels.

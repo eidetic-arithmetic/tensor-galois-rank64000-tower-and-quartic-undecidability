@@ -1,0 +1,9 @@
+K4 conditional cancellation: ordinary fixed odd witness, edge lengths (3, 3, 3, 3, 3, 3)
+  all 81 vertex assignments fail to provide fixed child letters on every edge
+constraints with a return, a prescribed word, new cancellation, and two finite readings: ((0, 1, 2), (1,))
+two-letter return swap: odd obstruction detected in C2, even identity succeeds
+three-color projections: all C2 tests pass; found obstruction at S3 (60 tests)
+  two explicit C3 tests already suffice
+D8 reading: 48 abelian S3 assignments admit the commutator; one D8 test certifies impossibility
+64 seeded finite CSP replays agree with the independent checker: 8 pass, 56 fail
+empty products, empty alphabets, constant-only constraints and parity mismatch checked

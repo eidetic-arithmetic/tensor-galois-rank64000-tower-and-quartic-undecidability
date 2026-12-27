@@ -1,0 +1,251 @@
+\section{Descent through one site}\label{sec:descent}
+We establish two small-format rigidity results. They apply even
+to ordered lists with shared site maps. Here size at a site
+means the dimension of its vector space. A list is jointly
+concise if the supports of its entries together span each site.
+
+\begin{lem}[Projection]\label{lem:projection}
+Let $H$ be the identity component of the simultaneous stabilizer
+of a list of three-site tensors in characteristic zero.
+Project $H$ to one site and write $P$ for the image.
+Then $P$ contains the scalar torus. For every extension field
+$k$ a class in $H^1(k,H)$ is neutral if its image in
+$H^1(k,P)$ is neutral.
+\end{lem}
+\begin{proof}
+The site scalars whose product is one are in $H$. In the
+kernel of the projection from the full stabilizer we are
+left with the equations
+\[
+                         A M_j=M_j B
+\]
+on all matrix slices of all entries, using the contragredient
+coordinate for one site. The solution space is a unital
+associative algebra under componentwise multiplication.
+Its invertible pairs form its group of units, a connected
+open subset, so this is also the kernel for $H$.
+Hilbert 90 for the unit group of a finite-dimensional algebra
+gives the result by pointed-set exactness. Explicitly a cocycle
+twists the vector space of the algebra by left multiplication.
+The descended vector space has a dense set of rational points,
+hence one in the nonempty open of units. This trivializes
+the cocycle.
+\end{proof}
+
+\paragraph{Weights.}
+Choose a Levi subgroup and a maximal torus $S$ over the
+algebraic closure. Use the distinct characters occurring at
+each site as vertices, with an edge for each weight triple
+having nonzero projection in at least one tensor. For a jointly
+concise list every vertex occurs. Any two vertices of an edge
+determine its third, since the weight sum is zero. The
+cocharacter lattice is
+\begin{equation}\label{eq:edges}
+ L=X_*(S)=\{\text{integer values on vertices summing to zero
+ on every edge}\}.
+\end{equation}
+Indeed these values give diagonal one-parameter subgroups
+scaling the weight spaces, preserving all tensors and commuting
+with $S$. They belong to $S$ by maximality.
+
+A surjection of connected groups carries a maximal torus to
+a maximal torus. Write $L_i$ for the cocharacters of its
+image at site $i$. If the site has $m$ distinct weights then
+$L_i\subseteq\Z^m$ is saturated, since that image is a
+subtorus of the torus scaling the weight spaces. It contains
+the constant vector $\mathbf 1$, and its coordinate functions
+are distinct. The restriction of \eqref{eq:edges} to this site
+spans $L_i$ over $\Q$. In particular every rational linear
+relation on $L_i$ holds on all the solutions of \eqref{eq:edges}.
+
+We use two finite groups acting on these lattices, specifying
+which is meant each time. For the first, transport by Galois
+and conjugate back to a fixed Borel pair in the Levi. This
+is the action on a torus in the quasi-split inner form.
+For the second allow all Weyl group elements as well.
+Both permute vertices within sites and preserve edges, since
+the correcting conjugations are by stabilizer elements.
+Their images at a site are the corresponding actions for $P$.
+Indeed the surjection sends the unipotent radical onto that
+of the image and a Levi onto a Levi. On reductive quotients
+a Borel pair maps to a Borel pair and the Weyl group surjects,
+as follows from the central product of the simple factors
+and the connected center. Use the finite images acting
+faithfully on the indicated lattices. The vertices generate
+their character groups, so the action can equally be read on
+the vertex sets.
+
+\begin{thm}[Small-site Hasse principle]\label{thm:hasse}
+For a jointly concise three-site list over a number field $k$,
+let $H$ be the identity component of its stabilizer. If
+\emph{one} site has size at most four, or if \emph{two} sites
+have size at most five, then
+\[
+                 \ker\left(H^1(k,H)\longrightarrow
+                         \prod_v H^1(k_v,H)\right)=1 .
+\]
+In particular for connected stabilizers in these formats,
+equivalence at every completion implies equivalence over $k$.
+\end{thm}
+For comparisons, removing unused support dimensions is harmless.
+All site maps between the supports extend, and restriction maps
+the stabilizer onto that of the jointly concise list. The zero
+list is immediate.
+
+\subsection{A cyclic restriction test}
+For a connected linear group let $R$ be a Levi factor.
+After removing the split unipotent radical, use the central
+resolution of \cite[Lemma 2.1]{Orbits}
+\[
+       1\longrightarrow D\longrightarrow B\longrightarrow R\longrightarrow1,
+ \qquad
+       1\longrightarrow J\longrightarrow B\longrightarrow P_0\longrightarrow1
+\]
+with $D$ a central torus, $J$ semisimple simply connected and
+$P_0$ quasi-trivial. An everywhere locally neutral torsor
+has obstruction in $\ker[H^2(k,D)\to\prod_v H^2(k_v,D)]$.
+Vanishing of this obstruction suffices by
+\cite[Proposition 2.3]{Orbits}, since the real tests hold.
+
+Take quasi-split inner forms of $R,B$ by the same adjoint
+cocycle, which acts trivially on $D,P_0$. In a rational
+Borel of the resulting $B$ take a maximal rationally defined
+torus $U$, with image $S'$ in the quasi-split form of $R$.
+Then $U$ is quasi-trivial. Its intersection with the twisted
+$J$ has the simple coroots as a permuted cocharacter basis,
+and the quotient is $P_0$. Extensions of permutation lattices
+by permutation lattices split, since each orbit representative
+lifts invariantly under its stabilizer by Shapiro's lemma.
+Thus $1\to D\to U\to S'\to1$, Hilbert 90 and
+Brauer--Hasse--Noether identify the kernel just displayed
+with the local-global kernel for $H^1(k,S')$.
+
+Write $M=X_*(S')$, $M^*=\operatorname{Hom}(M,\Z)$ and
+$\Gamma$ for the finite Galois image on $M$. By the duality
+pairing for tori recorded after \cite[I, Corollary 4.21]{Duality},
+it suffices to prove injectivity of the restriction map
+\begin{equation}\label{eq:restrict}
+ H^2(\Gamma,M^*)\longrightarrow
+                   \prod_{C\le\Gamma\ \mathrm{cyclic}}H^2(C,M^*) .
+\end{equation}
+
+Indeed the dual kernel for $H^2(k,M^*)$ restricts to zero over
+the splitting field $k'$ by Chebotarev and
+$H^2(k',\Z)=H^1(k',\Q/\Z)$. Its elements therefore come by
+inflation, and inflation from every decomposition group is
+injective by vanishing of first cohomology on a trivial free
+lattice. Every cyclic subgroup occurs up to conjugacy at
+an unramified place.
+
+\begin{lem}\label{lem:fiveactions}
+Let $M\subseteq\Z^m$ be saturated with distinct coordinate
+functions and containing $\mathbf 1$, with $\Gamma$ permuting
+the coordinates faithfully. Suppose $m\le5$. Then
+\eqref{eq:restrict} is injective with only the following
+possible exception. There are five coordinates, a Sylow
+2-subgroup acts transitively and noncyclically on four and
+fixes the fifth, and
+\begin{equation}\label{eq:fourmean}
+                    x_1+x_2+x_3+x_4=4x_5
+\end{equation}
+is the sole rational relation on $M$.
+\end{lem}
+\begin{proof}
+By restriction and corestriction it suffices to treat Sylow
+subgroups. The odd ones are cyclic. A 2-subgroup $\Delta$
+can have orbits of sizes one, two and four. A permutation
+lattice passes the test by Shapiro's lemma since characters
+are detected on cyclic subgroups.
+
+If the only moving characters are at most two signs, the
+test also holds. By averaging use
+$H^1(\Delta,M^*\otimes\Q/\Z)$ in place of $H^2$. In the
+noncyclic case take generators $g,h$ dual to the two signs.
+A locally coboundary cocycle takes values $(g-1)u,(h-1)v$
+on the generators for rational lifts $u,v$. Add the projections
+of $u,v$ onto the negative eigenspaces of $g,h$ respectively.
+One vector now realizes both differences, since each negative
+eigenspace is fixed by the other generator. This handles the
+case without a four-orbit.
+
+On four letters the transitive noncyclic 2-groups are the
+regular four-group and the dihedral group of the square.
+For the former use the preceding argument unless all three
+signs occur. For the latter the two-dimensional square
+representation must occur to separate opposite vertices.
+
+If the entire nonconstant summand on four letters occurs,
+the constant vector leaves only two possibilities. Either
+$M$ is the full lattice by saturation, or there is an extra
+fixed site coordinate and the fixed subspace is one-dimensional,
+giving \eqref{eq:fourmean}.
+
+It remains to treat the square representation without its
+additional sign. The four values satisfy
+\[
+                     x_1+x'_1=x_2+x'_2=\lambda
+\]
+on opposite pairs. If a fifth coordinate is present and the
+fixed space has dimension one, $\lambda=2x_5$. Subtracting
+$x_5$ gives, apart from a fixed summand, the lattice $U'$ of
+opposite values on each pair. Its dual passes the test, since
+it is induced from a sign of the stabilizer of a pair. Use
+Shapiro and restrict to cyclic groups inside that stabilizer.
+For a single sign, a locally coboundary cocycle with values
+in the twisted $\Q/\Z$ vanishes on the sign kernel and comes
+from the cyclic quotient.
+
+Otherwise, ignoring a possible free fixed summand, $\lambda$
+is an arbitrary integer. The dual fits into
+$0\to\Z\lambda\to M^*\to(U')^*\to0$. Hence any class
+undetected on cyclic groups comes from a character
+$\chi\in H^2(\Delta,\Z)=\operatorname{Hom}(\Delta,\Q/\Z)$.
+Choose an involution interchanging the pairs, with labels so
+it exchanges $x_1,x_2$ without flips. The basis
+$\lambda,x_1,x_2$ splits off $\Z\lambda$ under this involution.
+Thus $\chi$ vanishes on it, leaving only zero or the sign
+of the four-letter permutation, since the two individual
+flips are conjugate. But this sign maps to zero as well.
+In $M^*\otimes\Q/\Z$ the cocycle $g\mapsto\chi(g)\lambda$
+is the coboundary of $(x_1+x_2)/2$. Each individual flip
+contributes $\lambda/2$ modulo integral labels and the pair
+interchange contributes zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hasse}]
+By Lemma~\ref{lem:projection} any one site passing the test
+suffices. Apply Lemma~\ref{lem:fiveactions} to the projected
+groups and the Borel-pair action above. This proves the claim
+as soon as some site has size at most four.
+
+Suppose two sites have size five and let the third be
+arbitrary. Failure would force the two exceptional actions.
+A common Sylow 2-subgroup projects to a Sylow 2-subgroup at
+each of the two sites. Subtract the respective fixed weights
+from the vertex weights in $L^*\otimes\Q$. This gives
+$a_0=b_0=0$ and two tetrahedra $a_i,b_j$, $1\le i,j\le4$.
+Each has just the relation that its sum is zero.
+
+Eliminate the third-site values from \eqref{eq:edges}.
+The only remaining requirements are equalities
+$a_i+b_j=a_{i'}+b_{j'}$ for pairs incident to a common
+third vertex. Some nontrivial equality must involve $a_0$.
+Otherwise one could change that label alone and solve for
+all third labels, violating \eqref{eq:fourmean}. Such an
+equality gives $a_i=b_j-b_{j'}$ with $i\ne0,\ j\ne j'$.
+If $j,j'$ were both nonzero a group element could exchange
+them, since either transitive noncyclic 2-group on four letters
+contains the regular four-group. The first tetrahedron would
+contain opposite vertices, impossible. Hence one tetrahedron
+is the other up to an overall sign, by transitivity. Relabel
+so that $b_i=\epsilon a_i$ with $\epsilon=\pm1$.
+
+In each resulting equality $a_i+\epsilon a_j=a_{i'}+\epsilon a_{j'}$
+the integral coefficient vector on the four nonzero labels is
+a multiple of $(1,1,1,1)$. Its coordinate sum has absolute
+value at most two, so the vector is zero. Consequently arbitrary
+integer assignments on the four $a_i$, with the corresponding
+signed assignments on the $b_i$ and both fixed values zero,
+extend to solutions of \eqref{eq:edges}. This contradicts
+\eqref{eq:fourmean} and proves the theorem.
+\end{proof}

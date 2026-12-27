@@ -1,0 +1,388 @@
+\section{Cancelling the sparse system}\label{sc:chapter}
+
+We complete the proof of Theorem~\ref{sc:main}. The lifted
+pairings carry a useful constraint. On data repeated from
+full systems, \emph{every} morphism in the adjoint ring is
+the repetition of a map on the base. This holds before
+imposing any conditions on characteristic values.
+
+\subsection{Uniformity and the residual map}\label{sc:route}
+
+Use the adjoint ring of \S\ref{ef:ring} with the grading
+by individual copies, the unweighted pairings at all
+retained pairs, and $\widehat{\mathcal K},\widehat{\mathcal L}$
+from \eqref{ss:doubled}. Use $I$ for the kernel on the
+quotient $\widehat{\mathcal Q}$. Initially use three
+summands $\widehat X,\widehat Y,\widehat R$. The
+notation for summands here means the group data with
+these pairings and subgroups.
+
+For any two full systems used as summands, write $u_{va}$
+and $u^*_{ub}$ for the primal maps of an operator between
+them and its adjoint. At an edge $e=vu$, for every
+retained pair $a,b$,
+\[
+        B_{\rm target,e}(u_{va}x,y)
+                     =B_{\rm source,e}(x,u^*_{ub}y).
+\]
+The two sides are consequently independent of $a,b$
+by connectedness at this edge. Since this holds at
+every incidence, the trivial joint radical for the full
+target gives a single $u_v$. Similarly the adjoint is
+uniform. This argument also applies to added full
+summands and to products viewed as one summand.
+
+Write the linear isometry from \eqref{ss:comparison}
+on the group data and its induced Weyl action in blocks
+\[
+               T=\begin{pmatrix}\alpha&\beta\\
+                                  \gamma&\delta\end{pmatrix}
+         :\widehat X\oplus\widehat R\longrightarrow
+                      \widehat Y\oplus\widehat R .
+\]
+Thus the character part uses the inverse dual on the
+whole comparison and the corresponding blocks thereof.
+The entries are elements of the adjoint ring by
+projection. The isometry respects the characteristic
+absolute values. Use the unique finest orthogonal
+splitting of these absolute values on the Weyl quotient
+by Lemma~\ref{pf:commute}. We do not impose any tuple
+or eigenvalue conditions in forming the splitting.
+
+For a sufficiently large integer $N$ put
+\begin{equation}\label{sc:routeeq}
+       z=\sum_{j=0}^{N-1}\delta^j\gamma,\qquad
+       r=\delta^N\gamma,\qquad U=\alpha+\beta z .
+\end{equation}
+By the path argument of Proposition~\ref{ef:lift},
+$U$ is an isometry modulo $I$ taking the absolute
+values to their counterparts, and $r\in I$. We take
+$N$ large enough that each path from $\widehat X$
+has reached $\widehat Y$. Also $z$ takes elements with
+nonzero characteristic value to elements with nonzero
+characteristic value. Indeed the still present factors
+of each path at successive steps lie in distinct factors
+of $\widehat R$. On the quotient they have nonzero
+individual values and the absolute values multiply.
+
+We can use the same $N$ for every expanded profile.
+The linear comparison and its inverse are obtained by
+repetition from the original classes, including the
+character blocks. Thus the powers of $\delta$ are
+simultaneously eventually periodic, by finiteness of
+the groups with just one copy per class. For each fixed
+profile $\delta^N\gamma$ acts by zero on its quotient
+for all large $N$. This already holds at every $N$
+in the common periodic range, by adding enough periods.
+Vanishing on the quotient says exactly that the paths
+have finished by then.
+
+Fix the singled out profile and its expansion. For
+any $s\in\widehat{\mathcal L}_X\cap\mathcal E$ we have
+\begin{equation}\label{sc:residual}
+                r s\in\widehat{\mathcal K}_R,\qquad
+                r s\ \text{a pure translation},\qquad
+                \lambda_R(r s)=1 .
+\end{equation}
+Indeed $r\in I$ gives the first assertion. Its character
+coordinates are inverse to each other, since the two
+slots use equal operators. The second character of a
+stabilizer element is trivial, giving the second assertion.
+Drop the characters of $s$ and use its repeated primal
+coordinates over \emph{any} expanded profile. The last
+observation of \S\ref{ss:stabilizers} puts this pure
+translation in $\widehat{\mathcal L}_X$ there. Its image
+by $r$ is therefore a pure translation in
+$\widehat{\mathcal K}_R$ for each expansion, repeated
+from the very same translations at the original classes.
+The second slot is a period of the positive record,
+hence can be dropped. Now Lemma~\ref{ss:many} proves
+the last assertion of \eqref{sc:residual}.
+
+\subsection{Products of characteristic values}\label{sc:tuples}
+
+For a list $\mathbf s=(s_1,\ldots,s_t)$ of elements
+of $\widehat{\mathcal L}$ write $s_\Sigma=\sum_j s_j$.
+Use the function
+\begin{equation}\label{sc:tuple}
+    C_g(\mathbf s)=
+           \frac{\prod_j c_g(s_j)}
+                {\prod_{i<j}\epsilon(s_i,s_j)}
+\end{equation}
+\emph{before} passing to the quotient. It multiplies on
+direct sums and, for $k_j\in\widehat{\mathcal K}$, satisfies
+\[
+ C_g(\mathbf s+\mathbf k)
+    = C_g(\mathbf s)
+       \frac{\lambda(k_\Sigma)}{\epsilon(s_\Sigma,k_\Sigma)}.
+\]
+This follows by expanding \eqref{ef:eigen}, using symmetry
+of $\epsilon$ between $\widehat{\mathcal K}$ and
+$\widehat{\mathcal L}$. Also an affine comparison acting
+by the same map on both slots preserves \eqref{sc:tuple}
+when the characters of the total are inverse on the two
+slots. The linear change preserves $\epsilon$ and the
+translations then contribute product one.
+
+For lists on $\widehat X$ with $s_\Sigma\in\mathcal E$
+and all characteristic values nonzero, apply this to
+$(\mathbf s,z\mathbf s)$. The comparison sends this list to
+$(U\mathbf s,z\mathbf s+r\mathbf s)$. By
+\eqref{sc:residual} the addition of $r\mathbf s$ does not
+change the tuple value on $\widehat R$, since $\epsilon$
+is one with a pure translation in the second position.
+Cancel the nonzero value on $z\mathbf s$. We obtain
+\begin{equation}\label{sc:transport}
+                 C_{\hat g_Y}(U\mathbf s)
+                           = C_{\hat g_X}(\mathbf s).
+\end{equation}
+The equation includes lists with a vanishing factor by
+the comparison of absolute values on the quotient. This
+proof avoids any choice of a phase normalization on
+the sparse system.
+
+\subsection{Lifting on the original vertices}\label{sc:lift}
+
+We give the details needed to apply the proof of
+Theorem~\ref{dy:main}. In particular the systems realizing
+the errors must be full systems on the \emph{original}
+graph. Copies of different classes cannot be given
+independent auxiliary systems.
+
+Take any summand $\widehat S$ repeated from a full
+system on the original graph. Suppose $d\in I$ on
+this summand is self-adjoint, supported at two, and
+satisfies
+\begin{equation}\label{sc:diagonal}
+       \hat c(d x,x)^{M/2}=1\qquad(x\in\widehat H).
+\end{equation}
+By uniformity it is given by a single operator, also
+written $d$, with the original grading and adjoint
+equations. We have on the base
+\[
+        dP\subseteq D_0,\qquad dH\subseteq U_0,\qquad
+        c(dx,y)=c(dy,x)\quad(x,y\in H),\qquad
+        c(dx,x)^{M/2}=1.
+\]
+Indeed the first two follow from \eqref{dy:L} on the
+copies, $\widehat{\mathcal L}$ mapping into
+$\widehat{\mathcal K}$, and \eqref{ss:UL}. As in
+Lemma~\ref{dy:error}, on the copies the pairing
+$\hat c(dx,y)$ is symmetric for $x,y\in\widehat H$.
+Apply this and \eqref{sc:diagonal} on repeated arguments
+and use \eqref{ss:diagonal}. The operator on the base
+and its adjoint preserve the base subgroups, acting by
+zero on the quotient. For example for $(x,\chi)$ in
+the first part of \eqref{dy:L}, $\chi(dy)=c(dy,x)=c(dx,y)$
+for $y\in H$. Thus its image belongs to $\mathcal K$,
+and the assertion on the second part follows from
+$dP\subseteq D_0$.
+
+Apply Lemma~\ref{dy:error} on the base. It supplies a
+full live system $Z_1$ with coordinates $dP$ and
+$H_{Z_1}=dH$, with the edge pairings of \eqref{dy:edge}
+and the form of \eqref{dy:form}. Its repetition has
+zero Weyl quotient. In fact it has all periods in the
+second argument and $\widehat U_0=\widehat H$ by
+\eqref{ss:UL}. The maps $i:x\mapsto dx$ to $Z_1$
+and $i^*$ given by inclusion remain adjoints in the
+ring on copies. The subgroup inclusions in
+\eqref{ss:UL} hold on selected copies by the base
+lemma and on the others by $dP\subseteq D_0$. For
+\eqref{dy:adj} at a single selected copy raise the
+base equation to its sign, and at an unselected one
+both pairings are trivial. Between different copies
+use the adjoint equations for the edge pairings raised
+to the signed matrix entries. This proves the required
+realization for any such $d$. For a projection the
+parity hypothesis follows from symmetry and
+\eqref{dy:parity} on the copies as in Lemma~\ref{dy:error}.
+
+Now lift $U$ on the odd part by Lemma~\ref{pf:ring},
+retaining its value on the quotient. Write $U'$ for
+the resulting map, unchanged on the two-part. The
+self-adjoint $d=1-(U')^*U'$ lies in $I$ and is supported
+at two. It satisfies \eqref{sc:diagonal}. Indeed on
+the two-part $T(1,z)=(U,z+r)$ on columns, giving
+$d=z^*r+r^*z+r^*r$ there. The computation of
+\S\ref{dy:route} applies on the copies. The cross
+terms give a square in $\mu_M$ by the adjoint equations
+on $\widehat{\mathcal L}$ and $r\in I$. The remaining
+term gives $\hat c_R(rx,rx)$, covered by
+\eqref{dy:parity}. This argument uses no scalar
+normalization of $\hat g_R$.
+
+Realize $d$ as above. The column $j=(U',i)$ is an
+isometry into $\widehat Y\oplus\widehat Z_1$. Realize
+the projection $1-jj^*$ in the same way, now on this
+product of full systems, obtaining a full live $C_1$
+and an isometry
+\[
+         \widehat X\oplus\widehat C_1
+                        \simeq\widehat Y\oplus\widehat Z_1 .
+\]
+Here both new summands have zero quotient. In the
+adjoint ring with all five summands, the original
+comparison identifies $\widehat X\oplus\widehat R$
+and $\widehat Y\oplus\widehat R$. Cancel the common
+right module by Krull--Schmidt and then use the last
+display to conclude that $\widehat C_1,\widehat Z_1$
+correspond. Applying Lemma~\ref{dy:eight} as in
+Theorem~\ref{dy:main} gives an isometry
+\begin{equation}\label{sc:isometry}
+  J:\widehat{X^{\otimes8}V}\longrightarrow
+              \widehat{Y^{\otimes8}V},\qquad
+              V=Z_1^{\otimes9} C_1 .
+\end{equation}
+All steps took place in rings preserving every pair
+of supported copies. Thus $J$ repeats a single
+isometry on the base group data for the edge pairings.
+On the Weyl quotient it induces eight copies of $U$.
+
+Put $S=X^{\otimes8}V$, $S'=Y^{\otimes8}V$. For
+$\mathbf s$ on $\widehat S$ with total in $\mathcal E$,
+\begin{equation}\label{sc:equal}
+                  C_{\hat g_{S'}}(J\mathbf s)
+                               =C_{\hat g_S}(\mathbf s).
+\end{equation}
+To verify this, first take the map equal to $U$ on
+each of the eight summands and zero on $\widehat V$.
+Use \eqref{sc:transport} on each summand. On
+$\widehat V$ every element of $\widehat{\mathcal L}$
+is in $\widehat{\mathcal K}$, so the tuple value is
+the eigenvalue of the total. The total is a pure
+translation diagonal over the copies. Its eigenvalue
+is one by liveness of $V$ and \S\ref{ss:stabilizers}.
+Changing the map to $J$ adds a list in the target
+stabilizer. Its total still has inverse characters
+in the two slots and diagonal translations by
+uniformity. It is therefore a pure diagonal translation,
+acting by one since $S'$ is live. The change formula
+for \eqref{sc:tuple} proves \eqref{sc:equal}.
+
+\subsection{Combining the translations}\label{sc:combine}
+
+Use $J$ to identify the groups of $\widehat S$ and
+$\widehat{S'}$. There exist translations $h_{va}$ on
+the individual copies, written together as $h$, and
+a character $\xi$ trivial on the subgroup of repeated
+arguments such that
+\begin{equation}\label{sc:affine}
+        \hat g_{S'}(x+h,y+h)=C\,\xi(x)\hat g_S(x,y)
+\end{equation}
+for a nonzero constant $C$. Indeed the characteristic
+supports agree by the absolute values on the quotient.
+By \eqref{sc:equal} and preservation of $\epsilon$,
+the ratios of characteristic values on this support
+multiply to one on every list with total in
+$\mathcal E$. As in Lemma~\ref{ef:line}, repetitions
+suffice also for negative coefficients. These ratios
+therefore extend to a character of the whole Weyl
+group trivial on $\mathcal E$. On the two character
+slots it is evaluation at two equal group points.
+On each primal slot it is a character trivial on the
+repeated subgroup. Translating the two arguments by
+the same point and multiplying by those characters
+(with inverses as needed) accounts exactly for the
+ratios by the definition of the Weyl operators.
+The trace basis recovers the line of the function.
+Finally the character on the second argument is
+trivial. All dependence on that argument on both
+sides, apart from this character, is positive on
+the full occurring set, which affinely generates its
+group. This proves \eqref{sc:affine}.
+
+The positive records $N,\bar K,l$ correspond exactly
+under these translations, with $l$ required at selected
+copies. Indeed \eqref{sc:affine} first gives equality
+of the supports and, by taking ratios and using genericity,
+agreement up to positive constants. Their separate sums
+agree by the original comparison \eqref{ss:comparison},
+cancelling the common positive sums on $R$ at the
+corresponding classes and supported pairs. For $l$ only
+active classes are used in this argument. Taking powers
+and adjoining $V$ preserve the equalities of sums.
+Thus the constants are one. The correlations now also
+agree, so
+\begin{equation}\label{sc:f}
+             \hat f_{S'}(x+h)=C'\xi(x)\hat f_S(x).
+\end{equation}
+
+At a vertex, differences between any two of the
+translations are periods in $D_v$ of the full target.
+For $N$ this is immediate. At any binary incidence
+compare two copies sharing an opposite copy. The
+correspondences of $\bar K$ with exactly the same
+opposite translation imply invariance under the
+difference in the one argument. Pass along the
+connected support graph to compare all copies.
+This works independently at every incidence. Unary
+labels give the assertion directly. Differences between
+selected translations preserve $l$ as well.
+
+Recenter at each vertex by one selected translation,
+so that this translation becomes zero. That is, identify
+base coordinates by the linear map of $J$ followed
+by this translation. By the preceding paragraph $N,l$
+and all $\bar K$ now agree on the base and every
+remaining $h_{va}$ is in the target $D_v$. Use the same
+occurring origins on the two sides in the factorization
+of \S\ref{ss:stabilizers}. The mixed entries $L_e$
+agree exactly by preservation of the pairings and
+separation in $H_0$.
+
+For each selected copy we have on the support of $q_v$
+\[
+                q'_v(x+h_{va})/q_v(x)
+                          =\text{a constant times a character of }x ,
+\]
+where primes now denote target data. Indeed in
+\eqref{sc:f} vary just this argument. The changes of
+the mixed terms under the shifts in $D_v$ contribute
+only characters and constants as in
+\S\ref{ss:stabilizers}, and the exponent of this
+one-variable term is a unit sign. Dividing by the
+same assertion for the reference copy shows that
+every selected shift belongs to the target $U_v$.
+
+Put $h^*_v=\sum_a\sigma_{va}h_{va}$. In
+\eqref{sc:f} set every argument over a vertex equal
+to $x_v$. The character $\xi$ disappears. On the
+target the one-variable contribution is, up to a
+nonzero constant,
+\[
+        \prod_a q'_v(x_v+h_{va})^{\sigma_{va}}
+                                      \ \doteq\ q'_v(x_v+h^*_v)
+\]
+on the support. Here $\doteq$ denotes equality up to
+a constant independent of the arguments. Indeed for
+shifts in $U_v$ the translation ratios are characters
+times constants. Their products modulo constants add
+the shifts, since translating a character only changes
+it by a constant. Use $\sum_a\sigma_{va}=1$. On each
+edge the analogous equality is
+\[
+ \prod_{a,b} L_e(x_v+h_{va},x_u+h_{ub})^{b_{eab}}
+                \ \doteq\ L_e(x_v+h^*_v,x_u+h^*_u).
+\]
+The one-sided shifts of $L_e$ give characters in the
+opposite argument. They multiply according to the
+row and column sums, and the total exponent is one.
+This proves
+\[
+                  f_{S'}(x+h^*)\ \doteq\ f_S(x)
+\]
+on the base, with common support since the selected
+shifts preserve $l$. The positive records still match
+because $h^*_v$ is in $U_v$.
+
+We have reached precisely the full list comparison of
+\S\ref{of:chapter} up to a scalar. This scalar is a root
+in $\mu_m$ by the records at any nonzero value.
+Taking $m$ copies and using $D$ gives
+$S^{\otimes m}D\simeq (S')^{\otimes m}D$.
+Thus with $Z=V^{\otimes m}D$ the $8sm$-th powers of
+$X_0,Y_0$ agree after multiplication by $Z$. Ordinary
+multiplicative marks in $F$ reduce the exponent to $m$,
+and $Z$ is full and live. This proves
+Theorem~\ref{sc:main}.

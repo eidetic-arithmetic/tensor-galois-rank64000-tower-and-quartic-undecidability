@@ -1,0 +1,424 @@
+\section{All finite collections of local observations}\label{sec:local}
+We can classify a much larger language. Even the individual
+local answers may be hidden. One needs to count only the
+places and real directions still visible in the given bits.
+
+Fix finitely many unary bits on $\N$, each a Boolean combination
+of tests at finitely many places of $\Q$. Use polynomial tests
+and first-order field quantifiers over the completion, with
+rational constants and rational linear readings. At the real
+place assume semisimple updates, of any moduli. At finite
+places arbitrary linear updates are allowed. This includes
+local orbit comparisons and simultaneous comparisons of
+fixed length at one time. We always supply addition.
+
+\begin{thm}[Finite local observations]\label{thm:local}
+There is a normal form, described below, with $r$ real
+directions and a set $S$ of active finite primes. Put
+$e=r+|S|$.
+\begin{enumerate}
+\item For $e=0$ the bits are ultimately periodic and the
+theory is Presburger decidable.
+\item For $e=1$ there is no interpretation of arithmetic,
+even with parameters. For one real direction the decision
+criterion is Theorem~\ref{thm:word}. For one active prime
+the corresponding criterion uses the ordinary base-$p$ digits
+of finitely many $p$-adic numbers.
+\item For $e\ge2$ multiplication of the original indices is
+definable and the theory is many-one equivalent to true
+arithmetic.
+\end{enumerate}
+In particular a single finite place never suffices for unary
+observations in this model, with no bound on the format or
+state dimension.
+\end{thm}
+This counts a real quotient of dimension two twice even though
+it uses one place. The classification concerns the actual fixed
+bits. It does not require an algorithm computing all limiting
+data from a machine.
+
+\subsection{Finite-place normal form}
+For $c\in\Z_p$ and $n\ne c$ consider the two data
+\begin{equation}\label{eq:radial}
+        m=v_p(n-c)\bmod t,\qquad
+        u=p^{-v_p(n-c)}(n-c)\bmod p^\ell ,
+           \qquad t,\ell\ge1 .
+\end{equation}
+We call these the depth residue and leading unit.
+After finite changes and a common subdivision into progressions,
+each finite-place test in the new index $n$ is either constant
+or a function of \eqref{eq:radial}. On each progression all
+nonconstant tests at the same prime can use the same center
+$c$, with $c\notin\N$.
+
+To prove this, Macintyre elimination \cite{Macintyre} gives
+equalities to zero and fixed power tests on polynomials of
+the readings, so the inputs are exponential polynomials.
+All coefficients and bases may be taken algebraic over $\Q$.
+Discard the initial nilpotent terms, split progressions to
+kill torsion in the group of bases, and collect equal bases.
+Make all base valuations integers divisible by the required
+power exponents by another common stride. For a nonzero input
+divide the term at $n$ by $p^{an}$ where $a$ is the least
+base valuation. Its unit-base part
+\[
+                  F(n)=\sum_i P_i(n)\lambda_i^n
+\]
+is $\Q_p$-valued by local Galois invariance. The remaining
+terms tend to zero exponentially in the $p$-adic norm.
+
+For every $\epsilon>0$ we have $|F(n)|_p>e^{-\epsilon n}$
+eventually. Use the argument of Corollary~\ref{cor:rates}
+at the chosen finite place, now with coordinates
+$n^j\lambda_i^n$ for the occurring monomials. Their heights
+are at most exponential. Replacing one coordinate form at
+this place by the sum defining $F$ costs at most a polynomial
+factor besides $|F(n)|_p$ to the local normalizing power.
+Indeed the bases are $S'$-units for a fixed finite set of
+places $S'$ and units at the chosen place. The powers of
+$n$ contribute at most polynomial factors to the product
+and to the inverse of the replaced coordinate. Exponentially
+small values therefore force finitely many proper subspaces
+by the Subspace Theorem. A nonzero linear relation among these
+coordinates holds only finitely often by Skolem--Mahler--Lech
+and independence of exponential polynomials on every
+progression. In a single coordinate the estimate is immediate.
+Hence the normalized term divided by $F(n)$ tends to one
+and is eventually a power for every required exponent.
+The input can be replaced by $F(n)$ in all tests on the tail.
+
+After a further stride, all unit bases are sufficiently close
+to one for $\lambda_i^z=\exp(z\log\lambda_i)$ to converge
+on $\Z_p$. Thus $F$ is analytic there. It has only finitely
+many zeros by Strassmann's theorem since it is not identically
+zero. Near each such $c$, write $F(z)=(z-c)^b U(z)$ with
+$U$ analytic and nonvanishing. Shrink to fix the power class
+of $U$. The power class of $z-c$ depends only on the data
+in \eqref{eq:radial}, by openness of the subgroup of nonzero
+powers and the valuation decomposition. Off these neighborhoods
+the tests are locally constant on a compact set. Split by
+a sufficiently large power of each prime to separate all its
+centers, hold the remaining tests constant, and stay inside
+the chosen neighborhoods. Under $n=a+dz$ a center in this
+residue changes to $(c-a)/d$, with a fixed depth shift
+and unit factor. Take common $t,\ell$ by refinement. Discarding
+a common finite prefix in the new indices removes any centers
+in $\N$ from the domain after translation. This proves the
+normal form.
+
+\subsection{The visible directions}
+Use a common stride also for the real tests as in
+Corollary~\ref{cor:rates}. All progressions and bits together
+give a finite list of functions of
+\[
+                     (s(n),(n)_{p\in P})\in
+                G_0\times\prod_{p\in P}\Z_p ,
+\]
+where $s(n)=n\theta$ is dense on a connected real torus,
+$P$ is the finite list of primes and the second entries
+are the ordinary integer embedded at each prime. This sequence
+is dense on the product by the Chinese remainder theorem and
+density of every real subprogression. The list is interdefinable
+over addition with the original bits, allowing the fixed finite
+changes.
+
+For each member of the list and each combination of
+\eqref{eq:radial} at its primes, take the corresponding
+regular open real window $W$ as in \S\ref{sec:windows}.
+The finitely many boundaries in question have only finitely
+many sample hits. We can start on a common tail missing every
+one of them. Count a prime as active if, in some member, two
+settings differing only at this prime give different regular
+open windows. These primes form $S$. Take the quotient by
+the common periods of \emph{all} these windows and let $r$
+be its dimension. Use the descended windows on this quotient.
+This specifies the data in Theorem~\ref{thm:local}.
+
+Inactive primes can be dropped. Conversely all real windows
+can be exposed, up to separate translations and a common
+integer speed. Each setting of the finite-place data occurs
+on a whole congruence class by the Chinese remainder theorem.
+For each desired window take its member on such a class
+$n=b+dk$, using a common $d$. We have its trace on $d\theta$
+translated by $b\theta$. Translation does not change its
+period group, and $d\theta$ is still dense. Thus $r\ge2$
+already gives arithmetic, and $r=1$ supplies an irrational
+circle order by \S\ref{sec:decision}.
+
+\subsection{Valuation order from one nonconstant coloring}
+First suppose we have just
+\[
+       A(n)=\phi\left(v_p(n-c)\bmod t,\ 
+                   p^{-v_p(n-c)}(n-c)\bmod p^\ell\right)
+\]
+with $\phi$ nonconstant, $c\in\Z_p\setminus\N$.
+For $m\ge0$ let $B_m$ be the union of those residue balls
+modulo $p^m$ on which the two colors occur. Omit the center
+when evaluating the coloring. The sequence $B_m$ decreases
+with $m$. Each $B_m$ contains the entire center ball
+$c+p^m\Z_p$ and $B_{m+\ell}\subseteq c+p^m\Z_p$.
+Moreover $B_{m+\ell}$ omits all $x$ of depth exactly $m$.
+These facts follow by fixing the leading unit off the center.
+
+For $h>0$ define
+\begin{equation}\label{eq:varies}
+       D_h(n)\iff \bigvee_{a=1}^{p^{t+\ell}}
+                       A(n+ah)\ne A(n).
+\end{equation}
+If $m=v_p(h)$ this is exactly membership in $B_m$.
+Indeed the $p^{t+\ell}$ translates hit every residue modulo
+$p^{m+t+\ell}$ above $n\bmod p^m$. Off the center ball
+that precision determines the color. In the center ball
+every depth residue and leading unit occur already at depths
+$m,\ldots,m+t-1$. Thus
+\begin{equation}\label{eq:val-recovery}
+ \begin{split}
+  v_p(h)\ge v_p(k)\iff
+  \bigwedge_{i=0}^{\ell-1}\ \forall n\,
+              \big(D_{p^i h}(n)\Rightarrow D_{p^i k}(n)\big).
+ \end{split}
+\end{equation}
+If $m=v_p(h)<v_p(k)$, an adjacent inclusion must be
+strict between $B_m$ and $B_{m+\ell}$. Its difference is
+open and gives a witness to failure on the right.
+In particular one may check the universal quantifiers on
+\emph{any} subset of indices dense in $\Z_p$.
+
+\subsection{When the real and finite answers are fused}
+Fix an active prime $p$. Choose a member and other settings
+witnessing its activity. Take a subprogression that fixes
+all those settings, with stride prime to $p$. This merely
+changes the center, the leading unit by a fixed unit factor
+and the real windows by translation, with a new dense step.
+Now only $p$ and a real rotation remain. Use the common real
+quotient of this subfamily and write its step as $\theta$.
+Write $A(n)$ for the available bit. If its real quotient is
+trivial, \eqref{eq:val-recovery} applies directly.
+
+Otherwise choose a real point $x_0$ on no window boundary
+where two of the windows differ. Such points exist by regular
+openness. In an open neighborhood $O$ of $x_0$ all the
+memberships are constant. Thus on $n\theta\in O$ the bit
+$A(n)$ agrees with one nonconstant coloring of the kind just
+treated. We construct a definable set $C$ of indices and a
+smaller neighborhood $U$ with
+\[
+           n\theta\in U\ \Longrightarrow\ n\in C
+                    \ \Longrightarrow\ n\theta\in O .
+\]
+On each residue modulo a fixed $p^b$, membership in $C$ will
+be given by open conditions on $n\theta$.
+
+For each of the finitely many real windows $W$ choose one
+ball modulo $p^b$ fixing the local setting that selects $W$,
+taking $b$ large enough for all of them. On a fixed residue
+of $n$ modulo $p^b$, we can test $n\theta+a\theta\in W$
+by $A(n+a)$ whenever $a$ sends that residue to the desired
+ball. Such $a\theta$ are dense. Its exterior is also testable,
+since all sample boundary hits were removed. As in the
+patch construction of \S\ref{sec:windows}, for every $x$
+outside $O$ some translate puts $x_0,x$ on opposing open
+sides, by triviality of the common periods. Choose a permitted
+$a$ doing this. A finite intersection of the sides containing
+$x_0$ suffices by compactness outside $O$. Do this on each
+residue and take $U$ to be the intersection of the resulting
+open neighborhoods of $x_0$. This gives $C$.
+
+For $h,k>0$ replace them by $jh,jk$ for a common multiplier
+$j$ from a sufficiently long fixed finite list $1,\ldots,J$.
+Call $n$ eligible when it and all its translates used in
+\eqref{eq:varies} for the tests in \eqref{eq:val-recovery}
+with these replacements belong to $C$. Require an eligible
+$n$ in every residue modulo $p^b$. This first-order test
+ensures that the eligible indices are dense in $\Z_p$.
+Within each residue the requirements are open conditions on
+the real point, and every further finite-place refinement
+still gives a dense real orbit.
+
+Some $j$ always qualifies. By pigeonholing the multiples of
+$(h\theta,k\theta)$ in a fixed finite cover by sufficiently
+small sets, choose $1\le j\le J$ making both components
+as close to zero as needed. All the finitely many translates
+of points near $x_0$ then stay in $U$, giving eligible
+indices in each residue. For any qualifying $j$, test the
+right side of \eqref{eq:val-recovery} on eligible indices.
+All the observed colors agree with the pure local coloring
+there. The result is the correct comparison since $j$ adds
+the same valuation to both arguments. Existentially quantifying
+the finite choice gives the order of $v_p$ on all indices.
+The variable $n$ of a subprogression always ranges over the
+original $\N$, so no restriction of the recovered order is
+needed.
+
+\subsection{Combining independent orders}
+Two distinct active primes give the two reverse-digit orders
+of \S\ref{sec:shared}, using the two bases in place of $2,3$.
+One active prime and one real direction give its reverse-digit
+order and the order of an irrational rotation. These too are
+jointly dense since every prescribed finite digit prefix gives
+a whole progression. Shift the circle samples by one to avoid
+zero. Apply Theorem~\ref{thm:lists}. Rational iteration and
+decision of the fixed polynomial tests over real and $p$-adic
+fields make the original bits recursive. This proves part 3.
+Part 1 and the purely real case of part 2 already follow from
+the normal form and \S\S\ref{sec:windows}--\ref{sec:decision}.
+
+\subsection{One prime and its decision problem}
+Suppose $e=1$ with prime $p$. Keep the finitely many
+nonconstant colorings of \eqref{eq:radial} in the normal
+form. Form an infinite word over a finite alphabet by listing
+the base-$p$ digits of all their centers together, starting
+with the units. The decision problem is effectively
+truth-table equivalent, for these fixed data, both to the
+weak monadic theory of the ordered positions of this word
+and to the question whether a given deterministic finite
+automaton accepts arbitrarily long prefixes.
+
+Indeed use powers $p^m$ for the positions as in
+\S\ref{sec:shared}. Finite sets are zero-one digit strings
+of integers. For each coloring the prefix of $c$ modulo
+$p^m$ is definable. It is the unique $r<p^m$ for which
+some $n$ congruent to $r$ modulo $p^m$ satisfies
+$D_{p^{m+\ell}}(n)$, by the two containments for $B_{m+\ell}$.
+The stride $p^{m+\ell}$ is the position times a fixed integer.
+Congruence is tested by the valuation order. This gives the
+word in the original structure.
+
+In reverse, code numbers by finite base-$p$ digit tracks.
+Addition is the usual carry rule. For $n-c$ use the ordinary
+subtraction rule up to the first different digit and the next
+$\ell-1$ positions. Such a first difference always exists,
+since $c\notin\N$. Its position modulo $t$ and the resulting
+$\ell$ digits give exactly \eqref{eq:radial}. All these finite
+runs are weak monadic tests. The automaton equivalence now
+follows as in Theorem~\ref{thm:word}. In particular rational
+centers give decidability by ultimate periodicity of the
+word. No algorithm for unknown digits is assumed.
+
+Finally the low and high parts of each number at any cut
+$q=p^m$ are its residue below $q$ and the remaining multiple
+of $q$. Addition and equality have a bounded rectangle
+decomposition by the carry. For each coloring, the low part
+alone determines the answer unless it agrees with the center
+through at least $m-\ell$ digits. There are at most $p^\ell$
+such low parts, each handled by a rectangle. Thus the argument
+of Theorem~\ref{thm:rectangle} excludes interpretations even
+with parameters. This completes Theorem~\ref{thm:local}.
+
+\subsection{Sharp costs for two completions}
+\begin{cor}\label{cor:two-places}
+Fix any two distinct places of $\Q$. With addition and
+\emph{one bit} asking for comparison at both places, the
+unit spectrum minimum is $(2,2,2)$ and $d=2$. Requiring
+connected stabilizer gives $(3,3,3)$ and the same $d$.
+For any fixed finite prime $p$, the single bit asking for
+success over $\Q_p$ and failure over $\Q$ on the same tensors
+has minimum $(3,3,3)$ and $d=2$, even with connected stabilizer.
+\end{cor}
+\begin{proof}
+For two places take a positive integer $k$ divisible by $8$
+and by the finite primes involved. Write
+\[
+ c_n+\mathrm i s_n=\left(\frac{1+k\mathrm i}{1-k\mathrm i}\right)^n,\qquad
+                  u=c_n,\quad w=s_n/s_1\qquad (n\ge1).
+\]
+Use $D_{u,w}$ against $D_{1,1}$. This is a nontorsion
+rotation by its nonintegral trace. At each selected prime $p$
+the quantity $w/(nu)$ is a unit congruent to one modulo $p$,
+and modulo eight for $p=2$. Indeed $c_1$ and every $c_n$ are
+one and $s_1$ zero to the indicated precision. In the binomial
+expansion of $w/n$ the terms after the first contain
+$s_1^{2h}/(2h+1)$ for $h\ge1$. The congruence follows since
+$2h-v_p(2h+1)\ge1$ at odd primes and $8\mid s_1$ at two.
+Thus the local predicate is exactly that $n$ be a square
+in $\Q_p$. At the real place it is positivity of $s_n/c_n$,
+a nonconstant angular test. Each place contributes an active
+direction even in the conjunction, by independent density.
+Apply Theorem~\ref{thm:local}.
+
+For connected stabilizer use the construction \eqref{eq:small}
+with $5$ replaced by a negative integer $d$ nonsquare modulo
+each selected odd prime and congruent to five modulo eight.
+These conditions are compatible by the Chinese remainder
+theorem. Use $u F_{w/u}$ against $F_1$. At the real place the
+norm test is positivity, and at each selected finite place
+it is evenness of $v_p(n)$. The same proof applies.
+
+For the last assertion at two, take Theorem~\ref{thm:mixed}.
+Success over $\Q$ implies success over $\Q_2$, and $P(3n)$
+is always false. Thus the new bit at $3n$ gives the local
+answer at $n$. From this and the bit at $n$ recover $P(n)$.
+
+At any odd $p$, choose a prime $d\equiv1\bmod4$ nonsquare
+modulo $p$, by Dirichlet's theorem. Work with the real field
+$\Q(\sqrt d)$ and $j^2=-d$. Use
+\[
+ k=8p,\qquad \rho=(1+kj)/(1-kj),\quad
+        c_n+j s_n=\rho^{2n},\quad A_n=s_n/s_1
+\]
+in \eqref{eq:mixed-reading}, using $d$ for $5$ in the product.
+The step is nontorsion by the nonintegral trace of $\rho$.
+Again $c_n$ is a norm, so we test $A_n$. At $p$ this
+is evenness of $v_p(n)$, by $p\mid s_1$ and the binomial
+calculation above. Write $P$ for the global answer.
+Since $A_{2n}/A_n=2c_n$, $D(n)=P(n)\lor P(2n)$ contains
+one and is invariant under doubling.
+
+We claim $P$ misses all multiples of every sufficiently
+large odd inert prime $l$. Exclude first the finitely many
+primes dividing the numerator or denominator of $s_1$, or
+$2d$. At $d$, $c_1\equiv1$ and $A_l\equiv l$, so
+$(A_l,d)_d=-1$. The place at infinity splits, and the
+symbol at two is positive since $c_1$ is odd and $s_1$ even.
+At an odd inert prime dividing the numerator of $s_1$ the
+value $A_l$ is a unit for $l$ large, by expansion.
+At one dividing $1+dk^2$ the imaginary algebra splits and
+$\rho$ has opposite nonzero valuations, since $1+kj,1-kj$
+cannot both vanish. Thus $v_q(A_l)$ at this prime $q$ is
+even by taking differences of conjugate even powers.
+
+Reciprocity gives another odd inert $q$ with odd valuation.
+As in \eqref{eq:rank-q}, $r_q$, now the order of $\rho^4$,
+is $l$ and divides $(q+(-1/q))/2$. Hence $q>l$ and
+$v_q(A_l)$ is odd. For any $n$ having an inert prime factor
+above the fixed bound, take $l$ the largest one. Its witness
+$q$ does not divide $n$, so $v_q(A_n)$ is still odd.
+This proves the claim for $P$ and hence also for $D$.
+Choose one such $l\ne p$. The failure bit at $ln$ returns
+the local answer at $n$, and then we have $P(n)$ too.
+Lemma~\ref{lem:padding} with $a=2$ finishes the construction.
+
+For the lower bounds, a singleton site gives only rank, and
+for a site of size at most two with connected stabilizer,
+geometric comparison suffices as in \S\ref{sec:pencils}.
+For the last assertion even without connectedness, a site of
+size at most two makes the rational bit Presburger by
+Theorem~\ref{thm:pencils}. The remaining local bit cannot
+interpret arithmetic by Theorem~\ref{thm:local}. One register
+again has finite orbit.
+\end{proof}
+
+\begin{cor}[A global bit separating the local cases]\label{cor:local-separator}
+Let $P$ be the single fixed global bit of
+Theorem~\ref{thm:mixed}. For any expansion by the finite
+local observations of Theorem~\ref{thm:local}, the following
+are equivalent.
+\begin{enumerate}
+\item The expansion defines $P$.
+\item It defines multiplication on the original indices.
+\item It has at least two active directions.
+\end{enumerate}
+Moreover adjoining $P$ to \emph{any} such expansion with
+at least one nonperiodic bit gives multiplication.
+\end{cor}
+\begin{proof}
+For one active prime recover its valuation order as above,
+then apply Lemma~\ref{lem:padding} to the downset $D$ of
+Lemma~\ref{lem:downset}, with multiplier five or two.
+For one real direction use the recovered circle order and
+the isolated hits of \S\ref{sec:mixed}. This proves the
+last claim. Thus a one-direction expansion cannot already
+define $P$ by the noninterpretation theorem. A zero-direction
+one cannot define it by nonautomaticity. For two or more
+directions use recursiveness of $P$.
+\end{proof}

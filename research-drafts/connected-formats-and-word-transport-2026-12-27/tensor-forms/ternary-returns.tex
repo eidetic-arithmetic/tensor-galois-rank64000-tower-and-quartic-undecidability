@@ -1,0 +1,403 @@
+\section{Return permutations on ternary matching components}\label{trn:chapter}
+
+\begin{thm}\label{trn:main}
+The simultaneous labeling condition in
+Corollary~\ref{ts:ternary} can be omitted.
+In particular, over a number field on five sites
+with one full letter, rational facet letters and
+constant trivial character tables, suppose all
+facet sizes are at most three and each Fourier
+support is either the whole alphabet product or
+disconnected with full projections. Then cancellation
+against all concise tensors is decidable.
+\end{thm}
+
+Indeed on these alphabets a disconnected support
+with full projections has at most three components.
+Three components give a full matching, and the
+possibilities with two components are exactly
+those of \S\ref{ts:chapter}. We prove the more
+general assertion of the theorem. The additional
+issue arises at a conflict vertex with a nontrivial
+involution of its letters. We will select a single
+fixed state there. There is no longer a period bound
+from averaging at that vertex, but we only need
+to read two specified positions in a sequence.
+
+\subsection{The permutation action at a contracted vertex}\label{trn:contract}
+
+Use fixed states first as in Corollary~\ref{sx:extra}
+if the splitting group is nontrivial. Use the necessary
+word test on the added full matchings. This requires
+a choice of letters compatible along them, by
+Lemma~\ref{cw:fixed} as in \S\ref{mc:chapter}.
+If this fails, cancellation fails. Use the cover
+of \S\ref{mc:graph} on the added ternary matchings,
+as in \S\ref{ts:matching} but now with its group
+$\Pi$. Equivalently take that cover with trivial
+vertex actions, since the facet letters and the
+states we use have trivial actions. At the new
+vertex we have the equivariant transition
+\eqref{mc:trans}, with alphabet the common ternary
+alphabet, and an assignment uses a $\Pi$-fixed state.
+The group is either trivial or of order two since
+it fixes the chosen letter. In the latter case
+denote the involution by $\iota$ and its unique fixed
+letter by $r$. All matrices on other edges pull
+back as in \S\ref{mc:entries}, with independent
+arguments. The added matchings give nowhere zero
+unary factors with ratio $c(a)/c(b)$ as before.
+There is no invariance condition on these individual
+factors or on the pulled-back matrices. The group
+records the transitions and the condition on states
+in the sum. We restore the matching edges at the end.
+
+Choose connected transition components retaining a
+discrepancy. The chosen components contain fixed states
+and hence are stable under the indicated action. Count
+also all $\Pi$-images of the distinguished letters
+at the vertex when testing for conflicts. Each such
+letter is preserved by equivariance. A nonconflict
+active vertex therefore has a fixed distinguished
+letter. At a conflict all letters are preserved.
+Call a conflict with nontrivial $\Pi$ a \emph{fixed
+conflict} in this section. At these conflicts use
+$r$ as reference even if it occurs at no singleton
+incidence. This is legitimate since every letter
+is preserved and the unchosen tables used for
+separation are nowhere zero. The fixed conflicts
+have a reference identification of their sides
+commuting with $\iota$.
+
+In the fold of \S\ref{ts:matching} fold only conflicts
+of the same kind, fixed or ordinary. In the fixed
+case the groups agree upon identification at the
+shared original type. Indeed they both fix the
+same compatible letter there, so both are generated
+by the transposition of the other two letters.
+Use the diagonal action on the product states.
+The two matching components joined at one original
+vertex now have precisely this group of return
+permutations, by concatenation of walks at the
+shared vertex. The fixed assignment counts on a
+product are the product counts. Thus the same
+sum identities hold. The number of conflict vertices
+and boundary copies is still bounded, using twice
+the former bound.
+
+We give two details for nonconflict vertices with
+nontrivial $\Pi$.
+\begin{enumerate}
+\item At inactive vertices use these actions as
+the individual vertex actions in the constructions
+of \S\S\ref{pc:chapter} and \ref{bi:chapter}, with
+trivial subgroups at all the edges. At such a
+contracted vertex all ordinary incident tables
+are full, and the unary factors from matchings
+are included as labels together with their translates.
+The needed origin is the fixed letter. The arrays
+and orbit counts there use only the individual
+actions and the indicated fixed sets. In fact there
+are no matching steps here other than the group
+action after the contraction.
+\item At an active nonconflict vertex the remaining
+alphabet is stable under $\Pi$. The distinguished
+transition is equivariant. In the independent
+comparisons of \S\ref{ex:sector} use equivariant
+transitions and sum over fixed states. The bounded
+span proof still holds. Indeed split into connected
+components of the remaining transitions. A part
+with either sum nonzero uses a fixed state in
+each component, so the components are stable.
+Keep the labels and also their translates under
+$\Pi$, with exact stabilizers. The same bound
+holds on the number of tuples, enlarged by the
+bounded group order in taking translates. For
+the degree equations use the orbit counts over
+labels of \S\ref{mc:count}. The fixed counts are
+linear in these, giving the same spanning argument.
+One of the two fixed sets may be empty in an
+independent comparison. This is allowed throughout
+the span proof. The identity comparisons have one
+fixed state, and disjoint unions and products have
+the required additive and multiplicative fixed
+counts. Use diagonal actions in products and do
+not move sector indices in the action. The resulting
+common systems admit the equivariant identity
+transition at the distinguished letter.
+\end{enumerate}
+In adding star copies as in \S\ref{ts:add} at a
+vertex with involution, the additional coordinate
+vectors must also be supplied at every translate.
+More explicitly use an independent vector of $k$
+coordinates of product one for each $h\in\Pi$.
+At position $h$ use the ratio for the letters
+$ha,hb$ at a transition with letters $a,b$.
+Reindex the vectors by right multiplication.
+This gives the equivariant transition and a
+constant number of fixed lifts, using the identity
+position to read the new unary factors. At the
+distinguished letter the shift is one on all
+positions. No coordinates are needed at conflicts.
+All original transition restrictions for the star
+coefficients and for the added matching unary
+factors are retained as in \S\ref{ts:common}.
+
+\subsection{Evaluation at a fixed conflict}\label{trn:evaluate}
+
+Proceed as in \S\S\ref{ts:stars}--\ref{ts:add},
+including the saturation by extra edges. At each
+fixed conflict restrict the two sums to one
+specified fixed state, the same on both sides
+in the reference coordinates. Some tuple of these
+restrictions retains a difference by addition.
+This is a restriction of the sums only. Keep the
+entire actions in the product equations. Normalize
+the unary factors at these states to value one on
+the negative side. Include the star constants in
+$\Omega$ on the positive side as before.
+
+At each fixed conflict $v$ use the same free group
+$F_v$ as in \S\ref{ex:split}, with $p_r=1$. For
+the analysis of $W_D$ pull the state at each copy
+back to a regular finite quotient by applying its
+elements to the specified state. This does not
+change the two evaluations, with $g_v=1$ at that
+conflict in \eqref{ex:total}. Thus at a boundary
+copy $b=(v,s)$ from a fixed conflict the values
+needed on the two sides are at
+\[
+                    1,\quad p_s^{-1}.
+\]
+Call these copies fixed copies. If $s=r$ the two
+arguments agree. Otherwise choose $g_s=q_{s,r}$
+in \S\ref{ex:characters}, so the second argument
+is exactly $g_s$. Write $a_b=0$ in the former
+case and $a_b=1$ in the latter.
+
+Use the character decomposition of
+\S\ref{ex:characters}. The period proof still applies
+at ordinary conflicts, using their averages.
+At fixed conflicts it need not apply. But all
+characters there currently factor through finite
+groups. Take one common period $L$ divisible by
+$P=2m$ and all their periods on the conjugates
+of $k_s$. Use $L$ in place of $P$ at the fixed
+copies in \S\ref{ex:modes}, including in the
+positions and in the choice of the scalar root.
+This is just a choice of a finite expansion and
+we require no bound on $L$. The transformation
+\eqref{ex:d} still has $d_{b,a,j}\in\mu_m$,
+and the choice of the letter giving $g_s$ has
+$d_{b,a,j}=1$ at every position. In the contraction
+the fixed copy contributes the test
+\begin{equation}\label{trn:two}
+               j_b=\epsilon a_b
+             \quad\text{and the factor}\quad
+                              \zeta_b^{\epsilon a_b}
+\end{equation}
+in place of its share of the corresponding average.
+This follows by evaluation of \eqref{ex:h} at
+the two indicated arguments. All ordinary copies
+still use their averages. Select modes and a
+simultaneous orbit of positions at each $D$ retaining
+a nonzero difference, as in \S\ref{ex:sector}.
+
+\subsection{Shortening the position sequences}\label{trn:short}
+
+Only components $D$ with fixed copies require a
+new argument. Their selected orbit has length $L$.
+Use the notation $p_t,g_t,H,V_g$ of \S\ref{ex:sector},
+with the star modifications of \S\ref{ts:common},
+including $\eta_D$ of \eqref{ts:eta}. The group
+$H$ is still bounded, since it uses one entry
+per boundary letter and the bounded integer $n$.
+In particular it does not use $L$. Equation
+\eqref{ex:step} still holds with the original periods
+for every starting position and every length.
+
+At each side of \eqref{trn:two} there is at most
+one position in this orbit contributing at $D$.
+Choose a side with nonzero total term and put
+its position at time zero, by a cyclic change of
+start. At this time $p_0\ne0$. If the $a_b$ among
+fixed copies of $D$ are mixed, the other side cannot
+use the orbit at all. If they are all zero, both
+sides use time zero. If all are one, the two sides
+use consecutive times in negative-to-positive order.
+These statements use the same length $L\ge2$ at all
+fixed copies. We keep also the ordinary positions
+at the times used.
+
+Suppose first that $V_1$ is diagonal. At every
+time $t$ the vector $p_t$ here is a nonzero scalar,
+by \eqref{ex:step} starting at zero and the common
+ratio argument in Lemma~\ref{ex:span}. Thus in the
+all-one case we may use the negative time as the
+start even if the retained nonzero side is positive.
+In this case the ratio of the two coefficients from
+$D$, including the fixed factors in \eqref{trn:two}
+but leaving the ordinary averages outside, is
+\begin{equation}\label{trn:ratio}
+ \frac{p_1}{p_0}\prod_{b\ {\rm fixed\ in}\ D}\zeta_b
+   = \nu(g_0)\,
+      \frac{\prod_{(w,e)\ {\rm interior\ in}\ D}\lambda_{w,e}}
+           {\prod_{b\ {\rm ordinary\ in}\ D}\zeta_b}.
+\end{equation}
+Here $\nu(g_0)$ is the common ratio of second to
+first sum at that comparison type. It has bounded
+order, since composing $|H|$ fresh copies gives the
+identity type. In the all-zero case the coefficient
+is the same on both sides. In the mixed case keep
+only the one nonzero coordinate. Thus up to a
+common nonzero scalar the only parameter condition
+we need in the diagonal case is to retain the
+right hand side of \eqref{trn:ratio} as a
+\emph{function} of the ordinary and star parameters.
+No prescribed value of $\eta_D$ is required here.
+
+We verify that these coefficients can be obtained
+for any new roots on the ordinary copies and stars.
+Set the new fixed-copy roots to one. Retain the
+first $P$ transition types $g_t$ starting at the
+chosen time, and repeat them periodically. This
+keeps the ordinary shifts. At a fixed copy use
+its recorded $d_{b,a,j}$ on these steps, repeated
+in this order. The shifts at the letter giving
+$g_s$ are still one. Choose a new length $l$
+divisible by $P|H|$ and by the orders of all new
+parameters. Give every fixed copy period $l$,
+starting it at the position required by the chosen
+side of \eqref{trn:two}. Thus in the all-one case
+just considered both fixed tests are read at times
+zero and one, and in the all-zero case both at
+time zero. No character extension on an unbounded
+sequence is needed.
+
+To apply the product construction of
+Lemma~\ref{ex:span}, let $R$ be the set of types
+in $H$ admitting a comparison with nonzero first
+sum. This is a subgroup. It contains the identity,
+is closed under multiplication by composition on
+fresh systems, and $H$ is finite. By \eqref{ex:step}
+all the prefix products of the original first $P$
+steps belong to $R$, and thus so do all the individual
+steps and every prefix of the repeated word. The
+total product is one. Use the bounded comparisons
+for these prefixes as in that lemma, with the
+extra star scalings of \S\ref{ts:common}. The
+resulting common system has a nonzero time-zero
+sum. In the diagonal case it gives exactly
+\eqref{trn:ratio} with the new parameters, by the
+ratio for the first step. There is no sum over
+other times at either prescribed position since
+the fixed period is the entire length $l$.
+
+If $V_1$ is not diagonal, the required pair of
+coefficients is in the span of the similarly
+obtained pairs. To see this, in the all-one case
+use each contributing side with nonzero coefficient
+as start in turn, and retain the first $P$ steps
+from that start. The same subgroup argument applies.
+The identity-type comparison of unequal sums in
+Lemma~\ref{ex:span} isolates the time-zero coefficient,
+so each needed coordinate separately is in the span.
+When starting at the positive time the negative
+test uses time $-1$, whose ordinary positions are
+correct because $P\mid l$. In the mixed case just
+use the contributing side. In the all-zero case
+both sides read the very same position, and one
+nonzero time-zero coefficient suffices.
+
+In the order argument of \S\ref{ts:orders} omit
+the fixed-copy roots altogether and impose
+\eqref{ts:eta} only in the indicated diagonal cases
+\emph{without} fixed copies. Use the description
+of the coefficients just given, up to nonzero
+common scaling. If taking spans, first select a
+choice retaining the nonzero difference. The
+extra expressions \eqref{trn:ratio} are monomials
+times constants with bounded exponents in the
+same grouped variables, and only boundedly many
+components have any boundary. The same Smith
+and interpolation argument therefore gives bounded
+orders. Using multilinearity once more gives
+actual bounded systems at all components, with
+the prescribed position tests. In particular the
+new lengths $l$ can now be bounded by the input.
+
+\subsection{Realizing the two evaluations}\label{trn:lift}
+
+We return from the position tests to actual states.
+Reunite the ordinary copies as in \S\ref{ex:join}.
+At each fixed copy $b$ let $x_b$ range over the new
+states of position zero, with weight its extra unary
+value. The negative test is just this weighted sum.
+For the positive test evaluate at $p_s^{-1}x_b$.
+If $a_b=0$ this makes no change. If $a_b=1$ it
+moves to position one bijectively and the extra
+unary value is unchanged, since this step uses
+$g_s$ and its shift is one. Thus these two evaluations
+with the same weights give exactly the two required
+coefficient sums. By expansion we can fix one
+particular $x_b$ at each such copy while retaining
+the nonzero difference. This is a selection in
+the evaluation only, with the full bounded actions
+still available.
+
+At a fixed conflict use a finite quotient $Q$ of
+$F_v$ with the action interchanging the two free
+generators. Require the following.
+\begin{enumerate}
+\item All the boundary actions at this conflict
+and all its unary characters factor through $Q$.
+\item Every element of $Q$ fixed by the interchange
+maps trivially under all these readings.
+\end{enumerate}
+Such a quotient exists with computably bounded
+size. First take a common finite quotient for the
+readings and their transforms by the interchange.
+The fixed subgroup of the free profinite group
+on these two generators is trivial by the free
+group proof of Lemma~\ref{cw:fixed}. Equivalently
+the chain argument there at the prime two shows
+that a fixed point at a sufficiently fine level
+has trivial image in the prescribed quotient.
+Indeed we may include the finite path-chain
+reading on its Cayley graph and the transforms
+of that reading under interchange. At a fixed
+point of this refinement the chain is invariant.
+No edge of the original Cayley graph is fixed,
+so the boundary at every fixed vertex vanishes
+modulo two, forcing its endpoint to be the identity.
+All these groups are bounded since the boundary
+actions have bounded degree and the unary characters
+have bounded common order on two generators.
+
+Use $Q$ as the states with involution given by
+the interchange, and transitions at $a$ given by
+left multiplication by $p_a$ with the letter
+unchanged. These are equivariant. At each boundary
+copy use the map $g\mapsto g x_b$ on the negative
+side and $g\mapsto p_s^{-1}g x_b$ on the positive
+side to read its matrix entries. These realize
+its transitions, since $p_s^{-1}p_a=q_{s,a}$ on
+the remaining letters and the singleton transition
+uses the identity in these coordinates. Use the
+unary characters at $g$, also restoring the positive
+star factors. Every fixed state now gives just the
+chosen evaluations, multiplying both sums by
+$|Q^\iota|>0$. This realizes the desired fixed
+counts with the original letter action.
+
+Finish at inactive vertices as in \S\ref{ex:join}.
+Restore all the ternary matching components using
+\eqref{mc:diag} for the full matchings. Their factors
+are nowhere zero, and their constraints require
+precisely one $\Pi$-fixed state per contracted vertex
+in a nonzero term, as in \S\ref{mc:entries}.
+All extra scalar factors in the two evaluations
+were common nonzero factors. The distinguished sums
+therefore give a bounded discrepancy on the original
+data, with the indicated folds and extra copies.
+This proves Theorem~\ref{trn:main}.

@@ -1,0 +1,6 @@
+Matching in S3: 108 cubes through 6 directions, 45626 nonidentity corrections, 210744 faces checked
+Successive normalizations in S3: 131104 entries through 9 bits
+Parity modulo 2: 8 of 16 joint targets, exactly the even ones
+Parity modulo 4: 128 of 256 joint targets, exactly the even ones
+Parity modulo 6: 648 of 1296 joint targets, exactly the even ones
+Endpoint separation: 131070 corners through depth 16, top coefficient 1 at each depth

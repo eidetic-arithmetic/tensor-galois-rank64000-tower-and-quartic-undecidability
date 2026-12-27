@@ -1,0 +1,78 @@
+\section{The change at three inputs}\label{sec:arity}
+Use the joint readings of \S\ref{sec:binary}.
+Even with the ordinary order supplied, \emph{arbitrary} unary
+predicates on indices cannot interpret arithmetic, by
+Lemma~\ref{lem:monotone}. In particular no extra unary
+comparison can replace the missing addition in the original
+fixed-target formulation. With equality alone a binary test
+can already recover both operations. Allowing a third input
+changes the minimum state dimension.
+
+\begin{thm}\label{thm:arity}
+A single ternary comparison with no other relations defines
+addition and multiplication on the original indices in the
+rational unit spectrum model with $d=2$. One can have agreement
+over $\Q,\R$ and all odd degrees in format $(5,5,5)$ with
+connected stabilizer. A real test alone works in $(2,2,2)$.
+For semialgebraic observations the register minima at arities
+two and three are respectively four and two.
+\end{thm}
+\begin{proof}
+Take $c_i+\mathrm i s_i=\xi_1^i$, $x_i=s_i/c_i$ with
+$\xi_1=(3+4\mathrm i)/5$. The distinct values $x_i$ are dense
+in $\R$. In $P_{u,w}$ of \S\ref{sec:rotations} put
+\[
+         u=c_i c_j c_k,\qquad
+         w=c_i c_j(s_k+c_k)-s_i s_j c_k .
+\]
+These are trilinear and nonzero since every $c_i$ is odd and
+every $s_i$ is even in $\Z_{(2)}$. The single comparison reads
+\[
+                     R(i,j,k)\iff x_i x_j-1<x_k .
+\]
+The sets of pairs accepted at a fixed $k$ are strictly nested
+in $x_k$ since the values $f(x_i,x_j)=x_i x_j-1$ are dense.
+This gives the order. The unique $i$ whose row is independent
+of $j$ at every $k$ gives $x_i=0$. We have both strict cuts
+of $f$ against the samples by separation. As in
+\S\ref{sec:area}, these extend to arguments given by
+cuts, using open intervals with sample endpoints, continuity
+and a strict margin.
+
+The positive root of $f(t,t)=0$ gives the cut of $1$ by
+monotonicity there. To compare $ab$ with $t$ compare
+$f(a,b)$ with $f(t,1)$. To compare $a+1$ with $t$ compare
+$a$ with $f(t,1)$. Division by a nonzero value follows by
+multiplication with the appropriate sign, hence we have
+\[
+                         a+b=a(1+b/a)\quad(a\ne0).
+\]
+At $a=0$ use $b$. Thus all fixed rational polynomial tests
+are available. Tangent addition $x_i+x_j=x_k(1-x_i x_j)$
+defines index addition. Use Corollary~\ref{cor:ratio} with
+the normalized values $(1+x_i/(1+|x_i|))/2$ to obtain
+multiplication. For real tests alone use $D_{u,w}$ of
+\S\ref{sec:bounded}. Theorem~\ref{thm:smallreal} applies to multilinear readings
+and gives the maximum-side lower bound under real agreement.
+A singleton site gives only matrix rank over either field,
+hence a Presburger table by torus Mordell--Lang applied to
+the minors in the independent indices. A one-register rational unit spectrum
+orbit is finite. The binary lower bound is Theorem~\ref{thm:binary}.
+\end{proof}
+
+There is also a symmetric version for purely rational comparisons.
+Any unary bit $A$ which supplies multiplication over addition
+has no eventual period. The relation
+\[
+                         R(i,j,k)=A(i+j+k)
+\]
+recovers $i+j=u+v$ by requiring $R(i,j,k)\leftrightarrow
+R(u,v,k)$ for every $k$. Otherwise two unequal tails would
+coincide. Zero is the unique point never a midpoint of distinct
+points. This gives addition and then $A$ itself. For any
+linear update on the cyclic span the reading of
+$T_{i+j+k}$ is trilinear on the same states. Identify
+$M^i v$ with $t^i$ in the algebra $\Q[t]/(\operatorname{ann}(v))$
+and multiply, where the annihilator consists of those
+polynomials $q$ with $q(M)v=0$. In particular Theorem~\ref{thm:two} supplies a symmetric
+ternary test on two registers.

@@ -1,0 +1,5 @@
+Symbolic determinant and all ordered slice products verified.
+Integral pencil over Z[t] with five independent slices at t=1.
+Simultaneous similarity verified for arbitrary h with product t^2.
+Asymmetry polynomials z**2 + 1 and z**2 + 2*z/3 + 1
+Both 4 by 4 by 5 stabilizer Lie algebras have dimension 4. Local norm pair 5,-5 verified.

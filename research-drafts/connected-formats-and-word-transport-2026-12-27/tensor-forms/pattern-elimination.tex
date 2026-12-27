@@ -1,0 +1,178 @@
+\section{Eliminating a pair of path projections}
+\label{pelim:section}
+
+Take two pattern maps $p:X\to Y$, $q:X\to Z$.
+Fix endpoints $x,x'$ in $X$. A path from $x$
+to $x'$ may be subject to arbitrary finite group
+readings, computed after division on the right
+by a reference path. We can first fix their values
+by finite cases. Pass to the connected finite
+cover of $X$ for their common kernel and specify
+the endpoints there. Indeed every path lifts
+uniquely from a chosen start, and the specified
+readings determine the final lift. Impossible
+readings can be discarded by the finite action.
+The same assertions hold on completion since
+finite-index subgroups inherit the full profinite
+topology. Use $X,x,x'$ also for these new data
+and take $o=x$.
+
+\begin{thm}\label{pelim:pair}
+For paths $a,b$ in $Y,Z$ between the prescribed
+image endpoints, the existence of a path $w:x\to x'$
+with
+\[
+                         p(w)=a,\qquad q(w)=b
+\]
+is equivalent to the following conditions.
+\begin{enumerate}
+\item The paths lie in the participating subgraphs
+and lift to $\bar Y,\bar Z$ with the endpoints
+given by $\bar p,\bar q$.
+\item The lifted paths have equal images in $U$.
+\item A computable pair of finite group readings
+of the lifted paths agree.
+\end{enumerate}
+These conditions apply both to ordinary and to
+profinite paths in their respective categories.
+Consequently for prescribed ordinary targets
+the existence question with finite readings is
+decidable and every profinite solution can be
+matched in any finite readings by an ordinary one.
+\end{thm}
+\begin{proof}
+The first condition is necessary and the lifts
+are unique. For profinite paths the statement
+about subgraphs is membership in the image of
+their completed path sets. These maps are
+embeddings. At loop groups a connected subgraph
+gives a free factor, by extending a spanning tree.
+The finite covers that follow give finite-index
+subgroups, again with the full topology. In
+particular an ordinary path meeting the profinite
+first condition has the indicated ordinary lift,
+by a free factor retraction and the finite action.
+
+Divide the lifted paths on the right by the
+projections of a common reference path $t:x\to x'$.
+Call the resulting loops $\alpha,\beta$.
+Choose lifts $r,s$ of them to $L$ using
+$\bar p_*,\bar q_*$. A common lift exists
+exactly when $rs^{-1}\in K_pK_q$, by intersecting
+the two cosets $K_p r,K_q s$. This is equality
+in $G$. By Theorem~\ref{pker:finite} it amounts
+to equality in the free quotient and in one
+finite quotient. The former is exactly the
+second condition since the projections of $t$
+agree there. The latter gives the third condition,
+as the test kills both kernels and therefore
+descends to the two loop groups. Compute the
+readings on their bases by lifting generators.
+
+On completion, the quotient by the closure of
+a normal subgroup is the completion of the
+quotient, by using all its finite quotients.
+The product of the closed kernels is the closure
+of $K_pK_q$ by compactness. Hence the same coset
+argument reduces the question to equality in
+$\widehat G$. The two readings together still
+embed $\widehat G$ into the product of the
+completed free group and the finite group. Indeed
+the ordinary embedding has finite-index image
+there before completion, since it projects onto
+the free factor and the other factor is finite.
+This proves the assertions on profinite paths.
+For ordinary targets equality after completion
+implies ordinary equality by residual finiteness.
+Apply this conclusion after absorbing any desired
+finite readings into the source cover as above.
+\end{proof}
+
+\subsection{The diagrams of transition patterns}
+
+In the diagram of \latePC{template-paths}{53.2}
+use any unmarked component of the simultaneous
+transition graph. Its local alphabet is precisely
+the pairs $(a,c)$ with $M(a,c)\ne0$. Each such
+pair gives one transition from each negative
+vertex, since the output pair must also be
+supported by absence of a mark. The reverse
+argument applies at the positive vertices.
+The maps to the two individual patterns are
+therefore pattern maps with the two projections
+as letter functions. The scalar on paths with
+fixed endpoints is a finite reading, up to the
+known scalar on a reference path. Thus
+Theorem~\ref{pelim:pair} decides the first,
+loop alternative of that diagram and eliminates
+each separate witness in the second alternative.
+The latter can leave comparisons among unknown
+paths used at several vertices of the simultaneous
+graphs.
+
+In \latePC{incidence-paths}{76.1} and
+\latePC{index-paths}{79.3} the weighted
+unmarked components have the same description
+with labels $(p,j)$ such that $A_j(p)\ne0$.
+Each such tuple has a transition by the rule
+for marks, and the index transport is bijective
+in both directions. Projection to each individual
+argument is a pattern map. A component with no
+edges, if present, has only identity paths and
+is dealt with directly. Hence the pair theorem
+applies to any two projections, including when
+the paths at the two arguments are to be
+identified. The additional requirement that
+a path be fixed under an action on a pattern
+is an equality with its image by a pattern map,
+since the action permutes the local colors.
+
+\subsection{A consequence for simultaneous gluing}
+
+For several readings, the pair theorem gives the
+following replacement for the exact kernel identity
+for letters. Here $\gamma_d$ denotes the lower
+central series starting with the group itself.
+
+\begin{cor}\label{pelim:glue}
+Let $p_i$ be $r$ pattern maps on $X$ with kernels
+$K_i$ in $L$. Use the maps $z_{ij}$ of
+Theorem~\ref{pker:finite} on every pair.
+There is a computable connected finite cover
+$X^\sharp\to X$ with loop subgroup $J\lhd L$
+such that for every $d\ge1$ the following holds.
+Use $b_r(d)$ of \cite[Theorem~13.4]{Cancellation}.
+If $a_i$ are paths in $X$ with the same endpoints
+from $o$, lifting from a fixed point of $X^\sharp$
+to a common endpoint, and
+\[
+                   a_i a_j^{-1}
+                     \in\gamma_{b_r(d)}(J\cap K_{z_{ij}})
+                                  \qquad (i\ne j),
+\]
+then some path $w$ in $X$ with those endpoints
+satisfies $w a_i^{-1}\in\gamma_d K_i$ for all $i$.
+For distinct label partitions, the new reading
+on $X^\sharp$ in each hypothesis has strictly
+fewer colors than the larger of the two readings
+on $X$.
+\end{cor}
+\begin{proof}
+Use for $J$ the intersection of the kernels of
+all the finite tests in Theorem~\ref{pker:finite}.
+Then $J\cap K_{z_{ij}}\subseteq K_iK_j$. Divide
+all paths on the right by one reference path,
+apply \cite[Theorem~13.4]{Cancellation} in $L$
+and restore the reference path. The count of
+colors follows from the join of two distinct
+partitions. A finite cover does not change
+the local alphabet.
+\end{proof}
+
+The output path here is in $X$. For a finite
+test required on the output, its finite-index
+kernel can be included as one more direction
+in the simultaneous gluing theorem. The
+additional pair conditions then use only
+finite-index groups, as in Lemma~\ref{xr:direction}
+when approximating a diagonal point.

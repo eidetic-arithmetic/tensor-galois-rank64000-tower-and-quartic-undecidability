@@ -1,0 +1,65 @@
+\subsection{The first failure undetected at all finite places}
+The rectangular threshold in Theorem~\ref{thm:finiteplaces}
+is exact for individual comparisons.
+
+\begin{prop}\label{prop:445}
+The least sorted format with connected stabilizer admitting
+a comparison over every $\Q_p$ but none over $\R$ is $(4,4,5)$.
+\end{prop}
+\begin{proof}
+Use $E=\Q(i)$ and $F=\Q(j)$ with $i^2=-1,j^2=-2$. Put
+\[
+ A(x,x')=\Tr_{E/\Q}((1+i)x\bar x'),\qquad
+ B(y,y')=\Tr_{F/\Q}((1+j)y\bar y').
+\]
+Take the bilinear map on $E\oplus F$ into
+$\Q\oplus(E\otimes_\Q F)$ given by
+\[
+ Z_a((x,y),(x',y'))=
+       (A(x,x')+aB(y,y'),\ x\otimes y'+x'\otimes y),
+       \qquad a\in\Q^\times.
+\]
+The nondegenerate scalar slice and the independence of the
+five slices prove conciseness.
+
+Even geometrically the slices of rank at most two are precisely
+the cross slices $\left(\begin{smallmatrix}0&W\\ W^t&0\end{smallmatrix}\right)$
+with $\operatorname{rank}W\le1$. Indeed adding the scalar slice
+with coefficient one would require $aB=W^t A^{-1}W$ by the
+Schur complement. In split bases $A$ is off-diagonal with
+entries $1+i,1-i$, hence $A^{-1}$ is proportional to $A$.
+The asymmetries $A^{-1}A^t,B^{-1}B^t$ have respective spectra
+$\{\pm i\}$ and $\{(-1\pm 2j)/3\}$, ruling out congruence.
+The low slices span the entire cross subspace. Its evaluation
+at a nonzero input has dimension two on either pure block
+and three on a mixed vector, where the two functionals have
+just one common value constraint. Hence both inputs preserve
+or exchange the two blocks, with the same choice because
+the cross slices vanish on equal blocks.
+
+Write the input blocks as $g,h$ and $g',h'$ after factoring
+out any common exchange. Preservation of the cross space gives
+$g^tWh'=g'^tWh$ for all $W$, so $g'=cg,\ h'=ch$ for one
+nonzero scalar $c$. The scalar slice therefore pulls back to
+a scalar multiple of the original scalar slice. The disjoint
+spectra now exclude exchange and require $g,h$ to commute with
+the two asymmetries. They are multiplications by $e\in E^\times$
+and $f\in F^\times$ after extending scalars as needed.
+Comparison to $Z_1$ requires exactly
+\[
+                         N_F f=aN_E e.
+\]
+These maps work by substitution and the output map is forced.
+The stabilizer is a scalar times the equal-norm torus, hence
+connected since the split character relation is primitive.
+
+Take $a=-1$. At odd primes $E$ is split or unramified, so
+$-1$ is an $E$-norm. At 2 use $e=1+2i,\ f=\sqrt{-7}+j$,
+of norms $5,-5$, since $-7$ is a square in $\Q_2$. At the
+real place both norms are positive, so comparison fails.
+Theorem~\ref{thm:finiteplaces} proves minimality.
+\end{proof}
+
+This example concerns a single pair of tensors. To realize
+a nonperiodic semialgebraic bit on a sequence one would also
+have to control the varying finite-place tests.

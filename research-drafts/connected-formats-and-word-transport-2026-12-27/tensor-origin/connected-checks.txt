@@ -1,0 +1,3 @@
+Cyclic fixed-vertex components before imposing odd symmetry {(3, 4): 2}
+Candidate displacements for two common neighbors [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+Survivors after imposing either odd symmetry 0

@@ -1,0 +1,258 @@
+\section{One free factor at every nonroot vertex}\label{ew:section}
+
+When all letters carry the same set of tags, there
+is a description in terms of vertices of a free
+group, with no relation of precedence among the
+vertices. We use it to dispense with the extra
+power parameters for the original depth problem
+and to include singleton supports in
+Theorem~\ref{et:finite}.
+
+\subsection{The free product}\label{ew:product}
+
+For a nonempty set $Z$ write $E(Z)$ for the group
+of even alternating words on $Z$, written with
+positive first sign. Given a set $S$ of colors use
+the alphabet $S\times Z$ with reading on $S$.
+For $g\in F(S)$ let $g_z$ be the word lifting every
+letter using the same $z$. More generally if $I$
+is pointed with basepoint $1$, let
+\[
+                 A(I,Z)=\mathop{*}_{g\in I\setminus\{1\}}
+                                          E(Z)_g .
+\]
+
+\begin{prop}\label{ew:identity}
+There is a natural isomorphism
+\[
+             A(F(S),Z)\ \longrightarrow\
+                  \ker(F(S\times Z)\longrightarrow F(S))
+\]
+given on the generators of the $g$ factor by
+$x y^{-1}\mapsto g_x g_y^{-1}$. Here $x,y\in Z$.
+Naturality holds for maps of $Z$ and arbitrary
+group homomorphisms on the free color group,
+acting by the same homomorphism in each copy
+of $F(S)$ indexed by $Z$. Every pointed set
+map of the vertices also induces a homomorphism
+on the kernels by the left side, deleting factors
+sent to $1$.
+\end{prop}
+\begin{proof}
+The map on an even alternating word substitutes
+$g_z$ for each letter $z$, with the prescribed
+sign, hence respects cancellation. Fix $o\in Z$.
+A basis on the left consists of $x o^{-1}$ for
+$x\ne o$ in every nonroot factor. Denote their
+images by $b_{g,x}=g_xg_o^{-1}$, with $b_{1,x}=1$.
+The ordinary non-tree basis on the right, taking
+the tree letters with label $o$, consists of
+\[
+                 e_{g,s,x}=g_o(s,x)(gs)_o^{-1}
+                         \qquad(s\in S,\ x\ne o).
+\]
+One has $b_{gs,x}=b_{g,x} e_{g,s,x}$. Thus for
+each $x$ the new generators are path products of
+the edge generators along the unique paths from
+the root, and $e_{g,s,x}=b_{g,x}^{-1}b_{gs,x}$.
+These inverse substitutions give the isomorphism.
+The formula before the basis choice gives all the
+naturality assertions.
+\end{proof}
+
+In particular on the subgroup in this proposition
+a fold over a coarsening $p$ acts by a pointed
+map of vertices. Follow any address $g$ using the
+step increments at $p$ and denote the resulting
+word on $S$ by $g'$. The pair $g_x g_y^{-1}$
+has folded image $g'_x(g'_y)^{-1}$, since the
+second path reverses the first. This remains true
+on projecting tagged letters to the actual letters
+of their colors.
+
+\subsection{Families with one ordinary word per role}\label{ew:families}
+
+Use $V$ and $V_S$ of \S\ref{ps:tagged}, with
+$S\ne\varnothing$. In the tagged presentation
+$E_S$ the common tag set at $X$ is
+$Z=\prod_{a\in S}X_a$. One can apply all pointed
+maps of the vertices in Proposition~\ref{ew:identity}
+to a tuple in $V[E_S]$, by naturality in $X$.
+
+Choose a tagged tuple and retain finitely many
+nonroot factors of the free product, numbering
+them $1,\ldots,k$. A parameter is now just
+$(g_1,\ldots,g_k)\in F(S)^k$. Apply the pointed
+map assigning $g_j$ to factor $j$, then project
+to the actual letters. This gives a word family
+in $V_S$. It allows arbitrary coincidences and
+trivial addresses.
+
+\begin{thm}\label{ew:finite}
+For each $d\ge2$ there is a finite list of these
+families, with $k<d$, generating $V_S$ modulo
+$\prod_i\gamma_d L_i$. One may choose the list
+so that every family with $k<d$ is given by a
+product of the chosen families of the same $k$
+and their inverses, pointwise modulo that depth.
+\end{thm}
+\begin{proof}
+Each input uses only finitely many vertices.
+Mask the corresponding factors by independent
+bits. A degree-$j$ coefficient in the Magnus
+expansion of the loop group has bit degree at
+most $j$, since every retained syllable is a
+loop and the others are omitted. The normalized
+factor calculation of Lemma~\ref{jm:interpolate}
+therefore gives generation by at most $d-1$
+vertices before reducing to a finite list.
+
+For a fixed $k$ put the retained factors into
+$k$ fixed distinct nonroot vertices of $F(S)$.
+These encoded tuples lie in the product of the
+loop groups of a single finite tree, using all
+the tagged letters. Their images at depth $d$
+there generate a finitely generated group by
+nilpotence and finite generation of the bounded
+loop groups. Choose a finite set of the tuples
+generating this image. Every parameter assignment
+is induced by a homomorphism on these loop groups,
+by Proposition~\ref{ew:identity}. The final
+projection is also a homomorphism on loops.
+Thus the product expression from the fixed vertices
+works for every assignment simultaneously.
+\end{proof}
+
+For a finite list of these families take the
+free group $B$ on the names of their parameter
+values, and $\Phi$ the evaluation. In
+\S\ref{pg:weights} use $G_\tau=F(S)^k$ and the
+map to $F(pS)^k$ on these ordinary words. The
+same filtration $D_p(d)$ is defined, without the
+terminal parameters or the extra power letters.
+
+\begin{prop}\label{ew:depth}
+For any $p$ one has
+\[
+                    \Phi D_p(2d-1)\subseteq
+                              \prod_i\gamma_d K_{ip}.
+\]
+The corresponding parameter transformation of a
+fold over $p$ applies the pointed map described
+after Proposition~\ref{ew:identity} in every
+address separately.
+\end{prop}
+\begin{proof}
+For the depth, at each vertex the value of the
+family is a fixed product of occurrences of the
+$g_j$ or their inverses lifted by fixed tag tuples.
+Each lifting homomorphism carries the kernel ideal
+for $p$ into that of the actual reading $p q_i$.
+The linear extension of the product therefore
+carries the $a$th parameter ideal power into
+the $a$th ambient kernel ideal power. Indeed use
+the diagonal and inversion calculation of
+Lemma~\ref{pg:evaluation}. After intersecting
+with the group ring of the loop group, this
+gives degree at least $a$.
+
+Each substituted parameter generator minus one
+also has degree at least one. Thus a Magnus
+tensor term of length $j$ with total ideal degree
+$a$ goes into augmentation degree at least
+$\max(j,a)$. For $j+a\ge2d-1$ this suffices.
+The fold assertion was proved above.
+\end{proof}
+
+\subsection{Singleton supports without an ambient depth}\label{ew:one}
+
+\begin{cor}\label{ew:singleton}
+In Theorem~\ref{et:finite} the singleton supports
+too admit a finite list of generating families
+modulo $N$, using the families of
+\S\ref{ew:families} in this case.
+\end{cor}
+\begin{proof}
+Let $S=\{a\}$. First check that the mask on
+endpoint factors in the proof of
+Theorem~\ref{ew:finite} has degree at most $b$
+modulo $N$, now without assuming an ambient depth.
+In the free product each factor records even
+alternating syllables on the actual $a$-letters.
+At every occurrence within one factor let $D$
+be its odd list of letters up to and including
+the positive step of the current pair, tracking
+all previous letters at that factor. Use the same
+list before the negative step of the pair.
+For each occurrence with letter $x$ use the
+paired list $L(x,D)$ of \S\ref{cm:lists}. Projection
+to the first coordinate retains the letter,
+whereas projection to the second gives $D$.
+Use the inverse of this rule at a negative step.
+The second projection therefore cancels on each
+pair. The paired lists define a natural operation
+on the free product. An immediate inverse pair
+leaves the registers unchanged afterwards and
+the two outputs cancel, also for a negative step
+followed by a cancelling positive step. When two
+syllables in one factor merge after intermediate
+cancellations, the same register has been tracked
+throughout, so the rule respects the merge.
+
+Apply the vertex isomorphism to these paired
+lists, using a separate formal color at each
+position in the fixed word for a given vertex,
+with the same color on the matching inverse
+position. Equivalently substitute a fixed formal
+path with a pair of actual entries on every
+letter for each positive pair-letter of the
+syllable, and its inverse for a negative one.
+This is a loop on the formal colors, since the
+lists are even alternating in each factor.
+The construction is natural, first retaining
+only the $a$-letters of a general input. Hence
+it gives a presentation as in \S\ref{sm:degree}.
+All the choices for one factor use a single bit
+and their two entries have the same color.
+This proves the mask bound, giving generation
+by at most $b$ vertices as before.
+
+Put these vertices into $k$ fixed nonroot positions
+on the $a$-axis, for each $k\le b$. All pointed maps
+of this axis act naturally on the singleton loops.
+They extend to natural operations on the original
+loops by first deleting the other colors. They
+are homomorphisms on the singleton loops, and
+they preserve congruence modulo $N$ by hypothesis.
+Use \eqref{et:bounded} at the fixed positions
+and the same finite generation argument as in
+Theorem~\ref{ew:finite}.
+\end{proof}
+
+\begin{prop}\label{ew:marks}
+If $N'$ has degree at most $b'$ at $p$ and
+$V/N'$ is nilpotent of class at most $c$, the
+families of \S\ref{ew:families} satisfy
+$\Phi D_p(b'+c+1)\subseteq N'$.
+\end{prop}
+\begin{proof}
+Use the proof of Proposition~\ref{cm:weight}.
+Here every mark in an address chooses between
+two letters of $S$ with the same $p$-reading,
+with the required inversion for a negative slot.
+For a fixed occurrence of a vertex factor use
+the given address as a path of formal colors,
+one per position. Use the same path in the
+matching inverse. At each position keep all
+the coordinates of the tag tuple. This
+substitution is natural, is a homomorphism
+on the even words of each factor and produces
+a formal loop. Choosing a different coordinate
+in a marked position, at every occurrence of
+the path, realizes the desired letter switch.
+Thus the switches in the proof of
+Proposition~\ref{cm:weight} are again choices
+from a presentation. The degree argument and
+the bracket lifts there apply without the extra
+powers.
+\end{proof}

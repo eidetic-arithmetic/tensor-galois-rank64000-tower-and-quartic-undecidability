@@ -1,0 +1,5 @@
+partial quotients [2, 1, 1, 1, 1, 1] records 17 prefix cells 6762 sums 13001 max carry 1
+partial quotients [2, 3, 2, 3, 2, 3] records 8 prefix cells 1631 sums 13001 max carry 1
+partial quotients [3, 1, 1, 7, 1, 19] records 7 prefix cells 1320 sums 13001 max carry 1
+partial quotients [2, 53, 1, 5041, 2, 53] records 4 prefix cells 218 sums 13001 max carry 1
+partial quotients [111, 1, 23, 1, 8, 111] records 5 prefix cells 5709 sums 13001 max carry 1

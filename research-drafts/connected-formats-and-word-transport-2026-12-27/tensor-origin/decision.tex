@@ -1,0 +1,290 @@
+\section{The one-dimensional decision problem}\label{sec:decision}
+We give a criterion involving a single infinite word and ordinary
+finite automata. It keeps the angle and every endpoint fixed
+throughout the decision problem. Deciding which sentences hold
+over an entire class of angles has different quantifiers.
+For related uniform results on Sturmian words see \cite{Sturmian}.
+
+\subsection{Normalizing the observations}
+Use the descended regular open windows in dimension one and
+write the group as $\R/\Z$. Reflect if needed so the step is
+$\alpha\in(0,1/2)$, irrational. Let $\beta_1,\ldots,\beta_l$
+in $[0,1)$ be the endpoints of the windows. The order of
+$s(n)=\{n\alpha\}$ in $[0,1)$ and its cuts at the endpoints
+are interdefinable with the given predicates over addition.
+
+Here are details of the less immediate direction. The patches
+of \S\ref{sec:windows} include an open arc $I$ of length less
+than $1/4$. Indeed take a small patch about zero with closure in
+a neighborhood smaller than the lengths of the two sides at a
+fixed boundary point. Translate this boundary to either side of
+zero, as close as needed using samples, and require the side
+containing zero each time. This cuts out an interval inside the
+original patch. On each translate of $I$ the betweenness of
+three samples is definable. Require that every sample shift
+placing the two extremes in $I$ places the middle in $I$.
+Such a short arc contains their shorter joining segment, and
+a point outside that segment in the given translate can be
+excluded with all conditions open. Density supplies the shift.
+Orient the betweenness by two fixed samples on each required
+arc. Cover the circle by finitely many such translates and
+partition it, starting at zero, into successive segments with
+sample endpoints, each contained in one of the translates.
+This is possible by compactness and density. Using the local
+orders and treating zero separately at the last endpoint gives
+the global order. On a sufficiently small sample-bounded
+segment around each nonzero endpoint the corresponding window
+singles out one open side. Equality to the endpoint is empty or
+a singleton, dealt with by a finite correction. This gives the
+cuts. All auxiliary samples are fixed numerals.
+
+\subsection{Which word?}
+Write $\alpha=[0;a_1,a_2,\ldots]$ and use convergents
+$p_i/q_i$ with $(p_{-1},q_{-1})=(1,0)$ and
+$(p_0,q_0)=(0,1)$. Put
+\[
+ \delta_i=q_i\alpha-p_i=(-1)^i e_i,\qquad
+ q_{i+1}=a_{i+1}q_i+q_{i-1},\qquad
+ e_{i-1}=a_{i+1}e_i+e_{i+1}.
+\]
+Thus $e_{-1}=1,\ e_0=\alpha$. An admissible digit sequence
+$b_i$ indexed from zero has
+\[
+ 0\le b_i\le a_{i+1},\qquad b_0<a_1,\qquad
+       b_i=a_{i+1}\ \Longrightarrow\ b_{i-1}=0\quad(i>0).
+\]
+Finite support gives the unique Ostrowski representation
+$n=\sum b_i q_i$. Indeed strings in positions $0,\ldots,i-1$
+give exactly $[0,q_i)$ in ordinary lexicographic order from
+the high end. Induct on $i$, since the new top digit gives
+successive blocks of length $q_i$ and a last block of length
+$q_{i-1}$ at the maximum, starting from the $a_1$ choices
+at position zero.
+
+Take signed representatives $\tilde s(n)$ in
+$[-\alpha,1-\alpha)$. Each finite digit string satisfies
+\[
+     \tilde s(n)=\sum_i b_i\delta_i ,
+ \qquad -e_i<(-1)^i\sum_{j\ge i} b_j\delta_j<e_{i-1}.
+\]
+In the upper bound subtract $e_i$ if the previous digit is
+nonzero, or if $i=0$. These strict inequalities follow by
+telescoping the alternating maxima using the recurrence for
+$e_i$. More precisely the closed intervals given by these
+bounds, translated by the sum for a fixed lower prefix and
+oriented by $(-1)^i$, are the prefix intervals. Their children
+tile each parent with disjoint interiors. For next digit $b$,
+in that orientation the child endpoints relative to the prefix
+are
+\[
+       b e_i-e_i+\mathbf{1}_{b>0}e_{i+1},
+                      \qquad b e_i+e_{i+1}.
+\]
+
+Consequently comparison on the signed interval is alternating
+lexicographic from the low end, increasing at even places.
+The intervals shrink to points. For each endpoint take its
+representative $\tilde\beta_j$ in $[-\alpha,1-\alpha)$.
+Use the unique branch $d_i(j)$ obtained by always taking
+the interval containing points immediately to the right at
+a tie in the \emph{usual} real order. This convention includes
+the lower endpoint of the whole interval. Every sample lies
+strictly inside its own prefix intervals, so a sampled endpoint
+has exactly its finite digit sequence. Comparisons to arbitrary
+endpoints follow the same alternating lexicographic rule.
+Indeed at the first different digit the sample is in the
+interior of a child distinct from the endpoint's chosen child.
+
+Consider now the single word
+\begin{equation}\label{eq:word}
+             w_i=(a_{i+1},d_i(1),\ldots,d_i(l)),\qquad i\ge0 .
+\end{equation}
+A finite coloring of this word will mean one given by a finite
+list of Presburger formulas in the components of a letter,
+using their truth vector as the color.
+
+\begin{thm}[Exact decision criterion]\label{thm:word}
+The following problems for these fixed data are effectively
+interreducible by truth-table reductions.
+\begin{enumerate}
+\item The first-order theory with addition and the window traces.
+\item The weak monadic second-order theory of the ordered positions
+of \eqref{eq:word} with all the indicated letter tests. Set
+variables range over finite sets.
+\item Given a finite coloring and a deterministic finite automaton,
+does it accept arbitrarily long finite prefixes of the colored
+word?
+\end{enumerate}
+The translations may use finitely many constants for the fixed
+data. In particular the theory is decidable exactly when the
+last problem is decidable.
+\end{thm}
+
+\subsection{From arithmetic on the samples to finite sets of positions}
+\begin{proof}[Proof of Theorem~\ref{thm:word}, first reduction]
+Use a digit track of finite support for each natural variable.
+Allowed atomic letter tests are Presburger conditions on $w_i$
+and the digits at the same place. Admissibility is a weak monadic
+condition on such tests, using successor to inspect the preceding
+digit. Equality is digitwise. Alternating lexicographic order
+is first-order given parity of positions, which is weak monadic
+by alternating a finite set up to the position in question.
+The signed order gives the ordinary fractional order by placing
+negative representatives after nonnegative ones, and the same
+rule applies to endpoint cuts.
+
+For addition let $t_i=b_i(x)+b_i(y)-b_i(z)$. We claim
+\begin{equation}\label{eq:carry}
+ x+y=z\iff
+ t_i=c_{i-1}-a_{i+1}c_i-c_{i+1}\quad(i\ge0)
+\end{equation}
+for some finitely supported integers $c_i$ with $c_{-1}=0$
+and $|c_i|\le1$. Without the bound this is just elimination
+from the highest position down, using the relations
+$q_{i+1}-a_{i+1}q_i-q_{i-1}=0$ and $q_0=1$. Conversely any
+such relation telescopes. For the bound sum the recurrence
+against the denominators on the low side and the signed errors
+on the high side to get
+\begin{align*}
+  \sum_{j\le i}t_jq_j&=-c_i q_{i+1}-c_{i+1}q_i,\\
+  \sum_{j>i}t_j\delta_j&=c_i\delta_{i+1}+c_{i+1}\delta_i.
+\end{align*}
+By the prefix and tail bounds these identities give
+\begin{align*}
+ -q_{i+1}&<-c_i q_{i+1}-c_{i+1}q_i<2q_{i+1},\\
+ -2e_i-e_{i+1}&<-c_i e_{i+1}+c_{i+1}e_i<e_i+2e_{i+1}.
+\end{align*}
+If $c_i\ge2$, the first line forces $c_{i+1}\le-2$, contradicting
+the lower bound in the second. If $c_i\le-2$, the first forces
+$c_{i+1}\ge1$, contradicting the upper bound. Both signs occur.
+The sum $1+(a_1-1)=q_1$ gives $c_0=-1$ and
+$q_1+a_2 q_1=q_2+(a_1-1)$ gives $c_0=1$.
+Thus two disjoint finite sets suffice for the carries, and all
+the tests are local Presburger conditions.
+
+For clarity, the unbounded digits themselves require no
+unbounded alphabet of quantified sets. Inductively we have a
+weak monadic formula with finitely many local Presburger tests
+on the letter and the current digits of its free number variables.
+Boolean steps combine the test lists. To project a digit track
+existentially, include its admissibility condition, choose a
+finite support set and partition it by the finitely many possible
+truth vectors of the local tests. At each such position require
+local realizability by a digit via Presburger quantification.
+Outside the support use the truth vector for digit zero.
+Replace the old tests in the formula by these assignments.
+This is exact, since digit choices realizing the prescribed vectors
+are independent at distinct positions and consistency of adjacent
+digits is checked by the formula itself. This proves the reduction
+to problem 2.
+\end{proof}
+
+\subsection{Reading the word back}
+\begin{proof}[Reverse reduction]
+The order of the signed representatives is available on the
+samples. The cut at $1-\alpha$ is the wrap test under the
+shift by one. Circular negation of a positive sample is
+available as a cut as well, since for positive $m,n$
+\[
+               s(n)<1-s(m)\quad\Longleftrightarrow\quad
+                          s(n+m)>s(n).
+\]
+This lets us compare nearest-integer distances $\|n\alpha\|$
+by splitting at $1/2$, itself the doubling test.
+
+The positive strict records of these distances, taking smaller
+values as the index increases, are exactly $q_0,q_1,\ldots$.
+For a quick proof express any integer pair $(q,p)$ with
+$0<q<q_{i+1}$ in the unimodular basis
+$(q_i,p_i),(q_{i+1},p_{i+1})$. If the second coefficient is
+nonzero, the two coefficients have opposite signs and both are
+nonzero. Their errors then add in absolute value. If it is
+zero the absolute error is at least $e_i$, with equality only
+at $q=q_i$. Since $e_i$ decreases strictly the claim follows.
+This identifies positions as a definable ordered set. The
+sign of the signed error of a record gives its parity.
+
+For $i\ge1$ the first $i$ digits of $n$ vanish iff
+\begin{equation}\label{eq:taillows}
+                 -e_i<(-1)^i\tilde s(n)<e_{i-1}.
+\end{equation}
+This is the interior of the zero-prefix interval, since all
+samples avoid prefix endpoints. Both comparisons are available
+using $q_i,q_{i-1}$ and negation cuts. For $i=0$ use all
+numbers. Hence the value $\ell_i(n)$ of the first $i$ digits,
+weighted by $q_j$, is definable. It is $n$ minus the largest
+$m\le n$ having these digits zero. Indeed all strings with
+a given upper part form one consecutive block, starting with
+the zero lower part, by the high-end ordering. In particular
+\[
+        b_i(n)q_i=\ell_{i+1}(n)-\ell_i(n)
+\]
+is definable. For $i\ge1$ the possible values of this difference
+are exactly $0,q_i,\ldots,a_{i+1}q_i$. At $i=0$ the maximum
+is one less than $a_1$.
+
+The endpoint branch is also accessible. Its first $i$ digits
+have weighted value the unique $r<q_i$ for which samples with
+$\ell_i(n)=r$ approach $\tilde\beta_j$ arbitrarily closely
+from above in the signed order. Say that below \emph{each}
+sample strictly above the cut there is another such sample
+with this value $r$. This is exact by the tiling of prefix
+intervals, density, and the convention at the cut. Subtract
+successive prefix values to obtain $d_i(j)q_i$.
+
+Every Presburger letter test can now be evaluated on weights.
+Eliminate Presburger quantifiers first. For linear inequalities
+and equalities multiply all terms, including constants, by $q_i$.
+For congruences split the individual variables into residue
+classes. If $0\le u\le a_{i+1}$, the test $u\equiv h\bmod m$
+for $0\le h<m$ says $uq_i=mv+hq_i$ for some allowed digit
+weight $v$, using the fixed first-position exception separately.
+No division by a variable occurs.
+
+Finally any finite set of positions is the union of the supports
+of two admissible strings. Put digit one on its even places
+in one string and on its odd places in the other, with zeros
+elsewhere. This works even for partial quotients one, since
+no chosen positions in a string are consecutive and $a_1\ge2$.
+Thus two number variables suffice for a finite-set variable.
+This proves the reverse reduction.
+\end{proof}
+
+\begin{proof}[Equivalence with problem 3]
+A finite accepting run up to a given position is coded by finite
+sets, one for each state. Unboundedly many accepting positions
+therefore give a sentence in problem 2. Conversely any sentence
+uses finitely many letter tests. Translate it to monadic
+second-order logic on the colored infinite word, imposing
+boundedness on its finite-set variables. By the automata theorem
+for infinite words and determinization \cite{Buchi,McNaughton}
+there is a deterministic Muller automaton recognizing it.
+For each state ask whether arbitrarily long prefixes end in
+that state. These answers determine the Muller condition.
+This proves the decision criterion.
+\end{proof}
+
+\begin{ex}[A genuine intermediate case]\label{ex:intermediate}
+An ultimately periodic word \eqref{eq:word} gives a decidable
+theory, by following each automaton through its eventual cycle.
+This includes quadratic irrational steps with endpoints on the
+orbit. At the other extreme, there is a \emph{computable}
+irrational step and a recursive single arc predicate for which
+the theory with addition is undecidable but cannot interpret
+arithmetic. Take $a_1=3$ and then concatenate the blocks
+$2^{n+1}3$ in a computable enumeration of an infinite undecidable
+computably enumerable set of natural numbers, where the exponent
+denotes repetition. Use the arc $0<s(k)<\alpha$.
+The partial quotients are computable, so is $\alpha$, and the
+only equality cases at the endpoints are $k=0,1$. The regular
+pattern $3\,2^{n+1}3$ occurs exactly for members of the set.
+An automaton can remember forever that it has seen the pattern.
+Theorems~\ref{thm:word} and \ref{thm:rectangle} prove the claims.
+\end{ex}
+
+The last example uses real data. For a prescribed rational
+rotation the criterion involves the actual partial quotients
+of its angle in turns. Being able to compute each partial
+quotient does not by itself decide the prefix problem.
+The no-interpretation theorem for that rotation needs no such
+decision assumption.

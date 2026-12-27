@@ -1,0 +1,5 @@
+Trilinear signs on 24389 triples. Positive 16478. Tangent sums 435.
+GL2 over F_3. All 48 normalized pairs checked. Swaps 36.
+GL2 over F_5. All 480 normalized pairs checked. Swaps 150.
+GL2 over F_7. All 2016 normalized pairs checked. Swaps 392.
+Tangent and equal-form alternatives checked on 2197 coefficient triples.

@@ -1,0 +1,7 @@
+First arrow dimension for n=3 and p=5: 540
+Second arrow dimension: 21257275501
+Dual Pieri character checks: 72 dimension checks: 36
+Multiplication endomorphisms: 1 dimension. Cokernel dimension: 10.
+Verified 18 basis intertwinings and six individual Hom dimensions.
+Common Hom dimensions for equal and unequal scalar ratios: 2 and 1.
+The unequal-ratio solution space is spanned by a singular pair.

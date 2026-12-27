@@ -1,0 +1,3 @@
+Diagonal quotient: 3456 maps on generators, moduli 2 through 7
+Quadratic differences: 1008 vanishing moments, 84 nonzero tensors, 84 with mixed terms
+Central assembly: 7260 prescribed entries with five readings

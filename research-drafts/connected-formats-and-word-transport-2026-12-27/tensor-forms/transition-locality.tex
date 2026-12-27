@@ -1,0 +1,450 @@
+\section{Finite certificates and the choice of a matching}\label{lc:chapter}
+
+For the identities in \S\ref{ta:chapter}, a prescribed
+list of ordinary words can be checked at all levels by
+a finite test. We give the bound and explain why success
+in Theorem~\ref{ta:main} need not supply such ordinary
+words. A version allowing a finite list of partial maps
+with rational weights avoids this particular obstacle.
+
+\subsection{A ball of a finite transition graph}
+
+\begin{lem}\label{lc:finite}
+Given ordinary words in the generators of
+\S\ref{ta:words}, all the equations of
+Theorem~\ref{ta:main} on these readings can be checked
+by finite computations. More generally this holds for
+identities in their matrix entries, using ring operations,
+adjoints and tensors between distinct indices.
+\end{lem}
+\begin{proof}
+Use the matrix formulas, expanding inverses of the
+generators by their explicit inverses. The swaps and
+permutation matrices with slots are full bisections,
+and the inverse of $1+x E_{ij}$, $i\ne j$, is
+$1-x E_{ij}$. Thus each entry in a difference to be
+tested is a finite linear combination of paths in the
+marked partial maps, or pairs of such paths. Here a
+path may use individual domain restrictions, by writing
+object sets as partial identities. Expand complements
+by subtraction from one. Take $d$ at least the maximum
+number of occurrences of the $t_{ab}$ and their inverses
+in any one resulting path at an index. Applications of
+elements of $H$ and fixed-set tests do not count towards
+this number.
+
+A failure occurs on some regular action by the proof
+of Theorem~\ref{ta:main}, or directly by faithfulness
+of the regular module of each finite groupoid algebra.
+It is detected by applying the difference to one basis
+state or to a pair of basis states. At any one index
+keep all states at graph distance at most $d$ from
+the chosen state in the undirected graph of transitions,
+and their $H$-translates. This gives on the two sides
+$S^-,S^+$ with total size at most
+\[
+                     |H|\sum_{j=0}^{d}|Y_i|^j .
+\]
+Indeed each state has $|Y_i|$ incident transitions and
+the group acts by graph automorphisms. Retain the
+transitions between the kept states. They give an
+equivariant partial matching from $Y_i\times S^-$
+to $Y_i\times S^+$. Complete it by using
+$S^-\sqcup S^+$ on the left and $S^+\sqcup S^-$
+on the right, with separate copies of the added states.
+The remaining two sets of unmatched pairs are isomorphic
+as $H$-sets, by cancellation of the matched subsets in
+the isomorphic total sets. Match them equivariantly.
+
+Every path used in the evaluation from the chosen state
+has precisely the same defined steps and the same endpoint
+when defined. Indeed before a transition is attempted the
+current state is at distance at most $d-1$ from the orbit
+of the chosen state. Every actual incident transition
+there was retained, so the completion cannot change that
+step. The actions, side tests and fixed-set tests on
+retained states are unchanged. In particular endpoint
+coincidences in the linear combination are unchanged.
+Thus the difference is still nonzero. The new action
+at each index is a representation of some finite chart
+by Lemma~\ref{ta:regular}, so a nonzero value in this
+action certifies a failed identity. Enumerate these
+bounded actions for the test.
+\end{proof}
+
+\subsection{An obstruction on cycles}\label{lc:cycle}
+
+\begin{prop}\label{lc:oddjump}
+Already for $H=1$ and $|Y_i|=2$, no ordinary word
+in the five-slot generators has $(2,1)$ entry satisfying
+the bijection requirement of \eqref{ta:bij} on every
+chart.
+\end{prop}
+\begin{proof}
+Use a long even cycle with vertices numbered modulo
+$4n$. Even vertices are on the negative side and odd
+vertices on the positive side. At each vertex give
+its two incident edges the two different letters.
+These are the input labels at the negative vertices
+and the output labels at the positive ones, so any
+such choices give a transition bijection.
+
+A given finite word acts by a permutation with five
+slots and has bounded travel distance $d$. The image
+of a state with a given slot depends only on the
+labeled neighborhood of that radius, increasing $d$
+by one for incidence tests if needed. Suppose its
+indicated entry always gives a bijection from negative
+to positive states. Use a cycle with $n>4d+4$ in
+which the first $2n$ vertices have the first letter
+towards the right and the remaining $2n$ vertices have
+it towards the left. In the interior of the first
+interval, all even vertices must be sent by the same
+odd jump $r$, $|r|\le d$, by translation of neighborhoods.
+In the interior of the second interval they must be
+sent by $-r$, by reflection preserving parity. We use
+interiors at distance greater than $d$ from either end.
+
+Draw each matched pair by its short directed arc from
+the even to the odd vertex. Across any cut just before
+an even vertex count crossings to the right minus
+crossings to the left. This number is independent of
+the cut, since passing one even and one odd vertex
+adds one source and one target. At a cut deep inside
+an interval with jump $r$ the number is $(r-1)/2$,
+by counting even starting points within the jump
+distance on the appropriate side. This formula also
+holds for negative odd jumps. The two interiors give
+different values, a contradiction.
+\end{proof}
+
+For example all multiplier entries can be one, so the
+universal equations on state matrices need only preserve
+constant values along transitions. Such a multiplier
+cancels by Theorem~\ref{sw:main}, using any compatible
+letters in the full supports. The obstruction above
+concerns even this case. It comes from asking for a
+bijection simultaneously in all finite actions by a
+bounded number of local steps.
+
+\subsection{Partial maps with prescribed margins}\label{lc:weighted}
+
+Here is an alternative form of Theorem~\ref{ta:main}.
+At each index use a finite list of bisections $b_l$
+from subsets of $e^- f_H$ to subsets of $e^+ f_H$.
+Attach to each a constant shift $\beta_l\in B_H$ and
+a rational coefficient $q_l$. Require
+\begin{equation}\label{lc:margins}
+      \sum_l q_l\mathbf 1_{\operatorname{dom} b_l}=1
+                     \quad\text{on } e^- f_H,\qquad
+      \sum_l q_l\mathbf 1_{\operatorname{ran} b_l}=1
+                     \quad\text{on } e^+ f_H .
+\end{equation}
+The equalities are over $\Q$ on objects at every
+finite level. They are finite Boolean tests on these
+idempotents. For example an exact membership pattern
+whose total coefficient is different from one must
+have empty intersection with $e^- f_H$ on the domain
+side. Use the product of the indicated masks and
+complements for each such prohibition. No denominators
+are read in the finite field.
+
+Retain \eqref{ta:cert}. For each primary test use
+the same column $T$ as in \S\ref{ta:equations}. In
+place of \eqref{ta:primary} require for every pair
+of listed partial maps at the two indices
+\begin{equation}\label{lc:test}
+ (b_l^*b_l)\otimes((b'_{l'})^*b'_{l'})
+     -\omega_{\beta_l,\beta'_{l'}}\, b_l^*\otimes(b'_{l'})^*
+                                    = z_{l,l'} T
+\end{equation}
+for some row over the same completed algebra.
+
+\begin{prop}\label{lc:main}
+Cancellation is equivalent to existence of such lists,
+with the stated tests, using profinite words. Ordinary
+words satisfying the tests give finitely checkable
+certificates for cancellation.
+\end{prop}
+\begin{proof}
+For necessity split the bisection of \eqref{ta:bij}
+by its shift sets and use coefficient one on each piece.
+The equations \eqref{lc:test} follow by restricting
+\eqref{ta:primary} on the left to the indicated pair
+of domains.
+
+For sufficiency, on an actual split comparison read the
+partial maps as in the proof of Theorem~\ref{ta:main}.
+On every pair of states in the two domains the equation
+\eqref{lc:test} gives \eqref{cp:universal-shift} with
+the indicated shifts. In the sum on the negative side
+insert the first identity in \eqref{lc:margins} at each
+chosen state and expand. For each choice of one partial
+map per vertex use it on its own domain. The phase
+factors cancel by \eqref{cp:flow}. The partial maps
+are bijective onto their ranges, so on summing over
+the choices the second identity in \eqref{lc:margins}
+gives exactly the sum on the positive side. This proves
+equality over $F$, also with signed rational coefficients.
+Ordinary words can be verified by Lemma~\ref{lc:finite},
+including all the Boolean tests.
+\end{proof}
+
+For the example with all entries one and $G=1$,
+use the partial maps $t_{ab}$, all with shift zero
+and coefficient $1/|Y_i|$. The margins hold by the
+two partitions in the chart. For each pair the left
+side of \eqref{lc:test} is the negative of the
+corresponding propagation row. Thus constant coefficient
+rows suffice. This gives ordinary certificates even
+in the case of Proposition~\ref{lc:oddjump}.
+
+\subsection{Dropping unused states}\label{lc:unused}
+
+The margins can be relaxed. This gives a strict improvement
+for ordinary words. Call a \emph{specification} the finite
+data of a primary test, including both indices, both cosets,
+the edge subgroup and the character. At an index use one
+list of partial maps and weights for each subset $D$ of
+its incident specifications, including the empty subset.
+Use the same masks and certificates \eqref{ta:cert} as
+before. Require \eqref{lc:test} across every two lists
+at the ends of a specification $e$ for which both subsets
+contain $e$.
+
+On each side at an index the set of objects in $e^\pm f_H$
+where the corresponding margin of the list for $D$ differs
+from one is an idempotent bisection, computed by the
+Boolean tests of \S\ref{lc:weighted}. Allow it to be
+covered by object sets $d_{D,e}^\pm\subseteq e^\pm f_H$,
+one for each $e\in D$, subject to
+\begin{equation}\label{lc:omit}
+         d_{D,e}^\pm\otimes(e'^\pm f'_{H'})=z T_e .
+\end{equation}
+Here $T_e$ is the primary column of \eqref{ta:primary}
+and the order of the factors is exchanged if the index
+in question is the second endpoint. The covering condition
+is the Boolean test that the intersection of the margin
+exception with the complements of all the given sets is
+empty. For $D$ empty the margins must be one throughout.
+
+\begin{prop}\label{lc:omitprop}
+With these replacements the equivalence and finite
+verification assertion of Proposition~\ref{lc:main}
+still hold.
+\end{prop}
+\begin{proof}
+The old lists work unchanged, with empty covering sets.
+Conversely at each vertex of a comparison use the list
+for exactly the specifications present at that vertex.
+On either side any assignment giving a nonzero product
+uses only states of margin one. Indeed membership in a
+covering set forces zero against every fixed state at the
+other end of an incident edge, by \eqref{lc:omit} and
+the proof of Theorem~\ref{ta:main}. Thus both insertions
+of margins in the proof of Proposition~\ref{lc:main}
+are valid. Lemma~\ref{lc:finite} again applies.
+\end{proof}
+
+Here is one way to produce these certificates. Suppose
+the tables have nonempty rectangular supports. For each
+$D$ at $i,H$ intersect $Y_i^H$ with the corresponding
+projections of the supports, transported back to the
+vertex representative. Denote the result by $A_D$ and
+suppose it is always nonempty. Use
+\[
+           b_{D,a,b}=t_{ab}e^- f_H,\qquad
+                  q_{D,a,b}=1/|A_D|\qquad(a,b\in A_D).
+\]
+These end in $e^+ f_H$ by equivariance. Suppose shifts
+$\beta_{D,a,b}\in B_H$ can be chosen so that for each
+specification $e$ in both endpoint subsets $D,D'$ and
+all pairs of their listed maps, writing
+$x=M(ra,sc)$ and $y=M(rb,sd)$, one has
+\[
+          x/y\in\mu_m\quad\Longrightarrow\quad
+            \omega_{\beta_{D,a,b},\beta_{D',c,d} }= y/x .
+\]
+Both entries are nonzero by the rectangle hypothesis.
+Then cancellation follows from ordinary words. Indeed
+\eqref{lc:test} uses just the corresponding propagation
+row restricted to the two fixed sets and scaled by
+$-y/x$ when $x/y\in\mu_m$. Otherwise the domain and
+range rows separately force both terms to vanish, by
+left multiplication for the second term. Here and
+below all the auxiliary masks may be taken empty.
+
+For the negative margin, every exception has some
+$a\in A_D$ with output $b\notin A_D$. The output is
+$H$-fixed so some incident specification in $D$ excludes
+$b$ from its support projection. Use the union of these
+transition domains for its covering set. To obtain
+\eqref{lc:omit} for one such domain choose any supported
+partner of $ra$ at this specification, taking the index
+first for definiteness. Over every fixed state at the
+other endpoint all transitions with this input partner
+give unmatched nonzero source coefficients, since $rb$
+is excluded. Sum their domain rows after restricting to
+the fixed states. This gives \eqref{lc:omit} for that
+domain. Unions are allowed by restricting to disjoint
+pieces. In reverse, use the same argument with ranges
+for the positive margin. The analogous argument at a
+second endpoint exchanges the two factors. These are
+finite expressions in the marked bisections and algebra
+generators. The constructions of \S\ref{ta:words} work
+with ordinary words for such expressions. In particular
+the argument there for the five slots uses a finite
+partition into restrictions of full words to masks, which
+is already given by the expressions.
+
+\begin{prop}\label{lc:strict}
+There is a cancelling multiplier with $G=1$ for which
+Proposition~\ref{lc:omitprop} admits ordinary words but
+Proposition~\ref{lc:main} does not, even with arbitrarily
+many signed rational weights.
+\end{prop}
+\begin{proof}
+Take one binary facet with letters $0,1$, the others
+singletons. Use one nontrivial Fourier support consisting
+of the pair $(0,*)$ between the binary facet and a
+singleton, with all other tables constant and nonzero.
+Take constant nonzero values on the prescribed support
+as well. This is realized by the multiplicity construction
+of Theorem~\ref{sw:encode}, using a group of order two.
+The preceding certificates work with shifts zero.
+
+Suppose there were ordinary words with the full margins.
+At the singleton index use the action with one state on
+each side. At the binary index use a long even cycle as
+in Proposition~\ref{lc:oddjump}. Pair all its vertices
+other than one even and one odd vertex by disjoint
+adjacent pairs. The two unpaired vertices may be taken
+arbitrarily far apart, since both intervening open
+intervals have even length. Give each paired vertex
+the letter zero towards its partner. Assign the other
+labels to give the two different letters at each vertex,
+arbitrarily at the unpaired vertices. Then $t_{00}$ is
+precisely this partial matching.
+
+For the specified table take as the state entries
+the indicators of the paired vertices, on each side.
+They solve the split comparisons, since only input and
+output letter zero have nonzero coefficients, and
+a vertex with its zero edge going to a nonreciprocating
+neighbor is unpaired. At the unpaired negative vertex
+some listed map must be defined by the full margin, and
+at the other index some map is defined on its sole
+negative state. By \eqref{lc:test} the first map must
+send the unpaired vertex to the unpaired positive vertex.
+But the travel distances of the finite list of ordinary
+words are bounded independently of the cycle. This is
+impossible.
+\end{proof}
+
+\subsection{A finite search at bounded degree}\label{lc:degree}
+
+The search can use a bound on path lengths alone, allowing
+arbitrary list sizes, rational coefficients and numbers
+of terms in the algebra expressions. Work directly in
+the algebras. Let $V_d$ be the $k_0$-span of all products
+of marked bisections and their adjoints with at most $d$
+occurrences of the $t_{ab}$ or their adjoints, also
+allowing the empty product. On a pair take the span of
+tensors of two such products. At an index the marks
+that cost nothing generate a finite monoid, since each
+product is a group element restricted by an intersection
+of transported side and fixed-set masks. Consequently
+$V_d$ is an effectively enumerable finite set, even
+by an enumeration with repetitions.
+
+\begin{prop}\label{lc:bounded}
+For given $d$ it is decidable whether the certificates
+of Proposition~\ref{lc:omitprop} exist with every unknown
+bisection and every unknown row entry in $V_d$. The
+same holds for Proposition~\ref{lc:main} and
+Theorem~\ref{ta:main}. No bound on the number of weighted
+maps or on their rational coefficients is needed. Every
+certificate by ordinary words occurs at some finite $d$.
+\end{prop}
+\begin{proof}
+First test if a candidate in $V_d$ is a bisection at
+every level. In the regular action this says that each
+basis vector is sent to zero or to one basis vector
+with coefficient one, and the same holds for the
+adjoint. Indeed by applying this to the identity arrows
+we obtain at most one arrow of coefficient one at each
+source and target, and no other nonzero coefficients.
+Conversely every bisection acts in this manner in all
+chart actions. A failure on a basis vector persists on
+the bounded action of Lemma~\ref{lc:finite}, since that
+argument preserves the full image of the chosen vector
+including endpoint coincidences. Thus these tests are
+finite. Idempotence and all algebra equations can also
+be checked by that lemma with the degree of the expanded
+expression, which may exceed $d$.
+
+Enumerate the choices of all masks, the auxiliary row
+entries and the subsets of possible pairs of a listed
+bisection and shift at each index and incidence subset.
+Duplicate pairs in a single list may be merged by adding
+their rational coefficients. This does not change the
+margins or require new pair tests. Check existence of
+the primary row certificates by finite enumeration as
+well. For each list determine exactly which domain
+membership patterns occur off the union of the negative
+covering sets, by the Boolean tests. Do the same for
+ranges and positive covering sets. The remaining tests
+are that the rational coefficients in each occurring
+pattern sum to one, a finite rational linear system.
+For full margins take the covering sets empty. This
+proves decidability. Finally each ordinary word expands
+into a finite expression of the stated kind, as in
+Lemma~\ref{lc:finite}.
+\end{proof}
+
+This yields finite success tests together with the
+finite failure tests at chart levels. It does not assert
+that some finite degree must suffice whenever the
+profinite equations are solvable.
+
+\begin{prop}\label{lc:diagonal}
+Even with the covering sets of Proposition~\ref{lc:omitprop}
+there are cancelling multipliers with no certificate at
+any finite degree.
+\end{prop}
+\begin{proof}
+With $G=1$ take two binary facets. Use the diagonal
+relation on them for one nontrivial Fourier support,
+with a nonzero constant on that relation, and take
+all other tables nonzero constants. Use singletons
+elsewhere and the same multiplicity construction as in
+Proposition~\ref{lc:strict}. Cancellation follows by
+Theorem~\ref{sw:main}, using the same single letter on
+both binary facets.
+
+Fix a primary specification $e$ giving the diagonal
+and at both ends take $D=\{e\}$. Use at both indices
+the very same arbitrary binary transition bijection.
+On both sides take the identity matrix on the states.
+These are feasible entries since equality of the input
+pairs of a letter and state is equivalent to equality
+of their outputs. In particular each state has a nonzero
+entry against the other index, so every margin must
+be one by \eqref{lc:omit}.
+
+Apply \eqref{lc:test} to the same negative state at
+both indices. All maps defined at that state at either
+index must give one and the same positive state, since
+there is a defined map at each index and the phase
+factor is nonzero. Distinct states must have distinct
+images by the same argument using a zero off-diagonal
+entry. We have obtained a perfect matching. At finite
+degree $d$ this matching is determined locally, by
+reading the images under the listed expressions in
+$V_d$ on a single basis vector. Each is zero or one
+basis vector and at least one is nonzero. The rule has
+bounded travel distance and is invariant under labeled
+isomorphisms of the corresponding neighborhoods. The
+cycle proof of Proposition~\ref{lc:oddjump} gives a
+contradiction.
+\end{proof}

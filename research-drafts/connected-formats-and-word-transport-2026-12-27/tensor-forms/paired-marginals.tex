@@ -1,0 +1,119 @@
+\section{Moving incomparable edges with all their colors}\label{pm:section}
+
+Use the notation of \S\ref{am:section}.  For an edge
+$b$ put $B_b=\supp(v_b)\cup\{y_b\}$.  The independent
+substitution of \eqref{am:independent} can be strengthened.
+Each of the two new addresses can use all of $B_b\cup B_e$.
+One may also isolate a transport orbit of ordered pairs,
+including pairs of distinct lifts of the same edge orbit.
+
+\begin{thm}\label{pm:main}
+Let $\mathcal P$ be a transport orbit of ordered pairs
+$(b,e)$ of incomparable edges.  Choose words $g_{b,e}$
+and $h_{b,e}$ on $B_b\cup B_e$, by transport from one
+pair.  Put
+\[
+               b'=(g_{b,e},y_b),\qquad
+               e'=(h_{b,e},y_e).
+\]
+For every $\xi\in\mathcal H_2$ the tuple with components
+\begin{equation}\label{pm:sum}
+                 \sum_{(b,e)\in\mathcal P_i}
+                      (\iota_{b'}\wedge\iota_{e'})\xi_{b,e}
+\end{equation}
+belongs to $\mathcal H_2$.  There is no restriction on the
+relative positions of $b',e'$.
+\end{thm}
+
+\begin{proof}
+Use a tuple in $H\cap\prod_i\gamma_2 L_i$ giving $\xi$.
+At each excursion across $e$ consider the list of
+earlier excursions across all $b$ with
+$(b,e)\in\mathcal P_i$, in their actual chronological
+order.  Each of these excursions is complete, since its
+edge is incomparable with $e$.  The list is unchanged
+during the excursion at $e$.  The $b$ edges in the list
+have the same depth, so the pairs of their outward and
+return crossings do not interlace or nest.  Likewise
+all the possible second edges $e$ have the same depth.
+
+For each earlier excursion at $b$ and current excursion
+at $e$, we have odd lists on all colors of $B_b\cup B_e$.
+Use the odd lists of strict ancestors at the respective
+excursions and the list $D$ of \S\ref{am:operation} at
+each of the two edges themselves.  These lists are
+constant across the two steps of their respective pair.
+Choose one list for each color, by transport.  This
+is possible because the stabilizer of the ordered
+pair fixes both paths pointwise.
+
+For a crossing of $e$ with actual letter $y$ and an
+earlier pair at $b$ with actual letters $x,x'$, take
+the path on the colors
+\[
+          h_{b,e}\ \cdot\ y_e\ \cdot\
+                       (y_e^{-1} h_{b,e}^{-1} g_{b,e}).
+\]
+Use $y$ for the distinguished middle step and lift
+all other slots, including the next inverse step,
+by the chosen odd lists.  Let $P(y)$ denote the
+resulting word.  It ends over $g_{b,e}$.  Form
+\[
+                  C(y)=P(y)x(x')^{-1}P(y)^{-1}.
+\]
+On the outward crossing of $e$ use the product of
+these loops over the chronological list.  On the
+return crossing use the inverse of the corresponding
+product with its own actual letter.
+
+These rules commute with the arrows.  Indeed at each
+fixed $e$ the earlier list is equivalently read as
+successive signed crossings at the possible $b$ edges,
+with a crossing of $x$ giving $P(y)xP(y)^{-1}$ and
+a return giving its inverse with its own letter.
+The two lifts in each pair are the same.  An immediate
+reversal with equal actual letters therefore cancels
+in the list, also when it is a return followed by
+an outward step.  The two occurrences use the same
+odd lists in that case, since the extra two terms
+cancel in the list $D$.  At an output edge $e$ a
+cancelling pair similarly gives two inverse products
+with the same earlier list.  Changes in other registers
+cancel before further use.  This reasoning also applies
+when an edge can occur in both roles, since for each
+individual ordered pair the edges are incomparable.
+
+If the outward and return letters of $e$ are $y,z$,
+the product for the entire excursion has first degree
+zero.  Each factor $C(y)$ has first degree
+$\iota_{b'}(x-x')$, independent of $y$.  The loop
+$P(y)P(z)^{-1}$ has first degree $\iota_{e'}(y-z)$.
+Thus $C(y) C(z)^{-1}$ contributes
+\[
+                      \iota_{e'}(y-z)\wedge\iota_{b'}(x-x')
+\]
+in degree two, by conjugation.  These terms are central
+modulo degree three, so the calculation adds over the
+whole earlier list.  By \eqref{am:prefix} the final
+answer is \eqref{pm:sum} times $-\epsilon_b\epsilon_e$,
+a sign constant on $\mathcal P$.  Invert the whole
+output if necessary.  This gives the assertion.
+\end{proof}
+
+In particular, for distinct edge orbits one may use
+separate models for each transport orbit of ordered
+incomparable pairs in the chosen order.  In the
+finiteness statement of Theorem~\ref{am:models} the
+pair data then reduce to the two distinguished colors
+and their union of available colors.  Indeed the
+stabilizer of an ordered pair fixes exactly the
+required colors pointwise in the sense that it is
+the pointwise stabilizer of that union.  Formula
+\eqref{pm:sum} transfers the coefficient array to
+any other representative with the same data and back.
+Realizability and a choice of representatives are
+effective by the path test in that theorem.  On one
+edge orbit, if the ordered pair orbit contains both
+orders, \eqref{pm:sum} includes both.  Taking the old
+positions in that situation counts the corresponding
+exterior coordinate twice.

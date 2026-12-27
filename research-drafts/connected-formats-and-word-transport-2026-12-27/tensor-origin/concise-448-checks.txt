@@ -1,0 +1,3 @@
+Ranks 4,4,8. Pure V slices have rank 3 on both sides. Lie dimension 6.
+2-adic square class and 257-adic trace valuation checked for 72 positive gaps. Counts [failure, success] [38, 34]
+10 rational reversals in both directions, 320 basis equations.

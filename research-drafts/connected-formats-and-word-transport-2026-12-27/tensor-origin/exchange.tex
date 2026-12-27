@@ -1,0 +1,263 @@
+\subsection{Both minima at once in format (4,4,5)}
+\label{sec:exchange-445}
+The preceding graph can be realized in the smallest possible
+sorted format, with four registers. The construction uses a
+reflection in a plane, so we first allow a disconnected stabilizer.
+
+Take planes $U,V$ with determinant form $\omega$ on $U$ and
+dot product on $V$. Write $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+For $e=0,1$ put
+\[
+ Z_e((x,y),(x',y'))=
+    \big(\omega(x,x')+y^t(I+eJ)y',\ x\otimes y'+x'\otimes y\big)
+                           \in\Q\oplus(U\otimes V).
+\]
+Both tensors are concise. For $Z_0$ the entire stabilizer
+consists of triples
+\begin{equation}\label{eq:exchange-stab}
+        D=g\oplus k,\qquad cD,\qquad
+        c\big(\det g\oplus (g\otimes k)\big),\qquad
+                         k^t k=(\det g)I .
+\end{equation}
+Here $c\ne0$ and all maps are invertible. For $Z_1$ impose in
+addition $\det k=\det g$.
+
+Indeed, as in Proposition~\ref{prop:445}, the low slices of
+rank at most two are the cross matrices with blocks $W,W^t$,
+$\operatorname{rank} W\le1$. Adding the scalar slice with
+coefficient one would require $I+eJ=W^t J^{-1}W$, impossible
+by the symmetric part. Evaluation of the span of the low slices
+has dimension two exactly on the nonzero pure blocks and three
+on mixed vectors. Thus the inputs preserve or exchange the
+summands with a common permutation.
+
+Factoring out a possible exchange gives $g^t W k'=g'^t W k$
+for every $W$, so the second input blocks are the first times
+a common scalar $c$. The scalar slice has no cross terms.
+Its two diagonal blocks exclude exchange by the nonzero
+symmetric part on just one of them. Comparing first the
+symmetric and then the alternating parts gives exactly
+\eqref{eq:exchange-stab} with the indicated extra restriction
+for $e=1$. These statements hold over every extension. The sign
+of $\det k/\det g$ gives two geometric components for $Z_0$,
+and $Z_1$ has connected stabilizer. Indeed a proper $k$ is
+multiplication by an invertible element of $\Q(\mathrm i)$
+after the appropriate scalar extension. The other coset
+composes this with conjugation, and the choice of $g$ at its
+prescribed determinant is a translate of $\mathrm{SL}_2$,
+with a diagonal section.
+
+\paragraph{The four-register reading.}
+Keep $a,b$ and the formula for $A_n$ from
+\S\ref{sec:compact-swap}, but use the phases
+\[
+ \xi=\frac{1+64\mathrm i}{1-64\mathrm i}
+       =\frac{-4095+128\mathrm i}{4097},\qquad
+ \eta=\frac{1+16\mathrm i}{1-16\mathrm i}
+       =\frac{-255+32\mathrm i}{257}.
+\]
+The odd Gaussian prime supports are disjoint and nonempty,
+giving independence modulo torsion. Let $K_n$ be the rotation
+by $\xi^n$ and $L_n=A_n\oplus K_n$. Take
+\[
+                       T_n(v,w)=Z_0(L_n v,w).
+\]
+These are homogeneous linear readings of the four registers
+in one rational orbit. For $i\ne j$ a swap must use the same
+stabilizer element of $Z_0$ for both directions, since the
+second input and output determine the first by conciseness.
+
+The two required first inputs agree just when
+\[
+        L_j^{-1}D L_i=L_i^{-1}D L_j
+          \iff D(L_i L_j^{-1})D^{-1}=L_j L_i^{-1}.
+\]
+In the $V$ block $k$ must reverse a nonscalar rotation,
+so is complex conjugation followed by multiplication by
+$p+q\mathrm i$, of multiplier $p^2+q^2$. In the $U$ block put
+\[
+      M=A_i A_j^{-1},\qquad
+      t=\tfrac12\Tr M=a^2\cos X_n-b^2\cos Y_n,\qquad
+      \Delta=t^2-1,\qquad n=|i-j|.
+\]
+At a Gaussian prime above $257$ the half trace has valuation
+$-n$, so $\Delta\ne0$. In a cyclic basis of $M-tI$ all reversing
+maps are the invertible matrices
+$\left(\begin{smallmatrix}u&-\Delta v\\v&-u\end{smallmatrix}\right)$,
+by anticommutation. Their determinants give the sole condition
+\begin{equation}\label{eq:exchange-3squares}
+          \Delta v^2=u^2+p^2+q^2,\qquad p^2+q^2\ne0.
+\end{equation}
+In particular $\Delta<0$ is impossible over the reals.
+
+\paragraph{Removing the finite obstruction.}
+We chose the phases to give, for every $n\ge1$,
+\[
+ \begin{split}
+ v_2(\sin X_n)&=7+v_2(n),\qquad v_2(\sin Y_n)=5+v_2(n),\\
+ \cos X_n&\equiv\cos Y_n\equiv1\pmod{32}.
+ \end{split}
+\]
+The real parts stay one modulo $32$ by powering. Odd powers
+retain the valuation of the imaginary part by the binomial
+expansion. Doubling then multiplies by twice a unit.
+
+Consequently $1-\cos X_n$ and $1-\cos Y_n$ have respective
+valuations $13+2v_2(n)$ and $9+2v_2(n)$ by the sine square
+identity. Since $a^2-b^2=1$ we get
+\[
+ \begin{split}
+ t-1 &= b^2(1-\cos Y_n)-a^2(1-\cos X_n),\\
+ \Delta &=(b\sin Y_n)^2\frac{t+1}{1+\cos Y_n}
+          \left(1-\frac{a^2(1-\cos X_n)}{b^2(1-\cos Y_n)}\right).
+ \end{split}
+\]
+The last factor is one modulo $16$. The middle factor is one
+modulo eight since $v_2(t-1)=5+2v_2(n)$. Hence $\Delta$ is
+a square in $\Q_2$. If positive, upon clearing a square
+denominator it is a positive integer of even valuation at two
+with odd part one modulo eight. Legendre's theorem gives three
+squares, with a nonzero one assigned to $p$ in
+\eqref{eq:exchange-3squares}. This proves rational and real
+agreement, and hence agreement over all odd-degree fields.
+
+Thus the off-diagonal swap is exactly $|h|>1$ for the two new
+phases. The graph proof of \S\ref{sec:compact-swap} through
+Lemma~\ref{lem:torus-shift} and its consequence uses only
+independence and absence of off-diagonal boundary hits.
+It recovers both operations here as well. Theorem~\ref{thm:smallreal}
+forces every sorted format to be at least $(4,4,5)$, and
+Theorem~\ref{thm:binary} forces four registers. These lower
+bounds are simultaneous.
+
+\subsection{Connected stabilizers at the two separate minima}
+\label{sec:connected-445}
+Write $Z_1=(r,z)$ with the scalar and cross outputs as above.
+With five registers in $(4,4,5)$ take the output change
+\[
+                           \big(r,(A_n\otimes I)z\big).
+\]
+The two input maps of a swap force the same element in
+\eqref{eq:exchange-stab}. On the output the agreement condition
+is that $g$ reverse the relative $A$-matrix. Its trace is
+unchanged by using $A_i^{-1}A_j$ in place of $A_i A_j^{-1}$.
+A proper $k$ of multiplier $p^2+q^2$ is now sufficient. Thus
+the criterion is again \eqref{eq:exchange-3squares}.
+
+With four registers use the direct sum of $Z_1$ with an
+independent scalar product $s s'$ on two new input lines,
+giving format $(5,5,6)$. Take
+\[
+                         \big(K_n(r,s s'),(A_n\otimes I)z\big).
+\]
+The unrotated tensor has just one rank-one slice line, the
+added one, since $Z_1$ has no rank-one slices. Hence the old
+input spaces are invariant. The off-diagonal blocks from the
+new lines to the old inputs must vanish by pulling back the
+nondegenerate old scalar slice, since there are no mixed
+terms. The stabilizer is therefore the old group times two
+independent nonzero scalars, with their product on $s s'$.
+In particular it is connected. In a swap take this product
+to be $-c\det g$ to reverse every relative $K$ by a multiple
+of the reflection $\operatorname{diag}(1,-1)$. The cross
+output forces and suffices for the same condition as before.
+This finishes the constructions in Theorem~\ref{thm:sparse}.
+
+\subsection{A rank obstruction on the connected orbit}
+\begin{lem}\label{lem:generic-rank}
+For a homogeneous reading in four unit spectrum registers
+with real agreement, assume there are two independent angles.
+Suppose off a proper closed subset of the product of the two
+state tori, each sampled pair is jointly concise and its joint
+stabilizer has projected rank at most two on a site of size
+at most four. Then the swap cannot interpret arithmetic, even
+with the index order and any unary colors supplied.
+\end{lem}
+\begin{proof}
+Here rank means dimension of a maximal torus over the algebraic
+closure. At each such pair the projection proof of
+Theorem~\ref{thm:scalar} works on the stated site alone.
+The cocharacter space contains the constant direction, leaving
+dimension at most one for a faithful finite action, so the
+action has order at most two. The listed small-site cases apply
+and reciprocity gives the finite-place criterion.
+
+Exclude also the zero sets of the nonzero sign inputs in a
+semialgebraic description of real exchange, using real
+quantifier elimination. Off these excluded loci all sampled
+answers must agree. If two differed, move the second pair
+above the first in both indices by a large simultaneous return,
+keeping its strict signs. On the integer ray between them all
+subprogressions meet both truth values by connectedness of the
+rotation closure. The original exceptional locus costs only
+finitely many points on the ray by Skolem--Mahler--Lech, using
+a polynomial vanishing there but nonzero at the first pair and
+independence modulo torsion. On a tail the proof of
+Theorem~\ref{thm:smallreal}, part 1, therefore applies unchanged,
+since it only used the finite-place criterion at the retained
+samples. This contradicts variation on every subprogression.
+
+By torus Mordell--Lang the excluded sets on sampled pairs are
+finite unions of cosets in $\Z^2$ of rank at most one, restricted
+to $\N^2$. An arbitrary subset of one such coset can be given
+by a linear equation and a unary predicate on a coordinate
+injective on its line. Points are immediate. Two monotone
+inequalities give each linear equation. Thus
+Lemma~\ref{lem:monotone} applies in the ordinary index order.
+\end{proof}
+
+\begin{prop}\label{prop:rigid-445}
+On the geometric orbit of $Z_1$, five registers are necessary
+for the swap under real agreement to interpret arithmetic in
+the unit spectrum model.
+\end{prop}
+\begin{proof}
+By Theorem~\ref{thm:binary} and the one-angle argument in its
+proof we may suppose there are four registers supporting two
+independent angles. Work geometrically on the open preimage
+of the orbit in the state torus as in
+Proposition~\ref{prop:det-swap}. There are invariants transported
+by every comparison. These are the two labelled planes at each
+input, the two individually labelled isotropic lines of the dot
+product in the second plane at each input, and the scalar output
+line. Indeed \eqref{eq:exchange-stab} for $Z_1$ preserves them,
+so they give regular maps on the orbit by descent. The last
+line is also the product of opposite isotropic lines from the
+second planes, since $I+J$ pairs them nontrivially.
+
+An individual stabilizer has rank four. On the first input a
+maximal torus has four distinct weights $r,s,u,w$ with sole
+relation $r+s=u+w$ in additive notation. The first pair lies
+on the first plane, the second pair on the second. On the other
+input add a common independent character $c$. On the output
+$r+s+c$ and the four pairwise cross sums plus $c$ are distinct.
+
+If the joint first projection has rank three then a torus of
+the joint group is maximal in both individual stabilizers,
+since the kernel includes the second-input scalar with matching
+output scalar. The weights and their unique relation force
+the same unordered pair of planes on the two tensors at each
+input. If these unordered pairs are constant in the family,
+their labels are constant as well by irreducibility. In this case
+a common maximal torus also forces the same unordered pairs
+of isotropic lines, by the distinct weights. If these in turn
+are constant, so are the labelled lines. A common maximal
+torus then forces the same scalar output line, by its
+one-dimensional weight space and the product of the two fixed
+opposite lines.
+
+Use the first nonconstant unordered datum in this succession,
+or the output line if it is the first variation. Its equality
+locus on pairs has proper closure. Off this locus the first-site
+joint rank is at most two, since the individual projection has
+rank three. Lemma~\ref{lem:generic-rank} applies.
+
+If all these data are constant, evaluate at fixed nonzero
+vectors on two opposite isotropic lines, taking a coordinate
+on the fixed scalar output line. This gives a nonzero linear
+reading $f$ odd under simultaneous negation of the two phases.
+Any common swap acts by the same three line multipliers in
+both directions. Hence $f(v^i)^2=f(v^j)^2$ is necessary.
+The degree argument of Proposition~\ref{prop:det-swap} gives
+only finitely many off-diagonal swaps.
+\end{proof}

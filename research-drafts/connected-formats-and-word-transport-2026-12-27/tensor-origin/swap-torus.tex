@@ -1,0 +1,358 @@
+
+\subsection{A translation graph on a torus}\label{sec:compact-swap}
+Write $a=5/4$, $b=3/4$, $r=b/a=3/5$ and take
+\[
+ \xi=(3+4\mathrm i)/5,\qquad \eta=(5+12\mathrm i)/13,\qquad
+ e^{\mathrm i X_n}=\xi^n,\quad e^{\mathrm i Y_n}=\eta^n .
+\]
+For $A_n$ take the real matrix of $z\mapsto a\xi^n z+b\eta^n\bar z$,
+namely
+\[
+ \begin{pmatrix}
+ a\cos X_n+b\cos Y_n&-a\sin X_n+b\sin Y_n\\
+ a\sin X_n+b\sin Y_n&a\cos X_n-b\cos Y_n
+ \end{pmatrix}.
+\]
+Its determinant is $a^2-b^2=1$. Thus $X_{A_n}$ above uses just
+five registers, two rotation planes and a constant. Directly,
+\[
+ \tfrac12\Tr(A_m^{-1}A_n)=h(X_n-X_m,Y_n-Y_m),\qquad
+ h(x,y)=a^2\cos x-b^2\cos y.
+\]
+For $m\ne n$ the half trace cannot equal $\pm1$. At a Gaussian
+prime above $13$ where $\eta$ has valuation one the second
+term has valuation $-|m-n|$ and the first is integral.
+
+Put $u=(X_1,Y_1)$ and work on the quotient
+\[
+ G=(\R/2\pi\Z)^2/\langle(\pi,\pi)\rangle,\qquad
+ D=\{nu:n\in\N\},\qquad B=\{|h|>1\}.
+\]
+Here $|h|$ descends. Gaussian valuations at $5,13$ give
+independence modulo torsion. The samples are distinct and
+dense, as is every tail, also along every progression of
+positive step. On $D$ we know the two open tests
+\[
+ R^+(p,q): q-p\in B,\qquad
+ R^-(p,q): q-p\in G\setminus\overline B .
+\]
+They are the off-diagonal edges and nonedges respectively.
+Neither holds on the diagonal.
+
+In the cylinder $-\pi/2<x<\pi/2$, $y\bmod 2\pi$, the entire
+region is given by
+\[
+                |x|<2\arcsin(r|\sin(y/2)|).
+\]
+Indeed this describes $h>1$ on the original torus in the
+strip about zero, and $h<-1$ is its translate by $(\pi,\pi)$.
+The maximum width on either side is less than $\pi/2$ since
+$r<1/\sqrt2$. Thus $B$ is regular open, meaning
+$B=\operatorname{int}\overline B$. Its boundary has a unique
+crossing, at zero, and is smooth everywhere else. In particular
+it has trivial translation period group. One of the four
+half-arcs at the crossing has parametrization
+\[
+ w(t)=(f(t),t),\quad f(t)=2\arcsin(r\sin(t/2)),\qquad
+ f''(t)=-\frac{r(1-r^2)\sin(t/2)}
+                  {2(1-r^2\sin^2(t/2))^{3/2}}<0
+\]
+for small $t>0$. The others are its reflections.
+
+\begin{lem}\label{lem:patch-exchange}
+Conjunctions of at most a fixed number of the two open tests
+against sample centers give a neighborhood basis on $G$.
+Each translate of the boundary meets $D$ only finitely often.
+\end{lem}
+\begin{proof}
+Two different points are strictly separated by a sample probe.
+Indeed their translated regions are different by triviality of
+periods. Regular openness gives a nonempty open set of probes
+with opposite strict signs. Choose two translates of the
+boundary through zero transverse there, using smooth points of
+distinct tangent directions. Take a chart so small that the two
+boundaries have just the one common point in its closure. By
+compactness a finite list of probes strictly separates zero from
+every point outside this chart, with some probe for each point.
+Translate the whole configuration to any desired center.
+Approximate those probes by samples retaining the strict signs
+at the center and exclusion of the compact exterior, possible
+by a finite cover with strict margins.
+
+For each transverse boundary use two further sample probes
+approaching its translating point from opposite sides, requiring
+the signs seen at the desired center. In the limit every point
+of accumulation of the resulting patches lies on both boundaries
+in the closed chart, hence is the center. The fixed original
+number plus four therefore suffices. Finally $h(p-nu)=\pm1$
+in any lift has only finitely many solutions by
+Skolem--Mahler--Lech and density on progressions.
+\end{proof}
+
+\subsection{Recovering parallelograms}
+The next two steps use just the graph on $D$. Coordinates
+guide the choice of finitely many temporary parameters.
+
+\begin{lem}\label{lem:parallelogram}
+With sample parameters one can define
+\[
+             P(a,b,c,d)\quad\Longleftrightarrow\quad a+d=b+c
+                         \quad\text{in }G .
+\]
+\end{lem}
+\begin{proof}
+Choose distinct small $t_1,t_2,t_3,t_4>0$. Starting at any
+$p\in G$, form a grid of nine points with successive horizontal
+steps $w(t_1),w(t_2)$ and successive vertical steps
+$w(t_3),w(t_4)$. All edges are on the translated boundary.
+Incident tangents at each vertex are different since $f'$ is
+strictly monotone. In particular one can work in the following
+small neighborhoods of the grid.
+
+Vary the four outer corners $a,b,c,d$, in that order at the
+bottom left, bottom right, top left and top right. Each side
+middle is the unique nearby intersection of the boundaries
+from the two adjacent corners. Take the center to be the unique
+nearby intersection from the bottom and left middles. Test that
+it also lies on the boundaries from the top and right middles.
+All these intersections vary smoothly by transversality.
+
+Success is equivalent to $P$ for corners sufficiently close to
+the selected ones. In a completed grid every cell is a
+parallelogram. Three vertices determine the fourth by uniqueness
+of the nearby intersection, since the parallelogram completion
+belongs to both boundaries by central symmetry. Sum the cell
+identities. Conversely, when $P$ holds, split the displacement
+$b-a$ as $w(s)+w(t)$ near the selected pair of horizontal steps
+and split $c-a$ likewise near the vertical ones. These splittings
+exist by the inverse function theorem. The resulting grid is
+near the given one and has the required corners.
+
+We detail how to perform the tests on the samples alone.
+Put $\rho(A,z)=h(z-A)^2-1$, smooth on $G^2$. Suppose
+$z$ is the nearby intersection from $A,B'$ and the required
+test is the sign of $\rho(z,C)$. In each use the three tangents
+are distinct at the original grid. Thus in coordinates
+\[
+                  s=\rho(A,z'),\qquad t=\rho(B',z')
+\]
+the two partial derivatives of $\rho(z',C)$ have fixed nonzero
+signs $\epsilon_1,\epsilon_2$ on a rectangle about $(0,0)$,
+uniformly for nearby anchors. For the positive test ask for
+a sample $z'$ in a small patch with
+\[
+ \epsilon_1\rho(A,z')<0,\qquad \epsilon_2\rho(B',z')<0,
+                 \qquad \rho(z',C)>0 .
+\]
+Moving from $(s,t)$ to $(0,0)$ increases the value. In the
+opposite direction, if the value at the intersection is positive
+then such samples exist arbitrarily close by density. Reverse
+all inequalities for the negative test. Failure of both tests
+gives equality, including at an unsampled intersection.
+
+First this rule tests a side middle against any sample in the
+center patch using the two adjacent outer corners. Then apply
+it at the center using the eliminated tests against the middles.
+To arrange all inclusions, choose uniqueness neighborhoods
+for the finitely many transverse intersections. Choose the center
+patch with closure inside its coordinate rectangle and small
+enough for the side tests against all its points. Choose the
+auxiliary side patches inside their coordinate rectangles.
+Finally shrink the outer patches so each moving intersection
+stays in its patch and all the rectangles remain valid, using
+the inverse function theorem with parameters. Thus only the
+four outer corners are arguments, and only samples are quantified.
+
+Finitely many such local formulas suffice to give a subrelation
+$P_0\subseteq P$ holding on every parallelogram whose
+displacements $b-a,c-a$ are in fixed open neighborhoods $U,V$
+of the two model displacements. Indeed pull back the open corner
+patches along
+\[
+                    (p,u',v')\longmapsto
+           (p,p+u',p+v',p+u'+v').
+\]
+Take product neighborhoods and a finite subcover in $p$ by
+compactness, and intersect their displacement neighborhoods.
+
+A fixed number of summands from $U$ covers $G$, and likewise
+for $V$, since each contains an open ball and the radii add.
+Ask for a grid of these fixed side lengths with the given
+outer corners and every cell satisfying $P_0$. The cell equations
+give $P$. Conversely, split the displacements into such sums.
+Keep their endpoints fixed and approximate the intermediate
+partial displacements by samples of arbitrarily large indices
+so that all the steps remain in the indicated open sets.
+Add the two partial displacements to $a$ to obtain each grid
+vertex. All vertices lie in $D$. The endpoint differences may
+have negative indices, but the four corners are given samples
+and the intermediate indices can be taken larger than all the
+finitely many required offsets. This proves the lemma.
+\end{proof}
+
+\subsection{Removing the parameters}
+\begin{lem}\label{lem:torus-shift}
+The induced-graph embeddings $D\to D$ with dense image are
+precisely the forward shifts.
+\end{lem}
+\begin{proof}
+Let $H$ be such an embedding. It extends continuously to $G$.
+If samples converging to $p$ had two different image limits,
+choose a probe $H(t)$ strictly separating the limits, with $t$
+off the translated boundary at $p$. This is possible by density
+and the finite boundary intersections of
+Lemma~\ref{lem:patch-exchange}. The test against $t$ is eventually
+fixed, a contradiction. Compactness gives a unique image limit
+at every point, and continuity follows by approximating each
+term of a convergent sequence, together with its image, by a
+sample and its image. The extension is onto. Two different
+points cannot have the same image, since one can strictly
+separate them by a probe whose image avoids the boundary at
+that common image, again by finiteness and injectivity on $D$.
+Hence $H$ is a homeomorphism. It preserves the open relation
+and its boundary. Indeed the sampled open relation is dense
+in its closure, also for samples from the image, and the open
+relation is regular open.
+
+For all $p\in G$ and sufficiently small $t>0$ the increment
+\[
+                        H(p+w(t))-H(p)
+\]
+belongs to one fixed half-arc at zero. Uniform continuity gives
+a common small neighborhood, injectivity excludes zero and
+connectedness fixes the half-arc. On each of the four half-arcs
+a sum of two sufficiently small vectors determines the unordered
+pair. Lift to the plane, fix the sum of the second coordinates
+and use strict concavity or convexity of the first as a function
+of the second.
+
+For distinct small $s,t$ compare the two paths from $p$ to
+$p+w(s)+w(t)$. The first image increments differ. Uniqueness
+of the unordered pair makes the increment for $w(t)$ unchanged
+by translating $p$ by $w(s)$. For fixed $t$ the other steps
+generate $G$ since the sum of two transverse subarcs has
+interior and $G$ is connected. Thus the increments for all
+small steps are independent of $p$. These steps themselves
+generate $G$, so $H-H(0)$ is a group automorphism. It sends
+$u$ to $\ell u$ for an integer $\ell$, by its values on $0,u$.
+By density this is multiplication by $\ell$ on $G$, invertible
+only for $\ell=\pm1$. A translate of the negative half-orbit
+cannot lie in $D$. This proves the claim, since every forward
+shift qualifies.
+\end{proof}
+
+With arbitrary parameters use the formula of
+Lemma~\ref{lem:parallelogram} with the first two corners fixed
+as a candidate graph in the last two variables. Retain precisely
+the graphs of total injections preserving and reflecting the
+swap and having dense image. This last condition is first-order
+by Lemma~\ref{lem:patch-exchange}. Require the image to meet
+each patch of the stated bounded length meeting the domain.
+All shifts occur by using correct parameters and fixing $0,ku$
+as the first corners. Every admitted graph is a shift by
+Lemma~\ref{lem:torus-shift}. Hence zero is the unique sample
+from which every sample is reachable by an admitted graph.
+Now $i+j=k$ precisely when some admitted graph takes zero to
+$i$ and $j$ to $k$. This definition has no parameters.
+
+The off-diagonal test against zero is the window $B$, lifted
+to the original torus with just a two-element group of periods.
+Theorem~\ref{thm:windows} gives multiplication.
+
+\subsection{Four registers in format (5,6,6)}\label{sec:swap-566}
+Let $K_n$ be rotation by $X_n$. With the same symplectic space
+and the same $A_n$, take
+\[
+ F'((s,x),(t,p,y))=(st+\Omega(x,y),sp,sy+tx),\qquad
+ Y_n=(K_n\oplus A_n^\sharp)F' .
+\]
+This is homogeneous linear in the four varying registers.
+The samples are concise by inspection of the three outputs
+and the two input kernels. They are in a single rational orbit.
+
+For $F'$ the slices of rank at most two are exactly
+$a' sp+\ell(sy+tx)$. The others have rank at least four by
+restriction to the vector planes. The left and right kernels of
+the slices of rank \emph{exactly} two, those with $\ell\ne0$
+in the low subspace, span $s=0$ and $t=0$ respectively. Normalize
+a stabilizer by its two quotient scalars and their product on the
+output. The input maps now have the form
+\[
+ (s,x)\mapsto(s,hx+su),\qquad
+ (t,p,y)\mapsto(t,d p+\lambda(y)+et,\ k y+p v+t w).
+\]
+Pullback of $sp$ into the low subspace forces $\lambda=e=0$,
+and the vector outputs force $k=h$, $w=-u$. Restriction of
+the first output to $s=t=0$ gives $v=0$ by nondegeneracy
+and makes $h$ a similitude. Its multiplier is one by the $st$
+coefficient and alternation. The output is
+\[
+        (r',p,z)\longmapsto(r'+\Omega(u,hz),dp,hz),
+            \qquad h\in\operatorname{Sp}(V,\Omega),\quad d\ne0 .
+\]
+These maps all work and the stabilizer is connected.
+
+A swap again forces $h$ to conjugate the doubled relative
+$A$-matrix to its inverse by the vector output block.
+Conversely use such an $h$ with $u=0$ and $d=-1$.
+The resulting $\operatorname{diag}(1,-1)$ reverses the relative
+rotation on the first two coordinates, so both equations hold.
+This is exactly the same graph as before. It proves the four-register
+assertion of Theorem~\ref{thm:sparse}.
+
+\subsection{Why the fifth register matters on the first orbit}
+For site maps acting on actual tensor factors put
+$\chi(g)=\prod_i\det g_i$. Thus for a bilinear map the two
+input determinants occur inversely. The next obstruction
+applies even to geometric swaps.
+
+\begin{prop}\label{prop:det-swap}
+Suppose all sites have the same odd dimension $s$ and the
+samples lie on one geometric orbit on whose stabilizer $\chi$
+has finite odd order. For a homogeneous four-register reading
+by two rotations independent modulo torsion, there are only
+finitely many off-diagonal exchangeable pairs.
+Consequently the five-register bound is sharp on the orbit
+of $F$ under real agreement.
+\end{prop}
+\begin{proof}
+If the order is $r$, fix a tensor $T$ in that orbit and let
+$I(gT)=\chi(g)^r$. This is a regular invertible function on
+the orbit by descent along the smooth orbit map. In particular
+$I(cX)=c^{sr}I(X)$. If $X,Y$ are exchanged by one triple of
+maps, then $I(X)^2=I(Y)^2$.
+
+Over $\C$ write the reading as $L(z_1,z_1^{-1},z_2,z_2^{-1})$
+on a two-torus with generator $v$. The preimage of the orbit is
+locally closed and contains a dense set, so contains a nonempty
+open. Pullback of $I$ gives a rational function $f$ satisfying
+$f(-z_1,-z_2)=-f(z_1,z_2)$. Hence $q=f^2$ is nonconstant.
+On the cyclic samples it is defined everywhere, taking the
+open to be the preimage of the orbit.
+
+Clear denominators in $q(v^i)=q(v^j)$ using relatively prime
+Laurent polynomials. On the open of regularity their denominator
+is a unit locally since the coordinate ring is factorial. By
+torus Mordell--Lang the equality locus in $\Z^2$ is a finite
+union of cosets. Rank two is impossible by density. A coset
+$(i_0,j_0)+\Z (a',b')$ giving infinitely many nonnegative pairs
+yields the rational identity
+\[
+                    q(v^{i_0} z^{a'})=q(v^{j_0} z^{b'}).
+\]
+Both coefficients are nonzero, since one zero would make $q$
+constant. Take the degree as a rational map in a coordinate in
+which $q$ is nonconstant, over the field of the other coordinate.
+On powering, the degree multiplies by the absolute value of the
+exponent, by base change followed by composition on the projective
+line. Hence $|a'|=|b'|$, and the signs agree by nonnegativity
+along an infinite tail. The identity now makes $v^{i_0-j_0}$ a
+period of $q$, forcing $i_0=j_0$ by density of every nonzero
+power. This proves the finiteness assertion.
+
+For $F$ the stabilizer in Lemma~\ref{lem:trace-swap} has
+$\chi=1$. Four real unit spectrum registers have at most one
+independent rotation direction unless the preceding argument
+applies. In that remaining case real agreement gives the
+one-angle binary obstruction of Theorem~\ref{thm:binary}.
+\end{proof}

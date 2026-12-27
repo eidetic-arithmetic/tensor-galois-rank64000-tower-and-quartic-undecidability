@@ -1,0 +1,224 @@
+\section{Two readings with a chain of supporting sets}\label{bm:section}
+
+Use the setting of \S\ref{im:section} and two partitions
+$p,r$ of the common colors $Y$.  We require no sections.
+Assume a chain
+\[
+                  \varnothing=Y_0\subsetneq Y_1\subsetneq
+                          \cdots\subsetneq Y_t=Y .
+\]
+Write $\kappa_j=p|_{Y_j}\vee r|_{Y_j}$ and impose the
+condition
+\begin{equation}\label{bm:condition}
+          \kappa_j|_S=p|_S\vee r|_S
+             \qquad (S\subseteq Y_j,\ S\not\subseteq Y_{j-1}).
+\end{equation}
+
+\begin{thm}\label{bm:main}
+Under \eqref{bm:condition}, success of all finite
+nilpotent tests for \eqref{im:tests} at $p,r$ gives a
+single ordinary solution in $H$.  One can also match
+any prescribed finite list of finite $\ell$-group
+readings of chosen solutions in the pro-$\ell$ closures
+of $H$ at finitely many primes.
+\end{thm}
+
+\begin{cor}\label{bm:single}
+Suppose that, except for one block, every block
+of $p\vee r$ is a block of $p$ or of $r$.  If in
+the exceptional block there is a color $c$ whose
+$p$-class and $r$-class together cover that block
+and meet only at $c$, the theorem applies.
+In particular it applies to every pair on at most
+three colors.
+\end{cor}
+\begin{proof}
+Take $Y_1=Y\setminus\{c\}$ and $Y_2=Y$, omitting
+empty or repeated sets.  Within the exceptional block
+the remaining two pieces are separate, with $p$
+indiscrete on one and $r$ indiscrete on the other.
+When $c$ is present it joins everything in its block.
+All other blocks have the restriction property
+automatically.  For three colors the only case not
+covered by Corollary~\ref{im:two}, up to relabeling,
+is $p$ merging $a,c$ and $r$ merging $b,c$.
+\end{proof}
+
+\subsection{Comparisons on free factors}\label{bm:factors}
+
+Fix the depth $d$, parameter group and evaluation
+of \S\ref{mx:two}.  Let $B_j$ be the free product
+of all the factors $B_S$ with $S\subseteq Y_j$, using
+$B_0=1$ here, and denote by $\pi_j:B\to B_j$ the
+projection deleting the other generators.  In this
+section the subscript $j$ on $B_j$ is an index in the
+chain.  Write $D^j_{\kappa_j}$ for the parameter
+filtration of \S\ref{pg:weights} on $B_j$, using
+the indicated partition of $Y_j$.
+
+\begin{lem}\label{bm:glue}
+For $u,v\in B$ suppose
+\[
+              \pi_j(uv^{-1})\in D^j_{\kappa_j}(n(d))
+                           \qquad(1\le j\le t).
+\]
+Then $\Phi(uv^{-1})\in N_pN_r$.
+\end{lem}
+\begin{proof}
+Put $w=uv^{-1}$ and take the successive factors
+$\pi_j(w)\pi_{j-1}(w)^{-1}$.  Their product in
+descending order is $w$.  Each belongs to
+$D^j_{\kappa_j}(n(d))$ since projection onto a
+subcollection of the families preserves that
+filtration.  It also becomes trivial on applying
+$\pi_{j-1}$.
+
+For one such factor proceed by increasing ordinary
+lower central degree in $B_j$, as in
+Theorem~\ref{pg:distribution}.  At degree $a<d$ the
+leading Lie tensor has total $\kappa_j$-weight at
+least $n(d)$.  Use the same integral basis of the
+parameter module, with every basis vector on one
+family.  In the multigrading all nonzero components
+use a family outside $B_{j-1}$ since the projection
+there is zero.  Write the tensor as a sum of
+bracket monomials in these components.  In each
+monomial the union $S$ of the supports lies in
+$Y_j$ and is not contained in $Y_{j-1}$.  Condition
+\eqref{bm:condition} gives \eqref{mx:join} for
+the current reading.  Thus the lift of that monomial
+maps into $N_pN_r$ by Lemma~\ref{mx:bracket}.
+Here one can extend $\kappa_j$ by singleton colors
+outside $Y_j$ without affecting the calculation.
+The lift still has the required weight, and it maps
+to one under $\pi_{j-1}$ because one bracket entry
+uses a deleted family.  Removing all the lifts gives
+the next degree with both inductive properties
+preserved.  At degree $d$ the image already belongs
+to both $N_p,N_r$ by $\Phi(B)\subseteq H$.  This
+proves the lemma.
+\end{proof}
+
+\begin{lem}\label{bm:stability}
+On any subcollection of families, let $s$ be a
+partition of the colors occurring there.  A fold
+at a coarsening $s'$ of $s$ preserves $D_s(n)$
+under the parameter endomorphism of \S\ref{pf:section}.
+\end{lem}
+\begin{proof}
+On each family, the new projected parameter paths
+under $\beta_{\tau s}$ are determined by the old
+projected elements under that map.  Indeed a slot
+$a[b]$ projects to $z^b$ with $z=s(y_a)$ and its
+replacement projects to $z^{b'}$, where $b'$ is the
+sum of the signed step increments on this segment
+over $s'$.  This is the usual stepwise path rule on
+the $s$-alphabet, well defined by cancellation.
+The new terminal integers are also determined by
+the old projected endpoints and the old integers.
+
+In particular on the kernel of $\beta_{\tau s}$
+the transformation of paths is a homomorphism into
+that kernel, by the reset of the state.  On any
+right coset of the kernel it acts by this homomorphism
+on the left factor followed by a fixed path, keeping
+the new terminal indices fixed.  The coset description
+of the ideal powers in Lemma~\ref{pf:finite} shows
+that the induced linear map of $U$ preserves all
+weights.  On the Magnus expansion this linear map
+acts in every tensor slot, since each free generator
+is sent to a single free generator.  This proves the
+assertion.
+\end{proof}
+
+\subsection{Assembly}\label{bm:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{bm:main}]
+Choose $d\ge2$ at least all required depths and
+strictly greater than the nilpotency classes of
+the finite readings to be matched.  Choose the
+specified solutions for each prime using compactness
+if necessary.  By Corollary~\ref{mf:support} and
+the construction at the end of \S\ref{mf:groups},
+$\Phi(B)$ generates $H$ modulo $\prod_i\gamma_d L_i$.
+As in \S\ref{im:assembly}, choose for each prime
+an element $v^{(\ell)}$ of the admissible closure of
+$B$ whose evaluation satisfies all required conditions
+in the ambient pro-$\ell$ groups and matches the
+additional readings.
+
+Use two copies of $B$, one for $p$ and one for $r$.
+By Lemma~\ref{im:individual} the two sets of individual
+ordinary solutions are nonempty left cosets, each
+with $v^{(\ell)}$ in its admissible closure for
+every prime.  Starting with their product, add the
+requirements of Lemma~\ref{bm:glue} in \emph{increasing}
+order of $j$.  We will keep a nonempty left coset
+whose admissible closure at each prime contains
+$(v^{(\ell)},v^{(\ell)})$.
+
+At stage $j$, take a common set of color names
+for two maps $p',r'$ on $Y$.  On $Y_j$ both
+maps are $\kappa_j$.  Extend $p'$ over every
+$p$-block meeting $Y_j$ by constancy and use a
+fresh color on each other $p$-block.  Do the
+same for $r'$ using further fresh colors.  Thus
+$p',r'$ are coarsenings of $p,r$ respectively.
+Use a single fold on this enlarged set of colors,
+over $p'$ on the first copy and $r'$ on the second.
+When a reading misses colors we restrict the fold
+to the colors used, which is possible by the line
+property and the fixed root.  In particular
+on $B_j$ the two transformations are identical,
+using a fold over $\kappa_j$.
+
+Choose the folds to fix the paths of every prescribed
+word at its corresponding extended reading.  They
+then preserve the two individual solution conditions,
+as in the proof of Theorem~\ref{im:main}.  On $B_l$
+for $l<j$ they also agree, and their common reading
+there is a coarsening of $\kappa_l$.  By
+Lemma~\ref{bm:stability}, they therefore preserve
+the already imposed comparisons.
+
+For any finite list of additional admissible readings
+of the chosen pair at finitely many primes, use
+Lemma~\ref{pf:tests} to preserve them as well at
+their respective primes.  This uses one common fold
+for both readings: the digit calculation there may
+use both color maps in one product of finite group
+algebras.  As before use folds at every other prime
+fixing a single finite tree containing the required
+paths and the ranges already chosen, by
+Proposition~\ref{fm:tree}.  Thus the images on $B_j$
+together generate a finitely generated nilpotent
+group modulo $D^j_{\kappa_j}(n(d))$, and finite
+$\ell$-group tests there after the fold at $\ell$
+are admissible by Lemma~\ref{pf:finite}.
+
+Intersect the current coset with the subgroup
+generated by all the folded images of $B\times B$.
+The intersection is a nonempty left coset since
+the fold pairs preserve the conditions already
+imposed.  Map it to the two coordinates in the
+finitely generated nilpotent group just obtained,
+using $\pi_j$, and to the additional finite readings.
+The desired diagonal and finite points are attained
+in every finite test at each prime by applying the
+fold pair to approximations to
+$(v^{(\ell)},v^{(\ell)})$ in the current coset.
+In fact the common transformation on $B_j$ gives
+identical readings of the two limiting elements.
+The finitely generated nilpotent coset argument
+of Theorem~\ref{ch:main} gives ordinary elements
+in the intersection.  This proves the induction
+step including the asserted closure.
+
+At the end choose $u,v$ also matching the requested
+finite readings after $\Phi$.  By
+Lemma~\ref{bm:glue}, $\Phi(u)\Phi(v)^{-1}\in N_pN_r$.
+Consequently $\Phi(u)N_p$ meets $\Phi(v)N_r$ in
+$H$ by normality.  Any member of the intersection
+satisfies both sets of requirements and keeps the
+finite readings by the depth choice.
+\end{proof}

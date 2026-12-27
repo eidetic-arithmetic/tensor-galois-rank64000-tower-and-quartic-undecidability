@@ -1,0 +1,336 @@
+\section{An extra finite reading in a support correction}
+\label{mr:section}
+
+We give a continuity property for the last,
+group-theoretic correction of Lemma~\ref{tsp:batch}.
+The choice of the correction there was arbitrary.
+Here we show that near the identity one can make
+the correction with prescribed trivial readings
+in any finite groups. We first allow any number of
+batches, without requiring a common basis for the
+different joins.
+
+Use $m\ge2$ readings $p_1,\ldots,p_m$ on $Y$,
+and $V,U=V[E_S],N_i,b,c$ as in
+\S\ref{tsp:section}, with $m$ in place of three.
+All alphabets and the list of coordinates are finite.
+Write
+\[
+      \pi=\pi_S^*,\quad K_i=V_S\cap N_i,\quad
+      r_i=p_i|_S,\quad z_{ij}=r_i\vee r_j.
+\]
+Use $t\ge2$ and assume
+\[
+             J_t=U\cap\prod_Z\gamma_t L(Z),\qquad
+             \pi(J_t)\subseteq\bigcap_{j=1}^m K_j ,
+\]
+where $L(Z)$ is the loop group on $S\times Z$
+and $Z$ denotes the full tag set at each alphabet.
+Fix one $i$ and put
+\[
+           W_i=\bigcap_{j\ne i}K_j,\qquad
+           d=(m-1)(2c^2b+1).
+\]
+Let $q$ be a reading which in some free basis
+$B=P\sqcup Q$ of $F(S)$ deletes $P$ and retains $Q$,
+satisfying
+\begin{equation}\label{mr:kernel}
+                   \ker q\subseteq
+                         \bigcap_{j\ne i}\ker z_{ij}.
+\end{equation}
+We may take $q$ itself to be the projection with
+target $F(Q)$.
+
+\begin{thm}\label{mr:main}
+For any homomorphism $\chi$ from the product of
+the actual free groups to a finite group there
+is an ambient finite group reading $\theta$ on
+the tagged free groups such that
+\[
+      \pi\big((I_q(d+t-1)J_t)\cap\ker\theta\big)
+                       \ \subseteq\ K_i(W_i\cap\ker\chi).
+\]
+Thus when $u$ is in the subgroup on the left
+before projection, there is a $v\in W_i$,
+trivial in the given finite reading, with
+$\pi(u)v^{-1}\in K_i$.
+\end{thm}
+
+We prove this theorem in this section and
+\S\ref{fs:section}. The extra $t-1$ in the depth
+will allow us to work with fixed tags and
+independent variation of paths.
+
+\subsection{One switch preserving a finite reading}
+\label{mr:switch}
+
+In $V_S$ take the normal subgroups
+\[
+           J=(\ker\chi\cap V_S)\big(\bigcap_j K_j\big),
+       \qquad
+           H=K_i(W_i\cap J)=K_i(W_i\cap\ker\chi).
+\]
+The last equality follows since $\bigcap_j K_j$
+is in both $W_i$ and $K_i$.
+The quotient $K_iW_i/H$ is finite. Put
+\[
+                         N=I_q(d)J_t.
+\]
+As in Lemma~\ref{tsp:batch}, now using one batch
+of $2c^2b+1$ bits for each $j\ne i$, one has
+\begin{equation}\label{mr:finite}
+                     \pi(N)\subseteq K_iW_i.
+\end{equation}
+Indeed the changes in each batch connect by paths
+of changes of type $i$ or $j$ by \eqref{mr:kernel},
+and Lemma~\ref{bs:batch} applies unchanged. The
+factor $J_t$ is allowed by assumption.
+
+We need a version of the batch calculation with
+an additional binary variable. Its two values
+are compared in $\ker\chi$ on the entire grid of
+paths, including the intermediate assignments.
+
+\begin{lem}\label{mr:batch}
+Take the $m-1$ batches of paths in
+Lemma~\ref{bs:batch}, of sizes at least $2c^2 b+1$,
+with type $i$ in place of zero. Let a function
+into $V_S$ depend on these variables and on one
+additional bit. Assume the degree hypothesis of
+that lemma for the $K_j$ at each fixed setting
+of the bit, and that its two settings give the
+same $\chi$ value at every point of the grid.
+Then the full normalized factor on the original
+endpoints and the additional bit belongs to $H$.
+\end{lem}
+\begin{proof}
+Work in $V_S/\bigcap_j K_j$, of class at most $c$.
+All the subgroups $K_j,J$ descend to this group.
+Use the proof of Lemma~\ref{bs:batch}, in the
+quotient by $H$, with the following change.
+For an index set $A$ containing the additional bit
+intersect the entry subgroup $H_A$ there with
+$J$. On a product of edges the normalized factor
+on such a set lies in $J$ since the function
+modulo $J$ is independent of the bit. The ordinary
+type counts are unchanged, by expanding in
+one type with all other variables as parameters.
+Thus the local factors still belong to the
+prescribed bracket subgroups. For the full set
+each surviving bracket would have to lie in
+every $K_j$ with $j\ne i$ by the batch counts,
+and also in $J$ since an entry uses the extra
+bit. Its image is therefore trivial.
+The same concatenation proves the assertion.
+\end{proof}
+
+\subsection{Fixed tags on paths}\label{mr:fixed}
+
+Use the basis $B$ also on the tagged alphabets,
+by lifting each basis word with the same tag
+throughout. A pointed map $f:F(B)\to F(B)$
+induces a homomorphism $f_*$ on the tagged loop
+groups by Proposition~\ref{ew:identity}, hence
+also on $U$ by naturality. It preserves $J_t$.
+
+Here is a useful version of the formula for $f_*$.
+An edge with tag $z$ running from $g$ to $h$ in
+the untagged tree gives
+\begin{equation}\label{mr:step}
+                            f(g)_z^{-1}f(h)_z,
+\end{equation}
+where a subscript lifts the entire path with
+the indicated tag. Indeed at a fixed origin tag
+$o$ the basis element of the factor at $g$
+is $b_{g,z}=g_z g_o^{-1}$. The contribution in
+this basis is $b_{g,z}^{-1}b_{h,z}$. After applying
+$f_*$ the intervening origin terms cancel,
+giving \eqref{mr:step} along the loop. The formula
+itself uses no origin.
+
+We spell out a convention for applying this rule
+to formal loops. Take a presentation with one
+full tag per letter and formal colors $A$. For
+each vertex $v$ of its tree choose an address
+$g_v\in F(B)$, with $g_1=1$. For an edge with
+tag $z$ from $v$ to $v'$ use
+\[
+                            (g_v)_z^{-1}(g_{v'})_z .
+\]
+This gives a member of $U$. The assignments may
+be independent, with coincidences allowed, by the
+free product formula. One can take all unused
+addresses to be $1$. If the addresses are products
+of fixed paths and switches between two paths,
+each switch controlled by a single bit, we may
+use all the switches as path choices in
+\S\ref{pt:section}. Indeed for each directed
+edge of the finite subtree used, take a formal
+color per factor of the prescribed path, carrying
+the tag of this traversal. A reverse crossing
+uses the inverse of the same list. This is a
+natural operation giving a formal loop, by
+backtracking on the tree. On larger inputs the
+rule can use empty outputs on unused edges.
+Thus when the switched paths agree under a
+reading, Lemma~\ref{pt:degree} applies. In
+particular the full normalized factor in $n$
+such bits belongs to $I_q(n)$ for switches
+agreeing under $q$.
+
+\begin{lem}\label{mr:tags}
+Every member of $I_q(d+t-1)$ is, modulo $J_t$,
+a product of opposite corners and their inverses
+from choices in at least $d$
+bits having the following form. The input is a
+formal loop with one full tag per letter.
+Each formal color is assigned a fixed signed
+basis letter, or a signed letter of $P$ switched
+on or off. Tags are fixed throughout the choices.
+The values are trivial if any of the bits is zero.
+\end{lem}
+\begin{proof}
+Use the alignment in \S\ref{pt:section}, with
+one formal color per slot, before assigning
+the bits. A changing slot either changes a tag
+at a fixed letter of $Q$ or switches a letter
+of $P$ with a fixed tag on or off.
+
+Split each bit into a tag bit and a path bit,
+controlling respectively all its changes of the
+first and second kinds. Take normalized factors
+in these independent bits. Use an order by the
+projected subset of old bits first, in an order
+extending inclusion, then an order extending
+inclusion within each block. When the two bits
+are set equal for each old bit, the product of
+the factors in a block is the normalized factor
+at the corresponding old subset, by uniqueness.
+Thus we need only the factors projecting onto
+all the original bits.
+
+A factor using at least $t$ tag bits belongs to
+$J_t$. Indeed write the recursive product for
+it with just these tag bits variable, fixing
+all path bits at their indicated values in the
+different occurrences. The result is trivial
+on the zero faces of the variable bits.
+The untagged paths in these occurrences are
+fixed, so the degree-$j$ Magnus coefficients
+in the loop groups have bit degree at most
+$j$, by the calculation of \S\ref{sm:degree}
+at the identity reading on $B$. Hence the
+all-one value lies in the stated subgroup.
+
+Any remaining factor uses at least $d$ path bits.
+In its recursive product leave these bits variable
+and set the tag bits at their indicated values
+in each copy. The product is trivial on all
+zero faces of the variable bits. Use separate
+formal colors in the copies and retain just the
+designated full tag in each slot. This gives
+the required presentation.
+\end{proof}
+
+\subsection{Bounding the surviving colors}\label{mr:bound}
+
+Choose a finite group reading
+$\lambda:F(B)\to D$ such that for any fixed full
+tag $z$, the $\chi$ reading of a path lifted with
+$z$ and projected by $\pi$ is determined by
+$\lambda$. Here use the map on a single alphabet
+given by lifting with $z$ and selecting the entry
+for each color, and the restriction of $\chi$
+to that coordinate. Take the product of the
+finitely many such readings over all coordinates
+and all possible tags. We require no compatible
+choice of a tag across alphabets.
+
+On $F(Q)$ choose $r(h)$ depending only on
+$\lambda(h)$ with
+\[
+                  r(1)=1,\qquad
+                  \lambda(r(h))=\lambda(h).
+\]
+Write $C$ for its finite image. The kernel of $q$
+has free basis $h p h^{-1}$ for $h\in F(Q),p\in P$.
+Define a homomorphism $f'$ on this kernel and a
+pointed map $f$ on $F(B)$ by
+\[
+     f'(h p h^{-1})=r(h)p r(h)^{-1},\qquad
+     f(u h)=f'(u)r(h)\quad(u\in\ker q,\ h\in F(Q)).
+\]
+Write $P'$ for the finite subset of the displayed
+basis with $h\in C$, and put
+\[
+                   A_0=F(P')\le\ker q,\qquad
+                   I=A_0 C\subseteq F(B).
+\]
+The image of $f$ is $I$.
+
+\begin{prop}\label{mr:first}
+For every $u\in I_q(d+t-1)J_t$ we have
+\[
+                f_*u\in N,\qquad
+                \pi(f_*u)\equiv\pi(u)\pmod H .
+\]
+\end{prop}
+\begin{proof}
+It suffices to treat one of the choices of
+Lemma~\ref{mr:tags}, since $f_*$ preserves $J_t$.
+At a vertex $v$ of the formal tree let $g_v$
+be the untagged path to $v$ after assignment.
+By telescoping, the rule of \S\ref{mr:fixed}
+gives exactly the original choice using these
+addresses. Applying $f_*$ uses the addresses
+$f(g_v)$.
+
+At each vertex write the path as an ordered
+product of conjugates
+\[
+                 h p^{\pm1}h^{-1}
+                      \quad(h\in F(Q),\ p\in P),
+              \qquad\text{followed by }h_0\in F(Q).
+\]
+The conjugator is the $Q$-prefix at that occurrence,
+and $h_0$ is the final $Q$-projection. All are
+fixed as the bits vary. A conjugate from a switched
+slot is omitted when that slot is off. The effect
+of $f$ is to replace all $h,h_0$ by $r(h),r(h_0)$
+in this expression. In particular the new choices
+are still at $q$, and their values on the zero
+faces are trivial by the homomorphism $f_*$.
+This proves membership in $N$.
+
+Use the simultaneous replacement of the $Q$ words
+as one extra bit. Divide the original bits into
+the $m-1$ batches. For a bit of batch $j$, connect
+the two settings of each switched $p^{\pm1}$
+by paths of changes of type $i$ or $j$ as in
+Lemma~\ref{tsp:batch}. This uses
+$p\in\ker q$ and \eqref{mr:kernel}.
+When a bit controls several occurrences, change
+one at a time. Make the changes inside the
+conjugates, keeping
+the conjugating words at their current setting
+of the extra bit. Use the same paths for the
+two settings. At a fixed setting of the extra
+bit, the hypotheses on the ordinary types hold
+after $\pi$ by the formal path rule of
+\S\ref{mr:fixed} and Lemma~\ref{pt:degree}, part 3.
+These hypotheses allow all the other bits fixed
+at any of their intermediate assignments.
+
+Throughout this grid the two settings of the
+extra bit give identical $\chi$ values after
+$\pi$. Indeed each entire address on one side
+of a traversal is lifted with one tag, and
+all the replaced words have equal $\lambda$
+values. The inserted intermediate paths do not
+change this equality. Thus Lemma~\ref{mr:batch}
+applies. At the original corners the inputs are
+trivial on the zero faces of every ordinary bit,
+for either setting of the extra bit. Consequently
+the full normalized factor compares the two
+opposite values, proving the congruence.
+\end{proof}

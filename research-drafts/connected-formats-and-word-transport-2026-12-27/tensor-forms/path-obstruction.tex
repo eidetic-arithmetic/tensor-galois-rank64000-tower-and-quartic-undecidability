@@ -1,0 +1,176 @@
+\section{The obstruction for general path maps}
+\label{pobs:section}
+
+\newcommand{\latePC}[2]{\href{https://github.com/Jason1649/Math/blob/b3ba8fd3673d6391d7ce868537a34daff0cde779/research/tensor-galois/tensor-forms/#1.tex}{\emph{Cancellation by conditional labels}, \S#2}}
+
+For a graph $X$ use the free path groupoid
+$\Pi X$, allowing inverses and cancelling immediate
+reversals. Products are in travel order. At fixed
+endpoints in one connected component the choice of
+a reference path identifies the set of paths with
+a free group of loops. Its profinite completion
+gives the corresponding set in $\widehat\Pi X$,
+independently of the choice. This is the convention
+of \latePC{template-paths}{53}.
+Every graph map below sends an oriented edge to
+one oriented edge and respects endpoints.
+
+The free group of loops at a vertex embeds in the
+free group on the edges. This alone does not allow
+one to use a decision theorem for letter maps.
+The requirement that a word come from a path
+changes the problem, even for two projections.
+
+\begin{thm}\label{pobs:realize}
+For any finite presentation
+\[
+                     G=\langle x_1,\ldots,x_k
+                                   \mid r_1,\ldots,r_s\rangle
+\]
+one can effectively construct a finite connected
+regular bipartite multigraph $X$, a vertex $o$
+and maps $p,q:X\to Y$, where $Y$ has two vertices
+with $k+1$ edges between them, such that
+\begin{equation}\label{pobs:ker}
+                p_*(\ker q_*)=
+                 \ker\big(\pi_1(Y,p(o))\to G\big).
+\end{equation}
+Here $q(o)=p(o)$ and the basis of $\pi_1(Y,p(o))$
+is the indicated generator list before imposing
+the relations. All edges are directed from the
+negative side to the positive side. Both maps
+are onto on every star and both admit the same
+section as maps of graphs.
+\end{thm}
+\begin{proof}
+Use the edge alphabet $A=\{0,1,\ldots,k\}$ on $Y$
+and the negative vertex as base. The free generators
+are the paths $i\,0^{-1}$ for $i\ne0$, with $0^{-1}$
+denoting a reversed edge. Write $\bar i=x_i$ in
+$G$ and $\bar 0=1$. An edge of $X$ has two labels
+$a,b\in A$, its images under $p,q$. We arrange
+values in $G$ at all vertices, obeying
+\begin{equation}\label{pobs:rule}
+                 D_+(v)=\bar a^{-1} D_-(u)\bar b
+                    \qquad (u\longrightarrow v).
+\end{equation}
+
+Write the relators as paths on $Y$ using the
+displayed basis and omit empty ones. Take even
+$n\ge2$ at least the lengths of these paths.
+On each side use all states in $A^n$, with
+\[
+ D_-(u)=\bar u_1\bar u_2^{-1}\cdots
+                       \bar u_{n-1}\bar u_n^{-1},
+ \qquad
+ D_+(v)=\bar v_1^{-1}\bar v_2\cdots
+                       \bar v_{n-1}^{-1}\bar v_n .
+\]
+From each $u$ take the two lists of edges given
+by the target and label pairs
+\[
+ \begin{array}{cc}
+    (a,u_1,\ldots,u_{n-1}) & (a,u_n)\quad (a\in A),\\
+    (u_2,\ldots,u_n,b)     & (u_1,b)\quad (b\in A).
+ \end{array}
+\]
+They satisfy \eqref{pobs:rule}. There are $2|A|$
+edges at every vertex and both labels run over
+$A$ at every vertex. This graph is connected.
+Going along a step of the second list and back
+along one of the first shifts the negative state
+by two places and appends any two entries.
+
+The two all-zero states give the base $o$ and
+its positive counterpart. Add one edge between
+them with labels $(a,a)$ for each $a\in A$, giving
+the common section. Also add a loop at $o$ for
+each relator path, using its edge labels in the
+first projection and $0$ throughout in the second.
+More explicitly, at any intermediate position
+use the state consisting of the labels read so
+far in reverse order, padded with zeros. Its
+$D$ value is the inverse of the partial product
+in $G$. The final position uses $o$, which obeys
+\eqref{pobs:rule} by the relator. Thus this is an
+effective specification of the edges, with no
+equality tests in $G$.
+
+Each added edge can be completed separately to
+a perfect matching by copies of the original
+edges with their labels. Indeed a connected
+regular bipartite graph of positive degree has
+strict Hall inequality on every nonempty proper
+subset of one side, by counting incident edges
+and using connectedness in case of equality.
+Removing the two specified endpoints permits
+a matching on the rest. Adding these entire
+matchings gives a regular graph still obeying
+\eqref{pobs:rule}.
+
+Every loop at $o$ has projections equal in $G$,
+by the rule along a path and $D_-(o)=1$.
+Conversely $p_*(\ker q_*)$ contains all the
+relators and is normal since $p_*$ is onto.
+This proves \eqref{pobs:ker}.
+\end{proof}
+
+\begin{cor}\label{pobs:hard}
+For the two maps above, finding an ordinary loop
+$w$ with $p(w)=g$, $q(w)=1$ is equivalent to
+triviality of $g$ in $G$. Finding a profinite
+loop with those same projections is equivalent
+to triviality of $g$ in every finite quotient
+of $G$. Both decision problems, with the graphs
+and $g$ as data, are undecidable.
+\end{cor}
+\begin{proof}
+The ordinary assertion is \eqref{pobs:ker}.
+For a profinite loop, equality of the two
+projections in each finite quotient of $G$ is
+necessary by continuity. Conversely if all these
+tests hold, in every finite quotient of the free
+group the word $g$ lies in the image of the
+relator subgroup, by dividing by that image.
+Use \eqref{pobs:ker} and compactness in the
+closure of $\ker q_*$ to get the required loop.
+
+For ordinary words apply the Novikov--Boone
+theorem. A decision for the profinite question
+would, by testing all the generators, decide
+whether a finitely presented group has a
+nontrivial finite quotient. This contradicts
+Bridson and Wilton,
+\href{https://arxiv.org/abs/1401.2273}{\emph{The
+triviality problem for profinite completions}},
+Theorem~A.
+\end{proof}
+
+For a small explicit failure of lifting take
+\[
+       G=\langle a,t\mid t a^2 t^{-1}=a^3\rangle,\qquad
+       g=[t a t^{-1},a].
+\]
+In a finite quotient the order of $a$ is prime to
+six since $a^2,a^3$ have the same order. Thus $t$
+normalizes $\langle a\rangle$ there, and $g$ is
+trivial. To see that $g$ is nontrivial in $G$ let
+$a$ translate the first coordinate of $\Z^2$ by one.
+Choose a bijection
+$\{0,1\}\times\Z\to\{0,1,2\}\times\Z$ fixing
+$(0,0),(1,0)$. If it takes $(r,j)$ to $(r',j')$,
+put $t(2i+r,j)=(3i+r',j')$. This realizes the
+relation under ordinary function composition.
+The map $t a t^{-1}$ sends $(0,0)$ to $(1,0)$
+and $(1,0)$ to $(3,0)$, so it does not commute
+with $a$.
+
+For one map alone the corresponding obstruction
+cannot occur. The image of the free group of loops
+is finitely generated, hence separable in the
+target free group by Marshall Hall's theorem.
+This remains so on imposing any finite reading
+at the source, by taking a coset of a subgroup
+of finite index there. Thus any given ordinary
+target path attained profinitely is attained
+ordinarily with the prescribed finite readings.

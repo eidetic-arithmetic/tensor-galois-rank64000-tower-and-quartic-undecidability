@@ -1,0 +1,741 @@
+\section{A finite test for a common factor on full blocks}\label{pf:chapter}
+
+This section treats the common unknown $z$ in
+\eqref{pk:power}. Even when the multiplication on each side
+uses connected tables, identifying the two occurrences of
+$z$ can give a new difficulty. A comparison on a list
+of states can send an input letter into the list and return
+a different letter from the list, with unbounded list length.
+We prove a cancellation statement for the information visible
+at the prescribed sum. The proof uses finite abelian groups
+attached to the actual tables. It requires no linear structure
+on the sets indexing them.
+
+Fix a connected graph of \S\ref{pk:monoid} with $G=1$.
+Use $m$ even and $F=\Q(\zeta_m)$ as there. Call a system
+full if the set at every vertex is nonempty and every matrix
+has all its entries nonzero. Fix an odd divisor $d$ of $m$.
+
+\begin{thm}\label{pf:main}
+Suppose $a,b$ are full systems with entries in $\mu_d$,
+neither deleted in \eqref{pk:erase}. The test
+\eqref{pk:power} is decidable by a finite computation on
+$a,b$. The unknown $z$ in that test is unrestricted. A successful
+comparison can always use a single explicit full system depending only on the
+graph and $m$, with entries in $\mu_m$.
+\end{thm}
+
+\begin{cor}\label{pf:all}
+On the fixed graph the entire packet test is finite when
+all multiplier components with signed sections are full
+with entries in $\mu_d$. The original tables before
+decomposition need not be connected. Components with
+vanishing sum are allowed.
+\end{cor}
+
+\subsection{Reducing the unknown to a full system}
+
+Suppose \eqref{pk:power} holds. A full system times a
+connected system is connected on the full product.
+Indeed every walk in the second system lifts with arbitrary
+first states, and one can go out and back over an incident
+edge to change only the first state. Here the connected
+second system has points over all vertices and edges by
+its signed section. Thus we have an ordinary product
+comparison
+\begin{equation}\label{pf:comparison}
+                       A W\simeq B W,\qquad
+       A=a^{\otimes m},\quad B=b^{\otimes m},\quad p(W)\ne0 .
+\end{equation}
+At every edge the comparison preserves the entry of $W$
+modulo $\mu_d$, including zero separately. Partition the
+sum for $W$ by these nonzero classes at all edges. Retain
+one tuple of classes with nonzero sum, setting the other
+entries to zero. The same comparison works. Divide the
+matrix at each edge on both sides by one entry of the
+retained class to get entries in $\mu_d$ on the support.
+
+At every vertex partition its states by equality of their
+support neighborhoods at each incident edge. By fullness
+of $A,B$ the product classes are precisely these classes
+times the entire set of multiplier letters. The comparison
+induces permutations of the classes. Choose a tuple of
+classes on which the restricted sum for $W$ is nonzero.
+The system $W_0$ restricted to them is full since at every
+incidence two states in a class have identical neighbors.
+Follow the cycle of this tuple under the permutations.
+If its length is $s$, the restricted comparisons give
+$A^{\otimes s}W_0\simeq B^{\otimes s}W_0$. As in
+Proposition~\ref{pk:height}, separation by multiplicative
+marks in $F$ gives $AW_0\simeq BW_0$, using the fact that
+$A,B$ are already $m$th powers. Hence in \eqref{pf:comparison}
+we may assume $W$ full with entries in $\mu_d$. Conversely
+any ordinary comparison \eqref{pf:comparison} with full $W$
+gives \eqref{pk:power}, since $W$ is connected with a section.
+
+\subsection{An explicit common factor}\label{pf:tester}
+
+Use the following system $D$. At a vertex $v$ of degree
+$k$ use the lists of vectors $t\in\mu_m^k$ with multiplicity
+\[
+        m+1+\operatorname{Tr}_{F/\Q}\left(\prod_{e\ni v} t_e\right).
+\]
+These are positive integers. On $e=vu$ use the entry
+$t_e t'_e$ at the two chosen vectors. By Fourier inversion
+the moments of the list at a vertex are nonzero precisely
+at zero and at exponents $(j,\ldots,j)$ with $j$ a unit
+modulo $m$. Indeed the trace gives the sum over these unit
+exponents, a set closed under negation. In particular
+$p(D)\ne0$ by multiplying the moments at $j=1$.
+The finite test for Theorem~\ref{pf:main} will be
+\[
+                         A D\simeq B D .
+\]
+
+\subsection{The finite groups of a system}\label{pf:groups}
+
+For a full system $X$ with entries in $\mu_d$ choose
+an origin at every vertex. At each $e=vu$ write
+\[
+   M_e(a,c)=k_e\, r_{ve}(a)r_{ue}(c)\, L_e(a,c)
+\]
+with $k_e$ the entry at the origins, both one-variable
+functions equal to one at their origins and $L_e$ equal
+to one if either argument is its origin. All the factors
+are uniquely specified.
+
+At $v$ send the letter $a$ to the list
+\[
+            \iota_v(a)=\big(L_e(a,c)\big)_{e\ni v,\,c},
+\]
+using the opposite argument order at the other end.
+Use additive notation for the abelian group $P_v$ generated
+by these lists. Each $\iota_v$ sends its origin to zero.
+There is a pairing, multiplicative in each argument,
+\[
+       B_e:P_v\times P_u\longrightarrow\mu_d,\qquad
+       B_e(\iota_v(a),\iota_u(c))=L_e(a,c).
+\]
+Indeed all relations in either set of generators respect
+these values against every generator on the other side.
+Put $P=\bigoplus_v P_v$. We also use $B_e$ on $P\times P$
+by projection to its two arguments.
+
+Record the following functions on $P_v$:
+\begin{align*}
+ n_v(x)&=\#\{a:\iota_v(a)=x\},\\
+ q_v(x)&=\sum_{a:\iota_v(a)=x}\ \prod_{e\ni v} r_{ve}(a).
+\end{align*}
+For the moment we make three observations about these data.
+
+\begin{enumerate}
+\item For a product of systems the groups are direct sums
+of the respective groups, the pairings are products, and
+both functions multiply on the pairs of coordinates.
+Indeed the generators at pairs with one origin generate each
+individual summand. The two summands are independent by
+evaluation on opposite letters with one coordinate at the
+origin.
+\item Changing the origins changes the coordinates on $P_v$
+by translation. More precisely if the new origins have old
+coordinates $h_v$, the new coordinate of $a$ is identified
+with $\iota_v(a)-h_v$ with the same pairings. To check the
+identification, the new paired values are precisely those
+given by $B_e$ on the two differences. The differences
+generate the same groups and their common kernel against
+all opposite differences is zero by the definition of
+$P_v$. Thus these new centered lists give exactly the
+claimed groups. The one-variable factors at $v$ are each
+multiplied by a function of the old coordinate in $\mu_d$.
+In fact at $e=vu$ that function is
+$B_e(x-h_v,h_u)/r_{ve}(a_0')$ where $a_0'$ is the new origin
+at $v$. Hence $n_v$ and $q_v$ modulo $\mu_m$ transport by
+the coordinate translations, recording zero separately.
+\item On $P$ use
+\begin{equation}\label{pf:amplitude}
+          f(x)=\prod_{e=vu}\big(k_e B_e(x_v,x_u)\big)\prod_v q_v(x_v),
+\end{equation}
+where the first product uses $e=vu$. This is the sum of
+the assignment weights at fixed coordinates. Consequently
+$\sum_x f(x)=p(X)$. It transports exactly by the coordinate
+translations and multiplies on direct sums.
+\end{enumerate}
+
+To record the free part of $q_v$, fix an injective
+multiplicative homomorphism $\lambda$ from the subgroup
+of $F^\times/\mu_m$ generated by the finitely many relevant
+values to $\mathbb R_{>0}$. This is possible since that
+subgroup is free abelian, and can be done after all systems
+in a comparison are given. Use
+\[
+           l_v(x)=\lambda(\overline{q_v(x)})
+       \quad(q_v(x)\ne0),\qquad l_v(x)=0\quad(q_v(x)=0).
+\]
+For isomorphic products \eqref{pf:comparison} all these
+observations give an affine isomorphism on the groups $P$,
+preserving the vertex summands on linear parts, preserving
+the pairings on linear parts, and carrying the functions
+\[
+                         f,\qquad (n_v,l_v)_v
+\]
+exactly. For the last list we use the separate groups $P_v$.
+
+\begin{lem}\label{pf:realize}
+An affine isomorphism of these data for $A,B$ with $f$
+not identically zero implies $AD\simeq BD$.
+\end{lem}
+\begin{proof}
+Use origins at any letters of $A$ and at letters of $B$
+having the corresponding coordinates. They exist by equality
+of the $n_v$. Thus the isomorphism on groups can be taken
+linear. Identify corresponding coordinates. For each
+$v$ the two lists of $q_v$ differ by one common factor
+$s_v\in\mu_m$ on that vertex, including agreement of their
+zeros. Indeed equality of $l_v$ gives root ratios and the
+equality \eqref{pf:amplitude} with common $B_e$ shows that
+the ratios $q_v^B(x_v)/q_v^A(x_v)$ are constant by varying
+one argument at a time on the product of their nonempty
+supports. We have
+\[
+                \prod_v s_v=\prod_e k_e^A/k_e^B .
+\]
+Choose $c_{ve}\in\mu_m$ on the incidences with
+\[
+    c_{ve}c_{ue}=k_e^A/k_e^B,\qquad
+                       \prod_{e\ni v}c_{ve}=s_v .
+\]
+Set the two values first with the correct edge product and
+correct the vertex products on a spanning tree, starting
+from the leaves.
+
+At each coordinate $x_v$ take the list of vectors
+$(r_{ve}(a))_{e\ni v}$ over the letters at that coordinate.
+Multiply the list on the $A$ side by the vector $(c_{ve})_e$.
+After taking the products of both lists with the list of
+$D$ at $v$, the resulting lists agree. Indeed their
+zeroth moments agree by $n_v$. Their moments at all ones
+agree by the choice of $c_{ve}$ and the other surviving
+moments are Galois conjugates. All remaining moments vanish
+on both sides by the construction of $D$. Fourier inversion
+gives the assertion. Matching the two lists bijectively
+at every coordinate now preserves every matrix entry by
+the edge products of the $c_{ve}$ and the common pairings.
+\end{proof}
+
+\subsection{Detecting translations when the sum vanishes}\label{pf:translate}
+
+We record what is supplied by the hypothesis about deletions.
+In the situation of Theorem~\ref{pf:main} neither $A$ nor
+$B$ can be deleted either. Indeed an equality $a^m X=a^m Y$
+in the connected monoid implies $aX=aY$, by applying the
+functions of Lemma~\ref{pk:marks}. This uses their values in
+a field and the fact that all products of $a$ itself are
+connected. The same applies for $b$.
+
+For each of $A,B$ the function $f$ is not identically zero.
+Otherwise some $q_v$ is identically zero. Multiply one edge
+of the system by $-1$. In the proof of Lemma~\ref{pf:realize}
+take $s_v=-1$ at the vertex with $q_v=0$ and one everywhere
+else. The required identities hold, so the two systems
+become isomorphic after multiplication by $D$. This moves
+the sign to $D$, changing its nonzero $p$ to the opposite
+value and giving a deletion. For $W$ nonvanishing of $f$
+already follows from $p(W)\ne0$.
+
+Put $n(x)=\prod_v n_v(x_v)$ on $P$. For any of these three
+systems the following implication holds:
+\begin{equation}\label{pf:scalar}
+ n(x+u)=n(x),\qquad f(x+u)=\theta f(x)
+                    \ \text{for every }x
+                    \quad\Longrightarrow\quad \theta=1.
+\end{equation}
+For $W$ sum the equality for $f$. For the other two systems
+$\theta$ is in $\mu_d$ by translating $d$ times.
+The translation preserves the separate $n_v$, by summing
+out other arguments in $n$. It preserves the supports of
+the separate $q_v$ since their product support is that of
+$f$. Modulo $\mu_m$, the ratio $q_v(x_v+u_v)/q_v(x_v)$
+is constant there by varying the argument at $v$ alone
+in \eqref{pf:amplitude}. Its $d$th power is one and the
+quotient is torsion free. Thus the translation preserves
+the $l_v$ as well. If $\theta\ne1$ the translation gives
+an affine comparison of the system with itself after changing
+one edge by the scalar $\theta^{-1}$. Lemma~\ref{pf:realize}
+again gives a deletion by moving the scalar to $D$. This
+proves \eqref{pf:scalar}.
+
+For any of the three systems form
+\[
+ \begin{split}
+     R_X(z)&=\sum_{x\in P} n(x)n(x+z),\\
+     g_X(x,y)&=f(x)\, n(y)^\tau R_X(x-y)^\rho
+                                       \qquad(x,y\in P),
+ \end{split}
+\]
+with common positive real exponents $\tau,\rho$. These
+functions multiply on direct sums. An affine change of
+coordinates acts on $g_X$ by the same change on both
+arguments. Its support is $\supp f\times\supp n$ since
+$\supp f\subseteq\supp n$ and the correlation is positive
+on all differences in $\supp n$. Choose the exponents so
+that equality of two nonzero absolute values of $g_X$
+forces equality of the three positive factors separately.
+This just avoids finitely many proper lines in the parameter
+plane. The choices can be made after the unknown $W$ has
+been given, since the final test does not use them.
+
+If translation of the arguments by $(u,v)$ preserves
+$|g_X|$, then $v$ is a period of $n$, and by taking $x=y$
+in the support, $R_X(u-v)=R_X(0)$. Equality in
+Cauchy--Schwarz gives that $u-v$ is a period of $n$ as
+well. Thus $u$ is a period of $n$. If this translation
+takes $g_X$ to a scalar multiple of itself, the same scalar
+works for $f$ under translation by $u$, so the scalar is
+one by \eqref{pf:scalar}.
+
+\subsection{Characteristic functions and their quotients}\label{pf:weyl}
+
+We will cancel the common summand in the affine comparison
+of the data. For clarity we give the finite harmonic analysis
+used in that step. For any finite abelian group $P$ of odd
+order write $P^\vee$ for its group of complex characters.
+On $S=P\oplus P^\vee$ use the nondegenerate alternating
+pairing
+\[
+     [ (u,\chi),(v,\psi) ]=\psi(u)\chi(v)^{-1}.
+\]
+On functions on $P$ the Weyl operators
+\[
+             D_{u,\chi}g(x)=\chi(x+u/2)g(x+u)
+\]
+are unitary. We use $1/2$ on groups of odd order.
+For $s,t\in S$ direct multiplication gives
+\[
+     D_sD_t=[s/2,t]D_{s+t},\qquad D_sD_t=[s,t]D_tD_s.
+\]
+They form an orthogonal basis of the full matrix algebra
+for the trace inner product, since all but the identity
+have trace zero. Write
+\[
+        c_g(s)=\frac{\sum_x\overline{g(x)}(D_sg)(x)}
+                              {\sum_x |g(x)|^2}
+                     \qquad(g\ne0).
+\]
+Thus $c_g$ determines the orthogonal projection onto the
+line of $g$ and determines $g$ up to a nonzero scalar.
+All these characteristic functions multiply on products of
+functions on direct sums.
+
+Use the subgroups
+\[
+       K=\{s:|c_g(s)|=1\},\qquad L=K^\perp .
+\]
+Equality in Cauchy--Schwarz means $D_s g=c_g(s)g$ at $K$.
+By the commutator formula $K$ is an isotropic subgroup and
+$c_g|_K$ is a character. Also $L$ is generated by the support
+of $c_g$. Indeed its support is contained in $L$ by conjugating
+by $D_k$, $k\in K$. Conversely an element pairing trivially
+with the entire support acts by a Weyl operator commuting
+with the projection onto the line of $g$, by the trace basis
+expansion. It therefore belongs to $K$. Take orthogonal
+complements to get the assertion.
+
+We can make $c_g|_K=1$ by a translation whenever every
+pure translation preserving the line of $g$ fixes $g$.
+Indeed the character is already one on $K\cap P$, so it
+factors through the projection of $K$ to $P^\vee$. Extend
+it to a character of $P^\vee$, hence evaluation at a point
+of $P$. Translating by that point removes the character,
+since replacing $g(x)$ by $g(x+t)$ multiplies
+$c_g(u,\chi)$ by $\chi(-t)$.
+
+Use this for $g_X$ on $P\oplus P$, by
+\S\ref{pf:translate}. We can use a translation by $(t,t)$.
+In fact any Weyl operator preserving the line of $g_X$
+uses a trivial character on the second argument. Its
+translation preserves the absolute values, and the ratio
+of the translated function to the original on their support
+is $f(x+u)/f(x)$, independent of $y$. Thus the second
+character must be constant on $\supp n$, which affinely
+generates $P$. So any translation on the first variable
+that removes the character on $K$ can be used on both
+variables at once.
+
+Use also the functions $n_v,l_v$ on $P_v$. The same
+chosen translations make their characters trivial on
+their own stabilizers. For a nonnegative function $g$,
+the condition $D_{u,\chi}g=c_g(u,\chi)g$ implies that
+$u$ is a period and $\chi$ is constant on the support,
+with $\chi(u)=1$. For $n_v$ the support affinely generates
+$P_v$, so that constant must be one. The support of $l_v$
+is the projection of the first argument of $\supp g_X$
+to $P_v$. A character constant there gives a pure modulation
+constant on the support of $g_X$, hence has value one
+after the translation. We use the same chosen translation
+on both occurrences of the common summand. The translated
+origins here are allowed to be arbitrary group points,
+since this is an argument on the affine data.
+
+Under this normalization $c_g$ on $L$ descends to a
+function $c$ on $Q=L/K$. Indeed $D_k g=g$ for $k\in K$
+and $[s/2,k]=1$ for $s\in L$. Use the induced alternating
+pairing on $Q$. This pairing is nondegenerate, and
+\begin{equation}\label{pf:peak}
+     c(0)=1,\qquad |c(q)|<1\ (q\ne0),\qquad
+                    \langle\supp c\rangle=Q .
+\end{equation}
+The subgroups $K,L$ and quotient $Q$ take direct sums under
+products. Use this construction separately for each
+function, with doubled group $P\oplus P$ for $g_X$ and
+the group $P_v$ for each vertex function.
+
+If $g_X(x)=g_Y(Tx+t)$ for a group isomorphism $T$, the
+induced map on the Weyl groups is
+\[
+               T_* = T\oplus (T^{-1})^\vee .
+\]
+It carries the subgroups to the corresponding ones. In the
+normalization just made, $(t,1)$ belongs to $L_Y$, as seen
+by comparing the characters on $K$. With bars denoting
+the induced quotient maps and classes, direct substitution
+gives
+\begin{equation}\label{pf:affine}
+        c_X(q)=[\bar t,\overline{T_*} q]^{-1}
+                                      c_Y(\overline{T_*} q),
+\end{equation}
+where $\bar t$ denotes the class of $(t,1)$.
+Conversely, if $T_*$ carries the subgroups to one another,
+$(t,1)\in L_Y$ and this formula holds, it holds before
+passing to the quotients too, with zero values outside
+$L_X,L_Y$. Thus $g_X(x)$ and $g_Y(Tx+t)$ differ only by a
+constant factor.
+
+\subsection{The direct factors seen on a quotient}\label{pf:rigid}
+
+Consider on $Q$ a function satisfying \eqref{pf:peak}.
+An orthogonal splitting $Q=Q_1\oplus Q_2$ for the alternating
+pairing is a splitting of the function if
+$c(q_1+q_2)=c(q_1)c(q_2)$. This condition is unchanged on
+multiplying $c$ by a character.
+
+\begin{lem}\label{pf:commute}
+The projections for all these splittings commute. There is
+a unique finest orthogonal splitting of the function into
+nonzero factors, with the empty splitting for the zero
+group. For a product of functions on a direct sum this
+finest splitting is the union of the finest splittings
+of the two factors.
+\end{lem}
+\begin{proof}
+Let $w=|c|$. Some convolution power $w^{*n}$ is strictly
+positive on $Q$, since the support contains zero and
+generates $Q$. It has no nonzero period. Indeed the
+characters in its Fourier support are exactly those in
+the Fourier support of $w$, so the groups of periods
+coincide. The unique maximum of $w$ at zero excludes
+a nonzero period.
+
+The real function $b=\log(w^{*n})$ is a sum of functions
+on the two summands of each splitting, by factorization
+of convolution. Write $\Delta_u b(x)=b(x+u)-b(x)$.
+For the projection $e$ of a splitting one has
+\[
+                  \Delta_{eu}\Delta_v b
+                        =\Delta_u\Delta_{ev} b .
+\]
+Both sides retain just the second difference of the
+summand on $eQ$. If $e,j$ are two such projections,
+sliding them to the second and third arguments gives
+\[
+ \Delta_{ej u}\Delta_v\Delta_z b
+      =\Delta_u\Delta_{ev}\Delta_{jz} b
+      =\Delta_{je u}\Delta_v\Delta_z b .
+\]
+Hence every second difference of $\Delta_{(ej-je)u}b$
+vanishes. On a finite group a real function with vanishing
+second differences is constant, since its first differences
+are constant and must sum to zero on every cyclic orbit.
+The constant first difference of $b$ obtained here is
+itself zero. As $b$ has no nonzero period this proves
+$ej=je$.
+
+Commuting orthogonal projections refine one another by
+their intersections. The function still factors on this
+refinement by restricting each splitting to the other
+summands. Refining over the finite collection gives the
+assertions.
+\end{proof}
+
+\subsection{Lifting through a finite algebra}\label{pf:lift}
+
+We record the linear algebra needed to pass from the
+quotients to the original groups. For a ring with involution
+$*$ write $u:e\to f$ for $u\in fRe$ where $e,f$ are
+self-adjoint idempotents. Call it an isometry if
+$u^*u=e$ and $uu^*=f$.
+
+\begin{lem}\label{pf:ring}
+Let $R$ be a finite ring with identity and involution in
+which $2$ is invertible, and $I$ a two-sided ideal stable
+under the involution. Suppose $e,f,g$ are mutually
+orthogonal self-adjoint idempotents. If $e+g$ and $f+g$
+are isometric and $u:e\to f$ is an isometry modulo $I$,
+then some actual isometry $e\to f$ is congruent to $u$
+modulo $I$.
+\end{lem}
+\begin{proof}
+Pass first to the semisimple quotient by the Jacobson
+radical $J$, which is nilpotent and stable under $*$.
+This quotient is a product of matrix algebras over
+finite fields by the Artin--Wedderburn theorem and the
+finite division ring theorem. In it, cancellation of $g$
+holds on each orbit of simple factors under $*$. On an
+exchanged pair of factors this is cancellation of dimensions.
+Indeed an invertible map of the two image spaces in one
+factor specifies the other map by inverse adjoint. On a
+fixed matrix algebra the involution is adjoint to a
+nondegenerate symmetric, alternating or Hermitian form.
+For this description compose the involution with transpose
+and the induced field automorphism to obtain an inner
+automorphism. The resulting matrix of the form equals its
+conjugate transpose up to a scalar of norm one, giving
+the symmetric or alternating cases over a fixed field and
+the Hermitian case after scalar adjustment over a quadratic
+extension. The projections give orthogonal decompositions
+into nondegenerate spaces. Cancel the common summand by
+Witt cancellation over fields of odd characteristic.
+
+The image of $I$ in this product consists of whole simple
+factors, stable under $*$. On these factors choose an
+isometry as just proved. On the other factors use the given
+one modulo $I$. Lift the adjustment to $fIe$, giving
+$v:e\to f$ congruent to $u$ modulo $I$ and isometric modulo
+$J$. In the corner with identity $e$, write
+$v^*v=e+r$, with $r$ self-adjoint in $I\cap J$. The
+truncated series for $(1+r)^{-1/2}$, whose denominators
+are powers of two, gives a self-adjoint inverse square root
+congruent to $e$ modulo $I\cap J$. Multiplying $v$ by it
+on the right gives $s$ with $s^*s=e$. Then $f-ss^*$ is
+an idempotent in $J$ and hence zero. This proves the lemma.
+\end{proof}
+
+\subsection{Routing the factors through the common summand}
+
+\begin{proof}[Proof of Theorem~\ref{pf:main}]
+We have reduced to the affine comparison in
+\S\ref{pf:groups}. Normalize the functions by translation
+as in \S\ref{pf:weyl}, denoting the resulting comparison
+by
+\[
+ T:P_A\oplus P_W\longrightarrow P_B\oplus P_W,\qquad
+ T=\begin{pmatrix}\alpha&\beta\\ \gamma&\delta\end{pmatrix},
+ \qquad \text{translation }(t_B,t_W).
+\]
+Here $T$ denotes the linear part. For each function in our
+list $g_X,(n_v,l_v)_v$ the induced map $T_*$ on Weyl
+groups is an isometry
+for the alternating pairing, with quotient map
+$\overline{T_*}$ as in \eqref{pf:affine}. We use the
+restriction to the appropriate vertex for a vertex function,
+and two equal copies of the affine map for $g_X$.
+The same is true of the inverse comparison.
+
+We specify one ring in which all the maps are compared.
+On $P=P_A\oplus P_B\oplus P_W$ use the direct sums of
+the pairings $B_e$ and take the ring $R$ of operators
+on $P\oplus P^\vee$ of the form
+\[
+                  u\oplus v^\vee,\qquad
+             (u\oplus v^\vee)^*=v\oplus u^\vee .
+\]
+Impose the following conditions.
+\begin{enumerate}
+\item The two maps $u,v$ preserve the vertex grading.
+For each $B_e$ require
+\[
+  B_e(ux,y)=B_e(x,vy),\qquad B_e(vx,y)=B_e(x,uy)
+                                           \quad(x,y\in P).
+\]
+\item The operator and its adjoint preserve $K,L$ for
+each function, on the direct sum of the three systems,
+using just the given vertex group for a vertex function
+and two equal copies of the operator for $g_X$.
+\end{enumerate}
+These are additive and multiplicatively closed conditions.
+The displayed involution is the adjoint for the alternating
+pairing on the Weyl group, also after restriction to a
+vertex. Thus the induced operators on each $Q$ respect
+the involution. Take $I$ to be the intersection of the
+kernels of the maps to those endomorphism rings. It is
+a two-sided ideal stable under $*$. This finite ring $R$
+has $2$ invertible by odd order, and the three summand
+projections $e_A,e_B,e_W$ belong to it. These assertions
+include the trivial case of zero groups.
+
+In $R$ the operator $T_*$, extended by zero, gives an
+isometry $e_A+e_W\to e_B+e_W$. Its adjoint uses the inverse
+comparison. Denote its four blocks by
+$\alpha_*,\beta_*,\gamma_*,\delta_*$. They are obtained
+by the indicated projections, so belong to $R$. Their
+parts on the primal groups are the blocks of $T$. Here
+the star subscript for a block always denotes this
+restriction of the whole operator.
+
+Fix one of the functions and work on its $Q$ spaces.
+By Lemma~\ref{pf:commute} and \eqref{pf:affine},
+$\overline{T_*}$ sends the finest factors for $A,W$
+bijectively to those for $B,W$. Multiplication by the
+character in \eqref{pf:affine} does not change the
+splittings. Identify the two lists for $W$. Each factor
+of $A$ now starts a path ending at a factor of $B$.
+Indeed every intermediate factor has exactly one predecessor
+and one successor, so only cycles disjoint from the paths
+can remain. Each path transports its factor by isometries.
+
+Take $N$ greater than the number of factors of $W$ for
+each function. In $R$ put
+\[
+       U=\alpha_*+
+                \sum_{j=0}^{N-1}\beta_*\,\delta_*^j\gamma_*,
+       \qquad
+       h=t_B+\sum_{j=0}^{N-1}\beta\,\delta^j t_W\ \in P_B .
+\]
+Zeroth powers here use the identity on the $W$ summand.
+On each quotient $Q$ the first formula is precisely the
+isometry along the paths. Each summand acts on those
+starting factors reaching the end at its indicated time
+and is zero on all other starting factors. In particular
+$U:e_A\to e_B$ is an isometry modulo $I$.
+
+For the same quotient the translation $(h,1)$ belongs to
+$L_B$ since the original translation belongs to $L_B\oplus L_W$
+and the blocks preserve these subgroups. In this assertion
+and the following formula project $h$ to its vertex or
+duplicate $h$ as required. We have
+\begin{equation}\label{pf:route}
+                c_A(x)=[\bar h,\bar U x]^{-1} c_B(\bar U x).
+\end{equation}
+For a single starting factor, apply \eqref{pf:affine}
+successively to its image along the path, putting zero in
+all other factors. Each intermediate characteristic function
+on $W$ is replaced by the next expression, without dividing
+by any of its values. Transport the character from each
+intermediate factor to the last one by the isometries along
+the rest of the path. Its translation contribution is the
+projection of $\beta\delta^j t_W$ there, with $j$ the number
+of further steps inside $W$. Factors in cycles never reach
+an output in $B$. Together with $t_B$ this gives exactly
+the second formula defining $h$. Multiplying over the
+starting factors gives \eqref{pf:route} by orthogonality
+and the splitting of the functions.
+
+Apply Lemma~\ref{pf:ring} to lift $U$ to an actual isometry
+with the same actions on all the quotients. Such an
+isometry has the form $S\oplus(S^{-1})^\vee$ on the two
+summands in question, where $S:P_A\to P_B$ is a grading
+preserving isomorphism. The adjoint equations for $B_e$
+say that $S$ preserves all these pairings. Undoing the
+passage to the quotients in \eqref{pf:route} shows that
+the affine map $x\mapsto Sx+h$ preserves each of
+$g_X,n_v,l_v$ up to a scalar, using the map twice on
+$g_X$. Undo the initial translations. For $n_v,l_v$ the
+scalar is one, since their positive sums agree by summing
+the initial product comparison and cancelling the positive
+sum at $W$. Therefore $n$ agrees and so does its correlation
+with the corresponding change of linear coordinates.
+The two functions $f$ now agree up to a scalar by the
+formula for $g_X$. This scalar belongs to $\mu_m$ by
+\eqref{pf:amplitude} at any nonzero value, since the $l_v$
+agree. Take $m$ copies of the affine comparison to remove
+the scalar. Lemma~\ref{pf:realize} gives
+$A^{\otimes m}D\simeq B^{\otimes m}D$. As $A,B$ were
+already $m$th powers, separation by the multiplicative
+functions in $F$ gives $AD\simeq BD$, as in the initial
+reduction. The converse uses the displayed factor $D$ and
+$p(D)\ne0$ directly.
+\end{proof}
+
+\subsection{The two comparisons with independent factors}
+
+\begin{proof}[Proof of Corollary~\ref{pf:all}]
+We explain the finite tests for \eqref{pk:erase} and
+\eqref{pk:move}. These two arguments allow arbitrary $d$
+dividing $m$. Write the two multipliers in the comparison
+as $a,b$, with $b=a$ in the deletion test. By fullness the
+products with connected comparison systems are connected,
+as at the start of the section. We have local bijections
+\[
+                  (s,x)\longmapsto(t,y)
+\]
+using the alphabet of $a$ and the first system on the left
+and the alphabet of $b$ and the second system on the right.
+Use the connected components of the bipartite transition
+graph at each vertex, with edges labeled $(s,t)$. Choose
+one such component at each vertex. The products restricted
+to the chosen states are still isomorphic.
+
+For a given tuple of components the state matrices on each
+edge are either zero on both sides or nowhere zero on both
+sides. Indeed the multiplier matrices are full, and pairs
+of simultaneous transitions connect all pairs of states of
+the same parity by equalizing path lengths with reversals.
+The two sums split over the tuples of components. For a
+deletion take a tuple with different sums, necessarily using
+full matrices at all edges. For \eqref{pk:move} take one
+with both sums nonzero. If no such tuple exists, use one
+with nonzero left sum and one with nonzero right sum.
+Both use full matrices, so all four restricted systems
+belong to $\mathcal M$, and cross multiplication gives a
+deletion of $a$ as in Proposition~\ref{pk:height}. This is
+excluded. Conversely, full comparison systems are allowed
+witnesses for these two tests.
+
+On these connected transition graphs use the proof of
+Lemma~\ref{cp:split}. The ratio at two transitions labeled
+$\lambda=(s,t)$ and $\mu=(s',t')$ is now
+\[
+             D_e(\lambda,\mu)=
+               M_{a,e}(s,s')/M_{b,e}(t,t')\in\mu_d .
+\]
+Neither that proof nor the decomposition
+\eqref{cp:pieces} requires the two alphabets or the two
+multiplier matrices to be identical. Choose one anchor
+transition at each vertex and the label of any one incident
+transition at every state. As in \eqref{cp:form}, after
+common scaling of the two state matrices at an edge,
+they are products of two one-variable factors and a mixed
+table on these labels. All factors and the two mixed
+tables can be chosen in $\mu_d$ since all the ratios are
+in this group. This uses connectedness for the propagation,
+with unused mixed entries filled arbitrarily in $\mu_d$.
+Each state therefore has a finite record consisting of
+its selected label and one factor per incident edge.
+
+For completeness, enumerate the possible records, mixed
+tables and supports of transitions between the records.
+Check the comparison equations directly on the selected
+pairs of transition types at every edge. Use positive
+rational multiplicities of the selected records and
+transitions. At each left record and each $s$ require the
+sum over transitions leaving that record with input $s$ to
+equal its multiplicity. Use the corresponding right
+equations for every $t$. These homogeneous rational linear
+equations suffice. After clearing denominators one can
+distribute the copies at each record once for each letter
+and match the two lists of each transition type. The
+resulting bijections satisfy the comparisons by the direct
+check, regardless of whether the new transition graphs are
+connected.
+
+The two state sums using the displayed factors are
+polynomials in the multiplicities over $F$. For deletion
+require their difference nonzero, and for the other
+comparison require their product nonzero. These are finite
+tests. Check feasibility of strict positivity and, if
+feasible, that the required polynomial is not identically
+zero on the rational solution space. The positive region
+is relatively open with dense rational points. Scaling
+to clear denominators multiplies both sums by the same
+positive factor. This completes the two tests and
+Theorem~\ref{pf:main} supplies the last one.
+\end{proof}

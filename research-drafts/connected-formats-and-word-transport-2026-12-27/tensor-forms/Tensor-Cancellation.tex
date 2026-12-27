@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Cancellation by conditional labels},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Cancellation by conditional labels}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\block}{\mathcal H}
+\newcommand{\markq}{\mathcal M_Q}
+\newcommand{\bq}{\mathcal B_Q}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Cancellation by conditional labels\\[5pt]\large Compatible comparisons and arithmetic classes}
+\author{Jason Gray and Nick Etz\\[3pt]\small Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multiplier can cancel even though its labels admit no simultaneous
+rational choice. With zero descent class, over any field of
+characteristic zero we prove an exact criterion for arbitrary
+dependencies among the labels. It asks whether odd alternating words
+on triples agree in all finite quotients. Failure gives two permutation
+forms as witnesses. Agreement gives a single rational comparison of
+the original tensors. The general decision theorem in
+\emph{Deciding simultaneous word comparisons} now settles
+this test on every finite diagram. We obtain a terminating nilpotent test for
+connected pair projections and a separate decision procedure for
+alphabets of size at most four. We exhibit a failure invisible to
+signed marginals. For arbitrary finite alphabets a relative
+lower central series bound follows from the higher van Kampen
+theorem and Curtis' connectivity theorem. Lifting over a common
+quotient gives a terminating test whenever each two-position
+projection has at most three components. A gluing theorem handles
+nested readings and permits missing sections on binary and ternary charts. For every four-site
+multiplier over a number field
+we give a finite test including arbitrary descent classes. The second
+test also works in any number of sites for one full digit above
+arbitrary triples. For general ancestry and classes we characterize
+cancellation with the upper labels held fixed, and remove that
+restriction when the nonzero character sums have no distinct
+root-of-unity ratios and the residual upper class vanishes.
+Finally, over any characteristic-zero field, after a test on
+the full digit we reduce arbitrary failure to one Galois
+extension and one missing site. We give an equivalent matrix
+test with unbounded sizes and construct witnesses of polynomial
+size in the test data. On five sites with a singleton full
+digit and quadratic Fourier phases a finite abelian group
+calculation decides cancellation, even for conditional lists
+and nonsplit facet alphabets. With one letter at each
+triple context we decide all classes by comparing two finite
+weighted models. With arbitrary conditional lists we prove
+that forms with a single full label witness every failure.
+The decision procedure extends to all connected bipartite
+Fourier supports, partial matchings and, for rational letters, matched
+blocks with arbitrary weights and connected support inside
+each block. In particular identical row neighborhoods and
+zeros inside a matched pair of parts can occur together.
+A cyclic sum of products handles certain larger
+disconnected tables. We decide cancellation for all
+five-site forms over number fields with one full letter
+and at most three letters at each facet. This allows
+arbitrary Galois actions, conditional lists and classes.
+In the unrestricted five-site case with one full letter a
+finite list of equations on profinite words suffices, using
+matrix readings over inverse limits of finite groupoid algebras.
+\end{abstract}
+
+\paragraph{Conventions.}
+Fix a characteristic-zero field $k$, $\Gamma=\Gal(\kk/k)$ and a finite ordered set $V$ of at least two sites. Use nonzero finite-dimensional concise tensors, with full singleton flattening ranks. Isomorphism means independent invertible changes at the sites over $k$. Products group legs at the same site. A \emph{form} is a tensor which over $\kk$ is isomorphic to
+\[
+ \prod_{H\subseteq V,\ |H|\ge2}D_H(a_H),\qquad
+          D_H(a)=\sum_{j=1}^a\bigotimes_{i\in H} e_{i,j}
+\]
+with trivial legs outside $H$. A form $A$ \emph{cancels} if $AR\iso AS$ implies $R\iso S$ for all such tensors $R,S$.
+
+Recall \cite[Theorem 1.1]{Forms}. Besides the sizes the data of a form $A$ are a finite Galois action on the diagram
+\[
+      P_F=\prod_{H\supseteq F,\ |H|\ge3}[a_H]\qquad(F\subseteq V)
+\]
+with its projections and a class $\xi_A\in H^2(k,Z_2(P))$ subject to pair index bounds. The coefficient torus consists of pair scalar functions whose signed products are one at each site assignment. The permutations of a digit may depend on the values of strictly larger supports containing it. A marking fixes the diagram. Products take Cartesian products of diagrams and add pulled-back classes. If $L$ splits the diagram then the order of $\xi_A$ divides $[L:k]\operatorname{lcm}_{i<j}a_{\{i,j\}}$ by \cite[Lemma 2.2]{Powers}.
+
+\paragraph{The tests.}
+Theorem~\ref{cw:main} extends \cite[Theorem~6.1]{Action} beyond chains.
+The test concerns only a finite diagram, but a priori uses infinitely
+many levels. Theorem~\ref{nw:test} identifies a family with a finite
+bound on the nilpotency class needed.
+The general termination result for this word problem is
+\cite[Theorem~7.1]{WC}. It also applies to the marking
+criterion of Theorem~\ref{ca:main} and to the word diagrams
+of \S\S\ref{sw:chapter}, \ref{trw:chapter} and
+\ref{ip:chapter}. This uses comparisons induced by maps
+of finite alphabets. Equations between paths of general
+transition graphs need further arguments.
+Theorem~\ref{cc:main} treats
+arithmetic classes. It uses a different separation argument in which
+one repeats a component of an incidence diagram while keeping the rest
+of the diagram fixed. For arbitrary supports, Theorem~\ref{ca:main}
+allows a separate word on each triple for each Fourier coordinate.
+Proposition~\ref{ca:separate} isolates the remaining sums of phases
+when all markings are forgotten. Theorem~\ref{fl:main} returns
+to the word equations, solving them for at most four letters per
+variable. For larger alphabets Theorem~\ref{cu:intersection} and
+\S\ref{cu:row} bound the depth of the constraints relative to each
+pairwise common quotient. Theorems~\ref{rw:common} and
+\ref{rw:test} use integer lifts of words in each common quotient
+to treat overlapping projections. Finally Theorems~\ref{fc:reduction}
+and \ref{fc:main} reduce the general arithmetic question to
+a unit test and a family of matrix tests.
+Theorems~\ref{hp:main} and \ref{hp:lists-main} treat the
+first interactions between two facets by a linear system on
+the original letters. We return to the word problem in
+Theorem~\ref{ow:main} and Corollary~\ref{ow:sections}, then
+remove quadraticity for single-letter tables in
+Theorem~\ref{ap:general}. Theorems~\ref{cp:all}
+and \ref{cp:main} treat conditional lists by combining paths,
+Fourier transforms, positive Laurent solutions and weighted
+models. Corollary~\ref{cp:universal} leaves just the size of
+a local permutation unbounded for arbitrary zero sets. Theorem~\ref{cs:main}
+uses the overlap metric of a bipartite graph to include all
+connected supports in the finite test. Theorems~\ref{ms:main}
+and \ref{bp:main} use walks and fixed points to handle
+disconnected supports. Proposition~\ref{bp:product} allows
+factoring the tables before applying the tests.
+We return to gluing in Theorems~\ref{tw:main}
+and \ref{tag:main}. A letter in an unavailable color records
+where two projected words diverge. Theorem~\ref{fp:main}
+removes a basis-preservation restriction for maps of free
+products. Theorems~\ref{sw:main} and \ref{sw:encode}
+give a two-way reduction between general letter diagrams
+and five-site tables with arbitrary supports and no distinct
+nonzero entries differing by roots of unity.
+Theorem~\ref{tm:main} removes the two-section
+condition from the three-color charts, using finite covers of
+graphs and a simultaneous correction of the three projections.
+Theorem~\ref{iw:main} lifts relative agreements through
+injections of the colors, even on a loop inducing a permutation.
+Theorems~\ref{pr:monoid} and~\ref{pr:main} retain the
+pointed projective class of a matrix component.
+Theorem~\ref{mm:main} uses a finite field test even when
+opposite phases have the same pointed class.
+Theorem~\ref{al:equivalence} splits the product equations
+on the original state sets. After the support test,
+Corollary~\ref{al:phase} leaves matrices with entries zero
+or roots of unity and transitive projective automorphisms
+on the nonzero entries.
+Theorems~\ref{rf:main} and~\ref{tl:main} lift along refinements
+and allow arbitrary permutations on charts with at most
+three colors. Theorem~\ref{tcw:main} treats rows with at
+most three components on each pair of positions, including
+all systems through five letters. Theorem~\ref{pk:component}
+selects a unique component of a product by integer signed
+sections. Theorem~\ref{pk:test} applies this to the phase
+equations with shared states. On a fixed graph with trivial
+Galois group and full component matrices,
+Theorems~\ref{pf:main} and~\ref{of:main} replace an unbounded
+common system by a single explicit list of roots of unity
+when the group of mixed ratios has no element of order two.
+Theorem~\ref{ob:main} makes the resulting test uniform
+over graphs for matching blocks of arbitrary rank. In
+\S\ref{ef:chapter} we remove division by two from the phase
+calculation. Theorem~\ref{dy:main} then bounds a common
+factor without any restriction on the mixed ratios, and
+Theorem~\ref{ab:main} gives the decision procedure for
+arbitrary entries in matched blocks. For sparse blocks with
+connected supports, Theorem~\ref{sf:main} makes the common
+system full. Propositions~\ref{sb:independent} and~\ref{sb:uniformprop}
+reduce the remaining question to a bound for that common system.
+Theorem~\ref{sc:main} removes a common nondeleted sparse
+factor from a comparison of two full systems after powering
+and adjoining a full factor of nonzero sum. It uses signed
+weights and simultaneous comparisons on repeated classes.
+Theorem~\ref{sd:main} then decides all matched connected
+blocks. With unrelated partitions, Theorem~\ref{tp:main}
+replaces arbitrary finite lifts of finitely many transition
+patterns by one diagram of profinite paths. The
+patterns suffice in particular under the separation tests
+of \S\ref{tp:extensions}. Theorem~\ref{ta:main}
+and Corollary~\ref{ta:group} handle all five-site tables
+with one full letter, including arbitrary Galois actions,
+by finitely many profinite words with matrix readings.
+The succeeding sections give stopping bounds, culminating
+in Theorem~\ref{tall:main} for arbitrary tables through
+three letters per facet. Proper pairs require cyclic
+averages at conflicts (\S\ref{tcy:chapter}), synchronized
+comparisons (\S\ref{tds:synchronize}) and a bounded
+interval of permutations (\S\ref{tall:add}).
+For larger alphabets Theorem~\ref{trw:main}
+gives word tests on the surviving classes.
+Theorem~\ref{ip:main} uses linear congruences on
+the incidences to make the first test exact.
+Proposition~\ref{ir:characterize} reconstructs
+arbitrary comparisons from one weighted coefficient
+and ordinary marks. Theorem~\ref{ir:main} gives a
+termination bound from a bound on individual edge ranks.
+For rational letters and full projections with rank one
+support components, Theorem~\ref{ti:main} proves such a
+bound from connectedness of two relations at each
+star. Theorem~\ref{ig:main} gives an exact reduction to
+relations without that hypothesis. When some of the
+arguments instead pass the polymorphism test of
+Lemma~\ref{ppat:finite}, Theorem~\ref{ipa:main}
+gives a finite diagram of profinite paths.
+
+Theorem~\ref{ipe:restriction} uses balanced mixed
+moments of several rows. This yields a decision
+procedure with arbitrary internal ranks in
+Theorem~\ref{iin:main} and labeled path comparisons
+in Theorem~\ref{idg:main}. Theorem~\ref{pof:main}
+separates the comparison up to the orbits of
+diagonal scalings in complete generality on the
+primary component pairs.
+
+Propositions~\ref{ppj:code} and \ref{ppj:simplecriterion}
+extend the bounded pattern test to sparse relations.
+Theorems~\ref{ppe:main}, \ref{pfl:main} and \ref{pge:main}
+eliminate a type whose letters determine the other arguments,
+including zero coefficients and changes of names.
+Theorem~\ref{pge:chain} decides the case of nested
+readings with permutations. Corollary~\ref{pgf:chain}
+allows a nontrivial action on conditional letters by
+requiring passage to the coarser readings.
+
+See also \cite{Paths} for a criterion
+using weighted paths in the unmarked case with arbitrary classes.
+
+\input{cancellation-words}
+\input{nilpotent-words}
+\input{colored-cancellation}
+\input{colored-ancestry}
+\input{four-letter-words}
+\input{cubical-words}
+\input{relative-words}
+\input{facet-cancellation}
+\input{higher-phases}
+\input{overlap-words}
+\input{arbitrary-phases}
+\input{conditional-phases}
+\input{connected-phases}
+\input{matching-phases}
+\input{block-phases}
+\input{three-color-words}
+\input{tagged-words}
+\input{free-product-words}
+\input{support-words}
+\input{two-missing-words}
+\input{injective-words}
+\input{phase-reduction}
+\input{modular-moments}
+\input{alternative-products}
+\input{refined-words}
+\input{ternary-loops}
+\input{three-component-words}
+\input{connected-packets}
+\input{phase-feedback}
+\input{odd-feedback}
+\input{odd-blocks}
+\input{even-feedback}
+\input{dyadic-buffers}
+\input{arbitrary-blocks}
+\input{sparse-feedback}
+\input{sparse-blocks}
+\input{sparse-sections}
+\input{sparse-cancellation}
+\input{sparse-decision}
+\input{template-paths}
+\input{transition-algebras}
+
+\input{transition-locality}
+\input{matched-covers}
+
+\input{partial-covers}
+\input{binary-images}
+\input{singleton-blocks}
+
+\input{ternary-boundary}
+\input{ternary-stars}
+\input{ternary-returns}
+\input{ternary-connected}
+\input{ternary-auxiliary}
+\input{ternary-points}
+
+\input{ternary-projected}
+\input{ternary-cyclic}
+\input{ternary-disconnected}
+\input{ternary-all}
+
+\input{transport-words}
+\input{incidence-phases}
+\input{incidence-ranks}
+\input{transverse-incidences}
+\input{polymorphism-patterns}
+\input{incidence-graphs}
+\input{incidence-paths}
+\input{incidence-periods}
+\input{indexed-incidences}
+\input{index-paths}
+\input{period-orbits}
+\input{projection-sections}
+\input{projection-elimination}
+\input{projection-layers}
+\input{projection-actions}
+\input{projection-leaves}
+\input{projection-families}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Lovasz} L.~Lov\'asz, \href{https://lovasz.web.elte.hu/bookxx/hombook-almost.final.pdf\#page=83}{Large Networks and Graph Limits}, Lemma~5.38, pp.~71--72.
+\bibitem{Dong} R.~Dong, \href{https://doi.org/10.1137/25M1763640}{Semigroup algorithmic problems in metabelian groups}. See \href{https://arxiv.org/pdf/2304.12893\#page=12}{arXiv:2304.12893}, Theorems~3.8--3.9 and the proof in \S6.
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, 26 December 2026.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex}{Cancellation and equal powers}, 26 December 2026.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997, Chapter 2.
+\bibitem{Action} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Action.tex}{Multiplication on arbitrary tensors}, \S\S2--6.
+\bibitem{Chevalley} C.~Chevalley, \href{https://doi.org/10.2969/jmsj/00310036}{Deux Th\'eor\`emes d'Arithm\'etique}, \emph{J.~Math. Soc. Japan} \textbf{3} (1951), 36--44.
+\bibitem{SerreH} J.-P.~Serre, \emph{Topics in Galois Theory}, 2nd ed., A K Peters, 2008, Chapter~3.
+\bibitem{Class} J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory}, Ch.~VIII.
+\bibitem{Genus} \href{https://github.com/Jason1649/Math/blob/4c67d3d9c/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, \S2.
+\bibitem{Milne} J.~S.~Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems}, 2nd ed., 2006, I, Theorem~4.10(c).
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/8bc8fad69/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, Theorem~1.1.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, \S2.
+\bibitem{WC} \href{https://github.com/Jason1649/Math/blob/b41682931/research/tensor-galois/tensor-forms/Word-Comparisons.tex\#L769}{Deciding simultaneous word comparisons}, \S\S1, 7.
+\bibitem{Paths} \href{https://github.com/Jason1649/Math/blob/520612cd3/research/tensor-galois/tensor-forms/Tensor-Paths.tex}{The path criterion for cancellation}, 27 December 2026.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+1365 signed-flow replays are equivariant, including 84 exchange-fixed endpoints separated by parity
+the combined flow also separates a three-cycle-fixed endpoint on three essential colors
+3645 exhaustive and 156 seeded finite matrix readings are retained
+1014 emissions are coarse loops, reaching radius 12 within bound 13
+249 specified-tree paths are fixed, including 232 nonloops
+585 compatible map checks each for collapse, exchange and injection, creating 56 new backtracks
+8 nonloop congruences at finer gamma_1 are preserved, 8 still nontrivial at the next depth
+8 nonloop congruences at finer gamma_2 are preserved, 8 still nontrivial at the next depth
+8 nonloop congruences at finer gamma_3 are preserved, 8 still nontrivial at the next depth
+2 nonloop congruences at finer gamma_4 are preserved, 2 still nontrivial at the next depth

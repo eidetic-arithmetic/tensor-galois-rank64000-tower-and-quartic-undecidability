@@ -1,0 +1,382 @@
+\section{Replacing matched rank one components by relations}
+\label{ig:chapter}
+
+We give an exact reformulation for all the full-projection
+tables in the opening paragraph of \S\ref{ti:chapter},
+without the connectedness hypothesis of Theorem~\ref{ti:main}.
+The operations on the alphabets will be those on the
+colors of the components. In particular the new variables
+use just one transition per color at each state. There
+will be no unknown root functions on the transitions.
+
+Keep the notation of \S\ref{ti:tests}. Discard the case
+of an empty second support at any star by
+Theorem~\ref{trw:main}. Make a graph with one vertex
+per reading at a type, adjoining all the identifications
+through edge specifications $d$ as edges. Test in each
+component whether a color at one vertex is fixed by
+all permutations given by closed walks from it. Use a
+spanning tree to perform this finite test. Failure gives
+failure of cancellation, since \S\ref{sw:components}
+identifies the profinite odd words of these readings
+along each edge, and Lemma~\ref{cw:fixed} then gives
+the fixed color. Assume this test passes.
+
+\subsection{The finite types}\label{ig:types}
+
+At any star $\sigma$, a group of incidences using
+one reading has a nonempty set of specifications
+$D_g$. Define a role by the type, reading, a nonempty
+set $D_g$ of its specifications, and a bijection
+from the color set of that reading to a standard
+finite set $Y$ of the same size. Thus it does not
+record multiplicities. For a pair of roles at the
+ends of a common specification $d$, the identification
+of colors at $d$ becomes a permutation $\gamma$ of
+$Y$ by their two bijections.
+
+Construct variable types as follows, all by finite
+enumeration. Take a common $Y$, a subgroup
+$\Pi\le\operatorname{Sym}(Y)$ and a nonempty set of
+roles on $Y$. Put a link of label $d$ between two
+such roles if $d$ occurs at both on opposite ends
+and the corresponding $\gamma$ belongs to $\Pi$.
+Use the following tests.
+\begin{enumerate}
+\item Every specification listed in any role has a
+link at that role.
+\item The graph on pairs $(g,\xi)$ of a role and
+$\xi\in\Pi$, with links from $(g,\xi)$ to
+$(h,\gamma\xi)$ over every link from $g$ to $h$,
+is connected.
+\end{enumerate}
+Use both directions for connectedness. In particular
+$Y^\Pi$ is nonempty. In fact at one role the closed
+walks of links induce all of $\Pi$ by the second test,
+and projecting these walks to the graph of readings
+gives the assertion by the preliminary test.
+
+Associate to the variable type a finite abelian
+group $D$. Use one copy of $\Z/n_0$ for each
+specification $d$ and each connected component
+of the graph of just its links on the roles
+listing $d$. Use their direct product. This group
+will record multiplicities.
+
+\paragraph{Variables and stars.}
+Use an arbitrary finite set of variables of these
+types. At each occurrence of a star use one argument
+per distinct reading. Specify at each argument a
+variable and a role of its type realizing this
+group of the star, with exactly its set of
+specifications. Repetitions of a variable, within
+one star or among stars, are allowed. The role
+identification names the colors of this argument
+by the variable's $Y$. Use this naming in
+\eqref{ti:arrays} and in $N_j,A_j$.
+
+Each argument contributes an element $\partial_g$
+to its variable's group $D$. For each listed $d$
+use $\nu_d$ at the first endpoint or $-\nu_d$ at
+the second, in the coordinate for the component of
+that role in the graph of $d$-links. Other coordinates
+are zero. Require the sum of the contributions to
+each variable to vanish.
+
+\subsection{The new comparisons}\label{ig:comparison}
+
+At each variable take nonempty finite $\Pi$-sets
+$X^\pm$ with fixed points and a connected equivariant
+transition bijection
+\begin{equation}\label{ig:T}
+                   Y\times X^-\longrightarrow Y\times X^+ .
+\end{equation}
+Use at every argument the same transition as at
+its variable. Impose the following local conditions
+on all transitions taking color $c$ to $c'$.
+\begin{enumerate}
+\item For each role and each of its specifications
+the sets of indices at that end and the scalar $m_c$
+of \eqref{ti:normal} must be unchanged.
+\item For each role and each choice of one index
+at each of its specifications, the number of letters
+having this color and all the indicated indices must
+be unchanged.
+\end{enumerate}
+All counts use just the indicated reading and the
+specifications in the role.
+
+At a star take two state arrays $Q^\pm$ with entries
+zero and one and two state arrays $B^\pm$ over $F$,
+supported on the respective $Q^\pm$. Their arguments
+are independent, even for repeated variables. At
+every tuple of transitions at these arguments
+with colors and states $(p,\mathbf z)\mapsto
+(p',\mathbf y)$ require for every index list $j$
+\begin{equation}\label{ig:relations}
+\begin{aligned}
+   N_j(p) Q^-(\mathbf z)&=N_j(p') Q^+(\mathbf y),\\
+   A_j(p) B^-(\mathbf z)&=A_j(p') B^+(\mathbf y).
+\end{aligned}
+\end{equation}
+In the second line require also equality of the two
+multiplier entries modulo $\mu_m$ when the product
+is nonzero. Finally sum the products of the $B$
+values over one fixed state per variable, on each
+side separately. Call unequal sums a discrepancy
+in these comparisons.
+
+\begin{thm}\label{ig:main}
+Under the opening hypotheses of this section,
+failure of cancellation is equivalent to a discrepancy
+in \S\ref{ig:comparison}. This uses arbitrary finite
+collections of the indicated variables and stars.
+\end{thm}
+
+\subsection{From the original graph and removing the roots}
+\label{ig:lift}
+
+\begin{proof}[Forward implication of Theorem~\ref{ig:main}]
+Start with the construction of \S\S\ref{ti:shared}
+and \ref{ti:sync} through \eqref{ti:pull}. Neither
+uses connectedness of the bipartite graphs of
+\eqref{ti:arrays}. In splitting the comparisons include
+also the unary labels obtained by taking the size
+of the fiber of the simultaneous position readings
+just at one group of incidences at a time. This
+uses the same proof since the position maps induce
+bijections of these product fibers as well. Hence
+the number of multiplier letters with the given
+color and indices at just that group is preserved.
+
+Use one variable per component of groups in
+\S\ref{ti:sync}. Its color set, subgroup and
+identifications are the ones there. Take all the
+roles occurring in it, without repetitions. The
+link tests hold by projection from the original
+links, including the connected graph on pairs
+used in constructing \eqref{ti:T}. Multiplicity
+contributions sum to zero in the indicated group
+because each original edge is counted once at
+each of its ends, in the same coordinate and with
+opposite signs. The two local conditions on
+transitions hold by Lemma~\ref{ti:reduce} and the
+extra splitting. The selected connected component
+of \eqref{ti:T} contains fixed states on one side
+by the retained difference. The fixed color gives
+one on the other side too.
+
+We remove all the factors $k_{ge}$ of
+\eqref{ti:reciprocal} by a finite cover. Work at
+one such variable, keeping all the original groups
+$g$ and edges $e$ in its component. Over each
+state attach an arbitrary vector
+\[
+               u=(u_{e,\xi})_{e,\ \xi\in\Pi}
+                      \quad\text{with entries in }\mu_m,
+                \qquad (\eta u)_{e,\xi}=u_{e,\xi\eta}.
+\]
+For a transition $T$ and first group $g$ of $e=gh$
+use the update
+\[
+                  u'_{e,\xi}=k_{ge}(\xi T)^{-1}u_{e,\xi}.
+\]
+This gives an equivariant transition bijection.
+At argument $g$ use the product of $u_{e,1}$ for
+edges leaving $g$ and $u_{e,\gamma_e^{-1}}^{-1}$
+for edges entering $g$. Multiply each $B$ array
+by these products at all its arguments. By
+\eqref{ti:reciprocal} the change at each argument
+in this new factor is $\kappa_g(T)^{-1}$. Pull
+back the $Q$ arrays unchanged. Thus \eqref{ig:relations}
+holds with the required quotient condition. At
+fixed states all the new factors cancel in the
+product over the stars, since the tags for each
+edge are then constant in $\xi$. The number of
+choices of fixed tags is a common positive constant.
+
+If any lifted graph is disconnected, partition
+the sums by the connected components of the chosen
+fixed states. Keep one component at each variable
+retaining a difference. It is stable under $\Pi$,
+and the fixed color again gives fixed states on both
+sides. Restrictions preserve \eqref{ig:relations},
+so this gives the required discrepancy.
+\end{proof}
+
+\subsection{Constructing the original graph}\label{ig:realize}
+
+\begin{proof}[Reverse implication of Theorem~\ref{ig:main}]
+At each variable adjoin one auxiliary star for each
+of its roles. Here this means a new ordinary star
+with only that group of specifications, all residues
+zero and the prescribed role at its single argument.
+Take $Q^\pm=B^\pm=1$ there. Its $N_j$ and $A_j$
+are equal and preserved by the second local condition
+in \S\ref{ig:comparison}. These stars do not affect
+the sums or the required contributions.
+
+Use one original vertex for every star, including
+these added stars. At a variable join all pairs of
+argument occurrences whose roles have a link, using
+a positive number of original edges of its specification.
+For each specification choose the multiplicities so
+that the required residues at all occurrences are
+attained. Indeed within a connected component of the
+graph of its links the graph on occurrences is
+connected, since every role is present and the
+links are used between all copies of the two roles.
+The total signed requirement is zero by the condition
+in the group $D$. Solve for the multiplicities modulo
+$n_0$ on a spanning tree by eliminating leaves and
+choose positive lifts on all links. Do this at each
+variable. No original edge joins a vertex to itself
+since the types at its ends differ. The original
+flow holds since the prescribed stars impose it
+and the added stars have zero residues.
+
+Use Proposition~\ref{ir:characterize} with the
+normalization of \S\ref{ti:tests}. At an incidence
+use the variable's state alphabet and \eqref{ig:T}
+on its color and state, keeping the index unchanged.
+This is a bijection by the first local condition.
+Use $k_s=1$ in \eqref{ir:positions}. For an edge
+between groups of roles linked by $\gamma$ put
+\[
+                        W^\pm(z,w)=
+                              \mathbf 1_{\{w=\gamma z\}} .
+\]
+A pair of colors and states is identified by $\gamma$
+exactly when its output is, by equivariance and
+bijectivity. On matched pairs the lifted $m_c$ and the
+indices agree before and after, giving \eqref{ir:pair}.
+
+At a star take $n_1$ and $b$ on arrays repeating
+the same state throughout each group to be $Q$
+and $B$ respectively. Use zero on all other arrays.
+As in the proof of Theorem~\ref{ti:main}, repetition
+of colors and states within groups is preserved
+in both directions, since the combined pairs of
+color and state use the same bijection in each
+group. Consistency of indices within a specification
+is unchanged. The count and weighted comparisons
+are thus precisely \eqref{ig:relations}. Nonzero
+terms on one side and the count equations again
+give positive totals on both sides.
+
+Finally the matching requirements on all the
+original edges give exactly one common fixed state
+at each variable. In fact two occurrences of the
+same role must have the same state since they have
+a common neighbor with the same identification.
+For the remaining states indexed by roles, the
+quantity $\xi^{-1}z_g$ at $(g,\xi)$ is constant
+along every link if $z_h=\gamma z_g$. Connectedness
+of the graph on pairs makes all $z_g$ the same
+$\Pi$-fixed state. The converse is immediate.
+Thus \eqref{ir:sum} gives the prescribed difference.
+This proves the theorem.
+\end{proof}
+
+\subsection{When the variables have bounded patterns}\label{ig:bound}
+
+For each star take the two relations of
+\eqref{ti:arrays} on its distinct readings. The
+first projects onto the whole alphabet of each
+argument. The second may project onto a proper
+subset. At each argument $g$ of each star use
+the following alternatives.
+\begin{enumerate}
+\item The two bipartite graphs at $g$ in
+\S\ref{ti:tests} are connected on the participating
+vertices.
+\item At least one of the two relations projects
+onto the entire color set at $g$ and satisfies
+the condition of Lemma~\ref{ppat:finite} there,
+using its participating alphabets.
+\end{enumerate}
+
+\begin{prop}\label{ig:bounded}
+If at every argument at least one of these alternatives
+holds, it suffices in Theorem~\ref{ig:main} to use
+variables lifting equivariant patterns of computably
+bounded size. A lift here is as in \S\ref{tp:chapter}
+with equivariant projection. The fibers can be
+arbitrary.
+\end{prop}
+
+\begin{proof}
+Start with any discrepancy in \S\ref{ig:comparison}.
+At a variable used anywhere in the second alternative
+apply Proposition~\ref{ppat:sharp}. In fact the
+transition product sends the first relation times
+the support of $Q^-$ onto the first relation times
+the support of $Q^+$, by the first equations in
+\eqref{ig:relations} and the zero-one values.
+It does the same for the second relation and the
+supports of $B^\pm$ by the second equations. These
+state supports are nonempty since one side has a
+contributing assignment and the multiplier supports
+are nonempty. Thus such a variable lifts a pattern
+of size at most $|Y|$ on each side. The local conditions
+of \S\ref{ig:comparison} hold on the pattern since
+the transition letters are the same.
+
+All other nonisolated variables use only the first
+alternative. Isolated variables can be dropped by
+equality of the fixed counts since $Y^\Pi\ne\varnothing$.
+We bound the whole state size on the remaining
+variables without the second alternative. Apply
+\S\ref{ti:record} at the arguments of just these
+variables. Here the equations are \eqref{ti:pull}
+with every $\kappa_g=1$. For precision, partition
+the sums by the chosen components $C_g$ of the
+restricted transitions just at these arguments
+and zero out $B$ outside them. This preserves all
+weighted equations and the quotient requirement
+since a supported product stays in the same
+components. At one of the designated arguments the
+other arguments are treated together as columns.
+In the proof of Lemma~\ref{ti:factor} they require
+no hypothesis beyond the equations and the two
+connectedness assumptions at the designated argument
+itself. One uses the complete column components of
+the restricted transitions, regardless of the sizes
+of the other state sets.
+
+In \eqref{ti:rel} now even the individual functions
+$r_J$ are determined by their tables and one initial
+value. Consequently the bounded label can retain
+all these different functions rather than just their
+ratios. Both $Q$ and $B$ are constant on the labels
+at this argument, holding all other arguments
+arbitrarily fixed. Include the labels of all
+translates under $\Pi$ for equivariance.
+The orbit count argument of \S\ref{ti:small} applies
+at all these variables, leaving the others unchanged.
+Indeed the arrays depend only on labels at every
+argument being replaced, so copying transition
+orbits preserves \eqref{ig:relations} and the local
+conditions. The sums are multilinear in the orbit
+count vectors because each variable uses just one
+fixed state. Choosing bounded vectors as there
+retains a discrepancy. Finally keep one connected
+component per replacement with a difference, as
+in \S\ref{ig:lift}. A bounded transition system
+is a lift of itself. This proves the proposition.
+\end{proof}
+
+For example, suppose each type has at most three
+distinct nonconstant readings, and when there are
+three their simultaneous relation is the graph of
+a Latin square. Assume that the second support in
+\eqref{ti:arrays} always equals the first. With all
+three readings present use Lemma~\ref{ppat:latin}
+on those coordinates. Proper subsets of the three
+have full product and hence satisfy the first
+alternative. A single-color coordinate causes
+no difficulty. Thus the proposition applies when
+each type with fewer than three nonconstant readings
+also has full product on its readings. One may
+use unrelated Latin squares and arbitrary identifications
+of the colors at opposite ends of the edges.

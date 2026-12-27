@@ -1,0 +1,4 @@
+All four cubic coordinates agree identically with the exterior product.
+Short and long infinitesimals. All 6 and 5 nonzero coefficients match.
+Base changes and polarized normality. 10 simple spectra leave exactly the six diagonal directions.
+Quarter turn. Opposite cross eigenspaces have internal rank 2 and mutual rank 0.

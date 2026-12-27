@@ -1,0 +1,2 @@
+Q(2^(1/4))/Q(sqrt(2)), relative norm. Lie dimension 4, 9 comparisons, 144 basis pairs.
+Orthogonal single and pair. Both Lie dimensions 8, 18 similarities, half reverse orientation.

@@ -1,0 +1,14 @@
+reversing the face order already fails on the four-slot alternating loop
+305 exhaustive bounded patterns, 400 overlapping and 2800 disjoint prior faces survive
+idempotence and 40 coordinate-selection maps hold for a tagged alphabet with repeated coordinates and empty fibers
+1593 unrestricted patterns, 104 overlapping and 48 disjoint prior faces survive
+color transport and actual-letter naturality hold in 120 cases, including 25 new cancellations
+relative lower-central congruences across five color partitions and their restricted-join example
+  gamma_1: 42 corrected rows, 36 distinct at the next depth
+  gamma_2: 42 corrected rows, 36 distinct at the next depth
+  gamma_3: 42 corrected rows, 36 distinct at the next depth
+the restricted join separates colors 1 and 3 on a row without color 2, even though the global join identifies them
+inexact face equations corrected with 24 simultaneous gamma_3 congruences on patterns allowing nonloops
+192 exact readings in S3 agree with recursive evaluation using only finite-group operations
+three-color exact comparison with a return swap and an S3 reading
+  nonstar count 0 mod 3 has witness star; counts 1 and 2 are obstructed by the 27-point C3^4 image

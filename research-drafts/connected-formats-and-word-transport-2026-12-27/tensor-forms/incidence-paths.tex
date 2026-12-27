@@ -1,0 +1,322 @@
+\section{Profinite paths on the component readings}
+\label{ipa:chapter}
+
+Retain the hypotheses of Theorem~\ref{ig:main}. We give
+a finite diagram for any finite collection of patterns
+at its variables. This is a version of
+Theorem~\ref{tp:main} with actions, arbitrary numbers
+of arguments of a relation, and two kinds of comparison
+on the same support.
+
+Use connected equivariant patterns as in
+Proposition~\ref{ig:bounded}, with a specified variable
+type and the local conditions of \S\ref{ig:comparison}.
+Drop patterns without fixed states. For each remaining
+pattern take all separate choices of a negative fixed
+vertex as a base. Such vertices exist since there is
+a fixed color. Write $T$ for the graph of a based
+pattern, $o$ for its base and $C$ for the connected
+component of $o$ in the graph of fixed vertices and
+fixed transitions. Use the free path groupoids and
+levels of \S\ref{tp:chapter}, writing paths in travel
+order. All group actions preserve the levels.
+
+\subsection{The finite diagrams}\label{ipa:diagram}
+
+At each based pattern choose
+\begin{equation}\label{ipa:choice}
+ \rho:C^-\longrightarrow C^+\ \text{bijective},\qquad
+ \delta_x\in D^\vee,\qquad
+ w_x\in\widehat{\Pi T}(x,\rho x)^\Pi
+                              \quad (x\in C^-).
+\end{equation}
+Here $D$ is the finite group of the variable type in
+\S\ref{ig:types}. A superscript $\Pi$ on a path means
+fixed by the color group of this pattern. On the
+positive side use the inverse bijection, the inverse
+paths and the negatives of the corresponding characters.
+
+Use each star $\sigma$ with all compatible choices
+of based pattern and role at every argument. There
+are finitely many choices. For this list take the
+two products of pattern vertices, with all vertices
+of a tuple on the same side. Use \emph{all} pattern
+vertices here. A tuple of transitions goes between
+two such tuples and carries the corresponding input
+and output colors $p,p'$. Form two graphs on these
+vertices.
+
+\paragraph{Ordinary counts.}
+For every such tuple of transitions and index list
+$j$ use the values $N_j(p),N_j(p')$. If equal and
+positive, insert an edge. If unequal, mark each
+endpoint of positive value. Close the marks over
+components of this graph.
+
+\paragraph{Weighted entries.}
+Start with those marks and no edges. At each tuple
+of transitions and list $j$ use the values
+$A_j(p),A_j(p')$. If both are nonzero and their
+ratio belongs to $\mu_m$, insert an edge carrying
+the scalar $A_j(p)/A_j(p')$ from negative to positive.
+In every other case mark each endpoint of nonzero
+value. Close the marks over components of this
+second graph $R$. All edges of $R$ have projections
+to the individual pattern transitions. Use the
+inverse scalar on reversals, and write $s$ for
+the resulting multiplicative function on profinite
+paths in $R$.
+
+At every unmarked tuple $x=(x_g)_g$ of vertices
+lying in the respective $C$, on \emph{either} side,
+require at least one of the following.
+\begin{enumerate}
+\item There is a profinite loop at $x$ in $R$ with
+identity projections to all the $T$ and scalar
+different from one.
+\item There is a profinite path in $R$ from $x$ to
+the tuple of its images under the chosen bijections,
+with projections $w_{x_g}$ and scalar
+\begin{equation}\label{ipa:scalar}
+           \mathbf e\left(-\sum_g\delta_{x_g}
+                                       (\partial_g)\right).
+\end{equation}
+Use the inverse conventions above when starting
+on the positive side.
+\end{enumerate}
+The characters and paths are chosen once per based
+pattern and vertex, and all occurrences use those
+same choices. In particular tests with several
+arguments of the same type allow independent vertices
+at the arguments.
+
+\begin{thm}\label{ipa:main}
+In \S\ref{ig:comparison} there is no discrepancy
+using equivariant lifts of the specified patterns
+if and only if the finite diagram of \S\ref{ipa:diagram}
+has a solution. Under the hypotheses of
+Proposition~\ref{ig:bounded}, use all patterns within
+its bound. Cancellation against arbitrary concise
+tensors is then equivalent to solvability of this
+one diagram.
+\end{thm}
+
+The tests are a finite disjunction of finite systems
+of path equations, maps of finite graphs and finite
+quotient conditions. The actions in \eqref{ipa:choice}
+are themselves maps of the pattern graphs. One can
+use free profinite groups by choosing spanning trees
+as in \S\ref{tp:chapter}. We do not assert that the
+resulting path problem always has a stopping bound.
+
+\subsection{Regular covers and fixed components}\label{ipa:regular}
+
+At each based pattern use the regular cover with
+states the level-$n$ paths from $o$ to all its vertices.
+Apply the given action to paths and lift transitions
+by right concatenation. This is connected and has
+fixed states on both sides. We first explain why
+these covers suffice.
+
+A profinite path between fixed vertices which is
+fixed by $\Pi$ is a limit of paths of the fixed
+subgraph. Indeed record the path as a word on the
+oriented edges of $T$, using inverses for reversals.
+This reading into the free profinite group is
+injective between fixed endpoints, since erasing
+tree edges reads a free basis of the loops. By the
+free group argument of Lemma~\ref{cw:fixed} the
+word uses only fixed edges. To see that this gives approximating
+paths in the fixed subgraph, take any finite regular
+cover of $T$ at one of the indicated levels, based
+at the starting vertex. Let each edge generator act
+on the finite set of cover vertices by interchanging
+the ends of each lift of that edge and fixing all
+other vertices. Its ends are on different sides, so
+this is a permutation. On any path word the action
+at the starting vertex gives precisely the endpoint
+of the lifted path, also for profinite paths by
+continuity. A word on fixed edges gives the same
+permutation as the prescribed profinite word at this
+finite test. Following its swaps from the starting
+vertex and omitting stationary steps gives an actual
+walk on fixed edges with the same lifted endpoint.
+This proves the assertion at every level.
+
+It follows by compactness that at all large levels
+the vertices of $T$ with fixed paths from $o$ are
+exactly those in $C$. More generally take any finite
+equivariant lift, based at a fixed state above $o$.
+Reading from that state factors through the regular
+cover at all large levels. On the fixed points of
+the regular cover its image, for all large levels,
+is exactly the component of the chosen state in the
+fixed transition graph of the lift. Indeed all
+ordinary paths on fixed edges lift to fixed paths
+from this state. Conversely, fixed readings to any
+other state at arbitrarily high levels would give
+a fixed profinite path with that reading by
+compactness, contrary to the preceding argument.
+The fibers over this fixed component have the same
+size, by transport along its fixed transitions.
+
+Now in any discrepancy with lifts, partition the
+sums by the fixed transition components of their
+variables. Retain a part with unequal sums. Choose
+a negative fixed state in each such component, using
+the fixed color, and use the corresponding based
+pattern. Pull back all state arrays along the maps
+from sufficiently high regular covers. Repeated
+arguments take independent copies of the same map.
+All required equations still hold and the two sums
+are multiplied by the same positive factor by
+uniformity on the selected components. Thus a
+discrepancy gives one using just these regular
+covers at every sufficiently large common level.
+
+\subsection{The universal equations at a level}\label{ipa:universal}
+
+At a fixed level there is a greatest feasible
+support of $Q$ at each star label. It consists of
+the tuples above the vertices not marked by the
+ordinary count rule. Indeed the first equation of
+\eqref{ig:relations} gives exactly the forced zeros
+and equalities of that rule on the lifted graphs.
+A marked vertex forces all its lifts to vanish,
+because a transition lifts bijectively on its
+fibers. Conversely taking one on all other lifts
+gives an allowed pair. On this support the second
+equations in \eqref{ig:relations} and the quotient
+requirement are linear conditions over $F$, with
+a mismatch of nonzero quotient values forcing
+both entries zero. Their zeros and propagations
+are exactly the weighted rule. Take all pairs of
+arrays $B^-,B^+$ satisfying these conditions.
+
+In the absence of discrepancies using these regular
+covers, at each based pattern there must be a
+bijection $\phi$ of its two sets of fixed states and
+a function $\delta$ on the negative ones with values
+in $D^\vee$ such that
+\begin{equation}\label{ipa:univ}
+  B^-(z)=
+     \mathbf e\left(\sum_g\delta(z_g)(\partial_g)\right)
+                              B^+\big((\phi z_g)_g\big)
+\end{equation}
+for every such pair at every star on fixed state
+tuples. This is also sufficient by the zero sums
+of the contributions at the variables.
+
+Here are details of necessity. Use one finite sort
+for each based pattern. On each side take states
+$(z,\lambda)$ with $z$ fixed and $\lambda\in D^\vee$.
+Take a basis of the linear space of pairs at each
+star label. For each basis pair use one relation
+on the designated sorts with entries
+\[
+           B^\pm(z)\,
+               \mathbf e\left(\sum_g\lambda_g(\partial_g)\right).
+\]
+The sum of products on any collection of occurrences
+is zero if the imposed contributions do not vanish
+at every variable, by character orthogonality.
+Otherwise it is the state sum times the product of
+the orders of the groups of the variables. Each
+occurrence can use the greatest support for $Q$.
+Hence absence of discrepancies gives equality of
+all these finite test sums, since repetitions and
+identifications within a sort are allowed.
+
+Such equality gives a relation-preserving bijection
+at each sort. Interpolate the indicator of each
+prescribed value on the finite set of values on the
+two sides using repetitions for powers and omission
+for constant terms. This gives equal counts with
+any list of prescribed entries, including zeros.
+Use inclusion-exclusion on equal images within sorts
+and apply to each finite model as its own test,
+specifying all entries. This gives injective maps
+in both directions, hence bijections. Project these
+bijections to the $z$ coordinates, obtaining regular
+bipartite multigraphs of degrees $|D^\vee|$. Pick
+perfect matchings. For each chosen pair take
+$\delta(z)$ to be the target character minus the
+source character on the corresponding edge.
+Relation preservation gives \eqref{ipa:univ} for
+all the basis pairs and hence for the spaces.
+This proof permits the same variable sort in
+several arguments of a star.
+
+\subsection{Extracting the paths}
+
+\begin{proof}[Proof of Theorem~\ref{ipa:main}]
+At any sufficiently high common level, the fixed
+states at a based pattern are the fixed paths above
+the vertices of $C$. All such vertices have the
+same number of fixed paths from $o$, by transport
+along fixed edges. At an unmarked tuple $x$ of
+pattern vertices, the lifts support a nonzero
+weighted entry precisely when the loops at $x$
+in $R$ with trivial projections at this level
+all have scalar one. Indeed the paths of $R$ act
+by right concatenation in each argument and the
+scalar specifies propagation of the entry.
+A loop fixes one tuple of lifts exactly when its
+projections are trivial at this level, independently
+of the lifts. When its scalar condition holds for
+all such loops one may assign an arbitrary initial
+entry to any tuple and propagate it on its orbit,
+using zero on all other orbits. This is exactly
+the argument of \S\ref{tp:regular}, now with any
+number of projections.
+
+Call $x$ active at the level in this case. For
+an active $x$ and fixed lifts $z_g$ the equation
+\eqref{ipa:univ} on all pairs is equivalent to the
+existence of a path to the image tuple projecting
+to the displacements $z_g^{-1}(\phi z_g)$ and with
+scalar \eqref{ipa:scalar}, using the shifts on the
+chosen lifts. This follows by independent prescription
+on orbits. The inverse bijection gives the same
+assertion on active positive tuples with the inverse
+conventions.
+
+Project the fixed-state bijection further onto
+the vertices of $C$. The common fiber size gives
+a regular bipartite multigraph. Take a perfect
+matching and above each matched pair retain the
+displacement path and shift of one actual pair
+of fixed states. These displacements are fixed
+by $\Pi$. The requirements on every active tuple
+hold for these choices since they held on all
+tuples of lifts, including repetitions. Conversely
+given such a matching with level paths and shifts,
+use right concatenation by the chosen displacement
+on the entire fixed fiber, with the chosen constant
+shift. This gives a bijection of the fixed states.
+The paths of $R$ verify \eqref{ipa:univ} on every
+active tuple. No inactive tuple maps to an active
+one by the inverse requirements. Thus the equation
+holds also on all other tuples. Testing both directions
+here avoids any assumption about the numbers of
+active tuples on the two fixed sets.
+
+Finally an unmarked $x$ is inactive at every level
+if and only if the first path alternative holds.
+Use density for the finite projections and scalar
+in one direction and compactness on loops with
+nonidentity scalar in the other. Since there are
+only finitely many pattern and star choices, at all
+large levels the active tuples are exactly those
+requiring the second alternative. Compactness now
+gives the simultaneous profinite choices from
+solutions at arbitrarily high levels, including
+the closed fixedness conditions. Conversely a
+profinite solution gives the choices at all
+sufficiently high levels. Use
+\S\ref{ipa:regular} to pass between regular covers
+and arbitrary lifts. This proves the equivalence
+and the last assertion follows from
+Theorem~\ref{ig:main} and
+Proposition~\ref{ig:bounded}.
+\end{proof}

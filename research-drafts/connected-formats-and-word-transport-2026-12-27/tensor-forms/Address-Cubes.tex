@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+pdftitle={Simultaneous gluing at free group addresses},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small Simultaneous gluing at free group addresses}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\holim}{\operatorname*{holim}}
+\newcommand{\wm}[3]{\href{https://github.com/Jason1649/Math/blob/77fc9d6da5693c6a19f3fcda59a9ec4d8bebbea8/research/tensor-galois/tensor-forms/#1.tex\#L#2}{#3}}
+\setlength{\emergencystretch}{2em}
+\title{Simultaneous gluing at free group addresses\\[4pt]
+\large Arbitrary pointed operations, arbitrary normal subgroups and repeated directions}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A path carries a word of tags at its endpoint. Given several
+readings, when can we recover all the prescribed words by a single
+one? We give a sufficient pair test with any number of readings,
+any specified depths and no simultaneous change of basis. It keeps
+the endpoints in relative nilpotent quotients. The result applies to
+every group-valued functor of pointed sets. Its proof replaces all
+the inactive directions of a cube at once by shifted simplicial
+directions. This makes the obstruction a literal simultaneous
+kernel, even for operations which do not preserve kernels.
+We apply the result to fully tagged words and locate the distinction
+between the endpoint test and tests of bounded degree.
+\end{abstract}
+
+\section{The simultaneous substitution theorem}\label{statement}
+
+Let $A$ be a covariant functor from pointed sets to groups.
+For a group $G$ write $A(G)$ using the identity as basepoint.
+The functor can keep an unrestricted group of words at the
+nonidentity elements of $G$, impose natural relations, or restrict
+to a subgroup preserved by all pointed maps. There is no bound on
+the number or order of occurrences. The constant part $A(\{1\})$
+is allowed.
+
+Use a nonempty list of normal subgroups $M_1,\ldots,M_l$ in $G$.
+Choose normal generating families $R_j$ for them. Introduce a
+separate family of letters $Y_j=(y_{j,a})_{a\in R_j}$ for each entry
+and set
+\[
+ H=G*F\Big(\coprod_j Y_j\Big),\qquad
+ D_j:H\longrightarrow H,\qquad e:H\longrightarrow G .
+\]
+Here $D_j$ deletes $Y_j$ and fixes everything else. Evaluation $e$
+fixes $G$ and sends $y_{j,a}$ to $a$. Put
+\begin{equation}\label{mixed}
+ C_A(M_1,\ldots,M_l)
+   =A(e)\Big(\bigcap_{j=1}^l\ker A(D_j)\Big)\ \triangleleft\ A(G),
+ \qquad C_A(M;d)=C_A(\underbrace{M,\ldots,M}_{d}).
+\end{equation}
+The ambient group $G$ is understood. These are single images.
+Normality follows from the section of $e$. To change normal
+generators replace a letter by a product of conjugates of new
+letters and their inverses, with conjugators in $G$, in its own
+family. This commutes with deletion and realizes the given
+evaluation. Apply the construction in both directions. For
+commuting deletions one can also normalize a witness successively
+by $w\leftarrow w A(D_j)(w)^{-1}$. Earlier deletion identities
+persist.
+
+\begin{thm}\label{glue}
+Let $G$ be free, $N_1,\ldots,N_r$ arbitrary normal subgroups,
+$r\ge2$, $d_i\ge1$, $m=\sum_i d_i$, and $c=2^{m-2}$.
+Suppose $u_i\in A(G)$ agree in pairs as follows:
+\begin{equation}\label{test}
+ u_i=u_j\quad\text{in}\quad
+ A\big(G/\gamma_c(N_iN_j)\big)\qquad(i\ne j).
+\end{equation}
+Then there is one $u\in A(G)$ with
+\[
+                      u u_i^{-1}\in C_A(N_i;d_i)
+                             \quad(1\le i\le r).
+\]
+Here $\gamma_1 N=N$ and $\gamma_{a+1}N=[N,\gamma_a N]$.
+\end{thm}
+
+\begin{thm}\label{inter}
+For $G$ free, $m\ge1$ and arbitrary normal subgroups $M_j$,
+\[
+ \bigcap_{j=1}^m
+    \ker\big(A(G)\longrightarrow A(G/\gamma_{2^{m-1}}M_j)\big)
+                  \ \subseteq\ C_A(M_1,\ldots,M_m).
+\]
+In particular the common error admits one presentation vanishing
+on every deletion face.
+\end{thm}
+
+\begin{prop}\label{finite}
+For every $G$ and $M$ one has
+\[
+ C_A(M;1)=\ker\big(A(G)\longrightarrow A(G/M)\big).
+\]
+Consequently one can keep a prescribed reading $u_*$ in $A(G/J)$
+by adjoining any normal subgroup $J$ as an extra direction of
+depth one, using a lift of $u_*$ in the enlarged pair test.
+This includes simultaneous finite group readings by taking their
+joint kernel.
+\end{prop}
+\begin{proof}
+Evaluation modulo $M$ factors through deletion. Conversely take
+$R=M$ and choose a pointed set section $s:G/M\to G$. The pointed
+map taking $g\ne1$ to $y_{g s(\bar g)^{-1}}s(\bar g)$, and $1$ to
+$1$, evaluates to the identity map of $G$ and after deletion factors
+through $G/M$. Apply $A$ to this map. The same section argument
+lifts the extra reading. A single $A(G/J)$ need not be finite,
+even when $G/J$ is finite.
+\end{proof}
+
+\section{Straightening a cube}\label{straight}
+
+For an $m$-fold simplicial group $X$ write $X[T]$ for the ordinary
+simplicial group obtained by putting degree zero outside $T$ and
+taking equal degrees and simultaneous operators inside $T$.
+The cube maps $X[T]\to X[R]$ for $T\subseteq R$ use total
+degeneracies in the extra directions. In particular $X[\varnothing]$
+is constant on $X_{\mathbf0}$.
+
+\begin{lem}\label{straightlem}
+The map
+\[
+ X_{\mathbf0}\ \longrightarrow\
+    \pi_0\holim_{\varnothing\ne T\subseteq\{1,\ldots,m\}} X[T]
+\]
+is onto, with kernel
+\begin{equation}\label{boundary}
+ \Big(\prod_\alpha d^\alpha_0\Big)
+       \Big(\bigcap_\alpha\ker(d^\alpha_1:X_{\mathbf1}
+                                      \to X_{\mathbf1-e_\alpha})\Big).
+\end{equation}
+Here $\mathbf1$ is the vector of ones and $e_\alpha$ a unit vector.
+The assertion applies on every subcube starting at the origin.
+\end{lem}
+\begin{proof}
+Replace the entire cube by $Y$. In degree $n$ at $T$ use $X$
+in degree $n$ in each active direction $\alpha\in T$, and
+$n+1$ in each inactive direction. Inactive directions use faces
+$d_0,\ldots,d_n$ and degeneracies $s_0,\ldots,s_n$, retaining
+the last vertex. To activate $\alpha$ apply $d^\alpha_{n+1}$.
+This is a simplicial map by the face and degeneracy identities.
+All different directions commute.
+
+
+There is an objectwise equivalence of cubes $X[-]\to Y[-]$
+by total degeneracy in the inactive directions. At each vertex
+retract it by selecting the last vertex in each inactive direction.
+For an explicit homotopy use $\lambda:[n]\to[1]$. In each inactive
+direction pull back along the map of $[n+1]$ fixing the last
+vertex, keeping $i\le n$ when $\lambda(i)=0$ and sending it to $n+1$
+otherwise. These formulas commute with the operators retaining
+the last vertex. Only the inclusions are needed as a map of cubes.
+
+At every $T$, including the empty set, the matching map
+\[
+                Y[T]\longrightarrow\lim_{R\supsetneq T} Y[R]
+\]
+is a degreewise epimorphism. Given compatible single activations,
+start at the identity and fit them one by one. For direction
+$\alpha$ take the prescribed value times the inverse of the
+current value there, lift it by $s^\alpha_n$, and multiply on
+the left. This is a section in that degree since
+$d^\alpha_{n+1}s^\alpha_n=1$ as an operator. The discrepancy
+vanishes on all earlier activations by compatibility, and their
+faces commute with this degeneracy. Thus the earlier fits persist.
+Multiple activations are forced.
+
+Degreewise epimorphisms of simplicial groups are Kan fibrations.
+The punctured cube is therefore fibrant as an inverse diagram,
+using degree $m-|T|$. Its ordinary limit computes its homotopy
+limit. Concretely one adds the vertices in descending order of
+size by pulling back the matching maps. Each pullback is already
+a homotopy pullback, starting with the top vertex and using the
+same argument on the proper supersets of each new vertex.
+For the empty set the matching map now gives a surjective
+fibration onto this model of the homotopy limit. The kernel on
+components is the image of the components of its actual fiber
+over the identity by path lifting. The vertices of that fiber
+are exactly the simultaneous $d^\alpha_1$-kernels in $X_{\mathbf1}$.
+The retraction of $Y[\varnothing]$ to $X_{\mathbf0}$ in degree
+zero is the product of the $d^\alpha_0$. This proves the formula,
+including the orientation of both faces.
+\end{proof}
+
+We will also use the simplex description of the punctured
+homotopy limit. For a diagram $W[T]$ of simplicial groups take
+a map from the simplex on $T$ to $|W[T]|$ for every nonempty $T$,
+compatible on all faces. A path of such systems is given by
+compatible prisms. This is the usual nerve model since the poset
+of nonempty subsets of $T$ gives the barycentric subdivision of
+that simplex. See also
+\wm{cubical-words}{46}{the simplex model for free groups}. Both
+models compute the same components naturally, including the map
+from the initial vertex and restriction to smaller cubes.
+
+\section{Connectivity after applying pointed operations}\label{connect}
+
+\begin{lem}\label{arbitrary}
+Let $q:P\to Q$ be a degreewise surjection of simplicial groups
+whose kernel is $k$-connected, $k\ge0$. Then
+$\ker(A(P)\to A(Q))$ is $k$-connected, where $A$ is applied to
+pointed sets in every degree.
+\end{lem}
+\begin{proof}
+The fibration $q$ has the right lifting property for boundaries
+$\partial\Delta^j\to\Delta^j$, $0\le j\le k+1$.
+Indeed it is onto on vertices, and the obstruction to extending
+a lift over a simplex lies in $\pi_{j-1}$ of a fiber. One can
+see this by contracting the base simplex onto a vertex, lifting
+the contraction of the given boundary, filling in the fiber and
+lifting the reverse contraction relative to that boundary.
+Fibers are translates of the kernel.
+
+Build a pointed simplicial section $s$ through dimension $k+1$
+by lifting on nondegenerate simplices relative to the basepoint.
+Next build a homotopy from $sq$ to the identity over $Q$, on the
+$k$-skeleton of $P$, constant at the basepoint. Use the same
+lifts on the simplices of the prisms, relative to both ends
+and the basepoint line. All new simplices have dimension at most
+$k+1$.
+
+These are identities of pointed set maps in the indicated
+dimensions. For the homotopy there is one such map on $P_n$
+for each $[n]\to[1]$, $n\le k$, commuting with the required
+operators as the parameter is pulled back. Thus $A$ gives a
+homotopy over $A(Q)$ in those dimensions, from $A(s)A(q)$ to
+the identity. It restricts to the kernel of $A(q)$, where
+$A(s)A(q)$ is trivial. This contracts its $k$-skeleton inside
+the kernel, proving the assertion. No identifications of $A$ of
+a kernel with a kernel of $A$ were used. Only the connectivity
+conclusion will be used at the different vertices of a diagram.
+\end{proof}
+
+For $m$ directions choose normal generators as in
+\eqref{mixed}. Make the following $m$-fold simplicial group $P$.
+In multidegree $(n_\alpha)$ take $G$ freely extended by the symbols
+\[
+ y_{\alpha,a,\sigma},\qquad
+ a\in R_\alpha,\qquad
+ \sigma:[n_\alpha]\twoheadrightarrow[1]\ \text{monotone}.
+\]
+For every operator precompose $\sigma$, interpreting the constant
+zero map as $1$ in the group and the constant one map as $a\in G$.
+Use constant operators on $G$. This is a simplicial group in
+each direction. At multidegree $\mathbf1$ the two faces in
+direction $\alpha$ delete its family for $d_1$ and evaluate it
+for $d_0$. Consequently \eqref{boundary} for $X=A(P)$ is exactly
+\eqref{mixed}, since the deletion face followed by its split
+inclusion gives $D_\alpha$.
+
+For nonempty $T$ write
+\[
+ B_T=\prod_{\alpha\in T}M_\alpha,\qquad
+ K_T=\ker\big(P[T]\longrightarrow G/B_T\big).
+\]
+The quotient here is constant and equals $\pi_0 P[T]$, since
+the two faces of every new generator in degree one impose
+precisely the relator $a=1$. Thus $K_T$ is connected. It is
+also free simplicial when $G$ is free. The bases consisting of a
+basis of $G$ and the indicated symbols are stable under degeneracy.
+Choose a Schreier transversal in degree zero by a tree in the
+coset graph and use its totally degenerate copies in all degrees.
+They are still Schreier transversals, with the same tree.
+Schreier generators for new letters and copies of old generators
+give bases stable under degeneracy.
+
+We use Curtis' connectivity theorem for connected free simplicial
+groups, E.~B.~Curtis, \emph{Some relations between homotopy and
+homology}, Ann. of Math. \textbf{82} (1965), 386--413, as stated
+for groups on p.~251 of
+\href{https://doi.org/10.4310/HHA.2020.v22.n2.a15}{Ivanov,
+Romanovskii and Semenov}. With connectivity parameter zero,
+$\gamma_{2^k} K_T$ is at least $k$-connected. Compare
+\wm{cubical-words}{151}{the connected Schreier kernel}.
+By Lemma~\ref{arbitrary} the simplicial groups
+\begin{equation}\label{thick}
+ L_T(k)=\ker\Big(A(P[T])\longrightarrow
+               A\big(P[T]/\gamma_{2^k}K_T\big)\Big)
+\end{equation}
+are $k$-connected. They form a subdiagram since the maps of
+$P[-]$ carry $K_T$ into $K_R$ whenever $T\subseteq R$.
+In degree zero the test in \eqref{thick} is just equality to
+the identity in $A(G/\gamma_{2^k}B_T)$.
+
+
+\section{Choosing the common word}\label{choose}
+
+\begin{proof}[Proof of Theorem~\ref{glue}]
+Use $d_i$ separate directions with $M_\alpha=N_i$ and call
+$i$ their type. Set $k=m-2$. For each nonempty $T$ the
+vertices $u_i$ of types occurring in $T$ lie in a single coset
+of $L_T(k)$ in $A(P[T])$, by \eqref{test} and
+$N_iN_j\subseteq B_T$. Here and below a vertex also denotes
+its constant simplicial point. These cosets map into one
+another under all inclusions of nonempty subsets.
+
+On the simplex on any one-type set $T$ take the constant map
+to its $u_i$. On mixed sets in order of increasing size,
+extend the maps on the boundary into the indicated coset.
+It is $k$-connected by \eqref{thick}, and a boundary to be filled
+has dimension $|T|-2\le m-2$. All its faces already agree.
+This gives a point of the punctured homotopy limit.
+There is no requirement that the sections in
+Lemma~\ref{arbitrary} themselves agree across vertices.
+
+By Lemma~\ref{straightlem} a single $u\in A(G)$ represents
+this component. Restrict to the punctured subcube of just the
+$d_i$ copies of type $i$. The images of $u$ and $u_i$ are in
+the same component. Apply the kernel formula of the lemma on
+that subcube to obtain exactly $u u_i^{-1}\in C_A(N_i;d_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inter}]
+Use $k=m-1$ and let $w$ belong to the indicated intersection.
+On every nonempty $T$ it gives a vertex in $L_T(k)$, by
+$M_\alpha\subseteq B_T$ for $\alpha\in T$. Connect the constant
+systems $w$ and $1$ using the prisms on the simplices in order
+of increasing size of $T$. Map each prism to $|L_T(k)|$.
+Its boundary has dimension $|T|-1\le k$. Thus every extension
+exists and the two systems lie in one component. Apply
+\eqref{boundary} to all directions.
+\end{proof}
+
+The proof explains the different powers in the two results.
+For gluing one fills simplices, and for a common mixed
+presentation one fills prisms. For $m=2$ the gluing test just
+uses the common quotient by $N_1N_2$.
+
+\begin{prop}\label{parity}
+For three directions of depth one the common quotients by
+$N_iN_j$ alone do not suffice, even with $A$ abelian valued.
+\end{prop}
+\begin{proof}
+Take $G=F(x,y)$ and $A(I)=\Z[I]$, the group of finitely supported
+signed measures, keeping the basepoint. Let the three maps to
+$\Z/2$ be the two exponent parities and their sum, with kernels
+$N_i$. Each pair maps onto $(\Z/2)^2$, so $N_iN_j=G$.
+Take the three measures $\delta_1,\delta_1,\delta_x$ on $G$.
+The total masses agree. The masses over the odd classes are
+$0,0,1$. For any common integral measure the third of these
+masses would be the sum of the first two modulo two.
+Proposition~\ref{finite} gives the contradiction. Hence the
+exponent $c=2$ for these three directions is sharp.
+\end{proof}
+
+\section{Reconstruction on a fully tagged support}\label{tagged}
+
+Use the hypotheses of
+\wm{prefix-marginals}{139}{Word Marginals, natural presentations}.
+Thus there are finitely many alphabets $X_j$ over $Y$ with
+loop groups $\mathcal K(X_j)=\ker(F(X_j)\to F(Y))$, and
+$V\le\prod_j\mathcal K(X_j)$ is stable under all natural operations
+on finitely many loops, with naturality for letter maps over $Y$.
+Fix a finite nonempty $S\subseteq Y$ and write
+$Z(X)=\prod_{s\in S}X_s$ using the color fibers of $X$.
+The presentation $E_S$ has letters $(s,z)$ over $s$, with
+$z\in Z(X)$. Write $U=V[E_S]$ for the group of tuples obtained
+by natural evaluations on lists from $V$. The map
+$\pi_S^*:U\to V_S$ reads the $s$ entry at a letter of color $s$.
+Use $G=F(S)$.
+
+For a pointed set $I$ put
+\[
+       W(I,X)=\mathop{*}_{g\in I\setminus\{1\}} E(Z(X))_g
+\]
+where $E(Z)$ is the group of even alternating words with first
+sign positive, trivial also for $Z=\varnothing$. Let $A(I)$ be
+the subgroup of $\prod_j W(I,X_j)$ obtained by all natural
+operations $\mathcal K(X)^a\to W(I,X)$ applied to lists from
+$V$. A pointed map renames factors, deleting the ones sent to
+the basepoint. These are homomorphisms natural in $X$, so this
+defines a functor of the required kind.
+By \wm{endpoint-words}{25}{the free product at vertices},
+$A(G)=U$. At $g$ the pair $z z'^{-1}$ goes to
+$g_z(g_{z'})^{-1}$, using the indicated constant tag along
+each path.
+
+For a group reading $q:G\to Q$ use
+\wm{path-filtrations}{49}{the subgroup $I_q(d)$ of choices of
+whole paths}. In a formal loop presentation, each color permits
+a fixed path or two paths with equal untagged $q$-image, switched
+by one bit. A tag position is specified at each slot. The
+generators are values with every bit on, with at least $d$ bits,
+that give the identity whenever any bit is off.
+
+\begin{lem}\label{choices}
+If $M=\ker q$, then
+\[
+                      C_A(M;d)\subseteq I_q(d).
+\]
+For $t\ge1$ one may work modulo
+$J_t(I)=A(I)\cap\prod_j\gamma_t W(I,X_j)$ throughout,
+with $I_q(d)$ replaced by its image.
+\end{lem}
+\begin{proof}
+Take a witness over $H$ as in \eqref{mixed}. Retain the finite
+set of addresses it uses by a pointed retraction. For each of
+these addresses fix a spelling by the letters of $S$ and the
+markers $Y_i$, with inverses. At each slot use a separate formal
+color carrying a single tag. Realize the even words of that
+address by the path of these formal slots with the tag repeated,
+and its inverse with the next tag, in pairs. This sends the
+free product naturally in $X$ into loops on the formal colors,
+so the tuple belongs to the allowed presentation. Empty paths
+are harmless. Signed occurrences use the corresponding inverse
+paths.
+
+A fixed slot now gives its original letter. A marker of family
+$i$ gives the empty path or the spelling of its relator, with
+the indicated sign and its tag throughout, according to bit $i$.
+These alternatives have equal $q$-image. This use of separate
+slots ensures that a formal color depends on at most one bit
+even when an address uses many different families.
+Each evaluation is just the pointed map of addresses obtained
+by the corresponding deletions followed by $e$. The deletion
+identities prove the claim.
+
+The groups $J_t(I)$ are natural under pointed maps. Lift a witness
+for $A/J_t$ to $A(H)$, and normalize it by the successive
+deletion operations following \eqref{mixed}. Each step preserves
+its class since the corresponding deletion is trivial in the
+quotient. The result is an exact witness, so the same argument
+applies.
+\end{proof}
+
+
+\begin{thm}\label{application}
+Let $p_i$ be any finite list of partitions of $Y$, $r\ge2$,
+and $D_i\triangleleft V$ of degree at most $b_i$ at $p_i$
+in the sense of \wm{path-filtrations}{73}{the choice lemma}.
+Use $q_i=p_i|_S$, $B_i=\ker(F(S)\to F(S/q_i))$,
+$d_i=b_i+1$, $c=2^{(\sum_i d_i)-2}$. For $u_i\in U$ suppose
+\[
+ u_i=u_j\quad\text{in}\quad
+ A\big(G/\gamma_c(B_i B_j)\big)\qquad(i\ne j).
+\]
+There is $u\in U$ with $u u_i^{-1}\in I_{q_i}(d_i)$, so
+$h=\pi_S^*u$ satisfies $h(\pi_S^*u_i)^{-1}\in D_i$ for all $i$.
+If each $D_i$ contains $V\cap\prod_j\gamma_t\mathcal K(X_j)$,
+the pair test may use $A/J_t$ throughout, giving
+$u u_i^{-1}\in I_{q_i}(d_i)J_t(G)$ and the same conclusion for
+$h$. In either version one can retain an extra joint endpoint
+reading as in Proposition~\ref{finite} with the enlarged test.
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{glue} and Lemma~\ref{choices}, lifting the
+common class from $A(G)/J_t(G)$ when necessary. Use
+$\pi_S^*I_{q_i}(b_i+1)\subseteq D_i$ by
+\wm{path-filtrations}{84}{part 3 of the choice lemma}.
+The projection is induced by homomorphisms from the tagged loop
+groups into the ordinary loop groups, so the allowed $J_t(G)$
+errors also disappear.
+\end{proof}
+
+\subsection{Why the pair test still costs information}\label{cost}
+The endpoint test in Theorem~\ref{application} can distinguish
+words at arbitrarily high whole-path choice depth. Take
+$S=Y=\{s,t\}$, one alphabet with at least two letters of each
+color, and $V$ its full loop group. Let $q$ identify the two
+colors, $B=\ker q$, $v=st^{-1}$. The powers $v^j$ are distinct
+modulo $\gamma_2 B$ by the exponent of $s$.
+
+There is a natural tag word $w$ with nonzero abelianization in
+$E(X_s\times X_t)$. To see this, project each of two inputs to
+one color, $s$ and $t$ respectively. On each resulting loop of
+exponent zero retain only traversals of the edge from height
+zero to one in either direction, with the labels and signs.
+These are even alternating words. Reduction of a backtrack
+cancels a pair or leaves the retained list unchanged. For each
+signed letter $y$ of the second word take the first word tagged
+throughout with second coordinate $y$, inverted for negative
+sign, and concatenate. This operation respects cancellations
+and is natural. On inputs $a b^{-1}$ and $c d^{-1}$ with
+distinct letters within each color the signed counts are
+$+1,-1,+1,-1$ at $(a,c),(b,c),(b,d),(a,d)$.
+
+Put $w$ at address $v^{\sum_{i=1}^n\epsilon_i}$ for independent
+bits $\epsilon_i$. This is a path choice using $n$ slots with
+alternatives the empty path and $v$. Take its full normalized
+difference, successively dividing by its value with the next
+bit set to zero, using separate copies of the formal colors
+as needed. Its all-one value belongs to $I_q(n)$.
+In the abelianization of the free product on $G/\gamma_2 B$
+the coefficient at $v^n$ is exactly $[w]\ne0$, since only the
+all-one corner reaches it. Thus even reduction modulo $J_2$
+does not turn this test into a bounded-degree comparison.
+The same example works for every $c\ge2$.
+
+The \wm{triple-supports}{17}{three-reading theorem} gives a
+bounded-degree test without keeping these individual endpoints.
+The new argument works for any number of partitions and all
+free group quotients, with the stated cost. A general
+bounded-degree replacement and the passage from given projections
+to compatible choices of lifts are distinct further questions.
+
+\end{document}

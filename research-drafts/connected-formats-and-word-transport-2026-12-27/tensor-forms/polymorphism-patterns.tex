@@ -1,0 +1,199 @@
+\section{Reading a transition from its values on one letter}
+\label{ppat:chapter}
+
+Another finite pattern test uses the operations preserving
+a relation. It can exploit functional dependence of three
+or more component readings even when every pair of them
+is independent. We begin with the local observation.
+
+Let $P\subseteq \prod_{j=1}^s C_j$ be a nonempty
+relation projecting onto every coordinate. A polymorphism
+of arity $b$ means a tuple of functions
+\[
+              f_j:C_j^b\longrightarrow C_j
+\]
+taking $b$ tuples of $P$ to a tuple of $P$ by coordinatewise
+application. Use the following condition at coordinate $j$.
+For every polymorphism of every positive arity, any two
+one-variable functions obtained from $f_j$ by fixing the
+first $b-1$ inputs are equal as soon as they agree at
+one argument.
+
+\begin{lem}\label{ppat:finite}
+The condition at $j$ is decided by the polymorphisms
+of arity at most $1+|C_j|^2$.
+\end{lem}
+\begin{proof}
+In any failure identify inputs among the first $b-1$
+positions whenever the ordered pairs of constants
+in the two evaluations agree there. This gives a
+polymorphism of the smaller arity exhibiting the
+same failure.
+\end{proof}
+
+\begin{lem}\label{ppat:latin}
+The condition holds at $j$ if there is another
+coordinate $k$ with the following properties.
+\begin{enumerate}
+\item The projection to $j,k$ is full, and each of
+these two coordinates is determined in $P$ by all
+the others.
+\item Any two values at $j$ can be realized by two
+tuples agreeing at all coordinates other than $j,k$.
+\end{enumerate}
+In particular it holds at every coordinate of the
+graph of a Latin square, and more generally for one
+quasigroup equation of any arity on at least three
+coordinates.
+\end{lem}
+\begin{proof}
+Lift the two lists of constants to two lists of tuples
+of $P$ agreeing outside $j,k$, using the second
+property. Suppose the two resulting functions at
+$j$ agree at $x$. Vary the last input tuple over
+all tuples with coordinate $j$ equal to $x$. The
+two output tuples agree outside $j,k$ and at $j$,
+so agree at $k$. Full projection shows that the
+two resulting functions at $k$ agree everywhere.
+Now vary the last input tuple arbitrarily. Agreement
+outside $j$ gives agreement also at $j$.
+\end{proof}
+
+\subsection{Histories of component readings}
+
+Use the rational case $G=1$ with full projections for
+all multipliers. The entries and the ranks of the
+component matrices are arbitrary. In a discrepancy
+retain one connected component of the transition
+graph at each vertex, preserving a difference. Every
+state participates in every incident edge matrix by
+the full projections and propagation from a contributing
+tuple.
+
+At a vertex let $p_j:Y\to C_j$ be the projections to
+the components of the different incident multipliers.
+Equal partitions can be represented just once. Put
+\[
+                 P=\{(p_j(a))_j:a\in Y\}.
+\]
+At a state $x$ write $F_x:Y\to Y$ for the output
+letter as a function of the input in the direction
+starting at $x$. On the positive side use the inverse
+transitions. Write $x\cdot a$ for the next state.
+
+\begin{lem}\label{ppat:history}
+For each $x$ and each $b\ge1$ the readings of the last
+output letter on a walk of length $b$ from $x$ form
+a polymorphism of $P$ on the readings of the $b$ input
+letters. In particular $p_j F_x=f_{x,j}p_j$ for some
+function $f_{x,j}:C_j\to C_j$.
+\end{lem}
+\begin{proof}
+At the corresponding edge, the support components of
+the product are the pairs of support components of
+the factors. This follows by equalizing walk lengths
+by reversals. All rows and columns participate.
+The comparison thus induces a bijection on pairs
+of components. In particular the next multiplier
+component and the next state component at this
+incidence are determined by the current two
+components alone. This works in either direction.
+After a walk, the last output component at incidence
+$j$ depends only on the list of input components
+there and the initial state. For any list of $b$
+tuples of $P$ use letters realizing those tuples
+as the successive inputs. The last output is an
+actual letter, proving preservation of $P$.
+\end{proof}
+
+Here is the resulting pattern bound. At a state assign
+a function recording the output letter for every
+input, in the direction of travel. If the functions
+on each side are determined by their value at any one
+argument, the transition lifts a pattern of size at
+most $|Y|$ on each side. Use the occurring functions
+on each side as the two sets of vertices. For a
+transition out of a function $F$ with input $a$,
+the output is $b=F(a)$. The opposite function $F'$
+has $F'(b)=a$ so it is determined. The same argument
+in reverse shows that these rules give a bijection
+and each transition lifts by a bijection of the
+corresponding fibers. The pattern is connected by
+projection.
+
+\begin{cor}\label{ppat:anchor}
+Suppose at a vertex a selection of the component
+readings separates the letters and its relation $P$
+satisfies the condition of Lemma~\ref{ppat:finite}
+at each coordinate. The vertex comparison lifts
+a pattern of size at most $|Y|$ on each side.
+Consequently the diagram of Theorem~\ref{tp:main}
+on all connected patterns within these bounds tests
+exactly for the absence of discrepancies lifting such
+patterns, and its success excludes all discrepancies
+having such a selection at every vertex.
+\end{cor}
+\begin{proof}
+Take two states on one side with $F$ functions
+agreeing at one argument. From a single state on
+that side there are walks of a common length to
+the two states by connectedness and insertion of
+reversals. After one further input Lemma~\ref{ppat:history}
+realizes their two output functions in each reading
+as sections of a single polymorphism. The assumed
+condition gives equality everywhere in each reading.
+Since the readings separate, the functions agree
+everywhere. Apply the pattern bound and
+Theorem~\ref{tp:main}.
+\end{proof}
+
+\subsection{Patterns from simultaneous transitions}\label{ppat:several}
+
+We give a second application, now to the color sets
+of \S\ref{ti:chapter}. Consider any number of connected
+transition graphs on alphabets $C_j$ and state sets
+$X_j^\pm$, with one transition bijection
+$C_j\times X_j^-\to C_j\times X_j^+$ at each.
+Take a nonempty relation $P$ on the alphabets and
+relations $Q^\pm$ on the state tuples with at least
+one nonempty. Suppose the product of the transition
+bijections sends $P\times Q^-$ onto $P\times Q^+$.
+The projections of $P$ need not be full in this
+paragraph. Take a coordinate $j$ at which the
+projection is full and apply the condition of
+Lemma~\ref{ppat:finite} using the participating
+alphabets of $P$.
+
+\begin{prop}\label{ppat:sharp}
+If the condition holds at $j$, the transition on
+$C_j$ lifts a connected pattern with at most $|C_j|$
+vertices on each side. In the presence of a finite
+group action on the letters and states making the
+transition equivariant, the pattern and its projection
+can be taken equivariant as well.
+\end{prop}
+\begin{proof}
+Start at one tuple in $Q^-$, which is nonempty by
+the hypothesis. Independent walks in the transition
+graphs, with simultaneous inputs from $P$ at each
+step, give outputs in $P$ and new states in the
+opposite relation. The last output as a function
+of all input tuples is a polymorphism, since the
+transition at each argument uses its own inputs
+only. At the chosen argument we can prescribe any
+walk from the initial state by fullness of the
+projection. Thus the output functions at any two
+states on the same side are sections of one such
+polymorphism, using walks of equal length to reach
+them. They are determined by their value at any one
+input as before. Apply the pattern construction.
+In the equivariant case the action on functions is
+by conjugation, so this construction is equivariant.
+\end{proof}
+
+In both applications, a condition at a coordinate can
+also be checked on a projection of the relation to
+a subset of the coordinates containing that one.
+Indeed restricting the list of functions of a
+polymorphism preserves the projected relation, by
+lifting the input tuples independently.

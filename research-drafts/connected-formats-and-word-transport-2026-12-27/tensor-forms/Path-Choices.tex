@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+pdftitle={The cost of changing the tags},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small The cost of changing the tags}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\holim}{\operatorname*{holim}}
+\newcommand{\wm}[3]{\href{https://github.com/Jason1649/Math/blob/77fc9d6da5693c6a19f3fcda59a9ec4d8bebbea8/research/tensor-galois/tensor-forms/#1.tex\#L#2}{#3}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ac}[2]{\href{https://github.com/Jason1649/Math/blob/e19f879499069b2d8126f65e8735c1eabdc31fb3/research/tensor-galois/tensor-forms/Address-Cubes.tex\#L#1}{#2}}
+\newcommand{\au}{\mathfrak a}
+\newcommand{\iq}{\mathfrak b}
+\newcommand{\J}{J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Ab}{\mathrm{ab}}
+\setlength{\emergencystretch}{2em}
+\title{The cost of changing the tags\\[4pt]
+\large Sharp comparison of two filtrations and simultaneous integral gluing}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At any ordinary loop depth $t$, replacing a whole-path choice
+by a substitution of independent kernel letters costs at most
+$t-1$ bits. The loss is exact even for two colors. At depth
+two we compute both subgroups as integral modules. They differ
+by a last edge, which is free of any identification requirement.
+This gives a bounded-degree simultaneous reconstruction test
+on a fully tagged support with arbitrarily many partitions.
+The best uniform pair threshold is the sum of the requested
+degrees, also when they differ. All calculations take place
+in the realized group of words, so different representations
+of the same tagged word impose no extra conditions.
+\end{abstract}
+
+\section{The two filtrations}\label{bound}
+
+Use the setting of \ac{356}{Address Cubes, \S5}. Thus $V$ is
+a subgroup of a finite product of loop groups on alphabets $X_j$
+over $Y$, stable under all natural loop operations. Fix a finite
+nonempty $S\subseteq Y$, put $G=F(S)$, and use the same tag
+set $Z(X)=\prod_{s\in S}X_s$ on every letter in $S$. The tagged
+tuple group $U=V[E_S]$ consists of the evaluations of all
+natural operations from finite lists in $V$ to these tagged
+loops. Write
+\[
+ W(I,X)=\mathop{*}_{g\in I\setminus\{1\}} E(Z(X))_g,\qquad
+ A(I)\le\prod_j W(I,X_j)
+\]
+for a pointed set $I$. Here $E$ denotes even alternating words,
+positive first, and $A(I)$ consists of the same natural
+evaluations with target $W(I,X)$. A pointed map of $I$ acts by
+renaming or deleting factors. We use $A(G)=U$ via
+\wm{endpoint-words}{25}{the vertex isomorphism}, under which
+$xy^{-1}$ at $g$ gives $g_x(g_y)^{-1}$ with the indicated
+constant tags. Let
+\[
+        J_t= U\cap\prod_j\gamma_t W(G,X_j),\qquad t\ge2 .
+\]
+
+For any group reading $q:G\to H$ let $B=\ker q$. Use
+\wm{path-filtrations}{25}{whole-path choices} on finitely many
+formal colors. Each occurrence of a color carries a finite tuple
+of tags. An assignment replaces its positive letter by a signed
+path with a tag position at each step. Use the inverse for a
+negative letter. A choice either fixes the assignment per color
+or gives two assignments of equal untagged $q$-reading, controlled
+by one bit. The bit may control several colors. In the formal
+presentation start with a natural evaluation over $V$ into the
+loops on these colors. The all-one values of choices on at least
+$n$ bits, trivial with any bit zero, generate $I_q(n)$.
+
+Write $C_q(d)=C_A(B;d)$ for the
+\ac{38}{independent substitutions}. Extend $G$ freely by $d$
+families of markers mapping to elements of $B$, allowing separate
+markers of the same value. In $A$ of the enlarged group require
+deletion of any one family to kill the witness. Then evaluate
+all the markers. The subgroup of such values is unchanged
+on taking all elements of $B$ as labels, or just normal generators.
+
+\begin{thm}\label{main}
+For every group reading $q$ and $d\ge1$,
+\begin{equation}\label{sandwich}
+             I_q(d+t-1)\ \subseteq\ C_q(d)J_t,\qquad
+             C_q(d)\ \subseteq\ I_q(d).
+\end{equation}
+One cannot replace $d+t-1$ by $d+t-2$, for any $d\ge1,t\ge2$.
+\end{thm}
+
+The first inclusion replaces the agreement after substitution
+by a witness vanishing on the zero faces \emph{before} substitution,
+up to the stated ordinary error. No common free basis for several
+readings will be needed.
+
+\subsection{Separating motion from the choice of tags}
+
+For a group-valued function $f$ on bits indexed by a finite set
+$L$, write $f(D)$ for its value with ones exactly on $D$. Fix
+a total order of subsets extending inclusion. The normalized
+factors $m_R$ are defined by $f(D)=\prod_{R\subseteq D}m_R$
+in that order. Recursion gives uniqueness. Each $m_R$ can be
+realized as a word in evaluations with some bits set to zero.
+More explicitly, apply the same recursion to the function
+$D\mapsto f(D\cap D_0)$ and take its factor at $R$.
+As a function of $D_0$ this is $m_R$ if $R\subseteq D_0$ and
+one otherwise. Indeed these values give the required ordered
+product at each $D$. This device uses just copies of the original
+presentation, with some bits turned off.
+
+\begin{proof}[Proof of the inclusions in Theorem~\ref{main}]
+The second inclusion is \ac{396}{the slot construction}.
+For the first start with a choice on $n\ge d+t-1$ bits.
+Make two independent copies of the bits, $x_i,y_i$.
+For a varying formal color controlled by bit $i$ let $P^0,P^1$
+be the given tagged paths, $u_0,u_1\in G$ their untagged values,
+and $z$ any one of the available tag positions for that color.
+Use the new path
+\begin{equation}\label{separate}
+                 P^{y_i}(u_{y_i})_z^{-1}(u_{x_i})_z.
+\end{equation}
+The expression uses a fixed spelling for each $u_a$ lifted
+entirely with tag $z$. It recovers the given rule on the diagonal.
+Its untagged path depends only on $x_i$.
+Use the original assignment for fixed colors.
+The resulting function on $2n$ bits takes values in $U$,
+by composing natural operations at each setting.
+
+For the normalized factor on $x$-indices $R$ and $y$-indices $T$
+we claim membership in
+\[
+           C_q(d)\quad\text{if }|R|\ge d,\qquad
+           J_t\quad\text{if }|T|\ge t .
+\]
+For the first assertion use the recursive word for that factor,
+retaining the bits in $R$ and setting the $y$ bits as prescribed
+in each copy. The last path of \eqref{separate}, when variable,
+can be written $(u_0)_z$ followed by a fresh letter tagged with
+$z$, evaluating to $u_0^{-1}u_1\in B$. Put the letter in the
+family of its $x$-index. This produces an element $w$ of $A$
+of the enlarged free group. It is a formal loop since all
+occurrences of a formal color have the same untagged substitution
+in their copy. Its evaluations after setting any of these families
+to zero are trivial \emph{after evaluating the others}, by
+normalization. To obtain exact identities before evaluation,
+replace $w$ in turn by $w A(D_i)(w)^{-1}$ for each family
+deletion $D_i$. The deletions commute, so earlier identities
+persist. On the cube after evaluation each replacement divides
+by a trivial value, since an additional family has been deleted.
+The final value is unchanged. One may combine families to retain
+just $d$ of them.
+
+For the second assertion use the same recursive word with the
+$x$ values fixed in each copy. The untagged element of each
+path is now fixed, irrespective of $y$. At a particular alphabet
+choose one reference tag if tags exist. Factor each path into
+a tagged loop times the fixed lift of the untagged element with
+this reference. Move those fixed lifts to the right. They cancel
+in the final product and conjugate the loop factors by constants.
+This is a product in the tagged loop group of functions of at
+most one $y$ bit each. The recursive word is trivial when any
+of the designated bits is off. Its all-one value lies in
+$\gamma_{|T|}$ by the \wm{mixed-parameters}{24}{normalized
+factor bound} in the quotient of class $|T|-1$, or directly
+by the Magnus expansion. Empty tag alphabets are trivial.
+
+Order subsets of the $2n$ bits first by their unions $R\cup T$
+in an order extending inclusion and then within each union by
+an order extending inclusion. On the diagonal, group consecutive
+factors of equal union. These products are the normalized factors
+of the original choice by uniqueness. No interchange of
+noncommuting terms is involved. Its all-one value is just the
+factor for the full union. If $|R|\le d-1$ and $|T|\le t-1$,
+the union has size at most $d+t-2$. Thus every term of that
+factor lies in $C_q(d)J_t$.
+\end{proof}
+
+
+\section{A tag switch on the last edge}\label{switch}
+
+We use the following special case of
+\wm{observation-continuity}{59}{the paired crossing rule}.
+There is a natural function
+\[
+             \delta:E(Z)\longrightarrow E(Z\times Z),
+              \qquad \pi_1\delta(w)=w,\quad \pi_2\delta(w)=1 .
+\]
+For each positive letter $a$ and following negative letter
+$b^{-1}$ of $w$ let $D$ be the odd prefix ending at $a$.
+Use $L(a,D)L(b,D)^{-1}$, where $L(x,D)$ pairs $x$ with
+the successive letters of $D$ with their signs. Multiply these
+blocks. The stated projections follow immediately. Cancellation
+inside a pair cancels the block. Across a seam the two adjacent
+prefixes agree after reduction if the intervening negative and
+positive letters cancel. The inverse lists therefore cancel as
+well. This proves naturality even when tags become equal.
+
+Take any natural tuple $w$ of even tag words. Assign each pair
+$(x,y)$ in $\delta(w)$ the path
+\begin{equation}\label{switchpath}
+                   g_y h_x\quad\text{or}\quad g_y h_y ,
+\end{equation}
+using the first alternative when a bit is on. The word is
+trivial when off. The prefix $g$ can itself be any spelling
+with independent optional blocks in $B$, all carrying $y$.
+Use one formal color for each block and for the last path $h$.
+These are allowed choices. Indeed replacing each paired letter
+by the corresponding sequence of formal colors with its paired
+tags is natural, and it gives a loop since the word is even
+alternating.
+
+In the abelianization of the vertex free product, record
+a positive step from $k$ to $kl$ with constant tag $z$ by
+\[
+                         (kl-k)\otimes (z-o)
+\]
+in $\au\otimes\ker(\Z[Z]\to\Z)$, where $\au$ is the augmentation
+ideal in $\Z[G]$ and $o$ is a reference tag. Negative traversals
+give the reverse increments. Indeed
+$k_o l_z (kl)_o^{-1}= (k_z k_o^{-1})^{-1}((kl)_z(kl)_o^{-1})$.
+On a loop this computes its abelianization because consecutive
+reference paths cancel. Thus \eqref{switchpath} when on has
+linear term
+\begin{equation}\label{edge}
+                        g(h-1)\otimes [w].
+\end{equation}
+The part with tag $y$ contributes zero by the second projection.
+Here $[w]$ denotes the signed tag counts.
+
+\subsection{The exact loss in all ordinary depths}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+Write $k=t-1$, $l=d-1$. Use two colors $s,r$ merged by $q$,
+one alphabet and the full group of ordinary loops for $V$.
+Take $k$ tag words $w_j$ with linearly independent counts
+$m_j$ obtained as follows. Give $s$ the letters $a_0,\ldots,a_k$
+and $r$ the letters $b_0,b_1$. Use the even words
+$a_j a_0^{-1}$ and $b_1 b_0^{-1}$ as inputs.
+They are recovered naturally by projecting the corresponding
+loops to one color and retaining crossings between heights
+zero and one. For each signed letter $b$ of the second even
+word, take the first with second tag coordinate $b$, inverted
+for a negative sign. This natural operation gives counts
+\[
+                     m_j=(a_j-a_0)\otimes(b_1-b_0).
+\]
+The coordinate $(a_j,b_1)$ reads the $j$th count independently.
+
+Use $l$ shared bits to form
+$g=(s r^{-1})^{\epsilon_1+\cdots+\epsilon_l}$
+and put $h=s$. Take the $k$ words of \eqref{switchpath} with
+these common data and $k$ separate last bits. Form their
+right-nested commutator in order $1,\ldots,k$, using just the
+word itself for $k=1$. Normalize in all $l$ shared bits by
+successive multiplicative differences. This is still an
+allowed choice by the copy rule, trivial if any bit is zero.
+The opposite corner $v$ belongs to $I_q(l+k)$ and has ordinary
+loop depth at least $k$.
+
+Here is a test vanishing on $C_q(d)J_t$. On a vertex variable
+$(u-1)\otimes(z-o)$ in the Magnus expansion of the loop group
+use the linear readings given by the $j$th tag coordinate above
+times
+\[
+     \lambda_1(u)=e(u)\binom{-e_r(u)}{l},\qquad
+     \lambda_j(u)=e(u)\quad(2\le j\le k).
+\]
+Here $e$ is the sum of both exponents and $e_r$ the exponent
+of $r$. Choose $o=(a_0,b_0)$. All these functions vanish at
+$u=1$. Apply them in order to the degree-$k$ tensor, obtaining
+one integer. The test ignores multiplication by $J_t$.
+
+For a witness defining $C_q(d)$ spell every address over $G$
+and the markers. Evaluating after arbitrary marker deletions
+sends each vertex generator to one vertex generator or to the
+identity. The exponent sum $e$ is constant since markers lie
+in $B$. The exponent $e_r$ is affine in the $d$ retention
+bits. Therefore the resulting integer is a polynomial of total
+degree at most $l$ in those bits. This follows on the entire
+degree-$k$ tensor since the substitutions of Magnus variables
+are linear, with zero allowed. The value vanishes with any
+bit off. Since $l<d$ it also vanishes at the all-one corner.
+
+For $v$, before normalization and with all last bits on, the
+degree-$k$ tensor is the Lie bracket of \eqref{edge} with
+$m_j$ in its $j$th entry. The coefficient of the order
+$1,\ldots,k$ is one, with commutator $[a,b]=aba^{-1}b^{-1}$.
+Other orders do not contribute to the specified tag test.
+Writing $a=\sum\epsilon_i$, the value of the test is
+$\binom{a}{l}$ since $e(g)=0$ and $e(gs)=1$. At this leading
+degree multiplicative differences are additive. The full
+difference is one, including for $l=0$. Hence
+$v\notin C_q(d)J_t$.
+\end{proof}
+
+
+\section{The exact modules at ordinary depth two}\label{modules}
+
+Put $R=\Z[G]$, $\iq_q=\ker(R\to\Z[G/B])$ and use $\iq_q^0=R$.
+Let $M$ be the group of simultaneous signed counts of all
+natural evaluations in the single group of even tag words,
+over the given tuple of alphabets, so
+\[
+              M\le\bigoplus_j \ker(\Z[Z(X_j)]\to\Z).
+\]
+Here each evaluation uses one natural operation and one list
+of inputs in $V$ across all the alphabets. Thus $M$ already
+includes the restrictions on which combinations of counts
+are possible. It is a free abelian group.
+
+\begin{thm}\label{modules-thm}
+For every group reading $q$ and all $n\ge1$ the images under
+ordinary loop abelianization are
+\begin{align*}
+ U/J_2 &= \au\otimes M,\\
+ C_q(n)J_2/J_2 &=\iq_q^n\otimes M,\\
+ I_q(n)J_2/J_2 &=\iq_q^{n-1}\au\otimes M .
+\end{align*}
+These are submodules in the indicated vertex coordinates.
+In particular the whole-path condition puts $n-1$ marks on
+the prefix and leaves a free last edge.
+\end{thm}
+
+\begin{proof}
+At each nonroot vertex project to its free factor. This gives
+the counts of a single natural tag word. Conversely any such
+word can be placed at any vertex and products add its counts.
+The elements $g-1$, $g\ne1$, form a basis of $\au$.
+This proves the first formula and works also for enlarged
+address groups.
+
+For a witness at $n$ markers take the mixed difference in
+their retention bits. This gives its actual evaluated value
+on abelianization, by the zero faces. For each spelled
+address the mixed difference in $R$ lies in $\iq_q^n$.
+Expand each signed marker as $1+\epsilon_i(b^{\pm1}-1)$,
+where $b\in B$ is its evaluation. Every retained term uses
+every bit. Conversely $\iq_q^n$ is additively spanned by
+\begin{equation}\label{prefix}
+          g_0(b_1-1)g_1\cdots (b_n-1)g_n,\qquad b_i\in B.
+\end{equation}
+Use one variable marker at each position and take the mixed
+difference of an even word placed at that address. The deletion
+normalizations before evaluation give a witness with exactly
+the required counts. This proves the second formula.
+
+For the third formula expand any choice giving a generator
+of $I_q(n)$ over the oriented steps of each formal occurrence,
+using the increment preceding \eqref{edge}. A single occurrence
+has at most one controlling bit. Fix that bit. Each contributing
+step now has a fixed tag and a fixed final increment $l-1$,
+multiplied on the left by a prefix. In this prefix every varying
+word factor has two values with equal $q$-image, so is a constant
+plus its bit times a member of $\iq_q$. Taking the mixed
+difference in all remaining bits gives a coefficient in
+$\iq_q^{n-1}\au$. The same is true for a fixed occurrence.
+Thus the full counts are in this ideal with ambient tag
+coefficients. They already lie in $\au\otimes M$.
+
+To take the intersection here, use the free left module formula
+\begin{equation}\label{last}
+     \au=\bigoplus_{s\in S} R(s-1),\qquad
+     \iq_q^{n-1}\au=\bigoplus_{s\in S}\iq_q^{n-1}(s-1).
+\end{equation}
+The first is the boundary isomorphism from finite edge chains
+on the Cayley tree to vertex measures of total mass zero.
+The second follows since the ideal is two-sided.
+For $a\ge1$, $R/\iq_q^a$ is free abelian. Indeed
+$\iq_q^a$ is the direct sum over cosets of translates of
+the $a$th augmentation power in $\Z[B]$, by normality.
+The group $B$ is free and the truncated Magnus basis gives
+the assertion. This also handles infinite rank by finite
+subsets of a free basis. Hence the subgroup in \eqref{last}
+splits over $\Z$, and the intersection gives precisely the
+required coefficients in $M$. No saturation of $M$ in the
+ambient tag counts has been assumed.
+
+Conversely use \eqref{prefix} with $n-1$ differences and
+multiply on the right by $h-1$. Use the $n-1$ optional
+blocks for the prefix $g$ in \eqref{switchpath}, with any
+chosen tag word having counts in $M$. Use one more bit
+for the switch, then take multiplicative differences in
+the optional blocks. The result lies in $I_q(n)$ and gives
+the required generator by \eqref{edge}. This completes the proof.
+\end{proof}
+
+\section{Simultaneous bounded-degree reconstruction}\label{gluing}
+
+Let $p_1,\ldots,p_r$ be partitions of $S$, $r\ge2$, and write
+$z_{ij}=p_i\vee p_j$. Use the homomorphisms of $F(S)$ induced
+by the partitions. No adaptation or nesting is required.
+
+\begin{thm}\label{gluing-thm}
+Given $d_i\ge2$, put $q_i=d_i-1$ and $Q=\sum_i q_i$.
+For $u_i\in U$ suppose
+\[
+               u_i u_j^{-1}\in I_{z_{ij}}(Q)J_2
+                                  \qquad(i\ne j).
+\]
+Then one $u\in U$ satisfies
+\[
+                    u u_i^{-1}\in I_{p_i}(d_i)J_2
+                                  \qquad(1\le i\le r).
+\]
+For every list of requested depths the threshold $Q$ is best
+possible uniformly over all data, even if the weakened input
+test uses $I_{z_{ij}}(Q-1)$ without the $J_2$ errors.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{modules-thm} and \eqref{last} solve separately
+in $R$ for every final edge color and every basis vector of $M$.
+The required congruences are modulo $\iq_{p_i}^{q_i}$, with
+pair differences in $\iq_{z_{ij}}^{Q-1}$. Use
+\wm{Word-Marginals}{124}{the integral alternating basis}
+\[
+   s_1\otimes\cdots\otimes s_k
+      \longmapsto (s_1-1)(1-s_2^{-1})(s_3-1)\cdots .
+\]
+In these coordinates a power $a$ for $p$ is spanned in each
+length by tensors with at least $a$ slots in the span of
+differences identified by $p$.
+
+We give the one-tensor argument of
+\wm{priority-marginals}{325}{the priority construction}, which
+has no loss from products of different tensors here. Within
+a fixed length, take a tree basis at each slot, allowed to
+depend on the preceding basis choices. Use a root letter
+and the child-minus-parent differences. Along a path let
+$l_i$ count the differences so far labelled $i$. At the
+next slot process the partitions by increasing
+$(l_i+1)/q_i$ with ties settled in a fixed order. For each
+partition add a maximal forest extension by edges between
+letters in a common block, labelling them by that partition.
+Complete to a tree by unlabelled edges if needed. Root the
+tree and use the indicated basis. Iterated direct sum
+decomposition gives an integral tensor basis. Its dual
+functions are products of the constant function one for
+root choices and subtree indicators for the chosen edges.
+
+If a dual indicator at one slot varies on a $z_{ij}$-class,
+the edge was chosen at or before the later of $i,j$.
+Indeed by then each $z_{ij}$-class is connected in the
+forest. A subsequently added edge cannot separate any two
+of its vertices. Consider a complete path with final
+$l_i<q_i$ and $l_j<q_j$. At every slot both their priorities
+are at most one. Hence among the indicators varying on
+$z_{ij}$, any other label $h$ can occur at most $q_h$ times,
+as its priority was at most one each time. Thus at most
+\[
+               (q_i-1)+(q_j-1)+\sum_{h\ne i,j}q_h=Q-2
+\]
+indicators vary. The coefficient on that path annihilates
+$\iq_{z_{ij}}^{Q-1}$. The prescribed coefficients therefore
+agree for all $i$ with $l_i<q_i$. Copy this common coefficient
+or use zero if there is no such $i$. The discrepancies for
+$i$ use only paths with at least $q_i$ labels $i$, as needed.
+Only finitely many input lengths and coordinates occur.
+The first formula of Theorem~\ref{modules-thm} realizes the
+answer by an actual tagged tuple.
+
+For sharpness index the list instead by $0,\ldots,m$ and use
+the \wm{priority-marginals}{287}{two-block example}. Take the
+colors $0,\ldots,m,\star$. Let $p_0$ have blocks
+$\{0,\star\}$ and $\{1,\ldots,m\}$, and $p_i$ merge just
+$0,i$ for $i>0$. All joins $z_{0i}$ equal the universal
+partition $z$. In the letter module use the basis
+\[
+               e_0,\quad v=e_\star-e_0,\quad
+                          b_i=e_i-e_0\quad(1\le i\le m).
+\]
+Use the alternating basis image $f$ of
+\[
+             v^{\otimes(q_0-1)}
+                       \otimes b_1^{\otimes(Q-q_0-1)} .
+\]
+This belongs to $\iq_z^{Q-2}$, also when the tensor is empty.
+It does not lie in
+$\iq_{p_0}^{q_0}+\bigcap_{i>0}\iq_{p_i}^{q_i}$.
+In the indicated length take the coefficient of $v$ in the
+first $q_0-1$ slots and in all remaining slots the functional
+sending all $b_i$ to one and $v,e_0$ to zero. It kills the
+first summand since one mark in the span of $v,b_i-b_1$
+must occur in a later slot. In the intersection at least
+$q_i$ slots must carry $b_i$ for each $i>0$, simultaneously
+in this basis. They cannot all be in the later slots. The
+functional gives one on the displayed tensor.
+
+Choose one alphabet, two letters per color, and the full loop
+group for $V$. The group $M$ is nonzero. Take one even
+difference per color and repeatedly combine two even words
+by running the first with a constant added coordinate for
+each signed letter of the second, inverting the whole block
+for negative sign. The result is natural and has counts the
+tensor product of the differences. Projecting inputs to
+crossings of heights zero and one gives these even words as
+before. Choose a basis element $m_*$ of $M$. For any $s\in S$
+take $u_0$ in $I_z(Q-1)$ realizing $f(s-1)\otimes m_*$ by
+Theorem~\ref{modules-thm}, and $u_i=1$ for $i>0$.
+A simultaneous solution in the indicated coordinate of
+\eqref{last} would contradict the separating functional.
+\end{proof}
+
+\begin{cor}\label{project}
+Let $D_i\triangleleft V$ have degree at most $b_i\ge1$ at
+partitions of $Y$ restricting to $p_i$, and contain
+$V\cap\prod_j\gamma_2\mathcal K(X_j)$ where $\mathcal K$
+denotes the original loop groups. Then pair agreements as
+above with $Q=\sum_i b_i$ give a single $h\in V_S$ with
+$h(\pi_S^*u_i)^{-1}\in D_i$ for every $i$.
+\end{cor}
+\begin{proof}
+Use $d_i=b_i+1$ and project the common word. The assertion
+follows from \wm{path-filtrations}{84}{the projection lemma}
+and preservation of ordinary depth under projection.
+\end{proof}
+
+The sharpness concerns the fully tagged congruences. Projection
+can lose information. At ordinary depths $t>2$ the substitution
+comparison in Theorem~\ref{main} still applies. Lifting with
+arbitrary path tests there requires controlling the relations
+between different occurrences of the same address.
+\end{document}

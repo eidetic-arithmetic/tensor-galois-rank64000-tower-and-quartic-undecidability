@@ -1,0 +1,141 @@
+\section{Two dense orders can count}\label{sec:orders}
+
+Here and below an order given by real values is a binary relation
+on indices. The values are used in the proof alone.
+
+\begin{thm}[Finite lists from three orders]\label{thm:lists}
+Let $(x_i,y_i)$, $i\in\N$, be dense in $(0,1)^2$ with no repeats
+in either coordinate. Give $\N$ its ordinary order and the two
+orders $X,Y$ induced by the coordinates. Then addition and
+multiplication of the original indices are definable. The same
+formulas work for every such sequence.
+\end{thm}
+\begin{proof}
+We construct a fixed formula for reading an arbitrary finite list
+of labels in $[0,d]$, where $d$ is a variable. The labels may be
+tuples of any fixed length. Only finitely many indices will be
+used as the code, independently of $d$ and the length.
+
+\paragraph{Placing the labels.}
+For indices $a,b$ with $x_a<x_b$, take one marker in
+$(x_a,x_b)$ per label $j\le d$. In the $Y$-order on $[0,d]$
+give $j$ the open gap immediately below $y_j$, extending to
+zero if $j$ is first. Its marker is the \emph{least ordinary}
+index $m$ with $x_a<x_m<x_b$ and $y_m$ in this gap.
+Existence follows from density. These are different indices.
+For $x_a<x_c<x_b$, read the label of the rightmost marker
+strictly left of $x_c$, leaving the reading undefined if
+there is none. Write this partial function as $g(c,a,b,d)$.
+Every label occurs throughout a nonempty open subinterval of
+$(x_a,x_b)$, since the markers have distinct first coordinates.
+All these instructions are first-order.
+
+\paragraph{Choosing the times.}
+A record below $x_z$ is an $i$ with $x_i<x_z$ and no $j<i$
+satisfying $x_i<x_j<x_z$. Use the records in an ordinary
+segment $[L,R]$ in their time order. At time $i$ bracket $x_c$
+by its two immediate neighbors $x_a,x_b$ among $x_0,\ldots,x_i$,
+requiring $x_c$ to lie in an open gap with both endpoints present.
+Read $g(c,a,b,d)$ there. Use a separate $c$ for each coordinate
+of a tuple and the same records for all of them.
+
+We verify that every prescribed nonempty finite list occurs,
+without extra times. Start at a sufficiently late $i=L$, with an
+open interval available for each $x_c$. The mesh of the finite
+first-coordinate samples tends to zero by density. Thus, by
+taking $i$ large enough, a whole gap with both endpoints lies in
+each available interval. Retain in each gap a nonempty open
+subinterval giving the desired label. Reserve for $x_z$ the interval
+just above $x_i$ up to the least earlier value above it, or up
+to $1$ if there is none.
+
+After a chosen $i$ there are arbitrarily late $i'$ for which
+$x_{i'}$ is the nearest value strictly above $x_i$ among values
+through time $i'$. Indeed the best upper approximations decrease
+to $x_i$ and never reach it. Choose such an $i'$ so late that
+each retained interval contains a whole gap of the new samples.
+Narrow the intervals for the labels as before. Reserve for $x_z$
+the open gap immediately above $x_{i'}$ at time $i'$, allowing
+$1$ as upper endpoint. It is contained in the old reservation.
+For any $x_z$ there, no intervening time was a record. Every
+intervening value lies below $x_i$ or above $x_z$.
+The earlier record choices persist. Finish with $R$ the last
+chosen index and take actual samples for $z$ and the different
+$c$'s in their final intervals. This proves the coding assertion.
+
+\paragraph{Reading the operations.}
+On a nonempty record list demand that every reading is defined.
+Successor is definable from the ordinary order.
+To test $x+y=z'$ ask for a list of pairs beginning at $(0,x)$,
+ending at $(y,z')$ and advancing both coordinates by successor
+between consecutive records. To test $xy=z'$ start at $(0,0)$,
+end at $(x,z')$ and advance the first coordinate by one and the
+second by $y$, using the addition just defined. In each test
+existentially choose $d$ and the code. These local checks force
+the required answers by ordinary finite induction. Conversely
+choose $d$ at least as large as all labels of the true computation
+and use the construction. The one-entry list includes the empty
+iteration case.
+\end{proof}
+
+The proof uses the principle of placing finitely many labels inside
+every interval. Its use of record times permits all witnesses to be
+indices. In particular it needs neither polynomial sign tests on the
+samples nor a real sort. Compare the finite approximation argument
+in \cite[\S4]{Interpreter}.
+
+\begin{cor}[Ties and partial domains]\label{cor:ties}
+Let $D\subseteq\N$ meet every $[j,j+B]$ for some fixed $B$.
+Suppose $D$ and the two strict comparisons of $x_i,y_i$
+on $D$ are definable. The paired values are dense in a product of
+two open intervals and each individual coordinate has fibers of
+size at most $K$. With ordinary order the same conclusion holds.
+\end{cor}
+\begin{proof}
+Use only samples in $D$ for the records, brackets and markers,
+retaining the full set of labels $j\le d$. Assign $j$ the
+second coordinate of the least $h(j)\in D$ at least $j$.
+Give each distinct target coordinate its lower gap among the
+distinct targets as before. Use a common marker for all labels
+with a given target. At most $(B+1)K^2=C$ labels now share any
+first-coordinate marker value. At most $K$ markers have that
+value, each target has at most $K$ preimages in $D$, and
+$h$ has fibers of size at most $B+1$.
+
+For each distinct marker value subdivide the interval from it to
+the next distinct marker value or the upper endpoint into $C$
+nonempty open intervals, discarding division points. Use the first
+$C-1$ distinct sample values in this interval in order of discovery,
+then sort by first coordinate. These are bounded finite tests.
+Assign the labels sharing the marker in ordinary order to the
+first available subintervals, one per label. Thus again every
+label occurs on an open interval.
+
+Use strict new lower records, excluding ties with earlier samples.
+Start at a first occurrence of a coordinate and choose successive
+times by strict new minima above the last record. Both choices
+are available arbitrarily late by density. Intermediate values
+equal to the old record cannot break it. Bracket the cuts by
+distinct values. The same nested open intervals give exactly
+the prescribed list, and the argument for the two operations
+is unchanged.
+\end{proof}
+
+\begin{cor}[One order with a ratio test]\label{cor:ratio}
+Suppose $x_i$ are distinct and dense in $(0,1)$. Besides ordinary
+order and the order of the samples, give just the comparison
+\[
+                 x_c>x_a+(x_b-x_a)x_j
+               \qquad(x_a<x_c<x_b).
+\]
+Then both operations are definable on the indices.
+\end{cor}
+\begin{proof}
+In the first proof in this section replace the markers in
+$(x_a,x_b)$ by the values $x_a+(x_b-x_a)x_j$ for $j\le d$.
+Their relative order is the sample order and they are distinct
+interior points. Use the label of the largest marker below $x_c$.
+The rest of the proof only needed that each label occupy a
+nonempty open interval. This also gives a short alternative to
+the dense-sequence coding step of \cite[\S4]{Interpreter}.
+\end{proof}

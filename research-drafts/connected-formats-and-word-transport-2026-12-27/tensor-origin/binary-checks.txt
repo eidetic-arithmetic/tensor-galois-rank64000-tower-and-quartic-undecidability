@@ -1,0 +1,3 @@
+Bilinear comparison and tangent sums: 6400 rational pairs.
+Betweenness: both half-plane inclusions checked on all cells for 3360 triples.
+Mutual neighbors: 19 nonzero samples and the zero exception.

@@ -1,0 +1,319 @@
+\section{What can one fixed site see?}\label{sec:one-site}
+We give a structural classification in which the two other
+dimensions, the tensor and its stabilizer are unrestricted.
+The point of fixing a site is to keep its \emph{given}
+representation. Realizations on three growing sites, for
+example \cite[Theorem 1.2]{Exact}, have different size constraints.
+
+Let $V$ have dimension $n$ over a characteristic-zero field $k$.
+Write a tensor as $\mathcal X:V\times E\to F$. Its projection
+of comparisons to the first site consists of those $g\in\GL(V)$
+for which one can find invertible $h,l$ with
+\[
+                 \mathcal Y(gv,he)=l\mathcal X(v,e).
+\]
+Use the same maps for a list. Put $G=\mathrm{PGL}(V)$ and
+write $\bar g$ for the projective image.
+
+\begin{thm}[Classification with one prescribed site]\label{thm:one-site}
+All statements hold over every field extension of $k$.
+\begin{enumerate}
+\item For fixed dimensions and list length there is one
+finite-dimensional $G$-module $D$ and a piecewise regular
+assignment $\mathcal X\mapsto [d_{\mathcal X}]\in\mathbb P(D)$
+such that the projection of comparisons is precisely
+\[
+             \{g:\bar g[d_{\mathcal X}]=[d_{\mathcal Y}]\}.
+\]
+\item If $n\ge3$, for \emph{every} finite-dimensional
+$G$-module $D$ there are auxiliary spaces $E,F$ and an
+affine-linear assignment $d\mapsto\mathcal X_d$ to concise
+tensors on these sites. For $d,d'\ne0$ the projection is
+precisely $\{g:\bar g[d]=[d']\}$. For a simultaneous comparison
+of vectors $d_i$ to $d'_i$ the condition is
+\[
+                      d'_i=\lambda\,\bar g d_i
+                                 \quad\text{for all }i
+\]
+with \emph{one} nonzero scalar $\lambda$. Replacing $d$ by
+$(1,d)$ realizes the exact vector action, for all lists at once.
+\item In particular every closed subgroup $P\le\GL(V)$
+containing the scalars occurs as the first projection of
+the stabilizer of a single concise tensor for $n\ge3$.
+The projection has a section and connected kernel. It
+induces a bijection of first cohomology sets. For a
+connected $P$ the full stabilizer is connected.
+\end{enumerate}
+For one tensor, $n=2$ does not have this universality.
+\end{thm}
+
+\subsection{Eliminating the other two sites}
+Let $L=\GL(E)\times\GL(F)$ and let $A$ denote the affine space
+of lists. For $X\in A$ record the homogeneous equations through
+degree $b$ of the closure of $L X$. In each degree this is a
+linear subspace obtained as the kernel of polynomial substitution
+on the two unknown matrices. Use an independent matrix for the
+inverse input change. Invertible matrices are dense, so equating
+coefficients gives exactly that kernel. The orbit closure is a
+cone since $L$ supplies scalars.
+
+There is one finite bound $b$ separating all distinct geometric
+$L$-orbits. In fact each orbit is open in its irreducible closure,
+so distinct orbits have distinct homogeneous ideals. On the
+constructible set of inequivalent pairs take generic points of
+the irreducible pieces. Over an algebraic closure of each
+function field some finite degree distinguishes the two ideals.
+Inequality of the kernels is a constructible rank condition,
+so that degree works on an open of the piece. Noetherian
+induction finishes. The argument applies over all extensions,
+or one may perform it on the underlying scheme of pairs.
+
+The kernels vary regularly on strata of constant rank and
+are equivariant for $\GL(V)$. Use their Pl\"ucker lines,
+including the exterior power zero, and take their tensor
+product. On each rank pattern the scalar center acts on the
+ambient representation by one power $t^a$. Taking the
+$n$th tensor power and twisting by $\det^{-a}$ gives a
+$G$-module and retains the line faithfully. Use a distinct
+direct summand for each rank pattern. Thus a projective
+comparison is exactly geometric equivalence on the two
+remaining sites for the prescribed $g$. The equations there
+are linear in $h,l$, so a solution over the algebraic closure
+with both determinants nonzero gives one over the infinite
+ground field. This proves part 1.
+
+\subsection{Changing the space of arrows}
+We give the reverse construction explicitly. A space of
+matrices indexed linearly by $v\in V$ is also called a
+representation of the Kronecker quiver with arrow space $V$.
+For $p\ge1$ use the multiplication matrices
+\[
+      A(v):M=\operatorname{Sym}^p V\longrightarrow
+      N=\operatorname{Sym}^{p+1} V,\qquad f\longmapsto vf .
+\]
+An endomorphism, a pair with $cA(v)=A(v)b$ for every $v$,
+is scalar. Indeed $w b(vf)=v b(wf)$ in degree $p+1$ for
+$f$ of degree $p-1$. Iterating gives
+$w^p b(v^p)=v^p b(w^p)$. Coprimality for independent $v,w$
+and spanning by powers prove the assertion.
+
+Take the cokernel and its dual
+\begin{equation}\label{eq:arrow}
+ R_p(V)=
+ \frac{\operatorname{Hom}(V\otimes M,N)}
+      {\{v\mapsto cA(v)-A(v)b:b\in\operatorname{End}M,\
+                                    c\in\operatorname{End}N\}},
+       \qquad W_p(V)=R_p(V)^* .
+\end{equation}
+The action of $\GL(V)$ factors through $G$ since scalars
+cancel. Fix an equivariant linear section $\sigma$ of the
+cokernel map by complete reducibility. For a new tensor
+$T:W_p(V)\times B\to C$ write $T$ also as an element of
+$R_p(V)\otimes\operatorname{Hom}(B,C)$. Define
+\[
+ \Phi_p(T)(v)=
+ \begin{pmatrix}
+ A(v)\otimes I_C & (\sigma\otimes1)(T)(v)\\
+ 0 & A(v)\otimes I_B
+ \end{pmatrix}
+   : M\otimes(C\oplus B)\longrightarrow N\otimes(C\oplus B).
+\]
+This is affine-linear in $T$ and concise for nonzero $B,C$.
+The diagonal blocks are injective at each nonzero $v$,
+and their images as $v$ varies span both target blocks,
+starting with the first.
+
+\begin{lem}[Lifting with common maps]\label{lem:arrow}
+Assume $B\to\operatorname{Hom}(W_p(V),C)$ is injective
+for each tensor in the lists. A given $g$ extends to a
+simultaneous comparison of the $\Phi_p(T_i)$ to
+$\Phi_p(T'_i)$ if and only if $W_p(g)$ extends to a
+simultaneous comparison of the $T_i$ to the $T'_i$.
+The map forgetting the extra choices has a multiplicative
+section and a vector group kernel on stabilizers, retaining
+$g$ on both sides.
+\end{lem}
+\begin{proof}
+First take $g=1$. The first column is intrinsic as a
+subrepresentation. Indeed any map from the multiplication
+matrices $A$ to $\Phi_p(T)$ induces on the quotient a map
+to $A\otimes B$, hence a vector $b_0\in B$ by the scalar
+endomorphism calculation. The equation for its top entry
+forces $T(-,b_0)=0$ by passing to the cokernel
+\eqref{eq:arrow}. Thus $b_0=0$. Conversely the maps into
+the first block span that block at both vertices.
+
+Any comparison therefore has block upper triangular changes.
+The two diagonal changes are given by maps $l$ on $C$ and
+$h$ on $B$, the same at the two vertices. The remaining
+equation, modulo the denominator in \eqref{eq:arrow},
+says $T'_i(-,h\,\cdot)=lT_i$ for every $i$. Conversely
+when these equations hold the chosen linear section makes
+the off-diagonal equations hold with the two off-diagonal
+changes zero. The remaining freedom at identity diagonal is
+one map $B\to C$ tensored with identity at both vertices,
+by the same endomorphism calculation.
+
+For general $g$ first apply its symmetric powers to the two
+vertices. Equivariance of $\sigma$ transports $T$ by the
+induced action on $R_p(V)$, precisely precomposition by
+$W_p(g)^{-1}$ on the new arrows. The preceding block maps
+commute with the symmetric powers. This proves all assertions,
+including the common section for lists.
+\end{proof}
+
+\subsection{Five symmetric powers, then one}
+We need a faithful module with a few fixed directions.
+For $n\ge3$, $W_p(V)$ is the direct sum, once each, of
+the irreducible modules with highest weights
+\begin{equation}\label{eq:arrow-weights}
+            (j,1,0,\ldots,0,-j-1),\qquad 1\le j\le p
+\end{equation}
+with no zeros inserted for $n=3$. In the representation ring,
+the scalar kernel in \eqref{eq:arrow} gives
+\[
+ [W_p(V)]=
+ [\mathbb S_{(p,1)} V\otimes(\operatorname{Sym}^{p+1}V)^*]
+       -[\operatorname{End}(\operatorname{Sym}^p V)]+[1].
+\]
+Indeed $V\otimes\operatorname{Sym}^p V$ contributes also a
+symmetric power which cancels $\operatorname{End}N$.
+By the dual Pieri rule the positive tensor term has weights
+$(j,e,0,\ldots,0,-j-e)$ for $1\le j\le p$, $e=0,1$.
+These are the interlacing weights of sum zero below
+$(p,1,0,\ldots,0)$. The endomorphism term has $e=0$,
+$0\le j\le p$. This proves \eqref{eq:arrow-weights}.
+Here the dual rule follows from ordinary Pieri by dualizing
+and shifting all entries by a determinant character
+\cite{Pieri}. All these decompositions are defined over $k$
+since $\GL(V)$ is split.
+
+Take
+\[
+                     W=W_5(V),\qquad U=W_1(W).
+\]
+The action of $G$ on $U$ is faithful. Indeed each step gives
+a nontrivial projective representation of the corresponding
+simple adjoint group, so induces an injection of projective
+groups. Also $U$ contains at least six trivial summands for
+$G$. Write $W$ as its five distinct summands. In
+\[
+        [U]=[\Lambda^2 W\otimes(\operatorname{Sym}^2 W)^*]
+                        -[\operatorname{End}W]+[1]
+\]
+each unordered pair of summands contributes an invariant in the
+first term by mapping the corresponding cross term to itself.
+Thus at least $\binom52-5+1=6$ invariants remain.
+
+\subsection{Recording a vector and all its changes}
+Write $U=k^3\oplus B_0$, reserving three fixed arrows.
+Then $B_0$ is faithful and has at least two fixed letters.
+Every $G$-module $D$ embeds in a single tensor power
+$B_0^{\otimes m}$. Indeed the matrix entries of $B_0$ generate
+$k[G]$ since its determinant is trivial and the representation
+is a closed embedding. A finite-dimensional module embeds by
+its coefficient functions in finitely many copies of the
+regular representation with right translation. Polynomials
+of bounded degree in the entries are quotients of finite sums
+of tensor powers. Use complete reducibility, then pad to equal
+length and prefix distinct words of equal length in the two
+fixed letters for the different copies. Fix such an embedding.
+
+On both vertices use
+\[
+                    B=C=k e_*\oplus
+                       \bigoplus_{j=0}^m B_0^{\otimes j}.
+\]
+On the three fixed arrows place the identity, a diagonal
+operator distinguishing all displayed summands by distinct
+scalar eigenvalues, and the map $e_*\mapsto d$ into the
+top degree, zero elsewhere. On $b\in B_0$ place left
+tensoring by $b$ from each degree below $m$ to the next,
+zero on the top degree and on $e_*$. Denote this tensor
+by $T_d$. The identity arrow gives the required injectivity.
+
+For an arrow change coming from $\bar g\in G$, the first
+two arrows require one common degree-preserving vertex
+change. Left tensoring forces the change in degree $j$
+to be $\alpha\,\bar g^{\otimes j}$, using the given action
+on $B_0$, for the scalar $\alpha$ in degree zero. Writing
+$\beta$ for the scalar on $e_*$, the remaining equation is
+\[
+                       \beta d'=\alpha\,\bar g d .
+\]
+Conversely these maps work. This proves exactly the desired
+condition, also for lists. Apply Lemma~\ref{lem:arrow} twice
+to get the required ordinary tensor
+\[
+                        \mathcal X_d=\Phi_5(\Phi_1(T_d))
+\]
+with first site $V$. The inner construction uses $W$ as
+its space of arrows. Both changes of arrow space are fixed
+independently of $d$, so the assignment is affine-linear.
+
+\subsection{All projected groups and their forms}
+Given $P$ as in part 3, take a line with stabilizer $P/\Gm$
+in a $G$-module by Chevalley's theorem \cite{Groups}. At a
+nonzero $d$ on this line the scalar of $\bar g$ on the line
+is a character. Set $\alpha=1$ and take this character for
+$\beta$. This gives a group section on $P$ through both
+lifts. The kernel consists of the remaining common scalar
+and the two successive vector groups. In particular it is
+connected. The section gives surjectivity on first cohomology.
+For injectivity, also between two nontrivial classes, twist
+by the first cocycle. The kernel at a specified first site
+is the unit group of the simultaneous intertwiner algebra
+as in Lemma~\ref{lem:projection}. After twisting it is still
+such a unit group, since the first cocycle acts by conjugation
+on the algebra. Hilbert 90 gives injectivity by pointed-set
+exactness. As the ambient general linear groups have trivial
+first cohomology, these classes are exactly the rational
+forms in the geometric orbit.
+
+For $n=2$ the unipotent subgroup of translations in
+$\mathrm{PGL}_2$ cannot be the projected stabilizer of an
+ordinary pencil. Over an algebraic closure, Kronecker canonical
+form \cite{Kronecker} shows that projective changes preserve
+the two lists of minimal indices and move the regular
+elementary divisors by their action on the labelled points
+of the projective line. Indeed the singular blocks are
+symmetric-power pencils or their transposes, and invertible
+linear substitution preserves the orders of the elementary
+divisors. A finite labelled support stable under all translations
+is contained in the point at infinity. Its stabilizer contains
+the full affine group. This proves the last assertion of
+Theorem~\ref{thm:one-site}.
+\hfill$\square$
+
+\begin{cor}[One site in the fixed-target problem]\label{cor:one-site}
+Fix $n\ge3$ and allow the other two sites and the number
+of registers to be arbitrary. Up to subdivision into progressions
+and finite changes, the fixed rational tests in unit spectrum
+are projective comparisons to one fixed point in a
+$\mathrm{PGL}_n$-module, with nonvanishing vector readings
+of unit spectrum. Conversely any such comparison can be
+implemented by one tensor with that first site. One may
+take a common target throughout the progressions. Neither
+direction increases the multiplicative rank modulo torsion.
+\end{cor}
+\begin{proof}
+Apply part 1 with list length one. The stratum and a nonzero
+Pl\"ucker coordinate for every required factor are fixed after
+subdivision and finite changes by Skolem--Mahler--Lech on the
+minors. Use the actual minors to read representatives, clearing
+any denominators simultaneously. Products of scalar readings
+use tensor powers and the eigenvalues stay in the generated
+group. Part 2 gives the converse with an additional constant
+register if needed. The construction is fixed, so one target
+works for all cases. Interleave the slots as in
+\S\ref{sec:scalar-readings}. A vector with a fixed leading
+one permits arbitrary common vector comparisons without
+scalar ambiguity.
+\end{proof}
+
+In particular, any obstruction for all formats with a
+prescribed site must hold for every projective orbit test of
+the indicated group. The restriction to the small cubes in
+Theorem~\ref{thm:compress} additionally bounds the auxiliary
+sites. The two questions have different representation
+constraints.

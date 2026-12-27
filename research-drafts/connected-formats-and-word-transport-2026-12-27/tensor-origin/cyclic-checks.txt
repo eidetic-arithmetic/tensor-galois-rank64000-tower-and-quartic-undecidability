@@ -1,0 +1,3 @@
+Checked the valuation alternatives on 207360 local triples.
+Simultaneous nonzero residues at each prime through 31.
+Explicit prime witnesses and five lifted square sums for all 384 positive tests among 1..512. Largest chosen prime witness 1933.

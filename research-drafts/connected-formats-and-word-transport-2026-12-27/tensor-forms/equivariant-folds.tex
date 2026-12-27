@@ -1,0 +1,114 @@
+\section{Equivariant interpolation of finite readings}\label{ef:section}
+
+Apply the preceding theorem with the primes dividing
+$\ell|\Gamma|$. A fold is as in \S\ref{di:section},
+now defined through a finite solvable quotient on these
+primes. For a packet $U$ of color orbit $O$, define
+\[
+        U(a,g)=0\qquad(a\notin O),
+\]
+and use \eqref{el:packet} otherwise. For compatible
+packets $U_1,\ldots,U_s$ and arbitrary integers $t_i$
+there is an equivariant fold $r$ with
+\begin{equation}\label{ef:amplitude}
+                  e_a^r(g)=\sum_i t_i U_i(a,g).
+\end{equation}
+Indeed use \eqref{di:fold} on all members, with the
+amplitude common within a packet. At any point the
+active sets form a chain. Equal nonempty sets have
+the same color, so their order does not matter.
+Transport preserves the order of strict inclusion
+and hence transports the folded word.
+
+\begin{thm}\label{ef:main}
+For a finite group $\Gamma$ permuting $Y$,
+Theorem~\ref{di:main} holds using only equivariant
+folds, through finite solvable quotients on the
+primes dividing $\ell|\Gamma|$. In particular
+Theorem~\ref{di:tests-main} holds with the same
+restriction on the folds. The finite output tests
+there are arbitrary $\ell$-group readings. One may
+use input words in the indicated solvable completion
+or in the full profinite completion. The subtree
+to be fixed can be chosen arbitrarily.
+\end{thm}
+\begin{proof}
+The exponent $e_a(g)$ is still defined in $\Z_\ell$
+since cyclic $\ell$-quotients are allowed. It is
+constant on $gH_a$ and invariant under simultaneous
+transport of $a,g$. The same holds for $e_a^r$ of any
+equivariant fold. In the induction of
+Theorem~\ref{di:main} take types $(O,j)$ consisting of
+a color orbit and a digit number. The discrepancy
+at a tuple of types is thus a continuous function
+on the product of the $X_O$. In particular the
+arguments in different slots can be transported
+independently. The discrepancy vanishes on the
+base-point faces and whenever $\ell$ equal types
+have the same argument in $X_O$, by the lower
+weight identities. The stabilizer argument there
+therefore writes it as the sum of all translates,
+under permutations of equal types, of a continuous
+function vanishing on the base-point faces.
+Use Theorem~\ref{el:main} on this function.
+
+For each rectangle vary $t_i=\ell^{j_i}\epsilon_i$
+in \eqref{ef:amplitude} and take the signed sum as
+in \S\ref{di:moments}. A single packet contributes
+a bit, because its members are pairwise disjoint.
+The same coefficient of $T^{\ell^j}$ computation
+requires every bit to occur. At the weight and
+number of slots being corrected the result is the
+sum over all permutations of equal types. This
+establishes the moment identities with the stated
+restriction on folds.
+
+For the finite test assertion use the augmentation
+ideal argument of Theorem~\ref{di:tests-main}, taking
+the union of the translates of the specified tree
+as the tree to be fixed. The adjustment of amplitudes
+by multiples of $\ell^L$ can be done equivariantly.
+Combine all equal sets first. For each orbit of
+distinct cuts the sums prescribed at the points
+whose smallest cut of that color is the indicated
+one are carried into one another, since the tree is
+invariant. Adjust from larger to smaller sets,
+leaving the amplitude unchanged if no sum is
+prescribed. This retains all finite output readings.
+Finally each evaluation is continuous on the stated
+input completion. Its transition group has the form
+$P^Q\rtimes Q$ for an $\ell$-group $P$ and a finite
+solvable group $Q$ with the indicated primes.
+\end{proof}
+
+\begin{cor}\label{ef:chain}
+In the chain of Theorem~\ref{ch:main}, at a prime
+$\ell$ suppose every group of return permutations
+is an $\ell$-group. Any solution at $\ell$ in
+the ambient closure of $H$ can be folded at one
+level preserving all finer ordinary conditions
+already imposed, matching arbitrarily many finite
+$\ell$-group readings and satisfying the conditions
+at this level in the completion of a finite-rank
+loop group, provided it lies in the closure of
+the ordinary coset satisfying those finer conditions.
+\end{cor}
+\begin{proof}
+Choose one alphabet in each component at the level
+in question. Transport by a spanning tree. All
+remaining arrows act on the common alphabet by
+the return group. A fold from Theorem~\ref{ef:main}
+therefore commutes with every arrow. Since all
+the primes in use are $\ell$, the finite output
+tests are controlled by ambient $\ell$-group tests.
+Use the folding step of Theorem~\ref{ch:main},
+including the prescribed paths in the fixed tree.
+\end{proof}
+
+When other primes occur in the return group the
+change of input topology is material. Even if all
+output groups are $\ell$-groups, the input tests
+that control a fold may involve these other primes.
+The fixed element in \S\ref{os:section} explains
+why one cannot simply demand equivariance of the
+original pro-$\ell$ folds in that case.

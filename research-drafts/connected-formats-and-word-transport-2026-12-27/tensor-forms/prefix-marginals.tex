@@ -1,0 +1,215 @@
+\section{Natural substitutions preserve finer congruences}\label{ps:section}
+
+Here is a general stability principle. It applies to
+the operations of \S\ref{tmw:families}, in which
+the positions, roles and parameters are fixed while
+the input word and all its odd lists vary. It applies
+also to the collection procedure of \S\ref{mf:collection}.
+
+Fix a set of colors $Z$. Consider alphabets $s:X\to Z$
+and maps of letters over $Z$. Write $K_s=\ker F(s)$.
+A natural operation on $m$ words assigns a function
+to each alphabet, commuting with all such letter maps.
+For a finer reading $q:X\to Y$, so $s=tq$, write
+$L=\ker F(q)$ and $I_q=\ker(\Z[F(X)]\to\Z[F(Y)])$.
+
+\begin{thm}\label{ps:augmentation}
+Let $T$ be any natural operation on $m$ words.
+\begin{enumerate}
+\item If $T:F(X)^m\to F(X)$, its linear extension
+takes total $I_q$ degree at least $a$ into $I_q^a$.
+\item If $T:K_s^m\to K_s$, then $T(L^m)\subseteq L$
+and the linear extension of its restriction takes
+total $I(L)$ degree at least $a$ into $I(L)^a$.
+\end{enumerate}
+Here the total degree condition is the sum of tensor
+products of ideal powers with exponents adding to
+$a$, and $a\ge1$. In the second case, for $u,v\in L^m$
+we have
+\[
+       u_jv_j^{-1}\in\gamma_a L\quad(1\le j\le m)
+       \quad\Longrightarrow\quad
+                  T(u)T(v)^{-1}\in\gamma_a L .
+\]
+\end{thm}
+
+\begin{proof}
+Take a list of signed words in the domain, before
+any reductions. Give every position its own formal
+letter, with the indicated color. In the loop case
+these formal words are still loops. Unused colors
+may be supplied with one extra letter each. Evaluate
+$T$ once on this alphabet. For every choice of actual
+letters of the indicated colors at the positions,
+the answer is obtained by that substitution in a
+\emph{fixed word}, by naturality. This includes
+substitutions creating cancellations. Extra unused
+letters, if present, can be assigned fixed values.
+
+Use $a$ independent bits. Allow each formal letter
+to have either a fixed value or two alternative values
+with the same $q$-reading, controlled by one bit.
+All occurrences of a letter use the same choice.
+The alternating difference of the outputs in the
+group ring belongs to $I_q^a$. Indeed in the fixed
+output word write each signed letter as its value
+at zero plus the controlling bit times the difference
+of the values. In the product only terms using every
+bit survive, and each such difference belongs to $I_q$.
+This works equally for inverse letters and repeated
+occurrences.
+
+For the first assertion use that $I_q$ is generated
+as a two-sided ideal by differences of letters with
+the same $q$-reading. Products of such differences
+interspersed with words give exactly the indicated
+bit calculation, using one occurrence per bit.
+
+For the second assertion, $T$ takes the list of
+identities to the identity by naturality from the
+alphabet $Z$ itself, whose loop group is trivial.
+Naturality under $q$ therefore gives $T(L^m)\subseteq L$.
+Expand the input ideal powers using products of
+$g-1$ with $g\in L$. For each such $g$ retain a
+signed expression for it, and choose its zero
+alternative by replacing each letter by a fixed
+representative of its $q$-color. This new word
+represents the identity, since $F(q)(g)=1$.
+Use one bit for the whole expression. This gives
+the same alternating difference as before, now
+in $\Z[L]\cap I_q^a=I(L)^a$ by the coset decomposition
+and normality of $L$. This proves the second assertion.
+For the congruence apply it to the difference of
+the two input tuples in the group ring, using the
+free-group Magnus criterion in $L$.
+\end{proof}
+
+In particular the rule does not need to be a
+homomorphism. In the prefix substitutions a new
+occurrence may change several later lists. Each of
+its appearances in a later output uses the same
+bit in this proof.
+
+\subsection{Homogeneous conditions and products of kernels}
+\label{ps:products}
+
+Use a connected diagram with consistently named
+colors over $Z$ and finer readings over the vertices.
+Apply the same natural loop operation at every
+vertex. One may allow returns as well whenever
+the choices are equivariant.
+
+\begin{cor}\label{ps:homogeneous}
+Let $V$ be a group of tuples of loops, specified
+by exact comparisons and comparisons modulo lower
+central subgroups at any of the finer readings.
+Require membership in the corresponding finer loop
+groups and use comparison maps over those readings.
+Triviality at a vertex at a finer depth is allowed.
+Then $T$ carries $V^m$ into $V$. In particular the
+finite-family generation of Theorem~\ref{tmw:main}
+applies to $V$ at depth $d$ in the $Z$-loop groups.
+
+More generally, suppose $V$ is any subgroup of
+tuples of finer loops stable under these operations.
+For each of a finite list of finer readings $q_j$
+and depths $a_j$ put
+\[
+              N_j= V\cap\prod_i\gamma_{a_j}K_{i q_j}.
+\]
+Then $T$ preserves congruence on $V$ modulo
+$\prod_j N_j$.
+\end{cor}
+\begin{proof}
+Naturality for the comparison maps and
+Theorem~\ref{ps:augmentation} give the first
+assertion. For generation, the proof of
+Theorem~\ref{tmw:main} uses only substitutions
+on elements of the given group, beginning with
+all the edges of a fixed input and then varying
+the masks and tags. All these outputs are in $V$,
+and the same finite generation of the coefficient
+functions applies. For the last assertion, connect
+two congruent inputs by a finite sequence in $V^m$,
+with each consecutive pair congruent coordinatewise
+modulo one $N_j$. Their images are still in $V$,
+and each such congruence is preserved separately.
+\end{proof}
+
+\subsection{Keeping all natural evaluations in a subgroup}
+\label{ps:tagged}
+
+Assume consistent colors $Y$ for the actual
+alphabets $X_i$. Write $\mathcal K(X)$ for the
+loop group of an alphabet $X$ over $Y$. Suppose
+$V\le\prod_i\mathcal K(X_i)$ is stable under all
+natural operations on finitely many loops.
+For a finite index set $R$ and nonempty subsets
+$S_r\subseteq Y$ use the functor
+\[
+             E(X)=\coprod_{r\in R}\{r\}\times
+                                      \prod_{b\in S_r}X_b
+\]
+with its reading on $R$. Call $\mathcal K_E(X)$
+the loop group for this reading. Maps and naturality
+in $X$ still use the colors $Y$. The identity
+presentation is $R=Y$, $S_r=\{r\}$.
+
+Define $V[E]$ by allowing all tuples of the form
+\[
+                    \big(A_{X_i}(u_{1,i},\ldots,u_{m,i})\big)_i
+\]
+where $u_1,\ldots,u_m\in V$ and $A$ is any natural
+operation $\mathcal K(X)^m\to\mathcal K_E(X)$.
+This is a subgroup, by using products and inverses
+of operations on concatenated input lists. At the
+identity presentation it is $V$. Composition with
+any natural operation on one or more such presentations
+lands in the group for its output presentation.
+In particular $V[E]$ is stable under folds over $R$.
+
+\begin{prop}\label{ps:extend}
+The extension of Theorem~\ref{mf:extend} holds
+with $V[E]$ and $V[E']$ in place of the two groups
+of compatible loops, where $E'$ enlarges the tag
+sets to their union. Consequently the generation
+and bracket statements of Corollary~\ref{mf:support}
+hold for $V$ with $V_S$ the evaluation of
+$V[E_S]$ on the actual alphabets, where
+$E_S$ uses $R=S$ and $S_r=S$ at every $r$.
+\end{prop}
+\begin{proof}
+Start with a tuple in $V[E]$ satisfying the deletion
+hypotheses. In the finite approximation in the
+proof of Theorem~\ref{mf:extend}, every retained
+bracket word, with the missing coordinates filled
+from the stated other slots, is a natural operation
+$\mathcal K_E(X)\to\mathcal K_{E'}(X)$.
+Indeed collection is natural for maps preserving
+$R$, and the coordinates are selected by the
+formal bracket, independently of the actual labels.
+The result is a loop for every input loop, by the
+exponent assertion of Lemma~\ref{mf:collect}.
+Omit all brackets with insufficient tag union,
+which vanish on the tuple at hand. By composition
+the resulting approximations lie in $V[E']$.
+
+For the final lifting apply the single-reading
+argument of \S\ref{fm:retract} to this subgroup,
+using the forgetful maps on the letters as before.
+Only stability under the folds is needed: they fix
+the prescribed paths for a sufficiently large tree,
+commute with the forgetful maps and take the subgroup
+into its intersection with the bounded loop groups.
+There the finite nilpotent tests give the desired
+ordinary intersection. This proves extension.
+
+The projections retaining a subset of the actual
+colors are natural operations. Thus the successive
+division in Corollary~\ref{mf:support} applies,
+using the extension just proved. For its bracket
+argument, each tagged lift maps naturally to the
+presentation with distinct formal colors for all
+entries. The bracket and its final specialization
+are also natural. This proves the remaining assertions.
+\end{proof}

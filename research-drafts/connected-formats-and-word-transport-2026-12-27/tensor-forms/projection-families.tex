@@ -1,0 +1,227 @@
+\section{Nonrational conditional letters in chains}
+\label{pgf:chapter}
+
+In the chain test one can allow a nontrivial splitting
+group $G$ on the conditional lists. This requires a
+compatibility at the private positions of
+\S\ref{ir:edge}. We give the reduction to that
+compatibility before imposing the chain condition.
+
+Use the hypotheses of Theorem~\ref{cp:all}, with
+all facet letters rational, so $G$ acts trivially
+on the $Y_i$. Use the edge specifications with all
+the groups, cosets and local flow conditions of
+\S\ref{trw:data} and the families of
+\S\ref{ir:chapter}. Suppose that the primary and
+private matrices have full projections and that
+each support component of each matrix has rank
+one. For any one family name the colors of the
+components at the two ends of each matrix by
+the same set. In an individual primary matrix
+use the normalization \eqref{ti:normal}. Use
+the analogous normalization with positive factors
+at the private matrices. In the latter we can
+take all letter factors $\lambda$ equal to one,
+using actual positive row and column indices.
+
+For each private matrix there is a surjection
+\begin{equation}\label{pgf:map}
+                q_{d,I}:C_d\longrightarrow C_{d,I}
+\end{equation}
+from the primary colors at $d$ to its colors.
+Indeed each supported primary pair is supported
+at the private matrix by persistence. Thus a
+primary component lies in a single private
+component. Surjectivity follows from the full
+projections. For $I\le I'$ among the private
+indices the analogous map from $C_{d,I'}$ to
+$C_{d,I}$ composes with $q_{d,I'}$ to give
+$q_{d,I}$, by the same argument.
+
+\subsection{The added conditions in the color comparison}
+
+Use the description of \S\ref{ig:chapter} on the
+primary readings. In the index lists of a specification
+include also the indices of all its private matrices,
+using \eqref{pgf:map} for their colors. Use the same
+definition of $N_j,A_j$ with these complete lists and
+the primary letter factors. In the local conditions
+of \S\ref{ig:comparison} include the index sets and
+central scalars of the private matrices as well,
+and use the complete index lists in counting letters.
+
+For each role at a variable and each private matrix
+of a specification there require passage to the
+reading \eqref{pgf:map} in the sense of
+Lemma~\ref{pft:behavior}. Use the input naming of
+the role to regard this as a map out of the variable's
+color set. If the map is bijective this condition is
+automatic.
+
+\begin{thm}\label{pgf:main}
+With these changes Theorem~\ref{ig:main} holds for
+the present families.
+\end{thm}
+
+\begin{proof}
+The preliminary tests still apply. In particular
+failure at an empty second support is detected by
+Theorem~\ref{trw:main}. The private indices record
+the exact private rows or columns once the primary
+color is given. Thus these supports use precisely
+the surviving classes of that theorem, with
+$I=1$ omitted as in \S\ref{ir:chapter}. The test
+on closed walks of primary readings still follows
+from \S\ref{sw:components}.
+
+Given a normalized discrepancy, restrict to connected
+transition graphs at all vertices retaining a
+difference. Each selected graph contains a state
+fixed by the vertex group and hence consists entirely
+of fixed states. Indeed every multiplier letter is
+fixed, so fixedness propagates in both directions.
+In particular participation in every incident
+primary matrix holds throughout by the full
+projections. All the private matrices have the
+same participation by the support implications.
+Use the splittings of \S\ref{ti:shared} and
+\S\ref{ig:lift} on the complete lists of positions.
+These are still simultaneous fiber comparisons,
+since \eqref{ip:slot} holds also for the private
+positions.
+
+At each end of an actual edge use the state
+readings at its primary and all its private
+positions together. Use just tuples of those
+readings realized by a state. Let $t_e$ consist
+of the two such tuples at the ends when the
+primary state pair is supported. The private
+state pairs are then all supported. At the
+primary positions the transition on color and
+primary state pair, independently of the indices,
+is given by Lemma~\ref{ti:reduce}. At a private
+matrix the same argument works with equality
+of rows in place of proportionality by roots.
+In detail the private state entries on the
+support are one, the individual positive
+multiplier entries are preserved, and the two
+output colors agree independently of the indices.
+The normalized index sets and central scalars
+agree by the pointed label. Varying the two
+indices separately shows each changes by a
+constant multiplicative translation on its finite
+set, hence does not change. The state rows at
+the output for fixed input state and color are
+proportional as in Lemma~\ref{ti:reduce}, so are
+equal since they are zero-one rows. The column
+argument is the same.
+
+These transitions give a bijection on the
+primary color and the entire $t_e$. Indeed take
+any realizing old states and any letters giving
+the primary color. The input private colors are
+its images under \eqref{pgf:map}. The resulting
+state tuples are realized, the private output
+colors are the corresponding images of the
+primary output color, and all this is independent
+of the chosen indices. Use the reverse argument
+for bijectivity. Moreover this transition passes
+to each $q_{d,I}$, with the state projection to
+the private pair of positions. This follows from
+the private matrix transition just proved.
+
+The rest of the forward construction of
+\S\S\ref{ti:shared} and \ref{ti:sync} applies
+to these $t_e$, using complete lists of positions
+in the realized tuples. The state sums still
+use just the primary entries and the coefficients
+of the complete tuples, by \S\ref{ip:comparison}.
+There are no factors at the private positions.
+Consequently the same equations \eqref{ti:pull}
+hold with the indicated index lists. The projection
+at $(g,1)$ to the edge $t_e$ in the synchronization
+takes the color transition to the one just
+constructed, in the naming of this role. Thus
+the new passage conditions hold. They persist
+under restriction to components and under the
+cover removing the factors in \S\ref{ig:lift},
+since the projected output behaviors are unchanged.
+This proves the forward direction.
+
+Conversely construct the original graph by
+\S\ref{ig:realize}, with the prescribed groups,
+cosets and specifications. The zero-residue
+auxiliary stars there still use $Q=B=1$ by the
+enlarged local conditions. On a primary edge use
+the same matching $w=\gamma z$ for the states of
+the two positions. At each private matrix take
+the state alphabets of behaviors in
+Lemma~\ref{pft:behavior} in the common naming of
+$C_{d,I}$. At the first end use the behavior of
+$z$. At the second use the corresponding behavior
+of $\gamma^{-1}w$ in the first naming. Indeed
+the maps to the private colors at these ends are
+identified by $\gamma$, and the transition is
+equivariant. Match these private states by equality.
+All private position maps use the induced
+transition on colors and behaviors, keeping the
+index. This gives bijections and the private
+equations by the enlarged local conditions,
+since every behavior occurs and all private
+colors lift to primary ones.
+
+At a vertex use the repeating state arrays of
+\S\ref{ig:realize}, adjoining the private
+projections just described and repeating each
+position in every group coordinate $h$ of
+\S\ref{ir:vertex}. These arrays are fixed by
+the vertex group. At every subgroup put the
+same counts $Q$ on them and zero elsewhere.
+Use $B$ for the fixed coefficients there and
+zero elsewhere. This satisfies the nesting
+and equivariance of counts. The combined
+repetitions and private projections are preserved
+in both directions under the position maps.
+In particular a private projection of a
+color and state pair is carried to the private
+projection of its output, by the quotient
+transition. Thus, since the multiplier letters
+are all fixed, the counts at every subgroup
+and the weighted equations are precisely
+\eqref{ig:relations}. As before the positive
+totals follow by a contributing assignment
+and the count comparisons.
+
+At the realized state arrays the primary
+matching implies all private matches. A private
+match at $I'$ implies a match at $I\le I'$,
+since equality of the two behaviors passes to
+the further quotient of \eqref{pgf:map}. Indeed
+lift an arbitrary sequence of the coarser
+inputs to the finer ones and use
+Lemma~\ref{pft:behavior}. This verifies the
+support implications on all arrays of positive
+count required by Proposition~\ref{ir:characterize}.
+Its sums use just the primary matchings, so they
+still give the original difference. This proves
+the theorem.
+\end{proof}
+
+\begin{cor}\label{pgf:chain}
+With rational facet alphabets and arbitrary Galois
+action on the conditional letters, assume the rank
+and projection conditions of this section and the
+chain conditions of Theorem~\ref{pge:chain} on all
+the matrices. Then cancellation is decidable.
+\end{cor}
+\begin{proof}
+All the private matrices also occur as primary
+tables, by extension of the trivial character.
+In the chain each \eqref{pgf:map} is a change of
+names or a chain map to an earlier level followed
+by a permitted permutation. This remains true
+after the namings chosen in the graph of groups,
+by \eqref{pge:tower}. Thus Theorem~\ref{pgf:main}
+gives precisely the chain procedure with the
+additional conditions of Theorem~\ref{pft:main}.
+\end{proof}

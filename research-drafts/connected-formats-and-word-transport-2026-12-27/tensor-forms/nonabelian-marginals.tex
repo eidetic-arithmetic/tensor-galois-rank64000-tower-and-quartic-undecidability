@@ -1,0 +1,511 @@
+\section{A retraction before abelianizing}\label{nm:section}
+
+We give an analogue of Theorem~\ref{wm:odd} in which
+a different free generator is placed at each address.
+The retraction is a homomorphism on these free groups.
+It commutes with all substitutions of letters and has a
+depth bound for arbitrary simultaneous identifications.
+
+Let $Y$ be a nonempty alphabet of involutions.  Denote by
+$G_i(Y)$ the reduced words of parity $i=0,1$ in their
+free product, so $G_0(Y)=E(Y)$ and $G_1(Y)=O(Y)$.
+With another alphabet $A$ put
+\[
+ \begin{split}
+ N_i(Y,A)&=F\big(\{[g,a]:g\in G_i(Y),\ a\in A\}\big),\\
+ N_i^{\le l}(Y,A)&=F\big(\{[g,a]:g\in G_i(Y),\
+                                     |g|\le l,\ a\in A\}\big).
+ \end{split}
+\]
+Here the brackets name generators.  Identify $N_i(Y,A)$
+with the normal closure of $F(A)$ in
+$M=E(Y)*F(A)$ by
+\[
+            [g,a]\longmapsto (g o^{-1})a(g o^{-1})^{-1},
+\]
+where $o=1$ for $i=0$ and $o$ is a chosen letter for $i=1$.
+This is an isomorphism onto that subgroup by free product
+normal form.  For $f:Y\to Z$ and $h:A\to B\sqcup\{1\}$
+use the corresponding homomorphisms throughout, deleting
+a generator with $h(a)=1$.  When using $M$ choose $f(o)$
+as the corresponding origin.  Write
+\[
+ \begin{split}
+ K&=\ker\big(M\longrightarrow E(Z)*F(B)\big),\\
+ K_l&=\ker\big(N_i^{\le l}(Y,A)\longrightarrow N_i^{\le l}(Z,B)\big).
+ \end{split}
+\]
+
+\begin{thm}\label{nm:main}
+For $l\ge0$ of parity $i$ there are natural retractions
+\[
+                  R_l:N_i(Y,A)\longrightarrow N_i^{\le l}(Y,A)
+\]
+independent of the origin.  In $R_l[g,a]$ every generator
+$[u,b]$ used has $b=a$ and $\supp(u)\subseteq\supp(g)$.
+For all $f,h$ as above and $d\ge1$ one has
+\begin{equation}\label{nm:depth}
+ R_l\big(N_i(Y,A)\cap\gamma_{(l+1)(d-1)+1}K\big)
+                     \ \subseteq\ \gamma_d K_l .
+\end{equation}
+On abelianization the address map for each $a$ is the
+canonical truncation in Theorem~\ref{wm:odd}.
+\end{thm}
+
+In particular take $f$ constant and delete all letters
+of $A$.  For finite alphabets the output modulo $\gamma_d$
+is then calculated in a finitely generated nilpotent
+quotient of the ambient $M$ of class at most $(l+1)(d-1)$.
+For general $f,h$ the same operation respects the relative
+depths in \eqref{nm:depth} for every pair of maps at once.
+
+\subsection{An action on strings}\label{nm:action}
+
+For $l=0$ take $[g,a]\mapsto [1,a]$, using the retraction
+$M\to F(A)$, which also proves \eqref{nm:depth} in this
+case.  Henceforth suppose $l\ge1$.  Use the free group $P$
+on the symbols $e_{w,a}$ where $w$ is any string in $Y$
+of length at most $l$, allowing consecutive repetitions.
+In the next formulas we suppress $a$, which stays fixed.
+Write $\varnothing$ for the empty string.  For a letter
+$y$ set
+\[
+            U_\varnothing=e_\varnothing,\qquad
+            U_{hv}=e_{yyv}\, e_{yv}^{-1}\,e_{hv}
+                         \quad(1\le |hv|\le l-1),
+\]
+where $h$ is a letter.  Define $T_y$ on the free generators by
+\[
+ \begin{split}
+ T_y(e_\varnothing)&=e_y,\\
+ T_y(e_{zw})&=
+ \begin{cases}
+        U_w\,e_{yyw}^{-1}\,e_{yzw},&1\le |zw|<l,\\
+        U_w\,e_{yw}^{-1}\,e_{zw},&|zw|=l .
+ \end{cases}
+ \end{split}
+\]
+In particular $T_y(e_{yw})=U_w$.  All these rules commute
+with letter maps, allowing also deletion of a whole family
+of symbols by deleting $a$.
+
+\begin{lem}\label{nm:involutions}
+The $T_y$ are involutions.  A free basis of $P$ is obtained by
+keeping the symbols $e_w$ for strings with an adjacent
+repetition and replacing every other symbol by
+$T_w(e_\varnothing)$, where $T_{z_1\cdots z_r}=
+T_{z_1}\cdots T_{z_r}$.
+\end{lem}
+\begin{proof}
+The symbol $e_{yyv}$ is fixed by $T_y$.  Thus
+$T_y(U_{hv})=e_{yyv} U_v^{-1}U_v e_{yyv}^{-1} e_{yhv}
+=e_{yhv}$, and $T_y(U_\varnothing)=e_y$.  For $|zw|<l$
+we obtain
+\[
+           T_y^2(e_{zw})=e_{yw} U_{yw}^{-1} U_{zw}=e_{zw}.
+\]
+At the last length we obtain $e_{yw}U_w^{-1}U_w e_{yw}^{-1}e_{zw}$.
+This proves the involution assertion, including the immediate
+case of $e_\varnothing$.
+
+If $w$ is reduced of length $r\le l$, the expression
+$T_w(e_\varnothing)$ contains $e_w$ once, positively,
+and otherwise uses only shorter strings and strings with
+an adjacent repetition of length $r$.  Indeed in increasing
+length by one the only term indexed by a reduced string is obtained
+by prefixing the new letter to the old string.  This proves
+the assertion by induction on $r$.  The stated change of
+generators is therefore invertible by solving in order of
+increasing length.
+\end{proof}
+
+Define $\rho_i:P\to N_i^{\le l}(Y,A)$ on the basis in the
+lemma by sending the symbol indexed by a string $w$ of
+parity $i$ to $[\bar w,a]$, with $\bar w$ its reduction,
+and the others to $1$.  This map is natural.  A repeated
+adjacent letter stays repeated under any letter map, and
+a reduced $w$ mapping to a string with repetitions gives
+the product of involutions indexed by its reduction.  In
+particular it is important here to prescribe the value
+on $T_w(e_\varnothing)$ for reduced $w$.  Now set
+\begin{equation}\label{nm:cut}
+             R_l[g,a]=\rho_i\big(T_g(e_{\varnothing,a})\big).
+\end{equation}
+This is the identity for $|g|\le l$.  It commutes with the
+maps in the theorem, and applying it on the alphabet of the
+input gives the support assertion.  Equivalently the formulas
+and the triangular inverse in the lemma use only letters
+already present.
+
+\subsection{The filtration by letter differences}\label{nm:marks}
+
+Write $\mathcal V$ for the free abelian group on the
+variables $X_{w,a}$ in the Magnus substitution
+$e_{w,a}\mapsto 1+X_{w,a}$.  Thus
+\[
+       \mathcal V=\bigoplus_{0\le r\le l}
+                      V(Y)^{\otimes r}\otimes V(A).
+\]
+In the completed tensor algebra
+$\mathcal T=\prod_{k\ge0}\mathcal V^{\otimes k}$ use
+the following decreasing filtration $W_j$.  Within each
+variable there are $r$ slots from $Y$ and one from $A$.
+In each tensor degree take the span of tensors with at
+least $j$ marked slots in all, putting $K_f=\ker V(f)$
+in a marked $Y$ slot and $K_h=\ker V(h)$ in a marked
+$A$ slot.  An unmarked slot is unrestricted.  In degree
+zero the only allowed count is zero.  Use the product
+of these subgroups over the tensor degrees.  This is a
+multiplicative filtration.
+
+Each $T_y$ acts by continuous algebra automorphisms,
+substituting $T_y(e_{w,a})-1$ in the Magnus coordinates.
+We claim that
+\begin{equation}\label{nm:shift}
+ T_y W_j\subseteq W_j,\qquad
+ (T_y-T_z)W_j\subseteq W_{j+1}\quad\text{if } f(y)=f(z).
+\end{equation}
+To verify this, expand each generator image from
+\S\ref{nm:action}, using the geometric series on inverses.
+In each degree the result is an integer combination of
+fixed patterns.  Every output slot is filled by copying
+one input slot or inserting $y$.  In particular a pattern
+does not depend on any equality test among the input
+letters.  This also holds on products.
+
+For a difference of two letters in one input slot,
+the resulting difference of a pattern is zero if this
+slot is unused, and otherwise is a sum obtained by
+changing its copies one at a time.  Each summand has
+a marked slot among those copies.  For a letter sent
+to $1$ by $h$, all its copies are already marked, and
+each input $A$ slot occurs in every pattern of a product
+of the substituted variables, since each substitution
+has zero constant term and keeps the index $a$.  These
+two kinds of inputs generate the kernels in question.
+Different input slots have disjoint sets of copies.
+This proves the first inclusion.  For the second use
+also the change from $y$ to $z$ in the inserted slots,
+which gives one more mark by the same argument.
+
+Represent $M$ on the underlying abelian group of
+$\mathcal T$.  An even color word acts by the indicated
+product of the $T_y$.  The letter $a$ acts by left
+multiplication by the Magnus expansion of
+$T_o(e_{\varnothing,a})$.  Denote this action by $\sigma$.
+All the actions preserve the filtration.  Moreover
+\[
+       (\sigma(u)-1)W_j\subseteq W_{j+1}
+                                      \qquad(u\in K).
+\]
+Indeed $K$ is normally generated by $yz$ with $f(y)=f(z)$,
+by $ab^{-1}$ with $h(a)=h(b)$ and by the letters deleted
+by $h$.  This follows by using the basis $y y_0$ for
+$y\ne y_0$ with one origin $y_0$.  For $yz$ apply
+$(T_y-T_z)T_z$ in \eqref{nm:shift}.  The other two cases
+follow by marking the $A$ slot.  The property is stable
+under products, inversion and conjugation in $M$.
+Commutators add the increases in filtration, by
+$PQ-QP=(P-1)(Q-1)-(Q-1)(P-1)$ for operators $P,Q$.
+
+Under $\sigma$ an address generator $[g,a]$ acts by
+left multiplication by the Magnus expansion of
+$T_g(e_{\varnothing,a})$.  For
+$u\in N_i(Y,A)\cap\gamma_{D}K$, $D=(l+1)(d-1)+1$,
+it follows that the word $v\in P$ obtained by this
+substitution has $v-1$ in $W_D$ in the expansion.
+Each variable has at most $l+1$ slots.  Hence in every
+summand there are at least $d$ distinct variable positions with
+a mark.
+
+Let $\lambda$ be the map on the generators of $P$ given
+by applying $f$ to the strings and $h$ to the index.
+Each marked variable is in the kernel of the corresponding
+linear map.  Thus $v-1$ belongs to $I_\lambda^d$ in
+the ordinary group ring.  Indeed in each finite truncation
+of the Magnus expansion, replace $X_{w,a}$ by $e_{w,a}-1$.
+Each marked variable then belongs to $I_\lambda$, so
+$v-1$ belongs to the closure of $I_\lambda^d$ for the
+augmentation filtration.  Theorem~\ref{wm:main} implies
+this ideal is closed, since it is graded and the element
+has finite support in those coordinates.
+
+For clarity, writing $L=\ker(P\to P')$ for the group
+kernel of the substitution, one has
+\[
+             P\cap(1+I_\lambda^d)=\gamma_d L .
+\]
+Indeed $I_\lambda$ is the product of the augmentation
+ideal of $\Z[L]$ with $\Z[P]$.  By normality the same
+formula holds for the powers, so restricting to $\Z[L]$
+gives just the corresponding augmentation power there,
+by coset decomposition.  Degree one forces membership
+in $L$.  For the free group $L$ the augmentation test
+for $\gamma_d L$ is the Magnus dimension theorem, or
+follows by using the leading terms of the Hall basic
+commutators, which are independent in the tensor algebra
+and span the lower central quotients.  We have proved
+$v\in\gamma_d L$.  Naturality of $\rho_i$ gives
+\eqref{nm:depth}.
+
+Finally, on abelianizing the address generators the
+action $T_g$ is linear.  Take $f$ constant and $h$ the identity.  By
+\eqref{nm:shift} the difference of an even group element
+from the identity raises the mark count on the linear
+part by one.  Thus the address map for each fixed $a$
+kills $J^{l+1}\Z[G_i(Y)]$, since a string has at most
+$l$ color slots.  It is the identity on the short addresses.
+The uniqueness in Theorem~\ref{wm:odd} identifies its
+linearization and completes the proof of
+Theorem~\ref{nm:main}.
+
+\subsection{Agreement with the starting word}\label{nm:agreement}
+
+\begin{prop}\label{nm:close}
+The retractions in Theorem~\ref{nm:main} satisfy, in the
+ambient group $M$ and for every $u\in N_i(Y,A)$,
+\[
+                         R_l(u)u^{-1}\in\gamma_{l+1} M .
+\]
+\end{prop}
+\begin{proof}
+The case $l=0$ is immediate.  Use all strings of finite
+length, with the first rule for $T_y(e_{zw})$ at every
+length.  Denote the resulting involutions by $T_y^\infty$.
+The proof of Lemma~\ref{nm:involutions} gives the same
+basis indexed by all strings, since the inversion at
+each finite length uses only that length and shorter ones.
+Denote the map to $N_i(Y,A)$ defined on that basis as
+before by $\rho_i^\infty$.  It restricts on lengths
+through $l$ to $\rho_i$, because constructing the basis
+through length $l$ never uses a step from length $l$.
+For $g$ of parity $i$,
+\[
+                     \rho_i^\infty T_g^\infty(e_{\varnothing,a})
+                               =[g,a].
+\]
+
+Use $W_j$ with $f$ constant and all $A$ letters deleted,
+allowing the unbounded list of strings.  Thus in a
+product of $k$ variables with $b$ marked color slots
+the weight is $k+b$.  We claim that for every string $g$
+\begin{equation}\label{nm:comparison}
+     T_g(e_{\varnothing,a})-T_g^\infty(e_{\varnothing,a})
+                              \in W_{l+1}
+\end{equation}
+in the Magnus expansion.  For bookkeeping, use a span
+of tensors of marked slots as in \S\ref{nm:marks}.
+Within such a tensor of weight $p$ require every variable
+to have string length at most $p$, and in a variable of
+length exactly $p$ require its first color slot unmarked.
+The initial expansion $1+X_{\varnothing,a}$ satisfies
+these conditions.
+
+Here are details of the induction under a single $T_y$.
+In a term of the substitution the total number of marks
+on colors cannot decrease by the argument for
+\eqref{nm:shift}.  A nonlinear term increases the number
+of variables.  Each output string increases the old
+length by at most one, and an increase always gives a
+fixed first slot $y$.  The only point to check for the
+length bound is therefore a linear substitution increasing
+length $p$ to $p+1$ at weight $p$.  Its contribution in
+the variable concerned is
+\[
+                        X_{yzw,a}-X_{yyw,a}.
+\]
+The first old slot $z$ was unmarked, so this gives one
+additional mark in the second slot.  For the condition
+on first slots at equality, a first slot created by
+prefixing is fixed.  If the length already equaled the
+weight and neither changes, the same-length terms of
+the linear substitution have first letter $y$ or keep
+the original first slot, by the formulas.  This proves
+the induction for either length rule.
+
+The two substitutions agree except at length $l$.
+On terms involving that length the weight is at least
+$l$.  At weight exactly $l$ a nonlinear change increases
+the weight.  The difference of the linear rules is a
+difference of the two expressions
+\[
+              X_{yzw,a}-X_{yyw,a},\qquad
+              X_{zw,a}-X_{yw,a},
+\]
+each with an extra mark because $z$ was unmarked.
+This proves \eqref{nm:comparison}, by induction on the
+number of operations and preservation of $W_{l+1}$.
+
+Finally $\rho_i^\infty$ followed by inclusion into $M$
+takes $W_j$ into the $j$th augmentation power in the
+completed group ring of $M$.  For a string of length
+$r$ first apply this map to a string on $r$ distinct
+formal letters.  By naturality the image of $e_{w,a}$
+is obtained by substitution into a fixed product of
+conjugates of $a^{\pm1}$ by words in the slots, using
+the fixed origin for the identification with $M$.
+In the expansion of this product minus one every monomial
+contains an $A$ variable, as is seen by killing $a$.
+Use the basis of $E(Y)$ given by differences from a fixed
+letter.  Every even word in the slots and origin can be
+read by substituting these basis elements or their inverses
+with the alternating signs, without first reducing the
+word.  Thus a difference in any slot costs at least one
+degree in the color variables, by changing the copies of
+that slot one at a time as in \eqref{nm:shift}.  Distinct
+marked slots cost distinct degrees, proving the assertion
+on the filtration.  Applying it to \eqref{nm:comparison}
+and using the Magnus test proves the proposition on
+address generators and hence on their products.
+\end{proof}
+
+\subsection{Tags and chosen sections}\label{nm:tags}
+
+Here are two ways to use the construction.
+
+\begin{cor}\label{nm:tags-cor}
+For each finite subset $S\subseteq Y$ let $A_S$ be a set
+with restriction maps to the $A_T$ for $T\subseteq S$,
+respecting identities and composition.  Use only the
+generators $[g,a]$ with $a\in A_{\supp(g)}$.  There is
+a natural retraction onto the generators with $|g|\le l$,
+using restriction on tags.  This commutes with letter
+maps $f$ accompanied by maps
+$A_S\to B_{f(S)}\sqcup\{1\}$ commuting with restrictions,
+where restrictions keep the identity.
+\end{cor}
+\begin{proof}
+Use $A=\bigsqcup_S A_S$ in Theorem~\ref{nm:main}.
+In each resulting generator restrict its tag to the
+support of its new address.  This is defined by the
+support assertion.  The commutation follows from
+$\supp(\overline{f(g)})\subseteq f(\supp(g))$ and
+composition of restrictions.  In the diagram on tagged
+generators, the induced map under $f$ likewise includes
+restriction after reduction.
+\end{proof}
+
+\begin{cor}\label{nm:sections}
+Let $q:X\to Y$ be a letter map with a section
+$s:F(Y)\to F(X)$ of its group map, with each $s(y)$ an
+odd alternating word on $q^{-1}(y)$.  Put
+$L=\ker(F(X)\to F(Y))$.  For $n\ge0$ there is a
+homomorphism $C_n:L\to L$ with image in the subgroup
+generated by
+\[
+ {}^{s(g)}(x s(qx)^{-1})
+                 \qquad (x\in X,\ g\in\B_n(Y)),
+                 \qquad {}^a b=a b a^{-1}.
+\]
+It fixes this subgroup pointwise, and commutes with
+letter maps preserving the given sections.  Moreover,
+for $u\in L$ and $d\ge1$,
+\[
+ \begin{split}
+ C_n(u)u^{-1}&\in\gamma_{2n+1}F(X),\\
+ C_n\big(L\cap\gamma_{(2n+1)(d-1)+1}F(X)\big)
+                              &\subseteq\gamma_d L .
+ \end{split}
+\]
+\end{cor}
+\begin{proof}
+Use $F(Y)=E(Y\sqcup\{*\})$ as in
+Theorem~\ref{wm:main}, with $*$ corresponding to the
+identity.  Use a copy $A$ of $X$ and put
+\[
+ \begin{split}
+ \phi:F(X)&\longrightarrow F(Y)*F(A),\qquad
+                              x\longmapsto a_x\, q(x),\\
+ p:F(Y)*F(A)&\longrightarrow F(X),\qquad
+          y\longmapsto s(y),\quad a_x\longmapsto x s(qx)^{-1}.
+ \end{split}
+\]
+Then $p\phi$ is the identity, and $\phi(L)$ lies in the
+normal closure of $F(A)$.  Use $C_n=p R_{2n}\phi$.
+The image and naturality assertions follow directly.
+The two bounds follow from Proposition~\ref{nm:close}
+and Theorem~\ref{nm:main}, using the constant map on
+colors and deleting every letter of $A$ in the latter.
+Indeed the whole short-address group maps into $L$
+under $p$.
+
+To check the fixed subgroup, $\phi(s(y))$ is an ordinary
+word on $A$ followed by $y$, since the occurrences of
+$y$ and $y^{-1}$ in each successive pair cancel.
+In expressing $g$ as a product of at most $n$ steps
+$y z^{-1}$, allowing either letter to be $1$, the
+$A$ letters in $\phi(s(g))$ therefore occur at addresses
+of the successive endpoints, including the initial
+one.  All belong to $\B_n(Y)$.  Also
+$\phi(x s(qx)^{-1})$ uses only $A$ letters.  Consequently
+the indicated conjugates map by $\phi$ to the short-address
+group, where $R_{2n}$ is the identity.
+\end{proof}
+
+\subsection{Simultaneous nonabelian comparisons}\label{nm:cosets}
+
+Fix a parity and finitely many groups $N_s=N_i(Y_s,A_s)$
+on finite alphabets with their ambient groups $M_s$.
+Let $H\le\prod_s N_s$ be preserved by simultaneous application
+of $R_l$ for every length of this parity.  For instance one
+can impose exact comparisons under any of the maps of
+Theorem~\ref{nm:main}.  Impose a further finite list of
+requirements on $u\in H$ of the form
+\begin{equation}\label{nm:req}
+ p(u_s)q(u_t)^{-1}\equiv c\pmod{\gamma_d N'},
+                 \qquad N'=N_i(Z,B),\quad c\in N',
+\end{equation}
+where $p,q$ are maps of the theorem.  The data $N',p,q,c,d$
+can vary with the requirement.  One can also prescribe
+finite nilpotent readings of the $u_s$ on $M_s$.
+
+\begin{cor}\label{nm:closure}
+Suppose the requirements are solvable in every simultaneous
+finite nilpotent test.  That is, given arbitrary finite
+nilpotent quotients of the ambient groups of the $N'$, some
+$u\in H$ gives \eqref{nm:req} in all these quotients,
+modulo the images of the indicated subgroups, and meets
+the prescribed finite readings.  Then there is a solution
+in $H$ itself.  One can use only addresses of length at
+most $l$, for any $l$ of the chosen parity covering the
+addresses in the $c$ and at least the classes of the
+prescribed finite reading groups.
+\end{cor}
+\begin{proof}
+On the finite list of quotients in the hypothesis apply
+the following observation.  Any finite nilpotent test
+of the short-address group modulo $\gamma_d$ after applying
+$R_l$ is controlled by a finite nilpotent test on the
+ambient group.  Indeed by \eqref{nm:depth} the homomorphism
+to that finite group factors through the image of $N'$
+in the ambient class-$(l+1)(d-1)$ quotient.  Every
+subgroup of a finitely generated nilpotent group has
+its full profinite topology induced.  To see this,
+separate the kernel of the finite test from its finitely
+many other cosets by nilpotent subgroup separability,
+as in the proof of \cite[Theorem~3.1]{Cancellation}.
+
+Thus apply the hypothesis with the controlling tests and
+then apply $R_l$ everywhere.  The result still lies in $H$
+and satisfies the prescribed readings by
+Proposition~\ref{nm:close}.  The group maps commute with
+$R_l$, and each $c$ is fixed.  We obtain solutions of
+all finite tests of the comparisons in the short-address
+class-$(d-1)$ groups.  Take the image of $R_l H$ under
+the pairs $(p,q)$ in the product of these groups, together
+with the prescribed finite reading maps.  This is a subgroup
+of a finitely generated nilpotent group.  The conditions
+there specify a coset, using a translate of the diagonal
+for each comparison.  The nilpotent coset argument of
+\cite[Theorem~3.1]{Cancellation} gives an intersection,
+which proves the claim.
+\end{proof}
+
+When $H$ is the unrestricted product, the short-address
+subgroup $R_l H$ has an explicit finite generating set.
+Thus in this case the test terminates, for example by
+interleaving the searches for ordinary solutions and
+finite obstructions in the short-address comparison
+groups.  With exact internal equations one would also
+need access to the appropriate images of the subgroup
+of exact words.
