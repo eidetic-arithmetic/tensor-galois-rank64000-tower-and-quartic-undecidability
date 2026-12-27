@@ -1,0 +1,210 @@
+\section{One prescribed weight at every variable}
+\label{wpf:section}
+
+We next give a generalization of the comparisons with
+profiles in \S\ref{pwl:section}. A variable can now
+use a whole finite pattern and its regular covers.
+Its prescribed weight can depend on all its required
+incidences. Even if the weight is identically zero
+on some vertices of the pattern, or cancels on
+subsets of a fibre, there will be a finite system
+of path tests.
+
+\subsection{A finite comparison}
+
+Use finitely many sorts $r$. At a sort take two
+finite sets of states $X_r^\pm$, a finite abelian
+group $D_r$, an element $d_r\in D_r$ and a space
+$U_r$ of pairs of functions on the two sets. Use
+$F$ as in \S\ref{trw:chapter}, enlarged to include
+the group characters if necessary. For each of
+finitely many relations $\sigma$ take an ordered
+nonempty list of arguments $j$ of indicated sorts
+$r_j$ with contributions $\partial_j\in D_{r_j}$,
+and a space $V_\sigma$ of pairs of arrays on
+the two products of state sets. Both kinds of
+spaces are linear over $F$.
+
+Make finite systems of variables and occurrences
+of relations. Allow arbitrary repetitions and
+identifications within sorts, even in a single
+occurrence. Require at each variable of sort $r$
+that the sum of all contributions there be $d_r$.
+Use exactly one member of $U_r$ at that variable,
+and one member of $V_\sigma$ at each occurrence
+of $\sigma$, all choices independent. On each side
+sum the products of these entries over one choice
+of a state for each variable. Ask whether the two
+sums always agree.
+
+These data impose exact multiplicity profiles modulo
+$n_0$ as in \S\ref{pwl:data}. Use a coordinate
+$\Z/n_0$ for each slot with target one and use
+positive multiplicities in arbitrary residues by
+splitting into slots as there. Ordinary balance
+conditions with target zero are allowed at the same
+time. A single global charge from occurrences can be
+imposed by giving them all one further argument of
+a new sort with one state on each side, target zero
+and the space of equal unary constants. All variables
+of that sort can be merged without changing the
+charge requirement on other variables. A charged
+scalar pair is a relation with just this new argument,
+using the span of the pair. All other relations
+ignore the new state.
+
+Let $D_r^\vee$ have additive notation and write
+$\mathbf e(\eta(d))$ for a character value. At
+a sort $r$ use the states
+\[
+                 (x,\eta)\in X_r^\pm\times D_r^\vee .
+\]
+They have vertex weights and relation entries given
+by the following \emph{linear forms}, evaluated on
+$u\in U_r$ and $v\in V_\sigma$ respectively:
+\begin{align}
+ L_{x,\eta}(u)
+    &=\mathbf e(-\eta(d_r))u^\pm(x),
+                                      \label{wpf:L}\\
+ R_\sigma\big((x_j,\eta_j)_j\big)(v)
+    &=\mathbf e\left(\sum_j\eta_j(\partial_j)\right)
+                         v^\pm((x_j)_j). \label{wpf:R}
+\end{align}
+
+On each side call two states of a sort twins if
+replacing one by the other in any \emph{one}
+argument of any relation leaves the form
+\eqref{wpf:R} unchanged for every choice in the
+other arguments. Use all choices independently.
+Apply the following operations separately on
+each side.
+\begin{enumerate}
+\item Delete a subset of a twin class if the sum
+of the weights \eqref{wpf:L} on that subset is zero.
+Recompute twins on the remaining states.
+\item Once no whole twin class has weight sum zero,
+replace each twin class by one state with the
+summed weight. Use the common relation values.
+\end{enumerate}
+We can perform the second operation even if
+\emph{proper} subsets still have weight sum zero.
+Each final weight is a nonzero form, and there are
+no distinct twins.
+
+\begin{lem}\label{wpf:finite}
+The two sums always agree if and only if the resulting
+models are isomorphic by bijections at each sort
+preserving every relation form and vertex weight.
+\end{lem}
+\begin{proof}
+Initially omit all conditions on the contributions.
+Summing products of the displayed forms with
+arbitrary independent inputs at the variables and
+occurrences gives zero on both sides if any condition
+fails, by character orthogonality. Otherwise the two
+original sums are multiplied by the same positive
+integer. Replacing twins has no effect since the
+relation entries depend only on their classes,
+also when a variable occurs more than once in
+one relation. This proves sufficiency.
+
+For necessity choose a basis of each $V_\sigma$
+and use one ordinary relation for each basis member.
+Use a common generic $u$ at all variables of a
+sort, with independent indeterminates in a basis
+of $U_r$. The equality now holds over the function
+field in all these indeterminates by polynomial
+identity. Vertex weights are nonzero elements of
+this field.
+
+For completeness, the weighted homomorphism
+argument works as follows. Take one named variable
+for every state of the first reduced model. For
+each assignment of these names in either model
+consider the values of all test sums with these
+names held fixed, omitting vertex weights at the
+names. Include repeated arguments and arbitrary
+additional variables, with each name used as often
+as desired or left unused. The span of these
+functions on the finite set of assignments in
+the two models is an algebra containing one,
+by joining tests at the names. It therefore contains
+the indicator of every class of assignments
+agreeing on all tests, by finite interpolation.
+After multiplying by vertex weights at the names
+and summing over the assignments, each indicator
+has equal totals by the given equalities.
+
+Take the class of the identity assignment in the
+first model. Any assignment in the class preserves
+all relation entries by tests using only names.
+It is injective since distinct states in a sort
+are distinguished by some relation with its other
+arguments named. All such assignments in the first
+model are therefore bijections, with the same
+nonzero product of weights. In characteristic zero
+the total is nonzero, giving an injection into
+the second model. Exchange the two models for
+equality of sizes. To see that the resulting
+bijection preserves weights, use one extra variable
+and by interpolation require all its entries with
+the names, in one argument at a time, to equal
+those of a specified name. This selects precisely
+the corresponding state in both models since there
+are no distinct twins. The test value is the weight
+of this state, proving equality. Returning to the
+indeterminates gives equality of the linear forms.
+\end{proof}
+
+\subsection{Contributions of individual unary orbits}
+\label{wpf:parts}
+
+Suppose the state evaluations of $U_r$ on both sides
+together, after removing identically zero evaluations,
+are grouped into classes called unary orbits.
+Evaluations in one orbit are proportional, and those
+from distinct orbits are linearly independent on
+choosing one per orbit. This holds for spaces given
+by propagation along steps with nonzero scalars.
+The extra character in \eqref{wpf:L} does not affect
+the orbit.
+
+Start by deleting the states on which the evaluations
+are zero. At any stage call an intersection of one
+twin class with one unary orbit on that side a part.
+Delete all parts whose weight sums vanish. Recompute
+twins and continue while there are deletions. When
+this stops, summing the weights over twins gives
+nonzero forms by independence of the orbits.
+
+\begin{lem}\label{wpf:maps}
+At this last stage the criterion of
+Lemma~\ref{wpf:finite} is equivalent to the following
+test. Require maps on the remaining states in
+\emph{each} direction, respecting sorts, preserving
+all relation forms, sending each state to the same
+unary orbit and preserving the total weight of its
+part. The maps need not be inverses or bijections.
+\end{lem}
+\begin{proof}
+Given an isomorphism on twins, nonzero contributions
+from the different unary orbits match separately
+by independence. One may choose images of the
+individual states arbitrarily in the matching parts.
+
+Conversely, under a relation-preserving map two
+states that map to twins must already be twins,
+by testing against the images of all other arguments.
+Thus choosing one representative per twin class
+gives an injection on classes. Having both directions
+gives equality of the numbers of classes. It also
+forces each whole class to map into a single class,
+since the sets of classes hit by different classes
+are disjoint. This gives relation-preserving
+bijections on the twin classes. Inside them parts
+map to parts by the unary orbit condition. Distinct
+parts map to distinct parts and we have maps both
+ways, hence bijections on parts. The equality of
+part sums now gives exactly the equality of weights
+on the twin classes.
+\end{proof}

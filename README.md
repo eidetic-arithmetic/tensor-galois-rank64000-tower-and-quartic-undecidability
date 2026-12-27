@@ -110,3 +110,6 @@ Part of the `eidetic-arithmetic` release series.
 - [Connected tensor formats and simultaneous word transport — 27 December 2026](research-drafts/connected-formats-and-word-transport-2026-12-27/README.md): sharp concise exchange formats (4,5,6), (4,4,8), two-register Hasse arithmetic and simultaneous word comparison/cancellation drafts.
 
 - [Five-site Hasse menus and tensor pattern comparisons — 27 December 2026](research-drafts/tensor-five-site-and-patterns-2026-12-27/README.md): quartic norm menu classification and ternary decision tests, with stated hypotheses and exact check scope.
+
+- [Sharp side-seven swaps and the one-six-site Hasse test](research-drafts/tensor-five-site-and-patterns-2026-12-27/side-seven-and-six-site/README.md): distinct sharp maxima for swaps and dihedral kernels; exact authored draft and fresh finite replays.
+- [Cancellation kernels and profiles](research-drafts/tensor-five-site-and-patterns-2026-12-27/cancellation-kernels-and-profiles/README.md): conditional decision criteria, exact source and credit provenance.

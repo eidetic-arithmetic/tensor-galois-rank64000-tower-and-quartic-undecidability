@@ -1,0 +1,443 @@
+\section{Different component partitions with arbitrary internal rank}
+\label{iin:chapter}
+
+Use $G=1$, full projections, and the usual preliminary
+tests. At each support component $l$ of each multiplier
+matrix impose the condition
+\begin{equation}\label{iin:condition}
+                R_l,\ R_l^{\rm t}
+                         \text{ consist of constants}.
+\end{equation}
+There is no rank hypothesis. All rank one components
+satisfy this condition since multiplication of the rows
+by a nonconstant vector changes the common line of the
+columns.
+
+Define the readings as in \S\ref{ti:tests}. At a
+component $c$ use as indices on the two sides the
+positions of \S\ref{ir:edge} within that component.
+Use arbitrary representatives and the corresponding
+$\lambda_d$. Thus inside a component we have the
+factorization
+\begin{equation}\label{iin:entry}
+         M(a,b)=\lambda(a)\lambda'(b)\,K_c(r(a),t(b)),
+\end{equation}
+where $K_c$ can have zeros. Form $N_j(p),A_j(p)$
+and their two supports in \eqref{ti:arrays} with these
+indices and factors. In particular $p$ still uses only
+one color per distinct reading. An index in $j$ specifies
+one position within the given color at one specification.
+Changes of representatives have no effect on the two
+supports since they multiply $A_j(p)$ by a root.
+
+\begin{thm}\label{iin:main}
+Assume \eqref{iin:condition}. If at every star both
+supports are nonempty and their bipartite graphs at
+every reading are connected on the participating
+vertices as in Theorem~\ref{ti:main}, cancellation
+is decidable. If a support is empty, cancellation
+fails.
+\end{thm}
+
+In the proof, the index bijections need not be unique
+or constant on the transitions of a component. The
+number of incidences at which such a bijection may
+be used is unbounded. We obtain bounded row records
+first at each occurrence separately. The actual row
+classes then evolve deterministically under the
+color transitions. This will give a simultaneous
+bound over all occurrences, even with unrelated
+bijections of indices.
+
+\subsection{Changing the indices}\label{iin:change}
+
+The empty support assertion follows from
+Theorem~\ref{trw:main}. Otherwise take a normalized
+discrepancy. Restrict to connected transition graphs
+at every original vertex as in \S\ref{ti:shared}
+and apply Theorem~\ref{ipe:restriction} with the
+additional splittings there. All states still
+participate at their incident matrices, and the
+count and coefficient splittings used in
+\S\ref{ti:shared} still hold.
+
+By Lemma~\ref{ipe:separate}, on each edge the
+transition on
+\[
+         (c,t),\qquad t=(u,w)\in\supp W^- ,
+\]
+with $c$ the multiplier component, is a bijection
+to the analogous pairs on the positive side,
+independently of the indices. In fact the component
+pair determines the new component pair. On each
+such pair the state positions move by separate
+bijections taking the old support onto the new one
+by \eqref{ir:pair}. At either end we have also a
+bijection of the indices depending on this transition.
+
+Form $Q_v^\pm$ and $B_v^\pm$ and absorb the state
+entries $W^\pm(t)$ into the outgoing factors as
+in \S\ref{ti:shared}, writing $t'$ at the output.
+Thus the factors at this end are multiplied by
+$W^+(t')/W^-(t)$. At a group $g$ of incidences of
+one reading the new color is again the same at
+every incidence for a common input color and a
+local state in the projection of $Q_v^-$. Indeed
+we may lift the color and state separately to
+realized tuples and use the original comparison
+on positions. The index bijections at repeated
+copies of a specification inside $g$ also agree.
+For any index at the input color, choose a multiplier
+letter giving that index. All copies then give the
+same index at the output, since the output tuple
+is realized. This holds for each index and works
+in reverse.
+
+Use the synchronization of \S\ref{ti:sync} on the
+colors and edge states, with the graph of groups,
+its components $D$, the permutations $\gamma_e$,
+groups $\Pi$ and the transition \eqref{ti:T}.
+This works without reference to the index bijections,
+since at each group its local bijection on the color
+and local state has just been obtained in both
+directions. Pull back the arrays, take one fixed
+state per $D$ in the sums, and select connected
+transition graphs retaining a discrepancy, all
+as there.
+
+For each transition $T=(c,z)\mapsto(c',y)$ of
+\eqref{ti:T} and group $g$ in $D$, write
+$\sigma_{ge,T}$ for the index bijection and
+$k_{ge}(T,r)$ for the modified root factor at
+edge $e$ read at $(g,1)$. Use the color naming
+of $D$ when taking the transition and that of
+the original edge inside $K$. At $e=gh$ directed
+from $g$ to $h$, the identity replacing
+\eqref{ti:reciprocal} is
+\begin{equation}\label{iin:pair}
+ \begin{split}
+             K_c(r,s)&=k_{ge}(T,r)k_{he}(\gamma_e T,s)
+                                      K_{c'}(r',s'),\\
+                     r'&=\sigma_{ge,T}(r),\qquad
+                     s'=\sigma_{he,\gamma_e T}(s).
+ \end{split}
+\end{equation}
+Indeed the two positions then use the very same
+transition of $(c,t)$, and \eqref{ir:pair} gives
+the identity for all indices, including zero entries.
+
+Write $j_g$ for one index per specification at $g$,
+$\sigma_g(T)$ for the product bijection on these
+indices, and put
+\[
+        \kappa_g(T,j_g)=
+            \prod_{e\ {\rm at}\ g}k_{ge}(T,r_e)
+\]
+using the index $r_e$ of its specification.
+In particular at each $g$ the tables $\sigma_g(T)$
+and $\kappa_g(T,-)$ take only a bounded number of
+values, since repeated specifications use a single
+index and the factors are roots in $\mu_m$.
+
+For independent transitions $T_g$ at the arguments of
+a star, put $j'_g=\sigma_g(T_g)j_g$. The equations
+are now
+\begin{equation}\label{iin:vertex}
+ \begin{aligned}
+     N_{j'}(p')Q_v^+(\mathbf y)&=N_j(p)Q_v^-(\mathbf z),\\
+     A_{j'}(p')B_v^+(\mathbf y)&=A_j(p)B_v^-(\mathbf z)
+                                      \prod_g\kappa_g(T_g,j_g).
+ \end{aligned}
+\end{equation}
+Here $j$ ranges over all choices of the indices at
+the indicated colors, including choices not realized
+by any one letter. These identities follow from the
+fiber and coefficient comparisons exactly as for
+\eqref{ti:pull}. If a count product is supported, the
+position maps on every actual incidence apply, giving
+a realized pair of output tuples, and we may argue
+also in reverse. The counts of multiplier letters
+are preserved separately by the splitting, and at
+nonzero weighted products the two multiplier
+coefficients agree modulo roots.
+
+\subsection{Uniform bounds on the rows at one argument}
+\label{iin:one}
+
+Forgetting indices, the products of the two supports
+of \eqref{ti:arrays} respectively with the supports
+of $Q_v^\pm,B_v^\pm$ correspond in both directions.
+This follows by testing existence of some supported
+index list in \eqref{iin:vertex}. For each argument
+$g$ let $U_g$ be the projection to its colors of the
+second support. Use the entire transition graph at
+this argument for $Q$. For $B$ select a complete
+component $C_g$ over $U_g$ and zero out the other
+entries, retaining a discrepancy as in
+\S\ref{ti:record}. This only uses the products of
+supports and preserves \eqref{iin:vertex}. At a given
+$D$ there is a state common to all selected $C_g$,
+by a contributing tuple. In particular equal $U_g$
+in $D$ still give equal $C_g$.
+
+Fix an argument $g$ and consider the other arguments
+of the star together as columns. On the row graph
+for $Q$ or for $B$ record the side and the three-step
+color record of \S\ref{cs:local}. For $B$ include
+also at every step of this record the tables
+$\sigma_g(T),\kappa_g(T,-)$, read for the underlying
+forward transition even at a reverse step. All the
+record sizes are computably bounded independently of
+the graph, at this single argument. Denote the
+resulting record by $h(z)$.
+
+\begin{lem}\label{iin:classes}
+At this argument the number of different rows of
+$Q_v^\pm$ is bounded. On $C_g$ the number of rows of
+$B_v^\pm$ modulo multiplication by $\mu_m$ is bounded
+as well. Both bounds are computable from the multiplier.
+\end{lem}
+\begin{proof}
+Use the connected bipartite support of the multiplier
+on the colors, with the complementary color tuples
+on the column side. Take any complete component $J$
+of the transitions on participating state columns
+over the participating column letters, as in the
+proof of Lemma~\ref{ti:factor}. With the indicated
+row graph this gives a comparison of supports with
+a nonempty state relation. The metric and path
+lemmas of \S\S\ref{cs:metric} and \ref{cs:lift} apply
+to these supports. Thus the support row is determined
+by $h$ on each $J$, proving the assertion for $Q$.
+For $B$ all nonzero state entries in this restriction
+on both sides agree modulo roots by connectedness
+of the simultaneous transition graph. Indeed at
+each step one may choose any supported index tuple
+at the input in the direction of travel, and
+\eqref{iin:vertex} gives a ratio in $\mu_m$.
+
+At two row states of the same record the rows of $B$
+on $J$ are proportional. To see this, take two columns
+supported at the first row. Move one to the other
+by Lemma~\ref{cs:path}, with the row walk reducing
+freely to the empty path and its reduced prefixes
+of length at most three. Replay the row walk at
+the second row, with exactly the same column walk.
+At each step choose a supported input index list
+as just described, making the same choice on the
+replay. The recorded index bijections at the row
+and identical transitions at the columns give the
+same output indices. The recorded row factors and
+the actual column factors in \eqref{iin:vertex}
+therefore give the same ratios on the two walks.
+For a reverse step use the inverse bijections and
+reciprocal factors. This proves the assertion even
+if a step and its later reversal use different
+index choices.
+
+Choose a representative per row record. On $J$ write
+the row at $z$ as $r_J(z)$ times that at the
+representative, with $r_J(z)\in\mu_m$. At a row
+transition $T=(c,z)\mapsto(c',y)$ the quotient
+$r_J(y)/r_J(z)$ depends only on
+\[
+              h(z),\ h(y),\ c,\ c',\
+                           \sigma_g(T),\ \kappa_g(T,-).
+\]
+Indeed for two transitions agreeing there, choose
+the same input column state adjacent to the two
+input rows and the same complementary color tuple
+and index choices giving a nonzero multiplier
+coefficient. Apply \eqref{iin:vertex} with the
+identical column transitions. Both representative
+rows in this comparison agree in the two calculations,
+giving the assertion by division. Thus there are
+only a bounded number of possible functions $r_J$,
+as $J$ varies, since each is determined on the
+connected row graph by a bounded table and one
+initial value. Retaining all these functions in
+addition to $h$ determines the entire row, since
+the other columns are zero. This proves the bound.
+\end{proof}
+
+\subsection{Deterministic evolution of the row classes}
+\label{iin:all}
+
+We next remove the dependence of the bound on a single
+argument. The extra tables in the records of
+\S\ref{iin:one} could have been different at arbitrarily
+many arguments using the same transition graph.
+
+\begin{lem}\label{iin:deterministic}
+The row class of $Q$ at the next state is determined
+by its class at the current state and the chosen color
+in the direction of travel. The same holds for the
+classes of $B$ modulo $\mu_m$ on $C_g$, using its
+colors in $U_g$.
+\end{lem}
+\begin{proof}
+For this argument only, expand the color alphabet
+at each argument of the star to pairs $(c,j_g)$.
+The map on a pair and a state is a bijection since
+it uses the color transition and the index bijection
+over that transition. The new state does not depend
+on the index. Regard \eqref{iin:vertex} as comparisons
+of matrices at the chosen row argument, now with
+these expanded alphabets on both sides. In the second
+comparison the factors are a row factor and a column
+factor, each nonzero.
+
+Fix an input color and take one index tuple there
+giving a nonzero multiplier row, for the comparison
+in question. This is possible by the choice of
+color set. For two states with the same row class,
+the two product rows at this color and index are
+equal for $Q$, or proportional by a root for $B$.
+The column bijection is the same for the two rows,
+and so are all column factors. Thus the two nonzero
+product rows at the output agree for $Q$, or are
+proportional by a root for $B$. They are pure tensors.
+The output state rows therefore agree for $Q$, since
+they are zero-one rows. For $B$ they are proportional,
+and their ratio is a root since the two nonzero
+multiplier entries at any common supported column
+agree modulo roots. Indeed each agrees modulo roots
+with the same input multiplier entry by the splitting
+in \eqref{iin:vertex}. This proves the assertion and
+its reverse.
+\end{proof}
+
+\begin{cor}\label{iin:uniform}
+There is one label $\ell(z)$ at the states of $D$
+with computably bounded range, independent of the graph,
+such that all the $Q$ depend only on these labels,
+and
+\[
+         B_v^\pm(\mathbf z)=
+             L_v^\pm\big((\ell(z_g))_g\big)
+                          \prod_g \lambda_g^\pm(z_g)
+                    \qquad(\lambda_g^\pm(z)\in\mu_m).
+\]
+\end{cor}
+\begin{proof}
+Name the row classes of each argument on each side
+by numbers within the bound of Lemma~\ref{iin:classes}.
+On the connected graph for $Q$, all resulting label
+functions are determined by one initial value and
+the tables of Lemma~\ref{iin:deterministic}. Their
+number is therefore bounded. For $B$ the same reasoning
+works on each of the bounded number of possible
+$C_g$ at $D$. Include membership in these components,
+using a null label outside each. Retain all these
+different functions in the one label, using any
+fixed ordering. At each argument divide out the
+root factor relative to a representative of its
+row class for $B$, using one at zero rows. The array
+then depends only on the labels at that argument.
+Doing this at every argument gives the formula.
+\end{proof}
+
+\subsection{Bounding the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{iin:main}]
+Use Corollary~\ref{iin:uniform} in place of
+Lemma~\ref{ti:factor}. As after that lemma, concentrate
+the product of the functions $\lambda_g^\pm$ at one
+group of $D$ and change the root factors along a
+spanning tree. At each end multiply $k_{ge}(T,r)$
+by the same correction at all $r$. The reciprocal
+corrections on the two ends of a tree edge preserve
+\eqref{iin:pair}, and the product of the corrections
+at a group gives precisely the change needed for
+\eqref{iin:vertex} for every $j_g$. The state sums
+on fixed assignments are unchanged.
+
+Include the concentrated function and the labels of
+all translates as in \eqref{ti:record2}. The orbit
+count argument of \S\ref{ti:small} now gives a bounded
+equivariant transition system on colors and states
+at each $D$ retaining a difference of sums. In copying
+a whole old transition orbit, carry all its index
+bijections and modified root functions to the new
+transitions, using an equivariant orbit identification.
+These data are copied only after the orbit counts
+are chosen. They need not enter the bounded labels
+or the cone of counts. Equation \eqref{iin:pair}
+holds since a transition and its translate are
+copied together. Equation \eqref{iin:vertex} holds
+since the modified arrays on the states depend only
+on the labels, and at the arguments of a star the
+old transitions can be chosen independently.
+
+Use the matchings $W_e^\pm(z,w)=
+\mathbf 1_{\{w=\gamma_e z\}}$ of \S\ref{ti:small}.
+At each position take the new color and state
+bijection and over each transition use its copied
+index bijection and modified root function. This
+gives \eqref{ir:positions}. For matched colors and
+states the equation \eqref{ir:pair} follows from
+\eqref{iin:pair}, including at zero entries, and
+otherwise both products are zero. Use the same
+repeating arrays at vertices as in \S\ref{ti:small}.
+The color and state pairs repeat within groups in
+both directions, and the index bijections still
+agree on all copies of any specification at a
+group. Thus consistency of the repeated indices
+is preserved in both directions too. This reduces
+\eqref{ir:counts} and \eqref{ir:weighted} exactly
+to the modified \eqref{iin:vertex}. The matching
+conditions still give exactly the fixed assignments
+and positive totals follow as in \S\ref{ti:small}.
+This gives the required bounded ranks by
+Proposition~\ref{ir:characterize}. Apply
+Theorem~\ref{ir:main}.
+\end{proof}
+
+\subsection{When the internal bijections are unique}
+\label{iin:rigid}
+
+One can also extend the word test for disconnected
+flattenings when the indices can be named canonically.
+For each specification partition the $K_c$ of
+\eqref{iin:entry} into projective isomorphism classes,
+using separate row and column bijections and factors
+in $\mu_m$. Say that a class is rigid if every
+projective automorphism of its representative acts
+trivially on its row and column positions. Name the
+indices by those of a chosen representative in each
+class and adjust the factors $\lambda,\lambda'$
+so that $K_c$ is this very representative. This is
+the allowed change of representatives of
+\S\ref{ti:tests}.
+
+\begin{cor}\label{iin:rigidtest}
+Assume \eqref{iin:condition} and rigidity of every
+class just defined. With these indices and
+$\lambda,\lambda'$, Theorems~\ref{ig:main} and
+\ref{ipa:main} and Proposition~\ref{ig:bounded} hold,
+using the class of $K_c$ in place of the scalar
+$m_c$ in the local conditions on transitions.
+In particular the finite diagram criterion there
+applies with arbitrary internal ranks.
+\end{cor}
+\begin{proof}
+By Lemma~\ref{ipe:separate} each change between
+multiplier components preserves the class of $K_c$.
+Thus the index permutations in \eqref{iin:pair}
+are identities by rigidity. At every supported
+index pair the two root factors in that equation
+are reciprocal, hence each is constant on its own
+set of indices by connectedness. Now
+\eqref{iin:vertex} and \eqref{iin:pair} give exactly
+\eqref{ti:pull} and \eqref{ti:reciprocal}. Include
+the single-group fiber splittings of \S\ref{ig:lift}
+as well, giving the other local condition there.
+This proves the forward reduction of
+Theorem~\ref{ig:main} with the same removal of the
+roots. In the reverse construction the unchanged
+indices on matched colors use identical $K_c$,
+so \eqref{ir:pair} holds with all the internal
+zeros preserved. The other comparisons and the
+fixed assignments are unchanged. The pattern and
+path proofs use just this reduced description.
+\end{proof}

@@ -1,0 +1,468 @@
+\section{A test with an edge rank bound}\label{ir:chapter}
+
+We give a converse to the reduction to positions in
+\S\ref{ip:comparison}. It applies also to comparisons
+where the permutation of a product changes a participating
+letter to a nonparticipating one over a zero state row.
+Ordinary counts will be needed at every subgroup, but
+the weighted coefficients will be needed only at the
+whole vertex group.
+
+Use the setting of Theorem~\ref{cp:all} after its preliminary
+tests. In this section use a separate family at each edge
+representative, as in \S\ref{mc:graph}, omitting the
+auxiliary at $1$. A family contains the primary equation
+at $J$, and auxiliary equations at every nontrivial
+$I\le J$. Require the support implications within that
+family. A comparison by families gives a comparison in
+\S\ref{cp:graph}. Transport all the auxiliary matrices
+in every possible way, adding at each geometric pair
+and subgroup all the transported matrices there.
+Positivity preserves each required support implication
+since a positive summand has the required positive
+entries below it in the same family. Use ones at $1$.
+We call a comparison by families normalized if its primary
+state matrices have values in $\mu_m\cup\{0\}$ and its
+auxiliary state matrices have values zero and one.
+Every failure gives a normalized discrepancy by the
+reduction at the beginning of \S\ref{mc:chapter}.
+Ranks below are ranks over $F$ of the individual state
+matrices in these families, before any addition.
+
+\begin{thm}\label{ir:main}
+For every given $R$ one can decide whether there is
+a normalized discrepancy by families with all ranks
+at most $R$. If there is one, there is one with the
+same rank bound and a computable bound on the number
+of states at each vertex depending only on $R$ and
+the multiplier. In particular there is no degree bound
+on the input graphs and no hypothesis on the supports.
+\end{thm}
+
+The bounded state sets in this assertion need not
+give the original state matrices or permutations.
+We first give the unrestricted comparison on positions.
+
+\subsection{Edge data}\label{ir:edge}
+
+Fix a finite graph as in \S\ref{cp:graph} satisfying
+\eqref{cp:flow}, without isolated vertices. Use the
+positions of \S\ref{ip:test}, one copy at every actual
+incidence, omitting $I=1$ among the private positions.
+At each position $s$ let $A_s$ be its alphabet of
+multiplier row or column classes, and write $r_s(a)$
+for the class of an input letter $a$. Use a symbol
+$\bot$ if the letter is outside the fixed set for that
+equation or its row or column is zero. Write $K$ for
+each multiplier matrix on representatives, using the
+same choices across a specification as in
+\S\ref{ip:test}. At a primary position write
+$\lambda_s(a)$ for the row or column factor whenever
+$r_s(a)\ne\bot$.
+
+At each position take two finite alphabets $S_s^\pm$.
+Choose a bijection and, at primary positions, a function
+\begin{equation}\label{ir:positions}
+ \theta_s:A_s\times S_s^-\longrightarrow A_s\times S_s^+,
+ \qquad k_s:A_s\times S_s^-\longrightarrow\mu_m.
+\end{equation}
+At private positions put $k_s=1$. For every equation
+take matrices $W^\pm$ on the two corresponding alphabets
+$S_s^\pm,S_t^\pm$, with the allowed normalized entries.
+Extend by zero at $\bot$. Require
+\begin{equation}\label{ir:pair}
+  K(r,l)W^-(u,w)
+     =k_s(r,u)k_t(l,w)\,K(r',l')W^+(u',w')
+\end{equation}
+where $(r',u')=\theta_s(r,u)$ and $(l',w')=\theta_t(l,w)$.
+Use every pair in the two domains in \eqref{ir:positions}.
+There is no requirement that the $W^\pm$ have distinct
+rows or columns.
+
+\subsection{The two systems at a vertex}\label{ir:vertex}
+
+Let $\mathcal S_v$ be all positions at $v$ and
+$\mathcal P_v$ its primary positions. Use arrays
+\[
+       q=(q_{s,h})_{s\in\mathcal S_v,\ h\in H},
+              \qquad q_{s,h}\in S_s^\pm\sqcup\{\bot\},
+            \qquad (j q)_{s,h}=q_{s,j^{-1}h}.
+\]
+Think of $q_{s,h}$ as the reading at $s$ of the translate
+of a state by $h^{-1}$. For a multiplier letter $a$ and
+an array $q$ define the array $D(a,q)$ by combining
+$r_s(h^{-1}a)$ and $q_{s,h}$ in each coordinate. Use the
+ordered pair if both are present, and $\bot$ if either
+is $\bot$. Use $\theta$ on these arrays by
+\eqref{ir:positions} in every coordinate, fixing $\bot$.
+
+\paragraph{Unweighted counts.}
+On each side and for each $T\le H$ take nonnegative
+rational numbers $n_T(q)$, supported on the $T$-fixed
+arrays. Require $n_{jTj^{-1}}(j q)=n_T(q)$ and
+\[
+            n_T(q)>0\ \Longrightarrow\
+                       n_{T'}(q)>0\quad (T'\le T).
+\]
+At $H$ require positive total on each side. At every combined array $d$ require
+\begin{equation}\label{ir:counts}
+ \sum_{\substack{a\in Y_i^T,\ q\\D(a,q)=d}} n^-_T(q)
+       =
+ \sum_{\substack{a'\in Y_i^T,\ q'\\D(a',q')=\theta d}} n^+_T(q').
+\end{equation}
+In particular we sum over all ways in which a $\bot$
+in a combined coordinate can arise.
+
+Use two support requirements. First, if $n_H(q)>0$
+and all its primary positions at $h=1$ are present,
+require the private positions there to be present as
+well. Secondly, at each family, on each side, take
+all pairs of endpoint arrays with $n_1>0$ at their
+respective vertices. Evaluate every $W^\pm$ in the
+family on its two positions at $h=1$, using zero at
+$\bot$. Require the support implications of the family
+on these evaluations.
+
+\paragraph{Weighted coefficients.}
+An $H$-fixed array is constant in $h$, so we suppress
+$h$ there. Take functions $b^\pm(q)\in F$ on tuples
+with every position present, supported where
+$n^\pm_H(q)>0$. An $H$-fixed multiplier letter with
+all primary readings present has all private readings
+present as well. Let $p$ be its tuple of readings.
+Put
+\[
+              a_v(p)=\sum_{a\ {\rm giving}\ p}
+                              \prod_{s\in\mathcal P_v}\lambda_s(a),
+\]
+using just $H$-fixed letters. Give unrealized tuples
+coefficient zero. For every $p,q$ with all positions
+present require
+\begin{equation}\label{ir:weighted}
+   a_v(p')b^+(q')
+     = a_v(p)b^-(q)\prod_{s\in\mathcal P_v} k_s(p_s,q_s),
+          \qquad (p'_s,q'_s)=\theta_s(p_s,q_s).
+\end{equation}
+Finally compare
+\begin{equation}\label{ir:sum}
+ \sum_{(q_v)} \prod_v b_v^\pm(q_v)
+                   \prod_{e=vu} W_e^\pm(q_{v,s},q_{u,t})
+\end{equation}
+on both sides. Use $H_v$-fixed tuples with all positions
+present, and in the second product use only primary
+matrices with their two positions $s,t$. Require a
+difference.
+
+\begin{prop}\label{ir:characterize}
+On this graph a normalized discrepancy by families
+is equivalent to the data just described. Ranks of
+the individual $W^\pm$ can be required to be at most
+the corresponding ranks of a given discrepancy.
+Conversely in realizing the data, the corresponding
+state ranks are at most the ranks of the $W^\pm$.
+\end{prop}
+
+\begin{proof}[Passage to positions]
+Use \S\ref{ip:comparison} on the actual state matrices.
+The $S_s^\pm$ are their participating row or column
+classes, $W^\pm$ are submatrices on representatives,
+and the $\theta_s,k_s$ are \eqref{ip:slot} and its
+root functions. This proves \eqref{ir:pair} and the
+rank assertion in this direction. Use $\bot$ whenever
+a reading is not defined, including failure of fixedness.
+The array of a state $x$ records the readings of
+$h^{-1}x$. Let $n_T(q)$ count the actual $T$-fixed
+states of each array. On product letters and states
+the combined arrays transform by $\theta$. Indeed at
+a present pair this follows by the position bijections
+and equivariance. A missing pair means that either
+the product point is outside the relevant fixed set
+or its product row or column is zero. Both conditions
+are preserved. This gives \eqref{ir:counts}. The
+support requirements follow directly from the family
+conditions since supported pairs at a larger subgroup
+are pairs of fixed states also at smaller subgroups.
+
+The weighted coefficients of \S\ref{ip:comparison}
+satisfy \eqref{ir:weighted} by \eqref{ip:productstar}.
+Equation \eqref{ir:sum} gives the actual state sums
+by the same argument. This proves the forward assertion.
+\end{proof}
+
+\subsection{Realization by marks and a single character}\label{ir:realize}
+
+\begin{proof}[Realization in Proposition~\ref{ir:characterize}]
+At a vertex adjoin tags
+\[
+           z=(z_{s,h})_{s\in\mathcal P_v,\ h\in H},
+                    \qquad z_{s,h}\in\mu_m ,
+\]
+with the same action on indices as on the arrays. On
+$H$-fixed tags put $\psi(z)=\prod_{s\in\mathcal P_v} z_{s,1}$.
+Extend $b$ by zero to all $H$-fixed arrays. Over each $T$-fixed
+pair $(q,z)$ prescribe the number of $T$-fixed states
+by the rational mark
+\begin{equation}\label{ir:marks}
+       M_T n_T(q)+
+       \begin{cases}
+         \operatorname{Tr}_{F/\Q}\big(\psi(z)^{-1}b(q)\big),
+                                                &T=H,\\
+         0,                                     &T<H .
+       \end{cases}
+\end{equation}
+Use the appropriate side throughout and take the same
+$M_T>0$ for both sides, constant on conjugacy classes.
+
+These marks, up to common scaling, can be realized by
+actual $H$-sets mapping to the pairs $(q,z)$. Indeed
+at each representative of an orbit of pairs use its
+stabilizer $D$ and construct a rational nonnegative
+combination of transitive $D$-sets on that fiber.
+Process subgroup sizes downwards. At $T\le D$ the
+contributions already imposed from proper overgroups
+are fixed. If $n_T(q)=0$ those contributions vanish
+by nesting, and so does any prescribed trace term.
+Otherwise take $M_T$ sufficiently large, simultaneously
+over all relevant fibers and conjugates on both sides.
+The remaining nonnegative mark is supplied by copies
+of $D/T$, dividing by $|N_D(T)/T|$. Use one choice
+per $D$-conjugacy class, since the prescribed marks
+are invariant. The construction at $H$ can be made
+strictly positive over every $q$ with $n_H(q)>0$.
+Induce from the stabilizers and clear a common
+denominator for the vertex. This gives the two
+state sets with the required fixed points.
+
+We construct the transition bijection by counting over
+labels. At a letter $a$ and a state above $(q,z)$ the
+label consists of $D(a,q)$ and, at every present primary
+coordinate $(s,h)$, the value
+\[
+                      \lambda_s(h^{-1}a)z_{s,h}.
+\]
+Transport a label to the other side by $\theta$ on
+the combined array, multiplying the displayed value
+by $k_s(r_s(h^{-1}a),q_{s,h})$ at every present primary
+coordinate. This is an equivariant bijection of the
+ambient label sets. To get the required bijection on
+products it suffices to have equal counts of $T$-fixed
+points above corresponding $T$-fixed labels for every
+$T\le H$. Indeed on a representative fiber the counts
+for all subgroups of its stabilizer determine the
+finite set with that stabilizer action.
+
+For the first term of \eqref{ir:marks}, after removal of
+the common scalar, these counts are those of
+\eqref{ir:counts} times the number of choices of free
+tags. There is one such choice in $\mu_m$ per $T$-orbit
+of absent primary coordinates. All present tags are
+uniquely specified, consistently on each $T$-orbit.
+This proves equality on this term.
+
+For the second term only $T=H$ matters. One absent
+primary coordinate makes the sum over its free tag
+zero by character orthogonality. With all primary
+coordinates present the only possible contributions
+have all private coordinates present by the support
+requirement. The combined array then determines
+$p,q$ separately. At prescribed primary values $t_s$
+with $h=1$, the trace term summed on the input side is
+\[
+       \operatorname{Tr}_{F/\Q}
+             \left(\Big(\prod_s t_s\Big)^{-1} a_v(p)b^-(q)\right).
+\]
+On the output side the values are multiplied by their
+$k_s$, so equality is precisely the consequence of
+\eqref{ir:weighted}. This proves the fixed counts and
+gives the equivariant transition bijection.
+
+Define the state matrices on the appropriate fixed sets.
+At a primary edge $e=vu$ use the entry
+\[
+       z_{v,s,1}z_{u,t,1}\, W^\pm_e(q_{v,s,1},q_{u,t,1}),
+\]
+and at an auxiliary equation use the corresponding $W^\pm$
+on the two readings at $h=1$ without tags. These matrices
+are obtained by repeating or omitting rows and columns,
+adjoining zeros and multiplying by roots, proving the rank
+bound. If a combined position is absent the product
+entry is zero on both sides. Otherwise the label rule
+and \eqref{ir:pair} give the product equation. The
+family support implications hold by the requirement
+on $n_1$, since only those arrays occur.
+
+In the sums only $H$-fixed states with all positions
+present can contribute, by the zero convention and the
+first support requirement. For each such array the sum
+of $\psi(z)$ over its fixed states is a common positive
+constant times $b(q)$. Indeed the constant term of
+\eqref{ir:marks} gives zero, and in the trace term
+orthogonality retains exactly the identity embedding
+of $F$, since $\psi$ maps onto $\mu_m$. There is at
+least one primary position. Thus the difference in
+\eqref{ir:sum} gives a discrepancy. This proves the
+converse.
+\end{proof}
+
+For later use we can save tags over repeated incidences.
+Suppose at a vertex some incidences use the same
+specification, the same local position data, and
+identical array readings at all their corresponding
+positions for every array with $n_1>0$. Suppose this
+holds within each of a collection of blocks partitioning
+the incidences. For each block use a tag for one of its
+primary positions and, if the size is greater than one,
+one further tag shared by the remaining primary positions.
+As before keep all translates in $h$. In $\psi$ use
+the product with repetitions, so the shared tag is
+raised to the number of its uses.
+
+Indeed all combined labels occurring in the counts have
+identical readings within a block. Their present primary
+values likewise agree among positions sharing a tag.
+The label transport preserves these restrictions in
+both directions. The proof counts choices at absent
+coordinates now just once per free tag orbit. If a
+primary position is absent, so is its entire block and
+the separate first tag of that block is free. It occurs
+with exponent one, so the trace term still sums to zero.
+The same exponent ensures surjectivity of $\psi$.
+With all positions present the products in the trace
+calculation use the actual repetitions. All the remaining
+proof is unchanged.
+
+\subsection{Bounding the number of different readings}\label{ir:blocks}
+
+\begin{proof}[Proof of Theorem~\ref{ir:main}]
+Apply the forward part of Proposition~\ref{ir:characterize}.
+The position alphabets $S_s^\pm$ have size at most
+$(m+1)^R$. In fact a row of a normalized matrix is
+determined by its entries on a basis of the columns,
+and similarly for columns. This bounds the edge data
+by a finite list, using standard names for each alphabet
+by its size.
+
+At each end of an edge record also, for each side, the
+set of possible simultaneous readings at $h=1$ of the
+primary position and its private positions at that end,
+over arrays with $n_1>0$. Include $\bot$ among the
+possible symbols. Add both sets at both ends to the
+edge data. There are still only finitely many edge
+types with these records, including the specification
+and the edge and position data. These extra sets will
+ensure the family support implications when a reading
+is replaced by that of another incidence.
+
+At one vertex group its incidences by this edge type.
+In each group an $H$-fixed tuple has an equality
+partition of its incidences by their simultaneous
+readings. Its number of parts is bounded by the size
+of the finite alphabet of simultaneous readings.
+Partition each sum in \eqref{ir:sum} by all these
+equality partitions and choose a part with unequal
+sums. Impose the equalities of that part and use
+inclusion-exclusion for the inequalities. Some
+collection of coarser partitions now gives unequal
+sums just by requiring equality within their blocks.
+Fix these blocks. Their total number at each vertex
+is bounded by the finite edge list and the sizes of
+the simultaneous reading alphabets.
+
+We may replace the two $b$ functions by zero outside
+the chosen equalities. In fact when both sides in
+\eqref{ir:weighted} are nonzero, their multiplier
+tuples $p,p'$ come from actual letters. At repeated
+incidences of one type all corresponding coordinates
+of $p$ agree, and likewise for $p'$. The same position
+bijections $\theta_s$ are used. Thus two readings of
+$q$ agree if and only if the corresponding readings
+of $q'$ agree. Zero products remain zero, proving
+\eqref{ir:weighted} after this replacement.
+
+Now project the arrays, at all translates, to one
+representative incidence per block and repeat its
+readings throughout that block. Push the $n_T$ forward
+by this operation. The map commutes with the group,
+and \eqref{ir:counts} is preserved by applying exactly
+the same projection and repetition to the combined
+arrays. Indeed the multiplier readings already repeat
+throughout each block, and $\theta$ commutes with the
+operation. For the family support requirements, the
+readings of an array with positive new $n_1$ at any
+one incidence belong to its original recorded set,
+by equality of the edge types. Every pair from the
+two sets satisfied the support implications at this
+edge. For the first support requirement on $H$-fixed
+arrays, observe that already over $n_1>0$ each present
+primary reading at $h=1$ has all its private readings
+there present. In fact a participating row or column
+in the discrepancy has a partner giving a nonzero entry
+and hence positive auxiliary entries. This local
+implication persists under repetition. Nesting and
+positivity of totals persist by pushforward. The
+remaining nonzero $b$ coefficients lie on the repeating
+arrays, whose support in $n_H$ is preserved. This finishes
+the reduction to a bounded number of blocks.
+
+\paragraph{Uniform finite choices.}
+Keep the supports of the projected $n_T$. On the arrays
+repeating in each block, the linear equations
+\eqref{ir:counts} reduce to those on the representatives
+alone. Indeed every realized array repeats, and a
+nonrepeating array remains nonrepeating under $\theta$.
+There are only finitely many rational systems of these
+equalities and support conditions, with the equivariance
+requirements. Find a rational solution positive on the
+specified support for each feasible system. This uses
+only linear programming, since all positive entries
+can be required to be at least one by common scaling.
+
+Likewise in \eqref{ir:weighted} one need check only
+repeating combined tuples. The product of multiplier
+and state coefficients is zero off them on both sides.
+On the representatives the system uses only the
+numbers of repetitions modulo $m$, since the factors
+$\lambda_s$ and $k_s$ are in $\mu_m$. The coefficient
+$a_v$ itself is computed by reading the representative
+positions and raising their factors to those powers.
+Consequently there are just finitely many linear systems
+over $F$ for the pair of $b$ functions, prescribing zeros
+off the fixed support of $n_H$. Choose a basis in each.
+The difference in \eqref{ir:sum} is multilinear in
+these pairs over the vertices, so some choice of one
+basis element per vertex retains a difference.
+
+Use the realization with the shared tags described at
+the end of \S\ref{ir:realize}. All sets used in the
+mark calculation are bounded. In particular the number
+of independent tag coordinates for each translate is
+at most twice the number of blocks, and the tag character
+is determined by repetitions modulo $m$ and which blocks
+have size one. The $n_T$ and $b$ functions now belong
+to finite computable lists. Thus the mark construction,
+including common denominators, gives a computable bound
+on the state sizes. It retains the rank bounds by
+Proposition~\ref{ir:characterize}.
+
+\paragraph{Decision.}
+At this bound enumerate the vertex labels as in
+\S\ref{cp:size}. At each applicable pair and specification
+use all normalized families satisfying the equations,
+support implications and rank bound. This is a finite
+list. In the proof of Corollary~\ref{cp:universal} use
+this list directly instead of bases of linear spaces.
+Every graph on the list admits the required separate
+families by definition, and the converse uses one of
+these labels at each edge. The two finite weighted
+models there therefore decide existence of the specified
+discrepancy, with orthogonality imposing the flow
+condition. This proves the theorem.
+\end{proof}
+
+In particular the size question can be posed separately
+on the matrices. A computable bound on their individual
+ranks in some normalized discrepancy whenever one exists
+would decide cancellation in the full setting of
+Theorem~\ref{cp:all}. Conversely such a decision would
+give a bound by searching the rank tests only on inputs
+known to admit a discrepancy.

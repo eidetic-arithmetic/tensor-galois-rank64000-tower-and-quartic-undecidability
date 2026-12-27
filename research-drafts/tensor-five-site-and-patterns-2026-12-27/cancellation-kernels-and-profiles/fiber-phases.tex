@@ -1,0 +1,341 @@
+\section{Eliminating a groupoid of changes on the colours}
+\label{ftg:section}
+
+There is another use of the profiles in
+\S\ref{pwl:section}. The output colour at a variable
+can itself vary along the transitions, with constraints
+on all the incident phases at once. We first give the
+reduction for a fixed system. The correction at a
+variable will be a unary equation on some of its
+fixed letters, computable by summing roots on a
+finite groupoid. It is important to use the groupoid
+of fixed arrows for this sum.
+
+\subsection{The comparisons}\label{ftg:data}
+
+Use $F=\Q(\zeta_m)$ with $m$ even as before. At each
+variable take a finite alphabet $C$ with an action
+of $\Pi\le\operatorname{Sym}(C)$ and $C^\Pi\ne\varnothing$.
+Use a finite nonempty set $I$ of places at the variable,
+one per actual argument using it. Put
+\[
+ K=\mu_m^{I\times\Pi},\qquad
+ (r u)_{i,h}=u_{i,hr},\qquad
+ \lambda(u)=\prod_{i\in I}u_{i,1}.
+\]
+Take a finite $\Pi$-groupoid $\mathcal T$ on two
+copies of $C$, with the same groupoid $\mathcal H$
+on the individual copies. Use an equivariant
+multiplicative reading $\eta:\mathcal T\to K$,
+also the same on the two copies of $\mathcal H$.
+Multiplicativity means that composition multiplies
+the readings and identities give one.
+Write $[c]$ for the component of $c$ in $\mathcal H$.
+
+Use nonempty finite $\Pi$-sets $X^\pm$ of states.
+Use a $\Pi$-equivariant bijection
+\[
+                 C\times X^-\longrightarrow C\times X^+
+\]
+with an equivariant label on each transition, an
+arrow $a$ in $\mathcal T$ from the input colour on
+the negative copy to the output colour on the
+positive copy. There is no assumption on connectedness.
+
+At an occurrence $e$ using places $i$ at the variables
+write $p=(c_i)_i$ for the input colours. Prescribe
+a nonempty support $P_e$ in this product projecting
+onto each alphabet, with a scalar
+$\gamma_e:P_e\to\mu_m$. Require membership and scalar
+to depend only on the tuple of classes $[c_i]$.
+Use arbitrary pairs of arrays $B_e$ on the state
+arguments over $F$. For every independent tuple of
+transitions with labels $a_i$ and $p\in P_e$, require
+\begin{equation}\label{ftg:equations}
+             B_e^+((y_i)_i)
+                  = \gamma_e(p)
+                   \left(\prod_i\eta(a_i)_{i,1}\right)
+                                    B_e^-((x_i)_i)
+\end{equation}
+on their final and initial states. In the sums use
+one fixed state of each variable as before and
+multiply the entries of the arrays. Allow also
+a prescribed scalar factor on each side.
+
+\subsection{The test at one variable}\label{ftg:test}
+
+For each $T\le\Pi$ use the groupoid $\mathcal T^T$
+of $T$-fixed objects and $T$-fixed arrows.
+Require that each component have equally many
+objects on the two sides. Thus the components $D$
+of $\mathcal H^T$ are matched from negative to
+positive by a permutation $D\mapsto D'$ preserving
+sizes. In particular this holds for $T=1$.
+
+For $T=\Pi$ do the following further calculation.
+Take $o_D\in D$ and read the loop group there by
+$\lambda\eta$. If this reading is nontrivial,
+put $L_D=0$. Otherwise put
+\begin{equation}\label{ftg:sum}
+       L_D=\sum_{c\in D} t_D(c)^{-1},
+         \qquad t_D(c)=\lambda\eta(o_D\longrightarrow c).
+\end{equation}
+The reading is independent of the chosen fixed
+arrow in $\mathcal H^\Pi$. Require that $L_D$
+vanish exactly when $L_{D'}$ vanishes. In the
+nonvanishing case take a fixed crossing arrow
+$a_D:o_D^-\to o_{D'}^+$, put
+\begin{equation}\label{ftg:ratio}
+                   k_D=\lambda\eta(a_D)\,\frac{L_D}{L_{D'}}
+\end{equation}
+and require $k_D\in\mu_m$. This ratio is independent
+of the arrows and of the choices of origins. The
+loop readings at the matched classes agree by
+conjugation. Use for $J\subseteq C^\Pi$ the union
+of the $D$ with $L_D\ne0$, with scalar $k(c)=k_D$
+there.
+
+\begin{thm}\label{ftg:main}
+A discrepancy in \S\ref{ftg:data} requires the
+tests of \S\ref{ftg:test}. When they pass, a
+discrepancy exists if and only if one exists with
+the same variables and occurrences at arbitrarily
+high common levels of the regular covers on $C$,
+using \eqref{pwl:step} with identity letter names,
+the indicated $P_e,\gamma_e$ and one unary function
+with the indicated $J,k$ per variable.
+\end{thm}
+
+\subsection{Passing to classes of states}\label{ftg:rows}
+
+Suppose the first test, equality of the two sizes
+in the fixed components, holds. Consider for the
+moment arrays satisfying \eqref{ftg:equations}
+\emph{without} the factors $\eta(a_i)_{i,1}$.
+We need only that the transitions over each component
+$D$ of $\mathcal H$ biject the product of $D$ and
+all negative states onto the corresponding product
+of its matched component and the positive states.
+This also applies to an ordinary cover using just
+the step on $c$, where we take $D$ matched to itself.
+
+At a variable identify two states on the same side
+if at each of its places the corresponding rows of
+the array are identical as functions of all the
+other arguments. Require this also at every translate
+of the two states by $\Pi$. This gives sets $Q^\pm$
+of classes with action. Write $\widetilde B_e$ for
+the descended arrays. They are well defined, by
+changing one argument at a time.
+
+For each component $D$ of $\mathcal H$ there is
+a bijection
+\begin{equation}\label{ftg:rho}
+                      \rho_D:Q^-\longrightarrow Q^+
+\end{equation}
+induced by \emph{any} step on an input in $D$.
+Indeed take two equivalent input states, possibly
+the same, and any two such steps. At each place
+extend $D$ to a tuple of classes in the support,
+using the full projections. At all other places
+an arbitrary tuple of output states can be reached
+with the prescribed input classes. Use the same
+such transitions for the two steps being compared.
+The input rows are equal and the scalar is identical.
+Thus the output rows are equal. The argument at
+every translate uses the corresponding translated
+class and again the full projections. For the
+reverse assertion use the inverse matching of
+classes and inverse scalars. This proves
+\eqref{ftg:rho} and gives
+$\rho_{gD}(gq)=g\rho_D(q)$ for $g\in\Pi$.
+The equations with scalar $\gamma_e(p)$ alone
+hold on the descended arrays using these bijections.
+
+Any additional unary weight on fixed states of
+this variable can now be replaced by its sum over
+the fixed states in each class $q\in(Q^\pm)^\Pi$.
+Use zero if there are none. This preserves the
+two sums since all the other entries have descended.
+
+\subsection{From transitions to unary equations}\label{ftg:forward}
+
+Take a discrepancy. There are fixed states on
+one side at each variable, by a contributing
+assignment. For $T\le\Pi$ taking $T$-fixed points
+in the transition gives equal positive numbers
+of fixed states on the two sides since $C^T$ is
+nonempty. Each $T$-fixed transition has a $T$-fixed
+label, so the same bijection restricts to the
+products using colours of each component of
+$\mathcal T^T$. Cancelling the common number of
+states proves the first test.
+
+At each variable adjoin a tag $u\in K$ with diagonal
+action and update it to $\eta(a)u$ at the step
+labelled by $a$. At each occurrence divide the
+pulled-back array by the product of $u_{i,1}$ at
+its arguments. The new arrays satisfy the equations
+with scalars $\gamma_e(p)$ alone. Insert the unary
+function $\lambda(u)$ on fixed states at each
+variable. This cancels all the divisions in the two
+sums, scaling them equally by the orders of the
+fixed tag groups.
+
+Use \S\ref{ftg:rows} with these enlarged states.
+Let $w^\pm(q)$ denote the summed unary functions
+on $(Q^\pm)^\Pi$. Use $D$ again for a component
+of $\mathcal H^\Pi$, and $\overline D$ for its
+containing component of $\mathcal H$. Then
+$\rho_{\overline D}$ acts bijectively also on
+the fixed classes since $\overline D$ is invariant.
+When the loop reading $\lambda\eta$ at $D$ is
+trivial we have
+\begin{equation}\label{ftg:transport}
+ L_{D'}\,w^+(\rho_{\overline D}q)
+            =\lambda\eta(a_D)\,L_D\,w^-(q).
+\end{equation}
+Indeed on fixed transitions $c\to b$ in this
+component we have
+\[
+     \lambda\eta(a)=t_{D'}(b)\lambda\eta(a_D)t_D(c)^{-1}
+\]
+by composition. Multiply the new tag weight by
+$t_{D'}(b)^{-1}$ and sum over all these transitions
+from the fixed states in $q$. They end bijectively
+on the pairs of a colour in $D'$ and a fixed state
+of $\rho_{\overline D}q$, giving the formula.
+
+At least one of $w^-,w^+$ at each variable is
+nonzero. If some $L_D$ is nonzero and its partner
+vanishes, \eqref{ftg:transport} forces $w^-=0$.
+On this cycle of the permutation there must then
+be an opposite change, forcing $w^+=0$. The
+loop reading stays trivial throughout the cycle.
+This proves the required equivalence of vanishing.
+If any $L_D$ is nonzero then both functions are
+nonzero, and the quotients of any two of the
+ratios \eqref{ftg:ratio} are roots of unity.
+Indeed \eqref{ftg:transport} makes such a quotient
+an eigenvalue of a permutation. The product of the
+ratios around a cycle of nonzero $L_D$ is a root
+of unity by telescoping. Each ratio is therefore
+a root of unity, hence in $\mu_m$ since $m$ is even.
+
+Use as transitions on the classes the ordinary
+steps $q\mapsto\rho_{[c]}q$ with letter $c$,
+giving an equivariant cover of the two-vertex graph.
+The functions $w^\pm$ satisfy the required unary
+equations by \eqref{ftg:transport}. Partitioning
+fixed states by fixed transition components and
+pulling back from a negative fixed base as in
+\S\ref{ipa:regular} preserves a discrepancy on
+all sufficiently high regular covers. This proves
+one direction of Theorem~\ref{ftg:main}.
+
+\subsection{Matching the tags with fixed arrows}\label{ftg:reverse}
+
+Conversely start from a discrepancy on the regular
+covers, with unary functions as in the theorem.
+Use \S\ref{ftg:rows} on these covers, with $D$
+matched to itself. This gives the same form of data
+on $Q^\pm$ with functions $w^\pm$ on the fixed
+classes. They satisfy \eqref{ftg:transport} whenever
+the loop reading there is trivial. For nonzero
+$L_D,L_{D'}$ sum the unary equation for any one
+$c\in D$ on the fixed fibers. This works since
+a fixed letter induces bijections of those fibers.
+When both vanish the claim is automatic.
+
+At a variable use new states over the pairs
+$(q,u)\in Q^\pm\times K$ with diagonal action.
+For each $T\le\Pi$ at each pair fixed by $T$
+prescribe the number of $T$-fixed states over it,
+up to one common positive multiple, as
+\begin{equation}\label{ftg:marks}
+        M_T+\mathbf 1_{\{T=\Pi\}}
+                 \operatorname{Tr}_{F/\Q}
+                   (s w^\pm(q)\lambda(u)^{-1}).
+\end{equation}
+Use the trace term only at fixed pairs for the
+whole group. Take $s$ a common positive integer
+clearing denominators. The positive integers
+$M_T$ are constant on conjugacy classes and can
+be chosen so that these prescriptions are realized
+on both sides. As in Lemma~\ref{pge:realize},
+work in decreasing order of subgroup size.
+After larger stabilizers have been used, take
+$M_T$ so large that all remaining required counts
+at $T$ are positive. With rational multiplicities
+one can give each remaining orbit of the target
+data under the normalizer the indicated counts
+using points of stabilizer exactly $T$. Indeed an
+orbit $\Pi/T$ sent to a datum fixed by $T$ gives
+the same positive number of $T$-fixed points at
+every datum of its normalizer orbit and none at
+other such data. Clear all denominators by a common
+multiple.
+
+We match the new states together with their colours.
+A transition over $q$ with input $c$ must go over
+$\rho_{[c]}q$, using an arrow $a$ of $\mathcal T$
+and tag update $u\mapsto\eta(a)u$.
+Fix $T$ and first count all $T$-fixed data with
+$T$-fixed arrows. On one side group $(c,u)\in
+C^T\times K^T$ into classes by the action of
+$\mathcal H^T$, an arrow changing the colour
+and multiplying the tag by its reading. From each
+class over $D$ the crossings identify a unique
+class over $D'$ on the other side, and any member
+of the former can reach any member of the latter.
+This follows by composition in $\mathcal T^T$.
+The maps on the $q$ coordinates are bijections
+also on $T$-fixed classes.
+
+The two matched classes of colour and tag have
+equal size. Each has as many tags per colour as
+the order of the image $H$ of the fixed loop group
+under $\eta$, and this subgroup is the same on both
+sides by conjugation. The numbers of colours are
+equal by hypothesis. Thus the constant parts of
+\eqref{ftg:marks} match at every $q$. It remains
+to check the trace terms for $T=\Pi$. If $\lambda$
+is nontrivial on $H$ they sum to zero on both
+classes. Otherwise take a tag $u_0$ at $o_D$ in
+the given class. The sum of $\lambda(u)^{-1}$ over
+the class is $|H|\lambda(u_0)^{-1}L_D$, and the
+sum on its partner is
+$|H|\lambda(\eta(a_D)u_0)^{-1}L_{D'}$. Thus the
+trace terms match by \eqref{ftg:transport}.
+
+These equalities for every $T$ suffice for an
+equivariant matching with equivariant arrows.
+Again work by decreasing stabilizer size. Subtract
+the already matched pairs of larger stabilizer
+from the $T$-fixed counts. Every such pair fixed
+by $T$ used a $T$-fixed arrow and the required
+change of $q$, so equality persists within the
+matched classes. On the remaining points fixed
+by $T$ the quotient of its normalizer by $T$
+acts freely. Match one pair in the required
+classes, choose a $T$-fixed arrow and transport
+to its whole normalizer orbit. Both classes
+including their $q$ entries transform compatibly,
+so the counts remain equal after this removal.
+Continue and transport over the conjugacy class
+of $T$. This gives the required bijection.
+
+At each occurrence pull back $\widetilde B_e$
+on the classes and multiply by the product of
+$u_{i,1}$ at the arguments. The matching gives
+\eqref{ftg:equations}. At fixed assignments the
+product of the tags at a variable is $\lambda(u)$.
+Since $I$ is nonempty, $\lambda:K^\Pi\to\mu_m$
+is onto. Summing $\lambda(u)$ against
+\eqref{ftg:marks} at a fixed $q$ for $T=\Pi$
+gives $s|K^\Pi|w^\pm(q)$ before the common scaling.
+The constant part sums to zero, and in the field
+trace only the identity embedding survives by
+character orthogonality. The two sums are therefore
+scaled by the same nonzero factor. This completes
+the proof of Theorem~\ref{ftg:main}.

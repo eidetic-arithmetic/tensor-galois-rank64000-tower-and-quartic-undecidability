@@ -1,0 +1,237 @@
+\section{Pattern diagrams with all subgroup conditions}
+\label{eqk:section}
+
+The original orbit graph in \S\ref{cp:graph} allows
+nontrivial Galois actions on the letters and conditional
+lists. Here is a path test with those actions. In
+particular a finite list of patterns with the eventual
+kernels of \S\ref{kpa:test} gives a decision procedure
+on its arbitrary lifts, even when requirements at several
+different subgroups of one vertex group are all present.
+
+Keep the preliminary tests and the groups of
+\S\ref{cp:groups}. Use finite catalogues of vertex
+labels of the following two kinds.
+\begin{enumerate}
+\item For a type $i$ and a vertex stabilizer $H$ take
+a connected finite pattern $T$ on $Y_i$, with action
+of $H$ as in \eqref{cp:perm}. Use arbitrary equivariant
+lifts with equivariant projection as in
+\S\ref{ipa:chapter}.
+\item Take a specified actual finite action
+\eqref{cp:perm}, keeping the states themselves.
+\end{enumerate}
+Require fixed states on both sides throughout.
+
+\begin{thm}\label{eqk:main}
+Absence of discrepancies of \S\ref{cp:graph} using
+these catalogues is equivalent to the finite diagram
+of profinite paths below. It is decidable if each
+pattern of the first kind passes the two tests of
+\S\ref{kpa:test}, or is an equivariant graph covering
+of such a pattern with the letters unchanged.
+The second kind has no such condition.
+\end{thm}
+
+\subsection{Vertices at a subgroup}\label{eqk:fixed}
+
+For the first kind take separate labels for all
+choices of a negative $H$-fixed base vertex $o$.
+For each $I\le H$ let $C_I$ be the component of $o$
+in the $I$-fixed graph of $T$. For the second kind
+use for $C_I$ the entire $I$-fixed graph, omitting
+the base. These graphs are nested under reverse
+inclusion of groups. Transport them to any coset
+in the orbit, including the base when present.
+In particular at an edge between cosets $z,w$
+and a subgroup $I\le G_z\cap G_w$ we have graphs
+$C_{z,I},C_{w,I}$. At every vertex on either side
+of such a graph there is one incident edge per
+letter fixed by $I$, in the directions starting
+there. Indeed the transition is equivariant in
+both directions.
+
+For the first kind take level-$n$ regular covers
+as in \S\ref{ipa:regular}. At every sufficiently
+large common level the vertices admitting $I$-fixed
+lifts are precisely $C_I$, simultaneously at all
+the subgroups. This is the same fixed-path argument
+there, applied with $I$ and base $o$. Above each
+vertex of $C_I$ the lifts fixed by $I$ are a nonempty
+finite set. Each $I$-fixed edge lifts by a bijection
+between the corresponding sets, by right concatenation.
+At the second kind keep singleton fibres.
+
+For detecting discrepancies these choices suffice
+at all large levels. In fact in any given discrepancy
+partition the sums at each label of the first kind
+by the components in the graph of its $H$-fixed
+states and transitions. There is a component choice
+retaining a discrepancy, and each chosen component
+has a negative vertex since $Y_i$ has a rational
+letter. Take it as base upstairs and use its image
+as $o$. The reading map from a sufficiently large
+regular cover is equivariant and its restriction
+to the $H$-fixed lifts is onto the chosen fixed
+component with uniform fibre sizes, by
+\S\ref{ipa:regular}. On all $I$-fixed lifts for
+$I\le H$ it takes values in the $I$-fixed states
+of the given lift, so all primary and auxiliary
+matrices pull back with their equations, transport
+and support implications unchanged. The two sums
+are multiplied by the same positive factor.
+
+\subsection{Determining the possible supports}
+\label{eqk:supports}
+
+For a matrix $M$ at $z,w,I$ make a graph on pairs
+of vertices of $C_{z,I},C_{w,I}$ on the same side.
+Use the rules of \S\ref{tp:simul} on pairs of
+transitions. Thus two nonzero entries $M(a,c)$
+and $M(b,d)$ give an edge with the ratio, a single
+nonzero entry marks the corresponding endpoint,
+and two zeros do nothing. Close marks over components.
+Within the two graphs any fixed edge used here
+lifts bijectively on fibres.
+
+First compute the auxiliary supports, for each pair
+of labels of distinct types, throughout its two orbits.
+Use the graphs at nontrivial $I$ for $M=m_{ij,I,0}$.
+Also mark a component if some loop has ratio
+different from one, a finite check by a spanning tree.
+Proceed by increasing $|I|$. Mark a vertex if at
+some smaller nontrivial subgroup of $I$ it is
+already marked, again closing over the component.
+At the trivial subgroup use the required ones.
+These tests commute with transport.
+
+At every sufficiently high level the greatest
+possible positive supports are precisely the lifts
+of the unmarked auxiliary vertices for the indicated
+subgroups. Indeed a mismatch forces zero throughout
+the corresponding lifted component. A positive
+rational loop ratio other than one forces zero at
+every lift by repeating the loop until that lift
+returns. The subgroup rule is necessary because an
+$I$-fixed lift is fixed by each smaller subgroup.
+Conversely, on an unmarked component use any positive
+rational initial value and propagate by the ratios
+on the base graph. All loops have ratio one, so
+this is consistent. Use zero elsewhere and pull
+back these values at each subgroup. The supports
+are nested, and averaging over transport gives
+transport-compatible values with those same supports.
+Thus the greatest supports are attainable simultaneously.
+
+Now at any specified primary edge use $I=J$ and
+the given primary multiplier $M$. Denote the graph
+by $R$. Include the marks of the auxiliary test
+at $J$, again closing over components. As in
+\S\ref{tp:simul} mark any component with loop
+scalar outside $\mu_m$. All scalar products along
+paths with prescribed endpoints on the remaining
+components have finite image, giving a function
+$s$ on profinite paths. For example one can
+normalize by a spanning tree and correct at the
+endpoints.
+
+\subsection{The path conditions}\label{eqk:paths}
+
+At every vertex label take a bijection
+$\rho:C_H^-\to C_H^+$ and a shift $\delta_x\in B_H$
+at each negative vertex $x$ there. At a label of
+the first kind take also an $H$-fixed profinite
+path $w_x$ in $T$ from $x$ to $\rho x$. Use inverse
+bijections and paths and negatives of the shifts
+for the choices starting on the positive side.
+
+At each primary edge and each unmarked vertex
+of $R$ given by a pair of whole-vertex-group fixed
+choices $x,x'$ in the respective $C_H$, on either
+side, require at least one of the following.
+\begin{enumerate}
+\item A profinite loop there has scalar other than
+one and identity projections to the graphs $T$
+of arguments of the first kind.
+\item A profinite path to the pair of images under
+the chosen bijections has projections $w_x,w_{x'}$
+at the arguments of the first kind and scalar
+\[
+                  \mathbf e\big(-\chi_e(\partial_e
+                                            \delta)\big).
+\]
+\end{enumerate}
+All choices are transported to the specified cosets,
+using the two indicated vertices for $\delta$.
+There is no projection requirement at a label
+of the second kind.
+
+\begin{proof}[Proof of Theorem~\ref{eqk:main}]
+At any sufficiently large common level apply
+\eqref{cp:universal-shift} to just the finite list
+of actions in use. The proof of
+Corollary~\ref{cp:universal} uses only those labels,
+arbitrary copies and all edge specifications between
+them. The greatest auxiliary supports just computed
+allow every primary pair compatible with their
+zeros, independently for each occurrence.
+
+On a remaining primary component the values at
+one pair of lifts can be prescribed arbitrarily
+and propagated on its orbit if the scalar is one
+on every loop projecting trivially at that level
+at the first kind. Otherwise all values there are
+zero. Indeed the level projections are exactly the
+tests for a loop to fix the two lifts, since the
+path acts by right concatenation. This remains
+true on the $J$-fixed lifts used by $R$, even
+though the lifts used in the sums must be fixed
+by the larger vertex groups. The components marked
+by a loop scalar outside $\mu_m$ are always zero
+by repetition, since $m$ is even and $\mu_m$ is
+the torsion group of $\Q(\zeta_m)^\times$.
+
+Consequently, when the first alternative is absent
+at that level, the universal equation on a pair
+of whole-group fixed lifts is precisely the second
+alternative at the level with the displacements
+of the two lifts. This follows by prescribing one
+value independently per orbit. The displacement
+argument of Theorem~\ref{ipa:main} uses equal
+numbers of whole-group fixed lifts over the vertices
+of $C_H$, available by transport within $C_H$.
+Thus it gives a perfect matching with a single
+shift and fixed displacement per matched pair.
+At the second kind retain the actual bijections
+and shifts. Testing both directions verifies also
+the zeros, as there. Compactness on the finite
+list of graphs now gives exactly the stated
+profinite conditions. The tests for fixedness
+are closed, and the scalar tests are finite.
+In the reverse direction profinite paths realize
+their finite readings by ordinary ones at every
+level. Use the pullback in \S\ref{eqk:fixed}
+for the claimed equivalence.
+
+For decision use the proof of
+Proposition~\ref{rpa:reduction} and
+Theorem~\ref{kpa:main}. At an unmarked component
+of $R$ project to the underlying patterns of the
+first kind, after any initial graph coverings.
+Pull back to the representative coordinates when
+the edge uses a transported coset. The simultaneous
+letters are the projection of $\supp M$ with these
+same transports. Each preimage of a projected
+vertex admits every indicated incident tuple,
+by completing to a pair in $\supp M$ and using
+the $J$-fixed transitions there. It follows that
+the image is a simultaneous pattern as in
+Lemma~\ref{rwo:joint} and the map onto it is
+surjective on incidences. A required lift with
+its scalar is a finite reading by
+Lemma~\ref{rpa:surj}. The image may omit many
+letters of a factor $Y_i$, which causes no change
+in that proof. Whole-group fixedness of the chosen
+displacements uses isomorphisms on the individual
+patterns as before. This proves decidability.
+\end{proof}

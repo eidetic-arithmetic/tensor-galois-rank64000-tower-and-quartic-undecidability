@@ -1,0 +1,95 @@
+\section{Completing the phase choices on all fixed sets}
+\label{pcm:section}
+
+\begin{thm}\label{pcm:converse}
+Every discrepancy of \S\ref{pco:comparison} gives
+a discrepancy in \S\ref{cp:graph} on the same
+orbit graph, without a separation hypothesis.
+\end{thm}
+\begin{proof}
+We use the converse of Proposition~\ref{ir:characterize}.
+This permits a transition to redistribute phases among
+letters \emph{inside} a position. Only the combined
+coefficient at the whole vertex group will matter.
+
+By multilinearity use matrices $W_e^\pm$ with entries
+roots in $\mu_m$ or zero. Indeed the ratios in
+\eqref{pco:binary} on the multiplier support are roots,
+so the allowed matrix pairs are spanned by pairs
+normalized on one component of the equations.
+
+At each primary position take the alphabet $S_s^\pm$
+of \emph{exact} rows of the corresponding $W_e^\pm$
+on the entire opposite fixed state set, or exact
+columns at the other endpoint. Include the zero
+row or column if it occurs. Use the matrix on these
+classes in \eqref{ir:pair}. At an auxiliary use
+singleton state alphabets and entry one. As in
+\S\ref{ir:chapter} omit the auxiliary at the trivial
+subgroup, since it has constant multiplier on the
+whole pair of alphabets and adds no information
+to the joint letter position.
+
+At each position use the permutation on multiplier
+classes induced by $f$, and the scalar $k_s=1$
+in \eqref{ir:positions}. At a primary row end
+with participating letter $a$, take the row
+at $x$ to that at $g_a x$. This rule depends
+only on the two input classes. Indeed choose
+a letter $c$ with $K_e(a,c)\ne0$. On the entire
+opposite fixed state set the map $g'_c$ is a
+bijection by equivariance. Thus \eqref{pco:binary}
+prescribes the output row by permuting the entries
+of the input row and scaling by
+$K_e(a,c)/K_e(f(a),f'(c))$. Both the choice of
+$c$ and the ratio may use just the multiplier
+position of $a$. The inverse comparison gives
+the inverse rule, and likewise at columns.
+These position maps satisfy \eqref{ir:pair}
+immediately, including multiplier zeros.
+
+Use the actual $T$-fixed counts of the state arrays
+in \S\ref{ir:vertex}. At each slot read the specified
+row, column or singleton, using $\bot$ exactly
+when the state is not fixed by the required subgroup.
+Use the transported readings at translates.
+Nesting of counts and the support requirements
+follow since all the auxiliary entries on fixed
+sets are one. The map
+\[
+                         (a,x)\longmapsto(f(a),g_a x)
+\]
+commutes with the vertex action. At a participating
+letter $a$, the map $g_a$ preserves fixedness by
+the relevant subgroup in both directions. At
+a nonparticipating letter both combined readings
+are absent. This proves \eqref{ir:counts}.
+
+On each whole-group fixed array $q$ sum the
+$b_v^\pm(x)$ over the whole-group fixed states
+with that array. Use these sums as the coefficients
+in \eqref{ir:weighted}. The multiplier coefficient
+there is exactly $A_v(p)$. For an occurring fixed
+letter tuple $p$ with every position present, use
+any fixed letter $a$ giving this tuple. The map
+$g_a$ bijects the fixed states with the prescribed
+array $q$ to those with the required output array.
+Summing \eqref{pco:unary} gives \eqref{ir:weighted},
+including when $A_v(p)=0$. Unrealized letter tuples
+map to unrealized tuples since $f$ is an equivariant
+permutation. Finally \eqref{ir:sum} agrees with the
+two original sums by collecting equal readings.
+Proposition~\ref{ir:characterize} now gives the
+required discrepancy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pco:main}]
+After the stated preliminary tests and the empty
+alphabet test of Theorem~\ref{trw:main}, apply
+Lemma~\ref{pco:decide}. The reduction of
+\S\S\ref{pco:forward}--\ref{pco:weight} gives
+a discrepancy of \S\ref{pco:comparison} from any
+failure of cancellation. Conversely such a
+discrepancy gives failure by Theorem~\ref{pcm:converse}
+and Theorem~\ref{cp:all}.
+\end{proof}

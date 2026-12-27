@@ -1,0 +1,18 @@
+=== check_connected_permutation
+The determinant has coefficients 1, 6, 5. All four cross-pair traces differ.
+Both directions give 216 slice identities for 27 choices of multipliers.
+=== check_seven_swap
+Modulo 59 at roots 8, 10, both Lie matrices have rank 142 of 147.
+Cyclic ratios: [40, 31, 38, 14]
+Common slice determinants: [56, 4, 4]
+2432 equations checked in the two directions.
+=== check_six_bound
+Three disjoint pairs: all 64 triples of sums give only coboundaries.
+Square with optional extra flip: 50 cases, 1 surviving case.
+Six positions give 8 transitions. All 8 matching label choices force a square.
+=== check_dihedral
+Modulo 149 the roots are [7, 10, 142, 139] and the imaginary unit is 44.
+Lie rank 194 of 200 at both 1 and 3.
+Ratios [131, 48, 35, 64] and inverses [91, 59, 132, 7]
+16 support permutations. Only the identity preserves the ratios.
+All 17496 comparison equations pass in the split reduction.

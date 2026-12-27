@@ -1,0 +1,362 @@
+\section{Free word equations for all five-site comparisons}\label{wl:section}
+
+\begin{thm}\label{wl:main}
+Over a number field take five sites, a single full letter,
+arbitrary facet alphabets with Galois action and arbitrary
+conditional lists on triples. After the preliminary tests
+of \S\ref{cp:lists}, one can construct a finite free word
+system as in \S\ref{wa:section} whose solvability is
+equivalent to cancellation against all concise tensors.
+\end{thm}
+
+In particular the final tests use no matrix or coefficient
+readings on the words. They allow products, inverses and
+fixed finite substitutions. We give no terminating test
+for the resulting free word systems.
+
+The first step is to replace the chart algebras in
+Theorem~\ref{ta:main} by completed group algebras having
+presentations of type \eqref{wa:rels}. A colouring of a
+regular bipartite graph will allow free generators for all
+motions. One additional cyclic group and its conjugates
+record the local labels, including enough information
+to recover the actual fixed sets. The second step expresses
+the bisection conditions by scalar equations in these same
+algebras. We can then apply Theorem~\ref{wa:main}.
+
+\subsection{Free motions and local labels}\label{wl:lamps}
+
+Use an index $i,H$ of \S\ref{ta:charts}, put $Y=Y_i$ and
+$n=|Y|$. Take the free profinite group $F$ on
+\[
+       a_2,\dots,a_n,\qquad u_h^-,u_h^+\quad(h\in H)
+\]
+and put $a_1=1$. At one position we use a label consisting
+of two bijections $p^\pm\colon [n]\to Y$ and two tags
+$c^\pm\in[|H|]$. Take a common odd prime $\ell$ at least
+the number of labels for each index. With $n_0$ as in
+\S\ref{ta:algebra}, take a prime $p\equiv1\bmod \ell n_0$
+and use $k_0=\F_p$ with the specified type of embedding
+of $\mu_{n_0}$. Such primes exist by Dirichlet's theorem.
+Fix a surjection from the characters of $C_\ell$ over
+$k_0$ onto the local labels for each index.
+
+At a finite quotient $Q$ of $F$ use
+\[
+        L_Q=C_\ell^Q,\qquad \Lambda_Q=L_Q\rtimes Q
+\]
+for the left shift action, and write $z$ for a generator
+of the cyclic group at the identity. Use the inverse
+limit $\Lambda$ of these groups, mapping lamps at points
+of a finer quotient to lamps at their images. This has
+presentation \eqref{wa:rels} on the given generators
+of $F$ and $z$, with relators
+\[
+                      z^\ell,\qquad [z,{}^g z]
+\]
+for arbitrary $g$ in the free profinite group on all
+these generators. Indeed in any finite image satisfying
+the relations, the image $Q$ of $F$ and the mutually
+commuting conjugates of $z$ yield a map from $\Lambda_Q$.
+Direct products of these groups are presented by adding
+commutations of generators in distinct factors.
+
+The basis of $k_0[\Lambda_Q]$ that we use is $g e_\alpha$
+for $g\in Q$ and $\alpha\in\widehat L_Q$, where
+$e_\alpha$ is the character idempotent in $k_0[L_Q]$.
+Multiplication identifies this algebra with the groupoid
+algebra of the action on the characters, with
+$g e_\alpha$ the arrow $\alpha\to g\alpha$.
+For the groupoid involution $*$ compose linear inversion
+of group elements with the automorphism inverting the
+lamps and fixing $Q$. This fixes each $e_\alpha$ and
+inverts the arrows. Each character gives a local label
+by restriction to the lamp $z$. Indicators of conditions
+on this label are fixed elements of $k_0[\langle z\rangle]$,
+by Fourier expansion. At a coarser level a character
+idempotent maps to zero unless the character factors
+through the coarser lamp group, in which case it maps
+to the corresponding idempotent. This follows by
+evaluation on every character of the coarser group.
+The map therefore preserves bisections, since on the
+surviving objects the character correspondence is
+bijective. All of these conventions also apply to
+direct products.
+
+\subsection{Imposing equivariance}\label{wl:equivariance}
+
+Take the product of this groupoid with the pair groupoid
+on $-,+$, so its algebra has two rows and two columns
+over $k_0[\Lambda_Q]$. Use the two sides $e^\pm$ and
+the following marked bisections, with $u_h$ acting
+on each side by its named generator. For $a,b\in Y$
+put in position $(+,-)$
+\begin{equation}\label{wl:motion}
+       t_{ab}=\sum_{r=1}^n
+                [p^+(r)=b]\,a_r\,[p^-(r)=a] .
+\end{equation}
+Brackets here indicate object sets. Each source at
+fixed input letter determines one $r$ and then one
+output letter. The same holds backwards at a target,
+so the partition requirements of \S\ref{ta:charts}
+are satisfied. With $C_d$ the diagonal object set for
+tag $d$ on the respective sides put
+\[
+           f_h=\sum_d C_d u_h^* C_d u_h .
+\]
+This marks precisely the objects at which $u_h$
+preserves the tag.
+
+Take the quotient of the groupoid algebra by the
+two-sided ideal of the differences in
+\begin{equation}\label{wl:relations}
+ u_h u_l=u_{hl},\qquad
+ u_h t_{ab}=t_{ha,hb}u_h,\qquad
+ u_h f_h=f_h .
+\end{equation}
+The finite set of expressions here is independent of
+the quotient. We may equivalently take the ideal in
+$k_0[\Lambda_Q]$ generated by all individual entries of
+the differences and use the two by two algebra over
+that quotient, by multiplication by matrix units.
+
+\begin{lem}\label{wl:quotient}
+At each finite level this quotient is the algebra of
+a groupoid satisfying the first two chart requirements of
+\S\ref{ta:charts}. The quotient sends bisections to
+bisections and each bisection in the quotient lifts to
+one in the original groupoid.
+\end{lem}
+\begin{proof}
+Each relation identifies two bisections. Multiplying
+on the left and right by single object identities reduces
+it to relations killing a single arrow or identifying
+parallel arrows. Multiplication by arbitrary arrows on
+both sides gives a spanning set of the ideal still of
+these forms. Killing an arrow kills its whole component
+by multiplication by inverses and by transport. On the
+surviving components the quotient has as basis the
+classes of arrows under the resulting identifications,
+since a span of differences of basis vectors gives
+exactly this quotient vector space. Composition is
+well-defined, with inverses supplied by the original
+inverses. No distinct surviving objects have been
+identified, proving both bisection assertions.
+The result includes the possibility of an empty groupoid.
+The first two relations give the group action and
+equivariance. The last relation says that $u_h$ is the
+identity arrow wherever it preserves the tag. Conversely
+an identity arrow preserves the tag. Thus $f_h$ is
+the required fixed set.
+\end{proof}
+
+\begin{lem}\label{wl:realization}
+Every finite collection of bijections \eqref{cp:perm}
+for $i,H$ is realized by actions of the quotient groupoid
+at one common finite level. The bisections act by partial
+permutations preserving each member of the collection,
+the marks induce the specified transitions and actions,
+and the $f_h$ act by the actual fixed sets.
+\end{lem}
+\begin{proof}
+For each member take the bipartite multigraph of its
+transitions on the two state sets. It is regular of degree
+$n$. Repeatedly removing a perfect matching by Hall's
+theorem colours its edges by $[n]$, each colour occurring
+once at each vertex. Identify the two sets by colour one.
+The remaining colours specify permutations $a_r$ of the
+resulting set, and the two $H$-actions specify permutations
+$u_h^\pm$. Use a finite quotient $Q$ realizing all these
+permutations on all members.
+
+At a position $x$ in the identified set record the negative
+and positive letters at the incident edges of each colour,
+giving $p^\pm$. Choose tags $c^\pm$ injectively on each
+$H$-orbit on the corresponding side. Choose one character
+of $C_\ell$ coding the resulting label at each position.
+Mark $x$ by the character $\alpha_x$ of $L_Q$ whose
+coordinate at $q$ is the chosen character at $q^{-1}x$.
+Then $\alpha_{gx}=g\alpha_x$ for $g\in Q$. Let the arrow
+$g e_\alpha$ act by $g$ on the positions with
+$\alpha_x=\alpha$, using the side indices for the pair
+groupoid. By \eqref{wl:motion} this gives exactly the
+required transitions. By injectivity on orbits the fixed
+sets are correct, so all relations \eqref{wl:relations}
+hold. Thus the permutation action extended linearly factors
+through the quotient. Killed objects have empty fibres and
+identified arrows have identical partial maps, giving the
+claimed groupoid action.
+\end{proof}
+
+\subsection{The equations at finite levels}\label{wl:transfer}
+
+At a tuple of finite quotients $Q$ for the indices $i,H$,
+take \eqref{ta:bij}, \eqref{ta:cert} and \eqref{ta:primary}
+in the quotient groupoids of Lemma~\ref{wl:quotient},
+with all the variable conventions of \S\ref{ta:equations}.
+For an empty factor use its zero algebra and empty bisections.
+
+\begin{lem}\label{wl:criterion}
+Cancellation is equivalent to solvability at every such tuple.
+\end{lem}
+\begin{proof}
+Assume cancellation. In each nonempty quotient groupoid
+use just the collection of bisections generated by the
+marks. It is the bisection monoid of a chart in the sense
+of \S\ref{ta:charts}. Indeed the regular action on all
+arrows is faithful, and applying the construction on atoms
+in Lemma~\ref{ta:regular} to the marked actions gives
+precisely that collection. Here the fixed sets in the
+regular action are correct by Lemma~\ref{wl:quotient}.
+The inclusion induces a unital map from the chart algebra
+to the quotient groupoid algebra by sending each singleton
+arrow to the sum of its bisection image. Products including
+zero and disjoint unions are respected. These maps and their
+tensor products take bisections to bisections. Project the
+solution of Theorem~\ref{ta:main} to these charts and apply
+the maps. Empty factors impose no conditions.
+
+Conversely, for any finite family of vertex labels in
+Corollary~\ref{cp:universal}, use the actions in
+Lemma~\ref{wl:realization}. The proof of sufficiency
+in \S\ref{ta:proof} applies to the solution at this tuple.
+Indeed the bisections preserve each label, so
+\eqref{ta:bij} supplies its bijection and shifts.
+The row identities \eqref{ta:cert} certify forced zeros
+by induction on subgroup order in these actions. Applying
+\eqref{ta:primary} gives \eqref{cp:universal-shift} on
+all admissible split primary pairs, using the propagation
+argument of \S\ref{ta:edge} to pass back from $k_0$.
+This excludes every split discrepancy, hence gives
+cancellation by Theorems~\ref{al:equivalence} and
+\ref{cp:all}.
+\end{proof}
+
+\subsection{Scalar bisection tests}\label{wl:bisections}
+
+Write $\Lambda$ also for a finite direct product of the
+groups of \S\ref{wl:lamps}. At a finite level use
+$\Lambda_Q=L_Q\rtimes Q$ with products understood.
+For $x\in A(\Lambda)$ let $x_1,x_2$ be its images in
+$A(\Lambda^3)$ in factors one and two. Let $d(x)$ be
+its image by the homomorphism
+\[
+             \lambda\longmapsto
+                    (\tau\lambda,\tau\lambda,1),
+\]
+where $\tau$ fixes the motions and raises each lamp
+to the inverse of $2$ modulo $\ell$. Take the left ideal
+$I$ generated by $h-1$ for the finite list of elements
+\[
+   (s,s,s)\quad\text{for the generators $s$ of $\Lambda$},
+   \qquad (z,z^{-1},1)\quad\text{for each root lamp $z$}.
+\]
+
+\begin{lem}\label{wl:partial}
+The images of $x$ are bisections at every finite level
+of the original action groupoids precisely when
+\begin{equation}\label{wl:onehot}
+            x_1 x_2-d(x)\in I,\qquad
+            (x^*)_1(x^*)_2-d(x^*)\in I .
+\end{equation}
+\end{lem}
+\begin{proof}
+It suffices to test membership in the corresponding ideals
+at all finite levels, by compactness of the space of
+coefficients in a finite sum of left multiples.
+At a finite level write
+\[
+             x=\sum_{g\in Q}g f_g,\qquad
+             f_g\in k_0[L_Q].
+\]
+By \eqref{wa:coset} the first equation compares sums on
+cosets of the subgroup generated by the list. This group
+is the product of the diagonal and the subgroup
+$\{(l,l^{-1},1):l\in L_Q\}$, since the conjugates of the
+root lamps generate $L_Q$. Every coset has a representative
+$(gl,hm,1)$, and two such representatives have the same
+coset precisely when $g,h$ and $lm$ agree. For $g,h$
+the first equation therefore reads
+\[
+                 f_g f_h=\mathbf 1_{g=h}f_g .
+\]
+The exponent used in $\tau$ gives exactly the lamp
+coordinate of $f_g$ on the right. Evaluating on each
+character of $L_Q$ says that all coefficients at that
+source are zero except for at most one coefficient one.
+Applying the same test to the inverse arrows gives the
+target requirement.
+\end{proof}
+
+For side indices the same test applies to an individual
+entry. A bisection in the matrix algebra is a collection
+of entry bisections with disjoint domains in each column
+and disjoint ranges in each row. These disjointness tests
+are products of the corresponding domain or range
+idempotents being zero. They apply unchanged with pairs
+of side indices for product groupoids.
+
+\subsection{Passing to free words}\label{wl:proof}
+
+\begin{proof}[Proof of Theorem~\ref{wl:main}]
+Use scalar variables in $A(\Lambda)$ for all entries
+needed in Lemma~\ref{wl:criterion}, with the appropriate
+single group or product for each variable. The side
+indices are the only matrix indices in a groupoid algebra,
+so ordinary matrix products here give finite lists of
+scalar expressions. Tensoring two elements uses the two
+factor inclusions followed by multiplication. Require
+\eqref{wl:onehot} and the indicated disjointness conditions
+in the original algebras for all bisection variables.
+Use ordinary algebra equalities for the other requirements,
+including idempotence and partitions, but impose these
+equalities modulo the closed two-sided ideal $J$ generated
+by the scalar entries of the differences in
+\eqref{wl:relations}. In a product use the entries from
+both factors, under their respective inclusions.
+At a finite level this gives the algebra of the product
+of the quotient groupoids, by the tensor product formula
+for quotients over a field.
+
+These requirements amount exactly to solvability at
+all tuples. One direction follows by projection, since
+bisections descend. For the converse, at a tuple lift
+each bisection by Lemma~\ref{wl:quotient}, also valid
+in a product by the same arrow description, and lift all
+other entries arbitrarily. The resulting conditions on
+the original algebras at that level persist at every
+coarser tuple, by the character description in
+\S\ref{wl:lamps} and because the generators of the ideals
+project to the corresponding generators. Each entry at
+one level has a lift to the completed group algebra.
+Thus the closed conditions at all tuples have the finite
+intersection property, giving simultaneous lifts by
+compactness. Membership in $J$ is detected at the finite
+levels since it is closed and its images are the indicated
+ideals.
+
+It remains to turn the ideal tests into scalar equations.
+Left ideals in \eqref{wl:onehot} use unknown left
+coefficients. For $J$ let $r$ run over its finite list
+of generators. In $A(\Lambda^2)$ write $\iota$ for the
+first inclusion. Then $x\in J$ precisely when for some
+$Z_r,W_s\in A(\Lambda^2)$ one has
+\[
+      \iota(x)-\sum_r Z_r\,\iota(r)
+            =\sum_s W_s\big((s,s)-1\big),
+\]
+where $s$ runs over the generators of $\Lambda$.
+Indeed \eqref{wa:coset} with the diagonal identifies
+the quotient by the right side as a vector space with
+$A(\Lambda)$ under $(g,h)\mapsto gh^{-1}$. The summands
+on the left involving $Z_r$ then give exactly $J$,
+by compactness and the dense span of $g r h^{-1}$.
+
+All groups used are finite products of the groups of
+\S\ref{wl:lamps}. All homomorphisms on these groups
+are given on generators by finite words. The involution
+uses linear inversion and a specified automorphism, and
+the label masks use only finite constants. Thus
+Theorem~\ref{wa:main} applies to the entire system,
+giving the asserted free word equations.
+\end{proof}

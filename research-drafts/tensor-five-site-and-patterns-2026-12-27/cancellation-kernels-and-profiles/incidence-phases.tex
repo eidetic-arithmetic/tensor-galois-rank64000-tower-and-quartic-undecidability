@@ -1,0 +1,311 @@
+\section{Removing phase changes on incidences}\label{ip:chapter}
+
+A class surviving \eqref{trw:keep} carries a coefficient,
+the sum in that formula. At each incident edge the class
+selects a line of rows or columns. We use a comparison
+on these lines, allowing a root of unity at each line.
+The root occurs in opposite directions in the edge
+equation and in the equation on the surviving classes.
+This gives a finite sufficient condition for the
+\emph{first} diagram of Theorem~\ref{trw:main} to be
+exact even when no component is separated.
+
+\subsection{A finite calculation on the multiplier}\label{ip:test}
+
+Keep the hypotheses, specifications and stars of
+\S\ref{trw:chapter}. Use one position at each end of
+a specification $d$. Its alphabet consists of the
+participating rows of $M_d$ modulo $\mu_m$, using
+columns at the other end. Here and throughout this
+section taking rows modulo $\mu_m$ means identifying
+two rows when one is a $\mu_m$-multiple of the other.
+Call these the primary positions. Use additional private
+positions at each end for the matrices $N_{d,I}$ with
+alphabets the participating rows or columns modulo
+equality.
+
+At a primary position choose one multiplier letter
+representing each element $r$ of its alphabet and write
+$\lambda_d(a)$ for the factor of the row or column of
+$a$ relative to its representative. Let $K_d(r,t)$
+be the entry of $M_d$ on the chosen representatives at
+the two ends. Its support has component set $L_d$ since
+the identifications just merge vertices with the same
+neighbors. Use \eqref{trw:label} from the original matrix
+as a label at every supported pair of $K_d$. This is
+independent of representatives. Indeed a transposition
+of two proportional rows with ratio in $\mu_m$ is a
+projective automorphism after rescaling them, and
+likewise on columns. At each element of each primary
+or private position use the record of \S\ref{trw:data}
+in its corresponding original matrix.
+
+At a star $\sigma$ the classes $C$ are exactly the
+nonempty fibers of the simultaneous readings at all
+the positions of its specifications on the participating
+fixed letters. Write $p$ for the tuple of readings,
+$r_d(p)$ for its primary entry at $d$, and
+\begin{equation}\label{ip:coefficient}
+    a_\sigma(p)=\sum_{x\in C}\prod_{d\in D}
+                         \lambda_d(x)^{\nu_d}.
+\end{equation}
+This differs from \eqref{trw:keep} by a root of unity.
+Use just its nonzero positions $P_\sigma$, giving each
+tuple the label
+\[
+ \left(|C|,\ \overline{a_\sigma(p)},\
+             \text{the records at all its positions}\right).
+\]
+
+Seek $\delta_{\sigma,d}(r,r')\in\mu_m$ for every star
+and incident specification in it and every ordered pair
+at the corresponding primary position. Require
+\begin{align}
+ \frac{K_d(r,t)}{K_d(r',t')}
+      &=\delta_{\sigma,d}(r,r')\,\delta_{\tau,d}(t,t'),
+                                                    \label{ip:edge}\\
+ \frac{a_\sigma(p')}{a_\sigma(p)}
+      &=\prod_{d\in D}\delta_{\sigma,d}
+              (r_d(p),r_d(p'))^{\nu_d}.             \label{ip:star}
+\end{align}
+In \eqref{ip:edge} use every pair of stars $\sigma,\tau$
+at opposite ends containing $d$ and every two supported
+pairs with equal labels and respectively equal endpoint
+records. In \eqref{ip:star} use every two tuples with
+equal labels. This is a finite system of linear
+congruences.
+
+\begin{thm}\label{ip:main}
+If \eqref{ip:edge} and \eqref{ip:star} have a solution,
+cancellation is equivalent to success of the first
+diagram of Theorem~\ref{trw:main}.
+\end{thm}
+
+For example, suppose all components of the primary
+tables have rank one. If in addition the factors of
+the rows and columns relative to suitable representatives
+on each block are roots of unity, each $K_d$ is a
+matching. If the nonzero values of each $K_d$ are
+positive, and the $a_\sigma$ have positive real values
+where nonzero, one may use $\delta=1$. In fact this
+last assertion works regardless of the supports of
+the $K_d$, by the quotient labels. At the other extreme,
+when all components are separated, again $\delta=1$
+works because equal records force equality at every
+position.
+
+\subsection{The comparison after summing the classes}\label{ip:comparison}
+
+Suppose there is a discrepancy and omit isolated vertices.
+Use primary state matrices in $\mu_m\cup\{0\}$ and auxiliary
+state matrices in $\{0,1\}$ as at the beginning of
+\S\ref{mc:chapter}. At each actual edge take fresh copies
+of its positions. Use precisely the above construction of
+position alphabets, representative letters, edge matrices
+and star coefficients for the state systems on both sides,
+using their actual matrices. Write $U_e^0,V_e^0$ for the
+edge matrices on their representatives, and $b_v^-,b_v^+$
+for their star coefficients. For the state coefficients
+use each actual incidence once, with its own matrix.
+For the multiplier, repeating all the positions according
+to the actual multiplicities gives exactly the same
+$P_\sigma$ and coefficients \eqref{ip:coefficient}, with
+the corresponding repetitions of tuple entries.
+
+The state sum on one side equals the sum over choices
+of one nonzero tuple of $b_v^\pm$ at each vertex of
+the products of these coefficients and the primary
+edge entries $U_e^0$ or $V_e^0$ on the chosen tuples.
+Indeed only fixed states participating in every incident
+primary matrix can contribute. They participate also
+at every private position by the support implications.
+On replacing states by representatives at each incidence,
+their omitted row and column factors multiply inside
+each star and summing them gives exactly its coefficient.
+
+The following facts apply first to \emph{any} product
+comparison between the two sides. At a primary position
+its action on the product rows induces a bijection
+\begin{equation}\label{ip:slot}
+                          (r,u)\longmapsto(r',u')
+\end{equation}
+on pairs of position elements, with $r$ in the multiplier
+alphabet and $u$ in the state alphabet on the corresponding
+side. Indeed the rows at participating pairs of letters
+are nonzero pure tensors. Proportionality with factor
+in $\mu_m$ forces proportionality of the individual rows.
+For the state factor the ratio is already in $\mu_m$
+by its entries, and hence so is the ratio for the
+multiplier factor. On the private positions use exact
+equality and the same argument with state entries one
+on their supports.
+
+At a primary position $s$ let $\kappa_s(r,u)\in\mu_m$
+be the ratio of the old representative product row to
+the new one after the permutation of the opposite
+indices. Thus on each primary edge $e$, with positions
+$s,t$, one has
+\begin{equation}\label{ip:productedge}
+ K_d(r,l)U_e^0(u,w)=\kappa_s(r,u)\kappa_t(l,w)
+                         K_d(r',l')V_e^0(u',w').
+\end{equation}
+The preimage and image letters of an individual transition
+over \eqref{ip:slot} have product row factors related
+by
+\[
+          \lambda'_A\lambda'_X=\kappa_s(r,u)
+                                          \lambda_A\lambda_X ,
+\]
+where $A,X$ denote multiplier and state factors.
+At a private position the corresponding factor is one.
+
+At a vertex the comparison on fixed letters participating
+at all incidences is a bijection between the products
+of these sets, taking each fiber of the readings onto
+another such fiber by \eqref{ip:slot}. The fibers are
+products of the individual fibers. Taking products of
+the row factors and summing in a fiber gives
+\begin{equation}\label{ip:productstar}
+ a_\sigma(p') b_v^+(q')
+       =a_\sigma(p)b_v^-(q)
+                 \prod_{s}\kappa_s(p_s,q_s)
+\end{equation}
+where $s$ ranges over the primary positions at $v$.
+In particular the product tuples with nonzero coefficient
+are matched bijectively. Both \eqref{ip:productedge}
+and \eqref{ip:productstar} hold on all position tuples
+if missing entries are set to zero, including a zero
+coefficient on tuples not realized by any letters.
+
+We can now arrange preservation of the labels in our
+finite test. At the primary and auxiliary matrices apply
+Theorem~\ref{al:equivalence} with \eqref{trw:label}. The
+records are then preserved on every \eqref{ip:slot},
+by the active-state argument of \S\ref{trw:row}. The
+supported pairs occurring in \eqref{ip:productedge}
+with nonzero product have equal multiplier labels
+since the labels are independent of representatives.
+
+At each vertex include also a unary relation on fixed
+letters. Use precisely the letters giving a nonzero
+star coefficient in their own system, and as label use
+the size of their fiber and the star coefficient modulo
+$\mu_m$. These labels are multiplicative on supported
+pairs by the fiber bijections and \eqref{ip:productstar}.
+Split this unary relation at the same time. For clarity,
+the proof of Theorem~\ref{al:equivalence} works unchanged
+with unary occurrences on fixed elements of a test set.
+Give the relation entry one on its support and zero
+elsewhere. Use the added labels in the torsion free
+group of monomials. A split occurrence specifies a
+multiplier label, and coefficient extraction at the
+specified labels gives the split multiplier moment.
+The other factor uses the unsplit state relation on
+every copy. The injective-count argument also handles
+unary occurrences, with one free fixed element for a
+single occurrence. Thus we obtain a comparison of the
+original matrices preserving these multiplier labels
+whenever the product coefficient is nonzero. Recompute
+the position maps and their $\kappa$ for this comparison.
+All the preceding identities still hold. We have proved
+equality of the multiplier tuple labels at every nonzero
+product in \eqref{ip:productstar}.
+
+Now divide each $\kappa_s(r,u)$ at a primary position
+by $\delta_{\sigma,d}(r,r')$ with $r'$ from
+\eqref{ip:slot}, obtaining a root $k_s(r,u)$. By
+\eqref{ip:edge} and \eqref{ip:star}, both product
+identities remain valid with $\kappa$ replaced by $k$
+and \emph{every} nonzero multiplier entry replaced
+by one, on both the primary edges and the stars. For
+the stars use that the entries of $p,p'$ repeat at all
+occurrences of a specification, so the actual exponents
+on the $\delta$ reduce to $\nu_d$. On zero products
+there is nothing to check. This gives a comparison by
+independent bijections of the position alphabets with
+a root function at each primary position.
+
+\subsection{Aligning colors with changes by roots}\label{ip:align}
+
+Here is the needed version of the coloring argument.
+Use the individual positions as sorts. There is one
+relation for each primary edge with arguments its two
+positions, and one relation at each vertex with all its
+positions, including the private ones. Write $A$ for
+the multiplier with values zero and one just obtained
+and $X^-,X^+$ for the two state systems of edge matrices
+and star coefficients. A change by roots consists of
+choosing a function to $\mu_m$ on every primary sort.
+Multiply the value at a star by the product of its
+incident roots, and the value at an edge by the inverse
+product of its two roots. There are no changes at private
+sorts.
+
+\begin{lem}\label{ip:alignlem}
+If $A X^-$ and $A X^+$ are isomorphic by sort bijections
+and changes by roots, they are so by bijections keeping
+the $A$ coordinate fixed and changes by roots.
+\end{lem}
+\begin{proof}
+Use tests with a finite set at each sort, an indexed
+list of occurrences of tuples in the relations, and
+maps sending occurrences to nonzero values. Record the
+tuple of values up to changes by roots at the individual
+test elements. Changes on a target pull back to such
+changes. Thus for every record the number of maps to
+the products is the same on both sides. This number
+is the number of supported maps to $A$ times the number
+of maps with that record to the respective state system,
+since $A$ has value one throughout its supports. Whenever
+a coloring by $A$ is given, divide by the positive
+first factor.
+
+Consequently maps to the products with the given coloring
+and record have equal counts, also requiring injectivity
+at each sort. For the latter apply inclusion-exclusion
+to identifications within the colors. Retain all
+occurrences. After an identification the specified record
+may split into several records, since the group of
+changes at the test elements becomes smaller. Take the
+sum over those records. Finally take the test of all
+supported tuples of $A X^-$, with its own coloring and
+record. The identity gives an injective map and hence
+there is one to $A X^+$. The sort sizes and support
+sizes at every relation agree by the original comparison.
+The resulting bijections therefore also preserve the
+zeros, and the record gives the asserted changes.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{ip:main}]
+Only sufficiency needs proof. Use the comparison of
+Lemma~\ref{ip:alignlem}. At each primary position $s$
+it gives for each multiplier value $r$ a bijection
+of the two state alphabets with a root function on
+its source, and at a private position it gives just
+the bijection. At a vertex, using all positions of
+any $p\in P_\sigma$ gives a product of such bijections
+taking the negative star relation to the positive
+one, with the indicated root changes. At a primary
+edge, using any supported pair of $K_d$ gives two
+bijections taking the negative edge relation to the
+positive one with the inverse root changes.
+
+Bijections with a root function compose by multiplying
+the functions along the path, using reciprocal values
+for inverse steps. All these readings are finite, as
+is seen also by letting a bijection act on pairs of a
+state and a member of $\mu_m$ by multiplying the latter
+coordinate. Evaluate at each vertex the odd profinite
+word on $P_\sigma$ from the first diagram. At each
+primary edge the readings in its two position alphabets
+project to the same word on $L_d$. Thus they lift to
+an odd profinite word of supported pairs of $K_d$ by
+Lemma~\ref{sw:component}. Evaluation gives exactly
+the same bijections and root functions at the shared
+positions as in the star evaluations. In particular
+a change in the star value is undone at its edge.
+
+The resulting position bijections identify the two
+contractions described in \S\ref{ip:comparison}. This
+contradicts the discrepancy and proves the theorem.
+\end{proof}

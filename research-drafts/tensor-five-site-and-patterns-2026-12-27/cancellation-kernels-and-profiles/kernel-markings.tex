@@ -1,0 +1,314 @@
+\section{Successive markings with arbitrary joint tests}
+\label{kma:section}
+
+We apply the projection argument to bound and test
+individual patterns even when only a list of
+coordinates together has the agreement property.
+In particular the path criterion of
+Corollary~\ref{idg:finite} becomes a decision
+procedure, with all its simultaneous and successive
+marking steps.
+
+\subsection{A source for the behaviour graph}
+\label{kma:source}
+
+Keep the hypotheses and tests of
+\S\ref{idg:propagate}. Fix the connected graphs
+of a discrepancy and a single star occurrence.
+For a variable let $T$ denote its pattern of
+behaviours as in Proposition~\ref{idg:mark}, recording
+all transition labels with the chosen root factors.
+A state projects to its behaviour. Recall that on
+one colour transition the two index bijections
+determine the chosen label. In composites of
+indexed functions below keep just the output colour
+and the two index bijections, composing the latter
+in travel order. Agreement of these data does not
+require agreement of products of the chosen factors.
+
+We establish the following for each marked argument.
+There exists a source pattern $U$ satisfying both
+tests of \S\ref{rwo:patterns} and mapping onto $T$
+by surjections on letters and vertices. Moreover
+we require the following additional property of
+the source.
+\begin{quote}
+If two composites of its letter functions, of
+equal length from the same side, are equal, then
+the corresponding composites at the image vertices
+of $T$ agree on every colour with both index
+bijections.
+\end{quote}
+The source need only be used for this proof.
+The pattern to enumerate and test will be $T$.
+
+Here is a useful way to produce such sources.
+A pattern with one-letter agreement for all
+composites, but possibly repeated one-step
+functions at its vertices, can be replaced by
+its quotient identifying these repetitions as
+in the proof of Proposition~\ref{rpa:reduction}.
+Its graph maps by a covering to that quotient.
+The one-step functions and all tests on their
+composites are unchanged.
+
+\begin{lem}\label{kma:iterate}
+Every mark of \S\ref{idg:propagate} admits such
+a source. This includes initialization by the
+indexed tests of \S\ref{ppj:applications}, with
+the splittings there, and by
+Lemma~\ref{lts:fixed}.
+\end{lem}
+\begin{proof}
+The initialization by a one-state pattern is
+immediate. For an indexed one-argument test
+use the ordered pattern of Lemma~\ref{oip:order}
+before taking orbits, as justified in
+Theorem~\ref{oip:main}. Its letters project to
+colours, and its vertices determine all behaviours.
+Equality of composites on these letters gives
+agreement on all participating indices at that
+end. The composite pair of index permutations is
+an allowed pair by composition in \eqref{idg:iso}.
+It takes each participating fibre onto that at
+the output colour. Thus by eligibility this gives
+agreement of the entire composite pair.
+
+Consider a marking step at a relation $P$, with
+$M$ the set of already marked arguments and $J$
+the new set. In the product comparison of
+Proposition~\ref{idg:mark} take any one connected
+component on the supporting state tuples of $Q$
+or $B$ as appropriate, with letters in $P$.
+At each $j\in J$ it projects onto the full
+variable graph by eligibility. On a side of this
+component take the tuples of indexed functions
+of its vertices at the arguments. Allow arbitrary
+composites of such tuples, alternating sides and
+choosing vertices independently.
+
+For any two composites of equal length from the
+same side we have the following implication. Assume
+they agree on participating letters throughout $M$
+and at each $j\in J$ on all participating indices
+of some one colour. Then they agree on all the
+participating letters at $J$. Indeed use one
+history block at each step as in
+Lemma~\ref{rpa:all}, walking now in the chosen
+component of state tuples. From a common vertex
+at each step, the two target vertices are reachable
+by histories of equal lengths using reversals.
+The resulting composed polymorphism has the last
+input label and its sections are allowed, as in
+Theorem~\ref{oip:main}. The marking step gives
+the implication. The vertices used at different
+steps can be entirely unrelated.
+
+Use the following new finite pattern. Project the
+chosen component of state tuples to $M\cup J$,
+and project $P$ to its tuples of colours there,
+forgetting the indices. These are the vertices and
+letters before the following additions.
+\begin{enumerate}
+\item At $i\in M$ use a source $U_i$ as above.
+At each vertex include any choice of a vertex
+of $U_i$ projecting to the behaviour of the state
+at $i$. At each letter include any choice of a
+letter of $U_i$ projecting to its colour at $i$.
+\item At each $j\in J$ include in the letter any
+ordering of the participating indices of its colour.
+\end{enumerate}
+Use all the indicated choices independently.
+Perform the given colour transitions, the transitions
+of the $U_i$ and the transfers of orderings by
+the participating index bijections. This gives
+a pattern. Indeed the projected state tuple and
+colour tuple can be extended independently to
+genuine inputs at the chosen component. All the
+indicated outputs at $M\cup J$ are independent of
+these extensions, and the new letters and vertices
+are still admitted. The choices in $U_i$ stay
+compatible by their projections to the behaviour
+patterns. The reverse construction works in exactly
+the same way.
+
+We claim one-letter agreement for all composites
+in this pattern. Suppose two composites agree at
+one of its letters. At each $i\in M$ they agree
+on one letter of $U_i$, so agree on the full
+alphabet of $U_i$. By the additional property of
+that source the projected composites then agree
+at $i$ on all colours with both index bijections.
+This works even when the present relation uses
+only part of the colours or indices at $i$, or
+uses the other end from an earlier marking step.
+At each $j\in J$ equality of the ordered output
+gives agreement on an entire participating fibre.
+Lift the vertices at each step independently to
+the chosen component. The implication just proved
+gives agreement at $J$ on every participating
+index. This proves agreement on the full new
+alphabet. Furthermore, by eligibility at $J$
+the two composites agree on every colour with
+both index bijections there, as in the initialization.
+
+Identify repeated one-step functions in this new
+pattern. For each $j\in J$ there is now a surjection
+from the resulting pattern to the behaviour pattern
+at $j$. In fact the one-step function gives all
+current transitions at $j$ with their labels,
+by eligibility. It determines the next function
+on any prescribed enlarged letter, by the reverse
+one-letter agreement. To read the behaviour at
+$j$, complete a prescribed sequence of colours
+there to enlarged letters, one at a time. This
+is possible since the projection to every colour
+there is full. The projected transitions are the
+actual ones at that argument. Thus the behaviour
+is determined by the initial function and the
+map to behaviours respects transitions. It is
+onto since the chosen component used every state
+at $j$. The agreement of composite index bijections
+proved above is unchanged by this identification,
+giving the additional property. This proves the
+induction.
+\end{proof}
+
+\subsection{Markings through arbitrary partitions}
+\label{kma:partitions}
+
+We include the partition closure of
+\S\ref{ppj:close}. Work first in its local comparison
+on participating letters and states, including
+the stated splittings. For each marked partition
+use the quotient comparison given by
+Lemma~\ref{ppj:quotients}. At the indicated argument
+take the pattern of behaviours for this quotient,
+using its quotient letters. Prescribing the original
+input letters and projecting to the quotient gives
+the same behaviours since every quotient letter has
+a representative.
+
+\begin{lem}\label{kma:part}
+For each such mark its behaviour pattern is the
+image of a pattern satisfying the two tests of
+\S\ref{rwo:patterns}. Here use the plain tests of
+\S\ref{ppj:close} or optional restrictions closed
+under composition as in Lemma~\ref{rpa:all}.
+\end{lem}
+\begin{proof}
+For the first rule there, apply Lemma~\ref{rpa:all}
+to the quotient comparison. Identifying equal
+one-step functions gives the behaviour pattern
+itself. The indiscrete partition is immediate.
+For the second rule the output class depends just
+on the original input and the side by the proof of
+Proposition~\ref{ppj:bounded}. It therefore depends
+just on its quotient input and the side, by the
+quotient comparison. Thus there is one behaviour
+per side.
+
+For the third rule take one source for each of
+the marks used to determine the new one. At a
+tuple of source letters require their images in
+the respective quotient alphabets to be the
+corresponding values of some tuple in $P$. At
+a tuple of source vertices require their images
+in the behaviour patterns to arise simultaneously
+from some supporting state tuple. These two
+conditions concern letters and vertices separately.
+They are preserved by transitions in either
+direction by extending to a supported comparison,
+so give a pattern with the coordinatewise
+transitions. Its letter functions have one-letter
+agreement at all lengths by projection to the
+sources.
+
+The input letter tuple determines the new quotient
+letter by hypothesis. The vertex tuple determines
+the new behaviour. Indeed complete a sequence of
+inputs at the new quotient to a sequence in $P$.
+The projected behaviours give all marked values
+of the successive outputs used in the rule, hence
+supply all the new outputs. This gives a map to
+the new behaviour pattern, surjective by availability
+and the surjectivity of the source maps. Identify
+repeated one-step functions before using the pattern
+as a source. This still gives the same map on
+behaviours since such functions determine the
+next one-step function at every letter, and the
+map on letters is onto.
+\end{proof}
+
+For an eligible argument in the index comparisons,
+a discrete mark here on the participating indexed
+alphabet gives a source for Lemma~\ref{kma:iterate}.
+Indeed project the letters further to their colours.
+The behaviour on indices determines every colour
+transition and its label by eligibility, hence
+determines the full labelled behaviour. Equality
+on the whole source alphabet of two composites
+gives agreement on all the participating indices
+by projection. The same use of eligibility on
+composite permutations gives the additional
+property of \S\ref{kma:source}. The source can
+therefore be used to initialize the successive
+markings, even with a different relation in the
+later steps.
+
+\subsection{Decision theorems}\label{kma:decision}
+
+\begin{thm}\label{kma:main}
+Under the hypotheses of Corollary~\ref{idg:finite},
+cancellation against arbitrary concise tensors
+is decidable. One may use all the initializations
+in Lemma~\ref{kma:iterate} as well as those from
+\S\ref{kma:partitions}.
+\end{thm}
+\begin{proof}
+Use the simultaneous splittings of
+\S\ref{ppj:applications} and \S\ref{ppj:close}
+as needed. As in that argument take the chosen
+root factors when recording behaviours. Restoring
+the chosen factors by the tag cover preserves these
+behaviours and their pattern, also upon taking
+a connected component since it still covers the
+connected base.
+
+At a marked argument the pattern on behaviours
+passes the two kernel tests by
+Lemmas~\ref{kma:iterate}, \ref{kpa:source} and
+\ref{kpa:quotient}. The patterns have computable
+bounds by Proposition~\ref{idg:mark} and
+Proposition~\ref{ppj:bounded}, or directly by the
+source construction, which only needs one vertex
+per one-step function at each stage. Thus one
+may use all labelled patterns up to these bounds
+passing the two kernel tests. At the variables
+not covered by a marked argument, use the actual
+bounded graphs from Corollary~\ref{idg:finite}.
+Theorem~\ref{kpa:main} and Theorem~\ref{idg:main}
+give the result.
+\end{proof}
+
+\begin{cor}\label{kma:grouped}
+In Theorem~\ref{rpa:grouped} one may use as
+alternative to the second test of \S\ref{ig:bound}
+a mark on the discrete colour partition from
+\S\ref{kma:partitions} with full colour projection.
+\end{cor}
+\begin{proof}
+The colour behaviour patterns are equivariant by
+their definition, regardless of the auxiliary
+partitions used in the proof. They pass the two
+kernel tests by Lemma~\ref{kma:part} and
+Lemmas~\ref{kpa:source} and \ref{kpa:quotient}.
+Apply Theorem~\ref{kpa:main} as before.
+\end{proof}
+
+Likewise in Theorem~\ref{rpa:indicesmain} the
+second mark can use this discrete colour criterion.
+Indeed a bounded labelled behaviour pattern then
+covers the pattern of behaviours on colours alone,
+which passes the two kernel tests. Its projection
+is a covering since the letters are unchanged.

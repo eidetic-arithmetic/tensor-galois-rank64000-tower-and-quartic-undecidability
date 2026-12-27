@@ -1,0 +1,258 @@
+\section{Disconnected tables separated by their auxiliary families}
+\label{sfa:section}
+
+The subgroup conditions can help with the pattern
+hypothesis in Theorem~\ref{eqk:main}. For instance,
+the following test uses only the fixed counts.
+It allows arbitrary Fourier supports, ranks and
+ratios at the indicated edges.
+
+\begin{thm}\label{sfa:simple}
+Over a number field take five sites with one full
+letter and the preliminary tests of \S\ref{cp:lists}.
+Use the families of \S\ref{mc:graph} with the
+notion of covered table in \S\ref{mc:chapter}.
+Whenever a family has an uncovered member with
+disconnected support, assume it contains an auxiliary
+matrix on the two entire geometric alphabets with
+positive entries, no two proportional rows and no
+two proportional columns. Then cancellation is
+decidable.
+\end{thm}
+
+For example take rational facet letters, with a
+quadratic extension splitting the conditional sets
+and the chosen Brauer colours. At the full group
+one may use any positive count matrices separating
+rows and columns in this way, with no further
+condition on their Fourier tables. At the trivial
+subgroup the tables are constant. In square format
+one can take the count matrices $2I+2\mathbf 1$,
+where $\mathbf 1$ has every entry one. They
+admit all simultaneous permutations of the two
+alphabets. The indicated counts are realized with
+four geometric choices per context by adding a
+free pair off the diagonal.
+
+\subsection{The separation test}\label{sfa:test}
+
+We prove a stronger result. Use one family at
+a time, in the coordinates of \S\ref{mc:graph}.
+The following constructions at the row endpoint
+apply likewise at the column endpoint by transposing.
+
+Use any member of subgroup $I$ for which $I$
+fixes the whole row alphabet and the multiplier
+$M$ has no zero row. We call this the full row
+condition. It does not require the whole column
+alphabet to be fixed. For $D$ use the matrix
+$M$, its entrywise absolute value or the support
+indicator. Join two rows of $D$ if their Hermitian
+inner product is nonzero. When this graph is
+connected retain the partition of the row letters
+by proportionality of the rows of $D$. At either
+endpoint take the common refinement of all
+partitions so retained, using the indiscrete
+partition if none was retained.
+
+Here is an optional finite closure rule. For a
+member with the full row condition take arbitrary
+pairs of functions $f,g$ on the row and column
+alphabets of its matrix $M$ satisfying
+\begin{equation}\label{sfa:functions}
+    M(f(a),g(c))\ne0,\qquad
+    M(f(a),g(c))/M(a,c)\in\mu_m
+                       \quad\text{whenever }M(a,c)\ne0 .
+\end{equation}
+For two pairs $f,g$ and $f',g'$ assume their
+respective outputs agree pointwise modulo the
+partitions already obtained on the two ends.
+One may refine the row partition by any partition
+for which these assumptions imply that $f(a)$
+and $f'(a)$ lie together for every $a$. Use the
+existing partitions restricted to the participating
+fixed alphabets of the member when needed. Apply
+also the transposed rule and repeat to closure.
+The family passes separation if both final
+partitions are discrete.
+
+\begin{thm}\label{sfa:main}
+In Theorem~\ref{sfa:simple} one can replace the
+condition on a count matrix by separation of the
+family in \S\ref{sfa:test}.
+\end{thm}
+
+\subsection{One letter function at an endpoint}
+\label{sfa:proof}
+
+\begin{lem}\label{sfa:one}
+On a fixed orbit graph with a discrepancy one can
+choose a discrepancy with connected transition
+graphs such that at both endpoints of every
+separated family, the output letter is determined
+by the input letter alone.
+\end{lem}
+\begin{proof}
+Take a discrepancy with the least total number of
+states. After any change of the product bijections
+preserving its equations every transition graph
+must be connected. Otherwise partition the sums
+by its components. One component retains a
+difference, contains a fixed state and is stable
+under the vertex group. A rational letter gives
+fixed states of both sides in it. Restrict to such
+components and restrict the matrices on them,
+contradicting minimality. Consequently whenever
+a subgroup fixes every letter it fixes every state
+as well, by starting at a fixed state and following
+arbitrary walks.
+
+Make the simultaneous splittings of
+Theorem~\ref{al:equivalence}, including the entries
+modulo $\mu_m$ and the extra observations below as
+in \S\ref{ipe:chapter}. With $D$ as in
+\S\ref{sfa:test} take the corresponding operation
+on a state matrix, using the same choice among
+the original entries, absolute values and support
+indicators. Use the multiplicative observation
+on pairs of rows with nonzero inner product,
+with positive real label
+\[
+                   \frac{|\langle r,s\rangle|^2}
+                             {\|r\|^2\|s\|^2}.
+\]
+This is read on products of matrices since the
+rows are pure tensors. The support condition
+multiplies too, and product comparisons preserve
+it and the label by permuting the columns on
+the corresponding fixed sets. This justifies
+the simultaneous observations exactly as in
+the pair-overlap argument of \S\ref{ipe:chapter}.
+
+For a full row condition with connected graph on
+the rows of $D$, both transformed state matrices
+have all rows nonzero and the same connectedness
+property. Indeed they are nonzero by a contributing
+term, the auxiliary support implications and
+the product comparison. On the nonzero rows of a
+product the graph of nonzero inner products is the
+product of the two graphs with loops at each
+vertex. Its components are therefore pairs of
+components. The multiplier graph is connected,
+so each state component on one side is matched
+to one state component on the other in the product
+with the entire multiplier row set. These two
+sets of states are closed under all transitions
+in both directions. The full row condition and
+connectedness of the transition graph give the
+assertion.
+
+Fix a multiplier row $a$ and take any two state
+rows joined in this graph. Since the multiplier
+label for $a,a$ equals one, the two output
+multiplier rows are proportional by the splitting
+and equality in Cauchy--Schwarz. Chain through
+the state rows. Thus the output class for each
+retained partition is independent of the state
+in either direction.
+
+For the closure rule we need only that at a full
+row condition all states occur in the row projection
+of the support. This follows from a contributing
+term and propagation along every walk, as in
+\S\ref{cs:restrict}. At any such state choose a
+supporting state at the other end. Their two
+functions on letters satisfy \eqref{sfa:functions}
+by the splitting. Choosing two row states with
+their respective partners gives the hypotheses
+of the refinement rule, since at either end the
+previously determined classes are independent of
+the states. This also works on the fixed column
+states used there. Hence the refined classes
+retain the same property. The assertion follows
+at discrete partitions.
+\end{proof}
+
+\subsection{Keeping other components bounded}
+\label{sfa:bound}
+
+\begin{proof}[Proof of Theorems~\ref{sfa:simple}
+and \ref{sfa:main}]
+A positive matrix in Theorem~\ref{sfa:simple}
+has the required nonorthogonality graphs and
+retains discrete partitions on both sides.
+We prove the stronger statement. Use the
+origin test at the start of \S\ref{mc:chapter}.
+It is still necessary, by the argument with
+support words there. Choose a discrepancy as
+in Lemma~\ref{sfa:one}. Use the normalization
+at the start of \S\ref{mc:graph}, with zero-one
+auxiliaries and primary entries in
+$\mu_m\cup\{0\}$. It preserves the chosen
+bijections, since the splitting by entries
+modulo roots was already made.
+
+Use the components $D$, groups $\Pi$ and
+transitions \eqref{mc:trans} of
+\S\ref{mc:graph}, including isolated vertices.
+The construction of the sums, equations and
+reconstruction in \S\ref{mc:entries} needs no
+connectedness assumption on the uncovered
+tables. Call a component $D$ distinguished if
+one of its vertices is incident with a family
+containing an uncovered disconnected member.
+Then \eqref{mc:trans} in that entire component
+has its output letter determined by the input
+letter. In fact at the position $(v,1)$ of
+such a vertex the output letter is already
+prescribed by Lemma~\ref{sfa:one}. The simultaneous
+transition has this same output. This function
+is a permutation by bijectivity on letter and
+state. In particular the assertion is independent
+of the number of vertices or full matchings
+in the component.
+
+Restrict to the chosen components for the requirements
+as in \S\ref{mc:records}. This part of that proof
+uses only propagation of nonzero rows and columns
+at the uncovered tables, which holds also for the
+disconnected ones by \S\ref{cs:restrict}. The
+origins, support inclusions and transports give the
+same reconstruction. Keep the distinguished
+components as they now stand. At every other
+component all incident uncovered tables have
+connected support. Use the bounded records of
+\S\ref{mc:records} there, with exactly the orbit
+replacement of \S\ref{mc:count}.
+
+To check this last application, an uncovered table
+from such a component to a distinguished component
+still has the two selected complete transition graphs
+of its incident requirements. Lemma~\ref{cs:factors}
+therefore applies on this pair without any condition
+on the other incidences at the distinguished component.
+Keep the actual states there. At the end being replaced,
+the matrix entries, with the other state held fixed,
+depend only on the bounded record by
+\eqref{cs:mixed}. This holds also at auxiliary
+matrices, and the same test of pairs of occurring
+transitions preserves the equations and implications.
+Covered members are internal to a component and
+use just the unary functions of \S\ref{mc:records}.
+The sums are linear in the orbit counts at the
+component being replaced since there is only one
+fixed state choice for it. Thus the bounded
+replacement retaining a difference applies at each
+nondistinguished component, with its uniform bound.
+
+Finally reconstruct the orbit graph by
+\S\ref{mc:entries}. Each vertex from a distinguished
+component uses a lift of an equivariant pattern
+with just one vertex per side. The other vertices
+have an actual computably bounded number of states.
+Use all such one-vertex patterns and actual graphs
+in Theorem~\ref{eqk:main}. These suffice for any
+discrepancy, and conversely any discrepancy in these
+catalogues gives failure by Theorem~\ref{cp:all}.
+This proves decidability.
+\end{proof}

@@ -1,0 +1,430 @@
+\section{Repeated partitions without label uniqueness}
+\label{fcd:section}
+
+\begin{thm}\label{fcd:main}
+Use the hypotheses of \S\ref{lts:section}, including
+$G=1$, full projections and \eqref{iin:condition}.
+Suppose that at each star either every nonconstant
+argument is marked by \S\ref{lts:test}, or the
+partitions $L_d$ for all the nonconstant arguments
+coincide. Then cancellation against arbitrary concise
+tensors is decidable. There is no uniqueness condition
+on the index labels at the second kind of star.
+\end{thm}
+
+We retain the convention that a marked star has all its
+nonconstant arguments marked. Treat a variable with one
+colour as a singleton, specifying its sole transition
+label including its type. Work with the occurrences and
+charges of \S\ref{idg:index}. We will use all choices
+of the two root functions in \eqref{idg:iso} at certain
+variables. This makes the labels closed under composition
+and inversion between the corresponding colours. After
+a discrepancy is obtained one can restore the chosen
+representatives at any such variable. If the extra
+factors there are $\eta,\eta^{-1}$, use a tag $u\in\mu_m$
+at this variable with update $u\mapsto\eta^{-1}u$,
+pull back $Q$ and multiply each pulled-back $B$ by
+$u^{\partial_d}$ at its argument. This gives
+\eqref{idg:equations} with the chosen factors. The
+two sums are scaled equally by the charge condition,
+as in Theorem~\ref{idg:main}.
+
+\subsection{Parts attached to marked occurrences}\label{fcd:attached}
+
+In a discrepancy, form the graph of nonconstant variables
+linked by unmarked occurrences, retaining isolated
+variables. Call the variables used at marked occurrences
+\emph{exposed}. Components with no exposed variable have
+the uniform bound of \S\ref{ltw:tags}. That argument
+did not use the additional test of Theorem~\ref{ltw:main}.
+For the rest of this subsection fix a component having
+at least one exposed variable. Use $v$ for its variables,
+$a$ for its internal occurrences, meaning its unmarked
+ones, and $C,\Pi,g_{av}$ for the names and permutations
+of \S\ref{ltw:cover}. We have $C^\Pi\ne\varnothing$.
+Indeed the graph of readings at the beginning of
+\S\ref{ig:chapter} has a compatible colour on each
+component after the preliminary test there, valid also
+for these readings by \S\ref{sw:components}. Project
+to this graph by the identifications through specifications
+and the common readings at the internal occurrences.
+
+At every exposed variable the output colour and label
+depend only on the input colour by Lemma~\ref{lts:fixed}.
+The conclusion about \emph{colours} propagates throughout
+the component, without the label test in \S\ref{ltw:propagate}.
+Indeed an input colour at a variable already satisfying
+this conclusion specifies the output colour at every
+partner in an internal occurrence on any tuple with
+$Q^-=1$. These tuples have full projections, as proved
+there. In the chosen names the resulting colour permutations
+agree on the tree and commute with each remaining link.
+Write $f:C\to C$ for this permutation commuting with $\Pi$.
+
+Use the sets $Z^\pm$ of \eqref{ltw:tuples}, with the
+transition \eqref{ltw:transition}, now a lift of
+$c\mapsto f(c)$. Use the labels $\theta_{v,h}$ and
+functions $W_a^\pm$ there. At every marked occurrence,
+for each of its arguments in this component pull back
+the state arrays along
+\[
+                 Z^\pm\longrightarrow X_v^\pm,
+                            \qquad x\longmapsto x_{v,1}.
+\]
+Use independent arguments for these pullbacks even
+if several use the component. On the full sets $Z^\pm$
+their equations hold with the prescribed exposed labels
+by the definition of the simultaneous transition.
+In the two sums use one fixed state $x$ per component,
+substituting it in every such argument and inserting
+the unary weight
+\begin{equation}\label{fcd:w}
+                       w(x)=\prod_a W_a^\pm(x).
+\end{equation}
+This recovers the original sums by \eqref{ltw:sum},
+including all exterior factors. The stars entirely
+on singleton arguments are unchanged.
+
+Write $D_a\subseteq C$ for the colours with some nonzero
+aligned $A_j$ at $a$, as in \S\ref{ltw:tags}. We have
+$f(D_a)=D_a$. Indeed there is a contributing assignment
+on one side, giving a fixed state $x$ with every
+$W_a(x)\ne0$. If this is the negative side, follow
+the transition from $x$ at each $c\in D_a$. The weighted
+equation forces $f(c)\in D_a$. On the positive side
+use the inverse permutation instead. Finiteness gives
+equality.
+
+\subsection{Lists of labels on a single colour}\label{fcd:lists}
+
+Retain the component graph and $f$, the exposed labels
+at each colour and all singleton labels. Put
+\[
+       K=\mu_m^{\{(a,h):\,h\in\Pi\}},\qquad
+       (r d)_{a,h}=d_{a,hr},\qquad
+       \lambda(d)=\prod_a d_{a,1}.
+\]
+At $c\in C$ consider a list of index labels
+$\theta_{v,h}$ realizing $hc\mapsto hf(c)$, allowing
+the full choices of root functions at unexposed
+variables. At exposed variables keep the prescribed
+labels at $hc$. Include in the list a vector $d\in K$.
+At every $(a,h)$ impose the count equalities and
+\begin{equation}\label{fcd:local}
+     A_j(hc)\prod_{e} k_e(j_e)^{\nu_e}
+                          = A_{j'}(hf(c))\,d_{a,h}
+                         \qquad(\text{all } j).
+\end{equation}
+Here we abbreviate aligned tuples by their common
+colour and use the transported indices $j'$.
+The argument $e$ uses the indicated end factor of the
+label at $(v,g_{av}h)$, or the singleton label there.
+Thus if $hc\notin D_a$ the coordinate $d_{a,h}$ is
+free. Use only lists invariant under $\Pi_c$, the
+stabilizer of $c$, acting on all second indices as
+on $K$.
+
+There is at least one such list at every colour.
+Use the transition at the contributing fixed state
+of \S\ref{fcd:attached}, going backwards from that
+state at $f(c)$ if necessary. Write $x,y$ for its
+ends in forward order. Where $hc\in D_a$, the
+equation forces both $W_a^-(h x)$ and $W_a^+(h y)$
+nonzero. Use their ratio, positive side divided by
+negative side, for $d_{a,h}$. Elsewhere use one.
+The labels and ratios are invariant under $\Pi_c$
+by equivariance, since $\Pi_{f(c)}=\Pi_c$. Choose
+one such list per orbit and transport by $\Pi$.
+Write $d_c$ for the resulting equivariant vectors.
+
+Use for $J\subseteq C^\Pi$ the fixed colours at which
+all lists give the same $\lambda(d)$. At these colours
+every $a$ has $c\in D_a$, since otherwise the unused
+ratio could be varied constantly across $h$, and
+$m\ge2$. On the fixed states the actual weight
+\eqref{fcd:w} now satisfies
+\begin{equation}\label{fcd:unary}
+               w^+(y)=\lambda(d_c)w^-(x)
+                        \qquad (c\in J,\ y=xc).
+\end{equation}
+Here $xc$ denotes the lift of the step at $c$.
+A nonzero value on either side supplies a list as
+above, giving the prescribed ratio, and zeros
+propagate in both directions.
+
+For every remaining fixed colour take another list
+giving a different product and write its vector as
+$d_ch_c$, with $h_c\in K^\Pi$ and $\lambda(h_c)\ne1$.
+There is also a list giving $d_ch_c^{-1}$. Compose
+the original list, the inverse of the other list and
+the original list, in that order. The prescribed
+exposed and singleton labels return to their original
+values. The count conditions compose, and the equations
+\eqref{fcd:local} compose by multiplying their ratios,
+also when both sides are zero. This proves the assertion.
+These three choices are the reason for the freedom of
+root representatives at unexposed variables.
+
+\subsection{A finite list of component data}\label{fcd:finite}
+
+A datum consists of a graph of roles $v$ and internal
+occurrences $a$ of the form above, with at least
+one exposed role. Retain the names, the tree and
+link conditions of \S\ref{ltw:cover}, the permutation $f$
+commuting with $\Pi$, a nonempty fixed alphabet $C^\Pi$,
+the prescribed labels at exposed roles and singletons,
+and $f(D_a)=D_a$. Require the sum of the internal charges
+\eqref{idg:charge} at each unexposed role to be zero.
+Retain the set $J$, the equivariant list at each $c$
+and the two additional lists on $C^\Pi\setminus J$
+just described. In checking such data we need only
+check the indicated lists, \eqref{fcd:local}, the
+count equalities and the conditions on their vectors
+$d_c,h_c$. We do not require that the available choices
+are exhausted or that uniqueness holds on $J$.
+
+There is a computable bound for the data needed.
+Identify roles of the same specification, name of their
+colour set, exposure status, prescribed labels and full
+table of labels in all retained lists, including the
+entries at each $h$. There are boundedly many possible
+records since $|C|$ is bounded by the input and
+$\Pi\le\operatorname{Sym}(C)$. An occurrence now has
+a bounded record as well. Record the star, the naming
+at the star, the roles and links of its arguments,
+its singleton labels, and its coordinates of all
+retained ratio vectors. Keep the multiplicity of each
+occurring record in $\{1,\ldots,n_0\}$ by reducing
+modulo $n_0$. The number of roles and occurrences is
+now bounded by finite enumerations of these tables.
+The occurrence equations survive unchanged. The products
+$\lambda(d_c),\lambda(h_c)$ are unchanged since
+$m\mid n_0$. The charges of the merged roles and
+of the singletons, grouped by label, are unchanged
+modulo $n_0$ as well. Each occurrence uses distinct
+specifications at its different arguments. Thus no two
+arguments of one occurrence were identified as roles.
+The identity links remain connected since the old tree
+projects to a connected graph and duplicate occurrence
+records have identical links. A new tree can be chosen
+there. All link permutations still occur, so the
+generation condition and connectedness of the graph
+of copies in \S\ref{ltw:cover} persist.
+
+In particular the data of a component in a discrepancy
+can be reduced this way while retaining the transition
+on $Z^\pm$, all exterior arrays and the function $w$
+of \eqref{fcd:w} on fixed states. For this last function
+we keep just \eqref{fcd:unary}, with the same $J$ and
+ratios as before reduction. We will need a converse
+even for arbitrary functions satisfying those equations.
+
+\subsection{A comparison with one unary relation}\label{fcd:comparison}
+
+Take the following finite list of labels for variables.
+\begin{enumerate}
+\item Singleton labels, with their one state on each
+side and group $\Z/n_0$.
+\item Actual bounded labels for nonconstant variables
+as in \S\ref{lts:finish}, now using the bound of
+\S\ref{ltw:tags}, again with group $\Z/n_0$.
+\item One label for each bounded datum of
+\S\ref{fcd:finite}. Use the group
+$(\Z/n_0)^{\{v\}}$ with a coordinate per role.
+At each such variable take a finite connected
+$\Pi$-equivariant lift of the two-vertex pattern
+$c\mapsto f(c)$ having fixed states. In the sums
+use only the fixed states.
+\end{enumerate}
+Use the following occurrences, with arbitrary repetitions
+and identifications of variables of the same label.
+Require the total charge at every variable to vanish.
+\begin{itemize}
+\item Use unmarked stars on bounded labels and
+singleton partners, with \eqref{idg:equations} and
+\eqref{idg:charge}.
+\item Use marked stars on exposed roles of the third
+kind of label and on singleton partners. Use
+\eqref{idg:equations} on the entire state sets,
+with the role's colour names and prescribed labels.
+Contribute the charge \eqref{idg:charge} in the role's
+coordinate, or the usual charge for a singleton.
+\item At the third kind of variable allow an occurrence
+of a unary function on its fixed states satisfying
+\eqref{fcd:unary}. Include as additional arguments all
+the singleton slots of the datum's internal occurrences,
+with their recorded labels. The unary function ignores
+those arguments. Give the variable the vector of total
+internal charges at the roles and each additional
+argument its recorded charge.
+\end{itemize}
+A discrepancy again uses unequal sums of products on
+the two sides. The arrays at the first two kinds of
+occurrence use independent states for all arguments
+in their equations, even for repeated variables. In
+the sums the state is shared within a variable. All
+singleton variables of the same label can be merged,
+since they have only one state and their charges add.
+
+\begin{prop}\label{fcd:exact}
+There is a discrepancy here if and only if there is
+one in Theorem~\ref{idg:main}.
+\end{prop}
+\begin{proof}
+An original discrepancy gives one here by
+\S\S\ref{fcd:attached}--\ref{fcd:finite}, with one
+unary occurrence per datum variable. Merge singletons
+by label for the charge calculation. If a transition
+on $Z^\pm$ is disconnected, partition its fixed states
+by connected component and retain a part preserving
+a discrepancy. Any component with a fixed state is
+$\Pi$-invariant and has a fixed state on each side
+by $C^\Pi\ne\varnothing$. For components without
+exposed variables use the bounded replacement and
+restriction to connected components from
+\S\ref{ltw:cover} and \S\ref{ltw:tags}.
+
+Conversely take a discrepancy here. At each datum
+variable we may use the regular covers of
+\S\ref{ipa:regular} at all sufficiently high common
+levels, preserving a discrepancy. Indeed partition
+the sum according to the connected components of
+the fixed transition graph, retaining a difference.
+Choose a negative fixed base state in each selected
+component. Read paths from those base states on the
+whole cover and pull back the exterior arrays on
+all arguments. Pull back the unary functions on the
+fixed states. The equations are preserved, and by
+\S\ref{ipa:regular} the maps on fixed states hit
+exactly the selected components with uniform fibers
+on both sides.
+
+For each unary occurrence use Lemma~\ref{fco:span}
+with $K,\lambda,d_c,h_c$ of its datum on the inverse
+limit of these covers. At a sufficiently high common
+level each pulled-back function is a finite linear
+combination on all fixed states of restrictions of
+$\lambda(W)$ with \eqref{fco:steps} on the whole
+cover. Use the finite-level assertion after that
+lemma. By multilinearity some selection of one
+$W$ per occurrence retains a difference. In case
+a datum variable has no unary occurrence, insert
+$n_0$ copies with the baseline $W_0$ from the lemma,
+increasing the level first if necessary. Use the
+same singleton variables by label throughout these
+copies. Their total charges vanish and the product
+of their weights is one.
+
+We reconstruct the original variables and occurrences
+as follows. At a datum variable give each exposed
+role one variable shared by all its unary occurrences,
+with the prescribed transition labels. For each
+unary occurrence use a separate copy of all unexposed
+roles as variables and a separate copy of the internal
+occurrences. Use their indicated singleton arguments.
+Every unexposed copy is balanced separately by
+\S\ref{fcd:finite}. The charge rules give balance
+also at each shared exposed variable and on the
+singletons. All the roles at this datum variable
+use its same regular cover on the full states.
+
+In a copy with function $W$, at each transition
+from $x$ on $c$ use the list giving
+$W(xc)W(x)^{-1}$ as prescribed in \eqref{fco:steps}.
+For the choices at a fixed colour use the invariant
+exponent of the lemma. Thus the lists transform
+equivariantly, and they agree at the exposed roles
+throughout the copies. At each variable use the
+label of the list at second index $1$. Apply the
+reconstruction of \S\ref{ltw:cover} to this copy
+with
+\[
+                       W_a(z)=W(z)_{a,1}.
+\]
+The equations there hold by \eqref{fcd:local} and
+equivariance, since $W(hz)_{a,1}=W(z)_{a,h}$.
+The marked occurrences use the exterior arrays on
+their exposed variables and singleton partners,
+which have precisely the prescribed transitions.
+
+Each copy forces a common fixed state on all its
+roles in every contributing assignment, with product
+of weights $\lambda(W)$ there. Every copy has at
+least one exposed role, shared with the others.
+Thus together they enforce just one fixed state of
+this cover. For a single exposed role and no internal
+occurrences the group $\Pi$ is trivial and the same
+assertion holds directly. This recovers precisely
+the two sums, with the chosen weights. Return the
+extra root functions to the chosen representatives
+by the tags at the start of this section and restrict
+to connected components retaining a discrepancy.
+This proves the converse.
+\end{proof}
+
+\subsection{The final readings}\label{fcd:decision}
+
+\begin{proof}[Proof of Theorem~\ref{fcd:main}]
+Use Proposition~\ref{fcd:exact} and the regular covers
+there for labels of the third kind. At a fixed level
+use \eqref{ipa:univ} separately for every occurrence
+label, with the same bijections and character shifts
+at each variable label throughout. It is necessary and
+sufficient for the absence of discrepancies at the
+level by the proof in \S\ref{ipa:universal}. The sums
+use fixed states on the regular covers. The actual
+linear spaces for the marked stars are formed first
+on the full state sets and then restricted to fixed
+states. For the unary occurrences take the space of
+all functions on fixed states satisfying
+\eqref{fcd:unary}. These spaces, arbitrary repetitions
+and the displayed charge rules give all the hypotheses
+of the finite relation argument there.
+
+Keep the choices at the singleton and bounded labels
+in this finite form. This decides all the requirements
+on unmarked stars with bounded labels. For the marked
+stars apply the displacement argument of
+Theorem~\ref{ipa:main}, as in \S\ref{lts:finish}.
+The prescribed label at each role makes all the
+changes of indices and the scalars of
+\S\ref{idg:paths} functions of the input colours
+alone. At each datum variable one fixed displacement
+from the base and one character shift suffice.
+Indeed one can read them at a single matched pair
+of fixed states. Right multiplication by this
+displacement and the constant shift then work at
+all fixed states.
+
+For clarity, this same replacement works for the
+new unary occurrences. At sufficiently high levels
+$\lambda(W_0)$ is an everywhere nonzero solution of
+\eqref{fcd:unary}. Dividing by it identifies this
+space with the functions constant on the components
+of the graph of fixed states with edges in $J$.
+Thus \eqref{ipa:univ} at a matched pair on all unary
+functions holds exactly when the two states are joined
+by a path on $J$ with scalar \eqref{ipa:scalar},
+using the unary charge and all its singleton charges.
+The scalar on $c\in J$ is $\lambda(d_c)$, inverted
+on reverse steps. A path with this displacement works
+from any other fixed state on the same side, since
+every step is fixed. This gives precisely the stated
+replacement at the unary occurrences as well.
+
+Finally pass to the inverse limit as in
+Theorem~\ref{ipa:main}. For the new requirements
+the paths on $J$ with prescribed scalar and level
+projection give profinite paths by compactness.
+Conversely such paths give the required readings at
+every level by density. An empty $J$ gives no path
+between sides. Each resulting displacement is an
+odd alternating word on $C^\Pi$ by \S\ref{ipa:regular},
+and each unary test simply asks that it be the image
+of an odd word on $J$ with prescribed finite reading.
+The marked stars give letter maps and finite readings
+as in \S\ref{lts:finish}. All other tests and choices
+are finite. Thus \cite[Corollary~1.2]{WC} decides
+the resulting finite list of alternatives.
+\end{proof}

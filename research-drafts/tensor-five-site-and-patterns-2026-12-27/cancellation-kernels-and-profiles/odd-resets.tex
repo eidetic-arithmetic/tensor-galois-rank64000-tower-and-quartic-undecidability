@@ -1,0 +1,188 @@
+\section{Odd lists of minimum image choices}
+\label{ors:section}
+
+The minimum image test in \S\ref{minp:section} can use
+compatible odd words in place of simultaneous choices.
+There is a subtlety when an arrow misses some letters.
+A minimum image string at the source need not give a
+minimum image string at the target.
+
+For a fixed even length $n\ge0$ let $D_T$ be the set of
+pairs of length $n$ strings of local letters of $T$,
+with the first starting on the negative side and the
+second on the positive side. Let $B_T\subseteq D_T$
+consist of the pairs attaining rank $m_T$ on both sides.
+Ask for an odd alternating word $b_T$ on $B_T$ at each
+object such that
+\begin{equation}\label{ors:test}
+                           f(b_T)=b_{T'}
+                                  \quad\text{in } F(D_{T'})
+\end{equation}
+for each diagram arrow $f:T\to T'$, acting pointwise
+on strings. This is decidable for each $n$ by
+\href{https://github.com/Jason1649/Math/blob/b4168293156c5c09e9880f4fa5bd36f2c95f92b5/research/tensor-galois/tensor-forms/Word-Comparisons.tex\#L106}{\emph{Deciding simultaneous word comparisons},
+Corollary~1.2}. Empty $B_T$ means failure.
+
+\begin{thm}\label{ors:main}
+If the test \eqref{ors:test} passes for any $n$, exact
+pattern comparisons have full density and decidability,
+including prescriptions and arbitrary finite tests.
+\end{thm}
+
+This use of odd lists is related to the
+\href{https://github.com/Jason1649/Math/blob/de229224a/research/tensor-galois/tensor-forms/reset-words.tex\#L194}{identifications of vertex fibers in \emph{Cancellation by conditional labels}},
+where every list entry acts by a bijection.
+
+\begin{proof}
+Choose a common positive power making the functions
+of \emph{all} the strings in the $D_T$ idempotent.
+For $\beta\in B_T$, use the resulting pair of powered
+strings for the construction of \S\ref{minp:section}
+at $T$ individually. Denote recovery on an edge word $w$
+by $P_{T,\beta}(w)$, with the starting and ending fixed
+paths included. Require the final reduced state to be
+correct.
+
+Take the edge words of a given profinite path solution.
+By the word theorem used in \S\ref{minp:section} take
+ordinary edge words $w_T$ satisfying all the comparisons
+and prescriptions as free words. Here we use a variable
+also for each target, to which the incoming words must
+be equal. Require recovery for every $\beta$ in $b_T$
+to have the correct final reduced state and the chosen
+finite readings of the given solution. These are finitely
+many finite tests by \S\ref{minp:section}, and all of them
+hold at the given profinite words. A prescription at a
+target is recovered literally at every entry.
+
+At each $T$ substitute $P_{T,\beta}(w_T)$ for every
+$\beta$ of $b_T$, using the inverse path for a negative
+sign. All entries are paths with the same prescribed ends,
+so the result is a path with those ends. Its finite readings
+are the required ones by alternation. It remains to prove
+equality across an arrow $f:T\to T'$.
+
+We claim that at the entries of the unreduced list
+$f(b_T)$ the projected paths are determined by the
+\emph{image} strings and the word $w_{T'}$ alone.
+To see this, first eliminate all inverse operations on
+finite state maps from the formulas of
+\S\ref{minp:section}. On the two reduced sides together
+form the involution acting by
+$\eta_e\theta_x^{-1}$ and its inverse. Equivalently,
+one can compute on a negative state by $\theta_x^{-1}$
+followed by $\eta_e$, and on a positive state by
+$\eta_e^{-1}$ followed by $\theta_x$. The inverse of
+$\theta_x$ is a fixed nonnegative power valid for
+all the bijections in use. For the inverse of $\eta_e$
+between different sides, use the following auxiliary
+forward and backward formulas. For the reverse edge
+with incident letter at the positive end form the
+bijection $\eta_{e^{-1}}$ by the reverse version of
+\eqref{minp:two}, now from $R_T^+$ to $R_T^-$. Then
+\[
+              \eta_e^{-1}
+                    =(\eta_{e^{-1}}\eta_e)^{-1}\eta_{e^{-1}} .
+\]
+Again the inverse on the right is a fixed power.
+In evaluating $Q_x$ one uses the reverse labels of a
+particular genuine path, determined by the powered
+string at $x$. Thus all the state formulas use only
+forward compositions on specified sides with the
+indicated local letters. The inverse emission uses
+the corresponding negative state given by these same
+formulas. No choice of preimage by an inverse map is
+needed.
+
+Consequently the formulas can be run on the image
+of the data in $T'$ even for $f(\beta)\notin B_{T'}$.
+On states reached by projection they give exactly the
+projected states and the projected output traversals.
+Indeed every elementary operation just described commutes
+with $f$, as do the paths of the powered strings.
+This computation need only be valid at these states.
+In particular on the projected states a consecutive
+reversal of two image letters restores the state and
+gives inverse outputs. For precision, an inverse pair
+of image letters can come from \emph{different} source
+edges. At its first step take the given source state
+and the first source edge. At the next step one can
+compute using the very same edge in reverse, since
+the image letter is unchanged. This proves the
+cancellation assertion. It also shows that on the
+images of the reduced states the transition for any
+image letter is an involution with inverse emissions.
+Thus the computation at $f(\beta)$ can be made on
+the reduced spelling of $f(w_T)=w_{T'}$.
+
+The initial reduced state and both endpoint paths
+are also determined by $f(\beta)$ and the prescribed
+endpoints in $T'$. This proves the claim. In particular
+adjacent inverse entries in $f(b_T)$ cancel entire
+paths, even for strings outside $B_{T'}$. The remaining
+list is the reduced $b_{T'}$ by \eqref{ors:test}, taking
+the latter reduced from the outset. Its computation
+is the ordinary one for those minimum image strings.
+This proves compatibility of the recovered paths and
+hence the theorem.
+\end{proof}
+
+\begin{cor}\label{ors:single}
+At each $T$ let $C_T$ consist of letters $a$ for which
+there are compatible odd alternating words on the local
+alphabets throughout the diagram, with the word at $T$
+equal to $a$. If the letters of $C_T$ attain minimum
+rank $m_T$ at every object, Theorem~\ref{ors:main} applies.
+This is a finite decidable criterion.
+\end{cor}
+\begin{proof}
+Membership in each $C_T$ is a comparison with one
+prescription by the same word theorem. Check ranks on
+these letters by finite maps. On both sides at each
+object choose even strings realizing the minimum when
+needed, and for each of their slots choose compatible
+odd words giving exactly that letter at that object.
+Make one long common list of slots by concatenating
+these strings, using separate slots for the two
+starting sides. The strings for the two sides can be
+padded to equal length by further choices whenever
+there is a slot at all. If no slot is needed, take
+$n=0$.
+
+Form a word of pairs of strings by nested alternating
+products over the slot words. At the innermost choice
+take the resulting pair of strings as one letter, and
+at an outer choice concatenate the inner words, inverting
+the whole inner word at negative signs. Cancellations
+in any slot word have no effect, since they cancel two
+opposite copies of an entire inner value. Thus the
+words commute with every arrow. At each object reduce
+the individual slot words before this construction.
+Every resulting string there contains its prescribed
+minimum image block at the appropriate parity, so has
+minimum rank. This gives \eqref{ors:test}.
+\end{proof}
+
+For instance use the incidence diagram of the complete
+graph on four vertices, with vertex alphabets
+$\{1,2,3\}$ and edge alphabets the ordered pairs of
+distinct letters, mapping to the two endpoint alphabets.
+Use the two-vertex patterns at these objects. A compatible
+choice of letters would be a proper three-coloring.
+Nevertheless each $C_T$ is the entire alphabet.
+Prescribe arbitrary names at the vertices, subject only
+to the two prescribed names when prescribing an edge.
+At an edge with distinct endpoint names use that pair,
+and at an edge with common name $1$ use
+$(1,2)(3,2)^{-1}(3,1)$, with the appropriate relabeling
+for another common name. This is the construction of
+\cite[\S1]{Cancellation} in the example with no fixed
+assignment. One can also take the product with a
+two-element alphabet at every object, carried by the
+identity at each arrow. Keep the original letters
+constant across a transition and on the added alphabet
+use the swap with a two-element state. The new patterns
+are connected and their minimum rank is one, which the
+empty string does not attain. There is still no
+compatible single letter, while the same compatible
+word construction works with a constant added letter.

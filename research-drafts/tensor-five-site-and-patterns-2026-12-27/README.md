@@ -2,7 +2,7 @@
 
 Jason Gray and Nick Etz · Eidetic Arithmetic · OpenAI-assisted research drafts. Exact historical sources at Math revision `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`; earlier [connected formats](../connected-formats-and-word-transport-2026-12-27/README.md) preserved.
 
-**14:42 UTC continuation:** [Sharp side-seven swap and complete one-six-site kernel classification](side-seven-and-six-site/README.md). This is a distinct result from the earlier five-site Hasse bound; the earlier PDF is retained.
+**14:42 UTC continuation:** [Sharp side-seven swap and complete one-six-site kernel classification](side-seven-and-six-site/README.md). This is a distinct result from the earlier five-site Hasse bound; the earlier PDF is retained and all four finite diagnostics replayed. [Cancellation kernels and profiles](cancellation-kernels-and-profiles/README.md) extends conditional decision criteria and phase reductions.
 
 ## Results in this collection
 

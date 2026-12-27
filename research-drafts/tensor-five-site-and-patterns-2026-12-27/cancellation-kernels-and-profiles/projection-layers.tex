@@ -1,0 +1,362 @@
+\section{Elimination with zeros in the weighted fibers}
+\label{pfl:chapter}
+
+The upper variable in Theorem~\ref{ppe:main} can in
+fact have mixed relations, even with a proper weighted
+support. In the lift one must allow a state which
+participates at only some of the weighted relations.
+We use a finite family of indicators and inversion on
+their sets of simultaneous presences. This gives
+termination on the whole chain of \S\ref{ppe:nested}
+without testing coincidence of the two supports.
+
+\subsection{Keeping several supports}\label{pfl:systems}
+
+Use the variables and the additive profile conditions
+of \S\ref{ppe:systems}. At each relation type use a
+finite partially ordered set of indices with least
+element $0$ and greatest element $*$, distinct from
+one another. At each index $d$ give a support $P_d$
+on the multiplier tuples, with a finite label $b_d$
+there. At $*$ give also a function $a$ on $P_*$
+with values in $\mu_m$. Use
+\[
+     P_e\subseteq P_d\quad(d\le e),\qquad
+     P_0\text{ nonempty and projecting onto each alphabet}.
+\]
+Other supports can be empty. At an occurrence take
+indicators $Q_d^\pm$ on the state tuples, with the
+same inclusions of supports, and take the usual
+$F$-valued state coefficients $W^\pm$ with support
+exactly $Q_*^\pm$. Require at each $d$ that
+\[
+       \mathbf 1_{P_d}(p) Q_d^-(\mathbf z)
+           =\mathbf 1_{P_d}(p') Q_d^+(\mathbf y)
+\]
+and that the multiplier labels there agree at
+supported products. At $*$ require in addition
+\eqref{ppe:relation}, extending $a$ by zero.
+Use the same sums of products of $W$ as before.
+
+An ordinary relation fits by taking $0,*$ with the
+same multiplier support, using its label at $*$.
+One can take both indicators equal to the state
+support. For a mixed relation take first the union
+of the supports of $N_j$, labeled by that vector,
+and then the union for $A_j$. On the second support
+write the nonzero vector of $A_j$ as a root times
+a representative modulo simultaneous root scaling,
+using the representative as label and the root as
+$a$. Use the original $Q$ and the support of $W$
+respectively. This is exactly the mixed comparison,
+including its quotient requirement. In the new
+systems one can still normalize $W$ to roots and
+zeros. Keep the indicator at $*$ equal to the
+new support and leave all lower indicators unchanged
+in the normalization of \S\ref{ppe:systems}.
+
+\subsection{The enlarged operation}\label{pfl:operation}
+
+Choose upper types as in \S\ref{ppe:operation},
+requiring just one upper place in each relation
+meeting them, and determination by its upper
+letter on the support $P_0$. In particular all
+the maps $q_{\sigma,l}$ are still surjections.
+Read each higher support as a subset of the
+upper alphabet using this graph, and read its
+label and the phase there in the same way. We
+decorate the notation by $\sigma$ when necessary.
+
+Use exactly the new variable types, roles, places
+and admissibility rules of \S\ref{ppe:operation}.
+Keep the relations on lower types alone. For a
+replacement at an upper profile $H$ let $\mathcal D$
+be the disjoint union of the index sets of its
+present relation types, tagged by their types.
+Use the partially ordered set $\mathcal I$ of
+downward closed subsets of $\mathcal D$ containing
+every $(\sigma,0)$, ordered by inclusion. Write
+$D(c)\in\mathcal I$ for the set of indices present
+at $c$, namely those for which the corresponding
+multiplier support contains the tuple determined
+by $c$.
+
+For each $R\in\mathcal I$ use, on the letters with
+$R\subseteq D(c)$, the label
+\[
+          j_R(c)=\big(h_i(c),(b_{\sigma,d}(c))_
+                                        {(\sigma,d)\in R}\big).
+\]
+With one place per distinct lower map as before,
+form the arrays
+\begin{equation}\label{pfl:arrays}
+ \begin{aligned}
+ N_{R,j}(p)
+   &=\#\{c:p(c)=p,\ R\subseteq D(c),\ j_R(c)=j\},\\
+ A_j(p)
+   &=\sum_{\substack{p(c)=p,\ D(c)=\mathcal D\\
+                         j_{\mathcal D}(c)=j}}
+                          \prod_{\sigma\in H}
+                                     a_\sigma(c)^{\nu_\sigma}.
+ \end{aligned}
+\end{equation}
+Use one index at each $R$, with support the nonzero
+vectors $(N_{R,j})_j$ and label that vector. Above
+all these indices put a new greatest element with
+support the nonzero vectors $(A_j)_j$, using its
+representative and phase as in \S\ref{pfl:systems}.
+These supports have the required inclusions. The
+least support is exactly the graph image $p(c)$.
+
+\begin{thm}\label{pfl:main}
+The enlarged operation preserves existence of a
+discrepancy in both directions.
+\end{thm}
+
+\begin{proof}
+Use the notation of \S\ref{ppe:sum} at an upper
+variable. At a tuple $(x,\mathbf z)$ define its set
+of state indices by including $(\sigma,d)$ if the
+state indicator at $d$ holds at \emph{every} actual
+occurrence of that type at this variable. Use the
+tuple for counting only if every least index is
+present. Thus its set $S(x,\mathbf z)$ belongs to
+$\mathcal I$. Let $n_R(\mathbf z)$ count those $x$
+with $R\subseteq S(x,\mathbf z)$. As before use
+\[
+               B(\mathbf z)=\sum_x\prod_e W_e(x,\mathbf z_e).
+\]
+This is supported on positive $n_{\mathcal D}$.
+
+Use the least indices for the cliques and transition
+bijections of \S\ref{ppe:sum}. These arguments use
+only correspondence of supports, with all the
+lower letters determined by the upper letter.
+They give the same new profiles and the same
+rewriting of the two sums. At an upper letter
+and state over a supported product at the least
+indices, the set
+\[
+                          D(c)\cap S(x,\mathbf z)
+\]
+is preserved exactly. This follows by requiring the
+product support at every copy of each indicated
+index. Its labels are preserved as well. Thus the
+count calculation of \eqref{ppe:products} at
+$R,j$ applies to $N_{R,j} n_R$ by requiring this
+intersection to contain $R$. The weighted calculation
+applies to $A_j B$ by requiring the full intersection.
+Split the nonzero multiplier counts and the nonzero
+$A_j$ modulo roots as in that proof. We obtain the
+required positive indicators $Q_R=\mathbf 1_{\{n_R>0\}}$,
+nested under inclusion, and the required weighted
+comparison. Other relations keep their labels,
+supports and weights by using separate relations
+for each support label as before.
+
+For the converse use normalized state coefficients
+and the old variables and occurrences of
+\S\ref{ppe:lift}. At a replacement write $B$ for
+its weighted state coefficient. Choose positive
+integers $K_R$ in descending order on $\mathcal I$,
+each greater than
+\[
+                      [F:\Q]+\sum_{U\supsetneq R} K_U.
+\]
+At each tuple $\mathbf z$ set
+\[
+          m_R(\mathbf z)=K_R Q_R(\mathbf z)-
+                             \sum_{U\supsetneq R}m_U(\mathbf z).
+\]
+These are nonnegative integers bounded by $K_R$,
+zero exactly at the zeros of $Q_R$. Indeed when
+$Q_R=0$ all the later indicators in the sum are
+zero, and otherwise use the strict bound on $K_R$.
+They satisfy
+\[
+            \sum_{S\supseteq R}m_S(\mathbf z)=K_R Q_R(\mathbf z).
+\]
+
+Use upper state data $(\mathbf z,S,v)$ with
+$S\in\mathcal I$ and a tag $v_e\in\mu_m$ per actual
+occurrence, including occurrences at which the
+greatest index is absent. Use the multiplicity
+\begin{equation}\label{pfl:copies}
+         m_S(\mathbf z)+\mathbf 1_{\{S=\mathcal D\}}
+           \operatorname{Tr}_{F/\Q}
+                    \big(B(\mathbf z)\psi(v)^{-1}\big).
+\end{equation}
+These counts are valid since the trace term occurs
+only on the support of $Q_{\mathcal D}$ and is
+bounded in absolute value by $[F:\Q]$. The least
+indicator has a nonempty support on both sides by
+a contributing assignment and the comparison at
+the least index.
+
+We construct the upper transition. Use $p(c)$ and
+$\mathbf z$ to make the lower transitions as in
+\S\ref{ppe:lift}. Also preserve
+\[
+   R=S\cap D(c),\qquad j_R(c),\qquad
+   w_e=a_{\sigma(e)}(c)v_e\quad
+                           ((\sigma(e),*)\in R).
+\]
+Only the indicated tags are prescribed. To count
+the choices at fixed $p,\mathbf z,R,j,w$, let $b$
+be the number of tags not prescribed and write
+$\mu(R,U)$ for the M\"obius function of the finite
+ordered set $\mathcal I$. For $U\supseteq R$ put
+\[
+         N_{U,j}^{R}(p)=
+                    \sum_{j':\,j'|_R=j} N_{U,j'}(p)
+\]
+using restriction of the index labels. The contribution
+from the first term of \eqref{pfl:copies} is
+\begin{equation}\label{pfl:count}
+         m^b \sum_{U\supseteq R}
+              \mu(R,U)\,K_U Q_U(\mathbf z)\,N^R_{U,j}(p).
+\end{equation}
+Indeed use inversion to count exactly the intersection
+$R$ by requiring containment of each $U$ in turn.
+At $U$ we may sum the multiplicities over $S\supseteq U$
+and count the letters with $D(c)\supseteq U$ and
+restricted label $j$. Each choice allows $m^b$
+tag vectors since the prescribed tags are precisely
+those for $R$. These counts agree across the lower
+transitions by the positive comparisons for $U$.
+
+When $R\ne\mathcal D$, some greatest index of an
+original relation type is absent by downward closure.
+Thus $b>0$ and summing over a free tag kills the
+trace term. At $R=\mathcal D$ this term contributes
+\[
+                \operatorname{Tr}_{F/\Q}
+                     \big(B(\mathbf z)A_j(p)\psi(w)^{-1}\big),
+\]
+which agrees by the new weighted equation. This
+proves the required equality of counts. The lower
+transitions on pairs of data are bijections, so the
+matching gives an upper bijection preserving the
+specified data and in particular the unary label.
+
+At an old occurrence of type $\sigma$ impose the
+matches of lower states with $\mathbf z$ as in
+\S\ref{ppe:lift}. Use indicator one at $d$ exactly
+when all those matches hold and $(\sigma,d)\in S$.
+At the greatest index use coefficient $v_e$ there
+and zero elsewhere. This gives nested indicators
+and the required weighted support. For a supported
+product at the least index, the individual product
+indicators are precisely membership of $(\sigma,d)$
+in $R$. Thus all comparisons hold by preservation
+of $R,j_R,w$. Failure of a least match is preserved
+in both directions by the lower bijections as before.
+
+Finally only $S=\mathcal D$ contributes at the
+upper variable, since all actual occurrences require
+their greatest index. As in \S\ref{ppe:lift} the
+role matchings give exactly one common state per
+new variable. Summing the product of the tags
+against \eqref{pfl:copies} gives the same common
+positive multiplier times $B$ as there. Thus the
+old discrepancy is realized.
+\end{proof}
+
+\begin{cor}\label{pfl:chain}
+Assume the hypotheses of Theorem~\ref{ig:main} or
+Corollary~\ref{iin:rigidtest}. Suppose there is a
+finite chain of nonempty finite sets with surjections
+from each set to every earlier one, composing along
+the chain. At each type name each reading by a set
+in this chain. Assume at most one reading per set
+at a type, that the earlier readings present are
+obtained from the later ones by the specified maps,
+and that every edge matches identical names at the
+same set. Then cancellation is decidable, without
+any hypothesis on the supports of the star
+coefficients. All the naming conditions can be
+checked by finite enumeration.
+\end{cor}
+\begin{proof}
+Use the system of \S\ref{ppe:systems}, which is
+available by the consistent names, and the conversion
+in \S\ref{pfl:systems}. The least support at each
+star is the relation of all tuples of its readings.
+Use all types on the greatest set as the upper types.
+Any relation meeting them has just one such argument
+and every lower argument is determined by it.
+The operation of Theorem~\ref{pfl:main} gives at
+most one new place per lower set, since equal maps
+are combined. The least support in \eqref{pfl:arrays}
+is the tuple of the indicated surjections, hence
+is again the relation given by the chain on these
+places. Indeed the greatest one of the remaining
+maps at this relation is onto its target and all
+others factor through it. No new variable type
+on the eliminated set is created. Repeat down the
+whole chain, including sets with one element.
+At the end there are only relations of arity
+zero. If any has empty greatest support, that
+single occurrence gives a discrepancy, by taking
+different state coefficients there and constant
+lower indicators. Otherwise every state coefficient
+is required to agree across the two sides. This
+decides the problem.
+
+For the naming test one can discard chain sets
+unused at every type. There are then at most as
+many sets as readings, with their cardinalities
+among those of the readings, so only a finite
+search is required.
+\end{proof}
+
+The same argument allows any sequence of eliminations
+satisfying the hypotheses at the least supports and
+ending with no variables. In particular the maps from
+the upper variables need not have been chosen from a
+chain when the next least supports again admit
+elimination.
+
+\begin{cor}\label{pfl:connected}
+The finite ending of Theorem~\ref{ppe:terminate}
+also works for \S\ref{pfl:systems} when at every
+occurring relation each of the nonempty supports
+$P_d$ has connected bipartite graphs on the
+participating vertices at every argument.
+\end{cor}
+\begin{proof}
+Use the profile test of \S\ref{ppe:systems} to
+detect any possible occurrence with empty greatest
+support. If present, take unchanged letters,
+singleton states and all indicators and coefficients
+one, except for a zero positive-side coefficient
+and greatest indicator at one such occurrence.
+This gives a discrepancy. Otherwise all supports
+at occurring relations are nonempty.
+
+In the proof of Theorem~\ref{ppe:terminate} select
+complete transition components simultaneously for
+all supports at all arguments. In fact partition
+the contributing assignments according to these
+components, retaining a part with a difference.
+Such assignments participate at every state
+indicator by the inclusions. Zero each indicator
+outside its selected components, and restrict
+the coefficient at the greatest index accordingly.
+The comparisons persist by completeness in both
+directions over the corresponding letter projections.
+The restricted indicators are still nested, since
+at ordered indices the projections are nested and
+the selected components contain the same state
+of a contributing assignment. The restricted sums
+retain the desired part, by the same inclusions.
+At a variable equal letter projections give
+equal selected components. Now the connected
+support records determine the indicator rows
+at every index, and the greatest index gives the
+same bounded coefficient labels as before. The
+remaining orbit count and finite comparison arguments
+are unchanged, listing the finitely many possible
+indicator arrays at all indices in
+Lemma~\ref{ppe:bound}.
+\end{proof}

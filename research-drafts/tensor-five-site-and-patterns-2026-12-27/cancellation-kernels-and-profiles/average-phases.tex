@@ -1,0 +1,203 @@
+\section{Moving all row factors to one vertex weight}
+\label{avg:section}
+
+We now give an exact reduction on arbitrary supports.
+It separates the issue of bounding patterns from the
+choice of phases. The new multiplier at a vertex is
+an \emph{average} over a joint position. Thus even
+when the sizes of these positions are different
+and the product comparison mixes letters and
+states, no hypothesis of equal sizes is needed.
+
+Use the setting of Theorem~\ref{cp:all} after its
+preliminary tests and a fixed orbit graph satisfying
+\eqref{cp:flow} without isolated vertices. Use the
+families of \S\ref{ir:chapter}. At every primary
+use \eqref{pco:positions}, with any choices of roots
+on the positions modifying the factors and compensating
+on $K$. Equivalently use
+\[
+           M_e(a,c)=\lambda_e(a)\lambda'_e(c)K_e(a,c)
+\]
+on the support, with $K_e$ constant on products
+of positions, zero off the support and both factors
+in $\mu_m$. At the auxiliaries keep the entire
+original matrices. At a vertex take the joint
+letter position $p$ as in \S\ref{pco:comparison}.
+Among the whole-group fixed letters put
+\[
+ N_v(p)=|\{a\in Y_i^H:p(a)=p\}|,\qquad
+       \alpha_v(a)=A_v(p(a))/N_v(p(a)),
+\]
+where $A_v$ uses the chosen factors in
+\eqref{pco:sum}. In particular the average is
+zero if some primary position is absent.
+
+Keep all the states, actions, transitions and
+support requirements of the comparison by families,
+allowing arbitrary choices as before. Use $K_e$
+in place of $M_e$ in the product equations. At
+each vertex take in addition one pair of functions
+$b_v^\pm$ over $F$ on the whole-group fixed states.
+Require
+\begin{equation}\label{avg:equation}
+     \alpha_v(a)b_v^-(x)=\alpha_v(d)b_v^+(y)
+                       \qquad ((a,x)\longmapsto(d,y))
+\end{equation}
+on the whole-group fixed transitions. In the
+sums multiply by one factor $b_v^\pm$ at each
+vertex. As usual a difference gives a discrepancy.
+
+\begin{thm}\label{avg:main}
+On this graph a discrepancy in \S\ref{cp:graph}
+is equivalent to one in the comparison just
+defined. In the new comparison the primary
+state matrices and the extra functions can be
+required to have entries in $\mu_m\cup\{0\}$
+and the auxiliary state matrices to be zero-one.
+This holds also when $A_v$ vanishes on some or
+all classes.
+\end{thm}
+
+\begin{proof}
+First, in the new comparison the indicated
+normalizations are harmless. Use the proof of
+Theorem~\ref{al:equivalence} with the extra unary
+equations, splitting the entries modulo roots in
+all equations at once. Unary occurrences use one
+fixed point of the test, with one recorded value,
+so the multiplicative moments, recovery by Fourier
+inversion and injective counts there apply unchanged.
+Indeed the moment of a product of structures still
+factors, and the test of one unary occurrence on a
+fixed point gives equality of unary support sizes.
+For these extra occurrences the subgroup is the
+whole vertex group. On nonzero products the two
+multiplier entries in each equation can therefore
+be made equal modulo roots. Replace every positive
+auxiliary entry by one. For each primary pair of
+state matrices and each extra pair of functions
+take a linear combination of pairs supported on
+one common nonzero class modulo roots, normalizing
+that class to roots. This is possible by the
+equations, and multilinearity gives a discrepancy
+on some choice. Supports only shrink at primary
+entries.
+
+\paragraph{From the original equations.}
+Take a normalized discrepancy by families. Use
+the actual readings in the forward argument of
+Proposition~\ref{ir:characterize}. Thus at a state
+$x$ we have an array $q(x)$ of its positions in
+the state matrices, with all translates included.
+The maps $\theta_s$ of \eqref{ir:positions} carry
+the combined positions of a letter and a state
+to the output combined positions, including
+absences. Use $k_s$ with the convention of
+\eqref{ir:pair}. The permitted changes of factors
+on multiplier positions are absorbed by changing
+$k_s$ in that equation and in \eqref{ir:weighted}.
+Write $W_e^\pm$ for the matrices on representatives,
+$n^\pm(q)$ for the actual number of whole-group
+fixed states over $q$, and $B^\pm(q)$ for the
+weighted state coefficients there, extended by
+zero if some position is absent.
+
+For a whole-group fixed transition with all
+combined positions present write $p,q$ and
+$p',q'$ for the two pairs of tuples. We have
+\begin{align}
+     N_v(p)n^-(q)&=N_v(p')n^+(q'),\label{avg:count}\\
+     A_v(p')B^+(q')&=
+              A_v(p)B^-(q)\prod_s k_s(p_s,q_s),\label{avg:weight}
+\end{align}
+using the primary positions once each at $h=1$.
+These are \eqref{ir:counts} and \eqref{ir:weighted}.
+Indeed with no absences the combined coordinates
+specify the two individual tuples.
+
+Adjoin tags $u_{s,h}\in\mu_m$ on the primary
+positions and their translates, with the vertex
+group permuting coordinates as in \S\ref{ir:realize}.
+Keep the old transition, multiplying each tag
+by its $k_s$ from the combined reading there
+and leaving it unchanged for an absence. This
+is an equivariant bijection. Pull back the primary
+$W_e^\pm$ by the state readings at the edge and
+multiply by the two tags for that edge at $h=1$.
+Use zero on absent readings. Keep the old auxiliary
+state entries. Equation~\eqref{ir:pair} gives the
+new product equations, as the changes of the tags
+give exactly the two factors $k_s,k_t$. The state
+supports are unchanged under pullback. Use the
+functions
+\[
+        b_v^\pm(x,u)=
+           \frac{B^\pm(q(x))}
+                {n^\pm(q(x))\prod_s u_{s,1}}
+\]
+on whole-group fixed states. Now \eqref{avg:count}
+and \eqref{avg:weight} give \eqref{avg:equation}.
+If a primary combined position is absent, one
+factor on each side vanishes. When all primary
+positions are present in the two tuples, all
+auxiliary positions are present as well by the
+support implications. In the sums the tags cancel,
+their fixed choices give equal positive factors,
+and counting the fixed states over each tuple
+cancels $n^\pm$. Thus \eqref{ir:sum} gives the
+discrepancy.
+
+\paragraph{Returning to the original equations.}
+Normalize a discrepancy in the new comparison.
+At a primary position take for the state alphabet
+of \eqref{ir:positions} the \emph{exact nonzero}
+rows of the corresponding state matrix or its
+exact nonzero columns at the other end. Use
+the same convention at auxiliaries. At states
+with zero row or outside the appropriate fixed
+set use $\bot$. The matrices $W^\pm$ on these
+classes are well defined.
+
+On the product of multiplier and state letters,
+equality of nonzero rows for the new product
+matrix is exactly equality of both positions.
+Indeed an equality of nonzero pure tensors
+of rows forces proportionality of the factors.
+The nonzero entries of the state rows are roots,
+so the proportionality is by a root, and the
+distinct rows of $K_e$ on multiplier positions
+are inequivalent by such scalings. Thus the
+multiplier rows are equal and the state rows
+are equal. For the auxiliaries use the zero-one
+state entries. The column argument is the same.
+Hence the comparison permutes these pairs of
+positions, giving $\theta_s$ and \eqref{ir:pair}
+with $k_s=1$. On a combined absence it gives
+an absence on the other side by the product
+equation and equivariance.
+
+Use in \S\ref{ir:vertex} the actual fixed counts
+over the state arrays with these readings. This
+gives \eqref{ir:counts} and the support requirements.
+For an array $q$ with all positions present take
+the coefficient
+\[
+           B^\pm(q)=
+             \sum_{\substack{x\ {\rm fixed}\\q(x)=q}} b_v^\pm(x),
+\]
+using the whole vertex group. To see
+\eqref{ir:weighted}, sum \eqref{avg:equation}
+over the product of fixed letters and states
+with tuples $p,q$. This product maps bijectively
+to the one with tuples $p',q'$ since all combined
+positions are present. At each end the number
+of letters cancels the denominator of the average.
+If a product is empty its required coefficient
+is zero. This proves \eqref{ir:weighted} throughout.
+Collecting identical readings gives \eqref{ir:sum},
+since any missing primary reading gives a zero
+in the original state sum and all present primary
+readings entail the auxiliary ones. Now apply
+Proposition~\ref{ir:characterize}.
+\end{proof}

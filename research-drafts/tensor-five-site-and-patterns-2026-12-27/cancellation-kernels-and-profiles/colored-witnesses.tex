@@ -1,0 +1,205 @@
+\section{Discrepancies admitting a multiplier assignment}\label{chw:section}
+
+We return to the support diagram of \S\ref{sw:chapter},
+with arbitrary Fourier tables. A multiplier can have
+compatible odd words although no choice of letters works
+on the entire diagram. We show that after the support test
+it suffices to search for discrepancies on graphs where
+an actual choice works.
+
+For each table $r=(i,j,J,\chi)$ take a nonempty
+$S_r\subseteq R_r$, with notation as in \eqref{sw:test}.
+Use $S_r$ in the word diagram in place of $R_r$.
+Say that an orbit graph is \emph{coloured} if at every
+representative vertex of type $i$ and stabilizer $H$
+we can choose a letter in $Y_i^H$, so that at every
+representative primary edge $e$ the pair of transported
+letters lies in $S_r$ for the table of that edge.
+As in \S\ref{pr:chapter} use the specified representatives.
+The matrices and comparisons still use the original
+alphabets and the entire tables. The product bijections
+need not preserve the colouring.
+
+\begin{thm}\label{chw:main}
+Over a number field take five sites and one full letter,
+with arbitrary Galois actions and conditional lists.
+Suppose the preliminary tests pass and the diagram
+\eqref{sw:test} on $S_r$ has a profinite solution.
+Cancellation is equivalent to absence of a discrepancy
+of \S\ref{cp:graph} on a coloured orbit graph.
+One may restrict the primary state entries to
+$\mu_m\cup\{0\}$ and the auxiliary entries to zero and one.
+\end{thm}
+
+In particular use $S_r=R_r$. The support test is necessary
+by Theorem~\ref{sw:main} and decidable by
+\cite[Corollary~7.3]{WC}. Thereafter a witness, whenever
+needed, exists with a simultaneous supported assignment.
+The theorem imposes no nonvanishing condition on the sum
+of the multiplier at such an assignment graph.
+
+\subsection{Tests with balanced characters}\label{chw:balanced}
+
+Suppose there is a discrepancy. We may normalize all
+state matrices as in the statement, by the splitting of
+Theorem~\ref{al:equivalence} and the multilinearity argument
+of \S\ref{mc:graph}. In particular the primary state entries
+are roots or zero. We retain the original product equations.
+
+Fix this comparison, using the state structures $B^\pm$
+in \S\ref{sw:align}. Take a test $D$ there using only
+primary edges. Thus there are finite $H_v$-sets at the
+vertex sorts and an indexed list of occurrences $l$, each
+choosing a primary edge $e_l$ and elements at its two
+cosets fixed by its edge group $J_l$. Require a colouring
+of the test by the multiplier, respecting $S_r$ at every
+occurrence. A state map is equivariant and takes every
+occurrence to a nonzero state entry. Give it the record
+of these entries $u_l$.
+
+We describe the shifts allowed on records. A test element
+at the representative sort $v$ has a stabilizer $K\le H_v$.
+Allow one shift in $B_K$ at a representative of each
+$H_v$-orbit of elements, and transport it equivariantly,
+also to the other cosets. In this formula inner actions
+of $K$ on $B_K$ are trivial. At an occurrence use the
+multiplier
+\begin{equation}\label{chw:gauge}
+     \mathbf e\big(\chi_{e_l}(
+          \operatorname{res}_{J_l}\beta_z
+           -\operatorname{res}_{J_l}\beta_w)\big)
+\end{equation}
+on its entry, using the shifts at its two specified
+elements. Put $n_0$ divisible by $m$ and all exponents
+of the $B_K$. This gives a subgroup $D_0$ of the list
+of roots $\mu_{n_0}^{\,L}$ on the occurrence set $L$.
+
+\begin{lem}\label{chw:records}
+If no normalized coloured discrepancy exists then,
+for every such test, the numbers of state maps to
+$B^-$ and to $B^+$ with record in each orbit modulo
+$D_0$ agree.
+\end{lem}
+\begin{proof}
+Take any exponent vector $\nu\in(\Z/n_0)^L$ annihilating
+$D_0$. Represent each exponent by an integer from $1$
+through $n_0$, including $n_0$ for zero. Replace the sort
+$v$ by one orbit vertex per $H_v$-orbit of test elements.
+For stabilizer $K$ the new geometric vertices form $G/K$
+and map to the original $G/H_v$. Their state labels are
+the original ones restricted to $K$. Each side still has
+a fixed state and the transitions remain equivariant.
+
+For occurrence $l$ put $\nu_l$ copies of the corresponding
+edge between the new geometric endpoints of its chosen
+elements, with stabilizer $J_l$, the same cosets over
+the old ones, character and state matrices. More explicitly
+use the chosen elements themselves as the two endpoints
+of the new representative edge. They are fixed by $J_l$.
+Keep all auxiliary matrices by pullback along the maps to
+the old vertices, using the given subgroups there.
+These matrices meet all transport and support requirements,
+and the product equations are unchanged. The new graph is
+coloured by the test colouring. Equation~\eqref{cp:flow}
+holds precisely because $\nu$ annihilates $D_0$.
+
+The two sums in \eqref{cp:distinguish} on this graph are
+the sums of $\prod_l u_l^{\nu_l}$ on state maps. Indeed
+the fixed choices at the new representatives are exactly
+the equivariant choices on the test, and every unsupported
+choice contributes zero since all repetitions are positive.
+The sums agree by hypothesis. These are all Fourier
+coefficients on $\mu_{n_0}^{\,L}/D_0$, so inversion gives
+the assertion.
+\end{proof}
+
+\subsection{Aligning letters up to a shift}\label{chw:align}
+
+\begin{proof}[Proof of Theorem~\ref{chw:main}]
+Necessity is clear. For sufficiency assume there is no
+normalized coloured discrepancy and use the comparison
+chosen above. In Lemma~\ref{chw:records} one may require
+the maps into the product with the specified first colour
+to be injective on each sort. Indeed inclusion-exclusion
+identifies test elements of the same colour and closes
+these identifications under the group actions. Every
+such quotient is still coloured. Retain the individual
+occurrences. Its shifts give a subgroup of the shifts
+on the earlier test, since the stabilizer at an element
+can only enlarge and a shift there restricts to a shift
+at the old element. Thus each prescribed orbit of records
+is a union of orbits on the quotient. This proves the
+injective assertion.
+
+Use as test sets the products of the multiplier and the
+negative state sets, coloured by their first projection.
+At every primary edge take all the nonzero product entries
+whose letter pairs belong to the chosen $S_r$. Require
+the orbit of the negative state record. The identity gives
+an injection and hence so does the positive side. The
+sizes agree by the given product bijections, so the new
+maps have the form
+\[
+                 (a,x)\longmapsto(a,\phi_{v,a}(x))
+\]
+with bijections on the states, equivariant as a family.
+We obtain at every pair $(a,c)\in S_r$ and on the
+$J$-fixed states
+\begin{equation}\label{chw:shift}
+ U_e(x,x')=
+  \mathbf e\big(\chi_e(\operatorname{res}_J\beta_z(a,x)
+             -\operatorname{res}_J\beta_w(c,x'))\big)
+       V_e(\phi_{z,a}(x),\phi_{w,c}(x')) .
+\end{equation}
+Here the shifts at test elements are a single choice as
+in \eqref{chw:gauge}, with sign chosen in the indicated
+direction. The equation applies also at zeros. In fact the
+two state matrices have equal numbers of nonzero entries
+by the original product equation and nonempty multiplier
+support. The new bijections at $J$-fixed letters induce
+bijections of the $J$-fixed states.
+
+By Lemma~\ref{cw:fixed} each $w_i$ of the word solution
+uses only $G$-fixed letters. At a vertex of group $H$
+evaluate this word in the bijections on $H$-fixed states
+with shifts in $B_H$. A shifted bijection acts on pairs
+by $(x,b)\mapsto(\phi(x),b+\beta(x))$, so the finite
+permutation reading also handles inverses and gives
+a bijection with a shift for the whole word.
+
+At a representative edge evaluate $w_r$ on $J$-fixed
+states at the two ends, restricting the shifts there to
+$B_J$. For each projected letter this is well-defined
+since both the letter and the state are $J$-fixed.
+The resulting two readings on transported vertex-fixed
+states are the transported readings just obtained, with
+shifts restricted to $J$. Indeed the projected words are
+the $w_i,w_j$, also in the alphabets of $J$-fixed letters
+by retraction, and the individual bijections and shifts
+are equivariant. Restriction commutes with addition of
+shifts. Formula~\eqref{chw:shift} composes along alternating
+words, with inverse steps using the negative shift at the
+preimage. This also holds for the profinite words by
+finiteness. Thus we have \eqref{chw:shift} for the common
+vertex bijections and shifts at all edges. In the product
+on each assignment the factors cancel by
+\eqref{cp:flow}. The two original sums agree, contradicting
+the discrepancy.
+\end{proof}
+
+\begin{cor}\label{chw:universal}
+In Corollary~\ref{cp:universal}, under the word hypothesis
+of Theorem~\ref{chw:main}, add one letter $a\in Y_i^H$
+to each vertex label. The chosen bijection and shifts may
+depend on this letter. Keep only specifications for which
+the two transported letters belong as a pair to $S_r$.
+At all state sizes together this gives an equivalent
+criterion for cancellation.
+\end{cor}
+\begin{proof}
+At a given size bound these are exactly the vertex and
+edge choices for coloured graphs. The proof of
+Corollary~\ref{cp:universal} applies, with zero matrices
+for the excluded label choices. Now use
+Theorem~\ref{chw:main}.
+\end{proof}

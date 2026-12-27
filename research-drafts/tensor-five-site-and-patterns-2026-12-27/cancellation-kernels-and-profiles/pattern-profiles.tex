@@ -1,0 +1,167 @@
+\section{Deciding the profile comparison on patterns}
+\label{ppf:section}
+
+We give a finite hypothesis for applying
+Theorem~\ref{wpa:main}, first directly on the
+path data and then with the original transition
+equations. It permits different requirements
+on overlapping subsets of the letters and
+unrelated finite graphs at different variables.
+
+\begin{thm}\label{ppf:main}
+In \S\ref{wpa:data} suppose each $T$ is a pattern
+satisfying the rank condition of \S\ref{rkl:section},
+or an equivariant graph covering of such a pattern
+with letters unchanged. In each connected component
+of each $R$ having arguments of the first kind,
+assume the following condition.
+\begin{itemize}
+\item After projecting to the tuple of patterns
+of the first kind, using the indicated coverings
+if present, the image graph is a simultaneous
+pattern as in Lemma~\ref{rwo:joint} with the same
+letter set on both sides. Each edge projects to a
+tuple of edges and the projection is surjective
+on incidences at every vertex.
+\end{itemize}
+Allow also isolated vertices in the $R$. Then the
+comparison of Theorem~\ref{wpa:main} is decidable.
+\end{thm}
+\begin{proof}
+At a covering $T\to T_0$, impose the given
+endpoints of a displacement by finite tests
+on its projection. Equality of projections with
+common starting point upstairs suffices by the
+uniqueness of path lifting in \S\ref{rpa:finite}.
+This includes fixedness since the map is equivariant
+and the initial vertex is fixed.
+
+With no argument of the first kind a path in
+$R$ uses only endpoints and finite readings.
+With such arguments project each required path
+in $R$ as in the assumption. By
+Lemma~\ref{rpa:surj} the lift with prescribed
+endpoints and scalar imposes only finite readings
+on this image. At an isolated vertex only a constant
+path is possible. A resulting requirement of
+identity on a common displacement between vertices
+on one side can be imposed first, leaving only
+identity projections. A crossing cannot use an
+isolated vertex.
+
+By Lemma~\ref{rkl:closure} all the image patterns
+satisfy the rank condition. Now apply
+Lemma~\ref{rkl:even} to the activity tests and
+the comparisons for parts, and
+Lemma~\ref{rkl:odd} to the comparisons of maps
+between sides. For paths projected from any
+occurrence the comparisons at distinct arguments
+have separate identity targets when prescribed
+to be trivial, as required there.
+\end{proof}
+
+\subsection{Patterns with arbitrary multiplicity profiles}
+\label{ppf:application}
+
+Here is one way to use the theorem directly.
+In the finite comparison of \S\ref{wpf:section}
+let each sort of the first kind use arbitrary
+equivariant graph lifts of a given finite connected
+pattern $T$, with a finite group acting on $T$
+and on its letters. Each lift has the same
+alphabet and uses the lifted transitions with
+their labels, with fixed vertices on both sides.
+Require a fixed letter. At a sort of the second
+kind keep a given finite pattern with its action
+and fixed vertices on both sides. Use only fixed
+states in all sums.
+
+For each relation specify a set $P$ of tuples
+of letters at its arguments. Use the same rule
+for $U_r$ with just one argument. Use arrays on
+the full states, evaluated in the sums at the
+fixed states. On a tuple of transitions from
+$(x_j)_j$ to $(y_j)_j$ with incident letter
+tuples $a,b$ respectively, require the following.
+\begin{enumerate}
+\item If $a,b\in P$ impose
+\[
+                v^+((y_j)_j)=s\,v^-((x_j)_j)
+\]
+with a given root $s$ depending on the tuple
+of \emph{base} transitions.
+\item If just one of the two letter tuples belongs
+to $P$, require the array entry at that end
+to vanish.
+\end{enumerate}
+One may specify arbitrary further forced zeros
+at tuples of base vertices, lifting to all tuples
+over them. Allow also several copies of a step
+with different prescribed scalars. All scalar
+sets here are finite. A unary function intended
+only on fixed states may use a subset of fixed
+letters with steps confined to those letters,
+as explained below.
+
+\begin{cor}\label{ppf:lifts}
+Under the rank hypothesis on the patterns of the
+first kind, existence of a discrepancy in these
+comparisons is decidable, with arbitrary targets
+$d_r$, spaces as above and multiplicity profiles
+as in \S\ref{wpf:section}. Without the rank
+hypothesis it is equivalent to the finite Boolean
+combination in Theorem~\ref{wpa:main}.
+\end{cor}
+\begin{proof}
+Refine the sorts of the first kind by all choices
+of negative fixed base vertex. Use separate
+relation types for all applicable choices. Pass
+to regular covers as in \S\ref{ipa:regular},
+retaining the fixed component giving a difference
+at each variable and pulling back the spaces
+on all the states. This gives a discrepancy
+at all sufficiently large levels, since the
+states in the selected fixed component have
+uniform fixed fibres over both sides. Conversely
+the covers are allowed lifts. At every sufficiently
+large level the vertices admitting fixed lifts
+are exactly the chosen fixed component of each
+base pattern, again by \S\ref{ipa:regular}.
+These give the chosen vertices of \S\ref{wpa:data}.
+
+Use the graphs $R$ on tuples of base vertices
+with the indicated scalar steps, deleting all
+components containing a forced zero. At the
+level, the deletion is valid since a path leading
+to a forced zero lifts from every tuple above
+its initial vertex. The remaining conditions
+on fixed states are precisely those for the
+spaces in \S\ref{wpa:data}, by extending along
+orbits. Each remaining component projects as
+required in Theorem~\ref{ppf:main}. Indeed at
+any vertex, any projected tuple of incident
+letters from $P$ can be completed to a tuple
+in $P$. That tuple is available at this vertex
+and stays in $P$ at the opposite end by absence
+of forced zeros. The projected edge is determined
+already by the projected input vertex and letters.
+This proves local surjectivity and the simultaneous
+pattern property as in \S\ref{rpa:finite}.
+Hence the indicated theorems apply.
+\end{proof}
+
+For a unary condition on a subset $J$ of fixed
+letters the steps between fixed states need only
+use the fixed subgraph of $T$. At a fixed state
+a fixed letter has a fixed output letter and
+fixed endpoint, and conversely in reverse. Thus
+the same rules on the full graph restrict to
+precisely these rules on fixed states, by extension
+by zero outside the fixed states. This includes
+a unary coefficient depending on the entire
+profile. For instance in \S\ref{pco:comparison}
+one can use the support of $A_v$ at each
+variable. The theorem here permits patterns
+with more than one vertex on each side and
+relations whose nonzero supports on tuples of
+base vertices are proper.

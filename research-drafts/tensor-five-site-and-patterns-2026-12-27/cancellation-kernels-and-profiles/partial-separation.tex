@@ -1,0 +1,188 @@
+\section{Separation on the participating letters alone}
+\label{pse:section}
+
+We can force a one-state pattern even when different
+letters are tested at different subgroups and the
+requirements cover only part of the geometric alphabet.
+A completion preserving the chosen components will
+also allow constant matrices on rectangles at arbitrary
+subsets of the two fixed alphabets.
+
+\subsection{A local test}\label{pse:test}
+
+Use arbitrary families in \S\ref{mc:graph}, without a
+hypothesis on covered tables. Work at the row end of
+one member $r$ in a family. Let $I_r$ be its subgroup
+and $A_r$ its row projection, in the coordinates of the
+endpoint. At any member $t$ take the partitions by
+proportionality of rows in \S\ref{sfa:test}, now
+on the participating rows $A_t$ only. As there use
+a partition only when the nonorthogonality graph
+on these rows is connected. At $r$ retain all the
+partitions from members $t$ in this family for which
+\[
+                       I_t\le I_r,\qquad A_r\subseteq A_t,
+\]
+restricting them to $A_r$. Include $t=r$. Say the row
+end at $r$ is separated if their common refinement
+on $A_r$ is discrete. A singleton projection is
+always separated. Use the transposed rule at the
+column end.
+
+\begin{thm}\label{pse:main}
+In the setting of \S\ref{eqk:section} assume that at
+every family each member either is constant on a
+rectangular support or is separated at both ends
+by the test of \S\ref{pse:test}. Then cancellation
+against arbitrary concise tensors is decidable.
+In particular this holds if the following rule
+applies to every nonconstant or nonrectangular
+table $M$ at a subgroup $J$. At some $I\le J$
+the count matrix on $Y_i^I\times Y_j^I$ is
+positive and has no proportional distinct rows
+or proportional distinct columns.
+\end{thm}
+
+For the last assertion include all auxiliary tables
+in the rule, regarding them as the tables at trivial
+characters. In particular the subgroup $I$ need not
+fix any geometric letters beyond the participating
+ones of the test at $J$.
+
+\subsection{Using all requirements at once}\label{pse:proof}
+
+\begin{proof}
+The count criterion implies the first test immediately.
+Start with a discrepancy in \S\ref{cp:graph}. Use
+separate families and make the simultaneous splittings
+with the inner product observations of
+Lemma~\ref{sfa:one}, on the fixed rows or columns of
+the respective subgroups. The observations and the
+splitting are valid on these sets without the full
+row or column condition.
+
+Apply the projection test of \S\ref{cs:restrict}
+to choose rational origins in all the projections,
+declaring failure as there if this is impossible.
+Use the requirements $(I,A)$ at each vertex and
+choose components as in \S\ref{mc:records} without
+any synchronization. Explicitly, include the
+requirements of every member of each family and
+their transports, as well as $(1,Y_i)$. Partition
+the two sums by the components of the states at
+all these requirements, using both sides together.
+Retain a part with different sums and choose a
+contributing tuple in it. The selected components
+are complete by the nonzero-row and nonzero-column
+argument of \S\ref{cs:restrict}, which uses arbitrary
+support here. The transition at the origin from
+the chosen state gives a common fixed anchor at
+each vertex. Use its component at $(1,Y_i)$ as
+ambient and restrict each matrix to the product
+of its two chosen components with zero elsewhere
+on the corresponding fixed sets. The equations
+and support implications persist by completeness
+and nesting. The sums retain exactly the indicated
+part up to zero terms since nonzero primary entries
+require membership also in the corresponding
+auxiliary components and in the transports on
+fixed choices. Write $P_{I,A}^\pm$ for the chosen
+component on the two sides of a requirement.
+
+At a retained row partition for $t$ the output
+class at any input $a\in A_t$ is independent of
+the state in $P_{I_t,A_t}^\pm$. To see this use
+the proof of Lemma~\ref{sfa:one} on the components
+of nonzero state rows for the indicated inner
+product. Apply that argument to the matrices
+\emph{before} restriction. The state row at the
+contributing tuple is nonzero. Its component
+times the set of all nonzero multiplier rows is
+sent to such a product on the other side. These
+two state components therefore contain all states
+reached from the chosen one by letters of $A_t$
+in either direction. This gives the assertion by
+the same chaining argument. By nesting, at a
+separated row end $r$ the entire output letter
+at each input $a\in A_r$ is independent of the
+state in $P_{I_r,A_r}^\pm$.
+
+Call the requirements for members other than
+constant matrices on rectangles, and all their
+transports, controlled. At each vertex use the
+letter function of the negative anchor state on
+the union of the controlled alphabets. This gives
+a permutation on each of them. Indeed the function
+is independent of the state on its chosen component,
+and the transition restricted to the component
+is bijective on letter and state. It therefore
+gives a permutation on their union. Extend by the
+identity outside that union and write $f$ for
+the resulting permutation of the whole alphabet.
+It commutes with the vertex group $H$ by the fixed
+anchor and transport. It preserves every requirement
+alphabet $A$, since at the anchor the old output of
+any input in $A$ still belongs to $A$.
+
+\paragraph{Completion.}
+We now arrange that all letters change by $f$.
+At each $a$ keep the old map on states on the
+union of $P_{I,A}^-$ over controlled requirements
+with $a\in A$. It is a bijection to the corresponding
+union on the positive side, since there the letter
+changes by $f$ and the reverse uses its inverse.
+For every requirement with $a\in A$, including
+the uncontrolled ones, this retained partial
+bijection respects membership in $P_{I,A}^\pm$
+in both directions. This uses completeness and
+$f(a)\in A$.
+
+For clarity we prove that we can extend this
+partial bijection equivariantly for the stabilizer
+$H_a$, still preserving all these memberships.
+In the ambient sets consider any intersection of
+the indicated $P_{I,A}^\pm$ and take its fixed
+points under any $K\le H_a$. The two sides have
+equal size. In fact the original transition
+restricts to a bijection on those sets times the
+intersection of the corresponding alphabets and
+$Y_i^K$. This follows in both directions from
+completeness and equivariance. The letter set
+is nonempty by the rational origin. The same
+argument works for the empty intersection.
+
+Subtract the retained partial bijection and
+use inclusion-exclusion. For each exact membership
+record on the unassigned states the numbers of
+$K$-fixed points still agree on the two sides.
+The group $H_a$ permutes the records. At a record
+representative use all subgroups of its stabilizer.
+The equal fixed counts give an isomorphism of
+the two sets over this record for that stabilizer,
+by descending induction on stabilizers in the
+orbit decomposition. Transport over the record
+orbit. This gives the desired extension. Use one
+construction per $H$-orbit of $a$ and transport
+to obtain the new equivariant transition with
+output letter $f(a)$.
+
+For each controlled member the equations still
+hold since the transitions on its participating
+letters and selected states have been kept,
+and membership there is preserved in both
+directions. For an uncontrolled member the two
+state matrices are constant with the same value
+on the product of the selected components.
+Indeed there every pair of transitions is allowed
+and the multiplier entry is constant. The two
+connected transition graphs have connected
+simultaneous graph by padding with reversals.
+Thus preserving membership suffices here too.
+The support implications and the two sums have
+not changed.
+
+We have obtained a discrepancy with every vertex
+a lift of a one-state equivariant pattern.
+Theorem~\ref{eqk:main} on the finite list of
+all such patterns now proves the result.
+\end{proof}

@@ -1,0 +1,283 @@
+\section{Comparing profiles on regular covers}
+\label{wpa:section}
+
+We give a path version of Lemma~\ref{wpf:maps}.
+A part in that lemma may have arbitrarily many
+states at high levels. Its contribution can have
+cancellations within one fibre and between different
+fibres. The numbers of states in the fibres will
+drop out by using maps in both directions.
+
+\subsection{Input data}\label{wpa:data}
+
+Use the finite lists of \S\ref{wpf:section} with
+the following states and spaces at level $n$.
+Use the levels of \S\ref{tp:chapter}, writing
+paths in travel order.
+
+At a sort of the first kind take a connected
+finite bipartite graph $T$ with a finite group
+$\Pi$ of side-preserving automorphisms and a
+fixed base vertex $o$. Choose vertices $p$ in
+the component of $o$ in the fixed subgraph.
+The states over each chosen $p$ are the fixed
+level-$n$ paths $z$ from $o$ to $p$ in $T$.
+We call them lifts of $p$. At a sort of the
+second kind use a fixed finite list of vertices
+on either side with just one lift of each.
+
+Use the following data for each space $V_\sigma$,
+and for each $U_r$ using just one argument. Take
+a finite graph $R$ whose vertices are tuples of
+vertices on the same side at the arguments.
+Allow further vertices of the respective $T$
+outside the chosen ones at the first kind and
+additional vertices at the second kind. Only
+tuples of chosen vertices enter the spaces.
+Give each oriented edge a nonzero scalar with
+the inverse on reversal. Require all loop scalars
+to belong to a given finite group of roots of
+unity. Thus scalars for paths with prescribed
+endpoints use just finite group readings, by
+normalizing on a spanning forest. Use a path
+projection from $R$ to the respective $T$ at
+each argument of the first kind, taking vertices
+to the corresponding coordinates and each edge
+to a given path.
+
+At a tuple outside $R$ require value zero.
+Between tuples in $R$ propagate by any path
+in $R$ between them, multiplying the value by
+its scalar. This rule applies to lifts when
+each projection takes the initial lift to the
+final lift by right concatenation at the level.
+There is no projection requirement at arguments
+of the second kind. Use all functions satisfying
+these rules. For instance if a space on a larger
+set of lifts is given by the steps in $R$, its
+restriction to the indicated lifts has precisely
+these rules. Indeed transport an assigned value
+to the remaining lifts in its orbit and use zero
+on disjoint orbits. Any inconsistency in such a
+transport would already give a loop forcing the
+initial value zero.
+
+\begin{thm}\label{wpa:main}
+For these lists, existence of a discrepancy at
+arbitrarily high levels is equivalent to a finite
+Boolean combination of comparisons of profinite
+paths with finite readings. The equivalence holds
+with the same answer at every sufficiently high
+level. Variables, occurrences, systems of
+identifications and functions may all vary with
+the level.
+
+The comparisons have only three forms. There
+are loops required to have identity projections,
+the comparisons with one common path and identity
+projections in Lemma~\ref{rkl:even}, and comparisons
+in which every path crosses between sides.
+Projections here are the given ones and fixedness
+can be imposed on the common paths and crossings.
+\end{thm}
+
+\subsection{Twin classes and the pieces of a fibre}
+\label{wpa:twins}
+
+Work first at a finite level. Call a tuple active
+for a space if it belongs to its $R$ and no loop
+there with all projections trivial at the level
+has scalar different from one. Its evaluation
+at any lifts is then a nonzero linear form.
+In fact one can prescribe a value on that tuple
+of lifts and transport it over its orbit.
+If the tuple is inactive its evaluation is zero.
+Different orbits give mutually independent forms.
+In particular this proves the unary orbit assertion
+of \S\ref{wpf:parts}. On active tuples a prescribed
+nonzero proportionality of two evaluation forms
+holds exactly when some path in $R$ gives this
+scalar and these displacements at the level.
+
+Include the characters as in
+\eqref{wpf:L}--\eqref{wpf:R}. Write a state as
+$(p,z,\eta)$, suppressing the lift at the second
+kind. We will delete only whole sets of states
+over a vertex. First remove the vertices inactive
+for the unary space. Assume we are at a stage with
+specified remaining vertices. The active tests for
+the spaces never change. Deleted vertices can still
+be used inside a path in $R$.
+
+For vertices $p,q$ in one sort on one side,
+make the following tests. Choose a fixed level
+path $w$ in $T$ from $p$ to $q$ at the first
+kind and a character shift $\delta$ in either
+kind. Ask for a path in the unary graph from
+$p$ to $q$, with projection $w$ at the first kind.
+Denote its scalar by $s$. At every occurrence
+of this sort in a relation and every choice of
+remaining vertices at the other arguments on
+this side, do the following.
+\begin{enumerate}
+\item Require equal activity on substituting
+$p$ and $q$ in that argument $j$.
+\item When active, require a path in the relation
+graph making this substitution, with scalar
+$\mathbf e(-\delta(\partial_j))$, projection
+$w$ at this argument if of the first kind, and
+identity projections at every other argument of
+the first kind.
+\end{enumerate}
+These tests mean exactly that
+\begin{equation}\label{wpa:part}
+                 (p,z,\eta),\qquad(q,zw,\eta+\delta)
+\end{equation}
+are in one part of \S\ref{wpf:parts}. Indeed they
+give the same unary orbit and the twin conditions
+by the formulas for the forms. Conversely, from
+the twin conditions take any lifts at the other
+arguments and compare with those same lifts.
+The required displacements are then identities
+by freeness of the path action. In this description
+every pair in a part occurs, taking
+$w=z^{-1}z'$ between any two fixed lifts. We need
+no dependence on the initial lift or on its character.
+
+Write $K_p$ for the pairs $(w,\delta)$ passing
+the tests at $p=q$, omitting $w$ where appropriate.
+This is a finite group under concatenation and
+addition. For any $p,q$ the corresponding set of
+pairs is empty or a torsor for $K_p$, by composing
+and inverting the witnesses. The scalar $s$ is
+uniquely determined by $w$ and the endpoints
+since the unary evaluation is active. The ratio
+of the second vertex weight in \eqref{wpa:part}
+to the first is
+\begin{equation}\label{wpa:ratio}
+                         \mathbf e(-\delta(d_r))s.
+\end{equation}
+These ratios multiply under concatenation.
+
+If any member of $K_p$ has ratio different from
+one, the whole part at every state over $p$ has
+weight sum zero by summation over this group.
+Put $c_p=0$ then. Otherwise take for each $q$
+admitting the tests one value of \eqref{wpa:ratio}
+and sum them, including $q=p$. Call the result
+$c_p$. Each term is independent of the chosen
+witness by the group test. In either case the
+part sum at a state over $p$ is
+\begin{equation}\label{wpa:total}
+                          |K_p|\,c_p L_{z,\eta},
+\end{equation}
+where $L_{z,\eta}$ denotes the weight at that
+state. Thus the operation of deleting zero parts
+is exactly deleting all states over the vertices
+with $c_p=0$. Repeat, using the current vertices
+in the twin tests, until there are no deletions.
+This takes a bounded number of rounds and requires
+no computation of $|K_p|$.
+
+\subsection{Maps between the two sides}\label{wpa:maps}
+
+At the remaining vertices make the following
+choices in each direction independently. For
+each $p$ choose a remaining vertex $q$ of the
+opposite side in its sort, a character shift
+$\delta_p$ and a fixed level path $w_p$ in its
+$T$ from $p$ to $q$ at the first kind. Require
+a path from $p$ to $q$ in its unary graph with
+projection $w_p$ where applicable and with
+scalar $s_p$ satisfying
+\begin{equation}\label{wpa:cross}
+                  c_p=c_q\,\mathbf e(-\delta_p(d_r))s_p .
+\end{equation}
+At every tuple $(p_j)_j$ of remaining vertices
+on one side in any relation, require equal
+activity at the tuple of chosen images. When
+active, require a path to that tuple with
+prescribed projections $w_{p_j}$ at every
+argument of the first kind and scalar
+\[
+              \mathbf e\left(-\sum_j
+                                  \delta_{p_j}(\partial_j)\right).
+\]
+
+\begin{lem}\label{wpa:criterion}
+At the level, absence of discrepancies is
+equivalent to existence of these choices.
+\end{lem}
+\begin{proof}
+Leave out the scalar condition \eqref{wpa:cross}
+for the moment, still requiring the unary path.
+The choices then give maps in both directions
+of the form
+\begin{equation}\label{wpa:uniform}
+           (p,z,\eta)\longmapsto(q,zw_p,\eta+\delta_p)
+\end{equation}
+preserving all relation forms and the unary
+orbits, by the active path criterion. Conversely
+from any maps preserving those forms and orbits
+one can get such choices. Take one state over
+each vertex $p$ with character zero. Use its
+image, recording the displacement and character
+shift there. The tests on the indicated tuples
+follow since all arguments can use these reference
+states simultaneously, even with repetitions.
+The resulting maps \eqref{wpa:uniform} preserve
+the forms and orbits at every state, and agree
+with the given maps at the reference states.
+
+For any pair of maps \eqref{wpa:uniform} satisfying
+these requirements we claim that
+\begin{equation}\label{wpa:size}
+                         |K_p|=|K_q|
+\end{equation}
+at each vertex and its chosen image. Indeed the
+argument of Lemma~\ref{wpf:maps} before its last
+weight comparison shows that twins go to twins
+and nontwins to nontwins. On the full set of
+states over $p$ the map is bijective to the full
+set over $q$. It preserves membership in the same
+part in both directions on these sets, since it
+also preserves unary orbits individually.
+A part containing a state over $p$ has exactly
+$|K_p|$ states over $p$, and likewise at $q$.
+This proves \eqref{wpa:size}.
+
+Now if there is no discrepancy, start from the maps
+in Lemma~\ref{wpf:maps}. At a reference state and
+its chosen image the part sums agree. Apply
+\eqref{wpa:total} and \eqref{wpa:size} for the
+resulting uniform maps. Since the individual
+weights are nonzero and their ratio is prescribed
+by the unary path and shift, this gives exactly
+\eqref{wpa:cross}. Conversely that equation and
+\eqref{wpa:size} give equality of part sums at
+all states for the uniform maps, proving sufficiency
+by Lemma~\ref{wpf:maps}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wpa:main}]
+Each activity test uses loops with identity
+projections. For the parts we need the finite
+lists of realizable ratios, with one common
+displacement between vertices on the same side
+and other projections prescribed as identities.
+Then the remaining tests of \S\ref{wpa:maps}
+use only crossings. The discrete alternatives
+and all scalar readings here range over finite
+sets, and each test concerns existence of paths
+with finitely many comparisons and finite
+readings. At the level the paths in $R$ need
+only have the required projections at that
+level. For each such problem answers at all
+sufficiently high levels equal the profinite
+answer, by density for finite observations and
+compactness for the simultaneous requirements.
+In particular the active sets stabilize first,
+then the ratios, coefficients and deletions
+at every successive round, then the last
+comparison. This proves the theorem.
+\end{proof}

@@ -1,0 +1,612 @@
+\section{Connected tables at the same ternary facets}\label{tc:chapter}
+
+\begin{thm}\label{tc:main}
+In Theorem~\ref{trn:main}, including the general
+version from Theorem~\ref{ts:main} with the added
+matchings, replace the nowhere zero tables by
+arbitrary connected tables with full projections.
+In particular on five sites with a single full
+letter, rational facets of sizes at most three
+and constant trivial character tables, cancellation
+over a number field against all concise tensors is
+decidable whenever every Fourier table has full
+projections.
+\end{thm}
+
+At an active vertex the distinguished letter can
+now miss some opposite letters. A connected table
+at such a vertex can give a state matrix of rank
+larger than one. We will retain the whole matrix.
+Two types of labels replace the separation into
+unary factors. When the output letter is prescribed
+by the input letter we get a finite abelian group
+of rows. Otherwise we get a cyclic sequence of
+projective rows, and the output letter at a given
+position is either prescribed or unrestricted.
+The two constructions will use different ways of
+reading the external matrices in a sum.
+
+\subsection{The full state matrices}\label{tc:full}
+
+Make the reductions to fixed states, split equations,
+ternary matching components and connected transition
+graphs as in \S\S\ref{ts:chapter} and \ref{trn:contract}.
+Use the same treatment of binary matchings, the same
+active vertices and conflicts, including images under
+the return group $\Pi$, and the same fold of conflict
+vertices. These steps use only preservation of letters
+at conflicts, the equations on the matchings and
+the two-component tables, and full projections on
+the other tables at the selected types. As before,
+after folding use one connected transition component
+per vertex retaining the difference of sums.
+Use the reference identifications at active vertices,
+so the transition at $s$, the reference letter at
+the vertex in question, preserves the state. Here
+and below the reference at a nonconflict active vertex
+is its distinguished letter. Use the decompositions
+of the stars into unary factors and retain the unary
+factors of ternary matchings. For now take no extra
+copies of stars.
+
+Call a connected table with full projections and with
+at least one active endpoint an external table. Here
+we exclude the matchings, chosen edges and stars
+already treated separately. Use the notation
+\[
+                   M(a,c)U(x,w)=M(b,d)V(y,t)
+\]
+for its equation on transitions at the two endpoints,
+the first active. Both state matrices are nowhere zero.
+Indeed they have nonempty support by the nonzero
+term on one side and the product equation. Apply
+Lemma~\ref{cs:slices}. The single letter $s$ reaches
+every positive state at the first vertex. They must
+all have the same support row. The same holds on
+the negative side by reversal, and the supports
+project onto all states. This proves the assertion.
+It applies also to a loop after contraction, since
+the matrix equation tests independent transitions
+there. Consequently
+\begin{equation}\label{tc:support}
+                   M(a,c)\ne0\ \Longleftrightarrow\
+                   M(b,d)\ne0
+\end{equation}
+on every pair of occurring transitions.
+
+Read the two state rows $U_x,V_x$ at the same active
+state $x$. For any two such states, proportionality
+of the first rows with a given scalar is equivalent
+to proportionality of the second rows with that
+scalar. Indeed use the transition at $s$ and, for
+each positive opposite state, the inverse transition
+at a letter neighboring $s$. The reverse argument
+applies at negative states. We use the transpose
+at a second active endpoint.
+
+\subsection{Transitions prescribed by their input letter}\label{tc:group}
+
+First suppose that at an active vertex $v$ the letter
+map is a permutation $\pi$ independent of the state.
+Write $P_a$ for the resulting permutation of the
+common state set at letter $a$. Thus $\pi(s)=s$
+and $P_s=1$. This case includes conflicts, and
+every binary active vertex.
+
+At each external incidence and for every $a$ there
+is a vector $d_a$ with entries in $\mu_m$ such that
+\begin{equation}\label{tc:increment}
+             U(P_a x,w)=d_a(w)U(x,w)
+\end{equation}
+for all $x,w$. This holds at $s$. Suppose it holds
+at letter $a'$ and the two letters have a common
+neighbor $c$. Take the transition at $w$ with input
+$c$, giving $d,t$ at the opposite vertex. For all
+$y$ the equation at $a'$ gives
+\[
+       V(y,t)=
+       \frac{M(a',c)}{M(\pi a',d)}\,d_{a'}(w)^{-1}U(y,w)
+\]
+by bijectivity of $P_{a'}$. Use this at $y=P_a x$
+in the equation at $a$ to obtain \eqref{tc:increment}
+there. All divisions are valid by \eqref{tc:support}
+and the ratios are in $\mu_m$ since the state
+entries are. The common-neighbor steps reach every
+letter by connectedness.
+
+Choose a base state $x_0$, fixed by $\Pi$. At a
+fixed conflict use the particular fixed state selected
+in \S\ref{trn:evaluate}, making that selection now.
+At all external incidences take the simultaneous
+label of $x$ consisting of the vectors
+$U(x,w)/U(x_0,w)$ over the respective $w$. Denote
+this label by $u_v(x)$. By \eqref{tc:increment} and
+connectedness of the transition graph, its image is
+exactly the abelian group $A_v$ generated by the
+increments $d_{v,a}$, now taking all incidences
+together. In fact one can apply any word in the
+$P_a^{\pm1}$ to $x_0$. Its order $|A_v|$ is at
+most $m^2$, since there are at most two remaining
+letters. Every transition with label $u$ and letter
+$a$ gives
+\begin{equation}\label{tc:permutation}
+            (a,u)\longmapsto(\pi a,d_{v,a}u),
+\end{equation}
+and every such labeled transition occurs. The
+external rows on both sides are determined by $u$,
+by \S\ref{tc:full}. We require no action on these
+labels in the product equations. In particular one
+may multiply all the external labels used at $v$
+on both sides by any one element of $A_v$. The
+transition rule still holds.
+
+\subsection{Projective rows when both outputs occur}\label{tc:cycle}
+
+At every other active vertex there are two remaining
+letters and all four pairs of remaining letters occur.
+Indeed the matrix counting the pairs has equal
+positive row and column sums. For a two by two
+matrix of this kind the support is a permutation
+or the full square.
+
+At an external incidence both remaining letters
+have the same neighbor set $B$. This follows from
+\eqref{tc:support}, using the same input and either
+output at the first vertex, and all opposite output
+letters. Write $I$ for the intersection of $B$ with
+the neighbors of $s$. It is nonempty by connectedness.
+Set $R_a(c)=M(a,c)/M(s,c)$ for the remaining
+letters $a$ and $c\in I$. On an opposite transition
+out of $w$ with input $c\in I$ the output $d$ also
+belongs to $I$. For every remaining transition at
+$v$, the equation at $s$ together with that at $a$
+gives
+\begin{equation}\label{tc:relative}
+             U(y,w)/U(x,w)=R_a(c)/R_b(d).
+\end{equation}
+Comparing two inputs $a,a'$ with the same output
+$b$ shows that $R_a(c)/R_{a'}(c)$ is constant on
+$I$. Indeed fix the two corresponding transitions
+and $w$ and vary $c$. Write $R_a(c)=\alpha(a)R(c)$.
+Then \eqref{tc:relative} has the form
+\[
+               U(y,w)/U(x,w)=
+                   \gamma(w)\alpha(a)/\alpha(b),
+\]
+where $\gamma(w)\in\mu_m$ is independent of the
+first transition. Use one fixed $c\in I$ to define
+it, and use a transition with $a=b$ for the order
+assertion.
+
+Take the tuple of projective rows, one per external
+incidence. Include also these same rows at each
+translate of the state by $\Pi$. Under every remaining
+transition this tuple is multiplied by one fixed
+tuple of projective increments, by the last formula
+also at the translates. The distinguished transition
+is the identity on states. By connectedness the
+tuple values therefore form one cycle of length
+$h_v\mid m$. Number its positions by $j\in\Z/h_v$
+from the value at one fixed state. This position
+is invariant under $\Pi$, since translating a path
+from that state does not change the increments of
+positions. The remaining transition bijects the
+product of the two letters with the states of
+position $j$ onto the corresponding product at
+$j+1$.
+
+Fix one representative state at each position.
+At each external incidence $l$ write the two rows
+of a state as the two representative rows multiplied
+by the same scalar $u_l(x)\in\mu_m$, using
+\S\ref{tc:full}. At position $j$, the set $E_j$
+of remaining letter pairs occurring there is again
+a permutation or the full square, by equality of
+the two sizes and the degree count. On each such
+transition
+\begin{equation}\label{tc:local}
+        u_l(y)/u_l(x)=r_{l,j}(a,b)\in\mu_m ,
+\end{equation}
+determined by the pair and the position by
+\eqref{tc:relative} and the representatives. We
+need just the following two cases.
+\begin{enumerate}
+\item All $E_j$ are permutations. Use exactly
+these permutations and the indicated ratios,
+which at each position depend only on the input
+letter.
+\item Some $E_j$ is full. Then at every external
+incidence the two remaining rows of $M$ are
+proportional on the entire opposite alphabet.
+Indeed compare two transitions there with the same
+input and different outputs. The two source rows
+of $U$ are proportional and so are the two target
+rows of $V$. Dividing their product equations on
+the common support gives the same ratio of the
+two output rows of $M$ at every neighboring
+letter, since every output letter occurs at
+the opposite end. The zeros agree as well.
+In this case permit all remaining pairs at
+every position, with the rule
+\begin{equation}\label{tc:any}
+       r_{l,j}(a,b)=\gamma_{l,j}\alpha_l(a)/\alpha_l(b)
+\end{equation}
+for suitable $\gamma_{l,j}\in\mu_m$. In fact
+the formula follows on occurring pairs from
+\eqref{tc:relative} by using the row representatives,
+with $\alpha_l$ the proportionality factors of
+the remaining rows. Their ratios belong to $\mu_m$
+by using the full position in \eqref{tc:local}.
+It follows also that $\gamma_{l,j}\in\mu_m$ at
+every position.
+\end{enumerate}
+Here positions and the $u_l$ are the only labels
+needed at these vertices for the external tables.
+
+\subsection{Reading and changing both ends}\label{tc:read}
+
+For each external table use a coefficient on each
+side read from the original matrix. At the vertices
+of \S\ref{tc:group} use representatives of the
+specified group labels, at those of \S\ref{tc:cycle}
+use the position representatives, and at inactive
+vertices use the original states or their row or
+column labels. Multiply this coefficient by the
+scalar $u_l$ at each incidence of \S\ref{tc:cycle}.
+This reads every original entry correctly. Indeed
+one can replace the first argument by its representative
+with the scalar correction, then the second, using
+the entire row and column statements. Equality of
+rows at a group label means there is no correction
+there.
+
+The same rule gives valid new matrices whenever
+the indicated transition rules hold, using original
+labeled transitions at inactive ends. To check this,
+first use only letter pairs occurring at the indicated
+labels or positions. At each end pick any original
+transition with that pair and that label or position.
+The two choices are independent. For a position,
+replacing its actual two scalar values by new
+ones with the same ratio multiplies both sides
+of the equation by the same number. At a group
+label the target label is correct by
+\eqref{tc:permutation}, also for a shifted label.
+Thus the two new entries obey the equation.
+For an additional pair under \eqref{tc:any}, take
+an occurring pair there with the same input.
+The change in the output row of $M$ is a constant
+factor, canceled by the change in the prescribed
+ratio. This holds on the whole opposite alphabet,
+including any zeros. We may therefore make the
+two changes in succession. The distinguished
+transitions use identical scalar values and labels
+on the two sides. This proves the check, including
+for a loop.
+
+At a conflict the group label in the regular action
+of \S\ref{ex:split} is simply the homomorphism
+$F_v\to A_v$ sending $p_a$ to $d_{v,a}$. At a fixed
+conflict the chosen evaluation gives label one on
+both sides. Include this homomorphism among the
+readings for the quotient of \S\ref{trn:lift}, so
+that the reconstructed fixed states all have that
+same label. At other vertices we keep the given
+return actions on states and require equivariant
+transitions. No equivariance of the individual
+external matrices or their labels is required, as
+in \S\ref{trn:contract}.
+
+Now perform the addition of star copies of
+\S\ref{ts:add}, with the return actions as in
+\S\ref{trn:contract}. Pull all the external labels
+and scalars back to the enlarged state sets. The
+rules above remain valid, and no new group label,
+position, or allowed letter pair is needed.
+
+\subsection{Separating the sums by characters and positions}\label{tc:fourier}
+
+Split the conflicts as in \S\ref{ex:split}. Let
+$\mathbf j$ record the positions of the vertices
+of \S\ref{tc:cycle}, all of which are interiors.
+Let $\mathbf u$ be the group labels at the vertices
+of \S\ref{tc:group}, omitting the fixed conflicts
+where we use one. For $\epsilon=0,1$, use
+\[
+                         A^\epsilon(\mathbf u,\mathbf j)
+\]
+for the sum on inactive vertices with all their
+internal factors and all the external coefficients
+of \S\ref{tc:read} on that side. This includes
+external coefficients with two active ends. The
+correction scalars $u_l$ are kept at the respective
+interior vertices as unary factors. All other
+factors, including the star factors and the overall
+positive multiplier $\Omega$, are used just as in
+\S\ref{ts:stars}. Thus the dependence of the
+external coefficients on the active states is
+entirely through $\mathbf u,\mathbf j$.
+
+Expand simultaneously for both sides
+\begin{equation}\label{tc:characters}
+         A^\epsilon(\mathbf u,\mathbf j)=
+            \sum_{\psi} A^\epsilon_\psi(\mathbf j)
+                       \prod_v \psi_v(u_v)
+\end{equation}
+using characters of the product of the $A_v$.
+Keep one term giving a nonzero difference. In
+the resulting formulas the interior factors
+$\psi_v(u_v)$ join the other unary factors, and
+at an ordinary conflict the character joins
+$\theta_v$ via $F_v\to A_v$. In particular the
+proof of Lemma~\ref{ex:period} is unchanged.
+
+There is an important converse to using just this
+term. If constructions satisfying the rules already
+given yield a nonzero difference for this term,
+some actual choice of external matrices has a
+nonzero difference. Indeed shift all the group
+labels used in reading the external matrices by
+independent constants $z_v\in A_v$, leaving every
+other factor unchanged. These are valid changes
+by \S\ref{tc:read}. The Fourier coefficient of
+the actual difference as a function of these
+constants at $\psi$ is exactly the selected
+difference. This argument also works for a vertex
+with return action since the transitions do not
+change and the equations are tested on all states.
+
+Use the boundary projections and contractions
+of \S\S\ref{ex:characters}--\ref{ex:modes} with
+the fixed-copy tests of \S\ref{trn:evaluate}.
+At a component $D$ add to its boundary indices
+the positions of all its interior vertices from
+\S\ref{tc:cycle}. At such a vertex take only states
+of the indicated position in forming the coefficient
+sums $p_D$. The contraction \eqref{ex:contract}
+now sums also over these added indices, using
+$A^\epsilon_\psi(\mathbf j)$ inside the summation
+and the overall factor $\Omega^\epsilon$.
+The formula follows by expanding the sums over
+positions before summing independently on the
+components $D$. In particular the choice of one
+tuple of boundary projections still uses a single
+linear expansion on the two sides, and the factors
+$A^\epsilon_\psi(\mathbf j)$ do not depend on the
+free group arguments.
+
+At each $D$ retain one orbit of its entire tuple
+of indices under simultaneous addition of one,
+as in \S\ref{ex:sector}. The contraction is
+multilinear in the resulting vectors. Every
+interior position has period dividing $m$.
+Consequently the orbit length divides $P=2m$
+in the absence of fixed copies, and is $L$ with
+the choice in \S\ref{trn:evaluate} otherwise.
+This includes a component without boundary, where
+the length may now exceed one. A tuple with no
+indices has length one. The sector restriction of
+\S\ref{ex:sector} still works, since the remaining
+transitions increase every indicated position by
+one. At an interior vertex with return action the
+position is invariant. All fixed-state sums use
+the same sector convention.
+
+\subsection{The independent comparisons with the new labels}\label{tc:compare}
+
+We specify a possibly larger finite group $H$
+of comparison types for a component $D$. Only
+a bound on its exponent will be needed. Keep
+the boundary rules and the connected block
+equations of \S\ref{ex:sector}. At all interior
+vertices keep the rules \eqref{ts:ind} on stars
+and on matching unary factors. As there, the
+star shifts $\lambda_{w,e}$ are included only
+when passing between independent comparisons
+and common systems, by \eqref{ts:eta}. In place
+of the other interior unary rules use the
+following data.
+\begin{enumerate}
+\item At a vertex of \S\ref{tc:group} keep
+one label in $A_v$ and the weight $\psi_v$ of
+that label. A type prescribes a permutation of
+the remaining letters and a multiplying element
+of $A_v$ for each input letter. For any actual
+step use \eqref{tc:permutation}.
+\item At a vertex of \S\ref{tc:cycle} keep
+one unary scalar in $\mu_m$ per external incidence
+with its own weight equal to that scalar. In the
+first case there a type prescribes a permutation
+of the remaining letters and one multiplier in
+$\mu_m$ per input letter at each incidence. At
+the step out of position $j$ use the permutation
+$E_j$ and the multipliers of \eqref{tc:local}.
+\item In the second case of \S\ref{tc:cycle}
+use the same scalar labels. Permit all remaining
+letter pairs. A type specifies a factor in $\mu_m$
+per incidence, to be multiplied by
+$\alpha_l(a)/\alpha_l(b)$ on a transition from
+$a$ to $b$. At the step out of position $j$ use
+the factors $\gamma_{l,j}$ of \eqref{tc:any}.
+\end{enumerate}
+
+These are conditions on independent systems, with
+positions used only to choose the types of the
+steps. For multiplication of types use composition
+in order of travel. In the first two rules compose
+the permutations and multiply the increments,
+using the output letter of the first permutation
+as input to the second. In the last rule multiply
+the specified factors, since the other ratios
+telescope. Use the direct product over all vertices
+with the boundary group of shifts, and denote
+the type at step $t$ by $g_t$. Every element of
+this finite group has order dividing $2m$. Indeed
+the permutations have order dividing two, and
+squaring leaves just increments of exponent
+dividing $m$.
+
+For comparisons the rule on products of fresh
+systems is now to multiply the $A_v$-labels or
+the unary scalars in the two systems, respectively.
+The weights multiply. Pass the multiplier letter
+from the first comparison to the second, as before.
+The rules compose exactly by the indicated group
+law, including on inverses. At the identity type
+identity comparisons work. The rule on the
+$A_v$-labels is imposed at every state, also if
+the scalar weight is a nonfaithful character.
+At vertices with $\Pi$ use equivariant transitions
+and sum over the fixed states as in
+\S\ref{trn:contract}. For products use the diagonal
+action, which gives the product of the two fixed
+sets. We can retain translates of all state labels
+for the orbit counts without imposing any invariance
+condition on their individual values.
+
+The uniform bounded span assertion for the spaces
+$V_g$ of pairs of sums holds as before. In fact
+the new labels are of bounded cardinality individually
+and are carried by partial bijections at fixed
+letter pairs. Include the translates at vertices
+with return action. On a connected transition
+component the simultaneous tuple still has bounded
+cardinality by \S\ref{pc:records}, independently
+of all the numbers of incidences. Use the argument
+of Lemma~\ref{sx:bounded}, with the orbit counts
+of \S\ref{trn:contract}. It applies to every type.
+All group labels already lie in the indicated
+finite groups. For arbitrary scalar factors with
+transition ratios in $\mu_m$ use the common
+normalization on each connected component as
+in \S\ref{ex:sector}. This normalization is
+used only for scalar weights and rescales the
+two compared sums together.
+
+For every starting time and length, the relation
+\eqref{ex:step} with \eqref{ts:eta} follows by
+consecutive transitions with exactly these types.
+In particular in the rules for the positions the
+actual target labels are present at the next
+position. Multiplying target boundary factors by
+$\zeta_b^l$ and interior star factors by
+$\lambda_{w,e}^{-l}$ after $l$ steps gives the
+required independent comparison, without changing
+any of the new labels.
+
+For clarity the proofs of Lemma~\ref{ex:span} and
+\S\ref{trn:short} apply to these possibly noncommuting
+types with $2m$ in place of $|H|$ in all multiples
+and order bounds. Taking $2m$ repeats of a comparison
+gives identity type, and a word of period dividing
+$P$ repeated to length $P\cdot 2m$ has product
+one. For the first assertion of Lemma~\ref{ex:span}
+in the diagonal case this gives
+$\eta_D^{P\cdot 2m}=1$ when there are no fixed
+copies. The common ratio argument uses a comparison
+and the inverse of another of the same type.
+In the product construction the prefix products
+$G_i$ in order of travel give
+$G_i^{-1}G_{i+1}=g_{t+i}$ without commuting any
+steps. In \S\ref{trn:short} the types admitting
+a comparison with nonzero first sum again form
+a subgroup by closure and finiteness. Repeating
+the first $P$ steps retains all interior position
+rules, in addition to the ordinary boundary rules.
+The shortened word again closes with a length
+divisible by $P\cdot 2m$ and the prescribed root
+orders. If starting at the positive time in the
+all-one case, the interior positions at time $-1$
+are correct since their periods divide $P$.
+Thus the two-coordinate calculation \eqref{trn:ratio}
+is unchanged. Throughout these constructions
+assign position $j+t$ to a vertex of initial
+position $j$ at sector $t$, reducing by its own
+period. No position count or number of vertices
+enters the bound on the sector length.
+
+\subsection{Bounding the roots and returning to matrices}\label{tc:end}
+
+Apply the order argument of \S\S\ref{ts:orders}
+and \ref{trn:short}. At the ordinary conflicts
+the characters contributed by \eqref{tc:characters}
+have order dividing $m$ and can be included in
+the bounded quotient. With the chosen vectors
+or their indicated coordinate spans, the new
+coefficients $A^\epsilon_\psi(\mathbf j)$ in the
+contractions are constants independent of all
+roots to be changed. An interior position introduces
+no root variable of its own. Thus the only local
+conditions away from components with boundary
+are the same monomial conditions on $\eta_D$
+when the identity space is diagonal. There are
+still boundedly many components with boundary,
+and the only factors in the difference beyond
+the constant coefficients are the same monomials
+from the ordinary conflicts, $\Omega$, and
+\eqref{trn:ratio} as applicable. In particular
+the exponents in the grouped variables are bounded
+separately at each component. The Smith form and
+interpolation argument gives uniformly bounded
+orders, and the independent comparisons yield
+actual bounded systems by multilinearity as before.
+All sizes are bounded effectively by the input,
+using the bounded orders, exponent and simultaneous
+label counts.
+
+Reunite the boundary vertices using \S\ref{ex:join}
+and \S\ref{trn:lift}, keeping the bounded readings
+of \S\ref{tc:read}. At interior vertices use the
+new labels and positions in that same reading.
+For the moment retain the Fourier term selected
+in \eqref{tc:characters}. The expansions of the
+weighted sums, the selection of an ordinary
+conflict orbit and the choice of one set of
+evaluations at the fixed conflicts work as there.
+The added positions are independent of the variables
+in these expansions, and the interior weights on
+the group labels are exactly the character factors
+in the selected term. Restore the star factors.
+The resulting difference for this term is nonzero.
+By the shift argument of \S\ref{tc:fourier} one
+choice of shifts now gives the actual nonzero
+difference, with all the external matrices read by
+\S\ref{tc:read}. Remove the character weights used
+in the computation of that coefficient.
+
+It remains to bound the inactive vertices. At
+each external incidence there keep the original
+row or column label on the full alphabet, as in
+\S\ref{pc:rows}. This is a bounded label by that
+section and propagates by partial bijections on
+letter pairs, since the original external table
+was connected with full projections and we used
+connected transition components at both ends.
+It supplies the coefficient against any active
+representative on its respective side. Keep these
+labels also at the corresponding occurrences of
+\S\ref{pc:records}. The proof for the inactive
+system of \S\ref{sx:end} and Corollary~\ref{sx:extra}
+applies with these labels, and with return actions
+as in \S\ref{trn:contract}. More explicitly, the
+difference after the bounded active choices is
+multilinear in the inactive counts since every
+external entry reads only the label of its inactive
+state if present. In the construction of
+\S\ref{bi:chapter} these labels are ordinary
+labels unaffected by the additional coordinates.
+All reconstructed transitions on these labels
+come from original ones, so \S\ref{tc:read}
+applies. The necessary origin test on the inactive
+system still applies. In particular at a contracted
+inactive ternary vertex the projections are all
+full and the compatible letter is fixed by its
+return group.
+
+Finally restore the matching components, and the
+coefficient field and trivial vertex actions as
+in \S\S\ref{ts:matching} and \ref{trn:lift}.
+All flow conditions are unchanged except for the
+same valid folds and additions as there. This
+gives the bound of Corollary~\ref{cp:universal}
+and proves Theorem~\ref{tc:main}.

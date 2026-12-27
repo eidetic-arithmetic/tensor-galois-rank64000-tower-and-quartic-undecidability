@@ -1,0 +1,335 @@
+\section{Disconnected supports given by partial matchings}\label{ms:chapter}
+
+A table has \emph{matching support} if each row and each column
+has at most one nonzero entry.  The corresponding partial
+bijections of letters can have unrelated domains, images and
+permutations, even for different characters of the same group.
+
+\begin{thm}\label{ms:main}
+Over a number field take five sites, a singleton full digit and
+arbitrary Galois facet alphabets.  After the preliminary tests of
+\S\ref{cp:lists}, suppose each table $m_{ij,H,\chi}$ either
+has matching support or is a nonzero constant on its entire
+domain.  Cancellation against all concise tensors is decidable
+by finite computations on these tables.  There is no bound on
+the number of components in the hypothesis, or any restriction
+on the ratios of the nonzero entries of a matching.
+\end{thm}
+
+We give the criterion first.  Its witnesses use two different
+ways of removing extra letters.  Vectors of given parity
+remove letters on which some walk is undefined.  A virtual
+permutation set removes the remaining letters moved by a
+closed walk.
+
+\subsection{The finite criterion}\label{ms:criterion}
+
+Use the orbit graphs with edge specifications and the equation
+\eqref{cp:flow} of \S\ref{cp:groups}.  Call an edge a matching
+edge if its table $M_e=m_{ij,J,\chi_e|_{C_J}}$ has matching
+support, including a one by one nonzero table.  First ignore
+the other edges, retaining them for \eqref{cp:flow}.  Take
+a connected component $D$ of matching edges with at least
+one edge.  This is a graph on the orbit vertices.
+
+At each vertex $v$ of $D$ of type $i$ and group $H_v$ choose
+one letter $a_v\in Y_i^{H_v}$.  For an edge representative
+from $z$ to $w$ transport the two choices to $a_z,a_w$.
+Keep the assignments for which
+\[
+               M_e(a_z,a_w)\ne0\qquad(e\in D).
+\]
+An assignment is determined by one root letter, since the
+supports are matchings.  For such an assignment $a$ record
+\begin{equation}\label{ms:values}
+ \begin{split}
+   c_e(a)&=M_e(a_z,a_w),\\
+   n_{e,I}(a)&=m_{ij,I,0}(a_z,a_w)\qquad(I\le J),\\
+   c(a)&=\prod_{e\in D}c_e(a).
+ \end{split}
+\end{equation}
+The $n_{e,I}$ are positive since a nonzero entry needs a
+fixed letter.  Use the even $m$ of \S\ref{cp:groups} and
+write $\mu_m$ for the group of complex $m$th roots of unity.
+Partition the assignments by the relation
+\begin{equation}\label{ms:packet}
+ a\sim b\quad\Longleftrightarrow\quad
+    c_e(a)/c_e(b)\in\mu_m\ \text{for every }e,\qquad
+                n_{e,I}(a)=n_{e,I}(b)\ \text{for every }e,I .
+\end{equation}
+The test for failure is that for some such graph and component
+\begin{equation}\label{ms:failure}
+                     \sum_{a\in P}c(a)=0
+                       \quad\text{for every part }P .
+\end{equation}
+An empty assignment set passes this test for failure.
+
+Here are explicit finite bounds on the graphs to check.  For
+each type $i$ and group $H$ keep at most
+\[
+               1+\sum_{s=0}^{|Y_i|}|Y_i|^s
+\]
+vertices.  For each pair of vertices and specification of
+cosets, subgroup and character, use at most $N$ parallel edges
+of this specification, where $N$ is a common multiple of $m$
+and the exponents of the $B_H$.
+
+Indeed if a graph works, order the assignments in its indicated
+component.  Within that component identify vertices of the
+same type and group having the same tuple of chosen letters
+in this order.  At any vertex the tuples have length at most
+$|Y_i|$ by uniqueness of extension from one letter.  Every
+assignment descends and every new assignment lifts.  The
+component stays connected with the same assignment set, also
+when empty.  Outside the component identify all vertices of
+each type and group separately.  The vertex equations persist
+by pulling back the vertex values.  Reduce each positive edge
+multiplicity modulo $N$ to a number from $1$ to $N$.  The
+assignment set and partition are unchanged by retaining at
+least one copy.  Within a part all ratios of the terms in
+\eqref{ms:failure} are unchanged as well, and the vertex
+equations persist.  This proves the bounds.
+
+\subsection{Reading the assignments in a discrepancy}\label{ms:extract}
+
+Suppose cancellation fails and take a matrix discrepancy by
+Theorem~\ref{cp:all}.  At each vertex restrict to one component
+of the transition graph fixed by $H_v$, using all letters of
+$Y_i^{H_v}$.  Choose a tuple of components retaining a nonzero
+difference of sums.  At an ignored edge \eqref{cp:matrix} on
+these choices makes the two entries equal across every pair
+of transitions.  They are therefore constant with the same
+value on both sides, by connectedness and insertion of
+reversals to equalize lengths.  The value is nonzero since
+the difference persists.  Remove these common factors.
+The remaining sums factor over the matching components.
+An isolated vertex contributes the same cardinality on both
+sides by its bijection.  Thus some component $D$ as above has
+different sums.
+
+For clarity let $F=\Q(\zeta_m)$, and use the group
+\[
+ \mathcal L=
+     (F^\times/\mu_m)^{E(D)}
+       \times\prod_{e\in E(D)}\prod_{I\le J_e}\Q_{>0}^{\times}.
+\]
+Here $E(D)$ is the edge set and $J_e$ the subgroup at $e$.
+Since $m$ is even the roots of unity of $F$ are precisely
+$\mu_m$ \cite[Ch.~2]{Washington}.  Thus $\mathcal L$ is
+torsion free and the complex group algebra on any finitely
+generated subgroup is a Laurent domain.  Write $\ell(a)$
+for the list in \eqref{ms:values} of the individual entries
+modulo $\mu_m$ and the positive counts, giving an element of
+$\mathcal L$.
+
+For a tuple $x$ of states with all $U_e$ entries nonzero on
+$D$, let $u(x)$ be their product and $\ell^-(x)$ their list
+modulo $\mu_m$ together with the corresponding positive
+auxiliary entries at all $I\le J_e$.  Use $v(y),\ell^+(y)$
+similarly on the right.  The product of the local bijections
+matches the pairs $(a,x)$ with all entries nonzero to the
+corresponding pairs $(b,y)$ on the right.  Indeed the choices
+lie in the specified fixed components, and \eqref{cp:matrix}
+preserves nonvanishing in both directions.  It preserves
+the products of the two lists coordinate by coordinate, also
+for the auxiliary entries.  Consequently
+\[
+  \left(\sum_a c(a)[\ell(a)]\right)
+  \left(\sum_x u(x)[\ell^-(x)]-\sum_y v(y)[\ell^+(y)]\right)=0 .
+\]
+The second factor is nonzero already under augmentation.
+The first must vanish, exactly \eqref{ms:failure}.
+
+\subsection{A partial bijection at every edge}\label{ms:walk}
+
+Conversely fix a graph and component satisfying
+\eqref{ms:failure}.  We describe the support permutations
+at the representative vertices using \emph{all} their letters.
+At an edge choose representatives $gH_v,g'H_{v'}$ of its
+cosets.  Pull the support matching back by
+$(a,b)\mapsto(ga,g'b)$, keeping only letters for which the
+two images are $J$-fixed.  This gives a partial bijection
+\[
+                  f_e:Y_i\dashrightarrow Y_j
+\]
+with a nonzero weight on its domain, from the table $M_e$.
+At a vertex include the permutations of $Y_i$ by $H_v$ as
+additional loops for the purpose of taking walks.  One may
+use all edges and loops in either direction, using the inverse
+partial bijection in reverse.
+
+Similarly, at $I\le J$ if the auxiliary table $m_{ij,I,0}$
+is a matching, it gives a partial bijection $f_{e,I}$ extending
+$f_e$.  For nested subgroups these auxiliary matchings extend
+one another as the subgroup decreases, because having a fixed
+letter persists.  An auxiliary table without matching support
+is a nonzero constant, and all still smaller subgroups have
+the same property since they retain two supported pairs sharing
+one endpoint.  At $1$ we will always use auxiliary matrices
+of ones.
+
+Let $P_v$ be the letters above $v$ on which every walk starting
+there is defined, including walks using the vertex loops.  Use
+only the original matchings $f_e$ and the loops to define $P_v$.
+These sets are found by successive deletion of letters missing
+a required image or inverse image.  Each $f_e$ carries $P_v$
+bijectively to $P_{v'}$ since a walk can be prefixed in either
+direction.  Put $R_v=Y_i\setminus P_v$.  Every auxiliary
+matching also carries $P_v$ bijectively to $P_{v'}$, and its
+other matched pairs are between $R_v$ and $R_{v'}$ by injectivity.
+Both sets are $H_v$-stable.
+
+Identify all $P_v$ with one set $P$ by a spanning tree.  Write
+$\gamma_e$ for the permutation of $P$ at $e$, the identity
+on tree edges.  The actions of the $H_v$ give permutations
+on $P$ too.  Let $\Pi$ be the group generated by all of these
+permutations.  The choices in \eqref{ms:values} are precisely
+the letters of $P^\Pi$.  Indeed any assignment can be followed
+along every walk and the tree forces all its letters to be the
+same under these identifications.  Conversely a fixed letter
+gives every required equality.  On arbitrary $a\in P$ write
+$c_e(a)$ and $n_{e,I}(a)$ for the weights along the pair
+$a,\gamma_e a$ under the above transports, extending the
+notation for fixed letters.
+
+\subsection{A finite set with weights}\label{ms:burnside}
+
+We will use two finite $\Pi$-sets $T^+,T^-$ carrying invariant
+weights $z(t)\in\mu_m^{E(D)}$.  They have the following properties.
+There is a $\Pi$-equivariant bijection
+\begin{equation}\label{ms:fullmap}
+              P\times T^+\longrightarrow P\times T^-,
+                         \qquad (a,t)\longmapsto(b,t')
+\end{equation}
+such that for each $e$ and $I\le J_e$
+\begin{equation}\label{ms:fullweights}
+              c_e(a)z_e(t)=c_e(b)z_e(t'),\qquad
+                            n_{e,I}(a)=n_{e,I}(b).
+\end{equation}
+Moreover
+\begin{equation}\label{ms:fullgap}
+     \sum_{t\in(T^+)^\Pi}\prod_e z_e(t)
+                 \ne \sum_{t\in(T^-)^\Pi}\prod_e z_e(t).
+\end{equation}
+
+To construct them put $\Lambda=\mu_m^{E(D)}$ and use the
+character $\psi(z)=\prod_e z_e$.  For each part of
+\eqref{ms:packet} take one fixed letter $a_0$ in it.
+Write $r(a)=(c_e(a)/c_e(a_0))_e\in\Lambda$ within that part.
+By \eqref{ms:failure} the sum of $\psi(r(a))$ there is zero.
+In $\Z[\Lambda]$ put
+\[
+          d=\sum_{z\in\Lambda}
+                     \operatorname{Tr}_{F/\Q}(\psi(z)^{-1})[z].
+\]
+Then $(\sum_a[r(a)])d=0$ for each part.  This follows by
+translation of the coefficients and the zero sum.  But
+$\psi(d)\ne0$ by orthogonality, since after expanding the
+trace the contribution of the identity embedding is
+$|\Lambda|$ and every other contribution is zero or the same
+positive integer.  This also works with no parts.
+
+Take an integral virtual $\Pi$-set $b$ with positive mark
+at $\Pi$ and zero marks at every proper subgroup, obtained
+from the triangular table of fixed counts by clearing
+denominators.  Use the signed product $bd$ for $T^+-T^-$,
+keeping the actual positive and negative copies and giving
+the $\Lambda$ entries trivial action.  The marks and $\psi(d)$
+give \eqref{ms:fullgap}.  Over each orbit of nonfixed letters
+in $P$, the two signs of $b$ are isomorphic on restriction to
+the proper stabilizer, by their fixed counts there.  This gives
+a bijection keeping both $a$ and the weight $z(t)$ unchanged.
+Over fixed letters use the matching of the two signs of $d$
+after multiplication by the lists $r(a)$ in each part, keeping
+the $b$ coordinate unchanged and reversing the matching for
+negative copies of $b$.  These bijections give
+\eqref{ms:fullmap}--\eqref{ms:fullweights}.  In particular
+the nonfixed letters require no invariance of the coefficient
+weights under $\Pi$.
+
+\subsection{Parity on the other letters}\label{ms:parity}
+
+We construct the data of \S\ref{cp:graph}.  At the representative
+$v$ use states
+\[
+            (x,t),\qquad x\in(\Z/2)^{R_v},\qquad
+                              t\in T^+\sqcup T^- .
+\]
+The two sides are given by the sign
+\[
+                (-1)^{\sum x_a}\operatorname{sign}(t),
+\]
+positive for the left and negative for the right.  Give them
+the $H_v$-action by permutation on the coordinates of $x$
+and by the indicated map to $\Pi$ on $t$.  At each vertex use
+the following involution on multiplier letters and states.
+\begin{itemize}
+\item At $a\in R_v$ keep $a$ and $t$ and add the basis vector
+of $a$ to $x$.
+\item At $a\in P_v$ keep $x$ and apply \eqref{ms:fullmap}
+to $(a,t)$, or its inverse when $t\in T^-$.
+\end{itemize}
+It switches the sides and is equivariant.  This supplies
+\eqref{cp:perm}.
+
+At $e$ take states $(x,t),(x',t')$ on the indicated side,
+transported back from the cosets by the chosen $g,g'$.
+Use a nonzero matrix entry just when
+\begin{equation}\label{ms:match}
+ \supp x\subseteq\operatorname{dom} f_e,\qquad
+       x'=(f_e)_*x,\qquad t'=\gamma_e t ,
+\end{equation}
+where transport of a vector gives zero outside the image.
+Use the entry $z_e(t)$ on either side when these conditions
+hold.  As always the edge matrices use just the states fixed
+by $J$ at the geometric endpoints.  Their transport around the
+orbit is therefore well defined.
+
+Equation \eqref{cp:matrix} holds.  Suppose the left product is
+nonzero.  Its two multiplier letters are paired by $f_e$.
+On $R_v$ the two basis vectors added are paired by the same
+map, so \eqref{ms:match} persists with both weights unchanged.
+On $P_v$ the two applications of \eqref{ms:fullmap} use the
+same direction because $t$ and $\gamma_e t$ have the same
+sign.  The outputs are still paired by $\gamma_e$ by
+equivariance, and \eqref{ms:fullweights} gives the equality
+of the weighted products, also in the inverse direction.
+The same argument starting on the right proves the assertion
+including the zero entries.
+
+For an auxiliary matching at $I\ne1$ use the indicator of
+\eqref{ms:match} with $f_{e,I}$ in place of $f_e$, now on
+the states fixed by $I$.  The verification is identical using
+the second equality in \eqref{ms:fullweights}.  For the other
+auxiliary equations of this edge use matrices of ones.  The
+support inclusions hold by extension of the partial bijections.
+
+To ensure fixed states at every vertex, add one more state
+on each side, fixed under the vertex group, with the identity
+letter transition.  For the primary and auxiliary matching
+conditions use entry one between these two new choices at
+the endpoints on each side and zero between new and old.
+Keep the prescribed constant auxiliary matrices all ones.
+This changes neither the equations nor the support inclusions.
+Outside $D$ take one fixed state on each side and the identity
+letter transition.  For edges outside $D$ use matrices of
+ones, including for their auxiliary equations.  This works
+even at an edge incident to $D$, since any such edge outside
+$D$ has a constant nonmatching table and so do its auxiliary
+tables.  For the auxiliary family, sum over all translates
+of all the specified edge families at each geometric pair and
+subgroup, using zero for an empty sum and replacing the matrices
+at $1$ by ones.  This is equivariant and satisfies the equations
+and inclusions by linearity and unions of positive supports.
+
+In the two sums \eqref{cp:distinguish} the added states on
+$D$ can contribute only together by connectedness, with equal
+term one.  In a contributing choice of old states the supports
+of the vectors $x$ must be carried bijectively along every
+matching, and preserved by the vertex groups.  Thus every
+letter in them admits every walk, impossible on $R_v$.  All
+vectors are zero.  Along the spanning tree all the $t$'s are
+the same, and the remaining edge conditions and the vertex
+groups say precisely that $t$ is $\Pi$-fixed.  The two sums
+therefore differ by \eqref{ms:fullgap}.  This is a matrix
+discrepancy and finishes the proof of Theorem~\ref{ms:main}.

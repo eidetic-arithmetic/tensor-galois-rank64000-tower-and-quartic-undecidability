@@ -1,0 +1,625 @@
+\section{Two rectangular components of rank one}\label{bi:chapter}
+
+A further class of disconnected tables can be included
+in Theorem~\ref{pc:main}. For this section call a table
+a \emph{two-block table} if its two geometric alphabets
+are partitioned into nonempty parts
+$A_0,A_1$ and $B_0,B_1$, respectively, and
+\[
+ M(a,c)=
+ \begin{cases}
+    \alpha(a)\beta(c)& a\in A_i,\ c\in B_i,\quad i=0,1,\\
+    0&\text{otherwise}
+ \end{cases}
+\]
+with $\alpha,\beta$ nowhere zero. Require also
+$(|A_0|,|B_0|)\ne(|A_1|,|B_1|)$. Use the whole
+geometric alphabets, so the table subgroup fixes both
+pointwise. The factors can be taken in $\Q(\zeta_m)$,
+using a row and a column in each block. This includes
+the graph of any surjection to a binary alphabet with
+unequal fiber sizes and arbitrary nonzero entries.
+
+\begin{thm}\label{bi:main}
+Under the general hypotheses of Theorem~\ref{pc:main},
+allow each Fourier table to have connected support
+on the participating letters, to have matching support,
+or to be a two-block table. Cancellation against all concise tensors is
+decidable by finite computations.
+\end{thm}
+
+\begin{cor}\label{bi:one}
+On five sites with a single full letter, one facet
+of size at most three and all others of size at most
+two, cancellation over a number field is decidable
+for arbitrary conditional lists.
+\end{cor}
+\begin{proof}
+A disconnected nonmatching support must use both
+binary letters in different components and three
+letters on the other side, giving the two fibers
+of sizes one and two.
+\end{proof}
+
+The state matrix for a two-block table can have
+arbitrarily many rows, but we can use a single
+eigenvalue of a finite-order operator. We will bound its order. Two points in the
+proof are that the relevant degree equations are
+linear at the chosen mode and that edges carrying
+these modes can be added between different endpoints
+of the same specification.
+
+\subsection{Local form of the equations}\label{bi:local}
+
+Apply the preliminary tests and the origin test in
+\S\ref{pc:chapter}, using projections and matchings
+as there. A two-block table has full projections and
+adds no requirement to this test. Start with a
+discrepancy. As in \S\ref{pc:chapter} use the families
+of \S\ref{mc:graph}, the splitting of
+Theorem~\ref{al:equivalence} and state entries in
+$\mu_m\cup\{0\}$, taking zero and one for auxiliaries.
+In splitting include also the row and column degrees
+of the support at each nonzero entry. These are
+multiplicative on products, so the proof of
+Theorem~\ref{al:equivalence} applies. In particular
+the block index at a two-block table is preserved
+whenever the product entry is nonzero.
+
+At each vertex first keep just the states fixed by
+the kernel of the action of its group on the letters.
+The transitions restrict by equivariance, and the sums
+do not change. Then use one connected component of the
+transition graph on the full alphabet, choosing the
+components to retain a discrepancy by partitioning the
+sums. They are stable under the vertex groups since a
+contributing tuple has fixed states in them. Restrict
+all matrices accordingly. In particular all members
+with full projections use the entire state sets.
+
+Consider a two-block table, whether primary or auxiliary.
+Some state entry is nonzero, by a contributing tuple
+and the support implications. Every state at either
+end has a nonzero entry against some other state.
+Indeed this holds on a union of components of the
+transition graph, by taking any letter at a nonzero
+row and a partner in the support, and likewise for
+columns and in reverse. Thus every transition preserves
+the block index, by the degree labels.
+
+For transitions with letters $a,b$ on the first
+side and $c,d$ on the second we also have
+\[
+             \alpha(a)/\alpha(b)\in\mu_m,\qquad
+             \beta(c)/\beta(d)\in\mu_m .
+\]
+In fact at a nonzero state entry take all input
+letters in $A_i,B_i$. Splitting gives that the product
+of the two ratios lies in $\mu_m$ for all these choices.
+Modulo $\mu_m$ the first ratio is therefore constant
+as $a$ varies in $A_i$ at the given state. Translation
+by that constant or its inverse carries the nonempty
+finite set of values of $\alpha$ on $A_i$ modulo
+$\mu_m$ into itself. The quotient is torsion free,
+so the translation is trivial. The other ratio is
+treated identically.
+
+\paragraph{Transport of rows.}
+For each $i$ the rows $U_x$ of the negative state
+matrix and $V_y$ of the positive one satisfy
+\begin{equation}\label{bi:transport}
+            V_y=\frac{\alpha(a)}{\alpha(b)} L_i U_x
+                  \qquad((a,x)\mapsto(b,y),\ a\in A_i).
+\end{equation}
+Here $L_i$ is an isomorphism of their respective
+complex spans. It is given by
+\[
+       (L_i u)(t)=\frac{\beta(c)}{\beta(d)}u(w)
+                       \qquad ((c,w)\mapsto(d,t),\ c\in B_i).
+\]
+To see well-definedness, use any fixed input $a\in A_i$
+at $x$. The product equation gives the displayed
+rule on $U_x$ independently of which transition into
+$t$ with output in $B_i$ is used. This gives a linear
+map on the span, and reversing the equation gives
+its inverse. In particular $L_0^{-1}L_1$ has finite
+order. Each $L_i$ takes the finite set of all
+$\mu_m$-multiples of the negative rows onto the
+corresponding positive set, by \eqref{bi:transport}
+in both directions.
+
+\paragraph{Auxiliary entries.}
+At each two-block member in a family we can replace
+all auxiliaries at subgroups of its subgroup, including
+itself if auxiliary, by constant state matrices of ones
+on both sides. Indeed any such auxiliary table $N$
+has full projections and contains both blocks in
+its support. Every state at either end has an active
+partner as above. If $N$ has no entries outside the
+blocks, it too must be a two-block table, by the
+hypotheses. Its factors can be chosen positive, so
+the two individual ratios proved above are one.
+Thus all pairs of transitions preserve $N$.
+
+Otherwise there is a supported pair between the
+blocks. Use the two zero-one state matrices at $N$.
+They satisfy \eqref{bi:transport} with factors one
+using just the within-block transitions, since the
+block indices are preserved and we are comparing
+supports. Say the extra supported pair is in
+$A_0\times B_1$, exchanging the indices if needed.
+For any row $U_x$ and any $w$ with $U_x(w)=1$,
+use these extra input letters at $x,w$. Then
+$V_y(t)=1$. The within-block formulas give
+\[
+                  (L_1^{-1} L_0 U_x)(w)=1 ,
+\]
+since the first transition uses block zero and the
+second block one. Hence $L_1^{-1}L_0 U_x\ge U_x$
+entrywise. This operator permutes the finite set
+of rows, so equality holds. The two transports
+on rows agree. Connectedness of the first transition
+graph implies all negative rows are identical, and
+likewise all positive rows. All columns are active,
+so the two matrices are already ones.
+
+In both cases the resulting local condition for
+every pair of transitions is
+\begin{equation}\label{bi:passive}
+                         N(a,c)=N(b,d).
+\end{equation}
+Omit the replaced auxiliaries from the remaining
+requirements, retaining \eqref{bi:passive}. Their set
+is closed on passing to smaller subgroups. In particular
+a primary two-block table now has no further auxiliary
+restrictions. These facts concern the individual
+families before summing their translates.
+
+\paragraph{Primary entries.}
+For a primary two-block member take an eigenbasis of
+$L_0^{-1}L_1$ and the corresponding basis obtained
+by applying $L_0$ on the positive side. Expand the
+rows in these bases. Each basis vector and its image,
+with the corresponding coefficients, give a pair of
+rank-one matrices satisfying the product equations
+separately. Indeed for an eigenvalue $\zeta_e^{-1}$
+write the two coefficients as $u^-(x),u^+(y)$ and the
+two basis vectors as $v^-(w),v^+(t)$. By
+\eqref{bi:transport},
+\begin{equation}\label{bi:shifts}
+  \frac{u^+(y)}{u^-(x)}
+     =\frac{\alpha(a)}{\alpha(b)}\zeta_e^{-i},\qquad
+  \frac{v^+(t)}{v^-(w)}
+     =\frac{\beta(c)}{\beta(d)}\zeta_e^{j}
+        \qquad(a\in A_i,\ c\in B_j).
+\end{equation}
+Before division these are the equations on the
+coefficients and vectors. Each function is nowhere
+zero by connectedness, since a coefficient occurs
+nontrivially by the definition of the span and a
+basis vector is nonzero. Thus these ratios are
+defined and are roots of unity. Multilinearity
+retains a discrepancy using one such pair per
+primary two-block edge $e$. Normalize the two
+one-variable factors at one state each, so their
+values are roots of unity.
+
+We may use arbitrary roots in this argument. On
+returning to an actual comparison it suffices to have
+a discrepancy over $\C$ with the rational auxiliaries
+specified. The primary equations with the required
+zeros form linear systems over $\Q(\zeta_m)$. Expand
+each primary pair in a basis over this field extended
+to $\C$ and use multilinearity to obtain a discrepancy
+over the required field with the same state sets.
+
+Denote these primary edges by $E_*$. We will allow
+any roots $\zeta_e$ and one nonzero factor at each end
+satisfying \eqref{bi:shifts}. Under the local letter
+conditions the product of the two factors satisfies
+the full product equation. All other primary entries
+and the remaining auxiliaries use only the two kinds
+of support in \S\ref{pc:chapter}.
+
+\subsection{One Fourier coefficient of the degree equations}\label{bi:degree}
+
+Carry out \S\S\ref{pc:walks}--\ref{pc:records} using
+the remaining members of the families, omitting $E_*$
+and the replaced auxiliaries. Keep the full alphabet
+requirements. Use the actual factors at $E_*$ in
+the sums when retaining a part. The omitted factors
+are nowhere zero, so the arguments for complete
+components and arrays are unchanged. The local
+conditions of \S\ref{bi:local} hold on the original
+transitions and hence at every applicable occurrence
+on the arrays. They persist at reconstruction since
+the transition labels used at the full alphabets
+come from actual transitions. Let $D$ range over
+the components of the matching graph and fix a
+representative $(v,P)$ of their least objects as in
+\S\ref{pc:arrays}. Write $\Pi=\Pi_P$ and $A=P^\Pi$.
+
+For each vertex $w$ of $D$ choose one occurrence
+$(w,f_w)$ of the least object. On $A$ the map $f_w$
+is independent of this choice. At a $\Pi$-fixed
+array take the product of the factors at all ends
+of $E_*$ in $D$, one per incidence, using these
+occurrences. The ratio of the product on a fixed
+transition with letters $a,b\in A$ is
+\begin{equation}\label{bi:monomial}
+     d_D(a,b)=\rho_D(a,b)
+          \prod_{(w,e)}\zeta_e^{\,s_{w,e}(f_w(a))},
+                       \qquad \rho_D(a,b)\in\mu_m .
+\end{equation}
+Here $s_{w,e}$ is $-i$ on $A_i$ or $j$ on $B_j$
+in the two roles, and $\rho_D$ is the product of the ratios
+independent of $\zeta_e$ in \eqref{bi:shifts}.
+We need this formula only on occurring letter pairs.
+
+Use the labels of \S\ref{pc:records} before adding
+any one-variable factors from $E_*$. Keep exactly
+the state and transition labels that occur on
+$\Pi$-fixed states and transitions in $S_P$.
+For variables $n_r^-,n_t^+$ on the two state
+label sets and $l_{arbt}$ on the transition labels
+use the linear equations over $\C$
+\begin{equation}\label{bi:linear}
+  \sum_{b,t}l_{arbt}=n^-_r\quad(a\in A),\qquad
+  \sum_{a,r}d_D(a,b)l_{arbt}=n^+_t\quad(b\in A),
+\end{equation}
+one equation for each appropriate state label and
+letter. Take absent terms zero. The actual fixed
+counts weighted by the product just described
+satisfy these equations, using the weight at the
+source on transitions. In the two sums, the state
+counts for $D$ are now $n_r^\pm$. All other entries
+are read from the ordinary labels as in
+\S\ref{pc:embed}. In particular the difference
+$\Delta$ is multilinear in these vectors, one per
+$D$.
+
+\begin{lem}\label{bi:realize}
+Suppose for some roots $\zeta_e$ there are solutions
+of \eqref{bi:linear} with $\Delta\ne0$. There is an
+actual discrepancy with the one-variable factors
+\eqref{bi:shifts} taking values in the group of roots
+generated by $\mu_m$ and these $\zeta_e$.
+\end{lem}
+\begin{proof}
+Write $C$ for this finite group. On every $S_B$ of
+\S\ref{pc:arrays}, augment the labels by one independent
+coordinate in $C$ for each occurrence $(w,f)$ and
+each end of $E_*$ at $w$. On a transition with
+letters $a,b$ multiply each such coordinate by the
+appropriate ratio \eqref{bi:shifts} with the letters
+at that occurrence. These lifts are permutations
+of the new coordinates on each transition. Use all
+coordinate vectors on the original states. They give
+an actual equivariant transition graph, allowing
+all the lifted labels and transitions, with isomorphisms
+acting on the new coordinates by reindexing.
+For an inclusion use \eqref{pc:forget} on the indices,
+duplicating a coordinate if required. This preserves
+the transition rules. In particular these enlarged
+graphs still give all the maps of labels used in
+\S\ref{pc:embed}. In this intermediate construction
+no bound on the number of coordinates is needed.
+
+At a least object the $\Pi$-fixed lifts of an actual
+fixed state have one free coordinate per incidence
+in $D$, since the occurrences at one vertex are
+permuted transitively. The same holds for a fixed
+transition at its source. Write $u$ for the vector of
+these coordinates and $\psi(u)$ for their product,
+including the trivial empty product. The ordinary
+counting equations on these lifted fixed labels
+map onto \eqref{bi:linear} by weighting with $\psi$.
+Indeed for any complex solution distribute the
+source counts and transition counts over $u$ as
+the respective entry times $\psi(u)^{-1}$ divided by
+the number of vectors, and similarly distribute
+the target counts. A transition sends $u$ to
+$\delta u$ with $\psi(\delta)=d_D(a,b)$, so its
+target equation agrees exactly with \eqref{bi:linear}.
+This proves surjectivity for complex solutions.
+
+The lifted ordinary equations have integer coefficients
+and a strictly positive integral solution, given
+by all the lifts of the original fixed sets. Their
+complex solution space is spanned by nonnegative
+integral solutions. Indeed take a rational basis,
+clear denominators and add sufficiently large multiples
+of the positive solution. By multilinearity we may
+therefore choose nonnegative integral solutions
+retaining $\Delta\ne0$.
+
+We explain the extension of these prescribed fixed
+counts to orbit counts at the least object. Use the
+descending marks argument of \S\ref{cp:realize}.
+At each proper subgroup $K$ of $\Pi$, in decreasing
+order up to conjugacy, prescribe as $K$-fixed counts
+a sufficiently large multiple of the counts on the
+actual lifted graph. They dominate the contributions
+from previously placed orbits. In fact each previous
+label occurred on an actual point fixed by the previous
+stabilizer, hence also here on restriction. Subtract
+these contributions and supply the remainder by
+nonnegative rational multiples of $\Pi/K$ over the
+labels. This is possible for each normalizer orbit of
+labels since the $K$-fixed cosets are $N_\Pi(K)/K$.
+All the desired fixed counts satisfy the ordinary
+degree equations at their respective subgroups.
+After clearing denominators by one common scale
+we have the two isomorphisms over the bases required
+in \S\ref{pc:embed}. Indeed the counts at each subgroup
+agree over each fixed base point. Subtracting larger
+stabilizers recovers the transitive counts over the
+base in descending order. The top counts have only
+been scaled, and the actual-label stabilizer condition
+of \S\ref{pc:embed} holds by construction.
+
+Now apply the same gluing and completion there at
+the larger objects, using the lifted labels and graphs.
+The proof at nonleast objects uses just the existence
+of the equivariant graphs and the maps on inclusions
+and isomorphisms, which the lifts provide. On the
+reconstructed vertices read the new coordinates at
+the identity occurrence as the one-variable factors.
+They have precisely the required ratios. All other
+equations and support implications follow as in
+\S\ref{pc:reconstruct}, including the reinstatement
+of the omitted auxiliary matrices by
+\eqref{bi:passive}. In the sums, at a least fixed
+state these extra coordinates agree at all occurrences
+of a vertex, and their product is exactly $\psi(u)$.
+Consequently the weighted counts give the prescribed
+nonzero difference up to common scaling. This proves
+the lemma.
+\end{proof}
+
+\subsection{Adding edges of a given specification}\label{bi:add}
+
+The next operation bounds the number of constraints
+linking the parameters at different $D$'s. A specification
+$\sigma$ of an edge in $E_*$ consists of the endpoint
+types and vertex groups, cosets, edge subgroup and
+character. Include also the two sets of letter pairs
+occurring on the endpoint transitions. At every
+specification join every vertex occurring there at
+the first end to every vertex occurring there at
+the second end, adding a positive
+multiple of $m$ copies divisible also by the order of
+the character. This preserves the flow and adds no
+new local conditions. The letter and auxiliary
+conditions of \S\ref{bi:local} hold because the sets
+of letter pairs are the same as at an existing edge,
+including for \eqref{bi:passive}. All the new edges
+have full projections, all their auxiliaries can
+be replaced, and they make no change in the matching
+graph, the subsets, the ordinary labels or
+$\rho_D$. At first give these copies parameter one.
+Thus \eqref{bi:linear} and its nonzero difference
+still apply. We need no realization of the extra
+factors before using Lemma~\ref{bi:realize}.
+
+At a vertex $w$ and specification $\sigma$ the
+product of the incident parameters there can now
+be prescribed arbitrarily in any finite cyclic
+group subject just to equality of the two total
+products at that specification, one at each end.
+Indeed on a connected bipartite graph one can
+set all nontree parameters to one and solve on a
+spanning tree starting at its leaves. The final
+vertex uses precisely the total-product equality.
+
+Within $D$ group these prescriptions by the specification,
+role and the function $a\mapsto s_{w,e}(f_w(a))$
+on $A$. Use a single variable for the product in
+each occurring group, say $z_{D,j}$. Any such
+product can be assigned to one vertex of the group
+with the others one. We obtain
+\begin{equation}\label{bi:bounded}
+ d_D(a,b)=\rho_D(a,b)\prod_j z_{D,j}^{\,s_j(a)},\qquad
+                  \prod_{D,j} z_{D,j}^{\,b_{\sigma,D,j}}=1
+                             \quad(\text{each }\sigma),
+\end{equation}
+where $b_{\sigma,D,j}$ is zero except for the indicated
+specification, and then is $1$ or $-1$ according to
+the role. Both the number of variables at each $D$
+and the number of global equations are bounded by
+the input, and all exponents here have absolute value
+at most one.
+
+\subsection{Bounding the orders of the modes}\label{bi:orders}
+
+We give the elementary uniform torsion argument.
+There can be arbitrarily many indices $D$. At each
+one use a bounded number of variables $z_D$ and
+a linear system on a bounded number of unknowns,
+whose entries are Laurent polynomials in $z_D$
+with bounded exponents, bounded numbers of terms
+and coefficients in $\mu_m$ before addition.
+Also impose a bounded number of monomial equations
+on all $z_D$ together, with bounded exponents and
+right sides one. Suppose a multilinear function
+of the vectors of unknowns, one per index, is nonzero
+on some solutions at a tuple of roots of unity.
+Then it is nonzero on solutions with all parameters
+in $\mu_N$ for an effectively bounded $N$ depending
+only on the stated bounds and $m$. The multilinear
+function can have arbitrary complex coefficients
+independent of the parameters.
+
+First, at the given tuple retain for each system
+a nonzero minor of its rank, taking the empty minor
+for rank zero. Require all minors one size larger
+to vanish. The chosen minor supplies polynomial
+kernel vectors, by using the free columns in turn
+and clearing the chosen determinant by the adjugate.
+At rank equal to the chosen size and with the chosen
+minor nonzero they span the kernel. By multilinearity
+choose one such vector per index retaining a nonzero
+value. Multiply the resulting Laurent polynomial by
+all the chosen nonzero minors. This polynomial $F$
+is nonzero at the given tuple and its exponents are
+bounded separately at every index. This last bound
+uses multilinearity, regardless of the number of
+indices.
+
+For the vanishing minors at one index, expand and
+partition each zero sum into minimal zero sums of
+roots of unity at the given tuple. In a minimal sum
+of $l$ roots the ratio of any two has order dividing
+the product of the primes up to $l$. To recall the
+proof, divide by one term, and let $n$ be the least
+common order of the resulting terms. For a prime
+power $p^a$ exactly dividing $n$, group by powers
+$0,\ldots,p-1$ of a primitive $p^a$-th root, with
+coefficients in $\Q(\zeta_{n/p})$. If $a>1$, the
+extension has degree $p$ and each group vanishes,
+contradicting minimality and the choice of $n$.
+If $a=1$ the only relation on these powers is the
+sum of all of them, up to a scalar, by degree $p-1$.
+All groups must occur, again by minimality, so
+$p\le l$. This proves the assertion.
+
+Thus to keep each minor zero it suffices to impose
+the ratios of its terms within those minimal sums.
+These are local monomial equations with bounded
+exponents and right sides of bounded order, also
+allowing the original coefficients in $\mu_m$.
+There are boundedly many per index. By Smith normal
+form write a family of solutions containing the
+given point as
+\[
+              z_D=\eta_D\, t_D^{\,L_D}.
+\]
+Here vector powers denote monomial maps. The entries
+of $\eta_D$ have bounded order, and the exponents of
+$L_D$ are bounded. Indeed choose the given values
+of the constrained coordinates in Smith form and
+leave the free coordinates as variables. All bounds
+are effective by the finitely many possible local
+systems.
+
+After this substitution the global equations have
+right sides of bounded order and depend on the new
+variables by a bounded list of exponent vectors,
+one vector per variable with a coordinate per global
+equation. Group together variables with the same
+vector. In each nonempty group leave all but one
+variable free and replace the last by the group
+product times the inverse of all the other variables
+in the group. Now only the group products occur
+in the global equations. There are boundedly many,
+so use Smith normal form on these equations in the
+same manner, in a family containing the original
+point. The transformed $F$ is still nonzero. Its
+exponents in every individual variable remain bounded.
+Indeed before the final Smith form each free variable
+in a group affects only itself and one distinguished
+variable, and each group product affects only that
+distinguished variable. The final Smith form involves
+only boundedly many products.
+
+Multiplying by a monomial we have an ordinary polynomial
+of bounded individual degrees, still nonzero. On
+a grid of roots of unity of order larger than the
+degree bound it cannot vanish everywhere, by univariate
+interpolation in succession. Substituting back gives
+the required bounded common order, taking common
+multiples of the bounded orders in the substitutions.
+This proves the uniform assertion.
+
+\subsection{Conclusion of the decision}\label{bi:end}
+
+Apply \S\ref{bi:orders} with \eqref{bi:linear},
+\eqref{bi:bounded} and $\Delta$. All bounds are
+available from the finite specifications, the facet
+sizes, $m$ and \S\ref{pc:records}. Lift the resulting
+bounded-order parameters to the individual edges
+as in \S\ref{bi:add}, without increasing the common
+order. Lemma~\ref{bi:realize} now gives a discrepancy
+with the two factors at each primary two-block table
+in a bounded finite group of roots of unity.
+
+Finally apply the bounded construction of
+\S\S\ref{pc:walks}--\ref{pc:reconstruct} once more,
+keeping those one-variable factors as labels at the
+corresponding occurrences. They have boundedly many
+values and are carried by partial bijections given
+the letters, by \eqref{bi:shifts}. Hence the argument
+of \S\ref{pc:records} bounds even their simultaneous
+labels. They require no new steps or proper subsets
+because their alphabets are full. Their products
+are read from the least labels in the sums and
+the ratios are preserved at the full alphabets.
+The same orbit and gluing bounds therefore apply
+with the enlarged label bound. This time they give
+a computable bound on the actual state sizes. Pass
+back to $\Q(\zeta_m)$ as in \S\ref{bi:local} and
+use Corollary~\ref{cp:universal}. This proves
+Theorem~\ref{bi:main}.
+
+\subsection{Proper subsets with constant auxiliary tables}\label{bi:subsets}
+
+\begin{cor}\label{bi:partial}
+Suppose in Theorem~\ref{bi:main} that all the trivial
+character tables are nonzero constants on their domains,
+as holds in particular for $G=1$. The two-block case
+may then use arbitrary nonempty subsets of the two
+alphabets, with zero elsewhere. Require the two rank-one
+blocks and the inequality of their ordered sizes as
+before.
+\end{cor}
+\begin{proof}
+Use auxiliaries of ones throughout. Include the two
+support projections of each two-block table in the
+origin test and in the closed subsets of
+\S\ref{pc:walks}. At such a primary incidence use the
+fixed transition graph at the transported subgroup on
+the corresponding projection. Partition the sums by
+its components as in \S\ref{pc:rows}, simultaneously
+with the other component choices. The components of
+a retained nonzero contribution are complete by the
+same nonzero-row and nonzero-column argument, without
+a connectedness hypothesis on the support. Restrict
+the two-block state matrices to these components and
+extend by zero. These restrictions preserve the
+equations by completeness in both directions and
+retain precisely the chosen part as regards these
+incidences.
+
+Now \S\ref{bi:local} applies to the two complete
+components, since they are connected transition
+graphs with the respective alphabets. Use the
+one-variable factors on the components, with zero
+off them. In the arrays of \S\ref{pc:arrays} impose
+the third condition also for these incidences, requiring
+membership in the corresponding component whenever
+the image of the object alphabet lies in the projection.
+In lifting the labels in Lemma~\ref{bi:realize} give
+a free coordinate just at these occurrences. This
+is compatible with \eqref{pc:forget} because every
+coordinate required on a larger alphabet is required
+at the restricted occurrence on a smaller one. All
+coordinates are present at the least objects as
+before. To reconstruct the matrices use the factors
+on the two embedded copies at the projections and
+extend by zero off their product. Their letter
+conditions and ratios hold on the two copies by
+the actual transition labels there. The product
+equations then hold everywhere by completeness.
+
+In \S\ref{bi:add} use the sets of letter pairs of
+the two selected components. Each endpoint already
+has the indicated projection and requirement at the
+given specification, so the added copies use exactly
+the same component choices, pullbacks and labels.
+Their factors again occur at every least state.
+This leaves the degree and torsion arguments unchanged.
+In the final bounded construction keep the factors
+at the same occurrences, with their finite partial
+bijections on the indicated letters. This gives
+the bound as in \S\ref{bi:end}.
+\end{proof}

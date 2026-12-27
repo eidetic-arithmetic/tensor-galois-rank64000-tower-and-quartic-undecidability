@@ -1,0 +1,661 @@
+\section{Two sections on a three-color chart}\label{tag:section}
+
+For surjective diagrams we can allow one missing section on
+each three-color chart and arbitrary missing sections on the
+two-color charts.  We retain (A) of \S\ref{ow:decision}.  Use
+the following two hypotheses.
+\begin{enumerate}
+\item[($\mathrm B_4$)] Every four-color chart has compatible
+ordinary odd sections on all four fibers.
+\item[(T)] Every three-color chart has compatible ordinary
+odd sections on at least two of its fibers.
+\end{enumerate}
+As before $(\mathrm B_4)$ implies the same property with any
+number of colors at least four.
+
+\begin{thm}\label{tag:main}
+The conditions (A), $(\mathrm B_4)$ and (T) can be tested
+jointly.  Under these conditions the existence of compatible
+profinite odd words is equivalent to the existence of compatible
+ordinary odd words and is decidable.  Moreover every compatible
+profinite odd tuple can be matched by compatible ordinary odd
+words in any prescribed finite nilpotent readings.
+\end{thm}
+
+The new point is the transition from two to three colors.
+Suppose $a,b$ have sections and $c$ does not.  Merging $c$
+with $a$ or with $b$ gives two readings that see the same
+projected word on $a,b$.  Agreement over their common coarsening
+can lose even this constraint, since that coarsening has only
+one color.  We will carry an additional word witnessing how
+these two readings agree, using a letter of color $c$ to mark
+the places where they separate.
+
+For a strict extension of Theorem~\ref{tw:main}, take the
+three arrows from $\{a,b,1,2,3\}$ to $\{a,b,u,v\}$ fixing
+$a,b$, with arrow $j$ taking $j$ to $u$ and the other
+numbers to $v$.  In the three-color chart separating $a,b$
+and merging $u,v$, the third fiber has no section by the
+same signed count argument as in \S\ref{tw:section}.
+Whenever a reading at the source factors through two of the
+arrows, it identifies all three numbers.  Its induced readings
+at the target are identical.  Hence (A) holds, and a chart
+using two different arrows has at most three colors, with
+$a,b$ in different colors if there are three.  Every other
+chart has sections in all colors, so $(\mathrm B_4)$ and (T)
+hold.
+
+\subsection{The enlarged alphabet}\label{tag:alphabet}
+
+Fix one three-color chart with sections on $a,b$ and none on $c$.
+Use $i$ for vertices of this chart and write $X_{i,s}$ for the
+letters of color $s$.  Use the binary readings
+\[
+ p_0:\ c\mapsto a,\qquad
+ p_1:\ c\mapsto b,\qquad
+ p_2:\ a,b\mapsto 0,\ c\mapsto 1 .
+\]
+The first two fix $a,b$, identified with $0,1$ in this order.
+Put $X_i^+=X_i\sqcup\{d_a,d_b\}$ with the two extra letters
+in the indicated colors.  The new alphabet $Z_i$ has colors
+$a,b$ and the following two maps $\pi_0,\pi_1$ to $X_i^+$.
+Throughout $s\in\{a,b\}$, $x\in X_{i,s}$
+when used, and $z\in X_{i,c}$.
+\[
+\begin{array}{c|cc|c}
+ \text{letter}& \pi_0&\pi_1&\text{color}\\\hline
+ x & x & x &s\\
+ d_s & d_s & d_s&s\\
+ z_0 & z & d_a&a\\
+ z_1 & d_b & z&b\\
+ (x,z)_0 & x & d_s&s\\
+ (x,z)_1 & d_s & x&s
+\end{array}
+\]
+Here and below all these constructions use the given arrows
+on the original letters.  Thus $p_0\pi_0=p_1\pi_1$.
+Call the first two rows common and the other letters tagged,
+with tag $z$ and side given by the subscript.
+
+For an odd word $B$ on $X_{i,c}$ write
+$L_j^B:F(X_i^+)\to F(Z_i)$ for the following substitution.
+Keep $d_s$, take $z$ to $z_j$, and take $x$ of color $a$ or $b$
+to the odd word $(x,B)_j$ obtained by varying the tag over $B$.
+Then
+\[
+       \pi_j L_j^B=1_{F(X_i^+)},\qquad
+       \pi_{1-j}L_j^B=\text{the reading by $p_j$ on } d_a,d_b .
+\]
+In particular a word with trivial $p_j$ reading can be inserted
+on side $j$ alone when such a tag is at hand.
+
+\begin{lem}\label{tag:witness}
+Suppose a compatible odd tuple $h_i$ on this chart has common
+projected word supported on $a,b$.  There exists a compatible
+odd tuple $e_i$ on the $Z_i$ with
+$\pi_0(e_i)=\pi_1(e_i)=h_i$ in the enlarged alphabets.
+This holds for ordinary words, and also for profinite words.
+\end{lem}
+\begin{proof}
+First use ordinary words.  Read the path for each $h_i$ over
+the two binary readings, using the left vertices of
+\S\ref{fl:track}.  With $t=d_b d_a^{-1}$, a positive traversal
+of $x$ at left vertex $n$ contributes the event
+\[
+               t^n x d_{p_j(x)}^{-1} t^{-n}
+\]
+on side $j$.  For a negative traversal use the inverse at
+the same left vertex.  Multiplying the events and then the
+terminal projected word on the dummy letters gives back
+$h_i$ by cancellation.  The two terminal words agree.
+
+For $x$ of color $c$, insert the two events separately,
+using $x$ as tag.  For a letter of the other colors with
+the same left vertex on both sides insert one common event.
+If the left vertices differ, the signed number of $c$-letters
+in the prefix to that left vertex is nonzero.  Follow that
+signed number along the prefix and keep just the $c$-letters
+crossing $0$ to $1$ in either direction for a positive endpoint,
+or $-1$ to $0$ for a negative endpoint.  This gives a word
+of odd length modulo cancellations.  As in the proof of
+Theorem~\ref{rw:common}, its image in the free product of
+groups of order two gives an odd alternating word $B$.
+Use $L_0^B,L_1^B$ to insert the events separately.
+For reverse traversal invert the whole insertion, so the
+order of the two events is reversed.  The prefix at the left
+vertex of a negative traversal includes that traversal.
+These rules respect cancellations, including new reversals
+under letter maps.  They therefore give an ordinary compatible
+tuple.
+
+For the profinite assertion first test the two images in
+arbitrary finite groups.  Choose $m\ge 2$ divisible by the orders
+of the images of $t$ in those tests.  Use the two left vertices
+modulo $m$.  In the case when they differ, follow the signed
+$c$ count modulo $m$ and use a $c$-edge with odd net count,
+choosing the first in a fixed order.  There is such an edge
+by the endpoint boundary modulo two.  The same rule of
+retaining these letters gives an odd tag.  Insert the events
+with exponents represented modulo $m$ and append the common
+terminal word.  In the tests these event evaluations give
+the prescribed words.  The event construction passes to
+profinite words.  For any finite output test the state records
+the two vertices, the parities and the retained products for
+all $m$ possible tag edges in the finite groups needed for the
+test.  The updates are reversible and the data commute with
+relabeling, as in Theorem~\ref{rw:common}.  Equivalently one
+can use the free group on $x d_a^{-1}$ as input and read its
+two-edge traversals, so each input generator acts by a
+permutation on the finite state together with the output.
+Taking all finite tests and using compactness proves the claim.
+\end{proof}
+
+\subsection{Separating the two sides}\label{tag:glue}
+
+Choose compatible ordinary sections $A_i,B_i$ of $a,b$ and
+retract $X_i^+$ onto words in $X_i$ by sending $d_a,d_b$
+to these sections.  Write $\rho_j$ for $\pi_j$ followed by
+this retraction.  Let $N_{i,j}$ be the kernel of reading
+$E(X_i)$ by $p_j$.
+
+\begin{lem}\label{tag:correction}
+For each $d\ge1$ there exists $D\ge d$ with the following
+property.  If $z_i$ are compatible ordinary tuples in
+$\gamma_D E(Z_i)$, there is a compatible ordinary tuple
+$v_i\in\gamma_d N_{i,2}$ such that
+\[
+                 v_i\rho_j(z_i)^{-1}\in\gamma_d N_{i,j}
+                              \qquad(j=0,1).
+\]
+\end{lem}
+\begin{proof}
+Write $t=d_b d_a^{-1}$ and use the free basis of $E(Z_i)$
+consisting of $t$ and the deviation $x d_s^{-1}$ for every
+nondummy letter $x$ in its binary color $s$.  All arrows
+preserve the types of these generators.  We first separate
+the common and tagged deviations.  Project $z_i$ to the word
+obtained by deleting all tagged deviations.  This common
+factor retracts to the same word on both sides, already in
+$\gamma_D N_{i,2}$, since all the common letters used have
+$p_2$-color zero.
+
+Divide out this factor.  The remaining word is in the normal
+closure of the tagged deviations, freely generated by
+$P e P^{-1}$ with $e$ a tagged deviation and $P$ a word on
+the common basis (including $t$).  To reproduce the image on
+side $j$ keep just generators with $e$ on that side.  For
+each of these keep $e$ and replace each common deviation
+$x d_s^{-1}$ in $P$ by $(x,z)_j d_s^{-1}$ using the tag
+$z$ of $e$.  Keep $t$ unchanged.  This homomorphism commutes
+with the arrows and gives a word $w_i$ on $t$ and the
+deviations of side $j$ only, with the required image under
+$\rho_j$.  Its other image is trivial.
+
+We check that $w_i$ still has absolute degree at least $D$.
+In the Magnus expansion in the free normal closure, the
+linear module on the generators $P e P^{-1}$ is
+$\Z[F]\otimes\Z[\{e\}]$ where $F$ is the free common group.
+Give $I^r\otimes\Z[\{e\}]$ weight at least $r+1$, with $I$
+its augmentation ideal, and use total weight.  This is
+precisely the induced absolute filtration.  In fact the
+associated graded of $\Z[F]$ is the tensor algebra on the
+common generators.  Conjugation sends a monomial
+$X_1\cdots X_r\otimes e$ to
+$[X_1,[\cdots,[X_r,e]\cdots]]$ in degree $r+1$, by taking
+successive differences of conjugations.  These expressions
+give free associative generators by the elimination formula
+of Lemma~\ref{rw:split}, or by expanding each product and
+taking the terms with the marked letters as far to the right
+as possible.  This proves equality of filtrations.  For
+fixed $e$ our replacement on $P$ is a group homomorphism.
+Conjugation by its values still sends an $r$-fold augmentation
+difference to degree at least $r+1$.  Thus the operation
+preserves the filtration, as claimed.
+
+It remains to lift $w_i$ from side $j$ while meeting depth
+$d$ at the other two readings.  Work in its free group
+on $t$ and the deviations of that side.  Let $W_i$ be the
+kernel on keeping $t$ alone.  It is free on the conjugates
+$t^k e t^{-k}$, $k\in\Z$.  We will approximate $w_i$ modulo
+$\gamma_d W_i$ by a compatible tuple whose image under
+$\rho_j$ has depth $d$ at the two other readings.  The
+word $w_i$ belongs to $W_i$ for $D\ge2$.
+
+Use stages $1\le r<d$ of increasing degree in $W_i$.
+Set $n_d=\max(d,2)$ and in descending order put
+$n_r=2r n_{r+1}+1$ and take $D=n_1$.
+At stage $r$ suppose the remaining tuple has degree at least
+$r$ in $W_i$ and absolute degree at least $n_r$.  Its degree
+$r$ tensor vanishes on reducing the address ring
+$\Z[t,t^{-1}]$ modulo $(t-1)^{2 n_{r+1}}$, by
+Lemma~\ref{ow:high} with the partition to one color.
+The module of leading terms of compatible tuples in the
+$W_i$ is functorial in free address modules as in
+\S\ref{ow:coefficients}.  Use the basis
+\[
+ 1,t,\ldots,t^{h-1},\quad t^k(t-1)^h\ (k\in\Z),
+                    \qquad h=2 n_{r+1}.
+\]
+It is a basis by the quotient by the indicated ideal.
+Splitting the tensor into terms of full support on subsets
+of this basis as in Lemma~\ref{ow:labels}, each surviving
+support contains a column $t^k(t-1)^h$.  Lift to compatible
+words on the column labels, trivial on deleting any one
+of the used columns.
+
+For an ordinary address column use conjugation by the
+indicated power of $t$.  For a column $t^k(t-1)^h$ start
+with $e$ having tag $z$ and use $h$ successive operations
+$v\mapsto u v u^{-1}v^{-1}$.  For half use $u=t$.
+For the other half use
+\[
+        u=t(z_0 d_a^{-1})^{-1}\quad(j=0),
+          \qquad u=(z_1 d_b^{-1})t\quad(j=1).
+\]
+All these $u$ read as $t$ on keeping $t$ alone.
+After the operations conjugate by $t^k$.  This substitution
+has the desired abelianization in $W_i$.  Its absolute degree
+is at least $n_{r+1}$.  Under $\rho_j$ the first half of
+the commutators uses elements of $N_{i,2}$, and the second
+half uses elements of $N_{i,1-j}$, as follows directly from
+the displayed formulas.  Hence that column is trivial to
+depth $n_{r+1}$ at both of the required readings.  It can
+be deleted in those quotients, as well as in the absolute
+quotient to that depth.  Thus the lifted term has all these
+properties.  Removing the lifts gives the input for the next
+stage.  Since $\rho_j(W_i)\subseteq N_{i,j}$, the resulting
+product gives the prescribed side modulo $\gamma_d N_{i,j}$.
+Combining the two sides and the common factor proves the lemma.
+\end{proof}
+
+\subsection{Changing a cyclic reading with its witness}\label{tag:cycle}
+
+Here a two-color reading uses the names $0,1$.  With an
+ordinary odd origin $b$ of color zero, write $n:E(X)\to\Z$
+for the projected exponent.  Thus $n(x b^{-1})$ is the
+color of $x$.  Put $K=\ker n$ and $K_m=\ker(n\bmod m)$.
+For a prime $p$, $m=p^l$ and bits $\epsilon_0,\ldots,
+\epsilon_{m-1}$ define $s_\epsilon:K_m\to E(X)$ as follows.
+Start at state zero modulo $m$.  On a positive letter $x$
+at state $k$ use output
+\[
+ (x b^{-1})^{1-p\epsilon_k}\quad\text{if $x$ has color one},
+ \qquad x b^{-1}\quad\text{otherwise}.
+\]
+Advance the state by the color.  Use the reverse transition
+and inverse output on negative letters.  The rule is
+well-defined by cancellation and is a homomorphism on loops.
+At zero bits this is the identity, since $x\mapsto x b^{-1}$
+fixes $E(X)$.  As in Lemma~\ref{rw:mask}, if the bit weight is
+$m/p$ the image lies in $K$.  Changing $b$ by an odd word
+agreeing modulo $\gamma_D K$ does not change the result modulo
+that subgroup.  This rule is natural under letter maps
+preserving the readings and origins.
+
+On a three-color chart as in \S\ref{tag:alphabet} use $p_2$
+as this reading.  Suppose $h_i\in K$ and $e_i\in E(Z_i)$
+are ordinary compatible tuples with
+$\pi_0(e_i)=\pi_1(e_i)=h_i$.  Choose compatible ordinary odd
+origins $b_i$ on $X_{i,a}\sqcup X_{i,b}$.
+\begin{lem}\label{tag:mask}
+For every bit vector there are compatible ordinary tuples
+$e_i(\epsilon)$ with
+\[
+     \pi_0(e_i(\epsilon))=\pi_1(e_i(\epsilon))
+            =s_\epsilon(h_i),\qquad e_i(0)=e_i .
+\]
+In any fixed finite $p$-group readings of these words the
+basis vectors of the values in the group algebra over
+$\mathbb F_p$ are polynomials in the bits of bounded degree
+depending only on the finite group.
+\end{lem}
+\begin{proof}
+Suppress $i$, and read $e$ with its two images under $\pi_j$.
+Use $b$ also on the common letters of $Z$.  For each prefix
+and on each side $j$ let $n_j$ be its signed count of $c$.
+Write $k_j$ for the change in its projected exponent under
+$p_j$ caused by the mask on side $j$, using the ordinary
+unmasked factors $x b^{-1}$ for comparison.  Explicitly,
+if $\lambda_j$ is the exponent of the binary odd word
+$p_j(b)$, this change is
+\[
+ k_j=(p_j(c)-\lambda_j)
+                \sum_{l=0}^{n_j-1}(-p\epsilon_{l\bmod m})
+\]
+using the signed sum for negative $n_j$.  In particular
+$k_j=0$ at either end of the word and whenever $n_j=0$.
+
+Consider a positive traversal of $x$ in $e$ and denote the
+values after it by $k'_j$.  Put $Y=x b^{-1}$ on $Z$ and let
+$U_j$ be the masked output for $\pi_j(x)$.
+We want this traversal to give, on side $j$,
+\[
+                  t^{k_j}U_j t^{-k'_j},\qquad
+                               t=d_b d_a^{-1}.
+\]
+These outputs telescope to the desired masked words.  The
+correction
+\[
+           R_j=t^{k_j}U_j t^{-k'_j}\pi_j(Y)^{-1}
+\]
+has trivial $p_j$ reading.  If $\pi_j(x)$ has color $c$, use
+that letter as a tag.  Otherwise, for nonzero $n_j$ use
+the odd tag obtained by reading $c$-crossings in the prefix
+on side $j$, as in Lemma~\ref{tag:witness}.  If neither rule
+applies, $R_j=1$ and no tag is needed.  Use the word
+\[
+                    L_0^{B_0}(R_0)L_1^{B_1}(R_1)Y
+\]
+omitting the unnecessary factors.  Use the inverse of the
+positive rule for backward traversals.  Here $B_j$ denotes
+the chosen tag on the indicated side.  These tags are
+unchanged by cancellations in the relevant prefixes.  The
+whole rule therefore commutes with the chart arrows, as
+the origins also do.  At zero bits all corrections are
+trivial and the $Y$ factors give $e$.
+
+Finally the tag choices do not depend on the bits.  The
+output is a product of fixed factors and factors depending
+on just one bit, by expanding each power of $t$ according
+to the displayed sum.  In the finite group algebra every
+such factor is one plus an affine function with values in
+the augmentation ideal.  Nilpotence of this ideal proves the
+bound as in Lemma~\ref{rw:mask}.
+\end{proof}
+
+\subsection{A finite collection of binary comparisons}\label{tag:binary}
+
+We describe how to keep exact equations on some specified
+pieces while using nilpotent quotients on the links between
+them.  Use the following pieces, all with binary readings.
+\begin{itemize}
+\item A single alphabet with a surjective two-color reading.
+\item A three-color chart with any one of the three binary
+coarsenings.  We use a whole chart as one piece, so all
+arrows within it are to hold exactly.  In the missing-section
+case of \S\ref{tag:alphabet}, a piece with reading $p_2$ can
+also carry an extra witness $e$ satisfying the two equalities
+of Lemma~\ref{tag:witness}.  Require its main words to have
+binary exponent zero, and keep the witness equations exactly.
+\item The diagram of the $Z_i$ over such a three-color
+chart or the diagram of the $X_i^+$ with one of the readings
+$p_0,p_1$.  Again keep the chart arrows exactly.
+\end{itemize}
+Links are letter maps over the two colors from individual
+vertices to individual vertices.  Extra witnesses are not
+used on the links.  Say a collection of ordinary tuples agrees
+to depth $D$ on the links if each discrepancy belongs to
+$\gamma_D K$ at the target of its link, for $K$ as in
+\S\ref{tag:cycle}.  Use one connected collection, counting
+each piece as connected.
+
+We record the local approximation facts.  On a three-color
+chart use its three fibers as factors.  A nonempty product
+of a list of these factors satisfies (A) and (B), under (A)
+and $(\mathrm B_4)$ on the original diagram.  Indeed the proof
+of Lemma~\ref{tw:product} gives at least four combined colors,
+which is enough.  A role in any of the pieces above is one
+fiber, a product of fibers, or a singleton, for example one
+row of the table in \S\ref{tag:alphabet} with $s$ fixed.
+The pieces and their individual binary fibers are disjoint
+unions of a fixed list of roles.  For the single alphabet
+one can just use singleton roles.
+
+On any such union every compatible profinite odd tuple can
+be approximated by compatible ordinary odd tuples in
+arbitrary finite nilpotent readings.  To see this, use the
+roles as the colors in the proof of Theorem~\ref{rw:common}.
+A role in the support of the projected word has a compatible
+profinite odd section by the crossing argument there.  By
+Theorem~\ref{ow:main} it has an ordinary section.  After
+dividing by the resulting lift, the tuple alphabets in
+Lemma~\ref{rw:split} are again products of the stated kind,
+so Proposition~\ref{ow:full} gives exactly compatible ordinary
+approximations of exponent zero.  Retract to even words using
+one chosen ordinary section and multiply back, as in
+Theorem~\ref{tw:main}.  In a piece equipped with a witness,
+any compatible ordinary odd tuple on the main chart projects
+on the three colors to a word on $a,b$, since use of $c$
+would supply a section by the same crossing argument.
+Such a tuple can always be equipped with an ordinary witness
+by Lemma~\ref{tag:witness}.
+
+\begin{lem}\label{tag:simul}
+Assume (A) and $(\mathrm B_4)$.  Suppose there are compatible
+profinite odd tuples on the main alphabets of all the pieces
+and their links, with exponent zero on the specified pieces
+with witnesses.  In addition suppose we are given readings
+of odd words in the pronilpotent completions on every piece,
+including the witnesses, with the following properties.
+\begin{enumerate}
+\item They satisfy the links and have the same binary
+projection as the given profinite tuple.
+\item On each separate piece they lie in the closure, for
+finite nilpotent readings, of ordinary tuples satisfying all
+its exact requirements.
+\end{enumerate}
+For any $D$ we can match these pronilpotent readings in
+arbitrary prescribed finite nilpotent groups by ordinary
+tuples satisfying the exact requirements of the pieces and
+agreeing to depth $D$ on the links.
+\end{lem}
+\begin{proof}
+If necessary interchange the two colors on the collection.
+Call the common binary word $(1\,0^{-1})^n0$.  Choose
+color zero to occur in its support.  When a witness piece
+occurs, its zero color is forced by $n=0$ and is the same
+throughout.  From the profinite tuple obtain compatible
+profinite odd sections on color zero, and also on color one
+if $n\ne0$.  Here we use the crossing argument on the entire
+collection, including all links.  The first local approximation
+fact, applied to the individual binary fibers, puts these
+sections piece by piece in the closures of the ordinary
+sections.  We can therefore choose ordinary sections $b$
+on color zero and, when required, $b'$ on color one, exact
+on the pieces and agreeing on the links modulo $\gamma_D$
+of the corresponding even fiber groups, retaining any
+specified finite nilpotent readings of the sections.  This
+uses the nilpotent coset intersection argument of
+Theorem~\ref{nw:test}, using images of the ordinary sections
+of each piece in the finite-class quotients.  On a piece
+with a witness, use $b$ itself in the common letters for
+its witness.
+
+Normalize the given pronilpotent readings by dividing on the
+right by the corresponding profinite sections, lifted from
+the common binary word.  Thus use $\widehat b$ for $n=0$
+and $(\widehat b'\widehat b^{-1})^n\widehat b$ otherwise.
+The resulting even readings have binary exponent zero, and
+on the pieces with witnesses their two images still agree.
+On every piece these even readings lie in the closure of
+ordinary exact even tuples of binary exponent zero.
+Indeed the ordinary odd approximants to the unnormalized
+words can be divided by ordinary sections as above, using
+their own integer binary exponent in place of $n$.  Those
+integers tend to $n$ in $\widehat{\Z}$, and the section
+approximants can be chosen arbitrarily close in the relevant
+finite readings.  In the case $n=0$ without a chosen second
+section, if the piece has no ordinary section of color one,
+every ordinary exact odd tuple on it already projects to
+color zero.  If it does have such a section, use any fixed
+one on the piece to carry out this adjustment.  The witness
+pieces require no exponent adjustment.
+
+It remains to match the normalized readings by exact even
+tuples of binary exponent zero with the link agreements.
+We may use a single prime $p$ at a time, since these tuples
+form a subgroup and their image in a finite nilpotent group
+is the product of its Sylow projections.  For $m=p^l$ seek
+ordinary even tuples exact on each piece, still of binary
+exponent zero, agreeing on the links modulo $\gamma_D K_m$
+and matching the desired finite $p$-group readings including
+those at the witnesses.  Such tuples exist for each $m$.
+Use the images of the exact tuples of a piece in the products
+of $K_m/\gamma_D K_m$ at its main vertices and in all the
+finite reading groups.  These are subgroups of finitely
+generated nilpotent groups.  The normalized readings give
+the required point of the closures at $p$, by the preceding
+paragraph and the normal core argument of Lemma~\ref{rw:mask}
+for the groups $K_m$.  At other primes the identity suffices.
+The coset argument now gives the ordinary tuples.
+
+Apply $s_\epsilon$ with the chosen ordinary origins $b$, and
+on witnesses use Lemma~\ref{tag:mask}.  Every vector of weight
+$m/p$ gives exact tuples on the pieces with the required
+link agreements modulo $\gamma_D K$.  Indeed the masks send
+$K_m$ into $K$, and the change of origin on the links costs
+only $\gamma_D K$.  The basis vector of the tuple of finite
+readings is polynomial in the bits, with degree bounded by
+the nilpotence index of the augmentation ideal of the finite
+product group over $\mathbb F_p$, also for the extra witnesses.
+Choose $l$ large enough.  The interpolation in the proof of
+Lemma~\ref{rw:mask} shows that the value at zero bits belongs
+to the attainable subgroup.  It is the requested tuple of
+finite readings.
+
+Finally multiply by the chosen ordinary sections lifting
+an integer approximation to $n$ in the original common word,
+using zero when $n=0$.  The sections and the integer can be
+taken to match all the prescribed finite readings of this
+factor.  The link agreements are preserved by normality,
+and on the pieces with witnesses the lift is just the
+common-letter origin.  This proves the lemma.
+\end{proof}
+
+\subsection{Assembly}\label{tag:assembly}
+\begin{proof}[Proof of Theorem~\ref{tag:main}]
+Suppose $\widehat w_i$ is a compatible profinite odd tuple.
+Use one labeling per orbit of three-color charts, as allowed
+by (A).  On every chart lacking a section, use $a,b$ for the
+two available colors and $c$ for the third.  The common
+profinite reading is supported on $a,b$.  Otherwise the
+crossing argument gives a profinite odd section of $c$ and
+the local approximation fact gives an ordinary one.
+
+Choose a desired depth $d_3$ for three-color charts large enough
+for all subsequent ranks and the final finite readings, by
+the recursion in Lemma~\ref{ow:passlemma} down to rank three.
+It can be taken arbitrarily large.  Choose $D$ at least
+$d_3$, at least the depth in Lemma~\ref{tag:correction} for
+$d=d_3$, and at least $b(3,d_3)$ of
+Theorem~\ref{ow:simultaneous}.
+
+Form the following pieces and links.
+\begin{enumerate}
+\item Use a single-alphabet piece at each variable for
+each partition into two blocks, with the original arrows as
+links wherever the partitions are transported.
+\item For each three-color chart use three pieces on its
+alphabets, one for each binary coarsening.  Link each vertex
+by the identity to the corresponding single-alphabet piece
+in step 1.
+\item On a chart lacking a section equip its $p_2$ piece
+with the extra witness.  Add the piece on $Z_i$ and the
+two pieces on $X_i^+$ with readings $p_0,p_1$.  Link the
+$Z_i$ to the respective enlarged alphabets by $\pi_0,\pi_1$,
+and link the two original pieces for $p_0,p_1$ into these
+enlarged alphabets by inclusion.
+\end{enumerate}
+The original profinite tuple supplies words on all the main
+alphabets, using Lemma~\ref{tag:witness} for the $Z_i$.
+Orientations of the binary colors can be chosen consistently
+on each connected collection.  Indeed a contradictory
+transport would fix a profinite odd binary word under
+interchange, which is impossible by signed counts modulo two.
+Thus the pieces with the extra witness have common projected
+word of exponent zero on their collection.  The names of
+the two colors in the table specify only the correspondence
+at each link, so both can be reversed together for this
+orientation.
+
+We also need the second input of Lemma~\ref{tag:simul}.
+At the original and enlarged alphabets use the pronilpotent
+images of the original words.  On each chart with a missing
+section approximate the original words on that chart in
+finite nilpotent readings by compatible ordinary words, using
+the local approximation fact.  Choose an ordinary witness for
+each such approximant by Lemma~\ref{tag:witness}.  Take a
+limit point of the pairs in the pronilpotent completions,
+along approximants tending to the original readings.  Use
+the resulting witness both at the extra witness of the
+$p_2$ piece and at the $Z_i$ piece.  The two projections
+agree with the original words in the completions.  This
+gives exactly the piecewise closure properties of
+Lemma~\ref{tag:simul}.  The profinite witnesses used to
+orient and supply sections on the collections were needed
+only for that purpose.
+
+Use the ordinary tuples from Lemma~\ref{tag:simul} to define
+coset conditions in the absolute class-$(D-1)$ quotients at
+all vertices and extra witnesses.  Namely, take the images
+of all tuples satisfying each collection's piece and link
+conditions.  These are cosets since the requirements are
+equalities of odd words in groups or group quotients, with
+specified binary projections on the indicated pieces.
+Their closures contain the pronilpotent readings just
+constructed.  Require the absolute readings at all copies
+of an original variable to be identical, also using the
+given inclusion at enlarged alphabets, and require the
+extra witness and the $Z_i$ word of each chart to agree
+in these absolute quotients.  Impose the original equations
+there as well as the desired finite readings.  Use one
+additional ordinary representative per variable for these
+absolute and finite requirements.  All the conditions are
+simultaneous nilpotent coset conditions, and the specified
+readings belong to the simultaneous closures.  Thus we can
+choose ordinary representatives and ordinary tuples of all
+the pieces satisfying these requirements.
+
+On a three-color chart with all sections available, use
+Theorem~\ref{ow:simultaneous} on the three exact tuples
+of step 2.  They agree to depth $D$ in the absolute quotients,
+which are the quotients at the common coarsening of any
+two of the three readings.  This gives an exact tuple on the
+chart agreeing with the three tuples to depth $d_3$ over
+their respective binary readings.
+
+On a chart with a missing section let $h$ be the tuple of
+its $p_2$ piece and $e$ its extra witness.  If $u$ is the
+chosen tuple of its $Z_i$ piece then $u e^{-1}$ has absolute
+degree at least $D$.  Apply Lemma~\ref{tag:correction} to
+this difference and take $v h$ on the chart.  It agrees with
+$h$ to depth $d_3$ over $p_2$.  Over $p_j$ for $j=0,1$ it
+agrees with $\rho_j(u)$ to that depth since $\rho_j(e)=h$.
+By the links through $X_i^+$ this gives the required agreement
+with the corresponding tuples in step 2.  The retractions
+used in $\rho_j$ are over the binary readings and fix the
+original alphabets.  In either case the resulting three-color
+tuple therefore agrees with the single-alphabet pieces over
+all three binary readings to depth $d_3$, and with the
+absolute representatives to that depth.
+
+For larger ranks use the induction of
+Lemma~\ref{ow:passlemma}, with one change.  At each rank
+$k\ge4$ glue only the pullbacks from proper coarsenings
+having at least three colors.  These are exactly compatible
+tuples, and they agree over every common coarsening to the
+previous depth.  For a common coarsening of rank two use
+the single-alphabet pieces at each vertex, and for rank one
+the absolute representatives.  Every binary coarsening factors
+through a three-color one, so the resulting tuple retains the
+required binary agreements.  If needed, take the depth recursion using the actual number
+of retained partitions at each rank.  The section hypothesis
+needed at these ranks is $(\mathrm B_4)$.  Finally take the identity
+readings as in that lemma, using the single-alphabet pieces
+at size two.  The links of step 1 suffice at size two because
+the kernel for the identity partition is trivial.  At a
+singleton the choice is unique.  This yields a compatible
+ordinary tuple with all the prescribed readings.  The same
+construction applies when there are no three-color charts,
+taking $d_3$ simply greater than the prescribed nilpotency
+classes.
+
+To decide the hypotheses check (A) by the finite graphs and
+$(\mathrm B_4)$ by the argument for $(\mathrm B_3)$ in
+Theorem~\ref{tw:main}, keeping the other three colors separate
+when extending a chart of a fiber.  Once $(\mathrm B_4)$
+holds, each three-color fiber satisfies (B) by the same
+extension argument.  Corollary~\ref{ow:sections} therefore
+decides (T).  The two searches for an ordinary tuple and a
+finite obstruction conclude the proof.
+\end{proof}

@@ -1,0 +1,219 @@
+\section{Ordering the indices and then forgetting the orders}
+\label{oip:section}
+
+We strengthen the test for nonunique changes of
+indices. A one-step function need only be determined
+by its values on \emph{all indices of one colour}.
+In particular different functions can agree on
+output colour at some inputs but disagree elsewhere.
+We will use a larger alphabet to construct a tower
+of quotients. We then descend the entire tower to
+the actual colour sets, keeping just one edge per
+colour at a state.
+
+\subsection{A finite test by successive quotients}
+\label{oip:tower}
+
+Start with a pattern as in \S\ref{rwo:patterns}.
+Use any tower given by the following rules.
+\begin{enumerate}
+\item At a step take a quotient pattern by surjections
+on vertices and letters on the two sides. Require
+that every current function $f_x$ is constant on
+each class of the current letters being identified,
+before passing to classes at its output.
+\item Over each quotient edge require exactly one
+edge between each pair of vertices over its endpoints.
+\item At the last stage require that the letter
+functions at all vertices are bijections.
+\end{enumerate}
+We allow a tower of length zero. In addition one
+may first take a graph covering onto the initial
+pattern, using the same letters on both sides of
+the projection. In the presence of actions use
+equivariant maps throughout. All these conditions
+are finite tests on a given finite graph. Steps
+which do not decrease either the number of letters
+or the number of vertices can be omitted.
+
+\begin{prop}\label{oip:reduction}
+In Proposition~\ref{rpa:reduction} one can use
+as labels of the first kind any prescribed patterns
+passing this test, with their given transition
+labels. In particular one can use any pattern
+whose functions on letters are permutations.
+\end{prop}
+\begin{proof}
+Use the initial covering in place of $T\to T_0$
+in that proof. We verify that the argument of
+Theorem~\ref{rwo:decision} works on the graphs
+$T_0$ at the beginnings of the towers.
+Factorization of sufficiently long composites
+through the final letters follows by induction.
+The first step on letters is constant on the first
+classes, so one letter step can be removed for
+each stage of the tower, starting at the output
+end of a composite. More explicitly, for $n$
+stages and two letters equal at the final stage,
+after one function their images are equal at
+stage $n-1$ by constancy there on classes for
+stage $n$. Iterate.
+
+The simultaneous patterns project at each step
+as in Lemma~\ref{rwo:joint}. In its edge argument
+the two tuples of letters $a,b$ occur by the
+same constancy. The edge with these letters
+between the two indicated vertices exists and
+is unique in each individual graph by the second
+rule. It therefore occurs in the simultaneous
+pattern. The quotient steps retain the hypotheses
+needed to iterate this argument.
+
+For \eqref{rwo:evaluation} we only need injectivity
+of $x\mapsto f_x(a)$ \emph{within a final vertex
+fiber}. Prove this by induction on the tower.
+If two vertices in this fiber agree at $a$, their
+images after the first step coincide by the induction
+hypothesis. Over the edge of that quotient at
+this common vertex and the class of $a$, choose
+any vertex above its other endpoint. Both original
+vertices have edges to it by the second rule,
+and the letters there are the same by agreement
+and the first rule. Hence the two vertices were
+equal. This applies also in reverse. It proves
+the required injectivity on every simultaneous
+pattern as well. The rest of the proof of
+Theorem~\ref{rwo:decision} uses only these properties,
+the final bijections and compatibility with
+projections and actions.
+\end{proof}
+
+\subsection{Passing through a free action on the letters}
+\label{oip:descent}
+
+Suppose that each colour $c$ of a transition graph
+has a nonempty set $I_c$ of indices. Each
+transition $c\mapsto b$ comes with a bijection
+$I_c\to I_b$, read inversely on reversal. Call
+the resulting maps on the unions of the index
+sets the indexed functions of the states.
+Use composites of these functions with all choices
+of vertices as in \eqref{rwo:family}. At every
+length and starting side impose the test
+\begin{equation}\label{oip:all}
+ \begin{gathered}
+ \text{if two composites agree on all indices of
+       one colour,}\\
+ \text{they agree on all the indices.}
+ \end{gathered}
+\end{equation}
+
+\begin{lem}\label{oip:order}
+The graph on colours passes \S\ref{oip:tower} if
+\eqref{oip:all} holds. Moreover the initial covering
+can use as vertices the distinct one-step indexed
+functions. If each transition label is determined by
+the input and output colours and the bijection
+of indices at this step, it descends to this
+initial pattern.
+\end{lem}
+\begin{proof}
+On vertices identified by equality of indexed
+functions, input colour determines output colour
+and bijection. The opposite function is prescribed
+on the full output fibre, hence determined by
+\eqref{oip:all}. This gives a covering with letters
+unchanged and proves the assertion about labels.
+
+At the resulting pattern replace a colour $c$ by
+all orderings of $I_c$, carrying an ordering along
+a transition by its index bijection. This gives a
+new pattern with unchanged vertices and with more
+edges. Agreement at one ordered letter means
+agreement on one index fibre, so both tests of
+\S\ref{rwo:patterns} hold by \eqref{oip:all}.
+Use the tower constructed in Lemma~\ref{rwo:tower}.
+
+At every stage the letters are partitioned by
+the size $r$ of the original index sets. Indeed
+all functions preserve this size and the letter
+identifications cannot merge different sizes.
+On letters of size $r$ let the symmetric group
+on $r$ positions act by reordering. This acts on
+the tower by isomorphisms fixing every vertex,
+since it does so in the original ordered pattern.
+Its action on letters of that size remains free
+at every stage. If a permutation fixes a new class,
+apply any current function at that side to a letter
+in the class and to its translate. The outputs
+coincide by the first rule of \S\ref{oip:tower}
+and are translates of one another. Freeness at
+the preceding stage gives the assertion.
+
+Now take orbits of letters and edges under these
+reorderings at every stage, keeping the vertices.
+Each stage is still a pattern. For the first rule,
+two letters above one quotient orbit have representatives
+with the very same quotient letter, so their outputs
+are in the same orbit already before the quotient
+step. For the second rule fix one representative
+of the quotient edge. Every edge orbit over it,
+for fixed endpoints, has a representative over
+that edge. There was exactly one edge with those
+endpoints over the chosen representative. The
+last-stage bijections descend to bijections.
+At the start, taking orbits simply gives the
+original colours with one edge per colour at each
+vertex, proving the lemma.
+\end{proof}
+
+\subsection{An indexed one-argument test}\label{oip:local}
+
+In \S\ref{idg:propagate} use either labelled
+relation $P_N$ or $P_A$ and an eligible argument
+$d$. For a test on one argument use the implication
+there with $J=\{d\}$ and no already marked arguments.
+Alternatively use the test on the indexed relation
+in \S\ref{ppj:applications}, with agreement on one
+index fibre required to imply agreement everywhere
+at $d$.
+
+\begin{thm}\label{oip:main}
+In Theorem~\ref{rpa:indicesmain} one can also allow
+any argument passing this indexed one-argument
+test, in place of requiring both marks or connected
+flattenings there.
+\end{thm}
+\begin{proof}
+Use as $I_c$ the participating indices of colour $c$
+at $d$. Their bijections and the reachability of
+every state are proved in Proposition~\ref{idg:mark}.
+We check \eqref{oip:all}. For the implication on
+sections, take independent history blocks as in
+Lemma~\ref{rpa:all}, now using the tuples of
+indices and colours. The last input is sent through
+all the steps and still prescribes the output label.
+The section condition on every coordinate is
+retained because the restrictions of allowed
+bijections compose, taking participating fibres
+onto participating fibres. Here the allowed pairs
+of index permutations are closed under composition
+by \eqref{idg:iso}, which requires only existence
+of the root factors. For the alternative test on
+sets of functions, the identical closure gives the
+optional restrictions in Lemma~\ref{rpa:all}.
+Use its proof on the indexed sets, with the tested
+implication for agreement on a full fibre instead
+of one letter. Both ways give \eqref{oip:all}.
+
+By eligibility the restricted bijection at this
+end determines the whole transition label with
+the chosen root factors. Lemma~\ref{oip:order}
+therefore gives a bounded labelled pattern passing
+\S\ref{oip:tower}. The bound is the number of
+possible indexed functions. In the splitting argument
+of \S\ref{ppj:applications} the cover restoring
+the chosen factors does not alter this conclusion.
+Apply Proposition~\ref{oip:reduction} in the proof
+of Theorem~\ref{rpa:indicesmain}.
+\end{proof}

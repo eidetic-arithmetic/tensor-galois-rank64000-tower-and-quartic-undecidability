@@ -1,0 +1,158 @@
+\section{Minimum ranks in comparisons of patterns}
+\label{rkl:section}
+
+We record a weaker sufficient condition for deciding
+the comparisons. It will also apply to comparisons
+between vertices on the \emph{same} side. We use
+the results on minimum images and odd lists in
+\emph{An integral basis for free group comparisons},
+\href{https://github.com/Jason1649/Math/blob/dbacdee04/research/tensor-galois/tensor-forms/minimal-patterns.tex\#L47}{Theorem~79.1}
+and
+\href{https://github.com/Jason1649/Math/blob/dbacdee04/research/tensor-galois/tensor-forms/odd-resets.tex\#L26}{Theorem~81.1}.
+
+For a pattern $T$ with the same nonempty local alphabet
+on the two sides use the vertex functions $g_a$
+of \S\ref{kpa:test}. We require that every
+sufficiently long string of letters, starting on
+either side, have the same rank on vertices. This is
+a finite test by iteration on sets of functions.
+The eventual rank is the minimum over all strings
+since one can always append letters.
+
+\begin{lem}\label{rkl:closure}
+This rank condition holds under the second test of
+\S\ref{kpa:test}. It passes to simultaneous patterns
+as in Lemma~\ref{rwo:joint} with the same letter
+set on the two sides, and to projections onto
+patterns surjective on letters and vertices.
+\end{lem}
+\begin{proof}
+Under the kernel condition the rank is eventually
+constant at each starting side. The two ranks
+agree since prepending a step cannot increase rank.
+
+On the image of any sufficiently long string every
+continuation acts injectively, by equality of ranks.
+Conversely this property gives eventual equality of
+ranks. For two long strings concatenate them with
+at most one intervening step to adjust the sides.
+The first rank cannot exceed the second since the
+full composition has the first rank. Exchange the
+strings for equality.
+
+For a simultaneous pattern this injectivity holds
+in each coordinate. For a projection, lift a long
+string $u$ and any continuation $v$ to the original
+pattern. On the original image of the lifted $u$,
+the operation of following the lifted $v$, adjusting
+the side and following the lifted $u$ again is
+injective, hence a permutation. The induced
+operation on the projected image is again a
+permutation by surjectivity. Thus $v$ is injective
+on the image of $u$.
+\end{proof}
+
+Use exact comparisons of paths. There is one path
+with prescribed endpoints at each object, and maps
+of patterns are required to carry one path to
+another. These maps preserve the sides, use a
+function of local letters and respect transitions.
+We allow arbitrary finite group readings as in
+\S\ref{rwo:comparison}. Use connected patterns
+throughout.
+
+\begin{lem}\label{rkl:odd}
+For objects satisfying the rank condition, comparisons
+in which all paths cross between sides are decidable.
+Ordinary solutions are dense in the profinite
+solutions.
+\end{lem}
+\begin{proof}
+Use inverses as needed to start at the negative
+vertices. First test existence of compatible odd
+words on the local alphabets using
+\cite[Corollary~1.2]{WC}. This is necessary even
+for a profinite solution. Read every edge by the
+letter at its negative end, taking the inverse
+on a reverse traversal. These readings respect
+the comparison maps.
+
+On success take $n$ even and large enough to give
+minimum rank everywhere. At each object replace
+every entry of its compatible ordinary odd word
+by the pair of length $n$ strings repeating that
+letter, one starting on each side, retaining the
+sign. These are compatible odd lists of pairs of
+minimum image strings. The odd list theorem cited
+at the start of this section gives both assertions.
+\end{proof}
+
+We shall also need the following comparisons with
+one common path. At a pattern $T$ take a path $w$
+between two specified vertices on one side. One may
+require it to be fixed by given pattern automorphisms
+fixing both endpoints. At any finite list of source
+patterns take paths with one projection to $w$ and
+arbitrary other projections required to be identity
+paths with specified vertices. Use separate targets
+for the latter projections, even when several
+project to copies of the same pattern. As always,
+require the projected endpoints to agree. One may
+also use separate problems with identity projections
+only.
+
+\begin{lem}\label{rkl:even}
+Under the rank condition the comparisons just
+described are decidable with arbitrary finite
+readings, with the same density conclusion.
+\end{lem}
+\begin{proof}
+If there is a local letter at $T$ fixed by all
+the indicated actions and belonging to all the
+incoming letter images, there is a compatible
+choice of letters throughout this diagram. Lift
+it at every source and take its images at all
+separate targets. An identity prescription is
+a prescription of a path, imposing no further
+constraint on this choice. With only identity
+projections start with any letter at the source.
+Repeating the choice long enough gives simultaneous
+minimum image strings on both sides, and the
+minimum image theorem cited above applies.
+
+Otherwise $w$ must be an identity. Indeed record
+it in the free profinite group on the edges of $T$
+using the positive orientation. The word lies on
+each incoming edge image and on the edges fixed
+by the actions, using Lemma~\ref{cw:fixed}.
+The intersection of these closed subgroups is
+on the intersection of the edge sets by the
+commuting retractions deleting edges. A common
+fixed edge would give the required letter at
+its negative end. Thus the recorded word is
+trivial, which requires equal endpoints and the
+identity path. For instance the endpoint is
+detected by the transpositions of the two ends
+of each edge, and for loops deleting tree edges
+gives the free basis reading. The remaining tests
+use only identity projections, already treated.
+\end{proof}
+
+\begin{cor}\label{rkl:main}
+In Proposition~\ref{rpa:reduction} and
+Theorem~\ref{eqk:main} it suffices that the patterns
+of the first kind satisfy the rank condition. As
+before, one may allow equivariant graph coverings
+of these patterns with local letters unchanged.
+\end{cor}
+\begin{proof}
+As in \S\ref{rpa:finite}, first account for the
+coverings by their endpoint conditions and project
+away the arguments of the second kind, using
+Lemma~\ref{rpa:surj} with the required finite readings.
+The remaining simultaneous patterns satisfy
+Lemma~\ref{rkl:closure}. The loop tests have only
+identity projections, and the crossing tests use
+Lemma~\ref{rkl:odd}. In an empty local alphabet
+there is only an isolated vertex and no crossing.
+\end{proof}

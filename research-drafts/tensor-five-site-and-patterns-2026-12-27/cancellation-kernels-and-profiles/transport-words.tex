@@ -1,0 +1,482 @@
+\section{A word diagram on the surviving classes of letters}
+\label{trw:chapter}
+
+We give a necessary word test for arbitrary tables which can
+fail even when the supports have a common rational assignment.
+A second word test is sufficient. The two agree under a
+finite condition on rows and columns. For example, they
+agree if in each table the components are of rank one and
+their ordered pairs of dimensions are distinct. The partitions
+at a vertex can be unrelated and the projections can be proper.
+There is no bound on the number of letters or components.
+The words in these tests use only maps of finite alphabets.
+
+We use the number field, five sites, singleton full digit,
+arbitrary Galois actions and preliminary tests of
+\S\ref{cp:lists}. Put $F=\Q(\zeta_m)$. Use all specifications
+$d$ of a primary edge in \S\ref{cp:graph}, including both
+vertex types and groups, the two cosets, the subgroup $J$
+and the character $\chi\in B_J^\vee$. Fix coset representatives
+and pull the alphabets and states back to the vertex
+representatives as in \S\ref{mc:graph}. Denote the resulting
+matrix by $M_d$, and include in its family the auxiliary
+matrices $N_{d,I}$ for $I\le J$. They have the same transports.
+Their supports contain that of $M_d$.
+
+\subsection{The two diagrams}\label{trw:data}
+
+Choose an integer $n_0$ divisible by $m$ and the exponents
+of all $B_H$. At each $i,H$ take all the following possible
+stars $\sigma$.
+\begin{itemize}
+\item Choose a nonempty subset $D$ of the incident
+specifications and one residue $\nu_d\bmod n_0$ for each
+$d\in D$. A zero residue is allowed even though the
+specification must occur.
+\item Require the local flow equation. For all
+$\beta\in B_H$ the sum over $D$ of $\nu_d$ times the
+contribution of this endpoint to
+$\chi(\partial_d\beta)$ must vanish.
+\end{itemize}
+Thus an actual vertex with edges gives the star recording
+the specifications which occur there and their multiplicities
+modulo $n_0$.
+
+Start with the letters of $Y_i^H$ in every projection of
+$M_d$ at this vertex, $d\in D$. At the second endpoint
+read columns instead of rows in the following instructions.
+Partition these letters into classes $C$ by requiring
+\begin{enumerate}
+\item at each $d\in D$ equality of the two rows up to
+multiplication by a member of $\mu_m$,
+\item at each $N_{d,I}$ equality of the two rows.
+\end{enumerate}
+Use the entire row in its own matrix, even when the other
+vertex has few fixed letters. Choose $a_C\in C$ and write
+the row of $a$ at $M_d$ as $\alpha_d(a)$ times the row of
+$a_C$. These roots of unity are unique. Retain $C$ if
+\begin{equation}\label{trw:keep}
+                  \sum_{a\in C}\prod_{d\in D}
+                                 \alpha_d(a)^{\nu_d}\ne0 .
+\end{equation}
+The choice of $a_C$ does not affect this test. Write
+$P_\sigma$ for the alphabet of retained classes.
+
+Use one alphabet $L_d$ at each specification, the set
+of connected components of the bipartite support of $M_d$
+on its participating letters. Use the maps
+\[
+         P_\sigma\longrightarrow L_d \qquad (d\in D)
+\]
+taking a class to its component. These are well defined
+by equality of row supports. The first test asks for
+compatible profinite odd words, one at every alphabet,
+under all these maps. An empty alphabet means failure.
+In particular, $L_d$ always uses the \emph{original}
+components.
+
+Here is a finite rule for the second test. At each nonzero
+position of a matrix $M$ in any family use the label
+\begin{equation}\label{trw:label}
+       \big(\bar M(a,c),\ t_M(a,c),\
+          |\supp M(a,-)|,\ |\supp M(-,c)|\big),
+                \qquad \bar M(a,c)\in F^\times/\mu_m ,
+\end{equation}
+with $t_M$ the pointed projective class of \S\ref{pr:chapter}.
+At a row record the set of labels appearing in it, and
+similarly at a column. Call a component of $M$ \emph{separated}
+if every row of it is a $\mu_m$-multiple of every row of
+$M$ with the same record, and likewise for its columns.
+Comparisons with rows and columns in other components are
+included. For a positive matrix the multiples in this
+requirement necessarily give equality.
+
+For the second test use the same diagram except that a
+retained class is available only if it belongs to separated
+components at every $M_d$ and every $N_{d,I}$ of the star.
+It suffices to check one letter of the class, since all
+members lie in the same components.
+
+\begin{thm}\label{trw:main}
+Cancellation against arbitrary concise tensors implies
+success of the first test. Success of the second test implies
+cancellation. In particular, if all support components
+are separated, cancellation is equivalent to the single
+finite diagram problem of \S\ref{trw:data}.
+\end{thm}
+
+This applies to nonrectangular components of arbitrary rank.
+It includes the case of rank one components with distinct
+ordered pairs of dimensions within each table. Indeed the
+two degrees distinguish those components. Inside one such
+component write the entries as $\alpha(a)\beta(c)$. Equality
+of row records gives equality of the two translates of the
+nonempty finite set of $\bar\beta(c)$ by the corresponding
+$\bar\alpha(a)$. The quotient $F^\times/\mu_m$ is torsion free,
+so the two translating elements agree. The column argument
+is identical.
+
+\subsection{Realizing a failed diagram}\label{trw:realize}
+
+We first make a finite graph which tests all the stars at
+once. Take $n_0$ copies of each star as vertices. For each
+$d$ use all pairs of vertices on opposite ends listing $d$,
+with a positive number of edges of this specification at each
+pair. Both lists are nonempty, since the star with only $d$
+and residue zero is allowed. The row and column sums of the
+multiplicity matrix can be prescribed modulo $n_0$ to be
+the required residues. Their two totals are zero modulo
+$n_0$ by replication. Fill the last column for all but
+the last row and the last row for all but the last column,
+starting with zeros elsewhere, then fill the corner by
+the total agreement. Lift each residue to a positive integer.
+The graph now has the prescribed stars and satisfies
+\eqref{cp:flow}. At every finite level agreement of the
+component readings on each edge would give agreement on
+the diagram by taking one copy of each star, since every
+pair for $d$ is present.
+
+Suppose the first diagram fails at level $n$, using the
+groups and odd sets of \S\ref{cw:criterion}. Some such
+level exists by compactness. At a vertex $v$ of star $\sigma$
+use an alphabet $A_v$ obtained from $Y_i$ by collapsing
+each class $C$ of the star to one letter, including classes
+failing \eqref{trw:keep}. Keep every other letter separately.
+This is an $H$-alphabet with $P_\sigma\subseteq A_v^H$.
+Write $\pi_v$ for the collapse. For an incident edge $e$ of
+specification $d$, the projection of $\supp M_d$ is a union
+of fibers of $\pi_v$, and the component map descends to its
+image $A_{ve}\subseteq A_v$. Denote the resulting map by
+$p_{ve}:A_{ve}\to L_d$.
+
+Use a word coordinate $g$ in $E_n(A_v)$ on the negative
+side and in $O_n(A_v)$ on the positive side. On the two
+sides let $c(g)$ be the indicator of membership in
+$E_n(P_\sigma)$ and $O_n(P_\sigma)$ respectively. Inclusions
+are injective by retraction. For the empty alphabet use
+the singleton identity in the even group and the empty
+odd set. In particular $c$ is supported on $H$-fixed words.
+For each letter $a$ the word transition is
+\begin{equation}\label{trw:letter}
+                            g\longmapsto g[\pi_v(a)] .
+\end{equation}
+This is a bijection, and for a letter of a retained class
+it preserves $c$ in both directions.
+
+Give a word $g$ additional states carrying a tag
+$z\in\Lambda_v=\mu_m^{E_v}$, one coordinate per actual
+incident edge, with $\psi(z)=\prod_{e\in E_v} z_e$.
+Write
+\[
+                h(z)=\operatorname{Tr}_{F/\Q}(\psi(z)^{-1}).
+\]
+As in \S\ref{ms:burnside}, take an integral virtual $H$-set
+$b$ with positive mark at $H$ and zero marks at every proper
+subgroup. Its restriction to every proper subgroup is zero
+in the corresponding Burnside group by the triangular mark
+matrix. Choose an actual $H$-set $K$ with sufficiently many
+copies of every transitive set so that
+\begin{equation}\label{trw:burn}
+                     K+c(g)h(z)b
+\end{equation}
+is an actual $H$-set with fixed points for every $g,z$.
+Use it as the set of copies of $(g,z)$, with the action on
+words, trivial action on tags and the indicated action on
+copies. The copy sets can be taken identical on each orbit
+of words. Use these states at $v$. There are fixed states
+on both sides by the preliminary rational-letter test.
+
+We construct the equivariant bijection \eqref{cp:perm}
+over \eqref{trw:letter}, with $\pi_v(a)$ unchanged.
+For an output letter $a'$ and tag $z'$ we require, on
+a class $C$,
+\begin{equation}\label{trw:tag}
+                 \alpha_d(a)z_e=\alpha_d(a')z'_e
+                                 \quad(e\in E_v)
+\end{equation}
+using the specification of each $e$. On a letter outside
+the classes we keep $a'=a$ and require $z'_e=z_e$ just
+where $a$ participates in $M_d$.
+
+To verify existence consider separately the orbits of
+pairs of an input word $g$ and a letter of $A_v$. The
+target pair under \eqref{trw:letter} has the same stabilizer.
+If this stabilizer is proper in $H$, keep each original
+letter and tag unchanged and match the copies under the
+stabilizer by \eqref{trw:burn}. Extend by transport. If the
+pair is fixed, a letter outside the classes must be missing
+from at least one incident projection. Summing $h$ over
+one free tag coordinate gives zero, so copies with each
+prescribed tuple of the other, required coordinates match
+as $H$-sets.
+
+It remains to handle a class $C$ at a fixed pair. Put
+$r(a)=(\alpha_d(a))_{e\in E_v}$. For each prescribed
+product tag $t=r(a)z$ the sum of the virtual coefficients
+of $b$ in the input is
+\[
+           c(g)\operatorname{Tr}_{F/\Q}
+             \left(\psi(t)^{-1}\sum_{a\in C}\psi(r(a))\right).
+\]
+The inner sum is \eqref{trw:keep}. If nonzero, $c$ agrees
+on the two words. Otherwise the coefficient vanishes
+on both sides. The constant term is $|C|$ copies of $K$
+on each side. Equality of actual $H$-sets for every $t$
+gives \eqref{trw:tag}, completing the construction.
+
+At an edge $e=vu$ use the primary matrix on the prescribed
+fixed states given by
+\begin{equation}\label{trw:indicator}
+ z_e z'_e\,
+ \mathbf 1_{\{g\in W_n(A_{ve}),\ g'\in W_n(A_{ue}),\
+                         p_{ve}(g)=p_{ue}(g')\}} ,
+\end{equation}
+where $(g,z),(g',z')$ now refer to the two endpoints and
+$W_n$ is $E_n$ or $O_n$ on the respective sides. The
+membership requirements give the same answer in both
+directions along supported letter pairs, by translation
+by the two letters. The two component readings are
+translated by the same letter, so equality is preserved.
+Any change of original letters multiplies their rows or
+columns by exactly the ratios accounted for in
+\eqref{trw:tag}. In particular zeros remain zeros. This
+proves \eqref{cp:matrix}, also when one or both letters
+are outside the classes.
+
+For every auxiliary matrix in a family use all ones.
+On the relevant fixed letters every change preserves its
+entire row or column by the class definition. The same
+holds for every transport of this requirement by equivariance.
+Use these ones on the union of all required pairs and
+subgroups, and at $1$ everywhere, using zeros for all
+others. This is consistent with transport and closed
+downward, and both support implications hold.
+
+Finally, at an $H$-fixed word the sum of $\psi(z)$ over
+fixed tagged copies is a positive constant times $c(g)$.
+Indeed the $K$ term sums to zero since $E_v$ is nonempty,
+and $\sum_z\psi(z)h(z)>0$ by character orthogonality after
+expanding the trace. Thus each side of \eqref{cp:distinguish}
+is a common positive factor times the number of tuples
+of words on the retained alphabets satisfying the component
+agreements. For these words the two membership conditions
+in \eqref{trw:indicator} hold automatically. On the negative
+side the identity words contribute, and on the positive side
+there is no tuple by the graph construction. We have proved
+necessity in Theorem~\ref{trw:main}, without a separation
+hypothesis.
+
+\subsection{Transport on the row and column spaces}\label{trw:row}
+
+Suppose a discrepancy exists. Use the split comparison
+of Theorem~\ref{al:equivalence}, with labels \eqref{trw:label}
+at primary and auxiliary matrices. All the labels used here
+multiply in torsion free abelian groups, by Theorem~\ref{pr:monoid}
+and multiplicativity of degrees at supported pairs.
+Call a state active at a matrix if it has a nonzero row
+or column there.
+
+At an active state a transition with a participating
+input letter has a participating output letter with the
+same record, and its new state is active. Indeed take an
+opposite state giving a nonzero entry. Vary the opposite
+input over all neighbors of the input letter. Each
+resulting product entry must remain nonzero and its
+multiplier label must agree. Thus the input record is
+contained in the output record. The reverse argument
+gives equality. On a separated component the output
+therefore has the same row or column up to a root, and
+stays in that component. These statements are made on
+the full fixed-state sets appropriate to the individual
+equation.
+
+Fix a primary edge with comparison $M U=M V$ under
+the product bijections, using juxtaposition for Kronecker
+product. For a separated component $l$ of $M$, choose
+one representative in each row class modulo $\mu_m$
+and write $\alpha(a)$ for the factor of each row from its
+representative. Use $\beta(c)$ for columns. Write $u_x^-$
+and $u_y^+$ for rows of $U,V$, and $v_w^-,v_t^+$ for
+columns. Use the bilinear pairings on their respective
+spans given by
+\[
+       \langle u_x^-,v_w^-\rangle_-=U(x,w),\qquad
+       \langle u_y^+,v_t^+\rangle_+=V(y,t).
+\]
+They are well defined since every linear relation on one
+side annihilates every generating vector on the other.
+
+\begin{lem}\label{trw:transport}
+For each such $l$ there are linear isomorphisms $L_l,R_l$
+from the negative row and column spans to the respective
+positive spans, preserving the pairings together. On all
+transitions with active input states and input letters
+in $l$ they satisfy
+\[
+ \begin{aligned}
+    u_y^+ &=\frac{\alpha(a)}{\alpha(b)}L_l u_x^-
+                      &&\big((a,x)\mapsto(b,y)\big),\\
+    v_t^+ &=\frac{\beta(c)}{\beta(d)}R_l v_w^-
+                      &&\big((c,w)\mapsto(d,t)\big).
+ \end{aligned}
+\]
+Each isomorphism carries the finite set of all root
+multiples by $\mu_m$ of the generating vectors onto
+the corresponding set.
+\end{lem}
+
+\begin{proof}
+Fix a row letter $a$ in $l$. Define an operator on
+negative rows, giving value zero at inactive positive
+columns. For each active positive column $t$ choose
+any neighbor $d$ of $a$ and take the inverse transition
+from $(d,t)$ to $(c,w)$. Then $c$ is in the same column
+class as $d$ and $w$ is active. Use at $t$ the linear rule
+\[
+                         u\longmapsto
+                          \frac{\beta(c)}{\beta(d)}u(w).
+\]
+At $u_x^-$ with $x$ active, take the transition with
+input $(a,x)$. The product equation makes the output
+of the rule the $t$ entry of
+$\alpha(b)u_y^+/\alpha(a)$, for all choices of $d$.
+This uses $M(a,c)\ne0$ and the row and column ratios
+in the lemma, and works also for $U(x,w)=0$. Inactive
+rows are zero. Thus the operator on the row span is
+independent of these choices and takes values in the
+positive row span. Two row letters with a common
+neighbor give the very same rule, so connectedness
+gives one operator $L_l$. Reversing the comparison
+gives its inverse by the displayed transition formula.
+The construction for columns is identical.
+
+For any active $x,w$ take transitions with any supported
+pair of letters of $l$. The product equation, with the
+two ratios removed, gives
+$\langle L_lu_x^-,R_lv_w^-\rangle_+=U(x,w)$.
+This proves the pairing assertion by linearity. The
+last assertion follows from the formulas in both
+directions.
+\end{proof}
+
+\subsection{Contracting the transports}\label{trw:sufficient}
+
+Discard isolated vertices of the discrepancy. Their fixed
+counts agree by \eqref{cp:perm} and the preliminary rational
+letters. At each remaining vertex $v$ let $X_v^\pm(0)$
+be the states fixed by its whole group which are active
+at all its incident primary equations. They are active
+at all corresponding auxiliary equations by the support
+implications. In the tensor product of the appropriate
+row and column spans on each side take the vector
+\[
+             Z_v^\pm=\sum_{x\in X_v^\pm(0)}
+                            \bigotimes_{e\in E_v} u_{ve,x}^\pm ,
+\]
+where $u_{ve,x}^\pm$ denotes the row or column as appropriate.
+The two sums of \eqref{cp:distinguish} are the contractions
+of these vectors with the edge pairings. Indeed discarded
+states contribute zero.
+
+Let $C$ be an available class at this star in the second
+diagram. The transition bijection restricts to
+\[
+             C\times X_v^-(0)\longrightarrow C\times X_v^+(0).
+\]
+In fact it preserves fixedness, and at every primary and
+auxiliary equation it preserves activity and the row or
+column up to a root, by separation. At the auxiliaries
+the rows or columns therefore agree exactly. Thus it
+preserves $C$, also in reverse.
+
+At each incidence take the isomorphism of
+Lemma~\ref{trw:transport} for the component of $C$, and
+denote the tensor product of these maps by $T_C$. Ratios
+in that lemma agree with the ratios computed using the
+representative of $C$. Multiply its tensor formula by
+the product of the output factors $\alpha_d(b)$ over
+the incidences, and sum over the restricted bijection.
+This gives
+\[
+    \left(\sum_{b\in C}\prod_{d\in D}\alpha_d(b)^{\nu_d}\right)Z_v^+
+      =
+    \left(\sum_{a\in C}\prod_{d\in D}\alpha_d(a)^{\nu_d}\right)
+                                                    T_C Z_v^- .
+\]
+The nonzero scalar cancels by \eqref{trw:keep}.
+
+Use a compatible profinite odd tuple from the second
+diagram. At a vertex evaluate its word on the $T_C$,
+alternating isomorphisms and inverses in path order.
+This takes $Z_v^-$ to $Z_v^+$. All evaluations are
+finite readings since each incidence map transports
+a finite spanning set of root multiples bijectively.
+At an edge the maps used at its two ends are the
+readings of the very same component word, so preserve
+the pairing together. In making this statement we
+can restrict to the alphabet of separated components
+at this edge. Both component readings lie there and
+the inclusion of this alphabet splits by retraction.
+Thus the two contractions agree. This contradicts
+the discrepancy and completes the proof of
+Theorem~\ref{trw:main}.
+
+\subsection{Strictness and the scope of the diagram}
+
+The obstruction in the first test can occur even when every
+individual star has a retained class. Here is a rational
+example, with one character of order two. At each of the
+first two facets take letters of colors $0,1$ in respective
+numbers $(1,2)$ and $(2,1)$. Use singletons elsewhere. For
+the nontrivial character take the table equating the colors
+between these two facets. Between either of them and the
+third facet give sign $+1$ to the unique letter of the
+smaller color and opposite signs to the two letters of the
+larger color. Use ones for all other tables, up to positive
+scaling of each table. These data are realized as in
+Theorem~\ref{sw:encode} by using the indicated values in
+the multiplicity formula, also allowing $-1$.
+
+The supports have a common assignment of letters. At each star
+on the first two facets the sum in \eqref{trw:keep} on the class containing
+the unique letter of the smaller color is nonzero. In fact
+if the color comparison is present the class is a singleton,
+and otherwise all three letters belong to it. Yet take the
+triangle on the first three facets. Use one extension
+of the order-two character to $B_1$ on all three edges,
+with signs given by a cyclic orientation. Its flow
+vanishes even if this extension has larger order. At either
+of the first two vertices the larger color is lost, so
+the two component readings at their common edge must use
+different single letters. This fails already modulo two.
+
+Conversely every finite diagram of maps of nonempty alphabets
+can occur up to equivalence of its word problem in
+Theorem~\ref{trw:main}, even with both signs occurring in
+every assigned component. Start with the construction in
+Theorem~\ref{sw:encode}. At each of the two designated
+facets number the letters by $j$ starting at one and
+replace letter $j$ by $3^j$ copies. Give one copy sign
+$-1$ and the other copies sign $+1$. Pull the supports back,
+and at an assigned nontrivial character use the product of
+the two signs on that support. Keep the remaining tables
+constant, and use the same multiplicity construction.
+
+Every assigned component now has rank one, and even its
+row count determines its projected set of original letters,
+by uniqueness of the corresponding sum of powers of three.
+The separation hypothesis holds. Each class in a star
+consists of whole fibers of the copying map. Up to a common
+scalar the weight in \eqref{trw:keep} is either one or
+the copy sign, since every assigned incidence uses this
+same sign. Both sums are nonzero on a nonempty union of
+fibers. Thus no class is lost. A solution of the original
+word problem supplies words at all stars by lifting the
+compatible words of \S\ref{sw:reverse} to first copies and
+projecting to the classes. Those words use only letters
+in the required projections by \S\ref{sw:components}.
+Conversely cancellation gives support words by
+Theorem~\ref{sw:main}, and projecting off the copies
+recovers the original word problem. This proves the
+equivalence. In particular the general diagram problem
+is present even in this separated class.

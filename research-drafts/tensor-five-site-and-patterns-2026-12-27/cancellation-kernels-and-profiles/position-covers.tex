@@ -1,0 +1,409 @@
+\section{Determining only the row and column positions}
+\label{pco:section}
+
+We give a further decision theorem with arbitrary
+Galois actions, allowing the letters in a controlled
+class to differ by phases. The permutations of
+positions can be nontrivial and can be different
+at every vertex. No phase test on those permutations
+will be necessary.
+
+Use the setting of Theorem~\ref{pse:main}. At any
+member of a family use the positions of
+\S\ref{ir:edge}. Thus they are classes of participating
+rows or columns modulo multiplication by $\mu_m$
+at a primary matrix, and equality classes at an
+auxiliary matrix. Apply the following test at each
+end.
+\begin{enumerate}
+\item Start with the partitions on the participating
+letters of that member retained in
+\S\ref{pse:test}, including those obtained from
+other members of the family.
+\item Include the partition by the row or column
+record of \eqref{trw:label} at this member.
+\item Require that the common refinement of all
+these partitions refines the partition by positions.
+\end{enumerate}
+
+\begin{thm}\label{pco:main}
+If the test passes throughout, cancellation against
+arbitrary concise tensors is decidable. The test
+can use a whole star at once. In its first rule
+allow also the partitions from any other incidence
+of the star and all its transports by the vertex
+group, with the same subgroup and alphabet
+inclusions as in \S\ref{pse:test}. Check the rule
+at every star of \S\ref{trw:data}.
+\end{thm}
+
+For example, assume the auxiliary positions pass
+the test. At each primary it suffices to have an
+auxiliary count matrix in its family which is
+positive on the product of its two projections
+and whose proportional row classes refine the
+primary row positions on the participating
+primary letters, and likewise for columns. The primary support can be disconnected
+and each component can have arbitrary rank.
+A constant matrix on a rectangle has just one
+position per side, so the theorem includes
+Theorem~\ref{pse:main}.
+
+\subsection{A comparison with a permutation of letters}
+\label{pco:comparison}
+
+Use families and stars in the coordinates of
+\S\ref{trw:data}. Ignore isolated vertices. At each
+member $r$ of a family write
+\begin{equation}\label{pco:positions}
+              M_r(a,c)=\lambda_r(a)\lambda'_r(c)
+                                      K_r(p_r(a),p'_r(c))
+\end{equation}
+by choosing a representative at each position, with
+factors in $\mu_m$, equal to one at the auxiliaries.
+Use $\bot$ outside the projection and give the
+matrix zero there. When convenient view $K_r$ as
+a matrix on the original letters. The notation
+$p_r,\lambda_r$ will also refer to the corresponding
+column data when working at that end.
+
+At a vertex with group $H$ and alphabet $Y$ take
+all its incident members, keeping one slot for each
+and also making separate slots for their translates
+by $H$. More precisely for each actual incidence
+and member use a list indexed by $h\in H$, with
+the slot at $h$ using the original readings on
+$h^{-1}a$, the translated subgroup $I_r$ and the
+translated participating alphabet $A_r$. The group
+acts by left multiplication on this list. Use
+$r$ for a slot as well. The joint position $p(a)$
+records all $p_r(a)$, with $\bot$ when $a\notin A_r$.
+For $a\in Y^H$ put
+\begin{equation}\label{pco:sum}
+       A_v(a)=
+            \sum_{\substack{b\in Y^H\\p(b)=p(a)}}
+                         \prod_{r\ {\rm primary}}\lambda_r(b),
+\end{equation}
+using the primary slots at $h=1$ once per
+\emph{actual} incidence in this product. Set the
+sum equal to zero if some primary position is
+absent. When all primary positions are present
+all auxiliary positions are present too. Both
+the joint partition and this sum are finite data
+of the star, since repeats in the product count
+modulo $n_0$. We can write $A_v(p)$ for this
+value on a fixed-letter class. In the rest of
+this section assume this function is not identically
+zero, since otherwise cancellation fails by
+Theorem~\ref{trw:main}.
+
+Here is a comparison using the very same orbit
+graphs and flow. At every vertex specify an
+$H$-equivariant permutation $f$ of $Y$. Require
+that it preserve the participating sets and
+induce permutations of the positions at every
+slot, fixing $\bot$. Require
+\begin{enumerate}
+\item at each edge, that the endpoint permutations
+preserve each $K_r$ modulo $\mu_m$, with zero
+separate, and preserve it exactly at auxiliaries,
+\item that $A_v(f(a))=A_v(a)$ modulo $\mu_m$ on
+$Y^H$, again with zero separate.
+\end{enumerate}
+Write $fp$ for the image of a position tuple.
+
+Take finite $H$-sets of states $X^\pm$ with fixed
+points and a bijection $g_a:X^-\to X^+$ per
+letter, with $g_{ha}(hx)=h g_a(x)$.
+Use one function $b_v^\pm$ on each of the two
+sets of $H$-fixed states. At a primary edge use
+state matrices $W_e^\pm$ on the respective fixed
+sets for its subgroup. All these coefficients
+are in $F=\Q(\zeta_m)$. Require
+\begin{align}
+ A_v(a)b_v^-(x)&=A_v(f(a))b_v^+(g_a x),\label{pco:unary}\\
+ K_e(a,c)W_e^-(x,w)&=
+       K_e(f(a),f'(c))W_e^+(g_a x,g'_c w).\label{pco:binary}
+\end{align}
+Use the indicated fixed letters and states on
+each line, with primes for the other endpoint.
+There are no state matrices required at the
+auxiliaries. In the two sums over whole-group
+fixed states use the product of all unary functions
+and primary matrices. Call a difference a discrepancy
+in this comparison.
+
+\begin{lem}\label{pco:decide}
+Existence of a discrepancy of
+\S\ref{pco:comparison} is decidable.
+\end{lem}
+\begin{proof}
+Apply Theorem~\ref{pwl:main}. A relation type
+records the original edge specification and both
+letter permutations, with their stated checks
+on the members of the family. Its support is
+$\supp K_e$ and its scalar is
+$K_e(a,c)/K_e(f(a),f'(c))$. At a variable use
+the full alphabet $Y$ with the image of the
+action of $H$. Choose its permutation $f$,
+and refine the star to record the presences
+and residues of its relation types, including
+the permutations at the other ends. Impose
+the original flow by this star and take the
+extra charge group in \S\ref{pwl:data} trivial.
+Use the indicated slots with identity namings,
+splitting positive multiplicities into copies
+as after Theorem~\ref{pwl:main}. The unary
+requirement uses the support of $A_v$ on $Y^H$
+and the ratio $A_v(a)/A_v(f(a))$ there. These
+are finite lists.
+
+Matrices satisfying \eqref{pco:binary} can be
+extended by zero to all states, since $g_a$
+is equivariant for the subgroup whenever $a$
+is fixed by it. Restriction gives the converse.
+To pass to the regular covers, partition the sums
+by the connected components in the graphs of
+fixed transitions and keep a difference. Use
+one negative fixed base in each chosen component.
+The equivariant reading from the regular cover
+on the alphabet, using $g_a$ on its forward
+edge $a$, has uniform fixed fibres on this
+component at every sufficiently high level, as
+in \S\ref{ipa:regular}. Pull back the matrices
+on all states. Pull back the unary functions
+on fixed states, where the unary equations
+are required. Conversely the regular actions
+are allowed here. Thus the lemma follows from
+the test at arbitrarily high levels.
+\end{proof}
+
+\subsection{The induced local maps}\label{pco:forward}
+
+We prove that under the hypotheses of
+Theorem~\ref{pco:main} every original discrepancy
+gives one of \S\ref{pco:comparison}. Use the
+splittings of \S\ref{pse:proof} simultaneously
+with the labels of \eqref{trw:label}. Normalize
+the state entries to roots or zero at primaries
+and to indicators at auxiliaries as in
+\S\ref{mc:chapter}. We specify the order of
+these operations. First normalize, then take
+the simultaneous splittings on these matrices.
+The latter do not change the matrices.
+Choose common anchors and components and restrict
+the matrices exactly as in \S\ref{pse:proof}.
+In particular there are $H$-fixed anchor states
+on both sides at every vertex. The two selected
+components at a member are exactly the projections
+of the restricted state supports. Indeed from
+the contributing pair of states one can follow
+any walk at one argument by completing each of
+its letters at the other argument to a supported
+pair. Completeness keeps the other states within
+their chosen component and the equations preserve
+nonvanishing.
+
+At a slot $r$ the output position is independent
+of the participating state when the input letter
+is prescribed. This follows for all the row
+partitions in the first rule from the proof of
+Theorem~\ref{pse:main}, using nesting also across
+different incidences. The record in the second
+rule is preserved by the argument in
+\S\ref{trw:row}. Hence the common refinement
+gives the assertion. It holds in reverse as well.
+
+Write $z_r(x)$ for the position of the state
+$x$ in the restricted state matrix at $r$,
+using rows modulo $\mu_m$ or columns as appropriate.
+This is $\bot$ outside its chosen component,
+including at states not fixed by $I_r$. On the
+nonzero rows choose factors $\sigma_r(x)$ by a
+representative of each position, equal to one at
+auxiliaries. Write $L_r^\pm$ for the state matrices
+on the representatives. At a translated slot use
+the transported choices. For brevity we use the
+notation for rows also at columns.
+
+For an original transition $(a,x)\to(d,y)$ the
+condition that $p_r(a)$ and $z_r(x)$ are both
+present is preserved in both directions. When
+both are present write $l=p_r(a)$ and $u=z_r(x)$.
+The transition then has
+\begin{equation}\label{pco:local}
+ \begin{aligned}
+ p_r(d)&=\pi_r l,&
+ z_r(y)&=F_{r,l}(u),\\
+ \lambda_r(a)\sigma_r(x)&=
+     k_r(l,u)\lambda_r(d)\sigma_r(y),&
+                  k_r(l,u)&\in\mu_m ,
+ \end{aligned}
+\end{equation}
+with bijections $\pi_r,F_{r,l}$. In fact
+proportionality by a root of two nonzero product
+rows is exactly proportionality by roots at
+each of their factors, since the state rows have
+entries roots or zero. At the auxiliaries use
+equality, since the nonzero state entries are one.
+Thus the comparison bijects the pairs of positions,
+and the preceding independence shows that the
+multiplier output position depends only on $l$.
+The inverse gives bijectivity and the remaining
+state map is a bijection at each $l$. Two inputs
+in the same pair of positions differ in their
+product rows by the ratio of the two products
+of factors. The same ratio at the output proves
+that $k_r(l,u)$ is well defined. It is one at
+auxiliaries. All these statements use the entire
+opposite fixed sets and the actual matrix
+permutations. The maps are transported at the
+named slots. The permutation $\pi_r$ is identical
+for copies of a given specification at the
+vertex, since it is read at the common anchor.
+
+\subsection{Counting intersections at a vertex}
+\label{pco:intersections}
+
+We give details of the passage to $f,g_a$ because
+some of the slots may be missing at either the
+letter or the state. For each subgroup $K\le H$,
+the numbers of $K$-fixed letters with a given
+joint position $p$ are the same at $p$ and $\pi p$,
+where $\pi$ applies $\pi_r$ slotwise and fixes
+$\bot$. First prescribe only a subset of positions,
+all present. Intersect the corresponding chosen
+state components. On their $K$-fixed parts the two
+sides of the intersection have equal positive
+size. They contain the anchors. For equality of
+sizes use the original transition on the product
+of this intersection with the intersection of
+the participating alphabets, taking $K$-fixed
+points. It restricts bijectively by completeness,
+and the letter intersection contains the rational
+origin. On the same state intersection we may now
+prescribe the indicated letter positions instead
+of mere participation, by \eqref{pco:local}.
+Cancelling the positive state count gives equal
+letter counts. Inclusion-exclusion over omitted
+positions proves the full assertion.
+
+It follows that an $H$-equivariant permutation $f$
+carrying $p$ to $\pi p$ exists. Use at a representative
+of each orbit of position tuples the fixed counts
+of all subgroups of its stabilizer, giving an
+isomorphism over this tuple as in \S\ref{pse:proof},
+and transport it.
+
+For fixed $a$ let $D(a)$ be all slots with
+$p_r(a)\ne\bot$. There is an $H_a$-equivariant
+bijection $g_a$ on the states such that for
+$r\in D(a)$
+\begin{equation}\label{pco:state}
+             z_r(g_a x)=F_{r,p_r(a)}(z_r(x)),
+\end{equation}
+extending $F$ by $\bot\mapsto\bot$. Indeed for
+any $K\le H_a$ and subset of $D(a)$ prescribe
+nonmissing state positions there. Use as letter
+set the intersection with the prescribed
+$p_r(a)$ on just this subset. Its $K$-fixed
+count is positive since it contains $a$, and
+unchanged under $\pi$. Apply \eqref{pco:local}
+on this product and cancel the letter count.
+Inclusion-exclusion gives the corresponding
+equalities of fixed counts also with missing
+state positions. Apply the same argument on
+stabilizers of records and transport, first
+by $H_a$ and then over the orbit of $a$.
+
+\subsection{The remaining unary coefficient}\label{pco:weight}
+
+On $H$-fixed states with joint position $z$ let
+$n^\pm(z)$ denote their number. Put
+\[
+        B^\pm(z)=
+         \sum_{\substack{x\in (X^\pm)^H\\z(x)=z}}
+                       \prod_{r\ {\rm primary}}\sigma_r(x),
+\]
+again using $h=1$ only and setting the sum to
+zero if a primary position is missing. For $p,z$
+on fixed letters and states with all positions
+present put $F_p z=(F_{r,p_r}z_r)_r$ and
+$k(p,z)=\prod_r k_r(p_r,z_r)$ on the primary
+slots at $h=1$. The original comparison and
+\eqref{pco:local} give
+\begin{equation}\label{pco:total}
+     A_v(p)B^-(z)=k(p,z) A_v(\pi p)B^+(F_p z).
+\end{equation}
+Indeed it is a bijection on the two products of
+these fixed classes, so one may multiply the
+factor equations over the primary slots and
+sum over the product. Also $n^-(z)=n^+(F_p z)$
+by \eqref{pco:state}.
+
+At every vertex some $B$ is nonzero, since
+summing first over the states with a fixed joint
+position gives the products of these coefficients
+and the $L_e^\pm$ entries in the original sums.
+Consequently \eqref{pco:total} and the assumption
+$A_v\ne0$ imply that $p\mapsto\pi p$ preserves
+its nonzero support, using the inverse if necessary.
+Both sides have nonzero $B$ entries. For each
+$p$ on this support $F_p$ is a permutation
+between the two sets of occurring fully present
+fixed state positions. Thus the finite nonempty
+sets of nonzero values of $B^\pm$ modulo roots
+are carried one to the other by multiplication
+by $A_v(p)/A_v(\pi p)$ modulo roots. Any two such
+ratios agree modulo roots since $F^\times/\mu_m$
+is torsion free. Multiplication around an orbit
+of $\pi$ shows this common class is one.
+
+The two endpoint permutations preserve every
+$K_r$ modulo roots with zeros separate. In fact
+at a supported multiplier pair take a nonzero
+state pair at that member and apply the original
+equation and \eqref{pco:local}. The state
+representative entries are roots. Reverse also,
+and use exact equality at auxiliaries. At a primary
+edge, writing $k,k'$ for the values in
+\eqref{pco:local} at the two ends, the resulting
+equation is
+\[
+          K_e(a,c)L_e^-(z,z')=
+              (kk')^{-1}K_e(f(a),f'(c))
+                            L_e^+(Fz,F'z').
+\]
+Here only the positions at this edge are used.
+Zeros are included by \eqref{pco:state} and
+preservation of the multiplier supports.
+
+Finally adjoin to each state a tag vector $u$ in
+$\mu_m$ on all primary slots, including all
+translates, with the group permuting coordinates.
+Along $g_a$ update each coordinate to
+$u_r/k_r(p_r(a),z_r(x))$ when both positions
+are present and leave it unchanged otherwise.
+This gives the required equivariant family of
+bijections. At an edge use the state matrix on
+representatives $L_e^\pm$ pulled back by positions,
+with zeros outside, multiplied by the two tag
+coordinates at $h=1$. This gives \eqref{pco:binary}
+by the last display. At a fixed state with its
+fixed tags use
+\[
+          b_v^\pm(x,u)=
+             \frac{B^\pm(z(x))}
+                  {n^\pm(z(x))\prod_{r\ {\rm primary}}u_r},
+\]
+using $h=1$ only. Equation~\eqref{pco:total} gives
+\eqref{pco:unary}. If the fixed letter is missing
+some primary position then both multiplier
+coefficients vanish. If all positions of the
+letter are present, missing state positions are
+preserved, so the equation includes those zeros
+as well. In the sums the tags cancel. Counting
+the states over each position cancels the
+denominators $n^\pm$, and the tags at the fixed
+states give equal positive factors. This proves
+the required discrepancy.

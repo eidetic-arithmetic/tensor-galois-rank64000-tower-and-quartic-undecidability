@@ -1,0 +1,363 @@
+\section{Quotient comparisons in even order}\label{ef:chapter}
+
+For the full systems of \S\ref{of:chapter}, the argument
+with Weyl operators used odd order to normalize phases.
+We remove this restriction by retaining products of
+characteristic values over tuples. This separates the
+phase calculation from the problem of lifting isometries.
+We also give conditions under which the lifting problem
+at two disappears. For example, two full systems with
+arbitrary entries on odd-sized alphabets admit the very
+same test for \eqref{pk:power}.
+
+Fix a connected graph with a binary edge and $G=1$.
+Allow also the unary labels of \S\ref{ob:unary}. At a
+vertex of a full system partition letters by simultaneous
+proportionality of rows at all binary incidences, allowing
+a different scalar in $F^\times$ at each incidence.
+Use columns where appropriate. Mark the vertex if
+\emph{every} class size occurs an even number of times.
+In particular a marked vertex has an even number of letters.
+
+\begin{thm}\label{ef:main}
+Suppose $a,b$ are full and neither is deleted in
+\eqref{pk:erase}. Suppose in at least one of the systems,
+say $a$, the mixed ratios from all binary edges between
+two marked vertices generate a group without an element
+of order two. Then \eqref{pk:power} is equivalent to
+\[
+                        a^{\otimes m}D\simeq b^{\otimes m}D
+\]
+with the same explicit $D$ as in \S\ref{pf:tester}.
+The mixed ratios on the other edges are unrestricted.
+\end{thm}
+
+\subsection{One function on a doubled group}\label{ef:data}
+
+First work with arbitrary mixed ratios. Suppose
+\eqref{pk:power} holds. Use \eqref{pf:comparison} with
+$A=a^{\otimes m}$, $B=b^{\otimes m}$ and a full $W$,
+obtained by the support reduction in \S\ref{of:chapter}.
+Use a finite abelian quotient $H_0$ of the group of mixed
+ratios separating the mixed ratios of the three systems,
+including one. There is no order condition on $H_0$.
+One may additionally require separation on $a,b$.
+Use the groups $P_v$, their sum $P$ and the pairings $B_e$
+as in \S\ref{of:chapter}, with values in $H_0$. All the
+constructions of $n,l_v,f$ there, their comparison under
+the affine map between products, nonvanishing of $f$ and
+the implication \eqref{pf:scalar} hold verbatim. Indeed
+they use fullness, separation, finite order of translations
+and the full group $\mu_m$ of roots in the coefficient
+field. They precede the use of division by two.
+
+Use the correlation $R_X$ of $n$ from \S\ref{pf:translate}
+and replace $g_X$ by
+\[
+      g_X(x,y)= f(x)\,n(y)^\tau R_X(x-y)^\rho
+                               \prod_v l_v(x_v)^{\eta_v}
+                         \qquad (x,y\in P).
+\]
+Again use common positive real parameters. Choose them
+so that equality between two ratios of nonzero absolute
+values forces equality separately for all the corresponding
+ratios of $|f|,n,R_X$ and the individual $l_v$. Do this
+across all the systems at once, avoiding finitely many
+proper affine hyperplanes. Include also comparisons to one.
+These functions still multiply on products. Their supports
+are $\supp f\times\supp n$, with $\supp f$ the product of
+the nonempty supports of the $l_v$. The proof in
+\S\ref{pf:translate} gives the following properties.
+\begin{enumerate}
+\item A translation by $(u,v)$ preserving $|g_X|$ has
+both $u,v$ periods of $n$. A translation preserving the
+line of $g_X$ fixes $g_X$.
+\item A translation followed by multiplication by a
+character preserving the line of $g_X$ uses the trivial
+character on the second argument. Indeed the ratio of
+the translated function on its support to the original
+one depends only on the first argument. The support
+of $n$ affinely generates $P$.
+\end{enumerate}
+
+Conversely suppose an affine isomorphism from $P_A$ to
+$P_B$, with linear part preserving the vertex grading
+and pairings, carries $g_B$ to $g_A$ up to a nonzero
+constant, using the same map on both arguments. By the
+choice of parameters the corresponding $n$ agree up
+to a positive constant, as do the individual $l_v$.
+This includes their zero sets by projection of the
+supports. These constants are one since the positive
+sums of these functions agree for $A,B$, by summing
+in the original product comparison and cancelling the
+positive sums for $W$. The correlations then agree under
+the linear part. Thus $f$ agrees up to a constant, and
+the list comparison in \S\ref{of:chapter} gives
+$AD\simeq BD$, using powers to remove the constant as there.
+
+\subsection{Translation invariants on a quotient}\label{ef:tuples}
+
+Write $T=P\oplus P$ and denote the diagonal subgroup
+by $\Delta$. Use $S=T\oplus T^\vee$ with the alternating
+pairing of \S\ref{pf:weyl}. For $s=(u,\chi)$, $t=(v,\psi)$
+now use
+\[
+    D_s g(z)=\chi(z)g(z+u),\qquad
+    D_sD_t=\epsilon(s,t)D_{s+t},\qquad
+    \epsilon(s,t)=\psi(u).
+\]
+Their commutator is still $[s,t]$. For $g=g_X$ define
+$c(s)=\langle g,D_sg\rangle/\langle g,g\rangle$, with the
+inner product linear in the second variable. As in
+\S\ref{pf:weyl}, $K=\{s:|c(s)|=1\}$ is isotropic,
+$L=K^\perp$ is generated by $\supp c$, and on $Q=L/K$
+the function $w=|c|$ is well defined with
+\eqref{pf:peak}. This uses just the commutator and trace
+basis. The eigenvalues $\lambda(k)=c(k)$ on $K$ satisfy
+\begin{equation}\label{ef:eigen}
+ \lambda(k)\lambda(k')=\epsilon(k,k')\lambda(k+k'),
+ \qquad
+ c(s+k)=c(s)\lambda(k)/\epsilon(s,k)
+                          \quad (k,k'\in K,\ s\in L).
+\end{equation}
+
+Regard $\Delta$ as pure translations in $S$ and put
+\[
+          E=L\cap\Delta^\perp,\qquad J=(E+K)/K\subseteq Q.
+\]
+Every $k_0\in K\cap E$ is a pure translation since its
+character is trivial on the second argument and on the
+diagonal. Thus $\lambda(k_0)=1$. For $s\in E+K$ choose
+$t\in E$ representing its class modulo $K$ and write
+\[
+                     d(s)=\frac{\lambda(s-t)}{\epsilon(t,s-t)} .
+\]
+This is independent of the representative. Indeed adding
+$k_0\in K\cap E$ to $t$ has no effect, since
+$\epsilon(z,k_0)=1$ for all $z$, and
+$\epsilon(k_0,k)=\epsilon(k,k_0)=1$ for $k\in K$.
+In particular $d=1$ on $E$ and by \eqref{ef:eigen}
+\[
+                   d(s+k)=d(s)\lambda(k)/\epsilon(s,k)
+                                  \quad(k\in K).
+\]
+Record for every ordered tuple $q_1,\ldots,q_r$ in $Q$
+with sum in $J$ the value
+\begin{equation}\label{ef:tuple}
+    C(q_1,\ldots,q_r)=
+       \frac{\prod_i c(s_i)}
+       {d(\sum_i s_i)\prod_{i<j}\epsilon(s_i,s_j)},
+          \qquad s_i\in L,\qquad s_i+K=q_i .
+\end{equation}
+This includes tuples with zero value. Changing one lift
+by $k\in K$ multiplies numerator and denominator by the
+same factor, by \eqref{ef:eigen} and the symmetry of
+$\epsilon$ on $K\times L$ under interchange of arguments.
+All the subgroup data take direct sums on products and the
+tuple values multiply. The value on a tuple of zeros is one.
+
+\begin{lem}\label{ef:line}
+Let $V:P_X\to P_Y$ be a group isomorphism, acting on
+$T$ by the same map twice and on $S$ by that doubled
+map and its inverse dual. It carries $K,L$ and the
+quotient data $w,J,C$ to the corresponding ones if
+and only if some affine map with linear part $V$ carries
+$g_Y$ to $g_X$ up to a scalar, using that affine map
+on both arguments.
+\end{lem}
+\begin{proof}
+The induced linear map on $S$ preserves $\epsilon$ and
+the diagonal subgroups. Identify the groups by this map.
+Translation by $h\in\Delta$ multiplies $c(s)$ by $\chi(-h)$
+at $s=(u,\chi)$. It multiplies $d(s)$ by this same factor
+because the representative $t\in E$ has character
+annihilating $\Delta$. The tuple values are unchanged,
+proving necessity.
+
+Conversely, on the common support of $c_X,c_Y$ take
+the ratios $c_X(s)/c_Y(s)$. Their product is one for any
+list of supported elements with sum in $E$, since for
+that list both $d$ values are one in \eqref{ef:tuple}.
+Thus the ratios are the restriction of a character of
+$L/E$. Indeed the support generates $L$ and repetitions
+in this finite group suffice also for relations with
+negative coefficients, using the orders of the generators.
+The map from $L$ to $\Delta^\vee$ by restriction of the
+character coordinate has kernel $E$. Extend the character
+from its image to $\Delta^\vee$. It is evaluation at some
+$-h\in\Delta$. Hence the characteristic values agree
+after translation, including their zeros outside the common
+support. The trace basis recovers the projection on the
+line of the function, proving sufficiency.
+\end{proof}
+
+\subsection{An isometry modulo the kernel}\label{ef:ring}
+
+On $Q$ take orthogonal direct sum decompositions splitting
+$w$, splitting $J$ into its intersections with the summands,
+and splitting every tuple value as the product of the
+values on the projected tuples. All these projections
+commute by Lemma~\ref{pf:commute} applied to $w$. That
+proof does not require odd order. Their common refinement
+still splits $J$, by stability under the projections.
+It splits all tuple values by applying one splitting to
+the projected tuples of the other. Thus the quotient data
+have a unique finest splitting into nonzero summands, and
+on a product this is the union of the finest splittings.
+Here it is enough to use the existence of the splitting.
+The tuple tests themselves need no unbounded search to
+compare isomorphisms induced by given linear maps on $P$,
+by Lemma~\ref{ef:line}.
+
+Use the ring $R$ at the end of \S\ref{pf:chapter} on
+the three systems $A,B,W$, imposing the adjoint equations
+for all pairings and requiring the operator and its adjoint
+to preserve $K,L$ only for the single function $g_X$
+just constructed, using the doubled action. Write $I$
+for the kernel on $Q$. Let $e_A,e_B,e_W$ be the projections.
+No invertibility of two is assumed here. The following
+statement uses no marking hypothesis.
+
+\begin{prop}\label{ef:lift}
+The product comparison gives an isometry
+$e_A+e_W\to e_B+e_W$ in $R$ and an element
+$U\in e_B R e_A$ which is an isometry modulo $I$, inducing
+an isomorphism of all the quotient data from $A$ to $B$.
+If there is an isometry $e_A\to e_B$ congruent to $U$
+modulo $I$, then $AD\simeq BD$.
+\end{prop}
+\begin{proof}
+Write $\alpha_*,\beta_*,\gamma_*,\delta_*$ for the four
+blocks of the isometry from the linear part of the
+original product comparison, as in \S\ref{pf:chapter}.
+By Lemma~\ref{ef:line} it transports the quotient data
+exactly. It therefore permutes their finest summands
+between the two products. With $N$ larger than the number
+of finest summands for $W$, put
+\[
+                U=\alpha_*+\sum_{j=0}^{N-1}
+                                  \beta_*\delta_*^j\gamma_* .
+\]
+On the quotient each summand of $A$ follows its unique
+path through summands of $W$ to a summand of $B$.
+The paths induce an isometry on the quotients, as in the
+proof of Theorem~\ref{pf:main}. Each step identifies the
+data on one summand, by restricting the isomorphism of
+products to that summand. Hence $U$ identifies $w,J,C$
+on the quotients, by multiplying the projected tuple
+values. In particular no choices of representatives
+or translations have to be transported along the paths.
+
+An isometry lifting this map is induced by a grading
+preserving group isomorphism $P_A\to P_B$ preserving
+all $B_e$, by the adjoint equations. Lemma~\ref{ef:line}
+gives the required translation, so the conclusion follows
+from \S\ref{ef:data}.
+\end{proof}
+
+\subsection{Using the cardinalities of the fibers}\label{ef:mark}
+
+\begin{proof}[Proof of Theorem~\ref{ef:main}]
+We can choose $H_0$ so that every mixed ratio on the
+specified edges of $a$ has odd order in $H_0$. In fact
+let $H$ be the finitely generated group of mixed ratios
+of all systems in the argument. Quotient by the subgroup
+generated by those specified ratios. Its intersection
+with the two-primary torsion of $H$ is trivial. Thus
+we have a homomorphism to a finite abelian two-group
+injective on that torsion and killing all specified
+ratios, by projecting to the two-primary torsion in
+a splitting of the quotient. Combine with a finite
+odd-order quotient of $H$ separating the finitely many
+required ratios modulo the two-primary torsion. This
+last step uses the odd torsion and a large odd modulus
+on the free coordinates.
+
+The ring $R$ splits into its odd and two-primary parts,
+as do the ideal and the involution. Indeed the primary
+projections are integer multiples of the identity of
+the finite ring and are self-adjoint. On the odd part
+apply Lemma~\ref{pf:ring} to Proposition~\ref{ef:lift}.
+We show that on the two-primary part
+\begin{equation}\label{ef:kernel}
+                            e_A I e_A=0 .
+\end{equation}
+
+Write $u\oplus v^\vee$ for an element of this corner,
+acting on $P_A\oplus P_A^\vee$. The pure translations
+by $(0,y)$ in $T_A$ all belong to $L_A$ since every
+character in $K_A$ is trivial on the second argument.
+Thus $(0,uy)$ gives a pure translation in $K_A$, since
+the map on $Q_A$ is zero. By \S\ref{ef:data}, $uy$ is a
+period of $n_A$. The same holds for $vy$ by the adjoint.
+
+At a vertex where $u$ has nonzero image use the vertex
+grading to obtain a nonzero period supported there of
+order two. Since $n_A$ is the product of $m$ copies
+of $n_a$ on their direct sum, each component of this
+period is a period of $n_a$. Indeed a period of a
+product of nonzero nonnegative functions on separate
+groups preserves each function by summing out the other
+variables. Pick a nonzero component. The resulting
+order-two translation preserves the occurring coordinates
+at this vertex in $a$ and their class sizes. To see the
+latter, recall that $n_a$ records every $N_v$ exactly,
+and evaluation of $N_v$ at one counts the letters.
+Choose the positive record also to separate the finitely
+many tuples for $a$. The occurring coordinates are
+exactly the simultaneous proportionality classes, by
+separation of the original mixed ratios in $H_0$.
+The translation pairs the coordinates without fixed
+points, so the vertex is marked. The same conclusion
+holds for the image of $v$.
+
+Now at an edge incident with an unmarked vertex the
+adjoint equations force the image of $u$ at the other
+end to pair trivially with everything there, since
+$v$ is zero at the unmarked vertex. At an edge between
+marked vertices the pairing itself has odd order by
+the choice of $H_0$, and hence is trivial on the
+two-primary image. Thus all the incident pairings
+annihilate the image at every vertex. Their joint
+kernel there is zero by construction of the groups
+$P_v$. This proves $u=0$ and likewise $v=0$, giving
+\eqref{ef:kernel}.
+
+Consequently on the two-primary part $U^*U=e_A$ exactly.
+The finite two-primary groups for $A,B$ have equal
+cardinalities by the original isomorphism after adding
+the same group for $W$. A left inverse is therefore also
+a right inverse, giving $UU^*=e_B$. Combining this with
+the odd lift gives the isometry in
+Proposition~\ref{ef:lift}. The converse uses $D$ directly.
+\end{proof}
+
+\begin{cor}\label{ef:all}
+In Theorem~\ref{ob:main} the group condition on mixed
+ratios can be restricted to the following blocks. At
+each endpoint of the block, the part in question must
+have even size and there must be another part of that
+same size in the corresponding partition. In particular
+there is no condition on entries if within each partition
+all even sizes occur at most once.
+\end{cor}
+\begin{proof}
+Consider two distinct assignments in \S\ref{ob:assign}
+for which \eqref{pk:power} holds. They have distinct
+parts at every vertex. These parts have equal cardinalities
+at that vertex by the product comparison. Every marked
+vertex for the first assignment therefore uses an even
+size occurring at least twice. This proves the hypothesis
+of Theorem~\ref{ef:main} for the nondeleted comparisons
+required in that proof. All the other checks and the
+graph decision are unchanged.
+\end{proof}
+
+One can restrict the blocks in Corollary~\ref{ef:all}
+further by a finite local check. Require at each endpoint
+that there be a subset of the possible matching incidences
+on its part, including the given one, for which every
+simultaneous proportionality class size occurs an even
+number of times. Indeed any marked vertex gives such
+a subset by forgetting repetitions of the actual binary
+incidences. Unary labels do not enter this check.

@@ -1,0 +1,103 @@
+\section{Testing patterns after taking the averages}
+\label{avp:section}
+
+In the comparison of Theorem~\ref{avg:main} take
+the factors of \eqref{pco:positions} consistently
+within each specification $d$ of \S\ref{trw:data}.
+In particular the joint position and the value
+$\alpha_v$ on a fixed letter depend just on its
+star there. We can allow the resulting transitions
+to have much smaller patterns than the original
+ones before moving the phases.
+
+At every such star take finite lists of vertex
+labels of the two kinds in \S\ref{eqk:section}.
+Thus there are arbitrary equivariant lifts of the
+first kind and actual finite sets with their actions
+of the second kind. Use arbitrary orbit graphs
+subject to these lists, the stars and the usual
+flow requirements. Use the comparison of
+\S\ref{avg:section}, with arbitrary allowed entries
+over $F$ in the primary and unary equations and
+nonnegative rational auxiliary matrices.
+
+\begin{thm}\label{avp:main}
+Existence of a discrepancy with these lists is
+equivalent to a finite Boolean combination of
+profinite path comparisons. It is decidable when
+the first kind uses patterns satisfying the rank
+condition of \S\ref{rkl:section}, or equivariant
+graph coverings of such patterns with unchanged
+letters. No test on the second kind is required.
+\end{thm}
+\begin{proof}
+Use sorts given by a star and a label there.
+Split every listed incident specification $d$
+into slots as in \S\ref{wpf:section}, using
+the least positive representative of the required
+residue. For each $d$ allow all pairs of opposite
+sorts and slots listing $d$, using a relation type
+for each. These types contribute one to the
+indicated slots and zero elsewhere, with target
+one in every slot modulo $n_0$. Thus their systems
+are exactly the desired orbit graphs with choices
+of slots, since at a vertex every positive degree
+of the prescribed residue admits such a distribution.
+All these choices use the very same unary multiplier
+at the vertex. The flow has already been imposed
+in choosing the stars.
+
+Use the reduction of \S\ref{eqk:fixed}, refining
+the sorts by choices of negative fixed base vertices,
+and retaining all permitted relation types with
+the refined sorts. The regular covers suffice at
+all sufficiently high levels for any discrepancy,
+since the extra unary functions pull back on fixed
+states and the multiplicity constraints are on
+the underlying systems alone. Conversely these
+regular covers are allowed lifts.
+
+At each relation type use the auxiliary supports
+of \S\ref{eqk:supports}. They are attainable
+simultaneously at all large levels and independent
+of the unary functions at the vertices.
+Use the graph there for the primary equation,
+replacing $M$ by $K_e$. In the same way make a
+graph for each unary equation \eqref{avg:equation}
+on the $H$-fixed graph, using $\alpha_v$. Thus
+a step between two supported letters has their
+ratio, one supported letter forces a zero at
+that end and two unsupported letters give no
+step. In all cases close marks over components
+and mark a component with any loop scalar outside
+$\mu_m$. This last mark is necessary since on
+a finite cover a power of the loop returns to
+each lift. Take the unmarked graphs for the
+spaces of \S\ref{wpa:data}. Endpoints in the
+relation spaces use the whole-group fixed states,
+though the paths there can pass through vertices
+fixed just by the edge subgroup. Every step lifts
+at those subgroup fixed sets by equivariance.
+Thus the spaces on the fixed states are exactly
+the indicated ones by extension along each orbit.
+The same reasoning on the whole-group fixed sets
+applies to the unary graph.
+
+Theorem~\ref{wpa:main} gives the first assertion.
+For the second, on any unmarked component use the
+local letters in the multiplier support of that
+equation. They are present as incident letters
+at every vertex on the appropriate side by the
+forced-zero rule. Their images at the arguments
+of the first kind therefore give the simultaneous
+patterns and local surjections required in
+Theorem~\ref{ppf:main}, exactly as in
+Corollary~\ref{ppf:lifts}. Apply that theorem.
+\end{proof}
+
+In particular any such lists give tests for failure
+of cancellation, by Theorem~\ref{avg:main}. To
+prove a decision theorem on a given class it
+suffices to force the bounded patterns \emph{after}
+normalization, even when the unknown lifts can
+use unboundedly many states.

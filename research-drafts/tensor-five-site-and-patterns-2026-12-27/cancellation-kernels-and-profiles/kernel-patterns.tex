@@ -1,0 +1,215 @@
+\section{Eventual kernels and arbitrary projections of patterns}
+\label{kpa:section}
+
+In taking several marks at once the functions at
+a single argument can lose their one-letter agreement
+property. Even the letters carrying a full set of
+ordered indices may be too small. We give a test
+on a pattern which survives \emph{any} projection
+onto another pattern. Only surjectivity on letters
+and on vertices is needed. This will decide the
+simultaneous and successive tests of
+\S\ref{idg:propagate}.
+
+\subsection{Two tests for a transition}\label{kpa:test}
+
+For a pattern $T$ as in \S\ref{rwo:patterns} use
+\[
+              (a,x)\longmapsto(f_x(a),g_a(x))
+\]
+in either direction. At each starting side require
+the following, using independent choices in every
+composition and alternating sides.
+\begin{enumerate}
+\item All sufficiently long composites of the $f_x$
+have the same kernel on letters.
+\item All sufficiently long composites of the $g_a$
+have the same kernel on vertices.
+\end{enumerate}
+Here the kernel of a function is its partition into
+fibres. A single kernel is required for all choices
+and all large lengths at the indicated starting side.
+These are finite tests by the repetition procedure of
+\S\ref{rwo:patterns}. Write $D^\epsilon$ for the
+classes of letters and $H^\epsilon$ for the classes
+of vertices.
+
+\begin{lem}\label{kpa:quotient}
+Each test passes to every image by a map onto a
+pattern, given by surjections on the two letter sets
+and the two vertex sets respecting transitions.
+\end{lem}
+\begin{proof}
+First take the letter test. Each $f_x$ induces an
+injection on the classes $D^\epsilon$ to the opposite
+side. Indeed compose on the left with any sufficiently
+long composite and compare kernels. There are
+injections both ways, so they are bijections.
+
+On the target letters take the partition generated
+by the images of the classes $D^\epsilon$, joining
+images that intersect. Every target one-step function
+maps classes into classes. To see this, lift its
+vertex and use the corresponding source function,
+which sends each $D^\epsilon$-class into one opposite
+class. Its induced map on the target partitions is
+surjective since every opposite source class occurs
+for this one vertex. Hence it is bijective by the
+two directions again. Every sufficiently long target
+composite is constant on each image of a source
+class, by lifting its vertices independently. It is
+therefore constant on each part of the generated
+partition. The bijections on parts show that this
+is its exact kernel. Exchange letters and vertices
+for the second test.
+\end{proof}
+
+\begin{lem}\label{kpa:source}
+A pattern at the beginning of a tower of
+\S\ref{oip:tower}, after the optional covering,
+passes both tests. In particular this holds under
+the two hypotheses of \S\ref{rwo:patterns}.
+\end{lem}
+\begin{proof}
+For letters, the final letter classes are identified
+by all sufficiently long composites as in
+Proposition~\ref{oip:reduction}. Different classes
+are never identified, by the final bijections.
+
+The same tower works after exchanging letters and
+vertices. To check constancy of $g_a$ on a vertex
+class, take $x,x'$ in it and put $y=g_a(x)$. Over
+the quotient edge there is also an edge between
+$x'$ and $y$. The two inputs in the reverse direction
+at $y$ are in one letter class, so give the same
+output $a$. This proves $g_a(x')=y$. It also proves
+the dual edge property, as follows. For a fixed
+pair of letters $a,b$ over the two letter classes of
+the quotient edge there is exactly one vertex in
+the initial vertex class giving output $b$ at $a$.
+In fact all vertices there go at $a$ to the same
+$y$. The edge at $y,b$ in reverse must have letter
+$a$ at the other end, by constancy of $f_y$.
+This gives existence and uniqueness. At the final
+pattern each $g_a$ is bijective, since the final
+pattern is a covering when read by the letters of
+either side. This proves the other test.
+\end{proof}
+
+\subsection{Recovering the last quotient directly}
+\label{kpa:last}
+
+\begin{lem}\label{kpa:cover}
+If both tests of \S\ref{kpa:test} hold, the classes
+$D^\epsilon,H^\epsilon$ give a quotient pattern
+with bijections on letters at each vertex and
+bijections on vertices at each letter. Over each
+quotient edge there is exactly one edge between
+any two specified vertices over its endpoints.
+For a vertex class $F$ and letter $a$ the map
+$x\mapsto f_x(a)$ on $F$ is a bijection onto
+the entire output letter class.
+\end{lem}
+\begin{proof}
+Each $f_x$ permutes the letter classes between
+sides as in Lemma~\ref{kpa:quotient}, and each
+$g_a$ similarly permutes the vertex classes.
+We need that the first permutation depends only
+on the class of $x$. Suppose $x,x'$ in the same
+class give outputs $b,b'$ at $a$ in different
+letter classes. Write $y,y'$ for the next
+vertices. Give both the reverse input $b$. Since
+$f_y(b)=f_{y'}(b')=a$, the two outputs now belong
+to different classes again, by injectivity of
+the permutation induced by $f_{y'}$. Continue
+using the output of the first walk as the common
+next input. The outputs remain in different classes
+at every step. But the two walks use the same
+letters, so after sufficiently many steps the
+second test gives identical vertices, a contradiction.
+The dual argument shows that the permutation on
+vertex classes depends only on the letter class.
+This gives the quotient and its inverse.
+
+Consider one edge of the quotient with letters
+$d,e$ and vertex classes $F,G$, and take $x\in F$,
+$y\in G$. The map $f_y f_x$ sends $d$ to itself.
+A sufficiently high power is constant there, so it
+has a unique fixed point $a$ in $d$. Put $b=f_x(a)$.
+Both $x$ and $g_b(y)$ are fixed points of $g_b g_a$
+in $F$, by reversing the transitions at $x,a$ and
+$y,b$. This fixed point is unique by the second test,
+so $g_b(y)=x$ and the required edge exists. Any such
+edge gives the fixed letter $a$, proving uniqueness.
+For the last assertion, agreement of $f_x(a)$ and
+$f_{x'}(a)$ at $b$ in this situation again gives
+two fixed points of $g_b g_a$ in $F$. Thus the map
+is injective. It is surjective by counting edges
+over the indicated edge at one $y\in G$, as in
+\eqref{rwo:evaluation}.
+\end{proof}
+
+\begin{thm}\label{kpa:main}
+In Proposition~\ref{rpa:reduction} one may take
+as labels of the first kind arbitrary prescribed
+finite patterns passing the two tests of
+\S\ref{kpa:test}, or finite coverings of these
+patterns as in \S\ref{oip:tower}.
+\end{thm}
+\begin{proof}
+Use the indicated covering first, including the
+identity as an option. We check the hypotheses
+needed in the proof of Theorem~\ref{rwo:decision}
+for the remaining patterns. For individual patterns
+these follow from Lemma~\ref{kpa:cover} and the
+kernel condition. The quotient is intrinsic, hence
+respected by isomorphisms.
+
+For a simultaneous pattern of
+Lemma~\ref{rwo:joint} again project the letters and
+vertices to tuples of classes. The result is a
+pattern since projected vertex and input letter
+determine the projected edge in each coordinate,
+and every projected letter is available. Bijections
+on letters follow by injectivity and the two
+directions. For the edge assertion take a projected
+edge with classes $d,e$ of simultaneous letters and
+two vertices $x,y$ over its ends. At each coordinate
+the required edge exists and is unique, but its tuple
+of letters must also belong to the given support.
+Start at any simultaneous letter above $d$. Apply
+$f_y f_x$ repeatedly. The iterates remain simultaneous
+letters above $d$ by the incidence condition on the
+two vertices. At each coordinate they reach the
+unique fixed letter in the proof of
+Lemma~\ref{kpa:cover}. This gives exactly the
+required edge in the simultaneous pattern.
+Injectivity of evaluation on a vertex fibre holds
+coordinatewise, and surjectivity again follows by
+counting. Finally sufficiently long composites
+factor through the projected letters coordinatewise.
+These are all the required properties. Use
+\S\S\ref{rwo:choices} and \ref{rwo:retraction}
+as before.
+\end{proof}
+
+\subsection{Two applications of closure}\label{kpa:closure}
+
+A pattern with the two tests of \S\ref{rwo:patterns}
+as a source mapping onto a given pattern therefore
+suffices. The source can use more vertices, as well
+as a larger alphabet. There is no need to enumerate
+sources, since the tests of \S\ref{kpa:test} apply
+to the image itself.
+
+The two tests of \S\ref{kpa:test} are also preserved
+by restricting a product of patterns to a pattern
+on subsets of both the letter tuples and the vertex
+tuples, with the coordinatewise transitions. Indeed
+a sufficiently long composite on either subset has
+as kernel the restriction of the coordinatewise
+product of the corresponding kernels. In particular
+the tests survive a restriction to a connected
+component. One may likewise restrict to arbitrary
+participating alphabets and states when the
+restricted transitions are bijective.

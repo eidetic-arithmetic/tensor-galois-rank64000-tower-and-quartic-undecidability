@@ -1,0 +1,286 @@
+\section{A lattice test for one-state patterns}\label{lts:section}
+
+An input colour at a variable of \S\ref{idg:chapter}
+determines the next state. Different indices of that
+colour all take the same step. We use this fact on
+the entire relation of a star. Two different partitions
+of its letters then travel with the very same partition
+of its state tuples. Closing pairs of partitions under
+joins and meets can force the whole change of indices
+to depend only on the input colour. When this happens
+the path test uses just letter maps, even with different
+component partitions and arbitrary ranks in the components.
+
+Use $G=1$, full projections and \eqref{iin:condition}.
+Retain the preliminary tests and the empty-support test
+of \S\ref{iin:chapter}. We first specify a harmless
+reduction in the list of edge specifications.
+
+\subsection{Reducing the characters}\label{lts:chars}
+
+One may use $B_1=C_1$ and just one generating character
+of each cyclic subgroup of $C_1^\vee$ at each pair of
+types. Indeed reducing the flow from $B_1$ to $C_1$ is
+restriction. Conversely lift all characters arbitrarily
+and correct their divergences in the kernel of restriction
+along a spanning tree in each connected component. The
+total divergence in the component is zero, so leaf
+elimination suffices. The tables are unchanged.
+For the second reduction normalize all primary state
+entries to roots or zero as in Theorem~\ref{chw:main}.
+If $\chi=u\chi_0$ for the chosen generator $\chi_0$,
+take $u$ positive and prime to $m$, possible by adjusting
+it modulo the order of $\chi_0$. The table at $\chi$
+is obtained from the table at $\chi_0$ by the cyclotomic
+automorphism with exponent $u$. Replace this edge by
+$u$ copies of $\chi_0$, applying the inverse automorphism
+to its two state matrices for each copy. The equations
+hold on these copies, the flow is unchanged and the
+product of the copies recovers the old state entry
+since it was a root in $\mu_m$ or zero. The reverse
+implication just uses a sublist of characters.
+Thus we may run Theorem~\ref{idg:main} on the reduced
+list. Its comparison and reconstruction use only
+repetition of the specified edges, including the
+single-specification stars of residue zero.
+
+\subsection{The local test}\label{lts:test}
+
+At a star $\sigma$ let $P$ be the relation of tuples
+$(p,j)$ with $N_j(p)>0$ of \S\ref{idg:propagate}.
+For an argument $d$ let $O_d$ be the partition of $P$
+by equality of the entry $(c_d,j_d)$, and $L_d$ the
+partition by equality of $c_d$. Order partitions by
+refinement, with $1$ indiscrete. Form the following
+finite list of pairs of partitions of $P$.
+\begin{itemize}
+\item Start with $(O_d,L_d)$ for every argument.
+One may also include $(O_d,O_d)$ and $(L_d,L_d)$.
+\item Close under coordinatewise joins and meets.
+\end{itemize}
+Mark argument $d$ if the list contains $(R,1)$ with
+$R\le O_d$. In particular the meet of all the first
+coordinates paired with $1$ can be used. Call the
+argument nonconstant if $|C_d|>1$.
+
+\begin{lem}\label{lts:fixed}
+In a discrepancy of \S\ref{idg:chapter} a variable
+used at a marked argument lifts a pattern with just
+one vertex on each side, including the full transition
+labels.
+\end{lem}
+\begin{proof}
+Use the two sets of tuples on which $Q^\pm=1$ at
+this occurrence. At least one is nonempty by a
+contributing term, and their products with $P$ are
+in bijection by the transitions and the first equation
+of \eqref{idg:equations}. Indeed the change of indices
+is bijective in each colour transition. Thus we have
+a transition graph on the state tuples with alphabet
+$P$. Take any one connected component. At every
+argument it projects onto the whole variable graph.
+Starting from a tuple we can follow any walk at the
+argument, since every colour in the direction of travel
+extends to an element of $P$. Use connectedness of
+\eqref{idg:graph}.
+
+A pair $(R,S)$ in the list has the following property.
+There are partitions $D^-,D^+$ of the states of this
+component such that the transition bijection carries
+both product partitions
+\[
+       R\times D^-\longrightarrow R\times D^+,\qquad
+       S\times D^-\longrightarrow S\times D^+
+\]
+bijectively on classes. For $(O_d,L_d)$ take equality
+of the state at $d$. The output index is determined by
+the input index, colour and state there. The output
+colour and new state require only the input colour and
+state there. Both assertions hold in reverse, proving
+the property for the initial pairs. Meets and joins
+of product partitions are products of meets and joins,
+since in forming a join one may change one coordinate
+at a time. This proves the property for the entire list.
+
+For $S=1$ the induced transition on $D^-,D^+$ is
+a bijection independent of the letter. Connectedness
+of the chosen component forces just one class on
+each side. Thus the output $R$-class is independent
+of the state tuple. If $R\le O_d$, complete any
+$(c_d,j_d)$ to one element of $P$. Applying this
+element at tuples over every state at $d$ proves
+that both the output colour and the index bijection
+at this end are determined by the input colour
+alone. By Lemma~\ref{idg:faithful} the whole transition
+label is determined, including the chosen factors.
+The same holds in reverse, giving the claimed lift.
+\end{proof}
+
+\begin{thm}\label{lts:main}
+Under the hypotheses above, suppose the following finite
+test succeeds on the chosen list of specifications.
+At every star with at least two nonconstant arguments
+all the nonconstant arguments are marked. Then cancellation
+against all concise tensors is decidable.
+\end{thm}
+
+The restriction on stars involves no arity or alphabet
+bound. For example it holds if at every nonconstant
+specification both end indices within a colour separate
+all the letters there, and at each type the component
+partitions of any two distinct nonconstant specifications
+have indiscrete join. Indeed $P$ is the image of the
+alphabet at that type, so the join of the two initial
+pairs has discrete first coordinate and indiscrete
+second coordinate. Distinct support neighbourhoods at
+each end of a disconnected table suffice for separation
+and \eqref{iin:condition} on that table. A scaling
+preserves supports, and thus fixes all the opposite
+positions individually in this case. Connectedness
+within a component forces the scaling to be constant.
+
+\subsection{Variables occurring with only constant partners}\label{lts:small}
+
+A variable with $|C_d|=1$ already has one state on each
+side, by connectedness. Its transition label is still
+part of its data. In a discrepancy distinguish all
+variables used at stars with at least two nonconstant
+arguments, and all variables with $|C_d|=1$.
+The distinguished variables lift one-state patterns by
+Lemma~\ref{lts:fixed}. Each other variable occurs only
+with partners having one state on each side.
+
+\begin{lem}\label{lts:bound}
+There is a computable bound on the numbers of states
+needed at these other variables. The bound does not
+depend on the graph of the discrepancy.
+\end{lem}
+\begin{proof}
+We may assume that all entries of $B^\pm$ are roots in
+$\mu_m$ or zero. Indeed on nonzero products the quotient
+condition of \S\ref{idg:index} and the weighted equation
+imply that the two state entries agree modulo roots.
+One can restrict the pair of arrays at an occurrence
+to a single nonzero class, keeping $Q$ unchanged.
+Multilinearity retains a discrepancy for some selection.
+Divide out one representative in each selected class.
+
+Fix one of the other variables. At each occurrence
+its $Q,B$ have just this one state argument after inserting
+the unique states of the partners. Group the occurrences
+by their star, the indicated argument and the transition
+labels on the singleton partners. There are boundedly
+many groups. Within a group the pointwise equations
+on the two unary arrays are identical. With $k\ge1$
+occurrences in a group let $W^\pm$ be the products of
+their $B^\pm$, and $B_1^\pm,Q_1^\pm$ the arrays of the
+first occurrence. Use $Q_1^\pm$ throughout this group.
+For $k-1$ occurrences use $B_1^\pm$, and for the last
+use
+\[
+        C^\pm=W^\pm/(B_1^\pm)^{k-1}
+             \quad\text{on the support of }W^\pm,
+             \qquad C^\pm=0\quad\text{elsewhere}.
+\]
+These choices preserve the pointwise products. They are
+allowed because after fixing the transitions and indices
+the conditions on $B$ are forced zeros and equations of
+two entries up to the same root for every occurrence.
+On a matched nonzero pair division leaves precisely one
+copy of that root, and zero propagates since it did in
+every array. The new supports lie in $Q_1^\pm$.
+
+Record at each state its side and, for each group, the
+three values $Q_1,B_1,C$. These records have a finite
+catalogue. At any possible transition between two records
+with specified colours and transition label one may test
+all their equations, using each of $B_1,C$. Include
+$B_1$ even for $k=1$. Use nonnegative counts of states
+of each record and nonnegative counts of such allowed
+transitions. For each negative record at each input
+colour the total outgoing count must be the state count,
+and likewise for positive records and output colours.
+These homogeneous linear equations suffice for realization
+of integral solutions, by distributing the transition
+ends at each record and colour bijectively over its
+copies. The resulting graph may initially be disconnected.
+
+Only finitely many such rational polyhedral cones occur.
+Use integral generators of their extreme rays, enumerated
+by linear algebra. With all other variables held fixed,
+the difference of the two sums is linear in these counts.
+Indeed each occurrence using this variable has only
+singleton partners, and the products at a state are
+determined by its record. Thus some generator retains
+a difference. In its realization some connected component
+retains a difference by additivity, and this component
+has equally many states on both sides. The occurrences
+and charges were unchanged throughout. Taking the maximum
+of the generator totals and repeating at every other
+variable proves the lemma.
+\end{proof}
+
+\subsection{Ordinary readings suffice}\label{lts:finish}
+
+\begin{proof}[Proof of Theorem~\ref{lts:main}]
+Use two kinds of labels for variables of
+\S\ref{idg:chapter}.
+\begin{itemize}
+\item A pattern with one vertex on each side and all
+its transition labels, permitting arbitrary connected
+lifts.
+\item An actual connected transition graph with all
+its labels, up to the bound of Lemma~\ref{lts:bound},
+on more than one colour. Use this kind only at stars
+in which all other arguments have a single colour.
+\end{itemize}
+Both catalogues are finite. Every discrepancy can be
+taken in these catalogues, by the two lemmas.
+Conversely all their comparisons are allowed in
+Theorem~\ref{idg:main}.
+
+Use the regular covers of \S\ref{idg:paths} on labels of
+the first kind only. A single colour there has the trivial
+cover. At labels of the second kind keep the given finite
+state sets. These choices suffice at all sufficiently
+large common levels for any discrepancy, by the same
+pullback along the regular covers with constant fibre
+sizes. At each level \eqref{ipa:univ} is necessary and
+sufficient for absence of a discrepancy. Indeed the
+proof of \S\ref{ipa:universal} uses just a finite list
+of variable labels with allowed relations between them,
+arbitrary repetitions and identifications within labels,
+and the zero sums of their charges. All occurrences
+involving the second kind have only finite state sets
+independent of the level. Their linear spaces, with
+the largest ordinary support, can be checked directly
+in \eqref{ipa:univ}. Keep a common choice of the
+bijections and characters for these labels and for
+the single-colour labels in the other tests.
+
+For occurrences using only the first kind apply the
+displacement argument of Theorem~\ref{ipa:main} as
+in \S\ref{idg:paths}. It leaves \eqref{ipa:univ}
+unchanged on the single-colour labels since those have
+only one state on each side. Hence it imposes no new
+conditions on the occurrences already treated. The same
+compactness argument, including the finitely many
+choices in the preceding paragraph, gives precisely the
+path tests with common profinite displacements.
+
+Every individual graph of a pattern here has just two
+vertices. So does the weighted graph of a tuple of
+patterns, with its edges indexed by the admitted
+transitions and index lists. Empty edge sets are handled
+directly. All path requirements can be imposed starting
+on the negative side, by inversion for the other side.
+A displacement is an odd alternating word on the edges,
+and a loop is an even alternating word. All projections
+are letter maps. The scalar on a word is a finite group
+reading since all edge factors lie in $\mu_m$. Enumerate
+the alternatives and scalar values. Existence of the
+resulting comparisons is decidable by
+\cite[Corollary~1.2]{WC}, including even words required
+to project to identity and all prescribed finite readings.
+This proves the theorem.
+\end{proof}

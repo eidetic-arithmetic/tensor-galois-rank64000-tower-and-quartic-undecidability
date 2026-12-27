@@ -1,0 +1,635 @@
+\section{Eliminating a variable that determines all its neighbors}
+\label{ppe:chapter}
+
+We give a different reduction for large alphabets. It
+applies when several readings at a star are strict
+coarsenings of a single one. Both connectivity of the
+flattenings and the bounded-pattern tests can fail in
+this situation. The reduction eliminates a whole class
+of variables and produces a finite list of new relation
+types. It can be iterated. In particular the arities at
+the next step are bounded even when a variable being
+eliminated occurs arbitrarily many times.
+
+\subsection{Systems of relations}\label{ppe:systems}
+
+We use a version of \S\ref{ig:comparison} with trivial
+actions. Fix $m,F,n_0$ as in \S\ref{trw:data}. There
+are finitely many variable types $i$, each with a
+finite nonempty alphabet $Y_i$ and a unary label
+$h_i$ on it. At a variable of type $i$ use a bijection
+\[
+                    Y_i\times X^-\longrightarrow Y_i\times X^+
+\]
+preserving the label of the letter. The state sets are
+finite and nonempty. Connectedness is optional, since
+one can restrict to components by partitioning the sums.
+
+A relation type $\sigma$ has ordered argument places
+of specified variable types. Write $p$ for the tuple
+of multiplier letters at its places. It has a nonempty
+support $P_\sigma$ projecting onto each alphabet, a
+finite label $b_\sigma$ on the support and a function
+$a_\sigma$ on the support with values in $\mu_m$,
+extended by zero. At every occurrence of a relation
+use state arrays $W^\pm$ over $F$. For every independent
+tuple of transitions at its places, taking $(p,\mathbf z)$
+to $(p',\mathbf y)$, impose
+\begin{equation}\label{ppe:relation}
+        a_\sigma(p)W^-(\mathbf z)=
+                         a_\sigma(p')W^+(\mathbf y)
+\end{equation}
+and require $b_\sigma(p)=b_\sigma(p')$ at nonzero
+products. These are called ordinary relations.
+
+We also allow the following relations, called mixed
+here. There are two finite lists of arrays $N_j$ and
+$A_j$ on the same places with nonnegative integer and
+$F$ entries respectively. The union $P$ of the supports
+of the $N_j$ is nonempty and projects onto each alphabet.
+Each $A_j$ is supported on $P$. Use state arrays $W^\pm$
+and indicators $Q^\pm$ with $W^\pm$ supported on $Q^\pm$.
+Use the two equations and quotient requirement of
+\eqref{ig:relations}, with $B$ there denoted by $W$.
+Thus one may take the two lists to have the same index
+set by padding with zeros. If the union of the supports
+of $A_j$ is $P$, we can convert this to an ordinary
+relation. On $P$ choose one representative per value
+of the nonzero vector $(A_j(p))_j$ modulo simultaneous
+multiplication by $\mu_m$. Write it as
+$a_\sigma(p)$ times this representative. Use as
+$b_\sigma(p)$ the representative and $(N_j(p))_j$.
+This is equivalent for existence of comparisons on
+the given $W^\pm$. In one direction use the two
+equations and quotient condition at supported products.
+The nonzero vector makes the common ratio a root.
+In the other direction take $Q^\pm$ to indicate
+the supports of $W^\pm$.
+
+Use arbitrary finite sets of variables and occurrences.
+Assign to each argument a variable of the indicated
+type, allowing repetitions. At a variable record its
+profile. For each possible place $(\sigma,l)$ of
+this type record presence or absence and the multiplicity
+modulo $n_0$. This distinguishes a positive multiple
+of $n_0$ from zero. Addition of profiles takes unions
+of presences and adds the residues. For each variable
+type prescribe any list of allowed nonempty profiles
+closed under addition. Require each variable to have
+an allowed profile. Drop isolated variables. The two
+sums use one state per variable and multiply the $W$
+entries of all occurrences, as in \S\ref{ig:comparison}.
+Unequal sums give a discrepancy.
+
+This includes the comparisons of
+Theorem~\ref{ig:main} when the graph of readings in
+the opening test of \S\ref{ig:chapter} has identity
+permutations on all closed walks. Indeed choose the
+namings of its color sets consistently along this
+graph. In \S\ref{ig:types} use only these namings
+and $\Pi=1$. The forward construction uses just
+such variables since each actual graph of groups
+maps to the graph of readings. The converse already
+works for them. Use separate relation types for all
+choices of roles and variable types at the arguments
+of a star. The local conditions there are finite unary
+labels, and the required zero sums of contributions
+are additive profile conditions. The description
+also applies in Corollary~\ref{iin:rigidtest} with
+the same condition on closed walks.
+
+\paragraph{Two finite simplifications.}
+One can decide if any particular relation type or
+variable profile can occur. Enumerate the subsets
+of relation types used and the subsets of allowed
+profiles realized at variables of each type. The
+places present in the profiles must be exactly those
+of the chosen relations. This suffices. Take $n_0$
+copies per chosen profile and start with the least
+positive allowed count at each present place of a
+copy. The total per place is a multiple of $n_0$.
+For each chosen relation use a sufficiently large
+positive multiple of $n_0$ occurrences, adding any
+needed extra count at each place to one variable
+listing it. Assign occurrences independently at
+each place. This realizes the selection. In particular
+if a mixed relation with all $A_j$ zero can occur,
+there is a discrepancy. Use singleton states and
+unchanged letters everywhere, all $Q$ and $W$
+equal to one except that $W^+$ at one such occurrence
+is zero. Empty lists of places are allowed. An
+ordinary relation of arity zero never gives a loss
+and can be dropped.
+
+We can also restrict every $W^\pm$ to values in
+$\mu_m\cup\{0\}$ for finding discrepancies. Indeed
+partition each occurrence's state arrays by their
+nonzero values modulo roots. At a supported product
+the two values agree modulo roots by the equations.
+Thus one may retain any one part and zero the
+rest, keeping any $Q$ unchanged. Multilinearity
+retains a discrepancy for some selection, and we
+may divide by one common representative at each
+occurrence.
+
+\subsection{The operation}\label{ppe:operation}
+
+Choose some variable types to eliminate, called upper
+types, and call the others lower. Impose these conditions.
+\begin{enumerate}
+\item Each relation type meeting the upper types is
+ordinary and has exactly one upper place.
+\item On its support the upper letter $c$ determines
+all the lower letters. Thus at a lower place $l$
+of such a relation $\sigma$ we have a surjection
+\[
+                     q_{\sigma,l}:Y_i\longrightarrow Y_t
+\]
+for its upper and lower types $i,t$. The support
+is the graph of these maps. Regard $a_\sigma,b_\sigma$
+as functions of $c$.
+\end{enumerate}
+No condition is made on relations using only lower
+types.
+
+For each allowed profile $H$ at an upper type $i$,
+list the relation types $\sigma$ present and write
+$\nu_\sigma$ for their residues. Form
+\[
+       j(c)=\big(h_i(c),(b_\sigma(c))_{\sigma\in H}\big),
+       \qquad f_H(c)=\prod_{\sigma\in H}
+                                 a_\sigma(c)^{\nu_\sigma}.
+\]
+Make one new place for each \emph{distinct map}
+$q_{\sigma,l}$ among the lower places of the listed
+relations. Use actual maps with their target
+alphabets, combining equal maps even if the lower
+types differ. Write $q$ for a new place and also
+for its map, $p(c)=(q(c))_q$. The relation replacing
+the upper profile is mixed, with
+\begin{equation}\label{ppe:arrays}
+  N_j(p)=\#\{c:p(c)=p,\ j(c)=j\},\qquad
+  A_j(p)=\sum_{c:\,p(c)=p,\ j(c)=j} f_H(c).
+\end{equation}
+This also defines the arrays when there are no
+lower places.
+
+\paragraph{Variable types and profiles after elimination.}
+A new variable type is a nonempty set $S$ of
+lower types having the same alphabet. Call its
+members roles. Use this alphabet and the tuple
+of the unary labels of its roles. Specify the
+new relation types as follows.
+\begin{itemize}
+\item Keep each old relation on lower types alone.
+Its place of old type $t$ can use any new type
+containing $t$. It lists just this role there.
+\item Use \eqref{ppe:arrays} with any choices of
+new types at the places $q$. At $q$ list all
+the roles $t$ represented by the old lower places
+$(\sigma,l)$ with $q_{\sigma,l}=q$ in $H$. Require
+the new type there to contain all the listed roles.
+\end{itemize}
+Use separate relation types for all these choices.
+At a variable of type $S$ require the following
+profile conditions.
+\begin{enumerate}
+\item Every role occurs. The graph on the roles
+joining those listed together at any present
+place is connected.
+\item Expand the profile into old lower profiles
+at the individual roles. An unchanged lower place
+contributes once to its old place. An occurrence
+at $q$ of the new relation for $H$ contributes
+to every represented old place $(\sigma,l)$ at
+its role, with presence and residue $\nu_\sigma$.
+Add these contributions with their actual multiplicities
+in the profile. Each resulting old profile must
+be allowed.
+\end{enumerate}
+Both rules are well defined on presence and residues
+and closed under addition.
+
+\begin{thm}\label{ppe:main}
+There is a discrepancy in the original system if
+and only if there is one after this operation.
+All the new types and admissibility rules are
+finite and effective.
+\end{thm}
+
+\subsection{Summing over the upper state}\label{ppe:sum}
+
+\begin{proof}[Forward implication of Theorem~\ref{ppe:main}]
+Take a discrepancy. Fix an upper variable $u$ and
+its actual occurrences $e$, with types $\sigma(e)$
+and profile $H$. In each such occurrence write
+the state arguments as $x$ at $u$ and $\mathbf z_e$
+at the remaining places. For now use independent
+arguments throughout the lower lists, even at
+repeated variables. On each side put
+\[
+ \begin{aligned}
+    n_u(\mathbf z)&=\#\{x: W_e(x,\mathbf z_e)\ne0
+                                                   \ \forall e\},\\
+    B_u(\mathbf z)&=\sum_x\prod_e W_e(x,\mathbf z_e).
+ \end{aligned}
+\]
+All supported assignments at $u$ use a tuple counted
+in $n_u$. In the two sums the upper variables may
+be summed independently given the others, giving
+exactly the product of the $B_u$ and the unmodified
+lower factors.
+
+Give all places of the same map $q$ at $u$ the
+same input letter $p_q$, for a tuple $p=p(c)$,
+and take a state tuple counted by $n_u$.
+The original product equations send this to a
+tuple counted on the opposite side, with output
+letters $p(c')$ at the lower places for the upper
+output $c'$, and $j(c')=j(c)$. Indeed each product
+is supported and each of its labels agrees, as
+does the unary label. The reverse holds as well.
+
+In particular project the support of $n_u$ to all
+the places of one map $q$. At any tuple in that
+projection and any common input letter, the lower
+transitions give a common output letter and a tuple
+in the opposite projection. To see this, lift the
+tuple to a supported state assignment and the letter
+independently to an upper letter by surjectivity of
+$q$. Use the preceding paragraph. Again the reverse
+works too.
+
+Join the old lower variables in cliques, one clique
+on the variables occurring at the places of each
+such $q$ at each $u$. For each connected component
+make one new variable with roles the old types
+present. Use as states the tuples of old states
+satisfying all the just described projected supports
+in that component. These sets support a transition
+bijection on the common alphabet. Give every old
+variable the same input letter. The projected supports
+are preserved and all the output letters agree by
+connectedness. The reverse construction is inverse.
+The new unary label is preserved. The sets are
+nonempty by a contributing assignment on one side
+and the transitions to the other. The new profiles
+are allowed because the expanded old profile at
+each role is the sum of those of the variables
+merged at that role, and the cliques give the
+required connectedness.
+
+Pull the unmodified lower factors back by their
+respective state coordinates. At the new occurrence
+for $u$ pull back $n_u,B_u$ using one argument per
+map $q$, reading all its old places from that one
+state. Take independent arguments even if two maps
+use the same new variable. On shared assignments
+these pullbacks retain the two sums. The states
+omitted by the clique restrictions have a zero
+factor $B_u$ for some $u$.
+
+For any tuple of new transitions the pulled back
+arrays satisfy
+\begin{equation}\label{ppe:products}
+ \begin{aligned}
+       N_j(p)n_u^-(\mathbf z)&=N_j(p')n_u^+(\mathbf y),\\
+       A_j(p)B_u^-(\mathbf z)&=A_j(p')B_u^+(\mathbf y).
+ \end{aligned}
+\end{equation}
+Indeed at fixed $j,p,\mathbf z$ the upper transition
+bijects the pairs of a letter counted in $N_j$ and
+a state counted in $n_u^-$ with the corresponding
+pairs on the right, by the forward and reverse
+assertions above. For each such pair the product
+of the old equations gives equality of $f_H(c)$
+times the product of state entries with its output
+counterpart. Summing gives the second equation.
+
+Finally include the nonzero values of $N_j$ and
+the nonzero values of $A_j$ modulo roots in the
+splitting of Theorem~\ref{al:equivalence}, using
+\eqref{ppe:products} as product relations. The
+proof applies with arbitrary argument lists as
+in \S\ref{ipe:chapter}. Keep the unary and other
+label conditions by separate support indicators
+for each required label, with the corresponding
+state supports. These relations are already
+preserved. The resulting comparison on the same
+states preserves the two requested multiplier
+labels at supported products. Thus one may replace
+$n_u$ by its support indicator, keeping $B_u$,
+and the quotient requirement holds. This gives
+the new mixed relations without changing the sums.
+\end{proof}
+
+\subsection{Lifting the profiles}\label{ppe:lift}
+
+\begin{proof}[Reverse implication of Theorem~\ref{ppe:main}]
+Start with a discrepancy in the new system, taking
+state entries of $W$ in $\mu_m\cup\{0\}$. At each
+new variable of type $S$ use one old lower variable
+per role with the very same state sets and transitions.
+Use the required old roles in every unmodified lower
+occurrence. We describe the reconstruction at each
+new occurrence of \eqref{ppe:arrays}, writing $Q^\pm$
+and $B^\pm$ for its state indicators and coefficients.
+
+Make one upper variable $u$ there. Choose arbitrary
+positive multiplicities with the prescribed residues
+at the listed relations, writing $e$ for the resulting
+occurrences. At their lower places use the old
+variable of the indicated role at the new variable
+assigned to $q$. The expanded profile condition is
+exactly what is needed for these assignments and
+multiplicities to be admissible at every old lower
+variable.
+
+At $u$ take as state data a tuple $\mathbf z$ of
+one state per map $q$ with $Q(\mathbf z)=1$ and
+one tag $v_e\in\mu_m$ per actual occurrence. For
+$\psi(v)=\prod_e v_e$ use
+\begin{equation}\label{ppe:copies}
+          K+\operatorname{Tr}_{F/\Q}
+                       \big(B(\mathbf z)\psi(v)^{-1}\big)
+\end{equation}
+copies of these data, on each side separately,
+for an integer $K>[F:\Q]$. These are positive
+integers. The indicators $Q$ are nonempty on both
+sides by a contributing assignment and the first
+comparison with \eqref{ppe:arrays}.
+
+Over the data at $u$ and a letter $c$ apply the
+lower transitions at the maps $q$ with inputs
+$(q(c),z_q)$. They give $(p'_q,y_q)$, with the
+tuple $\mathbf y$ in the opposite indicator and
+$p'$ realized. Choose the upper transition to
+give these projected letters $p'$, state tuple
+$\mathbf y$, the same $j(c)$ and all the same
+quantities
+\[
+                        w_e=a_{\sigma(e)}(c)v_e .
+\]
+This is possible bijectively. For given
+$p,\mathbf z,j,w$ the total number of choices
+of the upper letter, tags and copies is
+\[
+       K N_j(p)+\operatorname{Tr}_{F/\Q}
+                \big(B^-(\mathbf z) A_j(p)\psi(w)^{-1}\big).
+\]
+Indeed for each letter the tags are determined
+by $w$, and the product of the factors
+$a_{\sigma(e)}(c)$ is $f_H(c)$. The analogous
+number on the positive side agrees by the two
+mixed equations. The lower transitions biject the
+tuples of projected letters and states in both
+directions on these supported products, so arbitrary
+matchings at the indicated data give a bijection.
+It preserves the unary label by $j$.
+
+At each old occurrence $e$ give the state array
+the value $v_e$ if the lower state at every place
+$l$ equals the state $z_q$ in the upper data for
+$q=q_{\sigma(e),l}$, and zero otherwise. This
+also specifies the case with no lower places.
+A product is supported precisely at the matching
+lower letter and state pairs. These matches are
+preserved in both directions because the lower
+transitions at the roles are the very ones used
+in constructing the upper bijection. The old
+label is preserved by $j$ and \eqref{ppe:relation}
+holds by $w_e$.
+
+In a contributing assignment the states of the
+roles listed together must agree by these matches.
+The role graph therefore gives exactly one shared
+state per new variable. Conversely at shared states
+the upper data $\mathbf z$ are prescribed, leaving
+just the indicator, tags and copies. Summing the
+product of the tags against \eqref{ppe:copies}
+gives $m^{\#\{e\}} B(\mathbf z)$ on its support
+of $Q$, and the contribution is zero outside $Q$.
+Indeed there is at least one occurrence at $u$,
+so the constant part sums to zero and only the
+identity embedding survives in the trace by
+character orthogonality. The two sums thus scale
+by the same nonzero constant. This proves the
+reverse implication.
+\end{proof}
+
+\subsection{A finite end to the elimination}\label{ppe:decision}
+
+We need a state bound only at the end of the operation.
+The numbers of occurrences and of variables are still
+unbounded there. We first record the finite test with
+the new profile conditions.
+
+\begin{lem}\label{ppe:bound}
+In the systems of \S\ref{ppe:systems}, for any given
+bound on the number of states per variable one can
+decide existence of a discrepancy respecting the bound.
+\end{lem}
+\begin{proof}
+By the simplification there use entries in
+$\mu_m\cup\{0\}$ for the state arrays. Use one sort
+for each variable type with a particular possible
+transition bijection within the bound, using numbered
+state sets. For each relation type and choice of
+sorts at the places enumerate all pairs of allowed
+state arrays, including the possible indicators
+for a mixed relation. Give each such choice a
+different relation name. All these lists are finite.
+
+For variable type $i$ let $D_i$ be the set of its old
+places $(\sigma,l)$ before this enumeration. Represent
+its profile by a set of present places $P\subseteq D_i$
+and residues $n\in G_i=(\Z/n_0)^{D_i}$. Write the
+indicator of allowed profiles in the form
+\begin{equation}\label{ppe:expand}
+               \sum_{C\subseteq D_i,\ \chi\in G_i^\vee}
+                         c_i(C,\chi)\mathbf 1_{\{P\subseteq C\}}
+                                                  \mathbf e(\chi(n)).
+\end{equation}
+Give the empty profile value one and complete the
+function arbitrarily on inconsistent pairs. Such an
+expansion is effective by inversion on subsets and
+finite Fourier inversion.
+
+On either side use in each sort the finite set of
+triples $(x,C,\chi)$ of a state and the two indices in
+\eqref{ppe:expand}, with vertex weight $c_i(C,\chi)$.
+At a named relation use the given $W$ on the state
+arguments times, at each place $p=(\sigma,l)$, the factor
+\[
+           \mathbf 1_{\{p\in C\}}\mathbf e(\chi(e_p)),
+\]
+where $e_p$ is the corresponding coordinate vector.
+In a sum of products on any sorted test, using one
+vertex weight per test variable, summing over the
+extra indices implements exactly \eqref{ppe:expand}.
+An inadmissible test gives zero on both sides.
+Isolated variables just give equal positive factors.
+Thus absence of bounded discrepancies is equality of
+all test sums for these two finite models.
+
+For clarity we recall why this last comparison is
+effective even with signed or complex vertex weights.
+Within each sort identify any two elements which
+give identical values in every relation at every
+single place, for all choices of the other entries.
+Give the merged element the sum of their vertex
+weights. Delete any zero weight elements. Iterate
+these operations until neither applies. They preserve
+all test sums, including at repeated uses of one
+variable in a relation, by changing one argument at
+a time.
+
+For the reduced models equality of all test sums
+is equivalent to isomorphism preserving the weights.
+Indeed we can require prescribed values of any list
+of entries in a test and sum the vertex weights of
+the maps satisfying them. Interpolate each indicator
+on the finite list of possible values, using repetitions
+for powers and omission for the constant term. Take
+one variable per element of the first model and
+specify all its relation entries. Any map satisfying
+this specification is injective, since every two
+different elements of a sort can be distinguished
+at a single place. The sum into the first model
+is nonzero, being the product of its vertex weights
+times the order of its relation automorphism group.
+Thus there is an injection into the other model.
+Reverse to obtain equality of the sizes, so the
+maps are relation isomorphisms.
+
+To recover also the vertex weights, adjoin any number
+of copies of each test variable. Require on each
+copy all the entries at every single place with
+the other arguments chosen among the original
+variables, as for the element it copies. Since
+the original maps are onto, every copy must have
+the same image as its original by the reduction.
+Dividing these sums by the nonzero sum without
+copies gives all monomial moments of the lists
+of vertex weights pulled back by the relation
+isomorphisms, with the uniform measure on those
+isomorphisms. Finite interpolation recovers the
+lists with their frequencies. Thus some isomorphism
+preserves the weights, as claimed. The operations
+and the final isomorphism test use exact algebraic
+numbers.
+\end{proof}
+
+For an ordinary relation use its support for both
+of the following tests. For a mixed relation use
+the two unions of supports of $N_j,A_j$. In each
+case take one argument against the tuple of the
+remaining arguments.
+
+\begin{thm}\label{ppe:terminate}
+Suppose both supports of every occurring relation
+are nonempty and all their bipartite graphs just
+described are connected on participating vertices.
+Then the discrepancy problem in \S\ref{ppe:systems}
+is decidable. Thus it is also decidable on any
+system reduced to this case by a finite sequence
+of the operations of Theorem~\ref{ppe:main} and the
+simplifications of \S\ref{ppe:systems}.
+\end{thm}
+\begin{proof}
+It suffices to bound the states per variable.
+Write the ordinary relations as mixed ones with
+one positive indicator $N_j$ per label, $A$ the
+single multiplier function, and $Q$ the indicator
+of the state support. Conversely the two mixed
+equations here imply the ordinary comparison.
+Omit arity zero relations as above.
+
+Apply the proof of Lemma~\ref{ti:factor} directly
+to these comparisons with one group per argument,
+no index changes and $\kappa_g=1$. To spell out
+the hypotheses, each variable has a connected
+transition graph after restriction, and the first
+support projects onto every color alphabet. For
+the second support the restriction to complete
+components over its projections works exactly as
+in \S\ref{ti:record}. At each variable equal
+projections give equal selected components since
+one contributing assignment lies in them all.
+On columns use the product of the independent
+transitions at the remaining places. The two
+equations are \eqref{ti:pull} with no factors
+and with the specified quotient condition. The
+two connectedness assumptions hold by hypothesis.
+Even the individual functions $r_J$ in
+\eqref{ti:rel} are therefore determined by a
+bounded table and one value. As in the proof of
+Proposition~\ref{ig:bounded} this yields a single
+bounded set of labels on the states of each
+variable determining the exact $Q,W$ rows at all
+its occurrences.
+
+Use the orbit count argument of \S\ref{ti:small}
+with trivial actions. The comparison equations
+depend only on the labels and the unary conditions
+on the transition letters. The sums are multilinear
+in the counts at the variables. Thus a discrepancy
+is retained on a bounded replacement. None of
+the profile conditions changes, since all variables,
+argument places and relation types remain the same.
+Now apply Lemma~\ref{ppe:bound}.
+\end{proof}
+
+\subsection{Nested readings}\label{ppe:nested}
+
+Here is one consequence allowing a strict refinement
+of a large alphabet. Use the hypotheses of
+Theorem~\ref{ig:main} or Corollary~\ref{iin:rigidtest}.
+Suppose the readings can all be named by two
+nontrivial sets $C,D$ and a singleton, with a fixed
+surjection $q:C\to D$ and $|C|>|D|$. Require
+every edge to match equal names on the same set.
+At each facet there is at most one distinct reading
+on each set, and when both $C,D$ occur, the $D$
+reading is $q$ of the $C$ reading.
+
+\begin{cor}\label{ppe:two}
+In this setting suppose the two supports of
+\eqref{ti:arrays} agree at every star using a
+$C$ reading. Then cancellation is decidable.
+The condition is unnecessary at stars using
+only the smaller sets.
+\end{cor}
+\begin{proof}
+Use the system of \S\ref{ppe:systems}. The
+relations with a $C$ argument are ordinary after
+the indicated conversion, and are determined by
+the $C$ letter. Eliminate all types on $C$ at
+once. In \eqref{ppe:arrays} there is now at most
+one place with a nonsingleton alphabet, since the
+only possible map to $D$ was $q$. The same holds
+on every unchanged relation. Nonempty supports
+then give connected graphs on participating
+vertices. Use the empty support test and
+Theorem~\ref{ppe:terminate}.
+\end{proof}
+
+More generally take any finite chain of alphabet
+sets of strictly increasing cardinalities with
+fixed surjections from each to all smaller ones,
+composing along the chain. Use the same consistent
+naming and at most one reading per set at any
+facet, all related there by the specified maps.
+After eliminating all types on the largest set,
+each new relation still has at most one place
+per remaining set. Its first support is given by
+the same rule, since the greatest remaining map
+among those present is onto and determines all
+the others. Thus one can repeat the elimination
+whenever the two supports agree at relations
+meeting the current largest set. This is a finite
+test at each stage. As soon as the nonempty
+supports have connected graphs one can instead
+use Theorem~\ref{ppe:terminate}. In particular no
+further coincidence test is needed once at most
+one nonsingleton set remains.
