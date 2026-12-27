@@ -1,0 +1,228 @@
+\begin{abstract}
+Can several isomorphisms between products of tensors force a
+further isomorphism of the same unknowns? We give an exact
+criterion in characteristic zero for linear expressions in
+arbitrary concise tensors with coefficients that become products
+of shared diagonal tensors over the algebraic closure. Addition
+is direct sum along all sites. A variable may occur any number of
+times, with different coefficients. The criterion uses an unbounded
+family of finite diagrams, paths and arithmetic classes. Every
+realizable finite truth table already occurs on tensors whose
+individual geometric blocks are products of pairs. All positive
+equations together have a solution exactly when their sizes have
+a positive polynomial solution. This is decidable in all arities. Subject to these equations, a
+disjunction of comparisons can be forced only if one comparison
+is forced. For three sites we decide every finite truth table
+over a number field. This also works in all arities when only
+full and pair digits occur in the coefficients.
+\end{abstract}
+
+\section{The language and the geometric sizes}\label{li:lang}
+
+Let $k$ be a field of characteristic zero with algebraic closure
+$\kk$ and absolute Galois group $\Gamma$. Use a finite ordered set
+$V$ of at least three sites, nonzero concise tensors, and independent
+invertible changes of basis at the sites over $k$. Each tensor has
+full singleton flattening ranks. Write $RS$ for the tensor product
+grouping the factors at the same site. Addition $\oplus$ is direct
+sum along \emph{all} sites, with no cross terms. These operations
+act on isomorphism classes and multiplication distributes over
+addition.
+
+A coefficient is a form $A$, becoming over $\kk$ a product of
+\[
+       D_H(a_H)=\sum_{j=1}^{a_H}\bigotimes_{i\in H}e_{i,j},
+                 \qquad H\subseteq V,\quad |H|\ge2 ,
+\]
+with trivial legs off $H$. A linear expression in $R_1,\ldots,R_s$
+is a nonempty finite list of terms
+\begin{equation}\label{li:list}
+               L(R)=\bigoplus_{\ell\in L} A_\ell R_{i(\ell)} .
+\end{equation}
+The variables range independently over all nonzero concise tensors
+on $V$, including all formats. The same tensor is used at every
+occurrence of a variable. We ask for isomorphisms, allowing a
+different comparison for each equation. No higher coherence of
+these isomorphisms is prescribed. We allow both equality and
+inequality of isomorphism classes.
+
+\begin{thm}[Linear comparisons]\label{li:main}
+Let $\mathcal E$ be a finite list of equations between expressions
+\eqref{li:list}.
+\begin{enumerate}
+\item Existence of a solution is equivalent to the positive
+polynomial equations \eqref{li:sizes}.
+\item Whether $\mathcal E$ implies one more equation $L=R$ is
+characterized by the counts of Theorem~\ref{li:count}. No
+unknown tensors occur in these tests.
+\item If $\mathcal E$ has a solution, any finite list of equations
+none of which it implies can fail simultaneously on a solution.
+Every realizable finite truth table is realized by tensors
+assembled from separated incidence diagrams with the pair arrays
+of \cite[Theorem~1.3]{Paths}. This applies to the variables
+themselves.
+\end{enumerate}
+\end{thm}
+
+The theorem concerns linear expressions. It does not allow a
+product of two variables, a separate constant summand or a
+prescribed format. It includes the question whether every
+distinction erased by $A$ is also erased by $B$, by taking
+$AR_1=AR_2$ and asking about $BR_1=BR_2$. The general criterion
+has no asserted bound on the sizes of the finite tests.
+Theorem~\ref{li:algorithm} gives a terminating algorithm when
+each coefficient has only full and pair digits, in particular
+for three sites.
+
+\subsection{The full blocks}\label{li:blocks}
+
+We recall the intrinsic diagrams of \cite[\S2]{Action} and
+\cite[\S4]{Paths}. For a tensor $T$ and $|I|\ge2$, $C_I(T)$ is
+the intersection of the images of all single-site operator spaces
+at the sites of $I$ applied to $T$. It is a transport algebra,
+commutative for $|I|\ge3$. Its dimension is positive and
+multiplicative under tensor products \cite[Lemma~2.1]{Div}.
+Work geometrically. At each site use the joint blocks for all
+primitive idempotents at incident triples. Use the nonzero
+blocks as vertices and the occupied tuples of vertices as edges.
+For the resulting incidence diagram $X$, the set $X_I$ consists
+of the components of the edges under sharing a vertex at a site
+of $I$. Write $X_i$ for the vertices at $i$ and $X_\varnothing$
+for the edges. They map to $X_I$ by incidence whenever the
+index increases. These are finite continuous $\Gamma$-sets.
+Every vertex is used. Edges have distinct vertex tuples and
+the readings at incident triples distinguish the vertices at
+each site. Diagrams with these properties are called separated.
+
+The full components $X_V$ are exactly the primitive geometric
+blocks of $C_V(T)$. Indeed a full transport idempotent is a sum
+of primitive idempotents in each triple algebra, since the full
+transport embeds there. It therefore acts by scalars zero and one
+on the joint vertices, constant across an edge and hence a full
+component. Conversely the projector onto any full component is
+a full transport idempotent. The tensor on that component is
+concise, by conciseness of $T$. A rational isomorphism matches
+these components equivariantly and conversely a compatible family
+of comparisons assembles by direct sum. In particular full direct
+sum is cancellative. One may record the multiset of orbits of
+primitive blocks together with their descent. Equivalently, on
+each orbit retain the block over the fixed field of its stabilizer,
+up to transport. An isomorphism of two such records is matched on
+orbit representatives and then transported to their conjugates.
+
+A form $A$ has full labels of cardinality $a_V$. Its diagram
+$P^A$ has $P^A_I=\prod_{H\supseteq I,\ |H|\ge3}[a_H]$ with
+conditional Galois action. Its descent is given by a class
+$\xi_A$ as in \cite[Theorem~1.1]{Forms}. On a single geometric
+full label its block is the product of its proper digits.
+Tensor products multiply incidence diagrams by Cartesian product
+and full direct sums take disjoint unions. For direct sums the
+incident triple transports are block diagonal, since a change
+of summand at one site cannot be obtained at another with a
+third site present. Products use \cite[Lemma~2.1]{Action}.
+
+\subsection{A positive polynomial problem}\label{li:poly}
+
+Let $\mathcal H$ be the proper subsets of $V$ of size at least
+two, and $\mathcal P=\Z_{>0}^{\mathcal H}$ with componentwise
+multiplication. Write $a(A)=(a_H)_{H\in\mathcal H}$. Write $[p]$
+for a basis monomial of $\Z[\mathcal P]$. This is a polynomial
+ring with one indeterminate for each prime at each proper support.
+Set
+\[
+                D(p)=\prod_{H\in\mathcal H}D_H(p_H).
+\]
+The size problem asks for nonzero polynomials $F_i$ with
+nonnegative integer coefficients such that for every equation
+$L=R$ of $\mathcal E$,
+\begin{equation}\label{li:sizes}
+  \sum_{\ell\in L} a_V(A_\ell)[a(A_\ell)]F_{i(\ell)}
+     =\sum_{\ell\in R} a_V(A_\ell)[a(A_\ell)]F_{i(\ell)} .
+\end{equation}
+Only the primes appearing in the coefficients' sizes are needed.
+Send every other indeterminate to one. Nonzero polynomials
+remain nonzero by positivity.
+
+\begin{lem}[Matching sizes]\label{li:pad}
+A solution of $\mathcal E$ gives labels $p_\alpha\in\mathcal P$
+on its geometric full blocks, constant on Galois orbits, with
+\begin{equation}\label{li:match}
+                a(A_\ell)p_\alpha=a(A_{\ell'})p_{\alpha'}
+\end{equation}
+whenever products of these blocks with full labels of the two
+terms are matched by a premise comparison. Consequently
+\eqref{li:sizes} is necessary. Conversely every solution of
+\eqref{li:sizes} yields a solution of $\mathcal E$ by full
+direct sums of split products multiplied by a common field trace.
+\end{lem}
+\begin{proof}
+For a full block $T$ use the positive integers
+$\dim C_H(T)$, $H\in\mathcal H$. For $D(a)$ they equal
+\[
+       c_H(a)=a_H^{\epsilon_H}\prod_{H\subsetneq J\in\mathcal H}a_J,
+       \qquad \epsilon_H=2\ (|H|=2),\quad
+                         \epsilon_H=1\ (|H|\ge3).
+\]
+This follows from the transport of one diagonal factor. Thus $c$
+is injective on positive rational tuples by descending support size.
+Form the graph of matched blocks with the full blocks of the
+unknowns as vertices, one edge per matched pair of terms and full
+labels, and include links of ratio one between Galois conjugates.
+On a matching edge prescribe $p_{\alpha'}/p_\alpha=
+a(A_\ell)/a(A_{\ell'})$. Applying $c$ gives the actual ratio of
+the transport dimensions by multiplicativity. Products around all
+circuits are one by injectivity. Propagate rational labels and
+clear denominators together. Summing $[p_\alpha]$ on each
+variable gives $F_i$.
+
+For the converse use one summand $D(p)$ per monomial of $F_i$
+with its multiplicity. Over a finite Galois extension $K/k$
+splitting all coefficients the two expressions agree by matching
+the indicated copies of the same split products. Multiply every
+unknown by the full-site trace of $K/k$, the form with one label
+per embedding and all proper sizes one. Sum the comparisons over
+all embeddings. These block maps descend and give all the required
+isomorphisms over $k$.
+\end{proof}
+
+\begin{prop}[Decidability of the positive equations]\label{li:positive}
+The test \eqref{li:sizes} terminates. This holds for every number
+of sites and over every characteristic-zero field, given the size
+lists. More generally one can prescribe exactly which unknowns
+are to be nonzero in a homogeneous linear system with integer
+Laurent polynomial entries and nonnegative polynomial unknowns.
+\end{prop}
+\begin{proof}
+Drop the zero unknowns. With no variables left the homogeneous
+equations hold. Otherwise work in the Laurent ring in the
+remaining finite set of indeterminates. An overall monomial clears
+negative exponents in a solution. Compute generators of the
+kernel over the rational Laurent ring by module syzygies, for
+instance by adjoining inverse variables and the relations
+$x_j y_j-1$. Clear denominators of the generators. Extension
+from $\Q$ to $\mathbb R$ is flat, so these generate the kernel
+over the real Laurent ring.
+
+Apply Dong \cite[Theorem~3.9, proof in \S6]{Dong} to this module.
+Use all coordinates in both $I$ and $J$ of that theorem, and zero
+auxiliary vectors. In (10) a maximizing coordinate always exists
+and belongs to $J$, so the face condition is automatic. Positivity
+there asks for nonnegative coefficients and a nonzero polynomial
+in \emph{every} remaining coordinate. A real solution gives an
+integer one. Fix its finitely many supports, solve the resulting
+rational linear equations with strict positivity on those supports
+by rational approximation within their nullspace, then clear
+denominators. The converse is immediate. With no indeterminates
+use rational linear feasibility. This proves the decision and
+a positive answer permits enumeration of a solution.
+\end{proof}
+
+The positive polynomial problem also reduces to comparison
+existence even on three sites with split coefficients. For its
+finitely many indeterminates choose different primes on one pair
+and use every monomial as the corresponding pair degree.
+Clear Laurent shifts row by row. Move negative terms to the
+other side and use repeated summands for positive multiplicities.
+An empty side can be avoided by adding the same term to both
+sides. Lemma~\ref{li:pad} and the specialization after
+\eqref{li:sizes} give both implications.

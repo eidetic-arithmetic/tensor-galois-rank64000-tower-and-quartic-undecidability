@@ -1,0 +1,6 @@
+Twelve-edge diagram: actual triple separation, 32 vertices and 26 pair components verified.
+The sign defect is nonzero over R, including after changing its representative, but the scalar class is zero.
+Literal vertex signs compare all 12 rank-one edge tensors; the full kernel of u_Q has order two.
+Nine-site rank-one adversary: 8 of 16 sign lists glue over R; all 16 glue over C.
+A single negative edge is geometrically split and has pair sizes one, but fails scalar gluing over R.
+All scalar path checks passed.

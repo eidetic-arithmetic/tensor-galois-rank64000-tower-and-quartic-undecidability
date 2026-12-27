@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Local and global degrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Local and global degrees}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\mn}[1]{\langle #1\rangle}
+\newcommand{\loc}{\mathcal S}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mb}{\mathbb}
+\newcommand{\locm}{M_{\rm loc}}
+\newcommand{\GLM}{M_{\rm glob}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Res}{\operatorname{Res}}
+\title{Local and global degrees of a tensor comparison\\[4pt]\large A simultaneous inverse theorem over number fields}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected tensor comparison over a number field we prescribe simultaneously the degrees of fields giving a comparison and the degrees of fields giving comparisons at every completion. We give a finite necessary and sufficient test for the two additive monoids, even with different gcds. Local witnesses furnish extra integer matrices whose column sums must vanish. A separate row test characterizes the monoids of comparisons satisfying the Hasse principle after every finite extension. All of the latter monoids occur for a single central simple algebra of squarefree degree over a field center. We distinguish this statement about degrees from preserving every field separately. We also decide over which degrees some extension violates the Hasse principle.
+\end{abstract}
+
+\section{Two sets of degrees}
+Fix a number field $k$ and a torsor $Z$ under a connected affine algebraic group. For a finite extension $E/k$ write $G(E)$ for $Z(E)\ne\varnothing$, and $L(E)$ for $Z(E_w)\ne\varnothing$ at every completion of $E$. Write
+\[
+ \GLM(Z)=\{0\}\cup\{[E:k]:G(E)\},\qquad
+ \locm(Z)=\{0\}\cup\{[E:k]:L(E)\}.
+\]
+The same field must serve at every completion. We say the comparison satisfies the \emph{persistent Hasse principle} if $L(E)$ implies $G(E)$ for every finite $E/k$. This implies equality of the degree sets. Equality alone asks only for some global witness of the same degree.
+
+All results apply to the isomorphism torsor of two geometrically equivalent tensors with connected geometric stabilizer. We will realize all pairs of degree sets using ordinary three-site tensors whose full stabilizers are tori.
+
+\subsection{The two finite tests}
+Let $M=\mn{n_1,\ldots,n_s}\subseteq N=\mn{m_1,\ldots,m_t}$ be nonzero additive submonoids of $\N$ with positive generators. Write $g=\gcd M$, $b=\gcd N$, so $b\mid g$. A prescription consists of a finite set $S$ of finite places $v$ of $k$ and finite continuous sets for $\ga_v=\Gal(\overline{k_v}/k_v)$ at each such place,
+\[
+              |X_{iv}|=n_i,\qquad |U_{jv}|=m_j .
+\]
+A Galois set is the embedding set of a finite \'etale algebra. A transitive set corresponds to a field. The local input at $v$ is the disjoint union $D_v$ of all these sets.
+
+For a positive degree $d$ consider the following tests.
+\begin{description}
+\item[Local test.] Require $b\mid d$ and at each $v$ a $\ga_v$-set $Y_v$ of size $d$ such that for each $y\in Y_v$ the gcd of the sizes of the $\ga_{v,y}$-orbits on $D_v$ is one. Equivalently there is an equivariant integral matrix with rows $Y_v$ and columns $D_v$ having every row sum one. Indeed take a B\'ezout combination on each representative row and transport it along its orbit.
+\item[Global test.] Require common integers $r_i$ with $\sum_i n_i r_i=d$. At each $v$ take a set $Y_v$ and a matrix as in the local test, with the further conditions
+\begin{equation}\label{columns}
+        \text{column sum on }X_{iv}=r_i,\qquad
+        \text{column sum on }U_{jv}=0 .
+\end{equation}
+The entries may be negative in both tests. The sets and matrices are chosen afresh for each degree and test.
+\end{description}
+
+\begin{thm}[Joint inverse theorem]\label{inverse}
+The pair $(M,N)$ occurs as $(\GLM(Z),\locm(Z))$ if and only if one prescription fails
+\begin{itemize}
+\item the global test at every $d\in g\pos\setminus M$,
+\item the local test at every $d\in b\pos\setminus N$.
+\end{itemize}
+This is a finite decision procedure over the given number field. Each realized pair occurs for a torsor under a torus and for a pair of multiplication tensors of absolutely simple unital algebras with tori as their full stabilizers.
+\end{thm}
+
+\begin{thm}[The local range]\label{local}
+The following are equivalent for a nonzero additive monoid $N$ of gcd $b$.
+\begin{enumerate}
+\item $N=\locm(Z)$ for a connected affine group torsor.
+\item $N=\GLM(Z)$ for such a torsor satisfying the persistent Hasse principle.
+\item For the local test using just the $U_{jv}$ there is one prescription failing every $d\in b\pos\setminus N$.
+\item $N$ consists of zero and the degrees of extensions $E/k$ splitting one central simple algebra of degree $\rad(b)$ over a number field $K/k$, meaning split over every factor of $K\otimes_k E$.
+\end{enumerate}
+The field $K$ may be taken with full symmetric Galois group in its degree over $k$. In particular when $b>1$ is a power of two one quadratic norm equation over a field center suffices.
+\end{thm}
+
+For Theorem \ref{inverse} one may include the $X_{iv}$ in $D_v$ without losing any necessary local tests. For Theorem \ref{local} there are no global inputs. In each case the sets of passing degrees with zero are additive by concatenating the rows at each place. They contain the designated generators, by identity matrices. Thus the gap tests specify the full monoids. The gaps are finite and computable by dividing by the respective gcd and using the least element in each residue class modulo any positive generator of the resulting numerical semigroup.
+
+\section{What the local predicate remembers}\label{envelope}
+We use three facts. For the finite places we give their precise cohomological content.
+\begin{enumerate}
+\item There is a torus $T$ and $\delta\in H^2(k,T)$ whose vanishing describes $G(E)$ over all finite extensions, and whose vanishing over each completion describes local points there. Indeed use the central obstruction of \cite[Proposition 2.3]{Orbits}. At a finite place its vanishing suffices by the same lift, Hilbert 90 and local vanishing for simply connected semisimple groups. At forbidden real places add the quaternion factors of \cite[Theorem 5.1]{Realization}, which give exactly the additional real tests. Conversely such a class is represented by a torsor under a torus with the same global and local tests. Embed $T$ in a quasi-trivial torus using a Galois extension splitting $T$ and killing $\delta$, and lift to the first cohomology of the quotient as in that theorem. Hilbert 90 gives the equivalence over all the fields in question.
+\item For a nonarchimedean local field $A$ the class in $H^2(A,T)$ vanishes precisely if evaluation against every $A$-rational character of $T$ gives zero in $\Br(A)$. Over the reals use invariant characters modulo norms. This is local duality, in the form of \cite[Theorem 2.1]{Genus}. In particular, if the class is zero after extensions of relatively prime degrees taken together, then it is zero by restriction and corestriction.
+\item Every successful field degree has a witness disjoint from any specified finite extension with the same completions at any prescribed finite set of places \cite[Theorem 5.1]{Orbits}. For constructing a field with arbitrary finitely many compatible local types, one can also require full symmetric group. Use polynomial approximation and impose an irreducible reduction, a cycle of length one less than the degree and a transposition at three further split primes of a fixed normal extension. The first two give two-transitivity and the last gives the full symmetric group. One and two letters are immediate. If disjointness of the normal closure is needed, use the same three types over the fixed normal extension at primes split there.
+\end{enumerate}
+In particular $\GLM(Z)$ is a nonzero additive monoid by \cite{Orbits}, and $\locm(Z)$ is additive by concatenating local data at the finite support of $\delta$ and at infinity and applying approximation. All other local classes already vanish.
+
+\begin{thm}[One algebra for the entire local predicate]\label{one}
+There are a field $K/k$ and a central simple $K$-algebra $A$ such that, for every finite $E/k$,
+\[
+             L(E)\quad\Longleftrightarrow\quad
+                  A\text{ splits over } K\otimes_k E .
+\]
+One can take the degree of $A$ to be the least common multiple of the orders of all the localized classes of $\delta$ in the above presentation. This integer can exceed $\rad(b)$.
+\end{thm}
+\begin{proof}
+Let $F/k$ be a finite Galois splitting field for $T$, with group $G$. On the character lattice $X$ choose a $\Z$-basis of $X^J$ for every subgroup $J\le G$. Each basis member defines a Brauer class over $F^J$ by evaluating $\delta$. These finitely many classes detect the vanishing over every local extension. In fact, for a completion over $v$, choose an embedding of $F$ into a local algebraic closure and let $J$ be the image of the local absolute Galois group of that completion in $G$. The chosen copy of $F^J$ lies in the completion, and our list tests a basis of all its invariant characters of $T$. Conversely every test over every local factor vanishes if the torus class vanishes there. Apply local duality. The least common multiple $e$ of the orders of the local Brauer classes so obtained equals the least common multiple for $\delta$ by the same argument applied to multiples.
+
+Here and below we combine finite lists of local Brauer tests as follows. Each consists of a field $B/k_v$ and an invariant $c\in\Q/\Z$ allowed at $B$. The test over a local field $W/k_v$ is that $c$ times the degree over $B$ of each factor of $B\otimes_{k_v} W$ vanishes. At each $v$ include both $(B,c)$ and $(B,-c)$ and pad the local list with zero invariants on copies of $k_v$ to a common total degree at least three. Approximate these \'etale algebras by a single field $K/k$ with full symmetric group. The invariant sum is zero. Brauer reciprocity and the number-field period-index theorem \cite{Class} produce a central simple algebra of degree $e$ with the indicated invariants, taking zero elsewhere. The local invariant formula for restriction and the Brauer injection over the field factors of $K\otimes_k E$ give the assertion.
+\end{proof}
+
+\begin{prop}[The degree cost can differ for individual fields]\label{exponent}
+For each $p^a>1$ there is a predicate as in Theorem \ref{one} with degree monoid $p^a\N$ such that in \emph{any} description by finitely many simultaneous central simple algebra splitting tests over field centers, one of the algebras must have degree divisible by $p^a$.
+\end{prop}
+\begin{proof}
+Use the algebra over $k$ with invariants $1/p^a,-1/p^a$ at two finite places, the first above $p$, and zero elsewhere. The required local degrees at those places are multiples of $p^a$. In particular a degree-$p^a$ field exists by approximation. For any equivalent list of algebra tests, the order of each algebra class divides $p^a$ by restriction and corestriction with this field, over its own center. Suppose all divide $p^{a-1}$. At the first place take a field $W$ of degree $p^{a-1}\ell$ disjoint from the joint normal closure of all center completions, for a sufficiently large prime $\ell\ne p$. This is possible by the local disjointness theorem \cite[Theorem 2.1]{Degrees}. It passes every new test since all relative extension degrees are then $p^{a-1}\ell$. Use $p$ copies of $W$ at this place. At the remaining finitely many relevant places take $\ell$ copies of the completions of the successful degree-$p^a$ field. A single degree-$p^a\ell$ field with these completions passes the new tests everywhere and hence globally, but fails the original one. This is a contradiction.
+\end{proof}
+
+\begin{prop}[Recovering local success from global successes]\label{pred}
+For fixed $E/k$, $L(E)$ holds if and only if for every finite list of places of $E$ there is an extension $E'/E$ split completely at those places with $G(E')$. In the affirmative case the possible relative degrees, for \emph{each} finite list, are all multiples of the order of $\delta_E$.
+\end{prop}
+\begin{proof}
+Necessity of local success follows by retaining each completion in turn, and the order divides the degree by corestriction. If $L(E)$ holds, $\delta_E$ vanishes at every completion. The proof of \cite[Corollary 4.3]{Degrees} uses any multiple of its order and splits the field completely at every place of a chosen support set. One may enlarge that set by the given list before applying the proof.
+\end{proof}
+Consequently the local predicate on fields is intrinsic to the global predicate on fields. A connected torsor satisfies the persistent Hasse principle precisely when its global predicate is a single algebra splitting test as in Theorem \ref{one}. For the reverse implication apply Proposition \ref{pred} at each place and use the Brauer injection.
+
+\begin{cor}[Detecting violations]\label{failure}
+Given the connected comparison over a number field, the positive degrees of fields $E$ with $L(E)$ and $\neg G(E)$ are an effectively computable finite union of arithmetic progressions and singletons. In particular the persistent Hasse principle is decidable here.
+\end{cor}
+\begin{proof}
+Use the computation of the central class from equations in \cite[\S4]{Orbits} and a Galois splitting field $F$ of its torus. Run through all intermediate fields $F_0$ of $F/k$ for $F_0=E\cap F$, and work over $F_0$, multiplying resulting degrees by $[F_0:k]$. Now $E/F_0$ is disjoint from $F/F_0$. Use the finite local lists, common-image lattice and coset transfer of \cite[\S\S3--4]{Degrees}. Keep the lists on which all individual local evaluations vanish, including the real ones, but the character of the full transferred lattice is nonzero. To be explicit, at a finite place a factor is recorded by its intersection subgroup and the remaining degree modulo the order of the class. In each used type retain the residue of the sum of the remaining degrees. The individual tests are on invariant characters, and once they vanish, replacing a lift of the common image in one position does not affect the transfer value. The transfer value on each basis vector then depends only on the types and those totals as in \cite[Proposition 4.2]{Degrees}. Use any feasible lift of the totals. Nonzero evaluation on at least one basis vector is the desired failure.
+
+Feasibility of each retained pattern is the same finite union of progressions obtained in that proposition, using the local disjointness theorem there, summing at each place and intersecting across places. The field construction in \cite[Lemma 4.1]{Degrees} realizes every retained degree. This calculation allows the particular field to matter. Taking a set difference of degree monoids would discard a degree with both a successful field and a violating field.
+\end{proof}
+
+\section{Exactly what the row condition buys}\label{row}
+Suppose a finite list of global or local successes has been given. Take their actual local sets at a finite place. For the local field $W$ of an output orbit, the sizes in the local test are the degrees over $W$ of all the factors of the positive local algebras after tensoring with $W$. All those factors kill the local class. Thus a gcd of one forces the class to vanish over $W$. This proves the local necessity in both inverse statements by choosing the support of the class and applying approximation. At real places use only complex pairs for even $d$, and include a real factor if $d$ is odd. In the latter case $b$ is odd and some positive local witness of odd degree already forces a real point at each real place.
+
+Conversely, fix the prescription. To exclude a degree $d$ divisible by $b$ failing its local test choose a place where no $Y_v$ works. For every field $W/k_v$ through degree $d$ failing the row condition, the indicated gcd has a prime factor $p$. This prime divides every $n_i,m_j$, since the orbit sizes partition each input. Use the local Brauer test
+\begin{equation}\label{bad}
+                                  (W,1/p).
+\end{equation}
+It accepts all positive inputs by the gcd condition. It excludes any target containing $W$ as a factor, by the identity factor of $W\otimes_{k_v}W$. There are only finitely many such fields up to isomorphism. Use these tests for each local gap. By the combination in Theorem \ref{one} these prescriptions impose no further restrictions away from the selected places.
+
+\begin{lem}[Forcing prime powers with prime invariants]\label{tame}
+For each full prime power $p^a\mid b$ there is a single additional local test of order $p$ at a fresh finite place forcing $p^a$ to divide each successful local field degree. It accepts the unramified field of every degree divisible by $p^a$.
+\end{lem}
+\begin{proof}
+Choose residue characteristic different from $p$ with residue size $q\equiv1\bmod p^a$, by Chebotarev. Write $A=k_v$, $A_j$ for the unramified extension of degree $j$, and $\pi$ for a uniformizer. Use
+\[
+              B=A_{p^{a-1}}(\pi^{1/p^{a-1}}),\qquad (B,1/p).
+\]
+This is a Galois field over $A$. For an unramified field of degree $d$ with $p^a\mid d$ the residue degree of each compositum over $B$ is divisible by $p$.
+
+Suppose $W/A$ has residue degree $f$ with $p$-part $p^u$ and ramification index with $p$-part $p^r$, where $u+r<a$. We show that $W$ contains a subextension of degree $p^{u+r}$ inside $B$. The field $A_{p^u}$ is already common. For $r>0$, taking a suitable power of a uniformizer of $W$ and absorbing a principal unit by Hensel lifting gives a $p^r$-th root of $\pi c$ with $c$ a unit of $A_f$. We may take $c$ in $A_{p^u}$ since $f/p^u$ is prime to $p$ and the inclusion of residue units induces a surjection modulo $p^r$-th powers. Indeed the geometric sum giving the exponent on cyclic generators is prime to $p$. Over $A_{p^{u+r}}$ this $c$ acquires a $p^r$-th root by the same cyclic calculation, now with geometric sum divisible by $p^r$, since $q\equiv1\bmod p^a$. Hence the required root of $\pi c$ lies in $B$. Its polynomial is Eisenstein over $A_{p^u}$. This proves the common degree claim. Since $B/A$ is Galois, $[WB:B]=[W:W\cap B]$ is prime to $p$. The test fails.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem \ref{local}]
+Combine \eqref{bad} and Lemma \ref{tame} with both signs in Theorem \ref{one}. At each fresh place prescribe unramified positive fields. The resulting algebra has degree $\rad(b)$, using the split algebra for $b=1$. The positive generators are achieved by approximation. Every degree not divisible by $b$ is excluded by Lemma \ref{tame}, and every remaining gap by \eqref{bad}. The algebra splitting predicate satisfies the persistent Hasse principle by the Brauer injection and is a connected torsor test by restriction of scalars of its splitting torsor. Together with the row necessity this proves all equivalences. A quaternion algebra is split exactly when its defining scalar is a norm from its quadratic subalgebra, giving the last assertion. The corresponding direct cube is \cite[Theorem 1.1]{Norms}. For arbitrary degree use \cite[Theorem 4.1]{Norms} or Theorem \ref{one} and \cite[Corollary 5.2]{Exact}.
+\end{proof}
+
+\section{Why local columns have sum zero}\label{forward}
+We recall the transfer description \cite[Theorem 2.1]{Genus}, \cite[Lemma 3.1]{Degrees}, \cite[\S2]{Connected}. Choose a finite Galois extension $F/k$ splitting $T$, with group $G$, and embed the character lattice $X$ in a permutation lattice $C$. Write $\pi:C\to C/X$. Use a set $\Sigma$ containing the support, infinity, ramification and finite representatives of all cyclic subgroups up to conjugacy, and write $H_v$ for the decomposition groups. The class is a character to $\Q/\Z$ of
+\begin{equation}\label{lattice}
+ \frac{\{(t_v)\in\bigoplus_{v\in\Sigma} C^{H_v}:
+           \ \pi(t_v)=z\in(C/X)^G\text{ independent of }v\}}
+ {\Delta C^G+\sum_{v\ {\rm real}}(1+\tau_v)X+\sum_{v\ {\rm complex}}X}.
+\end{equation}
+Here $\tau_v$ is the image of complex conjugation. Conversely every such character gives a supported class.
+
+For local data $P_v$ of a field disjoint from $F$, the class is killed over that field exactly when the character kills every tuple
+\begin{equation}\label{transfer}
+              t_v=\sum_{x\in P_v} y_{v,x},\qquad
+              y_{v,-}: P_v\to C\quad\ga_v\text{-equivariant},
+\end{equation}
+where $\pi(y_{v,x})=z$ is common to \emph{all} places and letters and belongs to $\pi(C^J)$ for each cyclic $J\le G$. This last condition accounts for any additional cyclic representatives after extension. In contrast, vanishing over all the local factors at one place is precisely annihilation of the transfers at that place with values in $X$ and zero at every other place, by local duality and the coset sum formula. For the latter statement there is no disjointness condition. In fact each such sum over one orbit is the trace of a character invariant over that completion, with multiplicity the degree over its intersection with the local splitting field.
+
+Choose the positive global witnesses disjoint from $F$ as above and take the local witnesses for the other list. Use their embedding sets at the finite places of $\Sigma$. Suppose $d$ passes the global test, and construct a field of degree $d$ disjoint from $F$ by approximation with the specified $Y_v$ and the real choices of \S\ref{row}. Take any test \eqref{transfer} on this field, with common image $z$. At a finite place multiply its vectors by the comparison matrix, forming for each input column $x$ the vector
+\[
+                         \sum_{y\in Y_v} A_v(y,x)y_{v,y}.
+\]
+On $X_{iv}$ these vectors have common image $r_i z$, hence give global tests when completed at infinity. On $U_{jv}$ the image is zero, hence they are valid local tests at that place alone. By the row sums their transfers add to the desired tuple at the finite places.
+
+At an infinite place choose any lift in $C^{H_v}$ of $z$, possible by cyclicity, and give every global column in block $i$ the multiple $r_i$ of this lift. Their sum is $d$ times the chosen lift. Differences from the desired values on complex pairs are norm relations. A real singleton requires odd $d$ and hence some odd $n_i$, which already forces vanishing over the real completion. Thus the transferred value is zero in all cases. This proves necessity of the global gap condition of Theorem \ref{inverse}.
+
+\section{Separating both kinds of failure}\label{separation}
+For the converse it matters that the index $g$ may be larger than $b$. A central simple algebra over $k$ of index $g$ would forbid local successes of degrees prime to some of its factors. We enforce the global divisibility separately.
+
+\begin{lem}[An invisible divisibility condition]\label{hidden}
+For every $g\ge1$ there is a torus class zero over every completion, split only in degrees divisible by $g$, and split over \emph{every} field of such degree disjoint from one fixed Galois extension.
+\end{lem}
+\begin{proof}
+For $g=1$ use zero. Otherwise take $F/k$ with group $C_g\times C_g$ and all decomposition groups cyclic. Here is one construction. Choose distinct rational primes $\ell_1,\ell_2$ unramified in the normal closure of $k$ and congruent to one modulo $2g$. Take the degree-$g$ subfields of their prime cyclotomic fields. Choose $\ell_2$ split in the first subfield and in $\Q(\zeta_g,\ell_1^{1/g})$, possible by Chebotarev. Then $\ell_1$ is a $g$th power modulo $\ell_2$ and splits in the second subfield. Each prime ramifying in the compositum therefore has cyclic decomposition group. The two inertia groups generate its Galois group, so it stays disjoint from $k$ by the unramified condition. Extend scalars to $k$ to obtain $F$.
+
+Use $T=\Res_{F/k}\Gm/\Gm$. At one completely split finite place give a Brauer class over $F$ invariant $1/g^2$ at each of the $g^2$ places above it, zero elsewhere. Its image in $H^2(k,T)$ is locally zero, since each local list comes from the base. To kill its $j$th multiple globally a scalar Brauer class must have invariant $j/g^2$ at this place and can have only multiples of $1/g$ elsewhere, by cyclicity. Reciprocity requires $g\mid j$. This is also sufficient using a place with Frobenius of order $g$. Thus the class has order $g$. Corestriction forces the degree divisibility for arbitrary extensions.
+
+Over a disjoint field of degree $d$, at the places above the chosen split place the forced scalar invariants now sum to $d/g^2$. If $g\mid d$, balance this by an invariant at a fresh place with Frobenius of order $g$ in the compositum over that field. The resulting scalar class proves vanishing.
+\end{proof}
+
+\subsection{A detector which admits the extra local witnesses}
+Fix $d\in g\pos\setminus M$ and one tuple $Y_v$ of negative data at $S$. There are finitely many such tuples. We modify the separation in \cite[\S4]{Connected}. The issue is the diagonal $\Delta C^G$ in \eqref{lattice}. Requiring every positive orbit at a fresh place to have size divisible by $g$ could destroy the local witnesses. Instead we enlarge multiplicities in the detector itself.
+
+Let $H_v^0$ be the joint local image on $D_v$ and $Y_v$. Enlarge the local splitting field to one with group $H_v$ such that
+\begin{equation}\label{large}
+                  dg |H_v^0|\ \mid\ [H_v:J]\qquad (J\le H_v\text{ cyclic}).
+\end{equation}
+This is \cite[Lemma 3.1]{Connected}. At each $v$ use $2g$ copies of $Y_v$ and pairs of copies of the regular $H_v$-set on a common total of
+\[
+                         h=2gd+2\lcm_{v\in S}|H_v|
+\]
+letters. Here $S$ is nonempty since otherwise $g\mid d$ suffices for passing. Impose also an unramified $h$-cycle at a fresh place. None of these actions contains a single transposition. By \cite[Lemma 3.2]{Connected} there is a global letter set $P$ realizing the data, with the decomposition groups at all other places meeting every conjugate of the specified groups in cyclic subgroups. Its Galois group $G$ acts transitively on $P$ by the added cycle. That additional place itself has cyclic group, so the intersection property holds everywhere outside $S$.
+
+Adjoin to $P$ the sets $G/J$ for all cyclic $J\le G$ and $G/H_u$ for decomposition groups at all ramified places $u$ outside $S$. Call the result $P'$. Every place outside $S$ has a fixed letter $e_u$ on $P'$. At $v\in S$ all letters except the $2g$ copies of $Y_v$ have cyclic stabilizers in $H_v$. Every $G$-orbit has size divisible by $dg$. Indeed this holds on $P$ by transitivity and on each added orbit by \eqref{large} and decomposition into $H_v$-orbits.
+
+Take $C=\Z[P']$, $\pi$ the augmentation sending each letter to one, and $X=\ker\pi$. Use the torus with character lattice $X$ and the supported presentation \eqref{lattice}. Outside $S$ choose completions for the global positives as desired, and take any additional local positive sets of the required sizes, for instance split ones. The support set $\Sigma$ includes $S$ and the places required for \eqref{lattice}. Let $W$ in that presentation be the sum of all global transfer subgroups for the $X_i$ and all single-place subgroups with values in $X$ for the $U_j$, as described in \S\ref{forward}.
+
+In \eqref{lattice} take the element $t$ represented at each $v\in S$ by the sum of the letters in the first copy of $Y_v$, and elsewhere by $d[e_u]$. It belongs to the global transfer subgroup for \emph{any} disjoint field giving these negative data. Use the matching letter at $S$ and the indicated fixed letter elsewhere. The common augmentation one is available on every cyclic subgroup because of the added sets.
+
+\begin{lem}\label{disc}
+If the global test fails for the tuple $(Y_v)$, then $t\notin W$.
+\end{lem}
+\begin{proof}
+Suppose $t$ is a sum of the indicated transfers plus a diagonal $a\in C^G$ and infinite-place relations. Write $A=\pi(a)$. The global orbit sizes give $dg\mid A$. At a finite $v\in S$ the transfers are columns of integral equivariant matrices taking values in $C$. Write $r_i$ for the common augmentation on $X_{iv}$ and use zero on $U_{jv}$. Then $\sum_i n_i r_i=d-A$.
+
+Fold the $2g$ copies of $Y_v$ onto one and discard all other letters. Every row sum of the folded matrix is the same, since $a$ has a constant coefficient on all of $P$ by transitivity. For a column indexed by $x$ let $\sigma_x$ be its discarded augmentation. It is divisible by $d$. Indeed the kernel $K_v$ of $H_v\to H_v^0$ fixes $x$, and its orbits on discarded letters with cyclic stabilizer $J$ have sizes
+\[
+                  [K_v:K_v\cap J]=[H_v:J]/[H_v:K_v J],
+\]
+divisible by $d$ by \eqref{large}. Add $\sigma_x/d$ to every entry of this column. This restores the column sums equivariantly and still gives a constant row sum, necessarily $1-A/d$ by counting. Since $g\mid A/d$, choose common integers $c_i$ with $\sum_i n_i c_i=A/d$. Add the constant $c_i$ to the global input block $i$, leaving the local blocks unchanged. The row sum becomes one, the global column sums $r_i+d c_i$ work at every place and the local column sums stay zero. This contradicts the failed global test.
+\end{proof}
+
+A character of the finitely generated quotient by $W$ separates $t$ from zero. It gives a class by \eqref{lattice}. It accepts every global positive with the designated completions and disjointness, accepts every prescribed local positive at its own place, and excludes the given negative tuple on disjoint fields.
+
+\subsection{Assembly and decision}
+Use the class of Lemma \ref{hidden}, the local tests of \S\ref{row} for the whole list of inputs, and all the preceding detectors for all global gaps and their negative tuples. First choose the fields and support sets of all factors. On $S$ use the given positive data. At the fresh places of Lemma \ref{tame} use unramified positive fields for both lists, and elsewhere outside $S$ one may use split positive data. Each detector uses these common data on its own support. The local tests impose nothing away from their own places, and the class of Lemma \ref{hidden} has no local obstruction.
+
+Now combine the classes by a product of tori and realize the resulting class by a torus torsor as in \S\ref{envelope}. By approximation there are disjoint global positive witnesses of degrees $n_i$, meaning disjoint from the compositum of all the specified Galois extensions, with exactly these completions. They kill the class of Lemma \ref{hidden} because $g\mid n_i$. Approximation also gives fields of degrees $m_j$ with all the required local successes. Every global field giving a comparison has degree divisible by $g$, and if its degree were a global gap one could replace it by a field disjoint from the compositum preserving the completions on $S$. The corresponding detector excludes this. The local gaps and divisibility by $b$ are enforced by \S\ref{row}. Additivity now gives precisely the two prescribed monoids.
+
+Finally the exact stabilizer theorem \cite[Theorem 1.2]{Exact} realizes this torus torsor as a tensor comparison up to the two scalar factors. This step preserves every local and global point test, including over completions of extensions.
+
+\paragraph{Finiteness.}
+Here are details for the search over prescriptions. Take $B$ to be the largest of all positive generators and all tested gaps, and $h=\lcm(1,\ldots,B)$. At places of residue characteristic at most $B$, use the finite enumeration of local extensions through degree $B$ in \cite[\S2]{Degrees}. At each such place try one joint list of positives at a time, including all such places, since adding a place cannot repair a failure. At all other places the actions are tame. For each occurring residue of the residue cardinality $q$ modulo $h$, use the action of inertia and Frobenius with permutations satisfying $\sigma\tau\sigma^{-1}=\tau^q$. The residues are given by the cyclotomic image and each occurs infinitely often. Prescribe every possible joint positive action of that residue at its own place. Repeating the same list and residue adds no constraint. As in \cite[\S5]{Connected}, in both cases enumerate targets on the same local group. One can instead reduce targets to the joint image on the positives by replacing each transitive target by as many copies of its set of kernel orbits as their common size. The row vectors are constant on those orbits, and both tests are preserved.
+
+For any choice of targets and all places, the global equations are one integer linear system in common column sums and entries on orbits of pairs. Smith form suffices. The local test is just a gcd computation on each candidate target orbit, followed by addition of sizes. Thus the search terminates. This finishes the proof of Theorem \ref{inverse}.
+
+\section{Consequences and scope}
+For any realized pair,
+\[
+                   gN\subseteq M\subseteq N .
+\]
+Indeed apply Proposition \ref{pred} to a local success. The order of $\delta$ divides $g$ by corestriction using the global generators. If $b=1$, the torsor is locally trivial already over $k$ by the relatively prime local degrees of all the field factors. In this case $N=\N$ and $M=g\N$. Every such pair occurs by Lemma \ref{hidden}. More generally, for any local monoid $N$ of Theorem \ref{local} and any $c\ge1$, the pair $(N\cap c\N,N)$ occurs. Combine the algebra test for $N$ and the invisible class for $c$. At an allowed degree divisible by $c$ use approximation to make the field disjoint from the splitting field of Lemma \ref{hidden} while retaining the finitely many local tests. This also illustrates why enforcing the global index by a Brauer class over the ground field alone can change the second monoid.
+
+\subsection{Identical degree monoids with different fields}
+\begin{thm}\label{equal}
+For every $m\ge2$ there is an example with both degree monoids equal to $m\N$. The degrees with \emph{some} violation of the Hasse principle are exactly
+\[
+                   m\pos\ \setminus\
+                         \big(m^3/\rad(m)\big)\pos .
+\]
+There is a cyclic degree-$m$ field with local points everywhere over which the least further degree for a point is $m$. There is also a degree-$m$ field giving a point outright.
+\end{thm}
+\begin{proof}
+In Lemma \ref{hidden} use two cyclotomic subfields now of degrees $m^2$ and $m$ with the same mutual splitting conditions, choosing the primes using $m^2$ in place of $g$. Thus $F/k$ has group $G=C_{m^2}\times C_m$ with all decomposition groups cyclic. In the quotient torus use the image $\delta$ of the class with invariant $1/m^3$ at each place above one completely split prime. Let $H\le G$ be the subgroup killed by $m$, and $F_0=F^H$. Add a Brauer class over $k$ with invariants $1/m,-1/m$ at two places inert in the cyclic field $F_0/k$ and zero elsewhere.
+
+For any field $E/k$ of degree $n$ put $J=\Gal(F/(E\cap F))$. The order of $\delta_E$ is
+\begin{equation}\label{ord}
+                         \frac{m^3}{\gcd(m^3,n\exp J)} .
+\end{equation}
+Indeed at places above the specified completely split prime the scalar invariants required to lift $j$ times the class sum to $jn/m^3$. Elsewhere the tensor product of fields is a product of copies of $EF$ over $E$, and the decomposition groups have cyclic order dividing $\exp J$. Any multiple of $1/\exp J$ is available to balance the sum, using a fresh Frobenius of order $\exp J$. Reciprocity gives \eqref{ord}.
+
+The local predicate is just splitting the extra Brauer class. Every multiple of $m$ is achieved by approximation with a field disjoint from $F$, so \eqref{ord} gives the same global degrees. At $E=F_0$ the extra class vanishes and \eqref{ord} gives order $m$. Proposition \ref{pred} gives the exact further degree.
+
+Take $p^a$ exactly dividing $m$ and write $v=v_p(n)$. If $v\ge3a-1$, then $p^{3a}\mid n\exp J$, since for $v=3a-1$ the divisibility $[G:J]\mid n$ forces $p\mid |J|$. Thus there is no failure on the excluded progression of the statement. Conversely let $m\mid n$. For each such prime choose the $p$-part of a subgroup $J\le H$ to have order $p^{\max(0,3a-v)}$, choosing it noncyclic whenever this exponent is at least two. This is possible in $C_{p^a}^2$ since $v\ge a$. Then $[G:J]\mid n$. Over $F^J$ take an extension of degree $n/[G:J]$ disjoint from $F$ over $F^J$, giving an $E$ with the indicated intersection. It contains $F_0$ and splits the extra class. If $v\le3a-2$ for some $p$, the choice made the $p$-part of $\exp J$ strictly smaller than $p^{3a-v}$. Formula \eqref{ord} now gives a failure.
+\end{proof}
+
+\subsection{A test with five small orbits}
+Let $A,B$ be the two different quadratic actions obtained from two independent characters of $C_2^2$, realizable at any odd residue place. Use global lists $2A,2A\sqcup B$ of sizes four and six, and one local input $A$. The local monoid is $2\N$. Degree two cannot pass globally. Its output would be transitive since the input orbits all have even size. The margin on $2A\sqcup B$ must be odd by the degree equation. Each column would force its stabilizer to fix a point of the two-letter output. The two different kernels cannot both be in its point stabilizer. As four and six pass, the global monoid is precisely $\mn{4,6}$. If the local input is replaced by one fixed point, degree two passes with margins $(2,-1,0)$. Use two fixed rows, placing the entire global column sums in the first row, and the entries $-1,1$ on the new column. Thus a zero-sum column can change the global answer.
+
+The finite checks compare the row gcd with explicit stabilizers in $600$ cases. For Theorem \ref{equal} they enumerate the subgroups of $C_{m^2}\times C_m$ by a generator $(a,b)$ over the first projection and a generator $(0,c)$ of the kernel. Through $m=50$ this gives $16\,948$ subgroups. For each multiple of $m$ through $2m^3$ the failure calculation using \eqref{ord} agrees with the stated divisibility rule.
+
+All the degree algorithms here are finite, but the required groups and numbers of factors can be large. The programs that accompany the paper take finite permutation actions as input. They implement the two tests on a given prescription. The enumeration of extensions of local fields and the construction of global detectors are separate parts of the proofs.
+
+\begin{thebibliography}{10}
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/c998595a4c7042afce43c285f96c03d8318412fb/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, Theorem 5.1.
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, Theorem 1.1, Corollary 1.2 and \S\S5--6.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0c255a4ced5e603407d08a9877cef1b4/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, Lemma 2.1 and Theorem 5.1.
+\bibitem{Norms} \href{https://github.com/Jason1649/Math/blob/345597e65ffa4892cc36633e3af66d741752ec50/research/tensor-galois/tensor-forms/Tensor-Norms.tex}{A norm equation in a single tensor}, Theorem 1.1.
+\bibitem{Genus} \href{https://github.com/Jason1649/Math/blob/4c67d3d9c0154676af9d716942274fffc4d44674/research/tensor-galois/tensor-forms/Tensor-Genus.tex}{The unmarked genus of a shared tensor}, Theorem 2.1.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Degrees of tensor isomorphism}, \S\S2--4.
+\bibitem{Class} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, Chapters VII--VIII, on local and global class field theory. See also P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017, Chapters 2 and 6.
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex}{Exact stabilizers on three sites}, Theorem 1.2 and Corollary 5.2.
+\end{thebibliography}
+\end{document}

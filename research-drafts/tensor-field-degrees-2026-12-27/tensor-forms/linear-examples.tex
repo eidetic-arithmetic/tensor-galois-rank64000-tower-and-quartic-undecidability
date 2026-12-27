@@ -1,0 +1,173 @@
+\begin{cor}[One support calculation per subgroup]\label{li:greatest}
+In Theorem~\ref{li:algorithm}, first check the required full
+support at $1$. If it passes, process the subgroups of $G$
+in increasing order, at each taking the greatest feasible
+support contained in all the supports already chosen for
+its proper subgroups. The rank test is needed only on these
+greatest supports. Any strict increase gives a counterexample.
+\end{cor}
+\begin{proof}
+Feasible supports of a homogeneous system are closed under
+union by adding two nonnegative solutions. The empty support
+is feasible, so a greatest one exists in any available set.
+Conjugates give identical uncolored matrices, hence the support
+choices respect conjugation automatically. By induction these
+choices contain every possible support in any smaller subgroup
+interval. Strict rank increase persists under adding columns,
+by extending a kernel witness by zero. This proves the claim.
+Equivalently one can do the recursion inside each $H$, treating
+its conjugacy classes together. Enumerating subsets in reverse
+inclusion order stops at the first feasible one.
+\end{proof}
+
+\begin{cor}[Extra split digits]\label{li:extras}
+Theorem~\ref{li:algorithm} still holds if every coefficient
+is a product of an allowed one and arbitrary split digits on
+proper supports. Include the primes of these additional digits
+at the corresponding supports in the monomials.
+\end{cor}
+\begin{proof}
+Localize also at these split digits, which preserve single
+geometric full blocks and cancel by \cite[\S5]{Div}. Stabilizers
+are still contained in the finite color group since the full
+list of proper transport dimension ratios is $c$ of the
+monomial, injective by Lemma~\ref{li:pad}. For the converse
+realize the Laurent monomials, after simultaneous clearing, by
+including those split digits on each indicated block. The labels
+now record the full list of proper sizes as well as the pair
+color. These data distinguish such blocks. After matching sizes,
+cancel their common split digits to test equality of the remaining
+pair forms. This verifies both uses of the digit hypothesis.
+\end{proof}
+
+\section{The inverse problem for a family of multipliers}\label{li:inverse}
+
+Given multipliers $A_1,\ldots,A_m$ define the agreement set of
+two unknowns by
+\[
+         L(R,S)=\{i\in[m]:A_i R\iso A_i S\}.
+\]
+Think of these as $m$ questions asked of the same pair. Which
+families of sets can occur as the exact answers?
+
+\begin{cor}[An implication rule]\label{li:observable}
+Suppose the $A_i$ have only full and pair digits. At $H\le G$
+use every complex character $\chi$ of $B_H$ and put
+\[
+       \Omega_i=\{(H,\chi):\sum_{t\in Y_{A_i}^H}\chi(c(t))\ne0\}.
+\]
+Then
+\[
+       \forall R,S\qquad I\subseteq L(R,S)\ \Longrightarrow\
+             j\in L(R,S)
+           \quad\text{holds exactly when}\quad
+                     \Omega_j\subseteq\bigcup_{i\in I}\Omega_i .
+\]
+\end{cor}
+\begin{proof}
+All support tests in Theorem~\ref{li:algorithm} can use both
+variables everywhere, with equal polynomials. It suffices to
+test rank on both variables, since a counterexample on fewer
+columns extends by zero. In the colored equation the difference
+of the two variables is multiplied by the color sum and a
+nonzero monomial. Extending the scalar field to contain the
+roots of unity does not change ranks. Fourier transformation
+diagonalizes the finite group algebra, giving precisely the
+stated inclusion.
+\end{proof}
+
+\begin{thm}[All families of answers]\label{li:moore}
+For arbitrary coefficients as in \S\ref{li:lang} the attainable
+sets $L(R,S)$ contain $\varnothing,[m]$ and are closed under
+intersection. Conversely every such family $\mathcal L$ occurs
+over $\Q$ on three sites. One can take all multipliers with
+rational full labels of a common cardinality and pair degrees
+$2,2,2$. Every set in the family is witnessed by two tensors
+of one common format with the same restrictions on their digits.
+
+More precisely let $b$ be the number of nonempty proper
+meet-irreducibles of $\mathcal L$. These are the nonempty
+proper members which are not intersections of two strictly
+larger members. Among realizations on three sites with these
+rational labels and pair degrees, the least dimension of the
+$\mathbb F_2$-space spanned by the colors of all the multipliers
+is
+\[
+                           d=\lceil\log_2(b+1)\rceil.
+\]
+\end{thm}
+\begin{proof}
+Taking $R=S$ gives the full set. Unequal site dimensions give
+the empty set. For two attainable sets impose just the comparisons
+in their intersection. No other comparison is forced, so all
+the others can fail simultaneously by Theorem~\ref{li:main}.
+
+In the rational-label case take $L=k$ in the corollary. For
+three sites a color is a single Brauer class on the oriented
+triangle. Pair degree two forces exponent dividing two. For
+the finite color span $B$ each character gives a set
+\[
+                C_\chi=\{i:\chi\text{ does not occur in }\Omega_i\},
+\]
+suppressing the trivial subgroup index. The agreement sets
+are exactly the intersections of such sets, including the
+empty intersection. Indeed the corollary computes the smallest
+forced superset of any given list as the intersection of
+the $C_\chi$ containing it, and simultaneous failure realizes
+that superset. The trivial character gives $\varnothing$.
+Every proper meet-irreducible must be one of the intersected
+sets. This gives $b\le |B|-1$.
+
+
+For the converse take $B\simeq\mathbb F_2^d$ in $\Br(\Q)[2]$.
+Choose independent classes by prescribing invariants $1/2$
+at disjoint pairs of finite places and zero elsewhere, using
+Brauer reciprocity and period equal to index for number fields.
+Every nonzero sum has index two. Assign a distinct nontrivial
+character $\chi_C$ to each of the $b$ indicated members $C$.
+Let $M=b+1$. At multiplier $i$ use
+\[
+              M+\sum_{C:\ i\notin C}\chi_C(a)
+                          \qquad(a\in B)
+\]
+rational full labels of triangle color $a$. All multiplicities
+are positive and the total is $M|B|$ for every $i$. The
+classification of forms realizes these lists. Orthogonality
+makes the zero sets of the assigned characters exactly $C$.
+Unused nontrivial characters give the full set, and the
+trivial character still gives the empty set. In a finite
+intersection family every member is the intersection of the
+proper meet-irreducibles above it, by induction from larger
+members. This proves the assertion and attains the lower bound.
+
+For explicit witnesses of a nonempty $D\in\mathcal L$ use
+two lists with respective multiplicities
+\[
+                     M\ \pm\sum_{C\supseteq D}\chi_C(a)
+                                 \qquad(a\in B)
+\]
+where the sum uses the assigned members only. Use pair
+degrees two throughout. The products with $A_i$ agree exactly
+when all the indicated Fourier differences are annihilated,
+that is, when $i$ lies in their intersection $D$. For the
+empty agreement set use the constant list of $M|B|$ copies
+of color zero against the same number of copies of an
+additional order-two color outside $B$. The product lists
+then have disjoint color supports for every $i$. This works
+also for $d=0$.
+\end{proof}
+
+\paragraph{Two failures which together force equality.}
+Take two independent order-two colors $a,b$ and their four-element
+span. Use multiplier lists $(0,a)$ and $(0,b)$. They miss the
+characters negative on $a$ and $b$, respectively. They both
+miss the character negative on both, so the two comparisons
+still do not force equality. To force equality instead take
+two distinct nontrivial characters $\chi,\psi$ on the span.
+For the first list give color $x$ multiplicity
+$3+\sum_{\rho\ne1,\chi}\rho(x)$, and for the second replace
+$\chi$ by $\psi$. Each comparison separately loses exactly one
+character. The two lists together detect all characters, so
+by Corollary~\ref{li:observable}, applied also to the unit
+multiplier, they force $R\iso S$ for arbitrary concise inputs.
+Neither alone does.

@@ -1,0 +1,125 @@
+\section{Systems on differences and on actual tensors}\label{bk:matrices}
+
+Let $P$ be an $h\times n$ matrix of coefficients over $k$,
+and $q$ a row with $n$ entries. The unknown column $D$ has
+entries $R_i-S_i$. As before, a signed equation is an ordinary
+comparison after moving the negative terms. The input tensors
+may have arbitrary formats. The entries of $D$ can be chosen
+independently.
+
+\begin{thm}[Minor test]\label{bk:minors}
+There are $D$ with $PD=0$ and $qD\ne0$ if and only if for
+some $0\le r\le\min(h,n-1)$ and some minor $d$ of size $r+1$
+of $\binom Pq$ using the last row, there is a difference $x$
+such that
+\begin{equation}\label{bk:minorsystem}
+              \Delta x=0\quad\text{for every minor $\Delta$
+                     of size $r+1$ of $P$},\qquad dx\ne0 .
+\end{equation}
+All these scalar tests are covered by Theorems~\ref{bk:field}
+and \ref{bk:scalar}. The coefficients in the tests are explicit
+signed sums of products of the original forms.
+\end{thm}
+
+\begin{proof}
+Use \cite[Theorem~1.1]{Linear} on the columns written as
+differences to take a witness among pair arrays. Work in
+$\Ta(k)$ and choose a minimal prime omitting $qD$ by
+Lemma~\ref{bk:separate}. Over its field let $r$ be the rank
+of $P$. The last row raises rank, since it is nonzero on a
+vector killed by $P$. Some indicated $d$ survives and all the
+indicated $\Delta$ vanish there. Localizing as at the beginning
+of \S\ref{bk:faces} gives an element $x$ satisfying
+\eqref{bk:minorsystem} in the ring. We may take $x$ integral.
+Indeed restrict to its finite basis support, impose the finitely
+many rational linear equations on the coefficients and keep
+one coordinate of $dx$ nonzero. Rational row reduction and
+clearing denominators suffice.
+
+Conversely use the columns and the first $r$ selected rows of
+the minor $d$. On these columns put the corresponding signed
+cofactors of the last row times $x$, and use zero elsewhere.
+Expansion in the last row gives $qD=dx$. For every row of
+$P$ the analogous expansion gives a signed minor times $x$,
+or zero when that row was already selected. This proves $PD=0$,
+also for arbitrary inputs in the difference $x$.
+\end{proof}
+
+\begin{cor}[A determinant for loss of a column]\label{bk:det}
+Write $P^\dagger$ for transposition followed by $*$ on entries.
+For arbitrary differences,
+\[
+                   PD=0 \quad\Longleftrightarrow\quad
+                                      P^\dagger P D=0 .
+\]
+The matrix has a nonzero column in its kernel exactly when
+$\det(P^\dagger P)$ kills a nonzero difference.
+\end{cor}
+\begin{proof}
+The first assertion follows on pair arrays by multiplying on
+the left by $D^\dagger$ and using Lemma~\ref{bk:separate}.
+Any counterexample with arbitrary inputs would give one on pair
+arrays using \cite[Theorem~1.1]{Linear} with one failed row.
+The adjugate proves one direction of the second assertion.
+For the converse use a nonzero integral pair-array difference
+killed by the determinant, available by Theorem~\ref{bk:field}.
+At a minimal prime omitting this difference the square matrix
+has rank below $n$. Adjoin a coordinate row increasing that
+rank. The proof of Theorem~\ref{bk:minors} gives a nonzero
+kernel column, and the first assertion applies.
+\end{proof}
+
+\subsection{When can the signs be removed?}
+
+Take the same $P,q$ but now ask for actual nonzero concise
+tensors $T_i$ with $PT=0$, and for a failure of $qT=0$.
+We use this statement for rows that compare two nonempty
+positive expressions. A signed solution by itself need not
+give positive feasibility.
+
+\begin{prop}[Absorbing a difference]\label{bk:absorb}
+There is an actual solution violating the conclusion if and
+only if there is an actual pair-array solution $T$ of the
+premises, a nonempty set $J$ of columns and a signed pair-array
+solution $D$ of the premises supported on $J$ such that
+\begin{equation}\label{bk:active}
+                \left(\prod_{i\in J}T_i\right)qD\ne0 .
+\end{equation}
+In particular if one knows a solution with every component
+universally cancellative, the minor test alone decides the
+implication in the sense of a reduction to the single-block
+tests. In that case use $J$ equal to all columns.
+\end{prop}
+\begin{proof}
+For necessity take a positive pair-array witness $T$ by
+\cite[Theorem~1.1]{Linear}. Choose a minimal prime of $\Ta(k)$
+omitting $qT$, and let $J$ be the columns for which $T_i$
+lies outside the prime. Some multiplier $u$ outside the prime
+kills all the remaining entries by localization. Thus $uT$
+has the required properties. Obtain an integral $D$ on the same
+finite basis support by rational linear algebra as above.
+
+For sufficiency put $B=\prod_{i\in J}T_i$. Choose positive
+representatives of $D_i$ as differences and let $|D_i|$ denote
+their sum. Set
+\[
+                 U=1+\sum_{i\in J}|D_i|
+                                  \prod_{j\in J\setminus\{i\}} T_j .
+\]
+Both $UT$ and $UT+BD$ are actual nonzero tensor columns.
+Indeed $UT_i$ contains the needed negative summands, with $T_i$
+to spare. Both satisfy the premises by distributivity. They
+cannot both satisfy the conclusion by \eqref{bk:active}.
+This construction also works with arbitrary concise inputs.
+Hence when $B$ is universally cancellative one may use any
+signed witness and the given positive solution directly,
+regardless of their formats.
+\end{proof}
+
+For example if the premises agree term by term on replacing
+every variable by the tensor unit, that substitution supplies
+the requisite positive solution. The case of two variables
+with the same multiplier on both sides is just one instance.
+The role of \eqref{bk:active} in general is to prevent a
+positive solution from erasing the very difference one is
+trying to insert.

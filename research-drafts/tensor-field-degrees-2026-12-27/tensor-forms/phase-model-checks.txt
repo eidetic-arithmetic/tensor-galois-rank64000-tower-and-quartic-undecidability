@@ -1,0 +1,4 @@
+Model oracle: 81 graphs agree after row-and-column twin merging; mixed parallel kinds and weight-only differences certified
+Local degree cones: both bistochastic rays, their positive sum, normalizer equality, and an impossible support checked
+Rational compiler: exact character averaging matches parity on 27 multigraphs; triangle obstruction recovered
+Galois compiler: proper stabilizer rejects an edge with parallel geometric lifts; moved cosets swap character coordinates and change admissibility

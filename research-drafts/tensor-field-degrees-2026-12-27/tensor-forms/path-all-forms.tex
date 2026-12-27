@@ -1,0 +1,109 @@
+\section{All forms on a given pair diagram}\label{pf:all}
+
+The construction of \S\ref{pa:arrays} suffices for detecting
+failed cancellations. We finish by computing the classes of
+\emph{all} marked forms of $D(a)$, whether or not they occur in
+that construction. This concerns one simultaneous geometric
+model at all the vertices, with the fixed finite diagram $Q$.
+No exactness of the incidence complex is assumed.
+
+Use the following abelian group $B(Q)$, with pointwise
+multiplication. Take pairs
+\[
+         z\in Z^2(k,T_2),\qquad l\in C^1(k,Z_1),
+                         \qquad \delta l=d_2(z)^{-1}.
+\]
+Here $C$ denotes continuous cochains on geometric points.
+Identify
+\[
+ (z,l)\ \sim\ (z\,\delta t,\ l\,d_2(t)^{-1}\delta v),
+       \qquad t\in C^1(k,T_2),\quad v\in Z_1(\kk).
+\]
+Write $\beta$ for the image in $H^2(k,T_2)$.
+
+\begin{thm}[Classification with scalar gluing]\label{pf:classify}
+For any $Q$ as in \S\ref{pa:arrays}, the marked forms of $D(a)$
+are in bijection with
+\[
+   \{b\in B(Q):\ \ind\beta(b)_{ij,u}\mid a_{ij,u}
+                                 \text{ for each pair orbit }u\}.
+\]
+There is an exact sequence
+\[
+ 1\to I_1(k)/d_1T_1(k)\longrightarrow B(Q)
+    \xrightarrow{\beta} H^2(k,T_2)
+                      \xrightarrow{d_2} H^2(k,Z_1).
+\]
+The group is torsion. It embeds as a group of normalized units
+in $\bq^{\rm st}$, with $u_Q$ given by $[z]\mapsto[(z,1)]$
+for balanced $z$. Products multiply degrees and classes,
+and extension of fields and pullback of diagrams act on the
+displayed data by restriction and pullback. On separated diagrams
+the unmarked classification is obtained by allowing the
+equivariant diagram isomorphisms preserving degrees.
+\end{thm}
+\begin{proof}
+The image and cokernel condition in the displayed sequence are
+the cochain equation for $l$. When $[z]=0$ make $z=1$ by a
+cochain change. Further changes preserving $z=1$ use cocycles
+in $T_2$, hence coboundaries by Hilbert 90. Thus the kernel
+is precisely $H^1(k,Z_1)$, computed in \S\ref{ps:arithmetic}.
+Both this group and the pair group of Brauer classes are
+torsion. For the first use restriction and corestriction after
+passing to a finite extension trivializing the given cocycle.
+
+By descent the forms are $H^1(k,G_Q)$, since the ambient
+product of vertex linear groups has trivial first cohomology.
+Lift a cocycle to $(m_s,l_s)$ in $M\times Z_1$ by
+Lemma~\ref{ps:stabilizer}. The defect lies in the embedded
+$T_2$. Its first coordinate is a cocycle $z$ and its second
+is $d_2(z)^{-1}$. Changing lifts is precisely the change by
+$t$ above. Conjugating the cocycle by a geometric point of
+$G_Q$ lifts to a conjugation in $M$ and a coboundary in
+$Z_1$. This gives the indicated class and the index conditions.
+Conversely the same index conditions supply $M$ lifts of
+exact defect $z$ as in Theorem~\ref{pa:realize}, and adjoining
+$l$ gives a descent cocycle in $G_Q$. Two lift systems for
+the same pair $(z,l)$ differ in $M$ by a cocycle of the inner
+twist of $M$ by the first lift system. This is a product of
+restrictions of unit groups of central simple algebras, so
+Hilbert 90 identifies the two descents. All changes in the
+definition of $B(Q)$ come from the indicated changes of lifts
+and coboundaries.
+
+Tensoring matrices and multiplying scalars proves the product
+law. For any class choose sufficiently divisible degrees and
+divide its realized array by the corresponding split array.
+The product law and Lemma~\ref{pa:variable-pairs} make this
+independent of the degrees and give an inverse by using the
+inverse class. At common degrees equality forces a marked
+comparison by cancellation, hence equality of the data.
+This proves injectivity. Restriction and copying the lifts
+give both functorialities. The last assertion follows from
+Proposition~\ref{pa:recover} and the intrinsic determination of
+pair degrees in \S\ref{ps:arithmetic}.
+\end{proof}
+
+\paragraph{Missing half the signs.}
+Over $\mathbb R$ take nine sites in three triples. In each triple
+give the three sites the same bit. Use the four even bit triples
+$000,011,101,110$ as edges, all vertices rational and all pair
+degrees one. This diagram is separated since the three sites of
+each triple read their bit together. Put signs on the four
+rank-one edges. Every pattern splits over $\mathbb C$. Indeed
+the vertex-to-edge matrix has rank four, since the constant
+column and the three bit columns have determinant of absolute
+value two. Thus $I_1=T_0$.
+
+Over $\mathbb R$ every vertex sign changes two edges, and the
+six vertices obtained by using one site in each triple give
+all pairs of edges. Exactly the eight even sign patterns are
+therefore split. In particular a single minus sign is detected
+by the scalar gluing group. Even unmarked comparisons cannot
+erase its parity. On this rational diagram $I_2$ is a split
+torus, so $H^1(\mathbb R,I_2)=0$. A form with zero pair images
+and odd sign parity is consequently outside the image of $u_Q$.
+Together with the twelve-edge example of \S\ref{ps:arithmetic}
+this shows that replacing the balanced classes by the full
+classification can involve both taking a quotient and adjoining
+new classes.

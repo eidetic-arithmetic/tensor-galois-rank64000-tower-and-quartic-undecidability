@@ -1,0 +1,467 @@
+\section{Descending an evaluated profinite path}\label{pt:descent}
+
+Fix $w:x\to y$ in $\widehat{\cG}$. The objects are rational and
+the paths on triples are equivariant. Choose a geometric lift
+$\widehat W$ as in Lemma~\ref{pt:cone}. It need not be equivariant
+on pairs. We prove \eqref{pt:goal}. Two difficulties absent for a
+single rational crossing are the possible change of endpoint under
+partial corrections and the fact that matrix evaluation of a
+profinite path need not take values in the ground field.
+
+Adjoin to $D$ a uniform split pair product $D'$ large enough to
+realize $c(w)$, keeping the notation $D$ for the enlarged product.
+Use lifts $a'_s$ on these extra pair spaces with exact defect
+$w_*z_{s,t}$ by Theorem~\ref{pa:realize}. All evaluations act by
+the identity there. We have to compare $DT_y$ to $DT_x$ with
+descent changed on its extra factor by $\mu a'_s$. It is enough
+to obtain a rational comparison with this change, since dividing
+the enlarged split pair product out then gives \eqref{pt:goal}.
+
+\subsection{What a small loop can change}\label{pt:small}
+
+Use $H=H_y$, $B=B_y$, and $u:E\to H(\kk)$ as in
+Lemma~\ref{pt:pair-lift}. Work with the reductive quotient
+$D_0=H^\circ/R_u(H^\circ)$, writing $T=Z(D_0)^\circ$.
+We recall the cover used in \cite[\S2]{Cancel}. Each pair group
+is connected and normal, with image in $D_0$ the unit group of
+its semisimple quotient algebra. Indeed its unipotent radical is
+normal in $H^\circ$, and its intersection with $R_u(H^\circ)$
+is a normal unipotent subgroup. These two subgroups therefore
+agree. Denote the product of the resulting unit groups by $C$,
+write $\bar b$ for the projection of $b\in B$ to $C$, and use
+$\mu$ also for $C\to D_0$. Each individual factor embeds in $D_0$.
+
+Over $\kk$ call a simple adjoint factor of $D_0/Z(D_0)$ a pair
+factor if some individual pair group maps onto it. Otherwise
+all pair images there are trivial by normality. For each nonpair
+factor $D_\lambda$ use its simply connected cover $S_\lambda$.
+There is a central surjection over $k$
+\begin{equation}\label{pt:cover}
+         \pi:\widetilde D=T\times\prod_\lambda S_\lambda
+                                 \times C\longrightarrow D_0 .
+\end{equation}
+Indeed $C^{\rm der}$ is geometrically a product of special linear
+groups. Its images cover exactly the pair factors by a central
+isogeny, since the individual images are normal, embedded and
+commute across pairs and components. With $C^{\rm der}$ in place
+of $C$ the cover is the ordinary finite central isogeny. Galois
+transports the simple covers. The part of the kernel of
+\eqref{pt:cover} trivial on all displayed $S_\lambda$ is
+\begin{equation}\label{pt:central}
+          Z_0=\{(\mu(c)^{-1},1,c):c\in Z(C)\}.
+\end{equation}
+In fact the center of $C$ is a connected torus and its image is
+central, since the individual factors are normal. We use the
+inclusion $C\to\widetilde D$ in the last coordinate without
+further notation.
+
+For each $\lambda$ let $M_\lambda$ be the smallest subset of
+individual vertices on which a connected subgroup of $H^\circ$
+supported there maps onto $D_\lambda$. Such a smallest set exists.
+Use the whole subgroup supported on a set and take its identity
+component. These connected normal subgroups have image either
+trivial or the full adjoint factor. For two surjective images the
+commutators are supported on the intersection and still generate
+a connected subgroup with full image, by perfectness. Also the
+subgroup on $M_\lambda$ is a product over the components for the
+sites it uses, since all other vertex maps are fixed and each
+edge belongs to just one such component. Minimality therefore
+puts all of $M_\lambda$ in one component $q\in Q_J$, with $J$
+the set of its sites. We have $|J|\ge3$ because a subgroup on
+two sites lies in the pair groups. We call $(J,q)$ the reading
+of $\lambda$. Galois transports this reading.
+
+\begin{lem}[Change of endpoint]\label{pt:finite-image}
+For a nonpair factor with reading $(J,q)$ the image in $D_\lambda$
+of the loops $e\in E$ satisfying
+\[
+           u(e)\in H^\circ,\qquad e_{J,q}=1
+\]
+is finite.
+\end{lem}
+\begin{proof}
+Consider the group $F$ of all tuples of even color words on the
+edges of $Q$, in the direction appropriate to the side of $y$,
+agreeing at shared vertices. Forget the requirement of returning
+to $y$. Concatenation here is of color words and is independent
+of the endpoint. It acts by permutations of the finite set of
+geometric maps into this side by Lemma~\ref{pt:number}. Hence $E$
+is of finite index in $F$. For a vertex set $M$ write $F_M$ for
+the normal subgroup of tuples trivial on the vertex words outside
+$M$.
+
+A tuple with trivial word at $(J,q)$ lies in the product of the
+$F_M$ with $M$ missing at least one vertex of $M_\lambda$.
+Indeed build the tuple from the identity by the corrections of
+Lemma~\ref{pt:cone}, now going all the way to the empty support,
+one edge at a time at that last stage. At $(I,r)$ the correction
+is supported on the $I$ vertices in $r$. If this set contains
+$M_\lambda$, then $I\supseteq J$ and $r$ is the image of $q$.
+The desired word there is trivial. No earlier correction changes
+that word, since each of the earlier corrections at an ancestor
+of $(J,q)$ was trivial by descending induction, and the others
+project trivially there. Thus this correction is unnecessary.
+
+Take a finite-index normal subgroup $F_0$ of $F$ contained in
+$E\cap u^{-1}(H^\circ)$ by taking a core. For each of these $M$
+the image of $F_M\cap F_0$ in $D_\lambda$ is trivial. Indeed the
+identity component of the group supported on $M$ misses the
+factor. The image of its whole intersection with $H^\circ$ is
+then finite and normal in a connected simple adjoint group.
+The product of the $F_M\cap F_0$ has finite index in the product
+of the $F_M$, since there are finitely many normal subgroups here
+and the individual indices are finite. This proves the claim.
+\end{proof}
+
+\subsection{Lifts and the topology on loops}\label{pt:lifts}
+
+Use finite ring reductions of matrices with coefficients in a common
+Galois-stable finitely generated ring. We spell out the lift we
+need, since the topology on $E$ is the one induced by its edge
+paths. In particular we do not assume that every finite quotient
+of $E$ is continuous.
+
+\begin{lem}\label{pt:lift}
+There is a Galois-stable open normal subgroup $E'\le E$ of finite
+index with $u(E')\subset H^\circ$ and a homomorphism
+$j:E'\to\widetilde D(\kk)$ lifting the image in $D_0$.
+Its entries and inverses lie in a common finitely generated
+subring, and its finite ring reductions are continuous.
+On the displayed $S_\lambda$ factors its projection $j_S$ satisfies
+\begin{equation}\label{pt:simple}
+             j_S(se)={}^s j_S(e),\qquad
+             j_\lambda(e)=1\quad\text{if } e_{J,q}=1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+All algebraic group data, choices of split coordinates and step maps
+can be taken over a finite Galois extension of $k$. Only finitely many
+coefficients in that extension are needed. Whenever a ring of
+definition is chosen it may be enlarged to cover any indicated finite
+list of regular maps and inverses on their images, and made stable
+under the finite Galois action. A nonzero entry can be kept nonzero
+under some finite reduction by inverting it and taking a maximal
+ideal. We use that maximal residue fields of finitely generated
+$\Z$-algebras are finite. In particular membership in $H^\circ$
+is open on $E$, by reducing the regular idempotents of the
+component decomposition. It is Galois stable by
+\eqref{pt:conj} since pair groups are connected.
+
+The projection of the loop evaluation to each vertex is finitely
+generated. Indeed the projection of $F$ in the preceding proof
+onto the even color group of a vertex is surjective by taking a
+common word on all edges and lifting the vertex colors. The image
+of the finite-index subgroup $E$ on these words is of finite
+index as well. On it the vertex evaluation is a homomorphism,
+since the words return to the given vertex. Its maps to finite
+groups are continuous in the induced topology, as the word group
+is a finite-index subgroup of a finitely generated free group with
+its full profinite topology. Here the even alternating group
+itself is a free factor of the free group on colors, using the
+basis of differences from one fixed color and that color, or
+its sign-reversed version.
+
+Project $H^\circ$ to its algebraic image at each vertex. On
+reductive quotients the combined projections have finite kernel.
+Indeed the preimage of the product of the unipotent radicals acts
+by unipotent matrices at all vertices, so is unipotent. Each
+simple adjoint factor is therefore detected at some vertex, and
+there it is a simple adjoint factor of the image by surjectivity.
+On the loops with $u(e)\in H^\circ$ the adjoint projection lies
+in a finitely generated group coming from this vertex. One can
+use the projection of those very loops at the vertex, which is of
+finite index in the preceding vertex image. Take the full inverse
+image of that finitely generated adjoint group in its simply
+connected cover. It is a finitely generated linear group with
+finite central kernel. By a finite reduction separating that
+kernel it contains a finite-index subgroup mapping injectively.
+Inverting on the image gives a lift on an open subgroup, with
+continuous reductions, by the vertex topology. This works also
+for factors covered by $C^{\rm der}$. Shrink the subgroup to kill
+the finite possibilities of Lemma~\ref{pt:finite-image} on the
+relevant kernels, by reducing the adjoint images at finitely many
+ideals separating those possibilities from one.
+
+For the central factor use the isogeny $T\to D_0/D_0^{\rm der}$.
+In split coordinates the image in the latter torus lies in a finite
+power of $A^\times$ for a ring $A$ as in \cite[Lemma~2.4]{Cancel}.
+The group is finitely generated abelian and every finite quotient
+of any subgroup is continuous here. Indeed matrix reductions are
+continuous and the cited lemma detects all power subgroups by
+congruences. The profinite topology of a finitely generated abelian
+group induces the full one on every subgroup by Smith form.
+Choose a free subgroup of finite index in the image, lift a basis
+and use these lifts multiplicatively.
+
+The combined lifts agree with the required projection to $D_0$
+up to the finite center of its derived group. This discrepancy
+is a homomorphism, killed on an open subgroup by finite reduction.
+For $j_S$ the discrepancy with a Galois conjugate is likewise
+finite central by \eqref{pt:conj}, since the pair corrections
+are trivial on the nonpair adjoint factors. Intersect domains
+and kernels, take normal cores and intersect Galois conjugates.
+Only finitely many conjugates occur. Every graph action and
+every lifted matrix used above is defined over a common finite
+extension. The lifts use finitely generated groups in every
+factor, so one ring works for all entries and inverses. This proves
+the lemma.
+\end{proof}
+
+\subsection{The central equations}\label{pt:equations}
+
+The two previous lemmas give an equivariant homomorphism
+\[
+         \nu:E'N\longrightarrow\prod_\lambda S_\lambda(\kk),
+               \qquad \nu(e n)=j_S(e).
+\]
+Indeed $N$ is normal, $j_S$ kills $E'\cap N$, and its finite
+reductions are continuous on $E'N$, since $E'$ is open.
+In particular it kills the closure of $N$ in every finite reduction.
+The adjoint image of $\nu$ equals the nonpair adjoint image of $u$.
+
+Choose an ordinary full path $W:x\to y$ so close to $\widehat W$
+that $\widehat e=\widehat W W^{-1}$ is in the closure of $E'$.
+This is possible by the induced topology and
+Lemma~\ref{pt:cone}. Put
+\[
+       k_s=W(sW)^{-1},\qquad \widehat k_s=\widehat W(s\widehat W)^{-1}.
+\]
+The latter is in the closure of $N$ by equivariance of the triple
+paths. Since $\widehat k_s=\widehat e k_s(s\widehat e)^{-1}$ we
+have $k_s\in E'N$. The cocycle comparing the desired change of
+descent at $x$ with the unchanged array at $y$ is
+\begin{equation}\label{pt:d}
+    d_s=g_W\mu(a'_s)\,{}^s g_W^{-1}
+       =u(k_s)\mu\big(a'_s C_s(W)^{-1}\big)\in H^\circ .
+\end{equation}
+Here and below $a'_s$ acts on the extra pair spaces in either
+object. It commutes with all step maps and all corrections on the
+original factors. The cocycle law in $H^\circ$ follows since
+the defect of $a'_s$ is balanced. Write $d_s^0$ for its projection
+to $D_0$. Choose lifts $b_s$ of $d_s^0$ in \eqref{pt:cover} with
+$S$ coordinates $\nu(k_s)$. For example write $k_s=e_s n_s$ in
+$E'N$ and take
+\[
+           b_s=j(e_s)\,\overline{\psi(n_s)}\,
+                              \overline{a'_s C_s(W)^{-1}} .
+\]
+The defects $b_s\,{}^s b_t\, b_{st}^{-1}$ lie in $Z_0$ by
+\eqref{pt:central} and equivariance of $\nu$.
+
+We will find $z_s^0\in Z_0$ and $h\in T$ over a common finite
+Galois extension such that
+\begin{align}
+             b_s z_s^0\,{}^s(b_t z_t^0)&=b_{st}z_{st}^0,
+                                         \label{pt:central1}\\
+         h\,\operatorname{pr}_T(b_s z_s^0)\,{}^s h^{-1}&=1.
+                                         \label{pt:central2}
+\end{align}
+Choose the extension large enough for all the data, lifts,
+decompositions and split coordinates of the tori. All Galois
+indices can be taken in this finite group.
+
+Choose a Galois-stable ring $A_0$ in that extension satisfying
+\cite[Lemma~2.4]{Cancel} and containing all the coefficients
+needed in the previous constructions. Include matrix inverses,
+coordinate descriptions of the regular group maps and the
+inverses of the embeddings on their images. Equalities of algebraic
+groups used here can be kept as identities of affine schemes
+over the ring by clearing finitely many denominators, since each
+of the coordinate rings and maps has finite presentation. In
+particular keep the description \eqref{pt:central} of the kernel
+with trivial $S$ coordinates, with its split torus coordinates.
+Use the completion $\widehat A_0$ over the ideals of finite
+index. Galois-stable ideals are cofinal by intersection. The
+inclusion $A_0\to\widehat A_0$ is injective by the finite
+residue field argument in the proof of Lemma~\ref{pt:lift}.
+
+The continuity assertions above allow evaluation over this
+completion on the paths in the respective closures. Identities of
+the operations continue to hold by density, including
+\eqref{pt:crossed}, \eqref{pt:cocycle} and \eqref{pt:psi-galois}.
+We use hats on the evaluations when needed for clarity.
+In $B(\widehat A_0)$ set
+\[
+        l_s=\widehat\psi(\widehat k_s)\,
+                      a'_s\,\widehat C_s(\widehat W)^{-1}.
+\]
+These elements are a cocycle \emph{in the product of the pair
+groups}. To check this write $W_1=\widehat W$, $k_{1,s}=\widehat k_s$
+and suppress hats on evaluations. In $l_s\,{}^s l_t$ use
+\[
+ {}^s\psi(k_{1,t})=C_s(k_{1,t})\psi(s k_{1,t}),\qquad
+ C_s(W_1)^{-1} C_s(k_{1,t})
+             = u(s k_{1,t})\cdot C_s(tW_1)^{-1}.
+\]
+The action on the right is conjugation by $\psi(s k_{1,t})$
+inside $B$, since its image under $\mu$ is $u(s k_{1,t})$.
+Also $\psi(n)$ commutes with the matrices $a'_s$ in $B$ itself:
+each individual pair lift acts by the identity on the extra
+spaces. The product becomes
+\[
+       \psi(k_{1,st})\,a'_s\,{}^s a'_t\,
+                       C_s(tW_1)^{-1}\,{}^s C_t(W_1)^{-1}.
+\]
+By \eqref{pt:cocycle} the last two terms give $C_{st}(W_1)^{-1}$
+times the inverse of $(st W_1)_* z_{s,t}$. The signed evaluation
+on pairs on this balanced cocycle is determined on triples
+by \eqref{pt:map}. There the paths are fixed, hence this is exactly
+the inverse of $w_* z_{s,t}$. It cancels the defect of $a'$.
+This proves the cocycle assertion, including the sign of the twist.
+
+The elements
+\[
+        \widehat j(\widehat e)b_s\,{}^s\widehat j(\widehat e)^{-1}
+                       \quad\text{and}\quad \bar l_s
+                    \qquad\text{in }\widetilde D(\widehat A_0)
+\]
+have the same image in $D_0$. In fact changing $g_W$ to
+$g_{\widehat W}=u(\widehat e)g_W$ in \eqref{pt:d} gives precisely
+$\mu(l_s)$ by \eqref{pt:conj} and Lemma~\ref{pt:pair-lift}.
+Both $S$ coordinates are trivial. For the first this follows
+by applying $\nu$ in all finite reductions to
+$\widehat e k_s(s\widehat e)^{-1}=\widehat k_s$.
+Thus we can choose $\hat z_s^0\in Z_0(\widehat A_0)$ so that
+\[
+          \widehat j(\widehat e)b_s\hat z_s^0\,
+                    {}^s\widehat j(\widehat e)^{-1}=\bar l_s.
+\]
+Taking defects and projecting to $T$ solve
+\eqref{pt:central1}--\eqref{pt:central2} over the completion,
+with $\hat h=\operatorname{pr}_T(\widehat j(\widehat e))$.
+
+In split coordinates these simultaneous equations ask for
+membership in the image of a homomorphism between finite powers
+of $A_0^\times$. This holds because the defects of $b$ lie in
+$Z_0$, the corrections are central and the Galois actions use
+monomials and field automorphisms. We detail one subtlety:
+a unit in a ring completion need not be a limit of global units.
+Here $\hat h$ is a limit of the $T$ coordinates of $j(e)$.
+Also $\hat z_s^0$ is a limit of global $Z_0$ points with unit
+coordinates. Indeed take $e$ approaching $\widehat e$ inside $E'$
+and $n_s\in N$ approaching $\widehat k_s$ simultaneously. Put
+\[
+        r_s=e k_s(se)^{-1} n_s^{-1}.
+\]
+Then $r_s\in E'$ eventually and tends to one. With $W_2=eW$,
+the two lifts
+\[
+     j(e)b_s\,{}^s j(e)^{-1},\qquad
+     j(r_s)\,\overline{\psi(n_s)}\,
+                       \overline{a'_s C_s(W_2)^{-1}}
+\]
+have identical images by \eqref{pt:d} at $W_2$. Their
+$S$ coordinates agree by \eqref{pt:simple} and the definition
+of $\nu$. Their ratio in the direction from the first to the
+second belongs to $Z_0(A_0)$ and tends to $\hat z_s^0$.
+Integer powers and Galois operations preserve these limits.
+Lemma~2.4 of \cite{Cancel} now gives the required membership
+modulo every power subgroup. The cokernel is finitely generated
+abelian, so this is actual membership. We obtain
+\eqref{pt:central1}--\eqref{pt:central2} over the finite extension.
+
+\subsection{The remaining simple groups}\label{pt:last}
+
+\begin{lem}[Fixed paths]\label{pt:fixed}
+In a finite graph with a finite group acting on vertices and
+oriented edges without reversing orientations, an invariant
+profinite path is a limit of invariant ordinary paths.
+\end{lem}
+\begin{proof}
+This is the graph version of \cite[Lemma~2.1]{Cancel}. First take
+an automorphism of prime order $p$. To test any finite quotient
+of paths, take a finite group of edge values and enlarge the list
+of values by all translates, with the induced permutation action
+on the product group. Lift the graph to vertices $(v,h)$ with $h$
+in that product. An edge multiplies $h$ by its value. Start at the
+given initial vertex with $h=1$. The endpoint and the signed
+counts of the lifted edges modulo $p$ are continuous on paths.
+One can store the current group element and a vector of edge
+counts in a finite register. Traversal is invertible and reverse
+traversal undoes it. The boundary of the resulting chain is the
+final vertex minus the initial one.
+
+For an invariant profinite path this chain and the two ends are
+invariant. At a fixed vertex the contribution of a nonfixed edge
+orbit to the boundary is zero modulo $p$. The fixed edges alone
+therefore connect the two ends, as is seen by summing the boundary
+on each component of the fixed graph. The resulting ordinary
+fixed path projects to the required finite values. This proves
+the assertion for order $p$. Paths of a subgraph have their full
+induced topology, since edge values extend arbitrarily. Thus one
+can iterate for cyclic groups of prime-power order.
+
+For a general group consider all its prime-power order elements,
+which generate it. Use the lifted graph for any one
+choice of finite edge values, now taking edge counts modulo two.
+Since the path is a limit in each of the fixed subgraphs just
+obtained, its chain is supported in every one of their preimages.
+Thus the chain is supported over the common fixed subgraph.
+Its boundary again connects the two ends there, which gives an
+ordinary path fixed by the whole group with the prescribed values.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{pt:goal}]
+The lift $b_s z_s^0$ is now a genuine cocycle in $\widetilde D$.
+Its component in $T$ is trivial in cohomology by
+\eqref{pt:central2}. Its component in $C$ is trivial in cohomology
+by Hilbert 90 for semisimple unit groups. It remains to treat the
+simple coordinates $\nu(k_s)$.
+
+Fix a reading $(J,q)$ as in \S\ref{pt:small}, and work over the
+stabilizer of $q$ in $\Gamma$. The projected path of $\widehat W$
+at this reading is fixed. By Lemma~\ref{pt:fixed} approximate
+that projection by a fixed ordinary path $v$ with the same ends.
+Take also an ordinary full path $W_0$ approaching $\widehat W$.
+In the geometric colors use the section $s_J$ on the correction
+from $W_0|_{J,q}$ to $v$, and append that same even color word
+at every edge of $Q$. This is allowed since only one component
+reading is being prescribed. The correction tends to the identity.
+Thus the resulting ordinary full path $W_3$ still ends at $y$
+for close enough approximants, and $f=W_3W^{-1}\in E'$.
+Its construction makes $W_3|_{J,q}=v$.
+
+For $s$ stabilizing $q$ the loop
+\[
+                    f k_s(sf)^{-1}=W_3(sW_3)^{-1}
+\]
+is trivial at $(J,q)$. In its decomposition in $E'N$ the $N$
+part is already trivial there because $|J|\ge3$. So the $E'$
+part has this property too. By \eqref{pt:simple} the cocycle
+$j_S(f)\nu(k_s){}^s j_S(f)^{-1}$ is trivial on all factors with
+this reading. Applying this for one representative of each orbit
+of readings and transporting to all conjugates proves triviality
+on the whole product, by Shapiro's lemma.
+
+The class of $d_s$ in $D_0$ is therefore trivial. The unipotent
+kernel has trivial $H^1$ in characteristic zero, giving triviality
+also in $H^\circ$. Thus $d_s=h_0^{-1}{}^s h_0$ for a geometric
+automorphism $h_0$ of $DT_y$. Equation~\eqref{pt:d} says precisely
+that $h_0 g_W$ compares $DT_x$ with its specified extra descent
+to $DT_y$ over $k$. Restore any unused vertex spaces and divide
+out the split pairs. The result is \eqref{pt:goal}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pt:main}]
+Assume condition 3. Use Lemma~\ref{pt:limit} with the action of
+the weights on the normalized array classes and the records
+$r_x=[T_x]$. Equation~\eqref{pt:goal} proves its hypothesis. The
+two multisets agree on every component, hence on the whole test.
+These are exactly the array marks of $R,S$. Localization lost no
+information by \cite[Lemma~3.1]{Action}.
+
+For completeness, separated tests suffice to recover the inputs.
+For any test without isolated vertices identify vertices at each
+site having the same incident triple readings. Identify repeated
+edges as well. All maps into separated diagrams factor uniquely
+through this quotient, because they preserve components and an
+edge at the target is determined by its vertices. Iterate until
+the quotient is separated. Equal marks there pull back to equal
+marks on the starting test. Apply this to $X,Y$ and their
+equivariant quotients. Subtracting the contributions of proper
+kernels, in increasing size, recovers the marks on injective maps.
+The identity map contributes the original array at each source,
+so there are injections in both directions and then a bijection
+matching the arrays. Its vertex maps assemble into a rational
+comparison of $R,S$, as in \cite[Lemma~2.2]{Action}.
+\end{proof}

@@ -1,0 +1,14 @@
+degree-30 decompositions checked: 176
+q=3 possible smaller orbit sizes: [12, 18, 24, 36, 48]
+only candidate at 64: projection C9, translation kernel 4096 of 262144 required A sum 9 even forced
+q=3 stored certificates, max absolute entries: [15, 15, 15, 154, 140, 104, 5]
+q=3 entries checked: 15000, max absolute entry: 154
+q=7 entries checked: 163800, max absolute entry: 1292
+q=11 entries checked: 3451800, max absolute entry: 33666
+q=3 monoids checked through 236, differences: 10
+q=7 monoids checked through 2556, differences: 24
+q=11 monoids checked through 61836, differences: 38
+q=13 monoids checked through 295380, differences: 45
+q=17 monoids checked through 6292068, differences: 59
+q=19 monoids checked through 28312236, differences: 66
+degree gaps at q=3: [12, 18, 42, 64, 76, 82, 106, 140, 146, 170]

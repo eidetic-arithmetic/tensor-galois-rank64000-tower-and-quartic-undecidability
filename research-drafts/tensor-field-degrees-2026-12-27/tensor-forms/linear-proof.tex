@@ -1,0 +1,388 @@
+\section{Why the implication test is exact}\label{li:proof}
+
+\subsection{Testing a solution of the premises}\label{li:given}
+
+Suppose the $R_i$ satisfy the premises by chosen comparisons. Use
+Lemma~\ref{li:pad} and group the full blocks of variable $i$ by
+the label $p$. This gives rational summands $R_{ip}$, using as
+the type list just the labels occurring. Let $M$ be a common
+componentwise multiple of the labels. Set
+\[
+                           U_{ip}=D(M/p)R_{ip}.
+\]
+After this substitution each expanded expression is the original
+one multiplied by $D(M)$. Indeed the split factors on that term
+multiply to $D(M)$. The extra product has a single full label.
+The given comparisons therefore induce comparisons of the
+expanded premises matching full blocks as before. Take the
+intrinsic diagrams $X^j$ of these $U_j$. Their induced
+isomorphisms \eqref{li:sigma} satisfy \eqref{li:condition}.
+For an object $x$ write $T_x$ for the array of the corresponding
+$U_j$ pulled back along $x$, and $[T_x]$ here for its individual
+localized array class.
+
+\begin{lem}[Transport for many comparisons]\label{li:transport}
+For every profinite arrow $w:x\to y$ of \S\ref{li:graph},
+\[
+                            [T_y]=\tau(w)[T_x].
+\]
+\end{lem}
+\begin{proof}
+We give the changes needed to apply the evaluation and descent
+proof of \cite[\S\S4--5]{Paths}. There the paths have one
+forward type of step and its inverse. Here we need to preserve
+the actual matched full components and allow loops.
+
+\paragraph{Numbering the steps.}
+Use a graph of colors at each $I$. Its vertices are those of
+$G_V$, namely the full components of the unknowns $U_j$.
+Above each oriented edge $\beta$ of $G_V$ put parallel edges
+indexed by the digits
+\[
+               \prod_{I\subseteq H\in\mathcal H,\ |H|\ge3}
+                                  [a_H(C_t)] ,
+\]
+using either of the matched terms by \eqref{li:condition}.
+Include $\beta$ in the color, so at $V$ the color graph is
+$G_V$ itself. Projection of colors keeps $\beta$ and forgets
+digits. Geometrically, $G_I$ can be mapped to this color graph
+as a graph covering, compatibly for all $I$.
+
+Indeed for $\beta$ fixed the sources at $I$ are all $x_I$
+above its source full component, and likewise at the target.
+At either endpoint each such vertex uses exactly the coefficient
+readings extending the given full label, once each. In descending
+order of $|I|$ fix the strict ancestor readings of the step,
+including the readings at the unknown. The ancestors on one
+side determine those on the other. On each nonempty such fiber
+there are $a_I(C_t)$ steps per vertex on either side for
+$3\le|I|<|V|$. Match this regular bipartite graph by successive
+perfect matchings, numbering these by the new digit. Use source
+and target copies even at a loop. The ancestor color digits and
+this one recover the readings uniquely at a given vertex, by
+descending through the supports. At smaller $I$ all coefficient
+readings are already determined and no new matching is needed.
+This proves the covering assertion, including a unique lift of
+a backwards traversal.
+
+Given a starting vertex, paths in the two graphs now correspond.
+The topology from all finite group assignments agrees in both
+descriptions. A color assignment pulls back directly. Conversely
+each colored edge transports the finite fiber of vertices
+bijectively, multiplying a finite register by the assigned
+value of the lifted edge. This is invertible, and can be
+encoded by permutations after identifying the finite fibers
+along a spanning tree in each component. This works also at
+loops, using the inverse permutation on reverse traversals.
+In particular every vertex loop group of a color graph is a
+finitely generated free group with its full profinite topology.
+
+\paragraph{Completing paths to the edges of the test.}
+Use color sections $s_I$ by filling in the missing digits with
+chosen base values for each $\beta$. These sections preserve
+endpoints, inverses and composition. Their projections to $J$
+factor through $I\cup J$. Lift the given $V$ paths by the
+section $s_V$, copying the same one on all edges of a given
+component of $Q_V$. In decreasing order through the triples
+append, on each component of $Q_I$, the $s_I$ lift of the loop
+in the color graph correcting the current $I$ reading to the
+required one. Its lift to the actual steps may change the endpoint
+at $I$. The loop projects trivially to every strict ancestor. Its extension
+therefore acts trivially at all sites outside $I$, including
+on any earlier corrected readings not contained in $I$.
+Vertices at sites in $I$ get identical corrections on incident
+edges. The endpoints are the required ones by separation.
+For profinite corrections approximate by ordinary ones and
+kill their strict projections in the same descending order.
+The sections are continuous and this correction fixes the
+prescribed limit. The endpoints, being finite, agree eventually.
+This proves the full-path assertion of \cite[Lemma~4.2]{Paths}.
+The common kernel on triples inside the closure of the full
+loops is likewise the closure of the ordinary kernel, by
+correcting approximating loops to the identity on all
+supports of size at least three.
+
+\paragraph{Evaluation and the arithmetic defect.}
+Choose uniform pair degrees divisible by those of every premise
+term. At each full matching edge $\beta$ retain the matched
+pair spaces and append the same complementary split pair
+matrices on both sides, acting by the identity on the added
+spaces. This is possible by \eqref{li:condition}. The total split
+pair product $D$ in these geometric bases is now common to all
+steps. The identifications with these bases are chosen by the
+ordered sizes, using the same coordinates for a step and its
+reverse. No new diagram digits have been introduced. At each
+site the maps of an ordinary full path compose, giving a
+geometric comparison $g_W:DT_x\to DT_y$. Restrict unused
+vertex spaces as in \cite[\S4.2]{Paths}. On each edge the
+restriction is preserved, since a full path uses a genuine
+comparison at every crossing.
+
+The singleton and pair sections just constructed give exactly
+the pair lift $\psi$ on loops trivial on triples in
+\cite[\S4.2]{Paths}. Singleton lifts act trivially by vertex
+conciseness. Separate pair lifts thus recover the evaluation
+and are equivariant under conjugation by full loops. For a
+single step let $U_e$ be the identification of the retained
+pair algebras by conjugation at the positive endpoint. At a
+pair component with readings $b,b'$ the correction at $s\in\Gamma$
+is
+\[
+                C_s(e)= a^{t'}_s(sb')^{-1}
+                                  U_{se}\big(a^t_s(sb)\big),
+\]
+using the matrix lifts for the respective coefficients, tensored
+with the complementary identities. The identification exists
+by the product rule for pair transports, separately on the
+two matched components. All pair actions are copied along the
+reading of the pair. Substituting the two lifts as in
+\cite[\S4.3]{Paths} gives the ratio of their scalar defects,
+with the start in the numerator. The inverse step gives the
+inverse transported correction. Thus with composition from
+right to left the three identities there become
+\begin{align*}
+ {}^s g_W&=\mu C_s(W)g_{sW},\\
+ C_s(BW)&=C_s(B)(g_{sB}\cdot C_s(W)),\\
+ {}^s C_h(W)\, C_s(hW)&=
+          \bigg(\prod_t((shW)^t_*)z_{t;s,h}\bigg) C_{sh}(W).
+\end{align*}
+Here $\mu$ multiplies the pair actions. Signed evaluation in
+the last line can be made directly on pairs for full paths,
+and is determined on triples by \S\ref{li:weights}. Applying
+the first identity to each separate pair lift still gives
+$\,{}^s\psi(n)=C_s(n)\psi(sn)$ on the kernel of triple readings.
+Every calculation uses the original equivariant steps. The
+matching colors need not be Galois invariant.
+
+\paragraph{Descent.}
+We check explicitly the remaining uses of the geometry of the
+paths in \cite[\S5]{Paths}. Fix the rational endpoint $y$.
+For each component of $Q_V$ use the full component of $y$
+as a base vertex of its color graphs. Let $F$ be the tuples
+of color loops on the edges of $Q$ at these vertices, with
+the same readings at shared vertices. Lifting the colors
+permutes the finite set of possible geometric maps with the
+specified full components. Thus the full loop group $E$ at
+$y$ has finite index in $F$. In particular this action neither
+requires one global type for intermediate maps nor changes
+the chosen base vertices. The image of $F$ in each vertex
+color loop group is onto. Extend a prescribed loop by the
+singleton section and copy it throughout that one full
+component of $Q$, using identity loops elsewhere.
+
+For a simple factor with minimal reading $(J,q)$, a tuple of
+$F$ trivial there is a product of tuples each missing at least
+one vertex of the minimal support. Use the preceding descending
+corrections through the empty support, starting with identity
+loops. A correction whose vertices contain the support would
+be at an ancestor of $(J,q)$ and is trivial. The normal core
+argument of \cite[Lemma~5.1]{Paths} gives finite image on that
+kernel in the adjoint simple group. The lift of
+\cite[Lemma~5.2]{Paths} applies since vertex images come from
+finite-index subgroups of the free vertex color loop groups.
+The evaluations and all pair corrections are continuous modulo
+finite ring quotients by the finite-register argument, also
+for the new types of steps. The central equations of
+\cite[\S5.3]{Paths} therefore apply with the displayed product
+of defects. Adjoin the extra pair array with that precise
+defect evaluated on $w$ to cancel it. The approximation there
+by global units uses only the open loop subgroup and density
+of the kernel on triples, established above.
+
+Finally, fixed profinite paths in $G_J$ can be approximated by
+fixed ordinary ones by \cite[Lemma~5.3]{Paths}. That graph
+lemma allows loops, tracking an oriented loop and its inverse
+by mutually inverse permutations. To prescribe one reading
+$(J,q)$ use the section $s_J$ on the correcting color loop
+and copy it on the full component of $Q$ containing $q$.
+It tends to the identity as in \cite[\S5.4]{Paths}. This
+trivializes the remaining simple coordinates by the same
+stabilizer and Shapiro argument. Descent gives the claimed
+array identity after cancellation of the extra split factors.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{li:count}]
+For a fixed choice of diagrams the images of finite-level arrows
+under (start, end, weight) decrease inside a finite set. The
+eventual value is the image of the profinite groupoid by
+compactness. Count each attainable triple once. This removes a
+common multiplicity at each start, the size of the kernel of the
+weight on loops there. Thus the stipulated equalities hold for
+this profinite image too.
+
+Use one starting object $x$ per connected component of the
+profinite groupoid. Apply the two multisets in
+\eqref{li:countformula} to $[T_x]$ by multiplication. By
+Lemma~\ref{li:transport}, for each term and each pair of maps
+$b,y$ with $y$ in this component, one gets
+$\omega_t(b)[T_y]$ exactly as many times as the number of
+different loop weights at $x$. Divide by that common number.
+Restore the split pair product of degrees $r$ and sum over
+$r$ and over the components. The resulting records are exactly
+the two array marks of the expanded conclusion at $Q$.
+Indeed $Q_V$ is transitive, so a map into a disjoint union of
+rational terms lands in one term. There it consists of $b,y$,
+and multiplication by the coefficient contributes precisely
+the indicated twist and split pair product. Localization is
+injective, so the marks are equal before normalization.
+
+Such $Q$ suffice. A general separated test is a disjoint union
+over its $\Gamma$-orbits of full components, with independent
+choices of maps and product sets of array classes. For an
+arbitrary test without isolated vertices identify vertices with
+identical incident triple readings and identify repeated edges,
+iterating to separation. Maps to separated targets factor
+uniquely through it and marks pull back. Now the subtraction
+of proper kernels of maps in \cite[Lemma~2.2]{Action} gives
+an actual comparison. Finally cancel $D(M)$ by split diagonal
+cancellation \cite[\S5]{Div}. This proves the original conclusion.
+\end{proof}
+
+\subsection{Realizing a failed count}\label{li:failed}
+
+Fix failing data $x,Q,n,r$ and write $\Delta\ne0$ for the
+difference \eqref{li:countformula}. For each type $j$ make a
+diagram $Y^j$ over $Q$ as follows. Over an edge $q$ of $Q$,
+choose an edge $y$ of $X^j$ and at every $|I|\ge3$ a level-$n$
+path from $x_I(q_I)$ to $y_I$ in $G_I$, respecting projections.
+These choices need not be individually equivariant. At site $i$
+keep the two vertices $q_i,y_i$ and the paths at all supports
+containing $i$. Use just the vertices occurring. The whole
+construction has Galois action by transport. A diagram may be
+empty. We allow a zero summand for it temporarily.
+
+The paths are constant on their corresponding components,
+giving tautological paths $v_j$ over $Y^j$. The diagrams
+are separated. The joint vertices recover both edges and all
+paths. At an individual vertex, readings on incident triples
+recover both original vertices and the paths there, including
+larger supports by projection. Equivariant sections of
+$\pi_j:Y^j\to Q$ are exactly the pairs $(y,w)$ with
+$y:Q\to X^j$ and $w:x\to y$ at level $n$. Indeed a section
+reads those data, and compatible paths specify choices agreeing
+at every shared vertex. This is the construction of
+\cite[\S3]{Paths} with arbitrary endpoints.
+
+Let $D_0\le\Aut_\Gamma Q$ preserve every orbit of pair components
+setwise. Let $U$ be the finite abelian group generated by all
+weights in the two multisets and their translates under $D_0$.
+For each $u\in U$ choose $b$ with $u_Q(b)=u$, using sums of the
+corresponding cohomology classes. At $Y^j$ use the array of
+\cite[Theorem~1.3]{Paths} for the class
+\[
+                         c(v_j)+\pi_j^*b
+\]
+at uniform pair degrees $d$ large enough simultaneously for
+every type and every such $b$. Multiply by tags pulled back from
+$Q$, one fresh prime per pair-component orbit as in
+\cite[Corollary~1.5]{Paths}. Avoid every prime dividing $d$ or
+any pair size in an expanded coefficient. Assemble to a tensor
+$U_j$ by direct sums of the vertex spaces.
+
+\begin{lem}[All premises at once]\label{li:append}
+These $U_j$ solve all the expanded premises.
+\end{lem}
+\begin{proof}
+Over a member of a term on the left, use \eqref{li:sigma}
+on its coefficient and the endpoint in $X^{j(t)}$. Append
+the corresponding crossing at every support to the stored
+path and retain the edge of $Q$. The result belongs to the
+specified right term. It respects vertex readings and projections
+and has inverse given by reverse traversal. For each premise
+term the new signed count is the old one plus the incoming
+evaluation if present minus the outgoing evaluation if present.
+This identity holds on triples and hence on $Z_2[m]$ of that
+coefficient diagram by the exact presentation in
+\S\ref{li:weights}. Consequently the new path class plus the
+outgoing coefficient class equals the old path class plus the
+incoming coefficient class. Here all classes are pulled back
+to the corresponding products. A term read on only some full
+components contributes just there, using the direct product
+decomposition over the open and closed pieces. The class
+pulled back from $Q$ is unchanged. Pair degrees, including
+the tags, match by \eqref{li:condition}. The realization theorem
+therefore compares the arrays over the diagram bijection.
+The comparisons assemble to give the premise.
+\end{proof}
+
+\begin{lem}[Some twist violates the conclusion]\label{li:untag}
+For some $u\in U$ the expanded conclusion fails on these arrays.
+\end{lem}
+\begin{proof}
+On each side of the expanded conclusion count equivariant
+maps of $Q$ into its intrinsic diagram. At every edge $q$ of
+the test require the geometric pair degrees of the image
+edge tensor to be
+\[
+                     r_{ij}\,d_{ij}\,p_{ij}(q),
+\]
+where $p_{ij}(q)$ is the tag prime on its $ij$ reading.
+This requirement is intrinsic. The disjoint union of the
+products $P^t\times Y^{j(t)}$ with their constructed arrays
+is the intrinsic diagram by \cite[Proposition~1.4]{Paths}.
+The pair degrees of one such geometric edge are recovered
+as the square roots of its pair transport dimensions.
+Record the pulled-back arrays divided by the split pair
+arrays of just the prescribed degrees, which are units
+after localization.
+
+By transitivity on $Q_V$ every counted map lands in one term.
+Freshness of the primes forces $r_t=r$ and forces the map
+obtained by composing to $Q$ to preserve every orbit of every
+pair component. This composite is an automorphism. It permutes
+each orbit by equivariance, hence permutes triple components
+by projection. Separation then gives injectivity on vertices
+and edges. Thus the map is uniquely a map over $Q$ precomposed
+with a member of $D_0$. The maps over $Q$ give precisely a
+coefficient map $b'$ and a section, hence the choices in
+\eqref{li:countformula}. Their normalized weights are
+$u\,\omega_t(b')\tau(w)$. The difference of the intrinsic counts
+is therefore
+\[
+                     \sum_{\alpha\in D_0}\alpha^*([u]\Delta).
+\]
+Choose a complex character $\chi$ of $U$ with
+$\chi(\Delta)\ne0$. After applying $\chi$, the coefficient
+of the character $\chi$ as a function of $u$ is
+$|\operatorname{Stab}_{D_0}\chi|\chi(\Delta)\ne0$.
+Character independence gives some $u$ with different counts.
+An isomorphism would preserve them.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{li:count}]
+Use the twist just obtained and put
+\[
+                       R_i=\bigoplus_p D(p)U_{ip}.
+\]
+Evaluating the original expressions on these variables gives
+exactly the expanded expressions just compared. Every nonempty
+variable is assembled from pair arrays on separated diagrams.
+This property is preserved by split products and full direct
+sums, by Cartesian product and disjoint union of diagrams.
+
+To fill any empty variable, the diagrams of the test themselves
+supply a nonzero solution of the size problem. Use one monomial
+$[p]$ per full component of $X^{(i,p)}$ in $F_i$, applying
+\eqref{li:sigma} and \eqref{li:condition}. Add to all the
+variables the nonzero solution of Lemma~\ref{li:pad} multiplied
+if needed by a positive multiplicity. The premises still hold,
+by distributivity. The violated comparison remains violated for
+some positive multiplicity, since in the free abelian group
+on full block orbits its difference has the form $v+Nw$
+with $v\ne0$. At most one positive integer $N$ makes it zero.
+The added solution also has the prescribed pair arrays.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{li:main}]
+Only simultaneous failure remains. Choose for each requested
+failure a solution of the premises realizing that failure by
+Theorem~\ref{li:count}. Take full direct sums of the chosen
+solutions with positive integer multiplicities. All premises
+hold. In the free abelian group on full block orbits, each
+requested difference is a nonzero linear map of these
+multiplicities. Its zero set is contained in a proper rational
+hyperplane. Avoid the finitely many hyperplanes, for instance
+by using successive powers of a sufficiently large integer.
+The resulting variables have the required geometry. If no
+failure is requested use Lemma~\ref{li:pad}.
+\end{proof}

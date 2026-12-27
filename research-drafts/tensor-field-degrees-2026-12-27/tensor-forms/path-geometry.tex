@@ -1,0 +1,333 @@
+\section{Evaluating the paths}\label{pt:evaluate}
+
+Assume $AR\iso AS$ by a fixed rational comparison. We recall the
+construction of \cite[\S2]{Action}. The geometric transport algebra
+$C_F(R)$ is the intersection of the spaces of results of applying a
+single-site operator at each one of the sites in $F$. Conciseness
+identifies a result with the unique operator at each such site.
+For triples these algebras are commutative, with commuting actions at
+a common site. At $i$ the nonzero simultaneous blocks for primitive
+idempotents of the incident triples are the vertices of the incidence
+diagram $X$ of $R$. Edges are the occupied tuples of blocks, with
+the corresponding components of $R$ as the array. Use $Y$ for $S$.
+There are no isolated vertices. A triple idempotent label is constant
+on each component at that triple, so the diagrams are separated.
+These diagrams and arrays multiply by Cartesian product and
+pointwise tensor product. Thus our comparison gives
+\eqref{pt:permutation} with vertex maps comparing the product arrays.
+
+For any $Q$ in \S\ref{pt:test} and any object $x$ of the test
+groupoid let $T_x$ be the corresponding pullback of the array of
+$R$ or $S$. The statement we need is
+\begin{equation}\label{pt:goal}
+             [T_y]=t(w)[T_x]\quad\text{in }\bq^{\rm st}
+                    \qquad (w:x\to y\text{ in }\widehat{\cG}),
+\end{equation}
+where brackets in this equation denote individual array classes.
+We use the geometric versions of the objects and paths as well,
+omitting equivariance when specified.
+
+\subsection{Matchings with compatible projections}\label{pt:matching}
+
+\begin{lem}[Numbering the steps]\label{pt:number}
+Geometrically, at every $I$ the edges of $G_I$ can be colored by
+$P_I$ so that at every vertex each color occurs once, and projection
+to every $J\supseteq I$ projects colors by $P_I\to P_J$.
+\end{lem}
+\begin{proof}
+Proceed downwards in $|I|$. For $|I|\ge3$ fix the tuple of strict
+ancestor readings on the $X$ side, both for the $P$ part and for
+the $X$ part. This determines the tuple on the $Y$ side by the
+strict ancestor bijections. The corresponding fibers of
+$\sigma_I$ are matched bijectively. At $I$ there remain $a_I$
+choices of the $P$ digit at every vertex on either side. Thus the
+fiber is a regular bipartite multigraph of degree $a_I$. Decompose
+it into $a_I$ perfect matchings by Hall's theorem, removing a
+matching at each step. Use their numbers as the new digit of the
+color. The strict color digits have already been prescribed.
+At any vertex they give each possible tuple exactly once as the
+strict $P$ readings vary, by triangularity of the construction.
+This proves the assertion for $I$.
+
+For smaller $I$ the $P_I$ readings are determined by the support
+digits on supersets of size at least three. The same is true of the
+colors. At each vertex one recovers the readings uniquely from the
+colors by descending through these supports. Thus no additional
+choice is needed.
+\end{proof}
+
+Fix these geometric colors. They can differ from both readings of
+a step. Starting at a specified vertex, a path is now a word on
+$P_I$ with alternating signs, positive on steps from $X$ to $Y$.
+Immediate reversals are precisely the adjacent inverse pairs. This
+identification also describes the topology. Sending each oriented
+step to its color in a finite group tests any finite quotient of
+color words. Conversely the successive vertices and the product
+of any given finite edge values can be tracked in a finite group:
+each color exchanges the matched vertices, multiplying a group
+register by the specified value in the forward direction and its
+inverse in the other. These are permutations of a finite set.
+This proves continuity both ways, including for paths with
+prescribed ends. The geometric numbering need not respect Galois.
+The action on paths always uses the original edges.
+
+For geometric maps out of $Q$, a \emph{full path} $W$ assigns one
+path at each edge of $Q$ in $G_\varnothing$, with the specified
+ends, agreeing on the path at each shared vertex. Thus it has a
+well-defined projection at every $(I,q)$, $q\in Q_I$. One sees
+this by following the gluings at the sites of $I$. Conversely start
+at a geometric map and choose edge words of the same parity whose
+site projections agree in colors. They determine a full path to
+some geometric map, since the initial vertex and its color word
+determine its final vertex. Use the topology induced from the finite
+product of the edge path spaces. All full paths below are ordinary
+unless completed explicitly.
+
+\begin{lem}[Lifting the triple paths]\label{pt:cone}
+Compatible paths at all supports of size at least three lift to
+full paths geometrically. Profinite ones lift into the closure of
+the full paths. At a given object let $E$ be the group of full
+loops and let $N$ consist of the loops trivial on triples. Inside
+the closure of $E$ the common kernel on triples is the closure of
+$N$.
+\end{lem}
+\begin{proof}
+Use the same arbitrary color word on every edge, with the required
+direction and parity. Fix geometric base digits. For a support $I$
+let $s_I$ extend colors to full colors by these base digits.
+Its projection to $P_J$ factors through $P_{I\cup J}$. Use these
+sections also on words.
+
+In descending order of support size through size three, correct
+the word on each component $q\in Q_I$. After the current word
+append the even correction taking its $I$ reading to the desired
+one, by reversing the current reading and following the desired
+one. Extend this correction by $s_I$ on every edge of the
+component. It is trivial at all strict ancestors, hence also at
+sites outside $I$ after extension. It respects the shared vertices
+at sites of $I$ since the correction there is constant on the
+component. It does not affect any earlier correction, by the
+factorization through $I\cup J$. The final map is the prescribed
+one by vertex separation and absence of repeated edges.
+
+All operations on the words are continuous. For the profinite
+assertion one must keep agreement at shared vertices during
+approximation. Each correcting word on $P_I$ is in the kernel
+on all strict supersets. Approximate by ordinary even words and
+correct their strict projections to the identity successively
+from larger to smaller supports, using the same sections inside
+$I$. This operation is continuous and fixes the desired correction.
+Hence ordinary corrections in the kernel approximate it. The
+specified end is attained eventually since endpoints are finite.
+For the final assertion start with ordinary loops approximating a
+point of the common kernel and correct every projection through
+the triples to the identity as above. The corrections tend to the
+identity and the resulting paths are still loops by separation.
+\end{proof}
+
+We will also use the following consequence. Two full paths starting
+at the same object with the same pair projections have the same
+effect on the arrays after geometric evaluation. We explain the
+evaluation and the additional data needed over $k$ next.
+
+\subsection{Arrays with the pair factors retained}\label{pt:pairs}
+
+Use the actual split pair spaces of $A$ at a geometric assignment.
+Denote their product by $D$, independent of the assignment in these
+bases. At a vertex the map belonging to a step of $G_{\{i\}}$ is
+the corresponding block of our product comparison, or its inverse.
+It compares the vertex spaces of $D T_x,D T_y$. Consecutive
+maps can be composed since the pair spaces stay the same. Thus
+a full path $W:x\to y$ gives a geometric comparison
+\[
+                    g_W:D T_x\longrightarrow D T_y
+\]
+of arrays. Its vertex maps use only the vertex paths. We may
+tensor throughout with additional uniform split pair spaces,
+acting by the identity on them, and include these spaces in $D$.
+Only $T_x$ varies with $x$.
+
+In a pulled-back array a vertex space may be larger than the sum
+of the supports there of its incident edge tensors. Restrict
+each vertex to this sum. The result is concise at that vertex
+in the sense that an endomorphism killing all incident tensors
+there is zero. The restriction commutes with multiplication by
+split pair arrays, and all the path maps preserve it. For a
+profinite path the original and restricted dimensions agree at
+the two ends by ordinary approximation after Lemma~\ref{pt:cone}.
+Consequently it suffices to compare the restrictions. A comparison
+extends by arbitrary isomorphisms of the complements over the vertex
+fields, then by transport. Below we use the restricted spaces.
+
+Write $H_x$ for the algebraic group of vertex maps preserving the
+array $DT_x$ with every label fixed. For $I\subseteq V$ and
+$q\in Q_I$ write $H_{x,I,q}$ for its subgroup acting only on
+the vertices at sites of $I$ in that component. It is normal,
+and singleton support gives the identity. In particular distinct
+pair groups commute. Put
+\[
+ B_x=\prod_{i<j,\ q\in Q_{ij}}H_{x,\{i,j\},q},
+                 \qquad \mu:B_x\longrightarrow H_x
+\]
+with $\mu$ given by multiplication. Each pair group is the unit
+group of a finite-dimensional algebra, since an invertible tuple
+of maps at one endpoint must have an inverse transport at the
+other. More explicitly, on all edges in that component take pairs
+of tuples of endomorphisms acting equally on the two legs.
+Composition at the first endpoint and opposite composition at
+the other give the algebra. Either projection is faithful by
+vertex conciseness. The units act at the first endpoint and by
+inverse transport at the other. The groups are connected, and
+over a rational object their product has trivial first cohomology
+by Hilbert 90 for unit groups and restriction of scalars.
+Conjugation by $g_W$ identifies the pair groups at the two ends,
+preserving their indices. Write $g_W\cdot b$ for this identification.
+
+\begin{lem}[Pair lift]\label{pt:pair-lift}
+For a rational object $y$ let $E,N$ be as in Lemma~\ref{pt:cone}
+at $y$. The evaluation $u(e)=g_e$ kills loops trivial on pairs.
+There is a homomorphism $\psi:N\to B_y(\kk)$ with
+\[
+             u(n)=\mu\psi(n),\qquad
+             \psi(e n e^{-1})=u(e)\cdot\psi(n)\quad(e\in E).
+\]
+\end{lem}
+\begin{proof}
+For a loop trivial on pairs copy its path at a single vertex
+by the singleton section of Lemma~\ref{pt:cone}, using it on all
+incident edges. All other vertex paths are trivial. This is a
+loop, and its evaluation is the identity by singleton conciseness.
+Do this at each vertex.
+
+For a loop in $N$ use the pair section on the reading at each
+pair component separately. Its strict projections are trivial,
+so the new path is a loop supported there, trivial at all other
+pair readings. Take its evaluation as the corresponding entry
+of $\psi$. Each section respects concatenation of loops because
+it acts on colors, and the product agrees with the original on
+pairs. A different lift with those pair readings has the same
+evaluation by the first assertion. This proves the conjugation
+identity by conjugating individual lifts. It also proves the
+assertion above about paths with equal pair readings, by composing
+one with the inverse of the other.
+\end{proof}
+
+\subsection{How Galois changes a path}\label{pt:galois}
+
+Choose pair matrix lifts $a_s$ of the descent of $A$ with defect
+the chosen cocycle $z_{s,t}$, as in Theorem~\ref{pa:realize}.
+Thus at an assignment $p$ the change from the standard Galois
+action uses $a_s(sp)$, evaluated at the appropriate pair readings
+of $sp$. It acts on the original pair factors of $D$. Galois
+on the $T_x$ uses the given descent of the inputs. In this notation
+the following formula includes the error made by treating the
+geometric matching colors as rational.
+
+\begin{lem}[Transport of the defect]\label{pt:defect}
+For any geometric full path $W:x\to y$ there are elements
+$C_s(W)\in B_{s y}(\kk)$ satisfying
+\begin{align}
+ {}^s g_W &=\mu C_s(W)\, g_{sW},\label{pt:conj}\\
+ C_s(VW)&=C_s(V)\,(g_{sV}\cdot C_s(W)),\label{pt:crossed}\\
+ {}^s C_t(W)\, C_s(tW)
+        &= ((st W)_*z_{s,t})\, C_{st}(W).\label{pt:cocycle}
+\end{align}
+In the last equation signed counts use the actual pair readings
+of the full paths, with the result included as central scalar pair
+matrices. This notation for the homomorphism on geometric points
+also makes sense for paths without equivariance. The entry of
+$C_s(W)$ at each pair component uses just the path at the
+corresponding component before applying $s$. For a loop $n\in N$
+at a rational object,
+\begin{equation}\label{pt:psi-galois}
+                    {}^s\psi(n)=C_s(n)\psi(sn).
+\end{equation}
+\end{lem}
+\begin{proof}
+We describe the pair matrices before restricting to $Q$. At a pair
+$ij$, on one component $x_0$ of $X_{ij}$, let $L_{x_0}$ be the
+transport algebra of the input alone. Retaining the original split
+pairs of $D$ changes this to $\Mat_{a_{ij}}(\kk)\otimes L_{x_0}$.
+Do the same on $Y$. A crossing of $G_{ij}$ identifies the two
+enlarged algebras by conjugation on the positive endpoint. Indeed, all pair
+transports preserve the blocks at both endpoints, since they commute
+there with every incident triple transport by moving the two actions
+to distinct other sites. Their equations separate by pair component.
+By the product rule \cite[Lemma~2.1]{Div} the pair algebra of the
+product on $(p_0,x_0)$ is exactly that on $x_0$ with the matrix
+factor of the pair of $A$ adjoined. In the split coordinates its
+action is copied at every occurrence of $(p_0,x_0)$, by the same
+product rule on operators. Conjugating by the product comparison
+gives the asserted identification. Extra split matrices can be
+carried identically.
+
+These identifications compose along a path of $G_{ij}$. For a
+full path and a pair component of $Q$, the resulting transport
+agrees with conjugation by $g_W$ on the copied pair operations.
+Indeed at an individual vertex this is true step by step, and
+an immediate reversal at the pair undoes the two identifications.
+Copying a pair operation to the restricted vertex spaces is valid:
+the equal actions across each edge preserve its support at the
+two endpoints. Thus it is enough to construct the corrections
+on the pair paths in the original diagrams.
+
+Write $U_e$ for the identification of pair unit groups for one
+step $e$ with start and finish readings $p,p'$. Set
+\[
+      C_s(e)=a_s(sp')^{-1} U_{se}(a_s(sp)).
+\]
+This formula applies in both directions. Extend it by the crossed
+rule \eqref{pt:crossed}, with $U$ for the action on pair paths.
+A step followed by its reverse contributes the identity. Pull the
+results back to the pair components of $Q$, using the transported
+components for the outputs. Equation~\eqref{pt:conj} follows on
+each vertex by composing the equivariance of the original product
+comparison. At a single step the output matrices are removed on
+the left and the input matrices inserted on the right. Moving
+the latter to the left gives precisely the displayed formula.
+The crossed rule on $Q$ follows from the compatibility of $U$
+with conjugation just proved.
+
+For clarity, on the pair units one has
+\[
+          {}^s(U_e(b))=C_s(e)\, U_{se}({}^s b)\,C_s(e)^{-1}.
+\]
+The Galois action on the matrix part before removing the descent
+of $A$ is conjugation by $a_s$ followed in the formula for its
+argument by the ordinary coefficient action. Substitution at the
+two ends gives the identity. Consequently
+\[
+ {}^s C_t(e)\,C_s(te)
+  =\big(a_s(stp')\,{}^s a_t(tp')\big)^{-1}
+        U_{ste}\big(a_s(stp)\,{}^s a_t(tp)\big).
+\]
+The defects at the two ends give the ratio of $z_{s,t}$ at
+$stp,stp'$ times $C_{st}(e)$. The transports preserve the
+central scalars, so the ratios multiply on concatenation.
+This proves \eqref{pt:cocycle} for full paths. In particular the
+scalar tuple is balanced by \eqref{pt:map}, even if no lift of the
+original cohomology class to triples was available.
+
+Finally apply \eqref{pt:conj} to each separate pair lift in
+Lemma~\ref{pt:pair-lift}. The correction is trivial at every other
+pair component, since those paths are trivial. The individual pair
+group embeds in $H_{s y}$ and the transported lift has the required
+pair paths. Hence the equality holds in each pair group, giving
+\eqref{pt:psi-galois}.
+\end{proof}
+
+All reductions of $g_W$, $\psi(n)$ and $C_s(W)$ modulo finite
+ring quotients are continuous in the indicated path topologies,
+after choosing a common finitely generated ring of definition with
+the needed inverses. For $g_W$ use the finite vertex paths and
+their step matrices. For $\psi$ use the sections in
+Lemma~\ref{pt:pair-lift}. For $C_s$ use \eqref{pt:crossed} on
+the original pair algebras. There are finitely many transitions
+between finite groups after reduction, and each is invertible.
+In each case they may be tracked by permutations of a disjoint
+union of the finite registers, extending a transition and its
+inverse between distinct states by an exchange. Equivalently
+trivialize the finite sets along a spanning tree in each graph
+component and record the resulting permutations. All assertions
+include Galois conjugates, using a common finite field extension
+for the data and the finitely many choices of $a_s$.

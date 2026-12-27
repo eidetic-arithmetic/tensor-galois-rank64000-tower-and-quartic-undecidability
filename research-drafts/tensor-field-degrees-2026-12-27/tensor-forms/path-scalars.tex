@@ -1,0 +1,239 @@
+\section{The arithmetic of a normalized path weight}\label{ps:arithmetic}
+
+For the diagrams of \S\ref{pa:arrays}, put
+\[
+ T_0=\operatorname{Res}_{k[J]/k}\Gm,
+ \qquad Z_1=\ker(d_1:T_1\longrightarrow T_0),
+ \qquad I_2=\operatorname{im}d_2,\quad I_1=\operatorname{im}d_1.
+\]
+Here $d_1$ multiplies the vertex scalars at each edge. The images and
+kernels are algebraic groups, with their indicated actions on geometric
+points. In particular $I_2\subseteq Z_1$. For an arbitrary incidence
+diagram the image $I_1$ can be a proper subtorus of $T_0$.
+
+\begin{lem}[The full marked stabilizer]\label{ps:stabilizer}
+Let $M$ act on the geometric split pair model $D(a)$ as in
+Theorem~\ref{pa:realize}, with arbitrary positive degrees constant on
+pair-component orbits. Its full marked stabilizer is
+\[
+              G_Q=\bigl(M\times Z_1\bigr)/T_2,
+       \qquad t\longmapsto (t,d_2(t)^{-1}).
+\]
+It fits in the central exact sequence
+\[
+                          1\longrightarrow Z_1\longrightarrow G_Q
+                           \longrightarrow M/T_2\longrightarrow 1.
+\]
+Separation of the diagram is unnecessary for these assertions.
+\end{lem}
+\begin{proof}
+Work over $\kk$. A marked comparison has one operator at each vertex
+and preserves every edge tensor. On a single edge the pair transport
+algebra at $i,j$ is the full matrix factor for that pair, by the split
+pair computation of \cite[Lemma~2.2]{Div}. An edge stabilizer preserves
+this subalgebra under conjugation at both sites. Its conjugations on
+the matrix factors are inner, with inverse transpose at the opposite
+site in the comparison convention. Equivalently, after removing the
+implementing pair matrices at both ends, the remaining operators
+commute with all the pair factors and hence are scalar on each leg.
+At an $i$-vertex the conjugation on the factor for $ij$ is the same
+for every incident edge, since it is induced by the one vertex map.
+The same holds at a $j$-vertex. Thus the projective implementing
+matrix is constant on the whole pair component, by following the
+paths through shared $i$- and $j$-vertices. Choose one matrix lift
+per pair component and remove their action. The remaining vertex
+scalars fix every edge precisely when they lie in $Z_1$.
+
+This proves surjectivity from $M\times Z_1$. A tuple of pair matrices
+whose action at each vertex is scalar has scalar factors, since it is
+a product of operators in distinct tensor factors. Every pair factor
+is incident to a vertex. Such a tuple therefore lies in $T_2$ and
+its action on vertex scalars is $d_2$. This gives the kernel stated
+above and also the central exact sequence. All the maps respect
+the descent, and the kernel and surjectivity are algebraic since
+the groups are smooth in characteristic zero.
+\end{proof}
+
+\begin{thm}[Exact equality of normalized classes]\label{ps:equality}
+Let $c,c'\in H^2(k,Z_2(Q))$ and put $q=c-c'$. Denote by $\beta(q)$
+the pair Brauer images. If $\beta(q)=0$, choose a cocycle $z$ for $q$
+and a $T_2$-valued one-cochain $h$ with $\delta h=z$. Define
+\[
+                  \epsilon(q)=[d_2(h)]\in H^1(k,Z_1).
+\]
+This class is independent of both choices. Then
+\[
+ u_Q(c)=u_Q(c')\quad\Longleftrightarrow\quad
+                \beta(q)=0\ \text{and}\ \epsilon(q)=0 .
+\]
+Under the connecting map for $1\to Z_1\to T_1\to I_1\to1$,
+$\epsilon(q)$ is equivalently a scalar gluing class in
+\[
+    I_1(k)/d_1(T_1(k))\ \hookrightarrow\
+        k[J]^\times/d_1\Bigl(\prod_i k[Q_i]^\times\Bigr).
+\]
+The kernel of $u_Q$ has also the intrinsic description
+\[
+ \ker u_Q\ \iso\ \ker\bigl[H^1(k,I_2)\longrightarrow H^1(k,Z_1)\bigr]
+ \ \iso\ (Z_1/I_2)(k)/\operatorname{im}\bigl(Z_1(k)\bigr).
+\]
+\end{thm}
+\begin{proof}
+The homomorphism property reduces to $c'=0$. For every admissible
+pair degree profile, injectivity of uniform split pair multiplication
+means that $u_Q(q)=1$ is equivalent to a marked comparison of the
+constructed array with $D(a)$. Use lifts $m_\sigma$ with defect $z$
+as in Theorem~\ref{pa:realize}. This comparison is equivalent to
+neutrality of the descent cocycle given by the images of
+$(m_\sigma,1)$ in $G_Q$. Its image in $H^1(k,M/T_2)$ is the tuple
+of projective cocycles. At each orbit the connecting map to the
+Brauer group is injective by noncommutative Hilbert 90, and has
+value the corresponding pair image of $q$. Neutrality therefore
+forces $\beta(q)=0$.
+
+Suppose the pair images vanish. The cochain $h$ exists by the
+definition of the pair images in $H^2(k,T_2)$. The lifts
+$m_\sigma h_\sigma^{-1}$ form a cocycle in $M$ and are a coboundary
+by Hilbert 90 and Shapiro. In the quotient of
+Lemma~\ref{ps:stabilizer}, $(h_\sigma,1)$ has the same image as
+$(1,d_2 h_\sigma)$. Since this scalar cocycle is central, the
+class of $(m_\sigma,1)$ is exactly its image from $H^1(k,Z_1)$.
+If this image is neutral, a trivializing element of $G_Q(\kk)$
+projects to a $k$-point of $M/T_2$. Every such point lifts to
+$M(k)$ since $H^1(k,T_2)=0$. Removing the lift makes the
+trivializing element lie in $Z_1(\kk)$. Hence the scalar class
+itself is neutral. Conversely its neutrality gives the comparison.
+
+If $h$ is replaced by another solution, the quotient cochain is
+a cocycle of $T_2$ and hence a coboundary. Changing $z$ by the
+coboundary of a $Z_2$-cochain changes $h$ by that cochain, whose
+$d_2$ is one. This proves independence. In the exact sequence
+for $I_1$, $H^1(k,T_1)=0$ by permutation descent and Hilbert 90.
+This gives the displayed scalar quotient. Explicitly choose
+$g\in T_1(\kk)$ with $d_2(h_\sigma)=g^{-1}{}^\sigma g$.
+Then $d_1(g)\in I_1(k)$ represents the scalar class and a change
+of $g$ multiplies this value by $d_1(T_1(k))$.
+
+Finally $1\to Z_2\to T_2\to I_2\to1$ and $H^1(k,T_2)=0$
+identify the classes with zero pair images with $H^1(k,I_2)$.
+A cocycle there is represented by $d_2(h)$, so the secondary map
+is the map induced by $I_2\hookrightarrow Z_1$. The sequence
+$1\to I_2\to Z_1\to Z_1/I_2\to1$ gives the last description.
+\end{proof}
+
+\paragraph{Marked and intrinsic data.}
+All the kernel tests commute with maps of diagrams and with base
+field extension, since the signed pullbacks and the cochain equations
+do. For a separated $Q$, Proposition~\ref{pa:recover} recovers
+$Q$ intrinsically. The same block argument for a pair shows that
+its transport algebra is the product of the full matrix factors
+on the pair components. Indeed an off-diagonal block would require
+two edges differing only at the two sites, contrary to
+Lemma~\ref{pa:distance}. The transported matrix is then constant,
+up to the chosen transpose convention, along the paths in that
+pair component. Thus the pair degrees and the permutation action
+on the components are intrinsic as well. To compare two such
+assembled arrays without markings, try the equivariant incidence
+bijections preserving those degrees. For each apply
+Theorem~\ref{ps:equality} to the transported difference. With the
+same degrees, equality of normalized arrays is equivalent to
+marked comparison because the common split factors can be
+cancelled. No choice of factor bases survives in the test.
+
+\paragraph{Finite Galois data.}
+One may work in a single finite Galois extension $L/k$ on which
+the diagram is split and the specified cocycle comes from the
+finite Galois group with coefficients in $Z_2(L)$. Such an $L$
+exists for a continuous cocycle, by finiteness of its image and
+local constancy. Check the pair images in their orbit fields using
+relative Brauer classes. If the images are zero, a solution $h$
+can be taken in $T_2(L)$ on $\operatorname{Gal}(L/k)$: inflation
+on those relative second cohomology classes is injective, because
+$H^1(L,T_2)=0$. Solve Hilbert 90 in the permutation group
+$T_1(L)$ to obtain $g$ in the scalar step. The last calculation
+asks whether the equivariant monomial system $d_1(v)=d_1(g)$
+has a solution with $v\in T_1(k)$, using a separate vertex variable
+at each orbit field. A coboundary in $Z_1$ trivializing an
+inflated cocycle already has its coordinates in $L$: on
+$\operatorname{Gal}(\kk/L)$ the cocycle is one, forcing the
+trivializing element to be fixed there. For a number field the
+monomial system is a torsor under the affine group $Z_1$ and can
+be decided by \cite[\S\S1--4]{Orbits}; relative Brauer splitting
+and Hilbert 90 give the earlier steps. Over a general
+characteristic-zero field this is an exact field-arithmetic
+criterion. Upon extension to any such field $K/k$, choose a
+compatible embedding and use the compositum $LK/K$, restricting
+the cochains and splitting the vertex and pair orbits as required.
+
+\paragraph{A separated diagram with a nonzero kernel.}
+Work over $\mathbb R$ and use sites $0,1,2,3$. Encode an edge by its
+four-bit integer, and take the edge set
+\[
+                   \{0,1,2,3,4,7,9,10,12,13,14,15\}.
+\]
+The vertex at $i$ is the number with bit $i$ cleared. Conjugation
+$s$ changes bits $0,1$ on the edges and acts by the resulting
+permutation at the vertices. Distinct edges have distinct vertex
+tuples. For a triple missing site $j$, bit $j$ is constant on its
+components, because it is read at each of its sites. The triple
+readings at $i$ therefore determine all the bits of its vertex.
+This proves separation.
+
+Write $D_{ij}(r)$ for the integral $d_2$ column of the pair
+component whose smallest edge is $r$. Its entries are $-1$ at the
+$i$-vertices and $1$ at the $j$-vertices of that component, with
+zeros elsewhere. In the cocharacter lattice $\Lambda$ of $I_2$ take
+\begin{align*}
+ \lambda={}&D_{01}(4)-2D_{01}(9)-D_{01}(10)-D_{01}(12)\\
+           &-D_{02}(0)+D_{02}(9)+D_{02}(10)+D_{03}(0)\\
+           &+D_{12}(0)-2D_{12}(9)-D_{13}(0).
+\end{align*}
+Its nonzero entries, grouped by site, are as follows. The last
+column records the vertices at which a sign $b$ is $-1$, with
+$b=1$ at all other vertices.
+\[
+\begin{array}{c|l|l|l}
+ i&\lambda=1&\lambda=-1&b=-1\\ \hline
+ 0&\varnothing&\varnothing&8,10\\
+ 1&13&12&12\\
+ 2&2,8,10&1,9,11&1,8,10\\
+ 3&1&2&1
+\end{array}
+\]
+The table gives $s\lambda=-\lambda$. It also gives $b\in Z_1(\mathbb C)$
+in geometric vertex coordinates: every edge meets an
+even number of the listed minus vertices. Moreover
+$b^{-1}{}^s b=\lambda(-1)$. These verifications use the twelve edges
+above and bit clearing. Thus the class of $\lambda(-1)$ maps to zero
+in $H^1(\mathbb R,Z_1)$.
+
+Here is a parity certificate that the class is nonzero in
+$H^1(\mathbb R,I_2)$. Let $\ell$ sum entries at the four vertices
+$(0,4),(1,4),(2,1),(3,5)$, and let $r$ sum entries there and at their
+conjugates. The functional $r$ annihilates every $d_2$ column. For
+verification, the only components meeting this selected vertex set
+are listed below by their smallest edges. Each listed component has
+one selected vertex at each endpoint.
+\[
+\begin{array}{c|rrrrrr}
+  ij&01&02&03&12&13&23\\ \hline
+  \text{smallest edges}&4,7&0,2&4,7&0,1&4,7&1,2
+\end{array}
+\]
+Thus $r$ annihilates $\Lambda$, which is the saturation of the column
+lattice. Modulo two, $\ell(1-s)$ equals $r$. It follows that
+$\ell(1-s)\Lambda$ is even, whereas $\ell(\lambda)=-1$. Hence
+$\lambda\notin(1-s)\Lambda$.
+
+Indeed the exponential sequence for $I_2(\mathbb C)$ identifies
+$H^1(\mathbb R,I_2)$ with $\ker(1+s:\Lambda\to\Lambda)/(1-s)\Lambda$.
+In this sequence the action on $2\pi i\Lambda$ is $-s$ on lattice
+coordinates, and the additive complex Lie algebra has vanishing
+positive cohomology by averaging. The sign cocycle $\lambda(-1)$
+corresponds to $\lambda$, by lifting it to $\pi i\lambda$ and
+adding its conjugate. Concretely, if $v$ is the tuple of integer
+coefficients of the displayed $d_2$ columns, take $h_s=v(-1)$
+and $h_1=1$. Its defect at $(s,s)$ is $(v+sv)(-1)$, which lies
+in $Z_2$ because $s\lambda=-\lambda$. The connecting map therefore
+gives a nonzero class with zero pair images and zero secondary
+scalar class. By Theorem~\ref{ps:equality} it belongs to $\ker u_Q$.

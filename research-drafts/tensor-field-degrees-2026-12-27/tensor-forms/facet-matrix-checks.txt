@@ -1,0 +1,5 @@
+Four quadratic models: rational products agree; W has dimension 4, C dimension 1.
+The rational-zero test on the pencil proves failure in each case.
+Twelve descending flags through dimension 7 and six full matrix algebras checked.
+Cubic field: rationality, point verification and independent equations agreed.
+Polynomial line multiplicities: 11375 rank drops uniquely recovered.

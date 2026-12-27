@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Exponential approximation degree}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Exponential approximation degree}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\Prod}{\mathcal P}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\avecZ}{\boldsymbol a}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\X}{\mathcal V}
+\newcommand{\Diff}{\mathcal D}
+\title{An exponential cost for tensor degeneration\\[4pt]\large Zero-one multiplication tables, a smooth boundary and a cusp}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give pairs of zero-one three-site tensors of equal side $4n+9$ for which the minimum approximation degree over every field is $3\cdot2^{n-1}$. All three site matrices may be arbitrary polynomials. A second lower bound concerns the error degree of the transformed tensor after division by its leading power. For one of the pairs it is at least $(2^n-2)/(3(4n+9)^2-2)$, even for polynomial families with only geometric generic orbit prescribed. The two pairs differ by one coefficient. Their orbit closures at the target are respectively smooth and, up to smooth factors, the plane branch of consecutive exponents $2^n-2,2^n-1$. More generally, multiplication tensors of absolutely simple unital algebras realize every affine monomial curve germ, with an exact description of which arcs lift to site changes.
+\end{abstract}
+
+\section{Two costs of a degeneration}
+Write a three-site tensor as a bilinear map $M$. A polynomial degeneration from $M$ to $M_0\ne0$ over $k$ is a triple of polynomial matrices with
+\begin{equation}\label{deg}
+        W(t)\, M(U(t)x,V(t)y)
+              = t^e\big(M_0(x,y)+t F_1(x,y)+\cdots+t^L F_L(x,y)\big),
+\end{equation}
+where the last displayed coefficient is nonzero. The leading exponent $e$ is the approximation degree and $L$ is the error degree. Both refer to the \emph{tensor polynomial}. The degrees of the matrices are separate numbers. This is the polynomial witness convention in \cite{Prelim}, with all leading powers retained. In the weighted convention of \cite{Weights}, the minimum total weight can be shifted away before interpolation. Its interpolation bound then uses $jL+1$ evaluations in tensor power $j$ for a fixed witness. We ask what is forced when the pair is fixed and the witness is free to change.
+
+\begin{thm}[Two pairs]\label{main}
+For every $n\ge3$ let
+\[
+                 N=4n+9,\qquad D=2^n-1,\qquad d=D-1 .
+\]
+There are three explicit zero-one arrays $M_0,M_1^*,M_2^*$ of format $N\times N\times N$, over the integers, with the following properties over \emph{every} field.
+\begin{enumerate}
+\item They are multiplication tensors of absolutely simple unital algebras. $M_1^*$ differs from $M_0$ at one entry, and $M_2^*$ adds one more entry.
+\item For each $M_i^*\to M_0$ the minimum $e$ in \eqref{deg} is exactly $3\cdot 2^{n-1}$. Diagonal monomial matrices suffice for equality. The lower bound holds even for formal power series changes.
+\item The closure of the orbit of $M_1^*$ is smooth at $M_0$. There is a \emph{linear} polynomial family through $M_0$ with geometric generic fiber isomorphic to $M_1^*$. A lift of this family to changes of basis requires ramification index divisible by $D$.
+\item At $M_0$ the closure of the orbit of $M_2^*$ has completed local ring
+\[
+      k[[a,b,z_1,\ldots,z_{3N^2-3}]]/(a^d-b^D).
+\]
+For every polynomial family $F(t)$ with constant coefficient $M_0$ and geometric generic fiber in the orbit of $M_2^*$,
+\begin{equation}\label{L}
+                    \deg F\ \ge\ \left\lceil\frac{d}{3N^2-2}\right\rceil .
+\end{equation}
+In particular this applies to the error degree $L$ in every witness \eqref{deg} for this pair. An explicit witness has $L=D$.
+\end{enumerate}
+\end{thm}
+
+Here geometric generic fiber means over an algebraic closure of $k((t))$. The arrays have the same dimensions at all three sites and are concise. A lower bound for arbitrary polynomial changes is stronger than an obstruction to diagonal scalings alone. The approximation degree is minimized \emph{before} a scalar power is removed. Dividing a transformed family by a common power is permitted when measuring the error degree. The theorem is about specified sources and targets. It gives no rank lower bound for an arbitrary tensor algorithm.
+
+\subsection{The arrays}
+Use a space of rank $m=n+1$ with basis $h,x_1,\ldots,x_n$. The common products are
+\begin{equation}\label{chain}
+           h^2=h,\qquad hx_1=x_1,\qquad
+                         x_i^2=x_{i+1}\quad(1\le i<n).
+\end{equation}
+Set $x_n^2$ successively equal to $0$, $x_1$ and $x_1+x_2$. All other products are zero, in particular $x_i h=0$. Call the resulting laws $B_0,B_1^*,B_2^*$, and take $M=A(B)$ in each case. Here $A$ is the following fixed encoding from \cite{Exact}.
+
+On $V=B\oplus B^\vee\oplus k w$ write $x_B,x_*,x_w$ for the coordinates. Extend by a line $k e$, its dual $k f$ and $V^\vee$ to the space
+\[
+          W=(V\oplus k e)\oplus(V^\vee\oplus k f).
+\]
+The coordinate $x_D$ is in $V^\vee$. On $k1\oplus W$ the product is
+\begin{align}
+     A(B)((s,x),(t,y))&=(st+x_D(y_V)+x_f y_e,\ sy+tx+C(x,y)),\nonumber\\
+     C(x,y)(z)&=z_*\big(B(x_B,y_B)+y_w x_B\big)+x_wy_wz_w\label{table}\\
+            &\qquad +(y_e+y_f)(x_*(z_B)+x_wz_w)\qquad(z\in V).\nonumber
+\end{align}
+The output of $C$ is in $V^\vee$. These additions occupy disjoint entries in the indicated basis. In particular the only differences in \eqref{table} are precisely the differences in the original laws, with their output coordinates now dual to the covector block.
+
+By \cite[Theorem 1.1]{Exact} the products are absolutely simple on geometric fibers. The full tensor stabilizer is $\Gm^2\times\Aut(B)$, with the two factors accounting for independent scalings of the inputs and the product scaling of the output. We use three further facts proved in \cite{Limits}.
+\begin{enumerate}
+\item The family $G A(\Prod_m)$ with $G=\GL_N^3$ and $\Prod_m$ the affine space of all laws is locally closed over $\Z$. Locally it is a product of $\Prod_m$ with a smooth space of dimension $3N^2-m^2-2$. Orbit closures restrict to the corresponding product charts.
+\item Over a local ring a tensor of this type on the closed fiber and on a schematically dense open has the form $\gamma A(B')$ with $\gamma$ an integral invertible frame triple and $B'$ a law over the ring. Every comparison on the generic fiber comes from one on the laws and the two scalars.
+\item Over $k[[t]]$ put $R(g)=\max|\nu_i(g)|$ for the elementary divisor exponents of $g\in\GL_m(k((t)))$. The minimum $e$ for $A(B)\to A(B_0)$ is three times the least such $R(g)$ with $gB$ integral and special fiber isomorphic to $B_0$. For each individual witness the same lower bound $e\ge3R(g)$ holds with the change $g$ given by the lift.
+\end{enumerate}
+These are relative statements about the entire family. Knowledge of the two individual stabilizers would not supply the lift.
+
+\section{A law with one freely chosen vector}\label{law}
+We treat the chain inside a general construction. Take distinct positive weights $w_1=1,w_2=2,\ldots,w_l$ in increasing order. For each $i>1$ prescribe one pair of earlier indices $p_i,q_i$ with $w_i=w_{p_i}+w_{q_i}$. In particular $p_2=q_2=1$. On $h,x_1,\ldots,x_l$ set $h^2=h$, $hx_1=x_1$ and
+\begin{equation}\label{tree}
+             x_{p_i}x_{q_i}=x_{q_i}x_{p_i}=x_i\qquad(i>1).
+\end{equation}
+The weights force the defining unordered pairs to be distinct. Choose an index $s>1$ with $\{s,s\}$ unused. Choose a nonempty set $I$ of indices $i\ne s$ with
+\[
+                  D_i=2w_s-w_i>0 .
+\]
+For parameters $\avecZ=(a_i)_{i\in I}$ the one other product is
+\begin{equation}\label{close}
+                        x_s^2=\sum_{i\in I} a_i x_i.
+\end{equation}
+All unspecified products vanish. Write $\bB_{\avecZ}$ for this family, and $\bB_0$ for its zero parameter, always keeping \eqref{tree}. The original cases use $w_i=2^{i-1}$ and $s=l=n$.
+
+\begin{lem}[Frames]\label{frames}
+Over any base ring a comparison $\bB_{\avecZ}\to\bB_{\avecZ'}$ is exactly a choice of $u$ invertible with
+\begin{equation}\label{weight}
+          h\longmapsto h,\qquad x_i\longmapsto u^{w_i}x_i,\qquad
+                  a_i=u^{D_i}a'_i\quad(i\in I),
+\end{equation}
+where $a_i$ and $a'_i$ are respectively the source and target parameters. The family of transported laws is locally closed and is a vector bundle over the orbit of $\bB_0$. The group acting on the parameter fiber is $\Gm$ with characters $-D_i$.
+\end{lem}
+\begin{proof}
+The functional $\tau(z)=\Tr(R_z)$, with $R_z(y)=yz$, is the $h$ coordinate. Indeed no output in \eqref{tree} is an input, and \eqref{close} does not contain $x_s$. Its kernel $X$ is the span of the $x_i$ and is a commutative ideal. For any $z$ with $\tau(z)=1$, the endomorphism $y\mapsto zy-yz$ on $X$ projects onto the line on $x_1$. This uses only commutativity within $X$ and holds even in characteristic two. Recover $h$ by the linear systems
+\begin{equation}\label{h}
+                     \tau(h)=1,\qquad X h=0,\qquad z h=h .
+\end{equation}
+The given element satisfies them. A difference $v$ of two solutions lies in $X$, is killed by $X$, and has $zv=v$. Since $vz=0$, it belongs to the line on $x_1$. The relation $x_1^2=x_2$ forces $v=0$. For any generator of this line the successive products \eqref{tree} give a basis of $X$. This proves \eqref{weight} by substitution, including over rings with nilpotents.
+
+For the relative assertion take the scheme-theoretic closure of the transported family in the space of laws over $\Z$. The parametrizing scheme is integral. Near each transported table, $\tau$ is split surjective. Choose $z$ as above. The projection onto the distinguished line has constant rank one there after shrinking, since its identities and the upper rank bound hold on the dense parametrization. System \eqref{h} has a coefficient minor of full column rank at the table by the uniqueness argument over fields. Solve with that minor. The remaining equations hold by density. Choose a generator of the recovered line and impose the open basis condition on the products \eqref{tree}. In these coordinates all entries other than \eqref{close} are prescribed by polynomial identities, again by density. Hence these opens give precisely the family with frames and admit regular sections. The transition functions are \eqref{weight}. Replacing the parameters by zero gives the bundle map, and the same sections at the zero tables give the bundle charts.
+\end{proof}
+
+\begin{thm}[Monomial curves on three sites]\label{monomial}
+Let $N=4(l+1)+5$, $T_{\avecZ}=A(\bB_{\avecZ})$ and let $\one$ denote all parameters one. Put $g=\gcd_{i\in I}D_i$. Then
+\[
+        \Stab(T_{\one})=\Gm^2\times\mu_g,\qquad
+        \Stab(T_0)=\Gm^3 .
+\]
+Locally along the orbit of $T_0$ the closure of the orbit of $T_{\one}$ has product charts over the smooth orbit of $T_0$ of dimension $3N^2-3$, with fiber
+\begin{equation}\label{curve}
+                         \Spec k[z^{D_i}:i\in I].
+\end{equation}
+The point $T_0$ represents the origin in that fiber. The statements allow the characteristic to divide $g$.
+\end{thm}
+\begin{proof}
+Combine Lemma \ref{frames} with the exact comparison law and the product charts of \cite[Corollary 1.2]{Limits}. The dimension contributed by the second bundle is $(l+1)^2-1$. In the parameter fiber the action from a choice of line generator has the displayed monomial parametrization on $\Gm$, with the parameter possibly inverted. The schematic image closure has coordinate ring the subalgebra generated by the indicated powers. This uses the image on functions even in inseparable characteristic. Both bundles admit local sections, so a field-valued point uses a frame over that same field.
+\end{proof}
+
+\begin{cor}[Every positive list]\label{arbitrary}
+For any positive integers $d_1,\ldots,d_b$ there are two zero-one multiplication tensors as above realizing the curve algebra $k[z^{d_1},\ldots,z^{d_b}]$ at the closed monomial point, up to smooth factors. They retain the stabilizer $\Gm^2\times\mu_{\gcd(d_i)}$ at the source. The side is $O((b+1)\log(2+\max d_i))$.
+\end{cor}
+\begin{proof}
+Discard repetitions. Take $M=1+\max d_i$. Form a list of weights containing $1,2,M$ and $2M-d_i$ for all $i$. Include binary addition chains to construct each requested weight by doubling and adding one. Sort the union of the weights, keeping one constructing pair per weight. All are strictly below $2M$, so the slot for the square of the vector of weight $M$ is unused. Each weight $2M-d_i$ exceeds $M$. Use them as the outputs of this square in \eqref{close}. Then the characters are as desired. Each binary chain needs at most twice the bit length of its last weight in additional slots, proving the bound.
+\end{proof}
+
+\paragraph{Boundary geometry of the two examples.}
+For $I=\{1\}$ in the squaring chain the fiber is $\Spec k[z^D]$, an affine line with coordinate $a=z^D$. For $I=\{1,2\}$ the fiber algebra is $k[z^D,z^d]$. Since $D,d$ are consecutive, the polynomial relation $a^d-b^D$ generates the entire kernel. Indeed powers $a^j$ with $0\le j<d$ have different residues of $jD$ modulo $d$, giving independence over $k[b]$. The multiplicity at the origin is $d$, seen from the lowest homogeneous term. This proves the asserted local rings, including smoothness for the first example.
+
+\section{Which arcs come from changes of basis?}\label{arcs}
+Let $R$ be a discrete valuation ring with uniformizer $\pi$, fraction field $K$ and residue field $k$. We keep the integral zero-one source and target. In this section only, one may also work in mixed characteristic.
+
+\begin{thm}[Integral form of every lifted arc]\label{lift}
+Suppose a triple over $K$ takes $T_{\one}$ to an integral tensor reducing to $T_0$ up to isomorphism. Then in suitable integral invertible frames this tensor is exactly
+\begin{equation}\label{arc}
+                          T_{(\pi^{qD_i})_{i\in I}}
+                              \qquad(q\in\Z_{\ge1}).
+\end{equation}
+For the law change in the relative lifting theorem the elementary divisor exponents are
+\begin{equation}\label{smith}
+                       0,\ -qw_1,\ -qw_2,\ \ldots,\ -qw_l .
+\end{equation}
+Conversely every such $q$ occurs.
+\end{thm}
+\begin{proof}
+Use the lifting theorem of \cite[Theorem 6.1]{Limits} to write the tensor as an integral invertible transport of $A(B_R)$ with
+\[
+                B_R=\gamma\bB_{\one}\quad\text{over }K,\qquad
+                B_R\bmod\pi\simeq\bB_0 .
+\]
+Apply the operations in Lemma \ref{frames} to $B_R$. They are defined over the DVR. In detail, the ranks and basis conditions hold on the special fiber. The identities hold on the generic fiber, hence over $R$. In particular the unique $h_R$ in \eqref{h} is $\gamma h$, a primitive vector. The distinguished line is a direct summand. Take its generator $y_1=\pi^q\gamma x_1$, with $q\in\Z$ initially unrestricted, absorbing any unit in the generator. Applying the fixed defining products gives
+\[
+                          y_j=\pi^{q w_j}\gamma x_j .
+\]
+By reduction the $y_j$ together with $h_R$ give an integral basis. In this basis
+\[
+                         y_s^2=\sum_{i\in I}\pi^{qD_i} y_i .
+\]
+All the coefficients must be integral and reduce to zero, so $q>0$. This proves \eqref{arc} and \eqref{smith}. Diagonal changes by these same powers give the converse.
+\end{proof}
+
+\begin{cor}[Optimal orders]\label{minimum}
+For the law given by any such list the minimum leading exponent for $T_{\one}\to T_0$ is $3w_l$. More precisely an arc with integer $q$ as in \eqref{arc} has minimum attainable exponent $3q w_l$. All larger integers occur too.
+\end{cor}
+\begin{proof}
+The radius in \eqref{smith} is $q w_l$. Apply \cite[Theorem 6.2]{Limits}. Set $\gamma=\mathrm{diag}(1,t^{-qw_1},\ldots,t^{-qw_l})$. Let $H_\gamma$ act by $\gamma$ on the law module, by its inverse dual on the dual space, by identity on $w,e$, by the forced dual on the opposite half and by identity on the unit in \eqref{table}. The maps
+\[
+               U=V=t^{qw_l}H_\gamma^{-1},\qquad
+               W=t^{qw_l}H_\gamma
+\]
+are polynomial diagonal matrices. Their transformed tensor is $t^{3qw_l}$ times \eqref{arc}. Multiplying a site map by another power of $t$ raises the order. In the squaring examples $w_l=2^{n-1}$.
+\end{proof}
+
+\paragraph{The missing root.}
+In a fiber of \eqref{curve} an arc with all coordinates nonzero generically has parameters $a_i=z_0^{D_i/g}$ for a unique $z_0\in K^\times$. Indeed B\'ezout gives $z_0$ as a Laurent monomial in the $a_i$ and the identities hold on the entire open torus. A lift of this arc to a generic comparison with $T_{\one}$ exists exactly when $z_0$ is a $g$-th power in $K$. This follows from \eqref{weight} and the full comparison theorem. Under a frame change $z_0$ is multiplied by a $g$-th power. Thus the class in $K^\times/(K^\times)^g$ is well defined, including the possible unit obstruction.
+
+For the one-parameter smooth example take $a=t$ in the table. This is a linear path of tensors. The required equation is $z^D=t$ up to replacing $z$ by its inverse. Over any extension carrying a root, the normalized valuation of $t$ must be divisible by $D$. Adjoining $t^{1/D}$ suffices with ramification index $D$, by the Eisenstein polynomial, also for inseparable extensions. For the cusp the gcd is one, so all such generic points lift without an extension.
+
+
+\section{The error survives division by the leading term}\label{error}
+Let $B$ now denote an arbitrary tensor of side $N$ and write
+\[
+ \Diff_B(P,Q,R)(x,y)=R B(x,y)-B(Px,y)-B(x,Qy).
+\]
+The matrix of $\Diff_B$ has $3N^2$ columns, entries linear in $B$, and kernel the Lie algebra of the independent stabilizer. Let $\mathcal J$ denote the ideal generated by its $(3N^2-2)$-rowed minors. Its rank cannot exceed $3N^2-2$ because of the scalar kernel. Under integral invertible changes the matrix is multiplied by invertible matrices on the source and target, so the ideal is unchanged.
+
+\begin{prop}[An exact ideal on the family]\label{ideal}
+In the full parameter space of Lemma \ref{frames} over any field, the pullback of $\mathcal J$ is
+\begin{equation}\label{tangent}
+                         (D_i a_i:i\in I).
+\end{equation}
+Consequently on the arc \eqref{arc} in equal characteristic its order is
+$q\min\{D_i:D_i\ne0\text{ in }k\}$, with minimum infinity if the set is empty.
+\end{prop}
+\begin{proof}
+The full family, before restricting to the monomial curve, is a locally closed smooth subvariety by the two bundle constructions. Its inclusion into tensor space induces locally a split injection of tangent bundles. This follows from the injective differential of an immersion on all residue fields and a unit minor. Computing the ideal of minors in this tangent bundle gives the same ideal as in the ambient space.
+
+In a bundle chart over the orbit of $T_0$ the action map to the base is the quotient map by the split torus $\Gm^3$, which has local sections. Its differential is therefore split surjective with kernel of rank three. Use the splitting to eliminate the base directions. They give an identity block of size $3N^2-3$. On the remaining columns the two scalar directions vanish, and the third acts vertically by the differential of the character action of Lemma \ref{frames}. The column has entries $-D_i a_i$. This proves \eqref{tangent} without any assumption on the generic stabilizer being reduced.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{main}]
+The arrays, their stabilizers, local rings, lifting obstruction, and optimal orders have been proved above. Let $F(t)$ be as in part four. The parameter chart is available over $k[[t]]$ by the closed fiber and the geometric generic orbit. To spell this out, the open sets containing $M_0$ contain the image of the local scheme, and the closed equations of the two successive bundle charts hold by descent on the generic point and schematic density. The parameter point on the cusp has both coordinates nonzero generically. Their ratio $a/b$ gives its parameter $z_0$ since $D-d=1$. Thus the generic comparison exists over $k((t))$ itself. Theorem \ref{lift} applies.
+
+At least one of $D,d$ is nonzero in the field. Hence a maximal minor is nonzero, and all such minors vanish to order at least $d$ on $F$ by Proposition \ref{ideal}. Each has degree at most $(3N^2-2)\deg F$. Comparing the two bounds proves \eqref{L}. If the characteristic divides $d$, the same argument permits $D$ in place of $d$ in the numerator. In particular the argument applies after dividing \eqref{deg} by $t^e$. The diagonal path gives $L=D$.
+\end{proof}
+
+\paragraph{Why the order is high.}
+A rank drop alone gives only vanishing to first order. The high order follows because the normalized tensor in \eqref{arc}, in \emph{regular} invertible frames, agrees with a point of the closed parameter section modulo $t^{qd}$. No derivative of a meromorphic frame is being estimated here. If each of the three site matrices in \eqref{deg} has degree at most $b$, then $3b\ge e+L$. The bound on $\deg F$ is for the normalized tensor polynomial itself.
+
+\paragraph{Size.}
+At $n=20$, side $89$, the minimum leading order is $1\,572\,864$. At $n=40$, side $169$, the minimum is $1\,649\,267\,441\,664$. The construction requires writing just the exponents in binary. For the cusp the error degree bound is also exponential in the side. It is not asserted to be the exact minimum. For the single closing term in characteristic prime to $D$ the same ideal gives a bound with numerator $D$ for \emph{lifted} paths only. The unlifted straight line shows why the qualifier matters.
+
+\section{Experiments with sparse arrays}\label{check}
+The side-$21$ instance has $n=3$. The first three negative exponents on the law are $-1,-2,-4$, in addition to zero on $h$. The minimum approximation degree is $12$. At the cusp the two remaining error terms have orders six and seven. The family $a^6=b^7$ has a nonzero tangent-minor coefficient at order six except in characteristics two and three, where it first appears at seven.
+
+The files \texttt{order-21.json} and \texttt{order-169.json} contain the two cusp arrays at each size and all exponents of the three site matrices. The operations
+\begin{center}
+\begin{tabular}{l}
+\texttt{python3 -B tensor\_order.py --chain 40 --save order-169.json}\\
+\texttt{python3 -B tensor\_order.py --chain 40 --smooth}\\
+\texttt{python3 -B tensor\_order.py --degrees 6 9 20}
+\end{tabular}
+\end{center}
+give the large cusp, its single-term variant and an arbitrary three-generator curve of side $73$. For side $169$ the error bound \eqref{L} is $12\,832\,619$.
+
+The independent calculation in \texttt{check\_order.py} groups each individual coefficient by total weight and verifies the exact leading array and every error term. It checks $152\,900$ nonzero entries in $200$ squaring examples through side $417$, as well as $600$ prescribed lists with resulting sides up to $437$. No dense array of large polynomials is required.
+
+\paragraph{Computing the first minor order without the character formula.}
+For the smaller examples we form the full sparse differential on three independent matrices. Over the six prime fields of characteristics $2,3,5,7,11,13$ we find its kernel and image by elimination at $M_0$, and test the map of the perturbation from this kernel to the cokernel. To see why this works, use constant bases making the nonzero block of the constant matrix an identity of rank $3N^2-3$. In orders below $2d$ eliminating that block affects the complementary block by no terms, since both off-diagonal blocks have order at least $d$. Hence the first nonzero term in the induced map in this range gives the first order of the minors with one additional row and column. Both $d,D$ lie below $2d$. At sides $21,25,29,33,37$ all thirty results agree with Proposition \ref{ideal}. Ordinary ranks at the source also recover the extra tangent dimension for the single closing term in characteristics dividing $D$.
+
+\begin{thebibliography}{10}
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1.
+\bibitem{Limits} \href{https://github.com/Jason1649/Math/blob/239716a88dc6002cd94d5719713d085794f62706/research/tensor-galois/tensor-forms/Tensor-Limits.tex\#L91}{Three-site limits of bilinear products}, Theorems 1.1, 6.1 and 6.2.
+\bibitem{Prelim} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/build/rectangular/02-tensor-preliminaries.tex\#L15}{Complex matrix multiplication below $2.258$ and rectangular bounds}, 24 September 2026, tensor preliminaries.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, weighted degenerations and interpolation.
+\end{thebibliography}
+\end{document}

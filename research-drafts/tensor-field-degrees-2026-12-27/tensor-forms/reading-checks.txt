@@ -1,0 +1,10 @@
+local actions: 6000, eligible 5443, unique type 2017
+tower lifts and changes of ambiguity: 625
+CRT degree decisions 33300, witnesses 10544, singleton marks 81
+all subgroups equal actual matrix kernels (modulus, count): [(2, 5), (3, 6), (4, 15), (6, 30), (8, 37), (9, 23), (10, 40), (12, 90)]
+reference membership comparisons: 7936
+six-column example:
+22 00 0 [True, True, True] {2: [1, 0, 0]}
+48 10 3 [False, True, False] {2: [1, 1, 0]}
+82 11 4 [False, False, True] {2: [1, 1, 1]}
+56 01 5 [True, False, False] {2: [1, 0, 1]}

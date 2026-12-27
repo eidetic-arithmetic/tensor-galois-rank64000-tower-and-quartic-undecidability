@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The path criterion for cancellation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The path criterion for cancellation}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\block}{\mathcal H}
+\newcommand{\markq}{\mathcal M_Q}
+\newcommand{\bq}{\mathcal B_Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{The path criterion for cancellation\\[4pt]\large Arithmetic twists with arbitrary label dependencies}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\input{path-intro}
+\input{path-arrays}
+\input{path-test}
+\input{path-witness}
+\input{path-geometry}
+\input{path-descent}
+\input{path-scalars}
+\input{path-all-forms}
+\small
+\begin{thebibliography}{9}
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, 26 December 2026.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex}{Cancellation and equal powers}, 26 December 2026.
+\bibitem{Action} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Action.tex}{Multiplication on arbitrary tensors}, \S\S2--6.
+\bibitem{Cancel} \href{https://github.com/Jason1649/Math/blob/03e88b7d6/research/tensor-galois/tensor-forms/Tensor-Cancellation.tex}{Cancellation by conditional labels}, \S\S1--2, 8--10. See in particular the \href{https://github.com/Jason1649/Math/blob/03e88b7d6/research/tensor-galois/tensor-forms/units.tex}{unit lemma} and the \href{https://github.com/Jason1649/Math/blob/03e88b7d6/research/tensor-galois/tensor-forms/colored-ancestry.tex}{argument with common exterior maps}.
+\bibitem{Orbits} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit}, \S\S1--4.
+\end{thebibliography}
+\end{document}

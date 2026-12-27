@@ -1,0 +1,9 @@
+0 questions: 1 entire families, 1 direct witnesses, ranks [0].
+1 questions: 1 entire families, 2 direct witnesses, ranks [0].
+2 questions: 4 entire families, 12 direct witnesses, ranks [0, 1, 2].
+3 questions: 45 entire families, 216 direct witnesses, ranks [0, 1, 2, 3].
+4 questions: 2271 entire families, 18642 direct witnesses, ranks [0, 1, 2, 3].
+Larger samples: 54 constructed families and 30192 finite-place color addition checks.
+Three questions: first plus second forces third, each alone fails it, and third can hold alone (16 labels).
+The implication also passed 6400 direct comparisons of arbitrary small lists.
+All multiplier truth-family regressions passed.

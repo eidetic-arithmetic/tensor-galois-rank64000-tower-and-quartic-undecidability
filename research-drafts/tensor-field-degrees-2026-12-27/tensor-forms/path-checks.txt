@@ -1,0 +1,6 @@
+Conditional diagram: 16 geometric edges, all 16 incidence levels, 3584 descending fibers split into matchings.
+Galois splits one geometric matching into two; matching words, reversal and 96 triple-union comparisons replay.
+The compatible family respects the involution and gives 24 nonzero conditional color sums.
+Split sign example: 254 paths replay, and the finite quotient has X weight 0 and Y weight alpha.
+Appending either crossing gives a reversible product bijection with the same summed twist on both sides.
+All incidence path and twist quotient checks passed.

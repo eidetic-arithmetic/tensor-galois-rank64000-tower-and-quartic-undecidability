@@ -1,0 +1,6 @@
+Independent site changes with supplied flags: 104 products, 444600 entries.
+All gave the original product up to isomorphism. All scalar-unit edits rejected.
+No flags supplied over F2: side 9 cases 6
+No flags supplied over F2: side 13 cases 8
+No flags supplied over F2: side 17 cases 2
+Nonzero input vectors and dual slices tested: 992208

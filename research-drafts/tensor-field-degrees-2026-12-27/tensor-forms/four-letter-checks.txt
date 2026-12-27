@@ -1,0 +1,7 @@
+Signed counts: 32426 reduced-word readings and 1482 folded coefficient checks.
+Independent adjustments: 90 signed orientations, shifts and letter differences replay.
+Degree 1 through 5 simultaneous Lie localization ranks per merger: [0, 0, 0, 1, 4].
+Pairwise quotient agreement misses a weight-two obstruction; all four mixed degree-five directions lift locally.
+Six-way gluing: 180 sampled commutator lifts, with a nontrivial independent correction at every merger.
+One assembled odd word has all six exact, separately prescribed projections.
+All four-letter gluing and obstruction checks passed.

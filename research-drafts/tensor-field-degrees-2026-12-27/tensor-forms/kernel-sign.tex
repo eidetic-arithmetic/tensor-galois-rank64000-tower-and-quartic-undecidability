@@ -1,0 +1,130 @@
+\section{Encoding subtraction by a positive multiplier}\label{bk:sign}
+
+This section gives a reduction in the other direction. A signed
+scalar kernel can be tested by ordinary cancellation with one
+extra choice of a quadratic class. We give two ways of ensuring
+that the extra positive terms introduce no false witnesses.
+
+\begin{lem}[Padding]\label{bk:pad}
+Let $C$ be a positive sum of forms, possibly empty, with $r$
+geometric full blocks counted with multiplicity.
+\begin{enumerate}
+\item If $B$ is a split product of proper digits and $N>r$,
+then $NB+C$ cancels. Here $N$ means $N$ copies under full
+direct sum.
+\item Choose a prime $\ell$ not dividing the dimensions at
+site $i$ of any geometric full block of $C$. For any other
+site $j$, $D_{ij}(\ell)+C$ cancels, as does any positive number
+of copies of that pair added to $C$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+In the free abelian group on full orbits of arbitrary concise
+tensors weight absolute coefficients by the number of geometric
+blocks in the orbit, and sum. This is a norm. Multiplication
+by $C$ has norm at most $r$ by distributivity and counting
+geometric blocks. Multiplication by $B$ is an isometry. It sends
+one full orbit to one of equal size and is injective by split
+cancellation \cite[\S5]{Div}. Hence $(NB+C)x=0$ gives
+$N\|x\|\le r\|x\|$, proving the first assertion.
+
+For the second assertion grade the same basis by the
+$\ell$-adic valuation of the dimension of a geometric full block
+at $i$, constant throughout the orbit. The operator $C$ preserves
+each degree whereas the split pair raises degree by one and
+is injective. The highest occupied degree of a nonzero difference
+therefore detects its product.
+\end{proof}
+
+Use three distinct sites. Let $B_0$ be the product of the three
+split pairs of degree two on their triangle, with all other
+legs trivial. For $\alpha\in\Br(k)[2]$ of index dividing two,
+write $B_\alpha$ for the corresponding pair form with class
+$\alpha$ around this triangle. Explicitly the three pair
+images are $\alpha$ with the signs of an oriented cycle. The
+vertex sums vanish and the index bounds hold, so the marked
+classification realizes the form. We have
+\[
+                           B_\alpha^2\simeq B_0^2 .
+\]
+For a nonzero such $\alpha$, the first bound of
+Lemma~\ref{bk:pad} can fail at $N=r$. Take $B=B_0$ and
+$C=r B_\alpha$. The sum identifies $B_0$ and $B_\alpha$.
+
+Let $p=P-Q$ be a coefficient, written with $P,Q$ nonnegative
+sums. Choose any positive sum $U$ such that
+$P+Q+2U$ cancels. For example take one fresh pair by the
+second part of Lemma~\ref{bk:pad}. Put
+\begin{equation}\label{bk:signmult}
+            L_\alpha=B_0(P+U)+B_\alpha(Q+U).
+\end{equation}
+If all proper sizes in $P,Q$ agree, use $U$ equal to sufficiently
+many copies of the split product of these proper sizes, by the
+first part of the lemma. Then $L_\alpha$ is itself a form, since
+all its geometric full blocks have identical split models.
+
+\begin{thm}[A sign on a triangle]\label{bk:encode}
+For every difference of arbitrary concise tensors,
+\[
+ L_\alpha D=0\quad\Longleftrightarrow\quad
+                  pD=0\quad\text{and}\quad(B_0+B_\alpha)D=0 .
+\]
+Over a number field and for any coefficient $q$, there exists
+a difference with $pD=0$, $qD\ne0$ if and only if for some
+$\alpha$ there exists a difference with $L_\alpha D=0$,
+$qD\ne0$. Here it suffices to use classes with invariants
+$1/2$ at two finite primes and zero elsewhere. If the first
+witness exists, every pair of distinct primes splitting
+completely in a suitable finite Galois extension and avoiding
+a finite set works.
+\end{thm}
+\begin{proof}
+Multiply the left equation by $B_0+B_\alpha$ and use
+\[
+             (B_0+B_\alpha)L_\alpha
+                  =B_0(B_0+B_\alpha)(P+Q+2U).
+\]
+Cancel $B_0$ and the last factor, by moving negative terms to
+the other side. Thus $B_\alpha D=-B_0 D$. With this substitution
+the original equation becomes $B_0 pD=0$. These steps give
+both implications.
+
+For the number field assertion the implication from $L_\alpha$
+to $p$ follows at once. Conversely take a witness $D$ for $p,q$
+among pair arrays by Theorem~\ref{bk:field}. Set $Y=qD\ne0$.
+Choose a finite Galois extension splitting the diagrams of all
+pair arrays occurring in $Y$, and avoid the finite set of primes
+below the supports of all their pair Brauer classes. Choose two
+distinct primes splitting completely there, by Chebotarev. Brauer
+reciprocity and the index theorem for number fields give the
+specified class $\alpha$ of index two.
+
+In the full orbit basis the images $B_0Y$ and $B_\alpha Y$
+have disjoint supports. Indeed each product preserves the
+higher diagram. On a pair of the triangle at a component of
+that diagram, the first product has local invariant zero over
+every place above the chosen primes. The second has invariant
+$1/2$, since the component fields have local degree one there.
+These tests are intrinsic under any diagram isomorphism by
+\cite[\S7]{Paths}. They apply also to individual full orbits.
+Since $B_0Y\ne0$, it follows that $(B_0-B_\alpha)Y\ne0$.
+The difference $D'=(B_0-B_\alpha)D$ is killed by both $p$
+and $B_0+B_\alpha$, and $qD'\ne0$. This proves the theorem.
+\end{proof}
+
+Thus ordinary cancellation and signed scalar kernels can be
+related without enlarging the site set. The choice of the two
+primes in the converse may depend on a witness. No finite list
+of primes is asserted to suffice here.
+
+\paragraph{A single positive question for many signed equations.}
+For coefficients $p_j$ form $p=\sum_j p_j^*p_j$. Then $pD=0$
+is equivalent to $p_jD=0$ for all $j$. Indeed on pair arrays
+multiply by $D^*$ and apply Lemma~\ref{bk:separate}. A failure
+on arbitrary tensors would give a pair-array failure by
+\cite[Theorem~1.1]{Linear}. Apply Theorem~\ref{bk:encode}
+to this $p$. For example with $q=1$ the question whether the
+simultaneous equations lose any distinction at all is exactly
+whether any of the positive multipliers \eqref{bk:signmult}
+fails to cancel. The same construction applies to the determinant
+in Corollary~\ref{bk:det}.

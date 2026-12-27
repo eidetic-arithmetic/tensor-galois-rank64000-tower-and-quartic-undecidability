@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Linear readings on one tensor orbit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Linear readings on one tensor orbit}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\mn}[1]{\langle #1\rangle}
+\newcommand{\loc}{\mathcal S}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\mb}{\mathbb}
+\newcommand{\locm}{M_{\rm loc}}
+\newcommand{\GLM}{M_{\rm glob}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rr}{R}
+\newcommand{\OO}{\Omega}
+\newcommand{\cl}{\mathscr C}
+\newcommand{\tA}{\mathcal A}
+\newcommand{\fr}{\mathfrak}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Linear readings on one tensor orbit\\[3pt]\large Field extension, simultaneous comparison and arbitrary submodules}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any number field a single orbit of ordinary three-site tensors with torus stabilizer carries a family of forms labelled by matrices over $\Z/g$. On a field satisfying one base comparison the resulting equivalence relation is equality of matrix values on a vector. We determine all possible vectors in every degree, realize each by one field, and give the restriction law in towers. At every sufficiently large multiple of $g$ all vectors occur. Designated degrees force a specified vector, with a common local test for all labels. Consequences include a family whose equivalence kernels are all submodules, an order embedding of linear codes into global degree monoids with the same local degrees, and a realization of the reference cost of an anonymous tensor experiment by the first failed comparison among marked degrees.
+\end{abstract}
+
+\section{A single orbit with an evaluation rule}
+Fix a number field $k$, $g\ge2$ and $R=\Z/g$. The labels are matrices in $\Mat_{h\times r}(R)$, $h,r\ge1$. Tensor equivalence uses independent changes of basis at all three sites. We specify the possible readings first.
+
+Choose distinct odd primes $q_0,\ldots,q_r$ outside $g$. For each exact prime power $b=p^{v_p(g)}$ in $g$, require
+\begin{equation}\label{large}
+                b^{q_i-2}\ \in\ \mn{q_0,q_1}
+                           \qquad(0\le i\le r),
+\end{equation}
+where brackets denote an additive monoid. It suffices that the left side be at least $(q_0-1)(q_1-1)$. We can always take the primes in a sufficiently large interval $[L,2L]$. Write $R_b=\Z/b$ and $s_b=g/b$, a unit modulo $b$.
+
+For $d>0$ define $\mathcal U_d\subseteq R^r$ by the following independent conditions at each $b$. To include $u$, there must be counts $c_0,\ldots,c_r\in\N$, which may depend on $b$, with
+\begin{equation}\label{counts}
+        d=b\sum_{i=0}^r q_i c_i,\qquad
+        c_i\equiv s_b u_i\bmod b\quad(1\le i\le r).
+\end{equation}
+The zeroth count has no congruence. In particular $g\mid d$ is necessary. If $g$ is a prime power there is one common representation of $d/g$ and the vector consists simply of the last $r$ counts modulo $g$.
+
+\begin{thm}[Evaluation in one orbit]\label{eval}
+For these parameters there are pairwise inequivalent $k$-forms
+\[
+                      \tA_{z,M},\qquad z\in R,\quad
+                             M\in\Mat_{h\times r}(R),
+\]
+in one geometric orbit of multiplication tensors of absolutely simple unital algebras. Their full stabilizer is a torus. Call $\tA_{0,0}\simeq\tA_{1,0}$ the base comparison.
+\begin{enumerate}
+\item Over any finite extension $E/k$, the base comparison holds if and only if it holds at all completions of $E$. Each comparison $\tA_{0,0}\simeq\tA_{1,M}$ has precisely the same local answers as the base comparison, over every finite extension of every completion of $k$.
+\item Whenever the base comparison holds over $E$, there is a vector $u(E)\in R^r$ such that simultaneously for all labels
+\begin{equation}\label{reading}
+          \tA_{z,M}\simeq_E\tA_{z',M'}
+          \quad\Longleftrightarrow\quad
+                              M u(E)=M'u(E).
+\end{equation}
+When the base comparison fails over $E$, none of the comparisons from $\tA_{0,0}$ to $\tA_{1,M}$ holds over $E$.
+\item Among all degree-$d$ fields where the base comparison holds, the set of readings is exactly $\mathcal U_d$. Every member is realized by a field with full symmetric Galois group of its normal closure and disjoint from any prescribed finite extension. For each such member one can choose this field so that for \emph{every} finite $E'/E$,
+\[
+                              u(E')=[E':E]u(E).
+\]
+A formula for arbitrary towers is given in \S\ref{tower}.
+\end{enumerate}
+\end{thm}
+
+The normalization of $u(E)$ comes from Brauer invariants in the construction. The equivalence relation itself need not distinguish a vector from its unit multiples. A constant coordinate will allow literal value tests. The field giving a reading works for the entire family, even when infinitely many choices of field have the indicated degree. The point of the construction is the behavior of a \emph{fixed} family under extension.
+
+\begin{cor}\label{bound}
+Every vector occurs in every degree $d$ divisible by $g$ and at least
+\begin{equation}\label{threshold}
+   D=\max_{b}\ b\left((b-1)\sum_{i=1}^r q_i+
+                                     (q_0-1)(bq_1-1)\right).
+\end{equation}
+\end{cor}
+\begin{proof}
+For each $b$ take the least nonnegative lifts of $s_b u_i$. In $d/b$ the remainder can be filled with $q_0$ and $bq_1$, which are coprime, using the two-generator conductor formula.
+\end{proof}
+
+\section{The local actions}\label{local}
+Work first at a single $b=p^a$ dividing $g$ exactly. Choose a place $v$ of $k$ above $p$, write $K=k_v$ and put $Q=\prod_{i=0}^r q_i$. The absolute Galois group of $K$ has a quotient
+\[
+               \widetilde H=P\rtimes C_Q,\qquad
+               P=(\Z/b)^Q ,
+\]
+with the cyclic group rotating the coordinates. Indeed $Q$ is prime to $p$ and the unramified unit construction of \cite[Lemma 7.1]{Index} applies. This is also the unramified case of \cite[Theorem 5.2]{Tame}. Only a quotient of this action will be needed.
+
+For $0\le i\le r$ take a set $X_i$ of $n_i=bq_i$ letters in $q_i$ blocks,
+\[
+         X_i=(\Z/q_i)\times(\Z/b).
+\]
+Rotation increases the first coordinate by one. The additive shift in block $j$ by $z\in P$ is
+\begin{equation}\label{beta}
+                       \beta_{ij}(z)=\sum_{t\equiv j\bmod q_i} z_t .
+\end{equation}
+For each $i$ all its $q_i$ shifts are independent. For $i\ne l$ any two shifts $\beta_{ij},\beta_{lm}$ are jointly surjective, since each summation set has a point outside the other. The sets are transitive. Write $H$ for the faithful image on their union. It maps onto each $(C_b)^{q_i}\rtimes C_{q_i}$. The index of every cyclic subgroup of $H$ is divisible by $b^2$, since in this last quotient the $p$-part of the order of a cyclic subgroup is at most $b$ and $q_i\ge3$.
+
+Let $W/K$ be a finite extension of degree $e$, considered inside the local algebraic closure. Say $W$ is \emph{eligible} if its absolute group has a prime-to-$p$ orbit on at least one $X_j$. The orbit sizes on $X_i$ are the degrees over $W$ of the factors of $W\otimes_K K_i$, where $K_i/K$ is the field with embedding set $X_i$.
+
+\begin{lem}\label{mass}
+Take an eligible $W$ and choose any witnessing index $j$.
+\begin{enumerate}
+\item Either $n_j\mid e$ or $b^{q_j}\mid e$.
+\item For $i\ne j$ and every orbit size $t$ over $W$ on $X_i$, $b^2\mid e t$.
+\item There are counts $c_i\ge0$ with $e=b\sum q_i c_i$ and, for every $i$,
+\begin{equation}\label{weights}
+       c_i\equiv
+          \begin{cases}
+             q_i^{-1}(e/b)&i=j,\\
+             0&i\ne j
+          \end{cases}\pmod b .
+\end{equation}
+In particular the vector of residues is independent of which witnessing index is chosen.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $J$ be the image in $\widetilde H$ of the group of $W$ and let $P_0=J\cap P$. Then $[\widetilde H:J]\mid e$. The normal $p$-subgroup $P_0$ fixes each point of the prime-to-$p$ orbit. Thus $P_0$ is killed by one shift $\beta_{jm}$ and by all its conjugates under $J$. If $J$ projects trivially to $C_{q_j}$, this gives the factors $b$ and $q_j$ in the index. Otherwise it kills all $q_j$ shifts, giving $b^{q_j}$.
+
+For $i\ne j$, each $\beta_{il}$ is surjective on $\ker\beta_{jm}$. The relative index of $P_0$ there is $[P:P_0]/b$, dividing $e/b$. Thus the image of $P_0$ under $\beta_{il}$ has index dividing $e/b$ in $C_b$. The size of every $P_0$-orbit in this block, multiplied by $e$, is divisible by $b^2$. Summing over such orbits proves assertion 2.
+
+When $n_j\mid e$ use $c_j=e/n_j$ only. Otherwise $b^{q_j}\mid e$ and \eqref{large} expresses $e/b^2$ as a sum of $q_0,q_1$. Multiply the counts by $b$. If two distinct indices witness eligibility, assertion 2 applied to the prime-to-$p$ orbit gives $b^2\mid e$, so both residue vectors are zero.
+\end{proof}
+
+\section{Brauer classes that read the counts}\label{brauer}
+The classes for different input coordinates will live in the \emph{same} group. This is needed to add their values before testing for zero.
+
+\subsection{A field with repeated local components}
+Choose a transitive global letter set $\Omega$ whose restriction at $v$ is $b$ copies of each $X_i$. We require that elsewhere each decomposition group meet each conjugate of $H$ in a cyclic group. For this use \cite[Lemma 3.2]{Connected}, prescribing the indicated action at $v$ and a cycle of the full length at an auxiliary unramified place to make the action transitive. Neither specified group has a single transposition because of the repetitions and the length of the cycle. The auxiliary group itself is cyclic.
+
+Let $G$ be the Galois group of the splitting field on these letters. Enlarge the letter set to $\Omega'$ by adding $G/J$ for all cyclic subgroups $J$ of $G$ and for all decomposition groups at ramified places away from $v$. The resulting finite \'etale algebra $B/k$ has the following properties.
+\begin{enumerate}
+\item At every place except $v$ it has a local factor equal to the base completion.
+\item At $v$ every added orbit has size divisible by $b^2$, since its stabilizer in $H$ is cyclic.
+\end{enumerate}
+
+Write $T=\Res_{B/k}\Gm/\Gm$. A Brauer class on $B$ gives a class in $H^2(k,T)$ by the quotient map. Over every extension $E$ its image is zero exactly when the class on $B\otimes_k E$ comes from a scalar class in $\Br(E)$. This follows by the long exact sequence and Shapiro's lemma.
+
+For each $1\le i\le r$ choose a class $\alpha_i$ on $B$ with invariant $1/b$ at the $b$ local factors belonging to $X_i$, zero everywhere else. This is possible by Brauer reciprocity since all these factors are on the \emph{same} global field corresponding to $\Omega$. Their invariants sum to one. Let $\delta_i\in H^2(k,T)$ denote the images, killed by $b$. The subscript $b$ on these data is suppressed until we combine primes.
+
+\begin{lem}[Local scalar]\label{scalar}
+At an eligible $W/K$ the class $\alpha_i$ is scalar, with a unique scalar invariant
+\[
+                               c_i/b\ \in\Q/\Z
+\]
+for the counts of Lemma \ref{mass}. At any completion away from $v$, after any finite local extension, the scalar invariant is uniquely zero.
+\end{lem}
+\begin{proof}
+Away from $v$ use the fixed letter and zero invariants. Over $W$ uniqueness follows because the gcd of the factor degrees over $W$ divides all $b q_i$ and hence $b$, while a prime-to-$p$ orbit occurs.
+
+Fix a witnessing index $j$. On an original factor of type $l$ let $t$ be its relative degree over $W$ after forming the compositum. Its degree over the corresponding $K_l$ is $e t/(b q_l)$. The scalar equation is therefore
+\begin{equation}\label{inv}
+       t\frac{c_i}{b} =
+           \begin{cases}
+                  \displaystyle\frac{e t}{b^2 q_i}&l=i,\\
+                  0&l\ne i
+           \end{cases}
+        \qquad\text{in }\Q/\Z .
+\end{equation}
+When $i\ne j$, take $c_i=0$ modulo $b$. The right side at $l=i$ is integral by Lemma \ref{mass} and $q_i\mid et$. For $i=j$, take $c_i=q_i^{-1}(e/b)$ modulo $b$. At $l=i$ use $q_i\mid (e/b)t$ to see that the two sides agree. At $l\ne i$ use $b^2\mid e t$. On an added orbit its original size divides $e t$, so again $b^2\mid e t$. This proves all equations.
+\end{proof}
+
+\subsection{The base comparison at this prime}\label{base}
+Use a product of the following Brauer tests, writing $\eta_b$ for the tuple of their classes. The tuple is a class in $H^2$ of a product of restrictions of scalars of $\Gm$. Its order is exactly $b$.
+
+\begin{enumerate}
+\item At two fresh finite places use a class over $k$ with invariants $1/b,-1/b$, zero elsewhere. This forces $b$ to divide the global degree and accepts an unramified field of any degree divisible by $b$ at either place.
+\item At $v$, for each ineligible $W/K$ of degree at most $D$ up to isomorphism use the test of invariant $1/p$ over $W$. There are only finitely many such local fields. This test excludes $W$ by the identity factor of $W\otimes_K W$. It accepts every $K_i$ since every degree over $W$ on $X_i$ is divisible by $p$.
+\item Also at $v$ impose the condition that every $\delta_i$ vanish locally. This is a finite list of Brauer tests of exponent dividing $b$. Indeed in a finite Galois splitting field for $T_K$ take each subgroup $J$ and a basis of the character lattice fixed by $J$. Evaluate $\delta_i$ against these characters over the fixed field. For any local extension the fixed lattice for the image of its absolute group is among these lists. Local duality for tori gives the equivalence, as in \cite[Theorem 2.1]{Hasse}. Vanishing implies the tests on every factor by functoriality. These tests accept every $K_j$ by Lemma \ref{scalar}.
+\end{enumerate}
+Any individual test at $v$ over a local field $W$ can be represented over a number field having precisely two copies of $W$ there. Use polynomial approximation with irreducibility at a fresh place. Give the two local copies opposite invariants, with all others zero. Brauer reciprocity realizes the test and creates no restriction away from $v$. There is no compatibility requirement between these auxiliary fields. Thus the base condition on $\eta_b$ is equivalent to its local conditions, over every finite extension, by the Brauer theorem for number fields \cite{Brauer}.
+
+In particular every field of degree at most $D$ killing $\eta_b$ has only eligible factors above $v$. Conversely the tests at $v$ accept every eligible local field. Indeed each such field has a prime-to-$p$ extension containing a conjugate of some $K_i$. Use restriction and corestriction for the $p$-primary classes. The last list of tests ensures local vanishing of each $\delta_i$ also in degrees \emph{above} $D$.
+
+\section{Restriction to every extension}\label{tower}
+Let $E/k$ be any finite field killing $\eta_b$. For $w\mid v$ put
+\[
+  h_w=\gcd\{[F:E_w]:F\text{ a factor of } B\otimes_k E_w\},
+             \qquad h_b(E)=\lcm_{w\mid v} h_w .
+\]
+Here $h_w\mid b$ by the degrees of the original components. At all other places use $h_w=1$. A scalar invariant for $\alpha_i$ at $w$ exists by the base condition and is unique modulo the subgroup of $\Q/\Z$ killed by $h_w$. Choose one such invariant $a_{wi}$, zero away from $v$, and define
+\begin{equation}\label{covector}
+           \xi_{bi}(E)=h_b(E)\sum_{w\mid v} a_{wi}\ \in\Q/\Z .
+\end{equation}
+
+\begin{prop}[Reciprocity and towers]\label{recip}
+The quantities in \eqref{covector} are well defined, killed by $b$, and for any integers $t_i$ we have
+\[
+  \sum_i t_i\delta_i|_E=0
+     \quad\Longleftrightarrow\quad
+                   \sum_i t_i\xi_{bi}(E)=0 .
+\]
+For each finite $E'/E$ the positive integer
+\[
+                 m_b(E'/E)=[E':E]\frac{h_b(E')}{h_b(E)}
+\]
+satisfies $\xi_{bi}(E')=m_b(E'/E)\xi_{bi}(E)$. If the factors above $v$ are all eligible then $h_b(E)=h_b(E')=1$.
+\end{prop}
+\begin{proof}
+A local scalar class can be changed by precisely the kernel of scalar restriction to $B\otimes_k E_w$. At a finite place this is the indicated group of order $h_w$ by the invariant formula. The possible changes to the sum form the subgroup of order $h_b(E)$. Therefore a global scalar exists exactly when this sum multiplied by $h_b(E)$ vanishes, by reciprocity. This proves both the equivalence and independence of choices. Multiplying $\alpha_i$ by $b$ gives zero, proving the torsion assertion.
+
+For $w'\mid w$ write $d_{w'}=[E'_{w'}:E_w]$. By factoring after extension, $h_{w'}\mid h_w$. Conversely $h_w$ divides $d_{w'}h_{w'}$, by the tower degree of each new factor over its old factor. Since $\sum_{w'\mid w}d_{w'}=[E':E]$ we get $h_b(E)\mid [E':E]h_b(E')$. Use the lifts $d_{w'}a_{wi}$ after extension to obtain the formula. For eligible factors the gcd is already one, so it remains one.
+\end{proof}
+The proof uses actual factor degrees, including when $E$ intersects the splitting field of $B$. The multiplier is multiplicative in towers. In particular the relation can only become coarser on further extension.
+
+
+\subsection{A normalized reading}
+Combine these constructions over all $b$, taking all selected finite places distinct. Write $\eta=(\eta_b)_b$. For $E$ killing $\eta$ define $u(E)$ by
+\begin{equation}\label{normal}
+            \frac{s_b u_i(E)}{b}=\xi_{bi}(E)
+                         \quad\text{in }\Q/\Z,\quad\text{for every }b .
+\end{equation}
+This specifies a unique vector over $R$. By Proposition \ref{recip} the reading after any extension is multiplied modulo $b$ by $m_b(E'/E)$.
+
+If $d=[E:k]\le D$, all factors at each chosen $v$ are eligible. Lemmas \ref{mass} and \ref{scalar} show that \eqref{normal} gives exactly \eqref{counts} by adding the counts from those factors. If $d>D$, then $g\mid d$ and every vector satisfies \eqref{counts} by the argument of Corollary \ref{bound}. Thus $u(E)\in\mathcal U_d$ in all degrees.
+
+Conversely take any member $u$ of $\mathcal U_d$. At the place for $b$ take $c_i$ copies of $K_i$ for each $i$, using the counts in \eqref{counts}. At the two additional places for $b$ use unramified fields of degree $d$. All tests on $\eta$ pass. The local sets are eligible, and on the factor $K_i$ the distinguished letter in $X_i$ gives a fixed point. Its counts can be taken to be a single $i$. Lemma \ref{scalar} thus gives \eqref{normal} with the desired $u$. Realize all these data by one degree-$d$ field, with arbitrary additional disjointness and full symmetric group, by \cite[\S2]{Hasse}. Each $h_b(E)=1$ and the stated multiplication rule holds on all extensions of this field.
+
+\subsection{Every possible loss of the tower multiplier}\label{loss}
+For $g=b=p^a$ with $a\ge2$ the correction in Proposition \ref{recip} is essential. Fix $1\le c<a$ and a coordinate $j>0$. There are base-successful fields $E$ with $h_b(E)=p^c$ and $u(E)$ supported on coordinate $j$ with order $p^{a-c}$. Moreover for every positive $m$, the multipliers for degree-$m$ extensions of this $E$ are precisely
+\[
+                    m/p^l,\qquad 0\le l\le\min(c,v_p(m)).
+\]
+
+To see this, inside $K_j$ use the intermediate field $W_0$ obtained by keeping the unramified part of degree $q_j$ and the translations in the chosen block modulo $p^{a-c}$. Thus $[K_j:W_0]=p^c$, cyclic. In the action over $W_0$ the chosen block has orbit size $p^c$ and all other blocks of this type have orbit size $b$. The other $X_i$ have all their orbit sizes divisible by $b$ by the pairwise surjectivity in \eqref{beta}. The added letter sets have the same divisibility by the index bound and $[W_0:K]=b q_j/p^c$.
+
+Over $W_0$ choose $W$ of degree $p^c L$ with $L$ a sufficiently large prime, disjoint from one fixed finite Galois extension containing the local splitting field of $B$ and all fields in the second list of \S\ref{base}, after composition with $W_0$. This is possible by \cite[Theorem 2.1]{Degrees}, since the varying prime avoids all forbidden primes and the residue characteristic itself is allowed in large degrees. The orbit lengths are unchanged. All tests in that second list vanish by the extra multiple of $p$ in the factor degrees over the test fields. Indeed after extension to $W_0$ each factor remains a field on base change to $W$, of relative degree $p^cL$ over the old factor. The local scalar equations \eqref{inv} at $W$ are satisfied by $L/b$ for $j$ and zero for every other coordinate, using $[W:K]=b q_j L$ and the orbit sizes just calculated. Thus the final list also vanishes.
+
+Take a global $E$ with this sole completion at $v$ and unramified fields of the total degree at the two auxiliary places. Then $h_b(E)=p^c$ and $u_j(E)=p^c L\bmod b$. To realize the claimed $l$, use the subextension of $WK_j/W$ of degree $p^l$ and prescribe $m/p^l$ copies of it at the indicated place of $E$, by polynomial approximation. The gcd there drops to $p^{c-l}$ by the same block calculation. Conversely the two divisibilities in Proposition \ref{recip} allow only the listed values. In particular at $a=2,c=1$ an order-$p$ reading can either survive a degree-$p$ step or vanish at that step.
+
+\section{One tensor and its forms}\label{tensor}
+Consider the single torus consisting of the product of the tori for $\eta$ and, for each $b$, $h$ copies of its torus $T$ from \S\ref{brauer}. Write $\delta_{bi}$ for the corresponding $\delta_i$. Use the following $H^2$-classes on this product:
+\begin{equation}\label{labels}
+      \theta_{z,M}=\left(z\eta,\,
+              \left(\sum_{i=1}^r M_{li}\delta_{bi}\right)_{b,\,1\le l\le h}\right) .
+\end{equation}
+This is a homomorphism on the additive label group. It is injective. Indeed $\eta$ has order $g$. For the remaining components use the fields of Corollary \ref{bound} with readings all the coordinate vectors, and apply Proposition \ref{recip}. Vanishing over $k$ would force all the entries of $M$ to vanish modulo every $b$.
+
+We recall the simultaneous version of \cite[Theorem 5.1]{Realization}. Embed the product torus $T_*$ into a quasi-trivial torus via a finite Galois extension splitting it and killing all these classes. For example use the adjunction map to the restriction of scalars of the split base change, which is a closed embedding since after splitting it includes an identity component map. Call the quotient torus $S$. The classes \eqref{labels} have unique lifts to $H^1(k,S)$ by Shapiro and Hilbert 90. Boundary maps remain injective after extension, also over completions. All additions, differences and tests for zero are preserved.
+
+Finally apply \cite[Theorem 1.2]{Exact} to $S$. This gives one absolutely simple unital multiplication tensor whose full independent stabilizer is $\Gm^2\times S$. The twists by the lifted classes are our $\tA_{z,M}$. Twisting preserves geometric simplicity and the full stabilizer is unchanged since it is commutative. Forms are equivalent exactly when their cohomology classes agree. The first coordinate of \eqref{labels} imposes the base condition for comparisons from $\tA_{0,0}$ to $\tA_{1,M}$. Locally it already implies vanishing of the other coordinates. Over a field satisfying it, Proposition \ref{recip} and \eqref{normal} give precisely \eqref{reading} by subtracting labels. This proves Theorem \ref{eval}.
+
+\begin{cor}[No distinguished comparison at prime modulus]\label{prime}
+For $g=p$ prime one can use labels $M$ alone. Whenever the base condition fails, the equivalence relation on these labels is equality. When it holds, the relation is \eqref{reading}. Every pair of distinct labels has the same local equivalence predicate.
+\end{cor}
+\begin{proof}
+Instead of $z\eta$ use a separate copy of $M_{li}\eta$ for each entry of $M$. In a nonzero difference at least one coefficient is a unit. Thus the base condition is necessary, and the rest of the proof is unchanged.
+\end{proof}
+
+
+\section{All submodules and all linear codes}\label{codes}
+\subsection{Simultaneous comparison}
+Let $C\le R^r$ be a submodule. Use any family of rows with common kernel $C$. Such rows exist even at composite modulus. A nonzero element of $R^r/C$ is detected by a character to $\Q/\Z$, and its values are killed by $g$, so this is a functional to $R$. Equivalently one can use Smith normal form. Require all comparisons from $\tA_{0,0}$ to $\tA_{1,M}$ for these rows, padding matrices by zeros if necessary. Include the base comparison. For $U\subseteq R^r$ put
+\[
+       D(U)=\{d>0:\mathcal U_d\cap U\ne\varnothing\}.
+\]
+Then the following three sets are exact:
+\begin{align*}
+ \text{local degrees}&=D(R^r),\\
+ \text{global degrees}&=D(C),\\
+ \text{degrees with some field of local but not global success}
+                        &=D(R^r\setminus C).
+\end{align*}
+Indeed local success for the family on one field is equivalent to global success of the base comparison. The other two lines follow by testing the reading. The last two sets overlap in every sufficiently large multiple of $g$ when $C$ is proper. In particular the degree sets alone do not identify all failures. By taking $h=r$ every submodule can be used with just \emph{one pair} of forms in this same orbit, since $r$ rows suffice by Smith form. The full geometric stabilizer of each tensor is a torus even for this simultaneous range of examples.
+
+For a prime power $g$ there is a convenient expression. Put $n_i=gq_i$, and for $x\in R^r$ take the least nonnegative lifts $\bar x_i$. Then
+\begin{equation}\label{translates}
+ D(U)=\left(
+ \bigcup_{x\in U}
+       \left(\sum_{i=1}^r n_i\bar x_i+
+                            \mn{n_0,gn_1,\ldots,gn_r}\right)\right)
+                           \cap\pos .
+\end{equation}
+In particular the global monoid with zero is generated by $n_0,gn_i$ and the weights $\sum_i n_i\bar x_i$ for $x\in C$. For composite $g$ use \eqref{counts} or intersect the corresponding prime-power tests for $s_b x\bmod b$ before taking the union over $x$.
+
+\subsection{Forcing a chosen vector by degree}
+\begin{lem}[Marked degrees]\label{marks}
+The primes in \eqref{large} can be chosen so that the degrees
+\begin{equation}\label{marked}
+                    d(x)=g\left(q_0+\sum_i q_i\bar x_i\right),
+                          \qquad x\in R^r,
+\end{equation}
+are distinct and $\mathcal U_{d(x)}=\{x\}$.
+\end{lem}
+\begin{proof}
+Take all primes in $[L,2L]$ with $L$ sufficiently large and avoid every nontrivial integer relation among them whose coefficients have absolute value at most $2g(1+r(g-1))$. This is possible by choosing successively. Each new prime must avoid only a bounded number of values, whereas the number of primes in the interval tends to infinity by the prime number theorem. Also \eqref{large} holds for large enough $L$.
+
+For $d=d(x)$ the counts $s_b(1,\bar x_1,\ldots,\bar x_r)$ work at each $b$. Any other nonnegative representation of $d/b$ by the $q_i$ would have each coefficient at most $2g(1+r(g-1))$, so equality of the two sums would be a forbidden relation. Thus the counts are forced, proving both conclusions.
+\end{proof}
+
+For these primes, the assignment
+\[
+                   C\longmapsto \{0\}\cup D(C)
+\]
+is an order embedding of the submodule lattice into global degree monoids, all of index $g$ and with the same local degrees. Monotonicity follows by inclusion. Reflection of inclusion follows from the marked degrees. In particular the monoid determines the code, and hence also its orthogonal code, by a finite set of global comparisons. At a marked degree outside the code \emph{every} local witness for the family fails globally. At a marked degree in the code \emph{every} local witness succeeds globally. This is a statement about all fields of that degree satisfying the common local test.
+
+\subsection{A field for every kernel}
+The role of the code can be reversed. Fix $t\ge1$, take $r=t^2$ and $h=t$, and view $u$ as a $t\times t$ matrix $U$ in row order. For $x\in R^t$ choose the $t\times t^2$ block matrix $M(x)$ with $x^{\mathsf t}$ on its $t$ diagonal blocks and zeros elsewhere, so that
+\[
+                              M(x)u=Ux .
+\]
+Use the forms $\tA_{0,M(x)}$. On fields satisfying the base condition the equivalence classes on $R^t$ are the cosets of $\ker U$. Every submodule of $R^t$ is such a kernel. Every one occurs in each degree $d\ge D$ divisible by $g$, with full symmetric group and arbitrary disjointness, and has an individual marked degree. Over the fields constructed with $h_b(E)=1$ for all $b$, a further extension of degree $m$ changes the kernel $C$ to
+\begin{equation}\label{colon}
+                      (C:m)=\{x\in R^t:mx\in C\}.
+\end{equation}
+In particular the least further degree to make all these forms equivalent is the exponent of $R^t/C$. Every multiple works for \emph{every} further field of that degree. For arbitrary towers use the multipliers of Proposition \ref{recip} instead of $m$ in each primary component.
+
+For value tests, reserve a coordinate equal to one in the marked vectors. A comparison for the row $(a,-b_0)$ then tests $a x=b_0$. Stacking such rows tests any finite affine system. This removes the ambiguity of unit multiples for those readings.
+
+
+\section{From anonymous references to extension degrees}\label{anonymous}
+The reference experiment of \cite[Theorem 1.1]{Reference} gives the following input to the present construction. Let $P=k^\times/(k^\times)^g$ in additive notation. Fix a systematic matrix $A$ with $a$ rows and $s$ columns over $R$, meaning it contains the identity of size $a$. A pair of forms of the reference laboratory gives a difference $\Delta\in P^a$. All answers using at most weight $w$ agree precisely when
+\begin{equation}\label{filtration}
+             \Delta\in \bigcap_{\substack{J\subseteq[ s]\\|J|\le w}}
+                         A_{J^c} P^{s-|J|}.
+\end{equation}
+In that experiment a vector costs one and an endomorphism of allowed rank $d$ costs twice the rank bound truncated to the ambient dimension. The laboratory uses one closed collection of operations. Here we realize its filtration of answers by ordinary independent tensor comparisons, with a \emph{single} geometric orbit for all differences in any finite list.
+
+\begin{thm}[Realizing the filtration]\label{prices}
+For $A$ and any finite list of differences there are marked degrees, one cost on each of these degrees, and one comparison of two forms per difference, on the same orbit and with the same local test. For each difference and every $w$, \eqref{filtration} holds if and only if its comparison succeeds globally in every marked degree of cost at most $w$. A failed marked degree always has a local witness.
+\end{thm}
+\begin{proof}
+Take the finite subgroup $P_0\le P$ generated by the entries of all differences and by a set of witnesses for all true inclusions of those differences in individual images in \eqref{filtration}. This works because the list and the number of subsets are finite and the exponent divides $g$. It preserves the truth and falsity of all the tested inclusions. Including the witnesses is important at composite modulus. For instance membership in $2(\Z/4)$ can be lost on passing to the subgroup generated just by the element two.
+
+For a homomorphism $\phi:P_0^a\to R$ define
+\[
+          c(\phi)=\#\{j:\phi(A_j P_0)\ne0\},
+\]
+using the $j$th column $A_j$. By the separating characters of finite abelian groups, failure of \eqref{filtration} is equivalent to the existence of $\phi$ such that $c(\phi)\le w$ and $\phi(\Delta)\ne0$. In one direction separate $\Delta$ from the image using a character of the quotient. In the other take the counted columns for $J$.
+
+Choose generators of $P_0^a$ and record $\phi$ by the vector of its values on them. Use Lemma \ref{marks} to assign these vectors their degrees and the above costs. A trivial group may use one zero generator. Write $\Delta$ as a linear combination of the generators with row of coefficients $M_\Delta$. Compare $\tA_{0,0}$ to $\tA_{1,M_\Delta}$. By Theorem \ref{eval} at the degree of $\phi$ this tests exactly $\phi(\Delta)=0$. Every mark has local witnesses, proving the result.
+\end{proof}
+
+\paragraph{Six columns, four degrees.}
+Use the example from \cite[\S1]{Reference} at $g=2$,
+\[
+           A=\begin{pmatrix}1&0&1&1&0&0\\0&1&1&1&1&1\end{pmatrix},
+\]
+and differences supported on one nonzero square class. With $q_0,q_1,q_2=11,13,17$ the four marked sums are directly unique. The following entries are one for global success and zero for failure, with local success throughout. Column headings after the cost are differences.
+\[
+\begin{array}{c|r|r|ccc}
+ \phi & d(\phi)&\wt(\phi A)& (1,0)&(0,1)&(1,1)\\\hline
+ (0,0)&22&0&1&1&1\\
+ (1,0)&48&3&0&1&0\\
+ (1,1)&82&4&0&0&1\\
+ (0,1)&56&5&1&0&0
+\end{array}
+\]
+Degree $48$ alone tests the first square class. The two readings at $48$ and $82$ together determine both. The degree $56$ reading has the highest cost, even though its degree is smaller than $82$. The assigned costs refer to the reference experiment. The marked extension degree is the input used to perform its test in the new orbit.
+
+\section{Checks and scope}\label{checks}
+The companion \texttt{linear\_readings.py} implements \eqref{counts}, certificates of simultaneous counts, matrix values, marked degrees and the tower multiplier. The command
+\begin{verbatim}
+python3 linear_readings.py --degree 82 --matrix '[[1,1]]'
+\end{verbatim}
+returns the unique reading $(1,1)$, local counts $(1,1,1)$ and value zero. The program enumerates $g^r$ vectors when the set of all readings is requested. To test one vector, the \texttt{witness} method uses shortest paths on residues modulo $q_0$, after subtracting the least allowed residues of its counts.
+
+\paragraph{Local checks.}
+For the shift image of \eqref{beta} one may work with all tables with a common sum across each of the $r+1$ lists. To obtain each such table, identify the coordinates with a product by the Chinese remainder theorem, put all non-origin marginal entries on the axes and balance the origin. For a sample of subgroups impose divisibility by $p^{a_{ij}}$ on the marginal entries and allow a subgroup of rotations preserving the constraints. The index in the translation group has $p$-valuation
+\[
+    \sum_i\left(\sum_j a_{ij}-\min_j a_{ij}\right)
+                                  +\max_i\min_j a_{ij},
+\]
+by counting choices over a common total. The check computes orbit sizes and then solves the original scalar equations independently, testing all invariant numerators over denominator $b h_w$. This suffices since multiplication by $b$ takes any solution to the ambiguity group.
+
+The script \texttt{check\_readings.py} uses $6\,000$ such profiles with $5\,443$ eligible ones. It also checks $625$ changes of lift in the tower examples. These finite local tests use the original block actions. The added orbits are dealt with by the divisibility in Lemma \ref{scalar}.
+
+\paragraph{Simultaneous checks.}
+Direct count enumeration agrees in $33\,300$ degree and vector tests for $g=2,3,4,6,10,12$. In $81$ marked cases the integer representations themselves are unique in each component. One choice for $g=6,r=2$ is $(2267,2269,2339)$. The subgroups of $R^2$ for $g=2,3,4,6,8,9,10,12$ were independently enumerated by adjoining elements. Their numbers are $5,6,15,30,37,23,40,90$ respectively. In each case they coincide with the list of all two by two matrix kernels, with the changes \eqref{colon}. Finally $7\,936$ finite image membership tests with cyclic and mixed coefficient groups give the same first failure as character support.
+
+These experiments test the integer rules. The construction of the number fields, Brauer classes and simple tensors is an existence proof with no small dimension guarantee. In particular the certified counts do not purport to be lists of dense tensor entries.
+
+\begin{thebibliography}{10}
+\bibitem{Reference} \href{https://github.com/Jason1649/Math/blob/e172bd5efec3f74401048af3e472b9b25ee79bba/research/tensor-galois/reference-arithmetic/Reference-Arithmetic.tex}{Arithmetic behind a tensor reference}, Theorem 1.1.
+\bibitem{Brauer} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, Chapters VII--VIII, and P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017, Chapters 2 and 6.
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, Lemma 3.2.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0c255a4ced5e603407d08a9877cef1b4/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, Lemma 2.1 and Theorem 5.1.
+\bibitem{Degrees} \href{https://github.com/Jason1649/Math/blob/6bc5ade5b5267d54a67bb33b6347aff5217f1152/research/tensor-galois/tensor-forms/Tensor-Degrees.tex}{Degrees of tensor isomorphism}, \S\S2--4.
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex}{Exact stabilizers on three sites}, Theorem 1.2 and Corollary 5.2.
+\bibitem{Tame} \href{https://github.com/Jason1649/Math/blob/e24f0903b9df51217572a589e396231d5fafaa31/research/tensor-galois/tensor-forms/Tensor-Tame.tex}{A divisor test for local tensor degrees}, Lemma 3.1 and Theorem 5.2.
+\bibitem{Hasse} \href{https://github.com/Jason1649/Math/blob/8390f1afffa162ed3e715886370c9d5eb38447d4/research/tensor-galois/tensor-forms/Tensor-Hasse.tex}{Local and global degrees of a tensor comparison}, Theorem 2.1 and \S2.
+\bibitem{Index} \href{https://github.com/Jason1649/Math/blob/aaba3b3d5f01430120bb43cf38b2ff57e37833f9/research/tensor-galois/tensor-forms/connected-profiles.tex}{Which degrees are forced at a given index?}, Lemma 7.1 and \S9.
+\end{thebibliography}
+\end{document}

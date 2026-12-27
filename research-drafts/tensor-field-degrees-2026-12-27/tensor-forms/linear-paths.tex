@@ -1,0 +1,137 @@
+\section{The counts for an implication}\label{li:test}
+
+Choose a finite nonempty list of distinct labels $p\in\mathcal P$
+for each variable $i$. Call $(i,p)$ a type. Replace every term
+$A_\ell R_i$ in all the equations, including the conclusion, by
+the list
+\begin{equation}\label{li:terms}
+      C_{\ell p} U_{ip}\quad(p\text{ on the list for }i),
+                 \qquad C_{\ell p}=A_\ell D(p).
+\end{equation}
+The $U_{ip}$ just name the types. Use $t$ for an occurrence in
+an expanded expression, $C_t$ for its coefficient, $j(t)$ for
+its type and $P^t$ for its coefficient diagram. Thus repeated
+terms count with multiplicity. This expansion is part of the
+test and needs no values for the unknowns.
+
+For each type $j$ choose a nonempty finite separated incidence
+diagram $X^j$ with continuous Galois action. For each expanded
+premise choose an equivariant diagram isomorphism
+\begin{equation}\label{li:sigma}
+     \sigma:\coprod_{t\text{ on left}} P^t\times X^{j(t)}
+        \ \longrightarrow\
+               \coprod_{t\text{ on right}} P^t\times X^{j(t)} .
+\end{equation}
+Require that each matched pair of full components have
+\begin{equation}\label{li:condition}
+                         a(C_t)=a(C_{t'}).
+\end{equation}
+If no such choices exist for these data, they impose no test.
+
+\subsection{Paths with several kinds of step}\label{li:graph}
+
+For each $I\subseteq V$ form an oriented multigraph $G_I$ on the
+disjoint union of the $X^j_I$. For every premise and every matched
+pair at that level
+\[
+                      \sigma_I(t,b,x)=(t',b',x')
+\]
+draw an edge $x\to x'$ recording the two coefficient readings
+$(t,b),(t',b')$. Keep the identity of the premise in each edge.
+Loops and parallel edges are allowed. Graphs project to one another
+as $I$ increases and $\Gamma$ acts on all these graphs. Paths can
+use edges backwards. Reverse traversal exchanges the two readings.
+
+Take an integer $m\ge1$ killing all coefficient classes, and
+represent them by two-cocycles $z_t$ valued in $Z_2(P^t)[m]$,
+as in \cite[\S2]{Paths}. At level $n\ge m$ keep paths with their
+endpoints, identifying them if they have equal evaluations for
+every assignment of the oriented edges to elements of any group
+of order at most $n$, using inverse values on reverse traversals.
+This gives finite groupoids, with maps to the lower levels.
+We use also their inverse limits, the profinite path groupoids.
+
+Choose a finite separated test diagram $Q$ with $Q_V$ a single
+$\Gamma$-orbit. At a given level make a groupoid with objects
+all equivariant diagram maps $x:Q\to X^j$, in disjoint union over
+the types. For an arrow $w:x\to y$ give a path from $x_I(q)$
+to $y_I(q)$ in $G_I$ for each $|I|\ge3$, $q\in Q_I$. These paths
+must respect all the projections and Galois. No common choice of
+term or even premise is required across the paths beyond those
+agreements.
+
+\subsection{The arithmetic of the steps}\label{li:weights}
+
+For a diagram $X$ let $T_h(X)$ be the product of the multiplicative
+groups on the finite sets $X_I$ with $|I|=h$, descended by Galois.
+Use the signed boundary $d_h$ by pullback, with alternating signs
+in the order of $I$. Put $Z_2(X)=\ker d_2$. For each premise term
+$t$ use its own signed counts in $w$, taking its occurrences as
+start with sign $+1$ and as finish with sign $-1$. Modulo $m$
+these counts are defined at every indicated level. They give maps
+$T_h(P^t)[m]\to T_h(Q)[m]$ for $h\ge3$, by evaluating functions
+on the signed counts. They commute with $d_h$ for $h\ge4$.
+The geometric presentation
+\[
+ T_4(P^t)[m]\longrightarrow T_3(P^t)[m]
+                        \xrightarrow{d_3}Z_2(P^t)[m]\longrightarrow1
+\]
+is exact by \cite[Lemma~2.1]{Forms}. Hence there is a unique
+induced map $w^t_*:Z_2(P^t)[m]\to Z_2(Q)[m]$ giving the same
+answer after applying the triangle boundary. It is equivariant.
+Define
+\[
+            c(w)=\sum_t[(w^t_*)z_t]\in H^2(k,Z_2(Q)),\qquad
+                      \tau(w)=u_Q(c(w)).
+\]
+Here $u_Q$ is the homomorphism of \cite[Theorem~1.3]{Paths}.
+It realizes a class by a marked array of split geometric pairs
+and divides by the split array of the same degrees. The values
+are torsion units of the array monoid localized at uniform
+split pairs. This localization is injective on arrays by
+\cite[Lemma~3.1]{Action}. No injectivity on cohomology is assumed.
+Concatenation multiplies weights. For fixed data all weights,
+including all levels, generate a finite abelian group. Indeed
+there are only finitely many maps between the indicated finite
+torsion groups.
+
+For a conclusion term $t$ let $r_t=(a_{ij}(C_t))_{i<j}$ denote
+its pair sizes alone. For each equivariant diagram map $b:Q\to P^t$
+let
+\[
+                         \omega_t(b)=u_Q(b^*\xi_{C_t}).
+\]
+Here too the values generate a finite abelian group. For each
+starting object $x$ and each pair tuple $r$ occurring in the
+conclusion, compute for each expanded side $L$ the following
+multiset, written as a formal sum:
+\begin{equation}\label{li:countformula}
+ \mathcal N_L(x,r)=
+   \sum_{\substack{t\in L\\r_t=r}}
+   \ \sum_{b:Q\to P^t}
+   \ \sum_{y:Q\to X^{j(t)}}
+   \ \sum_{w:x\to y} [\,\omega_t(b)\tau(w)\,] .
+\end{equation}
+All maps in the sums are equivariant. Count each arrow at
+the specified level.
+
+\begin{thm}[Implication test]\label{li:count}
+The premises imply the conclusion $L=R$ for all nonzero concise
+tensors over $k$ if and only if for every choice above, including
+all $n\ge m$, starting objects $x$ and tuples $r$,
+\[
+                      \mathcal N_L(x,r)=\mathcal N_R(x,r).
+\]
+Every failed count constructs a solution of all the premises
+violating the conclusion. Over a number field each specified
+test is decidable.
+\end{thm}
+
+For the last assertion use common sufficiently divisible degrees
+for the finite list of weights. They can be realized by finite
+Galois cocycles and projective regular representations. Compare
+the marked arrays by a single system of equations with a common
+map at each vertex, as in \cite[\S2]{Paths} and
+\cite[Theorem~1.1]{Orbits}. In particular failure is searchable
+over a number field. The remaining parameters of this search,
+including the diagrams and the levels, are unbounded.

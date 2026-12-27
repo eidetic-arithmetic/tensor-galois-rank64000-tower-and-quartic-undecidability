@@ -1,0 +1,3 @@
+Jordan centralizer systems over Q and F101: 570 2809
+Marker and extremal shape checks: 4697
+Systematic matrices and nonzero differences: 1203 7582

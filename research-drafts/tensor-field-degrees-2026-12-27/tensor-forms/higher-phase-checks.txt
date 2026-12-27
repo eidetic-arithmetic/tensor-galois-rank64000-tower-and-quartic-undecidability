@@ -1,0 +1,8 @@
+Modular solver: 180 mixed-order and empty systems match enumeration; each certificate replayed
+Simultaneous lifting: 80 exact requests on 34 edges, distinct parallel fibers, and spare-edge routing
+Original letters: 24 bit systems match direct t enumeration; full and translation phase graphs agree; odd triangle passes
+Arbitrary pointed alphabet: the full permutation graph certifies a nonzero obstruction
+Nontrivial involution: diagonal Brauer restriction and swapped colors give matching graph and original-letter verdicts
+Conditional phases: all eight interaction masks match a direct bit oracle; below-context subgroup detects the obstruction
+Fourier hypotheses: exact zero obstruction, mixed support, non-root ratio, and nonquadratic phase distinguished
+Explicit order-two loss with order-three colors: 73 product convolutions, 8 facet permutations, no input correction

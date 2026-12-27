@@ -1,0 +1,133 @@
+\begin{abstract}
+A comparison after multiplying by a sum of tensors can permute
+arbitrarily many summands. We remove that permutation from the
+cancellation problem. Over a finite extension look at the fixed
+full blocks of the multiplier. Each block either identifies a
+pair of single blocks or lies in a packet whose roots of unity
+sum to zero. Inside a packet only equality of two bounded powers
+on a common block is needed. One simultaneous nonvanishing test
+keeps these conditions from interfering. This gives a bound for
+the number of full blocks required, relative to the field detecting
+a failure. It applies to arbitrary dependencies and arithmetic
+classes. We also reduce systems on differences of tensors to
+scalar tests, and combine any finite family of cancellation
+questions into one positive multiplier.
+\end{abstract}
+
+\section{How can the full blocks be permuted?}\label{bk:main}
+
+Fix a field $k$ of characteristic zero and a finite ordered set
+$V$ of at least three sites. Use nonzero concise tensors of
+arbitrary format. Thus each single-site flattening has full rank
+on that site. Use independent invertible linear maps at the
+sites. Write $RT$ for tensor product with the legs regrouped at
+each site and $R\oplus T$ for direct sum at every site. A
+\emph{form} becomes over $\kk$ a product
+\[
+     \prod_{H\subseteq V,\ |H|\ge2}D_H(a_H),\qquad
+       D_H(a)=\sum_{j=1}^a\bigotimes_{i\in H}e_{i,j},
+\]
+with trivial legs off $H$. We use finite direct sums of forms
+as multipliers. For example, for a single form $A$ the question
+is whether $AR\simeq AS$ implies $R\simeq S$ for all inputs.
+
+A \emph{full block} is a primitive direct summand over $\kk$,
+using all the sites. Call a tensor \emph{absolute} if it has
+one full block. For a form the full blocks are given by its
+full digit on $V$. Thus it is absolute exactly when $a_V=1$.
+For a finite extension $E/k$ in $\kk$, let $\rho_E(T)$ be the
+formal sum of the full blocks fixed by $\Gal(\kk/E)$, each
+taken with its actual $E$-structure. The multiplicities matter.
+For a multiplier $A$ this gives a list of absolute forms
+\[
+                    \rho_E(A)=[a_1]+\cdots+[a_r].
+\]
+The list may be empty or have repetitions. Here $a_i$ denotes
+a form over $E$, as distinguished from the numerical sizes
+$a_H$ indexed by sets of sites. Formal sums use the isomorphism
+classes as a basis and $[x][y]=[xy]$.
+
+A \emph{pair array} is an assembled tensor whose incidence
+array becomes a product of split pairs in simultaneous bases
+at all vertices, with pair sizes allowed to vary on components.
+We recall the precise convention in \S\ref{bk:marks}. Its
+incidence diagram can be arbitrary subject to separation.
+In particular it need not be the diagram of a form.
+Write $\xi_i$ for the class of $a_i$ of
+\cite[Theorem~1.1]{Forms}. Use
+\[
+ e=\operatorname{lcm}_i\ord\xi_i,\qquad
+ b=\begin{cases}1&e=1,\\\operatorname{lcm}(2,e)&e>1.\end{cases}
+\]
+Use $e=1$ for the empty list. Any common multiple of the
+orders may be used in place of $e$.
+
+\begin{thm}[Single-block test]\label{bk:test}
+The multiplier $A$ fails to cancel if and only if the following
+choices can be made over some finite $E/k$.
+\begin{enumerate}
+\item Choose a subset $S\subseteq [r]$. For $j\notin S$
+choose two absolute pair arrays $U_j,V_j$ over $E$ with
+\begin{equation}\label{bk:outside}
+                       a_j U_j\simeq a_j V_j .
+\end{equation}
+\item Partition $S$ into packets. In each packet choose a
+leader and denote by $l(i)$ the leader of the packet containing
+$i$. Choose $b$th roots of unity $\omega_i$ in $\C$, one at
+each $i\in S$, equal to one at the leaders, with sum zero in
+each packet. Use one absolute pair array $W$ over $E$ satisfying
+\begin{equation}\label{bk:inside}
+                      a_i^b W\simeq a_{l(i)}^b W
+                                 \qquad(i\in S).
+\end{equation}
+\item In the free complex vector space on absolute pair arrays
+over $E$ require the following product to be nonzero.
+\begin{align}
+ Z={}&[W]\prod_{i\in S}[a_i]\!
+       \prod_{j\notin S}([U_j]-[V_j])
+       \prod_{\substack{i\in S\\i\ne l(i)}}F_i ,
+                                                 \label{bk:product}\\
+ F_i={}&\sum_{h=0}^{b-1}\omega_i^{-h}
+               [a_i]^h [a_{l(i)}]^{b-1-h} .       \label{bk:fourier}
+\end{align}
+\end{enumerate}
+Empty products are the class of the tensor unit. In particular
+no packet of size one is allowed. One can take $W=1$ if $S$
+is empty. The number of auxiliary absolute blocks in the test
+is at most $2r+1$.
+\end{thm}
+
+There is no unknown permutation of a list of full blocks in
+\eqref{bk:outside} or \eqref{bk:inside}. Every side is absolute.
+The final inequality is a finite collection of comparisons of
+absolute blocks once the choices are specified. Collect equal
+basis terms and use arithmetic in $\Q(\zeta_b)$. Alternatively,
+\S\ref{bk:marks} gives a version with one common scalar evaluation.
+For $b=1$ the only choice is $S=\varnothing$. For $b=2$ the
+packets can be taken to be pairs with signs $1,-1$, by matching
+the signs within each packet and using the same $W$. The
+nonvanishing for the new pairs follows at the common evaluation
+in the proof below.
+
+\begin{cor}[A bound for collisions]\label{bk:bound}
+Let $L/k$ be any finite Galois extension splitting the full label
+sets of the multiplier, and put $H=\Gal(EL/E)$ for a field in
+Theorem~\ref{bk:test}. Write $s=|S|$, let $p$ be the number
+of packets, and put
+\[
+        M=\varphi(b)\,2^{r-s} b^{s-p},\qquad
+        C_H=|H|\sum_{J\le H}|\mu(J,H)| ,
+\]
+where $\mu$ is the subgroup lattice M\"obius function.
+There are distinct pair arrays over $k$ identified by $A$ with
+at most $[E:k]\,C_H M^2$ geometric full blocks in total.
+When $E=k$ the square on $M$ can be omitted. If in addition
+all the full labels are rational, the bound is just $M$.
+\end{cor}
+
+The extension $L$ in this bound only concerns full labels.
+The result leaves open bounds for the detecting field $E$ and
+for the sizes \emph{inside} the auxiliary blocks. The path test
+of \cite[Theorem~2.1]{Paths} removes the tensor unknowns by a
+different method. Here we isolate the cost at the full support
+and allow signed linear questions as well.

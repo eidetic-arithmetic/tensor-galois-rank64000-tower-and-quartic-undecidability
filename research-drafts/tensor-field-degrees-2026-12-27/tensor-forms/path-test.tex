@@ -1,0 +1,206 @@
+\section{The finite tests}\label{pt:test}
+
+Use \cite[Theorem~1.1]{Forms} for the given multiplier $A$.
+Its diagram $P$ has readings
+\[
+             P_I=\prod_{J\supseteq I,\ |J|\ge3}[a_J]
+\]
+for every $I\subseteq V$, with projection maps and a finite Galois
+action preserving them. The action on one coordinate may depend
+on all its strict ancestors. This is the diagram of components of
+the incidence diagram with edges $P_\varnothing$ and vertices $P_i$.
+Indeed two assignments in one $I$ reading can be connected by
+changing one omitted digit at a time. Each change keeps the vertex
+at some site of $I$. We use $P$ also for this incidence diagram.
+It is separated. Component sets commute with products of diagrams.
+One can change one member of a pair of edges while keeping the
+other fixed.
+
+In addition to the diagram and pair sizes the datum of $A$ is its
+class $\xi\in H^2(k,Z_2(P))$, with the pair index bounds. Its
+marked array is the construction in Theorem~\ref{pa:realize}.
+Take an integer $m\ge1$ killing $\xi$, for example the degree of
+a Galois splitting field of the diagram times the least common
+multiple of the pair sizes \cite[Lemma~2.2]{Powers}. Fix a lift
+\[
+                     z\in Z^2(k,Z_2(P)[m])
+\]
+representing $\xi$. The torus $Z_2(P)$ has surjective $m$th power
+map on geometric points, so such a lift exists. We use the exact
+presentation
+\begin{equation}\label{pt:resolution}
+   T_4(P)[m]\xrightarrow{d_4} T_3(P)[m]
+         \xrightarrow{d_3} Z_2(P)[m]\longrightarrow 1 .
+\end{equation}
+The integral geometric splitting of the incidence complex in
+\cite[Lemma~2.1]{Forms} proves exactness also on these torsion groups.
+There is no assumption that $\xi$ lifts in cohomology to a list of
+Brauer classes on triples.
+
+\subsection{Steps and paths}\label{pt:steps}
+
+Take any two separated finite $\Gamma$-incidence diagrams $X,Y$
+and any equivariant diagram isomorphism
+\begin{equation}\label{pt:permutation}
+          \sigma:P\times X\xrightarrow{\ \sim\ }P\times Y .
+\end{equation}
+All diagrams here use $V$, have edges and have no isolated vertices.
+For every $I$ form a finite bipartite multigraph $G_I$ with sides
+$X_I$ and $Y_I$. Each equality
+\[
+                    \sigma_I(p,x)=(p',y)
+\]
+gives an oriented edge from $x$ to $y$ with readings $p$ at the
+start and $p'$ at the finish. For a reverse step interchange the
+readings. The graphs carry the Galois actions and projections to
+larger supports. We compose paths from right to left, cancelling
+immediate reversals. The resulting category of paths with all arrows
+invertible is the free groupoid of the graph.
+
+At level $n\ge m$ take paths with the same endpoints modulo equality
+under every functor from the path groupoid to a group of order at most
+$n$, viewed as a one-object groupoid. This is a finite groupoid. Indeed
+test one group of each isomorphism type, assigning its elements
+arbitrarily to edges and their inverses to reverse edges. Keep
+endpoints and close the finite lists under composition. These
+quotients respect all graph maps. Their inverse limit is called
+the profinite path groupoid. On a vertex group the topology is its
+full profinite topology, since an arbitrary map of its loops to a
+finite group extends by choosing paths to the other vertices of
+its component. In particular ordinary paths are dense.
+
+Fix a third separated diagram $Q$. The objects of our test groupoid
+$\cG_n$ are the disjoint union of the two sets of equivariant maps
+\[
+                  Q\to X,\qquad Q\to Y .
+\]
+For two objects $x,y$ an arrow $w:x\to y$ assigns to each $|I|\ge3$
+and each $q\in Q_I$ a level-$n$ path
+\begin{equation}\label{pt:system}
+          w_{I,q}:x_I(q)\longrightarrow y_I(q)
+                       \quad\text{in }G_I .
+\end{equation}
+All paths must commute with Galois and projection to larger supports.
+This is ordinary equality in the indicated finite quotients.
+Composition is componentwise. One can equivalently choose paths on
+triples and require the same readings at each of their common
+ancestors, including agreement from different components of a single
+triple. Use $\widehat{\cG}$ for the corresponding profinite system.
+
+\subsection{A weight for every path}\label{pt:weight}
+
+For any $I,q$ use the signed count of each reading along the path,
+taking the start reading of each step with sign $+1$ and its finish
+reading with sign $-1$. Reduction modulo $m$ is well defined at
+level $n$, by testing the cyclic group of order $m$. Evaluating
+functions into $\mu_m$ on these counts gives homomorphisms
+\[
+                    w_j:T_j(P)[m]\longrightarrow T_j(Q)[m],
+                               \qquad j\ge3.
+\]
+In multiplicative notation one takes the product of the start values
+divided by the product of the finish values. They commute with the
+boundary whenever both vertical maps have been defined. In particular
+$d_3 w_3 d_4=d_3 d_4 w_4=1$ in multiplicative notation.
+Equation~\eqref{pt:resolution} therefore gives a unique homomorphism
+\begin{equation}\label{pt:map}
+          w_*:Z_2(P)[m]\longrightarrow Z_2(Q)[m],
+            \qquad w_* d_3=d_3 w_3 .
+\end{equation}
+It is equivariant. Take as weight
+\begin{equation}\label{pt:value}
+             c(w)=[w_*z]\in H^2(k,Z_2(Q)),\qquad
+             t(w)=u_Q(c(w)).
+\end{equation}
+These are additive and multiplicative respectively under composition.
+Their possible values are finite, even as $n$ varies with $P,Q$
+fixed, since the homomorphisms in \eqref{pt:map} are between finite
+groups. The same construction works for any compatible family of
+paths indexed by components, whether or not its ends have been
+specified as diagram maps. If the paths are also given compatibly
+on pairs, $w_*$ is just signed evaluation on pairs restricted to
+$Z_2(P)[m]$, by \eqref{pt:resolution}.
+
+For each starting object $x$, count all arrows out of $x$ with their
+weights, separately for the two possible sides of the end. The test
+is the multiset identity
+\begin{equation}\label{pt:balance}
+     \sum_{y:Q\to X}\ \sum_{w:x\to y}[t(w)]
+              =\sum_{y:Q\to Y}\ \sum_{w:x\to y}[t(w)] .
+\end{equation}
+The brackets are a basis indexed by the normalized array classes.
+In particular no identification of the weights by an unmarked
+permutation is made at this stage.
+
+\begin{thm}[The path criterion]\label{pt:main}
+Let $k$ have characteristic zero. For any form $A$ the following are
+equivalent.
+\begin{enumerate}
+\item $A$ cancels against all concise tensors over $k$.
+\item $A$ cancels against all tensors assembled from the arrays of
+Theorem~\ref{pa:realize} on separated diagrams, with variable pair
+degrees allowed.
+\item For every $X,Y,\sigma,Q$ as above and every $n\ge m$,
+\eqref{pt:balance} holds at every starting object.
+\end{enumerate}
+In particular the answer is independent of the choices of $m,z$.
+Every failed test constructs witnesses as in condition 2.
+\end{thm}
+
+Over a number field a specified finite test is decidable. Equality of
+two normalized weights can be tested by choosing the same sufficiently
+divisible degrees in Theorem~\ref{pa:realize} and comparing the two
+marked arrays there. Uniform pair multiplication is injective.
+The data may be given by finite cocycles on extensions of the ground
+field. A common degree for the pair lifts can be obtained using
+the regular projective representation of a finite cocycle, or by
+enumerating lifts after restriction to the pair stabilizers. The
+marked comparison is a finite system of tensor equations with a
+common change at each vertex, hence an orbit test as in
+\cite[\S\S1--4]{Orbits}. This gives a search producing witnesses
+when cancellation fails. It does not bound the diagrams or the
+level needed for this search. The shorter tests of \cite{Cancel}
+are useful in cases where termination is known.
+
+\begin{lem}[Passing to the limit]\label{pt:limit}
+For fixed $X,Y,\sigma,Q$, condition \eqref{pt:balance} at every
+level is equivalent to the same condition in $\widehat{\cG}$ with
+just one copy of each attainable pair (end, weight) for each
+starting object. In a connected component of this last weighted
+groupoid suppose elements $r_x$ of a set carrying an action of
+the group of weights satisfy
+\[
+                     r_y=t(w)r_x \quad(w:x\to y).
+\]
+Then the two multisets of the $r_y$, counted once per object in
+that component and separated by side, agree.
+\end{lem}
+\begin{proof}
+Replace every arrow by its two ends and its weight. This gives
+finite groupoids with the same objects. At a fixed level the
+multiplicity removed from every attainable (end, weight) for a
+given start is the order of the kernel on loops at that start,
+since any two arrows with the same data differ by such a loop.
+The images decrease with $n$ inside a fixed finite set. Their
+eventual value is the image of $\widehat{\cG}$ by compactness.
+This proves the forward implication. Conversely a larger image
+contains the smaller as a subgroupoid on the same objects. For
+one start in the larger groupoid partition outgoing arrows into
+orbits under postcomposition by the smaller groupoid. Each orbit
+is a translate of the outgoing arrows at one object of the smaller
+one, by cancellation of arrows. Thus balance persists. For the
+final assertion apply the equal multisets of weights to $r_x$
+and divide all multiplicities by the common order of the group
+of loop weights in the component.
+\end{proof}
+
+\paragraph{A first failure.}
+On four sites let the multiplier have two rational full labels
+and a single triangle carrying colors zero and $\alpha$, respectively,
+where $\alpha\in\Br(k)$ has order two. Take admissible pair degrees.
+Use one-edge diagrams $X,Y,Q$ and interchange the two full labels in
+\eqref{pt:permutation}. Take $m=2$. Every step contributes the same
+triangle class $\alpha$, including a reverse step. Thus every weight
+on return is trivial and every weight on crossing is the nonsplit
+triangle. They are different by projection to a pair matrix algebra.
+The test fails already at level two.

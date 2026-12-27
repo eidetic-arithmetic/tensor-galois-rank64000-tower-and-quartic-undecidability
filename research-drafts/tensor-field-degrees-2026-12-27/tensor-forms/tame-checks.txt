@@ -1,0 +1,8 @@
+tame tops: actions 4774, subgroups 281681
+away from p: actions 9046, subgroups 734168
+unpruned partitions 36, shortcut comparisons 2880, successes 2053
+unpruned joint comparisons 168, successes 152
+ground field cases: 342
+dyadic list at degree 42: (42, 384, 392, 2097152)
+degree 42, allowed residue degrees through 16: [1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16]
+degree 110, allowed residue degrees through 16: [2, 4, 6, 8, 12, 14, 16]

@@ -1,0 +1,142 @@
+\section{Returning to the ground field}\label{bk:descent}
+
+Multiplication at a fixed full block forgets the other full
+orbits. Two operations recover an actual collision. The first
+kills nonfixed orbits by a rational combination of field traces.
+The second avoids cancellation among the conjugates of a signed
+difference.
+
+Call an integral linear combination of forms a \emph{coefficient}.
+When using a difference of tensors $D=R-S$ an equation $pD=0$
+has its ordinary meaning after moving negative terms to the other
+side. We allow passage to direct sums, so a difference can be
+represented with both sides nonempty by adding the same summand.
+Full direct sum is cancellative on arbitrary concise tensors by
+the full orbit decomposition. Two such differences are equal
+precisely when their cross sums are isomorphic.
+
+\begin{thm}[One field of detection]\label{bk:field}
+For coefficients $p_1,\ldots,p_h,q$ over $k$, the following
+are equivalent.
+\begin{enumerate}
+\item Some difference $D$ of arbitrary concise tensors has
+$p_jD=0$ for every $j$ and $qD\ne0$.
+\item Such a difference exists among pair arrays.
+\item For some finite $E/k$ there exists $x\in\Ab(E)$ with
+\[
+                \rho_E(p_j)x=0\quad\text{for all }j,\qquad
+                \rho_E(q)x\ne0 .
+\]
+\end{enumerate}
+In the third condition one can use Theorem~\ref{bk:scalar}
+on the list of blocks of the fixed terms of all the $p_j$.
+\end{thm}
+
+\begin{proof}
+For $1\Rightarrow2$ use \cite[Theorem~1.1]{Linear} with variables
+$R,S$ after moving the signs. An empty comparison $0=0$ is dropped.
+This gives pair arrays simultaneously for the given equations
+and failure. The implication $2\Rightarrow3$ follows from
+separation by the $\rho_E$.
+
+Assume 3. Use Theorem~\ref{bk:scalar} to take $x$ integral.
+Let $L/k$ be a finite Galois extension splitting the full labels
+of the forms in the $p_j$, and let $H=\Gal(EL/E)$.
+For an $H$-set $B$ let $[B]$ act by the full trace tensor
+on its letters. For instance $H/J$ acts by the direct sum over
+the embeddings of $(EL)^J$ with its natural descent.
+Use the integral Burnside element
+\begin{equation}\label{bk:idempotent}
+                u_H=\sum_{J\le H}|J|\mu(J,H)[H/J].
+\end{equation}
+Its fixed count at $H$ is $|H|$ and at every proper subgroup
+is zero. Indeed at a subgroup $K$ its mark is
+$\sum_{g\in H}\sum_{J\supseteq g^{-1}Kg}\mu(J,H)$.
+It restricts to zero on every proper subgroup by triangularity
+of the table of fixed counts on transitive sets.
+
+View $x$ as a virtual sum of absolute blocks in $\Ta(E)$.
+For an individual coefficient $p_j$, multiplication by $u_H$
+kills every nonfixed full orbit of $(p_j)_E$. To see this,
+restrict the full trace to the stabilizer of a representative
+of that orbit, then sum the products over the orbit. The trace
+has restricted to zero. The other orbits are exactly the terms
+of $\rho_E(p_j)$. Thus
+\[
+                         (p_j)_E\,u_H x=0 .
+\]
+The same identity holds after multiplying by $x^*$. Transfer by
+full direct sum over the embeddings $E\to\kk$ with its natural
+Galois action. This additive operation $\induc_{E/k}$ satisfies
+\[
+              p\,\induc_{E/k}(y)=\induc_{E/k}(p_E y)
+\]
+for every coefficient over $k$, by distributivity and descent.
+Consequently the integral virtual tensor
+\[
+                     D=\induc_{E/k}(u_H x x^*)
+\]
+satisfies all the required equations.
+
+We check that $qD\ne0$. In the $E$-fixed full record only
+embeddings $E\to E$ survive, and for those embeddings the
+fixed count in the transported trace is $|H|$. Hence
+\[
+      \rho_E(qD)=
+        |H|\,\rho_E(q)\!
+              \sum_{\sigma\in\Aut_k(E)}\sigma(x)\sigma(x)^* .
+\]
+This also treats a nonnormal extension $E/k$, since a geometric
+block in the induced sum has an embedding as part of its label.
+Choose a reading $\psi$ of Lemma~\ref{bk:separate} nonzero on
+$\rho_E(q)x$. The displayed sum evaluates to a sum of nonnegative
+real numbers, strictly positive at the identity term. This proves
+the distinction. For $E=k$ one may simply use $u_H x$ and its
+ground-field fixed record. Taking positive and negative parts
+as full orbit sums now proves 1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bk:test} and Corollary~\ref{bk:bound}]
+Apply Theorem~\ref{bk:field} with $p_1=A$ and $q=1$, and then
+Theorem~\ref{bk:scalar}. All coefficients in the fixed list
+are one when repetitions are kept. This gives exactly
+\eqref{bk:outside}--\eqref{bk:fourier}.
+
+The sum of absolute multiplicities of the integral $x$ is
+bounded by $M$. Taking the product with $x^*$ at most squares
+that bound. In \eqref{bk:idempotent} the sum of absolute
+multiplicities weighted by geometric size is bounded by
+$\sum_J |J|\,|\mu(J,H)|[H:J]=C_H$. Induction multiplies
+geometric size by $[E:k]$. Any simplification of the resulting
+formal expression can only lower these bounds. In a nonzero
+difference killed by the nonempty multiplier $A$ both signs
+occur, since geometric full block counts are additive and
+multiplicative and positive on a nonempty list. Thus no padding
+is required. At $E=k$ omit $x^*$ as above, and for rational
+full labels take $L=k$ in that case.
+\end{proof}
+
+\begin{cor}[One positive multiplier for a family]\label{bk:gram}
+For any finite nonempty list of multipliers $A_j$ and arbitrary
+concise inputs $R,S$,
+\[
+  A_jR\simeq A_j S\text{ for every }j
+       \quad\Longleftrightarrow\quad
+     \left(\bigoplus_j A_j^* A_j\right) R
+             \simeq\left(\bigoplus_j A_j^* A_j\right) S .
+\]
+\end{cor}
+\begin{proof}
+One direction follows by multiplication and summation.
+A failure of the other direction would have a witness among
+pair arrays by \cite[Theorem~1.1]{Linear}. Put $D=R-S$ there
+and multiply the equation by $D^*$. The result is
+$\sum_j (A_jD)^*(A_jD)=0$, so every $A_jD$ vanishes by
+Lemma~\ref{bk:separate}.
+\end{proof}
+
+This identity uses actual positive direct sums. For a single
+form it says that multiplying also by the form with opposite
+class loses no additional comparisons. In particular the two
+forms have the same kernel on \emph{all} concise tensors, by
+applying the assertion to each separately.

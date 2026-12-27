@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Exact stabilizers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Exact stabilizers}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\title{Exact stabilizers on three sites\\[4pt]\large Independent changes, simple algebras and descent over rings}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every bilinear product in rank $n$ gives a unital product in rank $4n+5$ whose independent three-site comparisons are precisely two scalars and an isomorphism of the original product. This holds after arbitrary base change, including in characteristic two and over nonreduced rings. The new algebras are absolutely simple on field fibers. Consequently every flat closed subgroup $H$ of a general linear group over a field or Dedekind domain occurs as the full stabilizer of an ordinary cube modulo the unavoidable scalar kernel. We recover the group scheme, the comparison varieties with composition, and all forms. On free sites over a Dedekind domain the only extra classes are two torsion line bundles of explicitly bounded order. Over number fields this makes every connected torsor splitting predicate a comparison with a torus as its entire stabilizer.
+\end{abstract}
+
+\section{How few extra symmetries are possible?}
+An algebra here is a finite locally free module with a bilinear product. We specify separately any unit or associativity requirement. For a product $M$ on a module $A$ a tensor comparison to $M'$ is a triple of invertible linear maps satisfying
+\begin{equation}\label{iso}
+                       M'(Px,Qy)=R M(x,y).
+\end{equation}
+The third factor acts on the output, so the change on a dual variable is $R^{-\mathsf t}$. The kernel of the general linear action on three sites contains
+\[
+                     (c I,d I,cd I),\qquad c,d\in\Gm .
+\]
+These two scalars survive for every product. We will realize any prescribed group with exactly these additional symmetries.
+
+\begin{thm}[Exact comparison]\label{exact}
+Let $B$ be an algebra of constant positive rank $n$ over any commutative ring $S$. The construction below gives a unital algebra $A(B)$ of rank $4n+5$, compatible with base change. For any two such inputs, as functors on $S$-algebras,
+\begin{align}
+  \Iso_{\rm alg}(B,B')&\simeq\Iso_{\rm alg}(A(B),A(B')),\\
+  \Gm^2\times\Iso_{\rm alg}(B,B')&\simeq\Iso_{\rm tens}(A(B),A(B')).\label{product}
+\end{align}
+The maps respect identities and composition. If $g$ induces $H_g$ on the new algebra, the second map takes $(c,d,g)$ to
+\[
+                            (cH_g,dH_g,cdH_g).
+\]
+The output algebra has absolutely simple field fibers. Its multiplication tensor is concise on every field fiber and has scalar centroid after every base change.
+\end{thm}
+
+\begin{thm}[Every group with the scalar kernel]\label{all}
+Let $S$ be a field or a Dedekind domain and $H\subseteq\GL_{n,S}$ any flat closed subgroup. There is a finite free unital algebra $A$ over $S$, absolutely simple on fibers, with
+\[
+                  \Aut_{\rm alg}(A)=H,\qquad
+                   \Stab_{\rm tens}(A)=\Gm^2\times H
+\]
+as group schemes. Its rank $N$ can be taken to be any sufficiently large integer congruent to $1$ modulo $4$. For every field $K$ over $S$, the forms of the tensor are classified by $H^1(K,H)$. For two right torsors $P,Q$ the associated forms have comparison scheme
+\[
+                  \Gm^2\times\Iso_H(P,Q).
+\]
+The same assertion holds for these associated forms over rings, with the line bundle correction for arbitrary forms in \S\ref{descent}.
+\end{thm}
+
+\paragraph{Context.}
+Realizing groups by common changes of basis on an algebra has a long history \cite{GP,Milne}. The finite \'etale construction in \cite{II} also keeps a coset reading. For independent sites, the seven-vertex construction \cite[Theorem 1.1]{Comparisons} and its integral successor \cite[Theorem 1.1]{Realization} use associative unital algebras. Those always admit the independent transformations $(L_a,I,L_a)$ for left multiplication by units $a$. In rank greater than one this already gives extra directions at the identity, taking $a=1+\epsilon x$ over the dual numbers. We allow nonassociative products. The construction starts from the unit and scalar-valued pairing in \cite[Theorem 1.1]{Norms}. An additional bilinear operation with values in a common annihilator allows arbitrary equations. We prove the full comparison identity on arbitrary rings directly.
+
+\section{The product}\label{table}
+Write $P_B$ for the input product and $B^\vee$ for the module dual. Put
+\[
+ V=B\oplus B^\vee\oplus S w,\qquad
+ D=V^\vee,\qquad
+ L=V\oplus S e,\qquad L^\vee=D\oplus S f,\qquad
+ W=L\oplus L^\vee .
+\]
+In particular $f(e)=1$ and $f(V)=0$. Write a vector $x$ of $W$ with components $x_V,x_e,x_D,x_f$, and use $x_B,x_*,x_w$ for the components of $x_V$. Here $x_*$ is a covector on $B$. Define
+\begin{align}
+  b(x,y)&=x_D(y_V)+x_f y_e ,\label{b}\\
+  j(x,z)&=x_*(z_B)+x_w z_w,\label{j}\\
+  T(x,y,z)&=z_*\big(P_B(x_B,y_B)+y_w x_B\big)+x_w y_w z_w,\label{T}\\
+  C(x,y)(z)&=T(x,y,z)+(y_e+y_f)j(x,z)\quad(z\in V).\label{C}
+\end{align}
+In the last three formulas unused components are ignored. In particular $C$ takes values in $D$. On the module $A(B)=S1\oplus W$ use
+\begin{equation}\label{formula}
+           (s,x)(t,y)=(st+b(x,y),\ sy+tx+C(x,y)).
+\end{equation}
+The element $1=(1,0)$ is a two-sided unit. The output rank is $4n+5$.
+
+Here are the features of the table used below.
+\begin{enumerate}
+\item The left and right radicals of $b$ are $L$ and $L^\vee$. The pairing $b+b^{\mathsf t}$ is perfect, as its matrix interchanges the two dual summands. This holds also in characteristic two.
+\item $C$ uses only $x_V$ in its first variable and vanishes if either input belongs to $D$. Moreover $C(-,e-f)=0$. Its image spans $D$, since $C(B^\vee,e)$, $C(w,e)$ and $C(B,w)$ give the three summands.
+\item For any invertible map $g:B\to B'$ respecting the products, put
+\[
+ G=g\oplus(g^{-1})^\vee\oplus1,\qquad
+ H_g=1\oplus(G\oplus1)\oplus((G^{-1})^\vee\oplus1).
+\]
+Then $H_g$ is an algebra isomorphism by substitution. Its determinant for an automorphism is one.
+\end{enumerate}
+
+\begin{lem}[Simplicity and the input hyperplanes]\label{fields}
+Over any field the algebra is simple. Under an independent comparison each of the first two maps preserves the indicated hyperplane $W$.
+\end{lem}
+\begin{proof}
+Let $r=\dim V$. Left or right multiplication by $(s,x)$ with $s\ne0$ has rank at least $\dim W=2r+2$, since its $W$-to-$W$ block is a nonzero scalar plus an operator of square zero. For $s=0$ the image lies in the span of $1,x,D$, of dimension at most $r+2$. This recovers $W$ on both inputs from the tensor. A two-sided ideal contained in $W$ is zero by the two radicals of $b$. Any other proper ideal must have codimension one by the rank bound. The unital quotient map to the field would give a functional $\lambda$ on $W$ with
+\[
+                    b(x,y)+\lambda(C(x,y))=\lambda(x)\lambda(y).
+\]
+On $L^\vee\times L$ the left side has rank $r+1$ and the right side at most one. This is impossible.
+\end{proof}
+
+\section{Recovering exactly one change of basis}\label{recover}
+The next proof first treats field points and then removes possible extra transformations over rings. All primes, including two and three, are allowed. Primes on symbols refer to the second product.
+
+\subsection{The calculation for a comparison preserving the hyperplanes}
+Suppose that $P,Q$ preserve $W$ and induce isomorphisms on $W$ and on its quotient. Divide them by the units they induce on the quotient and divide $R$ by the product of these units. Write the normalized maps as
+\begin{align*}
+ P(s,x)&=(s,hx+s u),& Q(t,y)&=(t,ly+t v),\\
+ R(s,x)&=(a s+\lambda(x),\ s\zeta+M x).
+\end{align*}
+Equating mixed terms, the $st$ term, and the $W$ part of the product of two vectors in $W$ gives
+\begin{align}
+ Mx&=hx+C'(hx,v)=lx+C'(u,lx),\label{M}\\
+ \lambda(x)&=b'(hx,v)=b'(u,lx),\label{lambda}\\
+ \zeta&=u+v+C'(u,v),\qquad a=1+b'(u,v),\label{zeta}\\
+ C'(hx,ly)&=\zeta b(x,y)+M C(x,y).\label{two}
+\end{align}
+In particular $M$ is invertible since each perturbation in \eqref{M} is the identity plus a square-zero operator applied to an invertible map.
+
+Over a field, $\zeta=0$. Otherwise apply a functional nonzero on $\zeta$ to \eqref{two} and restrict to $L^\vee\times L$. On this rectangle $C=0$, so the resulting form has rank $r+1$. The left side factors in the first variable through $V'$ of dimension $r$.
+
+Over any ring under the present hyperplane hypotheses, \emph{if} $\zeta=0$ then $M D=D'$ by \eqref{two} and surjectivity of the linearizations of $C,C'$. For $Mx\in D'$ both $hx$ and $lx$ equal $Mx$ by \eqref{M} and the annihilator property. Equation \eqref{lambda} gives
+\[
+                      b'(d,v)=b'(u,d)=0\quad(d\in D'),
+\]
+so $v_{V'}=0$. Now \eqref{zeta} implies $u_{V'}=0$, hence $C'(u,v)=0$ and $v=-u$. As $hx$ and $lx$ differ from $Mx$ by vectors in $D'$, \eqref{lambda} becomes
+\[
+                       b'(Mx,u)+b'(u,Mx)=0\quad(x\in W).
+\]
+The pairing $b'+(b')^{\mathsf t}$ is perfect. Thus $u=v=0$. No division by two occurs. Consequently $a=1$, $\lambda=0$, $h=l=M$, and the normalized maps are all $1\oplus M$, where
+\begin{equation}\label{both}
+           b'(Mx,My)=b(x,y),\qquad C'(Mx,My)=M C(x,y).
+\end{equation}
+In particular $M$ carries the two radicals $L,L^\vee$ onto their counterparts and takes $D$ onto $D'$. Within $L$, the annihilator of $D$ is $S e$. Hence $M$ takes the line on $e$ to the line on $e'$ as well.
+
+\subsection{Eliminating all additional transformations over rings}
+We may localize the base ring at each maximal ideal. Work over the resulting local ring. On the residue field we have already proved the normalized form \eqref{both}, by Lemma \ref{fields} and the preceding calculation. The two scalar entries on $1$ are therefore units upstairs. Normalize by these entries. The $W$ blocks $h,l$ are invertible, but initially the input maps may have the form
+\[
+       P(s,x)=(s+\rho(x),hx+s u),\quad
+       Q(t,y)=(t+\tau(y),ly+t v).
+\]
+Use the same notation as before for $R$ and write a bar for projection to $W'/D'$. On the two hyperplanes we have
+\begin{equation}\label{leaks}
+       \rho(x)\overline{ly}+\tau(y)\overline{hx}
+         =\bar\zeta b(x,y)+\overline{M C(x,y)} .
+\end{equation}
+For $x=e$ the right side vanishes. The vector $\overline{he}$ is unimodular, by the residue field calculation on the $e$ line. Choose $y$ so that $\overline{ly}$ and $\overline{he}$ are part of a basis, possible by surjectivity of $\bar l$ and the rank of $W'/D'$. This gives $\rho(e)=0$, then $\tau=0$ on every $y$.
+
+Take $x\in D,y=e$ to get $\rho(D)=0$, since $\overline{le}$ is also unimodular. Taking $x\in D,y\in V$ with $b(x,y)=1$ gives $\bar\zeta=0$. Finally put $y=e-f$. We have $C(-,e-f)=0$ and $\overline{l(e-f)}$ is unimodular by reduction, as $l$ carries both radicals and the line on $e$ to their counterparts on the residue field. This proves $\rho=0$.
+
+We can now use \eqref{two} over the ring. Take $x=f$ and $y=l^{-1}(e'-f')$. Then $C'(hx,ly)=0$ and $C(x,y)=0$. The scalar $b(f,y)$ is a unit, since the $e$ coordinate of $y$ is nonzero modulo the maximal ideal by the same two radical identities and the line on $e$. Thus $\zeta=0$ itself. The preceding calculation gives \eqref{both} over the ring. This argument tests nilpotent entries directly. Equality of the ranks on field fibers alone would not suffice.
+
+\subsection{The last equations}
+On $L$ write $M(x)=A x+u_0(x)e'$ for $x\in V$, $M(e)=t e'$, with $A:V\to V'$ invertible and $t$ a unit. The map on $L^\vee$ is forced to be the inverse dual. Thus $M(f)=t^{-1}f'$ modulo $D'$ and the action on $D$ is the inverse dual of $A$. Evaluating the second equality of \eqref{both} on $V\times S e$, on $V\times S f$, and on $V\times V$ gives
+\begin{align}
+ t j'(Ax,Az)&=j(x,z)=t^{-1}j'(Ax,Az),\label{tj}\\
+ T'(Ax,Ay,Az)+u_0(y)j'(Ax,Az)&=T(x,y,z).\label{Tiso}
+\end{align}
+In particular $t^2=1$ by taking $x=z=w$. The left and right radicals of $j$ are $B$ and $B^\vee$. Their cross pairing is perfect. The line $S w$ is recovered by requiring $j(B^\vee,x)=j(x,B)=0$. Therefore
+\[
+             A=g\oplus t^{-1}(g^{-1})^\vee\oplus\lambda_0,\qquad
+                          t\lambda_0^2=1.
+\]
+Taking $x\in B^\vee,z\in B$ in \eqref{Tiso} kills both $T$ terms and gives $u_0=0$. Here we use the positive rank of $B$, so the evaluation pairing has values spanning the ring. Taking $x=y=z=w$ now gives $\lambda_0^3=1$. As $\lambda_0^4=1$ too, $\lambda_0=t=1$ over every ring. Taking $x,y\in B,z\in B^\vee$ gives exactly
+\[
+                      P_{B'}(g x,g y)=g P_B(x,y).
+\]
+This proves \eqref{product}. All maps are prescribed by the comparison, so the local identities glue, respect composition and commute with arbitrary base change. An algebra isomorphism is the diagonal case $P=Q=R$ and has $c=d=1$.
+
+\paragraph{Centroid.}
+If $(U,V_0,W_0)$ is in the centroid, then
+$M(Ux,y)=M(x,V_0 y)=W_0 M(x,y)$. Over the dual numbers
+$(1+\epsilon U,1,1+\epsilon W_0)$ is a tensor automorphism. The second map forces $H_g$ to be scalar, hence the identity since it fixes the unit. Thus $U=W_0$ is scalar. The other equality forces the same scalar on $V_0$. Concision follows from the two-sided unit. This completes Theorem \ref{exact}.
+
+\section{Encoding a group over the base}\label{diagram}
+We include an elementary construction of the input algebra $B$. This avoids a field-size restriction, even at the smallest residue fields.
+
+\begin{lem}[Prescribing simultaneous maps]\label{arrows}
+Consider finitely many finite locally free modules of constant positive ranks, with finitely many specified linear and bilinear maps between them. A comparison uses one isomorphism per named module and preserves all the maps. There is a single bilinear product whose algebra isomorphisms between two such systems with the same ranks, names and arrows are exactly these comparisons, compatibly with composition and arbitrary base change.
+\end{lem}
+\begin{proof}
+Duplicate an input module when necessary so that each ordered pair of inputs is used in at most one bilinear map. Add identity arrows to the copies. Encode any desired fixed vector by an arrow from a copy of the base ring with its usual multiplication. For each linear arrow $F:X\to Y$ introduce its own new rank-one vertex with generator $v$, products $v^2=v$ and $v x=F(x)$. An invertible scalar preserving the first product is one. If the arrow is an endomorphism the same rule applies. In this way everything is a product $\mu:U\times U\to U$ on a sum $U=\bigoplus_{i=1}^h U_i$, with unlisted products zero. Comparisons of the original system are exactly comparisons of $\mu$ preserving the labelled summands.
+
+To force those labels, let $E=S^{h+1}$ have coordinate idempotents $p_0,\ldots,p_h$. Take $B=E\oplus U$ with the given products on its summands and the following mixed products, where $\pi_i$ projects to $U_i$:
+\[
+  p_i x=\pi_i x,\qquad x p_i=\sum_{j=i}^h\pi_j x\quad(1\le i\le h),
+  \qquad p_0 x=0,\qquad x p_0=-\sum_{i=1}^h x p_i .
+\]
+Then $p=\sum_{i=0}^h p_i$ is the unique left unit. In fact any left annihilator has zero $E$ component by multiplication on the right by $p$, and then vanishes since $x p_1=x$ on $U$. Right multiplication by $p$ is projection to $E$, so $E,U$ are intrinsic. Over a local ring a comparison permutes the coordinate idempotents of $E$, as the only scalar idempotents are zero and one. The idempotent $p_0$ alone acts by zero on $U$ on the left. The other right multiplication ranks on $U$ decrease strictly with $i$. Thus every idempotent is fixed and the left actions give the required summands. Localizing proves the assertion over all rings. Conversely any labelled comparison extends by the identity on $E$. All auxiliary maps are forced.
+\end{proof}
+
+\paragraph{Controlling the size.}
+One can add a new independent vertex of rank one with the ordinary ring product. This increases the rank of $B$ by two, including its new idempotent in $E$. One can also add a rank-two vertex with basis $a,b$ and table
+\[
+                    a^2=a,\quad ab=b,\quad ba=0,\quad b^2=b .
+\]
+Its unique left unit is $a$, and the kernel of right multiplication by $a$ is the line on $b$. The only invertible scaling of $b$ preserving $b^2=b$ is one. This vertex increases the rank of $B$ by three. Hence every sufficiently large rank of $B$ occurs without changing the group.
+
+\begin{proof}[Construction in Theorem \ref{all}]
+We apply the homogeneous equations of \cite[Lemma 2.1]{Realization} with an explicit diagram. Choose defining equations of $H$ inside $\GL_n$, clearing powers of the determinant, and take $a\ge1$ bounding the degrees. Let $W_0$ be free on the symbols $z$ and $X_{ij}$ of a square matrix $X$. Include a fixed vector $z$ and $n$ maps from a single rank $n$ module to $W_0$ identifying its basis with each of the $n$ rows. The only allowed transformations are $z\mapsto z$ and $X\mapsto Xg$ with $g\in\GL_n$, using the convention $X_{ij}\mapsto\sum_l X_{il}g_{lj}$. Include the modules $S_j=\Sym^j W_0$ for $1\le j\le a$, with $S_1=W_0$, and all polynomial multiplications
+\[
+                 W_0\times S_j\longrightarrow S_{j+1}
+                              \qquad(1\le j<a).
+\]
+Their linearizations are surjective and remain so after base change. Thus the transformations in higher degrees are forced successively. Add the inclusion of
+\[
+      U_0=\ker\big(S_a\to S[H],\quad F\mapsto F(1,X)|_H\big)
+\]
+in $S_a$, omitting a zero module. The image of this map to the coordinate algebra is a finitely generated torsion-free module by flatness, hence projective. Therefore $U_0$ is a direct summand. This ensures that its inclusion continues to be an inclusion after all base changes.
+
+Over the coordinate algebra of $H$, the universal right translation preserves the kernel by the group law and flat base change. Inversion gives equality. This specializes to every $H$-point over every $S$-algebra. Conversely, if $g$ preserves the specified summand, translate the degree-$a$ homogenizations of the original defining polynomials and evaluate at $(1,I_n)$. Every element of the summand evaluates to zero there. Hence all defining equations hold at $g$. The action on $U_0$ is uniquely determined. This proves the assertion for the entire group functor, including possibly nonflat changes of the base. In particular the construction uses the base change of the given kernel, with no hypothesis that formation of a larger vanishing ideal commutes with that change.
+
+Use Lemma \ref{arrows} and Theorem \ref{exact}. The rank of the final algebra is $N=4(\rk U+h+1)+5$ with the notation of Lemma \ref{arrows}. It is free even if a summand used to construct $B$ is only projective. Indeed its module is
+\[
+                     S\oplus L\oplus L^\vee ,
+\]
+with trivial determinant, and one applies the Steinitz classification over a Dedekind domain \cite{Dedekind}. The rank variation above gives every sufficiently large $N\equiv1\bmod4$. This proves the group scheme and size assertions.
+\end{proof}
+
+\section{Forms and their witnesses}\label{descent}
+Use fppf descent, allowing the underlying three modules to descend as well as the tensor. For any $S$-algebra $R$ the result of Theorem \ref{all} gives
+\begin{equation}\label{forms}
+ H^1(R,\Stab_{\rm tens}(A))=
+                     H^1(R,H)\times\Pic(R)\times\Pic(R).
+\end{equation}
+Indeed the sheaf of comparisons to a form is the corresponding torsor, and conversely faithfully flat descent of modules and maps gives the form \cite{Descent}. Let $A_P$ be the algebra obtained by twisting via the common action of $H$ by algebra automorphisms, using a right torsor $P$. The triple $(P,I,J)$ in \eqref{forms} gives the product on modules
+\begin{equation}\label{modules}
+          (I\otimes A_P)\times(J\otimes A_P)
+                          \longrightarrow I\otimes J\otimes A_P .
+\end{equation}
+For the forms with trivial lines the entire comparison scheme is $\Gm^2\times\Iso_H(P,Q)$, by descent from \eqref{product}. With arbitrary lines replace the two scalar groups by the corresponding isomorphisms of lines. These identities preserve composition, as is clear after a common trivialization. In particular the field statements of Theorem \ref{all} follow. Over fields any witness can be normalized uniquely to an algebra isomorphism after choosing the two trivializations.
+
+\begin{cor}[Free sites]\label{free}
+On any Dedekind base $R$ over $S$, the classes of forms of the tensor on three free modules of rank $N$, up to independent changes, are
+\[
+                       H^1(R,H)\times\Pic(R)[N]^2 .
+\]
+If $\Pic(S)$ has finite exponent one can choose the size so that the two line choices disappear over $S$ itself.
+\end{cor}
+\begin{proof}
+The action on $A$ has determinant one, so $A_P$ has trivial determinant. The determinants of the three modules of \eqref{modules} are $I^N,J^N,(IJ)^N$. Now use the Steinitz classification. For the last assertion choose $N$ sufficiently large and congruent to one modulo both four and the exponent.
+\end{proof}
+
+\begin{cor}[A torus is the full stabilizer]\label{torus}
+Over a number field the splitting predicate on all finite extensions of any connected affine group torsor occurs as equivalence of two ordinary cubes with geometric stabilizer a torus. The cubes may be multiplication tensors of absolutely simple unital algebras. In particular the degree monoids for connected stabilizers and for torus stabilizers coincide.
+\end{cor}
+\begin{proof}
+By \cite[Theorem 5.1]{Realization} there is a torus $T$ and a torsor $P$ under $T$ with the prescribed splitting predicate, including all real exclusions. Use $H=T$ in Theorem \ref{all} and take the two forms for the trivial torsor and $P$. Over each extension the comparison scheme is $\Gm^2\times P$ by evaluation at the identity. The stabilizer is $\Gm^2\times T$, also after twisting since $T$ is commutative. Apply the inverse theorem of \cite{Connected} for the last assertion.
+\end{proof}
+
+\section{Small integral examples}\label{examples}
+For an integer $d\ge2$ and a unit $a$ use an input $B_a$ on a basis
+$h,x_1,\ldots,x_{d-1}$. Make $h$ a left unit and take the only other nonzero products to be
+\begin{equation}\label{cyc}
+      x_i x_1=x_{i+1}\ (1\le i<d-1),\qquad x_{d-1}x_1=a h .
+\end{equation}
+
+\begin{prop}\label{power}
+Over every base change the scheme of comparisons of $A(B_a)$ to $A(B_{a'})$ is the product of $\Gm^2$ and the scheme $r^d=a/a'$. The cube side is $4d+5$. The case $d=2$ yields two integral $13$-cubes for $a=-1$ and $a'=1$ which agree modulo two and disagree modulo four. The stabilizers are $\Gm^2\times\mu_d$.
+\end{prop}
+\begin{proof}
+Right multiplication by $x_1$ on $B_a$ is invertible, so the left unit $h$ is unique. The kernel $X$ of right multiplication by $h$ is the span of the $x_i$. The right annihilator of the restriction $X\times X\to B_a$ is the span of $x_i$ for $i\ge2$. Therefore an algebra comparison takes $x_1$ to $r x_1+\sum_{i\ge2}b_i x_i$ with $r$ invertible. For $d>2$ the image of $x_2$ lies in $X$, which by \eqref{cyc} forces $r a' b_{d-1}=0$. Successively the images of $x_j$, $2\le j\le d-1$, have $h$ coefficient $r^{j-1}a' b_{d-j+1}$ once the higher coefficients vanish, killing all the $b_i$. Thus $x_i$ maps to $r^i x_i$, and the last product forces $r^d a'=a$. This also covers $d=2$, where there are no higher coefficients. Apply Theorem \ref{exact}.
+\end{proof}
+
+\paragraph{Checks and independent equations.}
+The accompanying \texttt{exact-13.json} lists $43$ nonzero entries per cube. Over $\F_2$ we tested all $8192$ vectors as left and as right multipliers. In the hyperplane the left ranks reach six and the right ranks reach seven. Outside it the ranks are twelve or thirteen. For $d=2,\ldots,6$ and moduli two through $64$, the $6295$ unit choices give $317$ triples satisfying the full array equations for $a=-1,a'=1$, in exact agreement with the power equation. The tangent calculation solves
+\[
+          M(Xx,y)+M(x,Yy)-Z M(x,y)=0
+\]
+directly for independent matrices. In characteristics $2,3,5,7,11$ the dimension for the example of exponent $d$ is $2$ plus the indicator that the characteristic divides $d$.
+
+For the matrix algebra $B=\Mat_2$, the output has rank $21$. We checked composition with two noncommuting conjugations. In characteristics $2,3,5,7$ the independent tangent dimension is five and the common one is three. The tests also transport $48$ dense integer products by unimodular matrices and check the resulting $240$ comparisons and their recovery over the rationals and four finite rings, rejecting a change to one entry each time.
+
+\begin{thebibliography}{10}
+\bibitem{II} J. Gray, \TG{II}, \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/Tensor-Galois-II.tex\#L621}{inverse theorem, proof and earlier references}.
+\bibitem{GP} N. L. Gordeev and V. L. Popov, \href{https://annals.math.princeton.edu/2003/158-3/p08}{Automorphism groups of finite dimensional simple algebras}, \emph{Ann. of Math.} \textbf{158} (2003), 1041--1065.
+\bibitem{Dedekind} I. Reiner, \emph{Maximal Orders}, Academic Press, 1975, \S4, lattices over Dedekind domains.
+\bibitem{Descent} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/03O6}{Descent} and \href{https://stacks.math.columbia.edu/tag/023R}{fpqc descent of quasi-coherent sheaves}. See also J. S. Milne, \emph{\'Etale Cohomology}, Princeton University Press, 1980, Chapter III.
+\bibitem{Comparisons} \href{https://github.com/Jason1649/Math/blob/a46ea4bc6fb765b2c5df43bcd8905de844494343/research/tensor-galois/tensor-forms/Tensor-Comparisons.tex}{The arithmetic of comparisons}, Theorem 1.1 and Corollary 5.1.
+\bibitem{Connected} \href{https://github.com/Jason1649/Math/blob/d672a022b17ae80db72eecc60a3cebd4f567534b/research/tensor-galois/tensor-forms/Tensor-Connected.tex}{Connected stabilizers and the arithmetic of degrees}, Theorem 1.1, Corollary 1.2 and Theorem 1.3.
+\bibitem{Milne} J. S. Milne,
+\href{https://www.jmilne.org/math/articles/AUTO.pdf}{Algebraic groups as
+automorphism groups of algebras}, 23 January 2023, Theorem 1.
+\bibitem{Realization} \href{https://github.com/Jason1649/Math/blob/7913930a0c255a4ced5e603407d08a9877cef1b4/research/tensor-galois/tensor-forms/Tensor-Realization.tex}{One multiplication for an affine group}, Lemma 2.1 and Theorem 5.1.
+\bibitem{Norms} \href{https://github.com/Jason1649/Math/blob/345597e65ffa4892cc36633e3af66d741752ec50/research/tensor-galois/tensor-forms/Tensor-Norms.tex}{A norm equation in a single tensor}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

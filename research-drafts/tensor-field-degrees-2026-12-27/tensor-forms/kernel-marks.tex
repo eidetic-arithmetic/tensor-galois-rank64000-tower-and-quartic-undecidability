@@ -1,0 +1,159 @@
+\section{The two rings and their scalar readings}\label{bk:marks}
+
+\subsection{Incidence arrays and full direct sums}
+
+At a set of at least two sites the transport algebra consists
+of operators giving the same tensor when applied separately at
+any one of those sites. Conciseness makes each operator unique
+given that tensor. At three or more sites the algebra is
+commutative. Work over $\kk$. Decompose each site simultaneously
+by the primitive idempotents at its incident triples and keep
+the nonzero joint spaces. They give the vertices at that site
+of a finite incidence diagram. The occupied tuples of vertices
+give its edges, carrying the nonzero tensor components.
+For $I\subseteq V$ let $Q_I$ consist of the components of the
+edges of a diagram $Q$ under sharing a vertex at a site in $I$.
+Use $Q_i$ for vertices at $i$ and no isolated vertices. The
+diagram is separated if the edges have distinct vertex tuples
+and the readings in $Q_I$ for triples $I\ni i$ distinguish the
+vertices at each $i$. All sets have their Galois actions.
+
+We use the following facts from \cite[\S2]{Action},
+\cite[\S\S1,7]{Paths} and \cite[\S1]{Linear}.
+\begin{enumerate}
+\item Intrinsic diagrams are separated and multiply by Cartesian
+product. A diagram is connected if $Q_V$ is a singleton.
+Its full components are the primitive geometric summands.
+Indeed a full transport idempotent is a sum of primitive
+idempotents at each incident triple and so is constant on
+each geometric component. Conversely a component projector
+transports at every site. Full direct sum takes disjoint unions.
+\item On a separated diagram take an array with a space at
+every vertex and an incident tensor at every edge. In geometric
+bases require ordinary split pair products, simultaneously
+at all edges, with the degree of pair $ij$ specified at each
+element of $Q_{\{i,j\}}$. Require semilinear descent. These
+arrays assemble by direct sums at the sites to concise tensors
+having exactly the prescribed diagram. Isomorphism allows a
+diagram isomorphism and compatible changes of vertex bases.
+This is our class of pair arrays.
+\item For a fixed diagram the marked array class, with every
+edge and vertex fixed, is determined by its pair degrees $d$
+and a class $\beta$ in a torsion abelian group $B(Q)$.
+This is the group with scalar gluing in \cite[\S7]{Paths}.
+Each pair index must divide its indicated degree. Degrees
+multiply and classes add under pointwise tensor product.
+The data pull back along diagram maps. These statements
+about marked arrays also hold on diagrams without separation.
+No injectivity of recording just the pair Brauer classes is
+used here.
+\end{enumerate}
+
+In particular all forms are pair arrays and this property
+persists under products, direct sums and passage to individual
+full blocks over their fields. The operation $T\mapsto T^*$
+on pair arrays fixes diagrams and degrees and replaces
+$\beta$ by $-\beta$. The index bounds persist under negation.
+Naturality makes this a well-defined additive and multiplicative
+involution commuting with field extensions and transport.
+For forms it is just negation of the class with the same diagram.
+Throughout, $*$ refers to this operation.
+
+For a ground field $K$ as above write
+\[
+ \Ta(K)=\C\otimes_\Z K_0^\oplus(\text{pair arrays over }K),
+ \qquad
+ \Ab(K)=\C[M(K)]
+\]
+where $M(K)$ is the monoid of isomorphism classes of
+\emph{absolute} pair arrays over $K$. The first ring uses only
+the relations $[X\oplus Y]=[X]+[Y]$. Additively it has a basis
+given by full orbits, each consisting of a transitive set of
+geometric blocks with descent. Indeed a match on one block
+over its stabilizer field transports throughout its orbit and
+gives a rational comparison on their sum. The second ring has
+one basis vector per absolute class. Both extend $*$ by
+conjugating complex coefficients. A rational or integral
+element refers to the corresponding basis.
+
+For finite $E/K$ the operation
+\[
+                          \rho_E:\Ta(K)\to\Ab(E)
+\]
+is a ring homomorphism. A fixed pair of blocks in a Cartesian
+product is precisely a pair of fixed blocks. These maps jointly
+separate the first ring. For any finite set of terms use a
+finite Galois group acting on the full block sets. At the field
+of a subgroup remove the contributions of all strictly larger
+stabilizers in decreasing order of size. The remaining fixed
+blocks have this exact stabilizer. Their classes, grouped into
+orbits under the normalizer, recover the multiplicities of
+the full orbits, with a known positive factor for repetitions.
+This works with arbitrary complex coefficients.
+
+\subsection{Detecting a nonzero product on one incidence diagram}
+
+\begin{lem}[Positive degrees and unitary colors]\label{bk:separate}
+The ring $\Ab(K)$ has a separating family of homomorphisms
+$\psi:\Ab(K)\to\C$ satisfying
+$\psi(x^*)=\overline{\psi(x)}$. Hence $\Ta(K)$ and $\Ab(K)$
+are reduced rings. For either ring and any finite list $x_j$,
+\[
+         \sum_j x_j^*x_j=0\quad\Longleftrightarrow\quad
+                                    x_j=0\text{ for every }j .
+\]
+\end{lem}
+\begin{proof}
+Use a connected separated diagram $Q$. Send $[T]$ to the sum
+over equivariant diagram maps from $Q$ into the diagram of
+$T$ of the pair data $(d,\beta)$ of the pulled-back array,
+as basis elements of a monoid algebra. This is multiplicative
+since a map to a product is a pair of maps. We may enlarge
+the monoid to a group using positive rational degrees at each
+pair orbit, together with $B(Q)$. The classification keeps all
+the basis terms distinct when their marked arrays differ.
+
+These readings separate formal linear combinations of absolute
+blocks. One can use the subtraction by kernels of
+\cite[Lemma~2.2]{Action}. More directly, among the terms of
+a nonzero sum choose a diagram $Q$ of maximum total size,
+counting vertices and edges. Subtract the contributions of
+noninjective maps, partitioned by their exact kernels on
+vertices and edges. For this argument allow all connected source
+diagrams, since quotients remain connected. The injection
+sums are recovered by induction on size using pullback of
+marked data. If every reading vanishes, every injection sum
+vanishes. For the chosen diagram an injection into any term
+is a bijection by maximality. The original marked array read
+by the identity can occur only on the same absolute class.
+It has nonzero coefficient, a contradiction.
+
+To see directly why separated sources suffice, start with any
+connected source. Identify vertices at each site having equal
+components at all incident triples, and identify edges with
+the same vertex tuple. Every map to a separated diagram makes
+these identifications. Repeat until stable. The resulting
+quotient is separated. Maps to each target factor uniquely
+through it and the old marked readings pull back from it.
+
+Finally, on degrees choose positive real values independently
+for each prime at each pair orbit and extend multiplicatively.
+On $B(Q)$ use unitary characters. These evaluations separate
+the group algebra. On finite supports this follows by ordinary
+polynomial independence on positive points after clearing
+denominators, and by Fourier inversion on the finite subgroup
+of colors generated by the terms. Its characters extend to
+$B(Q)$ by divisibility of the circle group. This gives the
+claimed family on $\Ab(K)$. Compose with the $\rho_E$ for
+$\Ta(K)$. The remaining assertions hold after every evaluation
+and hence in the two rings.
+\end{proof}
+
+Thus the last condition in Theorem~\ref{bk:test} asks for one
+such $\psi$ nonzero on every factor in \eqref{bk:product}.
+In particular the same diagram and the same degree and color
+evaluation must distinguish all the pairs in \eqref{bk:outside}.
+After \eqref{bk:inside} the factor $F_i$ at a reading nonzero
+on $[W]$ and on the $[a_i]$ for $i\in S$ is nonzero exactly
+when $\psi([a_i])=\omega_i\psi([a_{l(i)}])$. This is the sum
+of a finite geometric progression.

@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={The kernels of tensor comparisons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small The kernels of tensor comparisons}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\iso}{\simeq}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\block}{\mathcal H}
+\newcommand{\markq}{\mathcal M_Q}
+\newcommand{\bq}{\mathcal B_Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Ab}{\mathcal{B}}
+\newcommand{\Ta}{\mathcal{T}}
+\newcommand{\AAc}{\mathcal{A}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\induc}{\operatorname{Ind}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{The kernels of tensor comparisons\\[4pt]\large A bound on full blocks and a test by single comparisons}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\input{kernel-statement}
+\input{kernel-marks}
+\input{kernel-faces}
+\input{kernel-descent}
+\input{kernel-matrices}
+\input{kernel-sign}
+\small
+\begin{thebibliography}{9}
+\bibitem{Linear} \href{https://github.com/Jason1649/Math/blob/bcbaa9f39/research/tensor-galois/tensor-forms/Tensor-Implications.tex}{Which tensor comparisons force others?}, 27 December 2026.
+\bibitem{Paths} \href{https://github.com/Jason1649/Math/blob/6d1342fee/research/tensor-galois/tensor-forms/Tensor-Paths.tex}{The path criterion for cancellation}, 27 December 2026.
+\bibitem{Forms} \href{https://github.com/Jason1649/Math/blob/1679c685cb01e4fce017d5a133502c56d40b6d5b/research/tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors}, 26 December 2026.
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/ecaabff832d90d7fc2156386a35deca9d753b0ac/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex}{Divisors of shared tensors}, 26 December 2026.
+\bibitem{Action} \href{https://github.com/Jason1649/Math/blob/24cb011755ae190f1fd5ec1f4f1772868ea5f414/research/tensor-galois/tensor-forms/Tensor-Action.tex}{Multiplication on arbitrary tensors}, \S\S2--6.
+\bibitem{Cancel} \href{https://github.com/Jason1649/Math/blob/dba050f66/research/tensor-galois/tensor-forms/Tensor-Cancellation.tex}{Cancellation by conditional labels}, \S\S1, 16--24.
+\end{thebibliography}
+\end{document}

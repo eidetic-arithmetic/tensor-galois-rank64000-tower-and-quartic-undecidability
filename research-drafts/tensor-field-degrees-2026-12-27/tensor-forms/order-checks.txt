@@ -1,0 +1,12 @@
+200 squaring chains through side 417, nonzero entries tested: 152900
+n 3 side 21 minimum leading order 12 error lower bound 1 diagonal error 7
+n 8 side 41 minimum leading order 384 error lower bound 1 diagonal error 255
+n 20 side 89 minimum leading order 1572864 error lower bound 45 diagonal error 1048575
+n 40 side 169 minimum leading order 1649267441664 error lower bound 12832619 diagonal error 1099511627775
+n 100 side 409 minimum leading order 1901475900342344102245054808064 error lower bound 2526000466737929745669851 diagonal error 1267650600228229401496703205375
+600 prescribed monomial curves, largest side 437
+side 21 first maximal-minor orders for p = 2,3,5,7,11,13: [7, 7, 6, 6, 6, 6]
+side 25 first maximal-minor orders for p = 2,3,5,7,11,13: [15, 14, 14, 15, 14, 14]
+side 29 first maximal-minor orders for p = 2,3,5,7,11,13: [31, 31, 31, 30, 30, 30]
+side 33 first maximal-minor orders for p = 2,3,5,7,11,13: [63, 62, 62, 62, 62, 62]
+side 37 first maximal-minor orders for p = 2,3,5,7,11,13: [127, 127, 126, 127, 126, 126]

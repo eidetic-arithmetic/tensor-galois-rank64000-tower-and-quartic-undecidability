@@ -1,0 +1,5 @@
+Sturm root and orientation tests: 248 univariate ideals and kernels.
+Integer shifts: 180 comparisons with direct integer feasibility and an open unit gap.
+Point, face and coordinate substitution tests: 15, including one diagonal-only failure.
+Module tests: hidden initial generator, shared ideal, and 9 two-equation systems.
+All Laurent positivity checks passed.

@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Three-site limits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Three-site limits}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prod}{\mathcal P}
+\newcommand{\Ten}{\mathcal T}
+\newcommand{\dvr}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sm}{\operatorname{sm}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ev}{\operatorname{ev}}
+\title{Three-site limits of bilinear products\\[4pt]\large Orbit closures, integral models and approximation degree}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Isomorphisms of bilinear products can be encoded by three independent changes of basis on simple unital products. We prove that the same encoding preserves and reflects degenerations. Over the integers the entire family with its changes of basis is a locally closed subscheme of the tensor space. The completed local rings of orbit closures acquire exactly a specified number of formal variables. We recover integral models and all elementary divisors over a discrete valuation ring. As a consequence the minimum leading order in a polynomial degeneration of the tensors equals three times the minimum radius of a lattice degeneration of the original products. This equality allows arbitrary polynomial site maps.
+\end{abstract}
+
+\section{Changing three bases independently}
+Write $\Prod_n$ for the affine space of bilinear products on a free space of rank $n$, with no identities imposed. Its group is $\GL_n$ with the action
+\[
+              (gB)(x,y)=gB(g^{-1}x,g^{-1}y).
+\]
+Write $\Ten_N$ for the affine space of bilinear maps between three \emph{different} free modules of rank $N$. Give it the action of $G=\GL_N^3$ by
+\[
+       ((P,Q,R)M)(x,y)=R\,M(P^{-1}x,Q^{-1}y).
+\]
+All spaces and groups are over $\Spec\Z$ unless a different base is specified. Throughout, $n\ge1$ and $N=4n+5$.
+
+The construction $B\mapsto A(B)$ of \cite[Theorem 1.1]{Exact}, recalled below, takes values in $\Ten_N$. Its values are multiplication tensors of unital algebras that are simple on geometric fibers. Every comparison between two values is uniquely an isomorphism of the original products and two units. Write $H=\GL_n\times\Gm^2$. The comparison acts by
+\begin{equation}\label{rho}
+  \rho(g,c,d)=(cH_g,dH_g,cdH_g),\qquad
+  H_g\simeq g^{\oplus2}\oplus((g^{-1})^\vee)^{\oplus2}\oplus I_5
+\end{equation}
+in a fixed order of the blocks. The last two factors of $H$ act trivially on $\Prod_n$.
+
+\begin{thm}[The whole family]\label{imm}
+There is a $G$-stable open $\UU\subset\Ten_N$ and a $G$-stable closed subscheme $\XX\subset\UU$ such that the map
+\[
+                G\times\Prod_n\longrightarrow\XX,\qquad
+                        (a,B)\longmapsto a A(B)
+\]
+is a Zariski locally trivial right $H$-torsor for the action
+$(a,B)(g,c,d)=(a\rho(g,c,d),g^{-1}B)$. In particular
+\[
+                    G\times^H\Prod_n\simeq\XX
+                           \lhook\joinrel\longrightarrow\Ten_N
+\]
+is a locally closed immersion, preserved by every base change. Over $\XX_0=G A(0)$ the scheme $\XX$ is the total space of the vector bundle associated to the representation on $\Prod_n$.
+\end{thm}
+
+Here $\XX_0$ denotes the orbit of the \emph{encoded} zero product. The tensor $A(0)$ is concise. A functorial calculation of all isomorphisms by itself would give a monomorphism. It would not prove the theorem. Even the disjoint union of the punctured affine line and the missing reduced point maps by a finite type monomorphism to the line, losing the specialization between the two pieces.
+
+\begin{cor}[Orbit closures]\label{closures}
+Over a field $k$, let $Z_B=\overline{\GL_n B}$ and $Y_B=\overline{G A(B)}$ be scheme-theoretic orbit closures. Then
+\[
+                      Y_B\cap\UU=G\times^H Z_B .
+\]
+In particular $A(C)\in Y_B$ if and only if $C\in Z_B$. For a $k$-point $C$ of $Z_B$ there is a noncanonical isomorphism
+\begin{equation}\label{germ}
+       \widehat{\mathcal O}_{Y_B,A(C)}
+       \simeq\widehat{\mathcal O}_{Z_B,C}[[z_1,\ldots,z_\delta]],
+       \qquad \delta=3N^2-n^2-2 .
+\end{equation}
+The closures are geometric orbit closures, not closures of the sets of rational points.
+\end{cor}
+
+\begin{cor}[Integral models]\label{integral}
+Let $D$ be a local ring, with a schematically dense subscheme of $\Spec D$ on which a tensor $M$ has the above type, and with closed fiber of this type. Then
+$M=a A(B_D)$ with $a\in G(D)$ and $B_D\in\Prod_n(D)$. Two such expressions differ by a unique element of $H(D)$. It suffices to know the type on a geometric closed fiber. In the dense subscheme hypothesis, type means factorization through $\XX$.
+\end{cor}
+For example take the generic point of a discrete valuation ring. For a nonreduced base one cannot replace schematic density by density of points.
+
+We prove the immersion without a smoothness hypothesis on the automorphism groups of the individual products. In \S\ref{arcs} we retain all the valuations of the basis changes. This gives a cost statement for the polynomial witness convention of \cite{OpenAI} and for the integer weight convention of \cite{Weights}. Both use fixed witnesses for interpolation. We minimize over witnesses for a specified ordered pair.
+
+\section{The table and three projective choices}\label{flags}
+Use $B$ also for the input module. The summands are
+\[
+ V=B\oplus B^\vee\oplus S w,\quad D_0=V^\vee,\quad
+ L=V\oplus S e,\quad L^\vee=D_0\oplus S f,\quad W=L\oplus L^\vee .
+\]
+Here $S$ is the ground ring, $f(e)=1$ and $f(V)=0$. Subscripts indicate coordinates, with $*$ the $B^\vee$ coordinate. On the indicated summands define
+\begin{align}
+ b(x,y)&=x_D(y_V)+x_f y_e,\qquad j(x,z)=x_*(z_B)+x_w z_w,\nonumber\\
+ T(x,y,z)&=z_*\big(B(x_B,y_B)+y_w x_B\big)+x_wy_wz_w,\nonumber\\
+ C(x,y)(z)&=T(x,y,z)+(y_e+y_f)j(x,z),\quad z\in V,\label{tab}\\
+ A(B)((s,x),(t,y))&=(st+b(x,y),\,s y+t x+C(x,y)).\nonumber
+\end{align}
+Thus $C$ takes values in $D_0$. It kills $D_0$ in either input and even kills $D_0+Se+Sf$ in the first. Its image spans $D_0$ by the pairs $(B^\vee,e),(w,e),(B,w)$. We will use $b(-,D_0)=0$ and the perfect pairing $b+b^{\mathsf t}$.
+
+Write $E_1,E_2,E_3$ for the ambient sites. Adjoin to $\Ten_N$ two hyperplanes $W_i\subset E_i$, $i=1,2$, and a line $I\subset E_3$, using the projective product of the three Grassmannians. Let $Z$ be the scheme-theoretic closure of the image of $G\times\Prod_n$ in this product with $\Ten_N$, with flags transported from $W,W,S1$ under the three site maps. It is integral and its projection $\pi$ to $\Ten_N$ is proper.
+
+\begin{lem}[Unique flags at a tensor of the given type]\label{pick}
+Over any field, every geometric point of $Z$ above a transported $A(B)$ has the transported flags.
+\end{lem}
+\begin{proof}
+Write $r=2n+1$. The rank of left or right multiplication by an input in $W$ is at most $r+2$, since its image belongs to the span of $1$, the chosen vector and $D_0$. Outside $W$ the $W$-to-$W$ block is a nonzero scalar plus a square-zero endomorphism. Thus the rank is at least $2r+2$. The upper bound on each flagged input hyperplane persists on $Z$ by vanishing of the coefficients of the minors with a variable vector in the hyperplane. This forces both hyperplanes.
+
+On $W_1\times W_2$ all slices obtained by applying a functional killing $I$ have rank at most $r$, because the first input to $C$ factors through $V$. This condition too is closed. In the table any functional nonzero on $1$ gives a slice of rank at least $r+1$, by restriction to $L^\vee\times L$. Thus the annihilator of $I$ is forced. The argument uses coefficients of polynomials, so no field size hypothesis enters.
+\end{proof}
+
+\section{Recovering the two units over an open set}\label{recover}
+We work locally on $Z$ near any of the flagged field points in Lemma \ref{pick}. We will obtain three invertible frames and a product by regular operations. At each stage a rank lower bound valid on every table allows a choice of a nonvanishing minor at the given point. The opposite rank bound and other polynomial identities follow by pullback to the dense parametrization defining $Z$. More explicitly, any open of $Z$ meeting the image has a schematically dense inverse image in the sense that a regular function vanishing after pullback there is zero. A matrix of constant rank in this calculation has locally split image and kernel, by elimination with a unit minor. These observations also apply to the solutions of linear systems used below.
+
+\subsection{An arbitrary pair of lifts}
+Choose $X_0,Y_0$ lifting bases of $E_i/W_i$, a generator $s_0$ of $I$, and a section of $E_3\to F=E_3/I$. Write $\pi_F$ for this quotient and $\sigma$ for scalar coordinate with respect to the section and $s_0$. On the universal tensor $M$ use
+\[
+     l(x)=\pi_F M(x,Y_0),\qquad r'(y)=\pi_F M(X_0,y)
+                     \qquad(x\in W_1,\ y\in W_2).
+\]
+Both maps to $F$ are isomorphisms at every table, since in table coordinates $X_0=c(1,u)$ and $Y_0=d(1,v)$ make them respectively
+\[
+        d(\id+C(-,v)),\qquad c(\id+C(u,-)).
+\]
+Shrink so that both are invertible. Label both hyperplanes by $F$ using these isomorphisms, and set
+\begin{align*}
+ C_0(x,y)&=\pi_F M(l^{-1}x,(r')^{-1}y),&
+ \beta(x,y)&=\sigma M(l^{-1}x,(r')^{-1}y),\\
+ p(x)&=\sigma M(l^{-1}x,Y_0),&
+ q(y)&=\sigma M(X_0,(r')^{-1}y).
+\end{align*}
+Let $D$ be the image of the linearization of $C_0$. In table coordinates $C_0=C/(cd)$ because the inverse corrections have values in $D_0$. Thus $D$ has rank $2n+1$. We have $\beta(-,D)=0$, and $\beta(D,-)$ induces a surjection $F\to D^\vee$ with kernel $K$. Indeed on tables, writing $s_0=h1$, we have
+\[
+      \beta(d_0,y)=\frac{b(d_0,y)}{cdh}\quad(d_0\in D_0),\qquad
+       K=D_0+Se+Sf.
+\]
+Changing the output section does not affect this pairing because $C_0$ kills $D$. It follows that $C_0(K,-)=0$.
+
+\subsection{First adjustment}
+Solve for $\eta\in F$ with
+\begin{equation}\label{first}
+        \beta(d_0,\eta)=q(d_0)-p(d_0)\qquad(d_0\in D).
+\end{equation}
+Put $Y=Y_0+(r')^{-1}\eta$. Next put $X=X_0+l^{-1}\xi$ with
+\[
+           (\id+C_0(-,\eta))\xi=-\pi_F M(X_0,Y_0)-\eta .
+\]
+The inverse is given by changing the plus to a minus. Thus $M(X,Y)$ lies on $I$. We do not require it yet to generate that line.
+
+In table coordinates, the terms from the section in $p(d_0),q(d_0)$ are identical, and their difference is $b(d_0,v)/h$. Equation \eqref{first} therefore makes $Y=d(1,v')$ with $v'_V=0$. If $X=c(1,u')$, the other condition reads
+\[
+                  u'+v'+C(u',v')=0 .
+\]
+It has the unique solution $u'=-v'$, since $C(v',-)=0$ and $C(-,v')^2=0$, where the square is composition of endomorphisms. Both the unit vectors have now been located up to one vector in $K$.
+
+\subsection{Second adjustment}
+Restart the definitions of $l,r',C_0,\beta,p,q,D,K$ with $X,Y$ in place of $X_0,Y_0$, choosing as section the image $M(X,W_2)$, so $q=0$. This is legitimate by the same invertibility argument. We have
+\begin{equation}\label{symmetric}
+       K\longrightarrow\Ann(D)\subset F^\vee,\qquad
+                  z\longmapsto\beta(z,-)+\beta(-,z)
+\end{equation}
+an isomorphism, and $p$ belongs to its target. Indeed in the table the section takes $x$ to $(-b(v',x),x)$, and
+\begin{align*}
+ p(x)&=h^{-1}\big(b(x,v')+b(v',x)\big),\\
+ \beta(x,y)&=(cdh)^{-1} b(x-C(x,v'),y).
+\end{align*}
+For the first formula use $b(D_0,v')=0$, for the second use $b(v',D_0)=0$. If either variable of the last display belongs to $K$, its correction term vanishes. Since $K$ is precisely the orthogonal complement of $D_0$ under the perfect symmetric pairing $b+b^{\mathsf t}$, this proves the assertion.
+
+Take the unique $z$ mapping to $p$ and put
+\begin{equation}\label{tops}
+             X_* = X+l^{-1}z,\qquad
+             Y_* = Y-(r')^{-1}z .
+\end{equation}
+In the table $z=cdv'$ and these are $c1,d1$, respectively. In particular $M(X_*,Y_*)$ generates $I$. Both mixed images $M(W_1,Y_*)$ and $M(X_*,W_2)$ give the same complement of $I$ in $E_3$. Use their quotient maps to identify all three complementary summands with $F$, and $X_*,Y_*,M(X_*,Y_*)$ to trivialize the three lines. Then the product has the last form of \eqref{tab}, with two recovered operations $b_*,C_*$. They have a common change of basis from $b,C$ on every table. Indeed their values in table coordinates on $F$ are $(cd)^{-2}b$ and $(cd)^{-1}C$, and multiplication by $cd$ identifies the original $W$ with this copy. The calculation works also in characteristic two.
+
+\section{The original product in regular coordinates}\label{coordinates}
+We can now use a single change of basis on $F$. Suppress the stars. The left and right radicals of $b$ recover $L,L^\vee$ as complementary summands in perfect duality. The image of $C$ recovers $D_0\subset L^\vee$, and its annihilator in $L$ is the line $E$ on $e$. Write $V'=L/E$, so $D_0=(V')^\vee$. Choose a local generator $e'$ of $E$ and a covector $f'\in L^\vee$ with $f'(e')=1$. Define on $V'$ the bilinear form
+\[
+              J(x,z)=C(x,e')(z).
+\]
+It is independent of the lifts. In the table $e'=t e$, $J=t j$ and $C(x,f')(z)=t^{-1}j(x,z)$. The left and right radicals $U,U'$ of $J$ have rank $n$ and pair perfectly in order $U',U$. Their common complement
+\[
+          W_0=\{x:J(U',x)=J(x,U)=0\}
+\]
+is a line, the line on $w$. Choose a local generator $\omega$ of it.
+
+The lift of $V'$ to $L$ also matters. Choose $y'\in U'$ and $x'\in U$ with $J(y',x')=1$. For $y\in L$ the formula
+\[
+                \epsilon(y)=C(y',y)(x')
+\]
+uses arbitrary lifts of $y',x'$. On tables it gives $y_e/t$, since the two unused terms of $T(y',y,x')$ vanish. Thus $\epsilon(e')=1$ and $\ker\epsilon$ is the original $V$ in $L$. Use these lifts from now on.
+
+It remains to normalize two generators, without extracting roots. Set
+\[
+        J_0=J(\omega,\omega),\qquad
+        T_0=C(\omega,\omega)(\omega),\qquad
+        \rho_0=C(y',f')(x').
+\]
+On tables, writing $\omega=u w$, these are $tu^2,u^3,t^{-2}$. All are units near the point in question. Recover the scalars by
+\[
+                u=J_0^2\rho_0/T_0,\qquad t=J_0/u^2 .
+\]
+Use $\omega/u,e'/t$ as $w,e$, and $J/t$ to identify $U'$ with $U^\vee$. Take any local basis of $U$. In this basis the original product on $U$ is the unique bilinear map $B_*$ satisfying
+\begin{equation}\label{recovered}
+              z_*(B_*(x,y))=C(x,y)(z_*)\qquad(x,y\in U,\ z_*\in U').
+\end{equation}
+The right side uses $z_*$ also as a vector in $V$. The basis of $L^\vee$ is specified by duality with $L$. This gives frames on all three sites and restores \eqref{tab} in them. Each identity just asserted holds on the parametrization by direct substitution. All denominators were units on the chosen neighborhood, so the identities hold on that neighborhood of $Z$ itself. In particular the recovered frames give its \emph{flagged} tensor. Neither a separability assumption nor taking roots in a local ring is needed.
+
+\section{Immersion and singularities}
+\begin{proof}[Proof of Theorem \ref{imm}]
+Let $Z^\circ$ be the union of opens of $Z$ admitting a section of $G\times\Prod_n\to Z$. The construction of \S\S\ref{recover}--\ref{coordinates} shows that $Z^\circ$ contains every transported table with its flags. Conversely every point in $Z^\circ$ is of that kind, even over its residue field. The restriction of $\pi$ to $Z^\circ$ is a monomorphism. In fact if two maps from a scheme to $Z^\circ$ have the same tensor, locally write each in frames as above. The exact comparison theorem \cite[Theorem 1.1]{Exact} over rings forces the two sets of flags to agree, by \eqref{rho}. This proves equality as maps to the product of the tensor space and the Grassmannians, hence to $Z$. Agreement only on field points would not suffice here.
+
+Set $\UU=\Ten_N\setminus\pi(Z\setminus Z^\circ)$. This is open by properness. Lemma \ref{pick} shows that all transported tables lie in $\UU$, hence $Z^\circ=\pi^{-1}\UU$. The restriction is now a proper monomorphism, hence a closed immersion \cite{Stacks}. Alternatively it is proper with finite fibers, so finite, and the map from the base ring to the finite algebra is surjective by Nakayama's lemma on the fibers. The opens and the image are $G$-stable, as follows from the characterization over geometric points for the opens and from equivariance for the image.
+
+Identify this closed subscheme with $\XX$. Local sections and the unique comparison law \eqref{rho} give the required trivializations of the $H$-torsor. In particular the zero product condition on the recovered product is a closed condition on $\XX$ defining $\XX_0$. Replacing that product by zero gives a map $\XX\to\XX_0$, well defined under all changes of frame. A local section of $G\to\XX_0$ identifies its preimage with the product of the open set and $\Prod_n$, since every recovered zero frame differs from the chosen one by $\rho(H)$. The transition functions act linearly. This proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries \ref{closures} and \ref{integral}]
+The orbit of $A(B)$ lies in the closed subscheme $\XX$ of $\UU$. Over each trivializing open of $\XX_0$ its closure in $\XX$ is the product with $Z_B$. Indeed in the chosen frame all possible products are given by the $\GL_n$-action map on $B$, and the schematic image commutes with flat base change from the field. The formula for the closure follows. The map $G\to\XX_0$ is a locally trivial torsor under the smooth group $H$. Thus $\XX_0$ is smooth of dimension $\delta$. Choose a section through the identity over $A(0)$ by a constant right translation. Completion in the product chart gives \eqref{germ}. A morphism from a local scheme whose closed point is in $\UU$ factors through $\UU$. The closed equations of $\XX$ then hold by schematic density. A local section over the closed point pulls back to the entire local scheme, giving Corollary \ref{integral}.
+\end{proof}
+
+\paragraph{Consequences for families.}
+The same charts take any $\GL_n$-stable closed subscheme of $\Prod_n$, with its full scheme structure, to a closed subscheme of $\XX$. The construction respects intersections and commutes with base change. Membership in an orbit closure, codimensions of orbit inclusions, normality, local multiplicity and smoothness at the indicated points can thus be tested in either model. The assertion concerns points still of the prescribed type. For instance the zero tensor belongs to the ambient orbit closure under independent site changes, and is never of this type.
+
+\section{All elementary divisors and optimal order}\label{arcs}
+Let $(\dvr,\varpi)$ be a discrete valuation ring with fraction field $K$ and residue field $k$. For $g\in\GL_n(K)$ let $\nu(g)$ be the multiset of its elementary divisor exponents, the diagonal exponents between two matrices invertible over $\dvr$. Put
+\[
+      R(g)=\max_{v\in\nu(g)}|v|,\qquad
+      \Delta(g)=\{0,0,0,0,0\}\sqcup
+                 \bigsqcup_{v\in\nu(g)}\{v,v,-v,-v\}.
+\]
+For a product $B$ over $K$ and $C$ over $k$ on the indicated standard modules, let $\mathcal L(B,C)$ consist of $g$ such that $g B$ is integral and reduces to a product isomorphic to $C$ over $k$. This last condition can always be replaced by equality after an integral invertible left factor, with no change in the exponents.
+
+\begin{thm}[All triples]\label{smith}
+Suppose $(P,Q,R)\in G(K)$ takes $A(B)$ to an integral tensor reducing to $A(C)$ up to independent $k$-isomorphism. Then
+\begin{equation}\label{all}
+        (P,Q,R)=a\,\rho(g,c,d),\qquad
+       a\in G(\dvr),\quad g\in\mathcal L(B,C),\quad c,d\in K^\times .
+\end{equation}
+Every such expression works. In particular the possible triples of multisets of elementary divisor exponents are exactly
+\[
+       \big(\alpha+\Delta(g),\ \beta+\Delta(g),\
+                           \alpha+\beta+\Delta(g)\big)
+             \quad(g\in\mathcal L(B,C),\quad\alpha,\beta\in\Z).
+\]
+\end{thm}
+\begin{proof}
+Apply Corollary \ref{integral} to the transported tensor, writing it as $a A(B_{\dvr})$. On the generic fiber $a^{-1}(P,Q,R)$ compares the two exact tables, so equals $\rho(g,c,d)$ with $g B=B_{\dvr}$. On the special fiber the same comparison theorem gives the claimed isomorphism to $C$. The converse follows by equivariance. Apply \eqref{rho} to Smith form to get the multisets.
+\end{proof}
+
+Take $\dvr=k[[t]]$ and constant $k$-products $B,C$. Define the approximation degree $e(M,M')$ to be the minimum $e\ge0$ with polynomial matrices $U,V,W$ satisfying
+\begin{equation}\label{witness}
+              W M(Ux,Vy)=t^e M'(x,y)\pmod{t^{e+1}} .
+\end{equation}
+The congruence includes vanishing of all earlier coefficients. Scalar leading factors are absorbable in $W$. The minimum of an empty set is infinity. Put
+\[
+                  r(B,C)=\min_{g\in\mathcal L(B,C)}R(g).
+\]
+This radius is measured about the given input lattice, with no homothety quotient. Equivalently the lattice $g^{-1}\dvr^n$ lies between $t^{R}\dvr^n$ and $t^{-R}\dvr^n$ for $R=R(g)$.
+
+\begin{thm}[Minimum approximation degree]\label{price}
+Over any field,
+\begin{equation}\label{cost}
+                    e(A(B),A(C))=3r(B,C).
+\end{equation}
+If finite, the set of possible leading orders is all integers at least this minimum. At the minimum, each of the three site matrices has both $0$ and $2r(B,C)$ among its elementary divisor exponents.
+\end{thm}
+\begin{proof}
+We may use power series throughout since truncating the maps beyond order $e$ preserves \eqref{witness}. Concision of the limit implies that $U,V,W$ are invertible over $k((t))$. Indeed each flattening of the normalized family has full rank by reduction, and it factors through the corresponding map or its dual. Use Theorem \ref{smith} on
+\[
+                       (P,Q,R)=(U^{-1},V^{-1},t^{-e}W).
+\]
+Integrality of the three original maps implies
+\[
+           \alpha+R(g)\le0,\qquad
+           \beta+R(g)\le0,\qquad
+           \alpha+\beta-R(g)\ge-e .
+\]
+Thus $e\ge3R(g)$. For the reverse with $g B$ reducing exactly to $C$, take
+\[
+            U=V=t^{R(g)}H_g^{-1},\qquad W=t^{R(g)} H_g .
+\]
+They are integral and work by equivariance. Equality forces equality in all three inequalities, giving the assertion about elementary divisors. Extra powers of $t$ on one map raise the order arbitrarily.
+\end{proof}
+
+\paragraph{Interpretation.}
+Repeatedly substituting $t^a$ for $t$ in a witness increases its order. The invariant in \eqref{cost} is a minimum with respect to arbitrary site maps, which may have many terms and poles in their inverses. There is no assertion here that every degeneration comes from a one-parameter subgroup. For a diagonal scaling on $B$ with exponents $d_i$ the displayed upper bound uses just monomials of degrees between $0$ and $2\max|d_i|$.
+
+\section{Several weights at once}\label{multi}
+We record a separate reflection statement for torus degenerations. Let $T_s=\Gm^s$ act on $\mathbb A^s_k$ by the coordinate action. A weight degeneration of a tensor $M$ to $M'$ means a homomorphism $\lambda:T_s\to G_k$ and a constant change of bases $a$ for which $z\mapsto\lambda(z)aM$ extends regularly to $\mathbb A^s_k$ with value $M'$ at the origin. For products use $\GL_n$ in place of $G$. The homomorphisms are over $k$.
+
+\begin{thm}[Simultaneous weights]\label{toric}
+Weight degeneration from $A(B)$ to $A(C)$ exists if and only if one from $B$ to $C$ exists. Moreover the multisets of weights on the three ambient spaces are exactly as in Theorem \ref{smith}, replacing the integers by vectors in $\Z^s$, the multiset $\nu(g)$ by the weights of the product degeneration, and the two shifts by arbitrary characters.
+\end{thm}
+\begin{proof}
+The forward map from products to tensors follows from \eqref{rho}. For the converse, the whole map $\mathbb A^s\to\Ten_N$ lands in $\UU$. Indeed the inverse image of its complement is closed, stable under $T_s$ and misses the origin. Every geometric orbit closure in $\mathbb A^s$ contains the origin. By schematic density the family factors through $\XX$.
+
+Pull back the $H$-torsor of Theorem \ref{imm}. It has a $T_s$-action commuting with $H$, induced by $\lambda$ on the left. As an equivariant $H$-torsor it is the product of the frame torsors of a rank $n$ bundle and two lines. Each equivariant bundle admits a homogeneous basis over $k[t_1,\ldots,t_s]$. Indeed the module of sections is finite projective and the torus gives a multigrading, and homogeneous lifts of a homogeneous basis at the origin give a map of free graded modules to the module of sections. The cokernel vanishes by graded Nakayama, using total degree bounded below. Surjectivity between bundles of the same rank implies invertibility.
+
+Consequently there is a frame section $s(x)=(a(x),B(x))$ and a homomorphism $h:T_s\to H$ with
+\[
+                \lambda(z)s(x)=s(zx)h(z).
+\]
+The first component at the origin identifies $\lambda$ with a conjugate of $\rho h$. Its weights therefore have the asserted form. The second component gives $B(zx)=h(z)B(x)$. At $x=(1,\ldots,1)$ and at $0$ the products are isomorphic to $B,C$ over $k$ by exact comparison. A final constant conjugation makes the limit equal to $C$.
+\end{proof}
+
+\section{Decoding experiments}
+The program \texttt{recover\_limits.py} implements the successive linear systems in \S\S\ref{recover}--\ref{coordinates} over $\Z/p^a$. With the two input hyperplanes and the output line supplied, the program receives no unit vectors, product basis or other parts of the frames. Each division uses a unit pivot. The final check applies the three reconstructed changes of basis to the entire array and tests all coefficients of \eqref{tab}.
+
+The script \texttt{check\_limits.py} starts from $104$ products of ranks one to four with independent site changes. It uses the thirteen moduli
+\[
+                   2,3,4,5,7,8,9,16,25,27,32,49,101 .
+\]
+The checked arrays have $444\,600$ entries in total. Composing the computed frames with the original changes gives a second test, since the quotient must be a triple \eqref{rho} and its $g$ must identify the two original products. The calculation also rejects a scalar-unit coefficient edit in every example, using the same supplied flags. For modulus $p^a$ the edit adds $p^{a-1}$ to that coefficient before transporting the table.
+
+For an independent test of flag recovery the binary version receives just the entries. It enumerates nonzero input vectors on each side and nonzero output functionals using a binary Gray code and applies the two rank bounds of Lemma \ref{pick}. It recovers all six examples of side nine, eight of side thirteen and two of side seventeen, testing $992\,208$ ranks. For instance
+\begin{center}
+\texttt{python3 -B recover\_limits.py exact-13.json --key source}
+\end{center}
+returns the two-dimensional product modulo two and verifies the re-encoding. These small computations test the formulas. The proofs over general bases are independent of the enumerations.
+
+\begin{thebibliography}{9}
+\bibitem{Exact} \href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex\#L72}{Exact stabilizers on three sites}, Theorem 1.1 and \S\S2--3.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/build/rectangular/02-tensor-preliminaries.tex\#L15}{Complex matrix multiplication below $2.258$ and rectangular bounds}, 24 September 2026, tensor preliminaries, polynomial degeneration and interpolation.
+\bibitem{Weights} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L238}{Matrix multiplication nine fourths}, 2 October 2026, weighted degenerations and interpolation.
+\bibitem{Stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/04XV}{Tag 04XV}, proper monomorphisms.
+\end{thebibliography}
+\end{document}

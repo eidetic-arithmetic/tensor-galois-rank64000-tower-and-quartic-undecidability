@@ -1,0 +1,5 @@
+Local equations: 60 weighted-component bases match dense nullspaces with zeros; state-renaming quotient checked independently
+Auxiliary supports: inconsistent ratios and forced zeros propagate through nesting; the maximal support matches a finite oracle
+Size separation: the full split level n=1 passes and n=2 fails; a three-vertex hand witness has sums 8 and -8
+Split cross-check: quadratic Fourier tests agree at level two for both one interaction and the obstructed triangle
+Nonrectangular support and zero Fourier entry checked; a supplied order-four character image gives both a shift and a certified failure

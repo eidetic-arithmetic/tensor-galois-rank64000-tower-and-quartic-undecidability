@@ -1,0 +1,6 @@
+Common reading: both outside collisions are individually available, but their product vanishes and the simultaneous test rejects
+Weighted packets: one face supports simultaneous three-root and two-root packets and two outside pairs; traces keep the signed reading
+Relative exponent: order four works inside exponent twelve; invalid exponent, empty signs, and a non-Clifford table checked
+Nontrivial linking map: C6 projects onto C3 at the detecting face and gives the expected third-root packet
+Signed regular oracle: 105 scalar systems match direct nullspaces, including 42 integral witnesses
+Minor and cofactor replay: 27 matrix tests match block-regular nullspaces, including 22 integral columns

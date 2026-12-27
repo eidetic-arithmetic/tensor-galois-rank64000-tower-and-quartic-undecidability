@@ -1,0 +1,554 @@
+\section{A word criterion for the zero class}\label{cw:criterion}
+
+One fixed assignment gives a comparison over the ground field.  There is
+another way to make such a comparison.  If $g_1,g_2,g_3$ all carry $R$
+to $S$, then $g_1g_2^{-1}g_3$ does too.  When the three comparisons
+come from different assignments, cancellations in this word can be
+different at different sites.  We will only have to control the word
+seen by each \emph{triple}.  This leads to an exact criterion involving
+finite groups and to an example in which no fixed assignment exists.
+
+Write $\Gamma=\operatorname{Gal}(\overline k/k)$.  Use a finite
+quotient $G$ through which the action on the diagram $P$ of the
+multiplier $A$ factors.  Take $|V|\geq 3$.  The two-site case is
+ordinary pair cancellation.  A \emph{permutation form} has trivial
+pair sizes and zero class.  Its geometric entries on the higher
+assignments are all one, with the specified permutation descent.
+
+For a nonempty finite set $X$ use two subsets of the free group $F(X)$,
+\[
+ E(X)=\langle xy^{-1}:x,y\in X\rangle,\qquad
+ O(X)=E(X)x_0\quad (x_0\in X).
+\]
+These are the even and odd alternating words starting with a positive
+letter, allowing the empty even word.  The choice of $x_0$ does not
+affect either set.  The group $E(X)$ is free on $xx_0^{-1}$ for
+$x\ne x_0$ and acts simply transitively on $O(X)$ by left translation.
+Every set map induces the corresponding maps on words.
+
+For $n\geq 1$ put
+\[
+ D_n(X)=\bigcap_{\substack{B\ {\rm finite}\\ |B|\le n}}
+              \ \bigcap_{\varphi:E(X)\to B}\ker\varphi,\qquad
+ E_n(X)=E(X)/D_n(X),\qquad O_n(X)=D_n(X)\backslash O(X).
+\]
+Use one group of each isomorphism type and all homomorphisms.
+Everything here is finite and computable after taking the quotient.
+These quotients respect all set maps.  Their inverse limits are denoted
+by $\widehat E(X),\widehat O(X)$.  Equivalently take the closures in
+the profinite completion of $F(X)$, since $E(X)$ is a free factor.
+
+At level $n$ ask for
+\begin{equation}\label{cw:level}
+ w_I\in O_n(P_I)^G\quad(|I|\geq 3),\qquad
+              w_I|_J=w_J\quad (I\subseteq J).
+\end{equation}
+Here $|_J$ is projection by forgetting labels.  One can use just
+triples, requiring their projections to agree on each pairwise union.
+
+\begin{thm}[Compatible words]\label{cw:main}
+Let $k$ have characteristic zero and $\xi_A=0$.  The following conditions
+are equivalent for arbitrary higher supports and conditional actions.
+\begin{enumerate}
+\item $A$ cancels against all concise tensors over $k$.
+\item $A$ cancels against permutation forms over $k$.
+\item The test \eqref{cw:level} succeeds for every $n$.
+\item There are compatible $G$-fixed words in $\widehat O(P_I)$ for
+      $|I|\geq3$.
+\end{enumerate}
+Failure at any finite level gives witnesses in
+condition 2 for \emph{every} descent class on the same diagram.
+For the zero class, compatible fixed ordinary words suffice for
+cancellation.
+\end{thm}
+
+Conditions 3 and 4 are equivalent by compactness.  The solution sets
+at the different levels are finite, and projecting a solution at any
+one level supplies solutions simultaneously at all lower levels.
+We prove the other assertions below.  The distinction between a
+sequence of finite tests and a terminating decision procedure is
+discussed at the end of the proof.
+
+\subsection{Witnesses from a failed level}\label{cw:witness}
+
+Suppose \eqref{cw:level} fails.  For every $I$ of size at least three
+give $B$ a digit in $E_n(P_I)$ and $C$ a digit in $O_n(P_I)$, with
+the natural actions.  At a triple $F$ include a second coordinate
+$z_F\in G$ in the same digit.  To specify its action, call the value
+at $F$ consistent if its first coordinate projects to the chosen
+first coordinate at every $J\supsetneq F$.  An element $s\in G$
+fixes $z_F$ when the value is consistent and sends $z_F$ to $s z_F$
+otherwise.  Consistency is invariant and only uses the first
+coordinate at $F$ and its ancestors.  Thus this is an allowed diagram
+action.  Take both forms with zero class and all pair sizes one.
+
+The identity elements give $B$ a fixed assignment.  Failure of
+\eqref{cw:level} implies $G\ne1$, since for the trivial action any
+one assignment supplies compatible words.  A fixed assignment of $C$
+would therefore have to be consistent on every triple.  This would
+solve \eqref{cw:level}, since each $I$ contains a triple.  Thus
+$B$ and $C$ are distinct by the diagram invariant of \cite{Forms}.
+
+Nevertheless $AB\simeq AC$.  Keep the $A$-labels and all the $z_F$.
+At support $I$ use the bijection
+\[
+                   b_I\longmapsto b_I[p_I],
+\]
+where $p_I\in P_I$ is the reading of the $A$-assignment and $[p_I]$
+is its one-letter word in $O_n(P_I)$.  These maps are equivariant,
+triangular and preserve consistency in both directions, since
+translation acts freely and the readings commute with projection.
+They give a diagram isomorphism over $P$.  The classes on both products
+are pulled back from $A$, so the product law of \cite{Forms} proves
+the assertion for any $\xi_A$.  All witnesses have the same geometric
+sizes on the two sides.
+
+\subsection{Keeping the multiplier labels fixed}\label{cw:frame}
+
+Until the end of the sufficiency proof let $\xi_A=0$.  Write
+$P=P(A)$, $\Omega=P_\varnothing$ and use $p_I$ for the projection of
+$p\in\Omega$.  Write $P_i=P_{\{i\}}$.
+
+\begin{lem}\label{cw:slice}
+For arbitrary concise tensors $R,S$, the comparison $AR\simeq AS$
+holds precisely when there are invertible geometric site maps
+$g_{i,x}:U_i(R)\to U_i(S)$ indexed by $x\in P_i$, equivariant under
+$\Gamma$, such that
+\[
+             g_p R=S\qquad(p\in\Omega),\qquad
+             g_p=(g_{i,p_i})_{i\in V}.
+\]
+\end{lem}
+\begin{proof}
+The maps assemble by direct sum over the $P_i$ and by the identity
+on the split pair factors.  For the converse use the incidence arrays
+and marks of \cite[\S\S2,5]{Action}.  On every test $Q$ with a map
+to the incidence diagram of $P$, the marks of $R$ and $S$ agree.
+Indeed the multiplier mark there is a positive integer times a
+constant product of split pair arrays, which cancels.
+
+Now keep a specified map of the test to the incidence diagram of $P$.
+Consider the array of $R$ pulled back to the product of its incidence
+diagram with that of $P$, and similarly for $S$.  Count maps into
+these two products \emph{over} $P$, recording the entire pulled-back
+array.  The resulting marks are exactly the ordinary marks of $R,S$
+on $Q$.  The separation proof works over $P$ verbatim.  Each kernel
+identifies only vertices or edges with the same image in $P$, so
+each quotient in the subtraction still maps to $P$.  Recovering the
+injection sums and applying them to the two product diagrams gives
+an array isomorphism over $P$.  For each $x\in P_i$ sum its vertex
+maps over all blocks of the input at $i$.  This gives $g_{i,x}$.
+Summing the edge equations above each fixed $p$ gives $g_pR=S$.
+\end{proof}
+
+Abbreviate $E=E(\Omega)$ and $O=O(\Omega)$.  The $g_p$ evaluate an
+odd word to an isomorphism $R\to S$ and give an equivariant
+homomorphism
+\[
+ u:E\longrightarrow H(\overline k),\qquad H=\operatorname{Aut}(S).
+\]
+For $m=2,3$ let $K_m$ be the subgroup of $E$ projecting trivially
+to $E(P_I)$ for every $|I|=m$.
+
+\begin{lem}[Extending words]\label{cw:cone}
+Compatible odd words on all triples lift to a single odd word on
+$\Omega$, both for ordinary and profinite words.  In the profinite
+even group the common kernel of the triple projections is the closure
+of $K_3$.
+\end{lem}
+\begin{proof}
+Fix geometric base values for every label.  There is a section $s_I$
+of $\Omega\to P_I$ setting all omitted coordinates to these values.
+The projection of $s_I$ to $P_J$ factors through $P_{I\cup J}$.
+These statements also hold for the induced word maps.
+
+Begin with any odd word $w$.  Visit the triples in any order.  At
+$I$ multiply $w$ on the left by $s_I(w_I(w|_I)^{-1})$.  This corrects
+its $I$ projection, preserving all previous projections by the
+factorization just observed.  The same construction works continuously
+on profinite words.  For the kernel assertion use even words and
+correct each projection to the identity.  This continuous operation
+fixes the profinite common kernel and sends ordinary even words into
+$K_3$.  Apply it to ordinary words approximating an element of that
+kernel.
+\end{proof}
+
+For $I\subseteq V$ let $H_I$ denote the normal algebraic subgroup of
+$H$ acting trivially off $I$.  Each $H_{\{i\}}$ is trivial by
+conciseness.  In particular, different pair groups commute, since their
+commutator is supported on their intersection.  With $C_{ij}(S)$
+the transport algebra on a pair, we have
+\[
+ H_{\{i,j\}}\simeq C_{ij}(S)^\times,\qquad
+ B=\prod_{i<j}H_{\{i,j\}},\qquad \mu:B\to H
+\]
+where $\mu$ is multiplication.  Indeed the action of a unit at one
+site is compensated by the inverse transport at the other
+\cite[\S2]{Div}.  The group $H$ acts on $B$ by conjugation in each
+factor.
+
+\begin{lem}[Lifting to the pair groups]\label{cw:pairs}
+The homomorphism $u$ kills $K_2$.  On $N=K_3$ it lifts to an
+equivariant homomorphism $\psi:N\to B(\overline k)$ satisfying
+\[
+         \psi(ene^{-1})=u(e)\cdot\psi(n)
+                 \qquad (e\in E,\ n\in N).
+\]
+\end{lem}
+\begin{proof}
+The value at a site depends only on the word projected there.  For
+$w\in K_2$, the word $s_{\{i\}}(w|_{\{i\}})$ has the same projection
+at $i$ and trivial projection at every other site.  Its value lies
+in $H_{\{i\}}$, proving the first statement at every site.
+
+For $n\in N$, the word $s_{\{i,j\}}(n|_{\{i,j\}})$ projects trivially
+at every other pair and at every site off $\{i,j\}$.  Take its value
+as the $\{i,j\}$ coordinate of $\psi(n)$.  The product of the words
+agrees with $n$ modulo $K_2$, as required.  Any other lift of the
+same pair readings differs by $K_2$, so the construction is independent
+of the base values and is Galois equivariant.  Conjugating the lifted
+word by $e$ gives exactly the pair readings for the corresponding
+lift of $ene^{-1}$, proving the conjugation formula.
+\end{proof}
+
+\begin{cor}\label{cw:ordinary}
+Compatible $G$-fixed ordinary odd words at all triples imply
+cancellation for the zero class in characteristic zero.
+\end{cor}
+\begin{proof}
+Take the maps of Lemma~\ref{cw:slice} and lift the words to $W\in O$
+by Lemma~\ref{cw:cone}.  Then $d_\sigma=W(\sigma W)^{-1}$ is a
+cocycle in $N$.  Its image under $\psi$ is trivial in $H^1(k,B)$
+by Hilbert 90 for unit groups of finite-dimensional algebras.
+Indeed the radical gives a split unipotent kernel, and the semisimple
+quotient is a product of restrictions of unit groups of central simple
+algebras.  Thus $u(d_\sigma)=h^{-1}\sigma h$ for some $h\in H(\overline k)$.
+Multiplying the evaluation of $W$ on the left by $h$ gives the
+desired rational comparison.
+\end{proof}
+
+\subsection{An example with no fixed assignment}\label{cw:k4}
+
+Choose a quadratic extension and take the six edges of the complete
+graph on four vertices.  Give each edge $e$ its own disjoint triple
+of sites $F_e$.  At each vertex $v$ put a three-letter split digit
+on $I_v=\bigcup_{e\ni v} F_e$.  For $e=uv$ put a two-letter digit
+on $F_e$.  The involution fixes both letters when the endpoint names
+differ and exchanges them when the names agree.  Take the permutation
+form with these digits only.  A fixed assignment would three-color
+the complete graph on four vertices.
+
+Nevertheless the form cancels.  Order the two endpoints of each edge.
+On $F_e$ choose the first child letter at each of the three endpoint
+pairs in the odd word
+\[
+                   (1,2)\,(3,2)^{-1}\,(3,1).
+\]
+Each letter is fixed.  The projection to either endpoint reduces to
+the name $1$.  Any other triple meets more than one edge triple, so it
+sees at most one vertex digit.  Give it the name $1$ there, or the
+unique reading if it sees none.  The words agree on every pairwise
+union, proving the claim by Corollary~\ref{cw:ordinary}.
+
+\section{From finite groups to rational comparisons}\label{cw:descent}
+
+We prove the remaining implication of Theorem~\ref{cw:main}.  Two
+features of tensor stabilizers will be used.  A simple adjoint factor
+has a smallest support.  Outside the pairs we can therefore treat one
+support at a time.  On the pairs we have the lift of
+Lemma~\ref{cw:pairs}, even when the product of the pair groups has
+a central kernel.  The only simultaneous equations we will need to
+pass from congruences to equalities are equations in the units of a
+finitely generated ring. Specialization here must preserve a prescribed
+finite set of power classes.
+
+\begin{lem}[Fixed letters in a completion]\label{cw:fixed}
+For a finite $G$-set $X$, the fixed points of $\widehat O(X)$ are
+the closure of the odd alternating words on $X^G$.  This closure is
+empty when there are no fixed letters.
+\end{lem}
+\begin{proof}
+First consider a permutation $\sigma$ of prime order $p$ acting on
+$\widehat{F(X)}$.  In any $\sigma$-stable finite quotient $Q$ take the
+directed Cayley graph with edges $(q,x):q\to q[x]$ for $x\in X$.
+Every profinite word gives a path chain over $\mathbb F_p$ with
+boundary the endpoint minus the identity.  Indeed, on ordinary words
+record the signed edge counts and the endpoint.  This is a homomorphism
+to the finite semidirect product of the edge space by $Q$ acting by
+left translation.  The boundary identity passes to the completion.
+
+For a fixed word the chain is invariant.  At any fixed vertex the
+boundary contribution of a nonfixed orbit of edges is zero modulo
+$p$.  Thus the fixed edges alone have boundary the fixed endpoint
+minus the identity.  These vertices lie in the same undirected
+component of the fixed graph, as is seen by summing boundaries on
+each component.  Consequently the endpoint lies in the subgroup
+generated by the fixed letters.  The stable quotients are cofinal,
+so the fixed profinite word is in the closure of $F(X^\sigma)$.
+For a permutation of prime-power order iterate this argument, starting
+with the subgroup of order $p$.  For a finite group intersect the
+answers for its elements of prime-power order, which generate it.
+The retractions killing letters outside a given subset commute and
+compose to the retraction for the intersection.  This proves the
+assertion for free groups.
+
+An odd word has augmentation one modulo two, so the identity cannot
+occur.  When $X^G$ is nonempty retract the alphabet onto $X^G$ by
+sending all other letters to one fixed letter.  This retraction fixes
+the profinite word just obtained and preserves odd alternating words,
+which proves the assertion.
+\end{proof}
+
+\subsection{A cover of the connected stabilizer}\label{cw:cover}
+
+Use the notation of Lemma~\ref{cw:pairs}.  Write $U$ for the
+unipotent radical of $H^\circ$, $D=H^\circ/U$, and $T=Z(D)^\circ$.
+The connected pair groups lie in $H^\circ$.  On passage to $D$ each
+has image isomorphic to the unit group of its semisimple quotient
+algebra.  In fact its unipotent radical is normal in $H^\circ$ and
+lies in $U$, and its intersection with $U$ is a normal unipotent
+subgroup, hence exactly that radical.  Write $C$ for the product of
+these semisimple unit groups and $\mu_D:C\to D$ for their multiplication.
+Write $\psi_D:N\to C(\overline k)$ for the projection of $\psi$.
+
+Over $\overline k$ list the simple adjoint factors of $D/Z(D)$ as
+$D_\lambda$, with simply connected covers $S_\lambda$.  Call a
+factor a pair factor if some pair group maps onto it.  A connected
+normal subgroup in a simple adjoint group is either trivial or the
+whole group.  The derived groups of the factors of $C$ are products
+of special linear groups over $\overline k$.  Their map to the
+derived group of $D$ is a central isogeny onto the product of the
+corresponding simple images, since different pair images commute and
+each is embedded.  In particular these derived groups give the
+simply connected covers of the pair factors.  Use the surjection
+\begin{equation}\label{cw:pi}
+ \pi:\widetilde D=
+       T\times\prod_{\lambda\ {\rm not\ a\ pair\ factor}} S_\lambda
+         \times C\longrightarrow D
+\end{equation}
+given by multiplication.  This is defined over $k$, with Galois
+permutations of the geometric factors.  Its restriction with $C$
+replaced by $C^{\rm der}$ is the usual finite central isogeny from
+the connected center times the simply connected cover of the
+derived group.  The kernel of \eqref{cw:pi} is central.  The part of
+it trivial on all the displayed $S_\lambda$ is
+\begin{equation}\label{cw:z}
+         Z_0=\{(\mu_D(z)^{-1},1,z): z\in Z(C)\}.
+\end{equation}
+Indeed the centers of the connected normal pair images are connected
+tori central in $D$, since a connected group acts trivially by
+conjugation on a normal torus.
+
+\begin{lem}[The support of a simple factor]\label{cw:support}
+For each displayed $S_\lambda$ in \eqref{cw:pi} there is a smallest
+$J=J_\lambda\subseteq V$ for which $H_J^\circ$ maps onto
+$D_\lambda$.  It has size at least three.  If $e\in E$ projects
+trivially at $P_J$ and $u(e)\in H^\circ$, its image in $D_\lambda$
+is trivial.
+\end{lem}
+\begin{proof}
+If two connected support groups map onto $D_\lambda$, the commutator
+of the two groups is contained in the support group of the
+intersection.  The connected subgroup generated by these commutators
+still maps onto $D_\lambda$, which is perfect.  Intersecting all
+such supports gives $J$, and the definition excludes pairs.
+
+The kernel of $E\to E(P_J)$ is normally generated by the differences
+$p(p')^{-1}$ with $p_J=p'_J$, by the free basis description of
+$E$.  Pass from $p$ to $p'$ changing one digit at a time.  Each
+change is supported on a set $I$ not containing $J$.  Thus $u(e)$
+lies in the product $M$ of the normal algebraic groups $H_I$ for
+these $I$.  The product of their identity components has finite
+index in $M$ and has trivial image in $D_\lambda$.  Hence the image
+of $M\cap H^\circ$ in $D_\lambda$ is finite and normal, so trivial.
+\end{proof}
+
+\begin{lem}[A lift on a subgroup of finite index]\label{cw:lift}
+There is a $\Gamma$-stable normal subgroup $E'\leq E$ of finite
+index with $u(E')\subseteq H^\circ$, and an equivariant homomorphism
+$j:E'\to\widetilde D(\overline k)$ lifting the image of $u$ in $D$.
+For each displayed $S_\lambda$ its component $j_\lambda(e)$ is the
+identity whenever the image in $D_\lambda$ is the identity.
+\end{lem}
+\begin{proof}
+Start on the finite-index subgroup $u^{-1}(H^\circ)$.  The image
+in $D$ is finitely generated, and its full preimage under the finite
+central isogeny above is again finitely generated.  This linear group
+and each of its projections to the simply connected factors are
+residually finite.  Indeed, take the finitely generated $\Z$-algebra
+of matrix entries of generators and inverses. Any nonzero entry
+of a difference survives in a finite field by taking a maximal ideal
+after inverting that entry. Maximal residue fields of a finitely
+generated $\Z$-algebra are finite.  Take a finite-index subgroup meeting
+the finite kernel trivially and projecting to subgroups avoiding
+all nonidentity elements of the respective finite centers of the
+$S_\lambda$.  Intersect its Galois conjugates, of which there are
+only finitely many since the generators are defined over a common
+finite extension.  On its image the isogeny can now be inverted
+equivariantly.  Pull back to $E$, take the normal core there, and
+include the resulting lift into \eqref{cw:pi}.
+\end{proof}
+
+For $e\in E'$ and $n\in N$ use $j(e)$ and $(1,1,\psi_D(n))$
+as lifts to \eqref{cw:pi}.  Denote the latter simply by $\psi_D(n)$
+when the ambient group is clear.  These lifts obey
+\begin{equation}\label{cw:conj}
+     j(e)\psi_D(n)j(e)^{-1}=\psi_D(ene^{-1}).
+\end{equation}
+Indeed Lemma~\ref{cw:pairs} gives the conjugation on each pair, whose
+semisimple unit group embeds in $D$.  For $e\in E'\cap N$ the two
+lifts differ by an element of $Z_0$, by Lemma~\ref{cw:lift} and the
+definition of pair factors.  It follows that the rule
+\begin{equation}\label{cw:mod}
+          en\longmapsto j(e)\psi_D(n)\pmod {Z_0}
+\end{equation}
+is an equivariant homomorphism on $E'N$.
+
+\subsection{Solving the simultaneous central equations}\label{cw:units}
+
+\input{units}
+
+Assume condition 4 of Theorem~\ref{cw:main} and take the comparison
+of Lemma~\ref{cw:slice}.  By Lemma~\ref{cw:cone} choose a profinite
+odd word $\widehat w$ lifting the prescribed triple words.  Take
+$W\in O$ with $\widehat e=\widehat w W^{-1}$ in the closure of $E'$.
+Put
+\[
+          d_\sigma=W(\sigma W)^{-1},\qquad
+          \widehat d_\sigma=\widehat w(\sigma\widehat w)^{-1}.
+\]
+The latter lies in the closure of $N$ by Lemma~\ref{cw:cone}.
+Reducing modulo $E'$ shows $d_\sigma\in E'N$.  In particular
+$u(d_\sigma)$ is a cocycle in $H^\circ$.  Choose decompositions
+$d_\sigma=e_\sigma n_\sigma$ with $e_\sigma\in E'$, $n_\sigma\in N$
+and put
+\[
+               b_\sigma=j(e_\sigma)\psi_D(n_\sigma).
+\]
+By \eqref{cw:mod} their defects
+$a_{\sigma,\tau}=b_\sigma\,\sigma b_\tau\, b_{\sigma\tau}^{-1}$
+lie in $Z_0$.
+
+Take a finite Galois extension $L/k$ through which all the letter
+actions factor, over which the $g_p$ and the lifts of a finite
+generating set of $E'$ are defined, and over which $T,Z_0$ split.
+Enlarge it to define the geometric factors and coordinates used in
+\eqref{cw:pi}.  Choose the decompositions above depending only on
+the image of $\sigma$ in $\operatorname{Gal}(L/k)$.  In the following
+calculation $\sigma,\tau$ run over this finite Galois group.  Denote
+the projection in \eqref{cw:pi} onto $T$ by $t_D$.
+
+\begin{lem}\label{cw:adjust}
+There are $z_\sigma\in Z_0(L)$ and $t\in T(L)$ satisfying
+\begin{align}
+ z_\sigma\,\sigma z_\tau\, z_{\sigma\tau}^{-1}
+      &=a_{\sigma,\tau}^{-1},\label{cw:cochain}\\
+ t\,t_D(b_\sigma z_\sigma)\,\sigma(t)^{-1}&=1.
+                                                 \label{cw:torus}
+\end{align}
+\end{lem}
+\begin{proof}
+Use split torus coordinates and faithful matrix coordinates over
+$L$.  Apply Lemma~\ref{cw:units-lemma} to the action of
+$\Gal(L/k)$, including enough coefficients in $A$ to define the
+maps used here and the inverse maps of the specified embeddings on
+their images. This is possible by taking coordinate expressions for
+finitely many regular maps of affine groups. Include also the entries
+of the $g_p$, their inverses, the images and inverses of finite
+generating sets for $u(E)$ and $j(E')$, and the coordinates of the
+$b_\sigma,a_{\sigma,\tau}$ and their inverses. In particular
+$\psi_D(N)$ is integral over this ring in the sense of having matrix
+coordinates in $A$, by its construction using projections, the
+sections $s_{\{i,j\}}$, evaluation by $u$, and the maps from the
+pair groups. The same ring works for all words.
+
+Take any Galois-stable ideal $\mathfrak a$ of finite index in $A$.
+There is a $\Gamma$-stable finite-index normal subgroup
+$E_{\mathfrak a}\leq E$ contained in $E'$ such that
+\[
+     j(E_{\mathfrak a})\equiv 1,\qquad
+     \psi_D(E_{\mathfrak a}\cap N)\equiv 1\pmod{\mathfrak a}.
+\]
+For the first condition use reduction of $j$.  For the second,
+on \emph{all} of $E$ use the finitely many homomorphisms
+$e\mapsto u(s_{\{i,j\}}(e|_{\{i,j\}}))$ followed by reduction.
+On $N$ these give precisely the pair maps before passage to the
+semisimple quotients.  Intersect kernels and take normal cores and
+Galois conjugates.
+
+Choose $e\in E'$ congruent to $\widehat e$ modulo this subgroup
+and $m_\sigma\in N$ congruent to $\widehat d_\sigma$.  Thus
+\[
+    e d_\sigma\,\sigma(e)^{-1}=r_\sigma m_\sigma,\qquad
+    r_\sigma\in E_{\mathfrak a},\qquad
+    m_\sigma\,\sigma m_\tau\,m_{\sigma\tau}^{-1}
+                                 \in E_{\mathfrak a}\cap N .
+\]
+By \eqref{cw:mod} there are $z_\sigma\in Z_0(L)$ with
+\[
+ j(e)b_\sigma z_\sigma\,\sigma(j(e))^{-1}
+      = j(r_\sigma)\psi_D(m_\sigma)
+      \equiv \psi_D(m_\sigma)\pmod{\mathfrak a}.
+\]
+All these $z_\sigma$ have coordinates in $A^\times$.  The right
+side is a cocycle modulo $\mathfrak a$ with trivial $T$ coordinate.
+Taking defects and using centrality, then projecting to $T$, gives
+\eqref{cw:cochain} and \eqref{cw:torus} modulo $\mathfrak a$ with
+$t=t_D(j(e))$.
+
+In split coordinates the two equations together ask for membership
+in the image of a homomorphism between finite powers of the
+finitely generated group $A^\times$. The image is closed in the
+profinite topology, since the cokernel is finitely generated abelian.
+Using the ideals of Lemma~\ref{cw:units-lemma}, our simultaneous
+congruences give membership in the image modulo every $m$ and hence
+in the actual image.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cw:main}]
+By Lemma~\ref{cw:adjust}, $b_\sigma z_\sigma$ is a cocycle lifting
+the image of $u(d_\sigma)$ in $D$, with trivial cohomology class on
+$T$.  Its component in $C$ is cohomologically trivial by Hilbert 90.
+
+Group the remaining simple factors by their smallest support $J$ of
+Lemma~\ref{cw:support}.  Each group of factors is Galois stable,
+since the sites themselves are fixed.  The word $\widehat w|_J$
+is fixed, since $J$ contains a triple.  There is an ordinary odd
+word $W_J$ with $W_J W^{-1}\in E'$ and $W_J|_J$ fixed.  Indeed
+approximate $\widehat w$ by an ordinary $W_0$ and $\widehat w|_J$
+by an ordinary fixed $v$ using Lemma~\ref{cw:fixed}.  Then
+\[
+                    W_J=s_J(v(W_0|_J)^{-1})W_0
+\]
+has the desired projection and can be taken arbitrarily close to
+$\widehat w$.  Put $f=W_JW^{-1}$.  The word
+$f d_\sigma\,\sigma(f)^{-1}$ projects trivially at $P_J$.
+Its image under $u$ lies in $H^\circ$, hence is trivial on the
+adjoint factors with smallest support $J$ by
+Lemma~\ref{cw:support}.  In any decomposition of this word as $en$
+with $e\in E'$ and $n\in N$, the $N$ part has trivial projection to
+those factors.  Lemma~\ref{cw:lift} therefore gives $j_\lambda(e)=1$
+there.  By \eqref{cw:mod} and \eqref{cw:z}, the cocycle
+\[
+                 j(f)b_\sigma z_\sigma\,\sigma(j(f))^{-1}
+\]
+is trivial on all the simply connected factors with this $J$.
+Doing this separately for each Galois-stable group of factors proves
+triviality of the lifted class in $\widetilde D$.
+
+The cocycle $u(d_\sigma)$ is consequently trivial in $D$ and then in
+$H^\circ$, because a unipotent group in characteristic zero has
+trivial first cohomology.  Correct the evaluation of $W$ as in
+Corollary~\ref{cw:ordinary}.  This proves cancellation against the
+arbitrary inputs $R,S$ and completes the proof.
+\end{proof}
+
+\paragraph{Computational scope.}
+The tests \eqref{cw:level} use only the finite diagram.
+Enumerating levels finds explicit permutation witnesses whenever
+the zero-class multiplier fails to cancel.  Enumerating ordinary
+words gives positive certificates in Corollary~\ref{cw:ordinary},
+including the example in \S\ref{cw:k4}.  The argument above does
+not bound the first failed level or show that an ordinary certificate
+exists whenever the profinite test succeeds.  It leaves the general
+termination question open.

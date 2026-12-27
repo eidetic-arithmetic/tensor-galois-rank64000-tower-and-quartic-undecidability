@@ -1,0 +1,147 @@
+\section{Vanishing packets in a monoid algebra}\label{bk:faces}
+
+The next argument is local at a minimal prime. Finitely many
+terms are enough even if the ambient monoid has no finite
+presentation. For elements $p_1,\ldots,p_h,q$ of a reduced
+commutative ring $R$, the following are equivalent.
+\begin{enumerate}
+\item There exists $x\in R$ such that all $p_jx=0$ and $qx\ne0$.
+\item There is a minimal prime $\mathfrak p$ containing all the
+$p_j$ and omitting $q$.
+\end{enumerate}
+Indeed take a minimal prime omitting $qx$, since the intersection
+of minimal primes is zero. Conversely $R_{\mathfrak p}$ is a
+field, as it is reduced with only one prime. For each $p_j$
+choose a multiplier outside $\mathfrak p$ killing it and take
+their product. We use this argument also for $h=0$.
+
+\begin{lem}[Relations on a face]\label{bk:face}
+Let $M$ be a commutative monoid and $\C[M]$ reduced.
+Fix a minimal prime $\mathfrak p$. Put
+\[
+  F=\{a\in M:[a]\notin\mathfrak p\},\qquad
+                    G=F^{\rm gp},
+\]
+with $F^{\rm gp}$ the universal abelian group obtained by
+inverting $F$. In the field at $\mathfrak p$, finitely many
+members of $F$ have linearly independent images over $\C$
+after keeping one from each distinct class in $G/G_{\rm tor}$.
+Two members in the same class have images differing by a
+root of unity. For each $a\notin F$ there are $u,v\in M$
+with $au=av$ and $[u]-[v]\notin\mathfrak p$.
+\end{lem}
+
+\begin{proof}
+The complement of $F$ is an ideal of $M$, and $F$ is a
+submonoid. Hence the map killing the other monomials and
+inverting $F$ gives a homomorphism into $\C[G]$, through
+which the evaluation in the field factors.
+
+Take a finite set in $F$ and let $G_0$ be the subgroup of
+$G$ it generates. Write $G_0$ as the product of a free abelian
+group with a finite group. Accordingly $\C[G_0]$ is a product
+of Laurent polynomial rings over $\C$, by finite Fourier
+inversion. Its evaluation in the field selects one factor.
+There is no further kernel on that factor. Indeed a linear
+combination of Laurent monomials that vanishes in the field
+can be cleared of monomial denominators and lifted to some
+$z\in\mathfrak p$ using only $F$. There is $w\notin\mathfrak p$
+with $wz=0$ by minimality. In $\C[G]$ split the image of $w$
+according to the cosets of $G_0$. Each part is killed by the
+image of $z$ separately and some part evaluates to a nonzero
+element of the field. Translating that part into $\C[G_0]$
+gives a multiplier nonzero in the selected Laurent factor.
+This factor is a domain. Therefore the given relation vanishes
+identically there. This proves the assertions about $F$, since
+torsion in $G_0$ is exactly $G_0\cap G_{\rm tor}$.
+
+For $a\notin F$ choose $w\notin\mathfrak p$ killed by $[a]$.
+The coefficients of $w$ sum to zero in each fiber of the set
+map $u\mapsto au$. Thus $w$ is a linear combination of differences
+of two basis vectors in a common fiber. Some difference lies
+outside $\mathfrak p$.
+\end{proof}
+
+Here is the version for several signed sums. Fix a field $E$
+and a finite list $a_i$ of absolute forms over $E$. Work in
+$R=\Ab(E)$ and use
+\[
+                   p_j=\sum_{i=1}^r c_{ji}[a_i]
+                         \qquad(1\le j\le h)
+\]
+with complex coefficients. Let $q\in R$ be arbitrary.
+
+\begin{thm}[Several sums]\label{bk:scalar}
+There is $x\in R$ with $p_jx=0$ for every $j$ and $qx\ne0$
+if and only if the test of Theorem~\ref{bk:test} succeeds
+on this list with these two changes.
+\begin{enumerate}
+\item Require for every packet $P$ and every $j$ that
+\begin{equation}\label{bk:weighted}
+                         \sum_{i\in P}c_{ji}\omega_i=0 .
+\end{equation}
+This replaces the zero-sum requirement, so singletons can occur.
+\item In the last step require $qZ\ne0$.
+\end{enumerate}
+When the $c_{ji}$ and $q$ are rational, $x$ may be chosen
+integral with sum of absolute coefficients at most $M$ of
+Corollary~\ref{bk:bound}.
+\end{thm}
+
+\begin{proof}
+Suppose first such an $x$ exists. Use Lemma~\ref{bk:separate}
+and choose a minimal prime containing every $p_j$ and omitting
+$q$. Use $S=\{i:a_i\in F\}$ and take the packets to be the
+classes in $G/G_{\rm tor}$ from Lemma~\ref{bk:face}. For each
+$i\in S$ the evaluation of $[a_i]/[a_{l(i)}]$ is a root of
+unity $\omega_i$, and the independence assertion gives
+\eqref{bk:weighted}.
+
+If $a_i/a_{l(i)}$ has finite order in $G$, for some $n\ge1$
+there exists $W_i\in F$ with
+\[
+                       a_i^n W_i\simeq a_{l(i)}^n W_i .
+\]
+This follows directly from equality of fractions in the
+group completion of a monoid. The relative power theorem
+\cite[Theorem~1.1]{Action} replaces $n$ by $\gcd(n,b)$, since
+its order bound for this pair divides $b$. Equality at an
+exponent persists at all multiples by successive substitutions
+with $W_i$ present. Thus the equality holds at $b$, giving
+$\omega_i^b=1$. Use $W$ equal to the product of these $W_i$
+for all nonleaders. It is still in $F$. For every $j\notin S$
+use the last assertion of Lemma~\ref{bk:face} to get
+\eqref{bk:outside}, with its difference outside $\mathfrak p$.
+Each $F_i$ in \eqref{bk:fourier} evaluates to $b$ times the
+nonzero image of $[a_{l(i)}]^{b-1}$. It follows that $qZ$
+lies outside $\mathfrak p$, as required.
+
+Conversely, for $j\notin S$ we have $[a_j]Z=0$. For every
+nonleader,
+\[
+  \big([a_i]-\omega_i[a_{l(i)}]\big)F_i
+       =\omega_i\big([a_i]^b-[a_{l(i)}]^b\big).
+\]
+Multiplication by $[W]$ kills the right side by
+\eqref{bk:inside}. Thus on $Z$ every packet contributes zero
+to every $p_j$, by \eqref{bk:weighted}. Use $x=Z$.
+
+In the rational case take the coefficientwise trace of
+$\zeta_b^u Z$ from $\Q(\zeta_b)$ for an integer $0\le u<b$,
+where $\zeta_b$ is a primitive $b$th root. Some choice keeps
+$qx\ne0$ by nondegeneracy of the trace pairing. Each of at most
+$2^{r-s}b^{s-p}$ expanded terms has coefficient a signed root
+of unity. Its trace is an integer of absolute value at most
+$\varphi(b)$. This proves the bound.
+\end{proof}
+
+\paragraph{Why the same evaluation works.}
+A minimal prime was convenient to force the packet relations.
+Having constructed $Z$, use Lemma~\ref{bk:separate} on $qZ$.
+There is a simultaneous scalar reading on which all factors
+are nonzero. For $b=2$ every index in a packet thus has the
+value of its leader up to the indicated sign. With unit
+coefficients pair equal numbers of opposite signs. The bounded
+power equalities on $W$ still hold between the new partners,
+and the new factors are nonzero at the same reading. This
+justifies the pairing assertion after Theorem~\ref{bk:test}.

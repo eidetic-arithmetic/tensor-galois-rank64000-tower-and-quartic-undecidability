@@ -1,0 +1,5 @@
+Chart oracle: 35 seeded diagrams match literal labelled binary charts and monodromy at every rank
+Decisions: covered parity obstruction, bad nested fiber with a global dummy, and a length-three solution without a letter
+Covered nested example: two distinct readings share a proper coarsening, with every chart admitting a section
+Transport: a proper cycle kills its subset fiber, a full prime cycle kills the global word alone, and a four-cycle gives a bad chart
+Nonabelian finite witness: disjoint D8 cosets with 512 rows each, consistent signed counts, and failed exact product readings

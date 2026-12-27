@@ -1,0 +1,10 @@
+C3 colors: rank 1 -> 3 and actual convolution witness; empty, forced-positive and zero rows checked
+S3: compared all six subgroups and 1041 raw profiles; found 8 witnesses
+S3: actual G/C2 products have equal marks for X=G/G+G/1 and Y=G/C2+2(G/C3)
+S3: 24 additional deterministic pairs of coefficient/conclusion tables matched the nullspace oracle
+Quadratic action: nontrivial color transport, two local color groups, and an explicit colored-orbit witness
+Greatest support: matched exhaustive unions and verdicts; found the proper-support witness and accepted an empty top support
+Laurent: signed recurrence is feasible via X=1+x, Y=1+x^3; rank 1 -> 2
+Laurent: exponent (-17, 9) survives pass-through; rank alone gives a false positive
+C2 with Laurent shift: expanded colored rank increases despite equal uncolored support
+Malformed monomial, translation and conjugacy inputs rejected

@@ -1,0 +1,6 @@
+Pair-orbit gcd vs explicit stabilizers: 600 agreements, 250 admitting signed rows.
+C2^2, profiles (2A,2A+B ; A): local <2>, global <4,6>.
+Replacing the local input by one fixed point forces degree 2.
+Shared margins (2, -1, 0) and the zero-sum column [[-1], [1]]
+Two places with shared margins: each accepts 2 separately, joint global fails.
+Identical degree monoids with failed fields: m=2..50, 16948 subgroups, 85848 degrees, 84096 permitting a violation.
