@@ -1,0 +1,127 @@
+\section{Separating the translates of a cut}\label{ec:section}
+
+Continue with $Y,\Gamma,\mathcal P,G$ of
+\S\ref{os:section}. A cut is a clopen subset $A$
+of $G$ missing $1$. Its boundary $\partial A$ consists
+of the edges where $1_A$ changes. Write
+$\partial f$ for the edges of change of a locally
+constant function $f$. A cut has color $a$ when all
+its boundary edges have that color, equivalently when
+$AH_a=A$. We will replace indicators by linear
+combinations in which \emph{each summand} changes
+only on the original boundary. This permits subsequent
+steps to preserve the relations already attained.
+
+\begin{lem}\label{ec:fixed}
+If a subtree $K$ is invariant under a cyclic subgroup
+of $\Gamma$, it contains a point fixed by that subgroup.
+Thus if $K\cap\sigma K\ne\varnothing$, some point of
+$K$ is fixed by $\sigma$.
+\end{lem}
+\begin{proof}
+First let $\sigma$ have prime order $p$, with $K$
+invariant. If there is no fixed point, take on $K$
+a continuous $\F_p$-valued function $h$ satisfying
+$h(\sigma g)=h(g)+1$. Indeed each orbit has a clopen
+transversal locally, by separating its finitely many
+points. Take finitely many such invariant neighborhoods
+covering $K$, disjointify in order and number the
+translates on each. Extend $h$ to $G$ by clopen
+separation. Its differences on $E(K)$ are invariant.
+Extend those differences invariantly to the whole
+edge space. One can separate the finitely many
+invariant compact level sets by invariant clopens,
+using finite intersections of translates. The
+primitive in Lemma~\ref{os:integral} is invariant by
+uniqueness since $1$ is fixed. On $K$ it differs
+from $h$ by a constant, a contradiction.
+
+For a cyclic group of larger order take first its
+subgroup of prime order. The fixed set in $K$ is a
+nonempty subtree, being the intersection with the
+closed subgroup on the fixed letters by
+Corollary~\ref{os:stabilizer} and Lemma~\ref{os:helly}.
+Within the latter subgroup continue with the remaining
+cyclic action. This subgroup is the same completion
+on the smaller alphabet, by retraction. The internal
+edges have only the retained colors, and locally
+constant functions extend to $G$, so the subtree
+condition is unchanged. Induct on the order.
+Finally, when $K$ meets $\sigma K$, all its cyclic
+translates have nonempty intersection by the graph
+argument in Theorem~\ref{os:disjoint}. That intersection
+is an invariant subtree.
+\end{proof}
+
+\subsection{Equivariant partitions}
+
+In a clopen set $A$ call points equivalent if every
+locally constant function constant across its internal
+edges takes the same value at them. Call the resulting
+compact classes the components of $A$.
+\begin{lem}\label{ec:components}
+Each component is a subtree. Every component has a
+neighborhood basis in $A$ of clopen unions of components.
+A partition into such unions introduces no new boundary
+edges in the indicator of any piece.
+\end{lem}
+\begin{proof}
+The second assertion follows by compactness from the
+finite intersections of the level sets in the definition.
+If a locally constant $f$ has no change on the edges
+of one component $K$, the internal edges of $A$ where
+it changes form a compact set with both endpoints
+outside $K$. Indeed the endpoints of every internal
+edge are equivalent. Enclose $K$ in one of the stated
+neighborhoods avoiding these endpoints. On the
+neighborhood take $f$ and elsewhere zero. This function
+is constant across the internal edges of $A$, hence
+constant on $K$. This proves the first assertion, and
+the last follows from the same endpoint observation.
+\end{proof}
+
+
+\begin{prop}\label{ec:partition}
+Let $I$ be a finite $\Gamma$-set and suppose cuts $A_i$
+satisfy $\sigma A_i=A_{\sigma i}$. Suppose also
+\[
+       g\in A_i,\quad \sigma g=g
+                     \quad\Longrightarrow\quad \sigma i=i .
+\]
+Each $A_i$ can be partitioned into finitely many
+clopen unions of its components, equivariantly, such
+that in each orbit of marked pieces $(i,B)$ the sets
+$B$ are pairwise disjoint.
+\end{prop}
+\begin{proof}
+For each component $K$ of $A_i$, its translate by
+$\sigma$ is disjoint from $K$ if $\sigma i\ne i$,
+by Lemma~\ref{ec:fixed}. When $\sigma i=i$ the two
+components are identical or disjoint. Choose a clopen
+union of components around $K$ disjoint from all its
+translates moving $(i,K)$, by shrinking using
+Lemma~\ref{ec:components}. Intersect the translates
+under the stabilizer of $(i,K)$ to make this choice
+invariant there. Take the full orbit of the resulting
+marked neighborhood. The underlying sets in this
+orbit are pairwise disjoint. Finitely many such
+orbits cover the compact disjoint union of the $A_i$
+with their marks. Process them in order, removing
+from each neighborhood the previously used pieces
+with its own mark. The requirements persist, and
+discarding empty sets gives the partition.
+\end{proof}
+
+\begin{cor}\label{ec:gradient}
+Suppose the $U_i$, $i\in I$, are equivariant and
+pairwise disjoint cuts. For equivariant functions
+$f_i$ with $f_i(1)=0$ and $\partial f_i\subseteq
+\partial U_i$, the nonzero level sets of the $f_i$
+satisfy the hypothesis of Proposition~\ref{ec:partition}.
+\end{cor}
+\begin{proof}
+If $\sigma i\ne i$, the whole fixed subgroup of
+$\sigma$ avoids $U_i$. It is a subtree containing
+$1$, by Corollary~\ref{os:stabilizer}. Hence $f_i$
+vanishes throughout that subgroup.
+\end{proof}

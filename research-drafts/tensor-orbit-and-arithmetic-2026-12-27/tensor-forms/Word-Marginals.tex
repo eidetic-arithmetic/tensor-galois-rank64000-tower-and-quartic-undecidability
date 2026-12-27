@@ -45,8 +45,8 @@
 \newcommand{\W}{\mathcal W}
 \newcommand{\cut}{\operatorname{cut}}
 \title{An integral basis for free group comparisons\\[4pt]
-\large Finite signed marginals and the first layer of the word problem}
-\author{Jason Gray and Nick Etz\\[3pt]\small Eidetic Arithmetic research programme (Tensor Galois research notes)}
+\large Signed marginals, equivariant folds and relative congruences}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
 \begin{document}
 \maketitle
@@ -66,7 +66,15 @@ central layer for compatible words on a diagram with missing
 sections. The truncation also lifts to a natural homomorphism
 on the free group with a generator at each address. It preserves
 short generators exactly, with an explicit depth bound for
-simultaneous relative lower central series.
+simultaneous relative lower central series. Without
+any choice of sections, we shorten loops under a color map,
+respecting congruences for all its refinements and natural
+under injections on the colors. A polynomial identity rules
+out a class of extensions to color mergers. Antichains in the
+color tree split the higher layers. In degree two we isolate
+a finite set of coefficient lattices and a system of path
+derivatives. A further basis change decides simultaneous
+equations in prescribed sums of derivatives. For nested readings at every relative depth, finite solvable tests on the ordinary exact subgroup suffice for simultaneous lifting, even when the colors are permuted on return. We obtain this by interpolating prime-power readings with equivariant folds on finite trees.
 \end{abstract}
 
 \section{Finite coordinates on the integral group ring}\label{wm:basis}
@@ -510,7 +518,12 @@ $(g,y)$ fixes every color of $B(e)$, by uniqueness of reduced
 words. The proof with backtracks still applies. In particular
 a return followed by a cancelling outward step on this edge
 cancels the two adjacent lists in the same factor.
-This gives the required compatible tuple in the free products.
+Write $\epsilon(g,y)=1$ for an outward directed edge
+and $-1$ for an inward one. The extracted tuple has counts
+equal to the directed counts times $\epsilon(g,y)$.
+This sign is constant throughout the orbit. Invert the
+\emph{whole} tuple if necessary to obtain the directed counts
+in the free products.
 Conversely use each of the two substitutions in the proof of
 Theorem~\ref{wm:columns} on its own factor and extend by the
 free product property. Each factor maps to loops at the root.
@@ -562,7 +575,11 @@ to its indicated new factor by omitting the tags no longer
 required. This commutes with all arrows, and on signed counts
 it adds the vectors when roles merge. Since the image of the
 compatible tuples is a subgroup we may use the integer
-coefficients in the sum. This proves the claim.
+coefficients in the sum. This uses directed counts at both
+ends. Equivalently, if using outward counts at both ends,
+multiply the coefficient of $h$ by
+$\epsilon(g,y)\epsilon(h,y)$, as truncation can reverse
+the orientation. This proves the claim.
 
 Truncation also commutes with every coarsening. It preserves
 all prescribed outputs since those are already on the balls.
@@ -593,6 +610,33 @@ even subgroup is trivial. The first-layer obstruction here
 appears before any deeper commutators are considered.
 
 \input{nonabelian-marginals}
+\input{loop-marginals}
+\input{loop-obstruction}
+\input{antichain-marginals}
+\input{derivative-marginals}
+
+\input{paired-marginals}
+\input{nested-marginals}
+\input{fold-marginals}
+\input{edge-marginals}
+
+\input{laminar-marginals}
+\input{digit-marginals}
+\input{chain-closure}
+
+\input{orbit-subtrees}
+
+\input{equivariant-cuts}
+\input{equivariant-laminar}
+
+\input{equivariant-folds}
+
+\input{return-closure}
+
+\input{template-marginals}
+\input{parameter-marginals}
+\input{parameter-folds}
+\input{incomparable-marginals}
 
 \begin{thebibliography}{9}
 \bibitem{Cancellation} Tensor Galois,

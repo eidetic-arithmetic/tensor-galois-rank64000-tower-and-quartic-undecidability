@@ -120,3 +120,22 @@ distinct values. The same nested open intervals give exactly
 the prescribed list, and the argument for the two operations
 is unchanged.
 \end{proof}
+
+\begin{cor}[One order with a ratio test]\label{cor:ratio}
+Suppose $x_i$ are distinct and dense in $(0,1)$. Besides ordinary
+order and the order of the samples, give just the comparison
+\[
+                 x_c>x_a+(x_b-x_a)x_j
+               \qquad(x_a<x_c<x_b).
+\]
+Then both operations are definable on the indices.
+\end{cor}
+\begin{proof}
+In the first proof in this section replace the markers in
+$(x_a,x_b)$ by the values $x_a+(x_b-x_a)x_j$ for $j\le d$.
+Their relative order is the sample order and they are distinct
+interior points. Use the label of the largest marker below $x_c$.
+The rest of the proof only needed that each label occupy a
+nonempty open interval. This also gives a short alternative to
+the dense-sequence coding step of \cite[\S4]{Interpreter}.
+\end{proof}

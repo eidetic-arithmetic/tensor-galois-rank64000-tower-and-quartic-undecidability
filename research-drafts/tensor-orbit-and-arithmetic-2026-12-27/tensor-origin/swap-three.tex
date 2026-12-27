@@ -1,0 +1,259 @@
+\section{Three registers for a rational swap}\label{sec:swap-three}
+The real-agreement assumption in Theorem~\ref{thm:sparse}
+changes the register threshold.
+\begin{thm}\label{thm:swap-three}
+For one literal rational swap on the original indices in
+the unit spectrum model, with no other input, the least
+register count for defining both operations is three. All
+samples can be in a single concise rational orbit with
+connected stabilizer. The graph over every odd-degree field
+is unchanged. The corresponding real graph is complete.
+This construction leaves the format unrestricted.
+\end{thm}
+
+\subsection{The two-register obstruction}
+A periodic state gives a Presburger graph. Otherwise a
+two-dimensional update $U$ has a nontorsion conjugate pair
+$\lambda,\lambda^{-1}$ and determinant one. Ignore a zero
+initial vector or zero reading. A rank-one reading gives
+multiples $a_n T$. Exchange means $a_i=\pm a_k$, including
+the zero cases. For $a_n=A\lambda^n+B\lambda^{-n}$ these
+equalities factor into conditions $\lambda^{i-k}=\pm1$
+or $A\lambda^{i+k}=\pm B$, which are Presburger.
+
+For rank two, identify the reading plane with the state space.
+Let $H\le\GL_2(\Q)$ consist of restrictions of the rational
+site changes preserving that plane. For initial vector $v$
+define $Jv=v$, $J(Uv)=U^{-1}v$. Cayley--Hamilton gives
+$J^2=1$, $JUJ=U^{-1}$. At distinct indices $i,k$ the two
+states are independent since no positive power of $U$ has
+a real eigenvector. Thus a swap must preserve the plane
+and its restriction must be $U^{i+k}J$. The integers $a$
+with $U^aJ\in H$ form the empty set or a coset of the
+subgroup with $U^a\in H$. This gives a Presburger graph
+again, with the diagonal added. The argument works even
+with addition and a finite menu of swaps.
+
+\subsection{The desired graph}
+Put
+\[
+ j^2=-5,\qquad \alpha=11+6j,\qquad
+ \xi=\alpha/\bar\alpha=(-59+132j)/301,\qquad
+                  c_n+j s_n=\xi^n .
+\]
+Use the three registers $(1,c_n,s_n)$ starting at $n=0$.
+At seven take an embedding with $v_7(\xi)=1$, possible
+since $-5$ is a square there and $N(\alpha)=301=7\cdot43$
+with trace $22$ prime to seven. Thus for $n>0$,
+$v_7(c_n)=v_7(s_n)=-n$. In particular $\xi$ is nontorsion.
+
+Both coordinate sequences are injective, with no opposite
+values at distinct indices. The values $x_n=c_{n+1}$ lie in
+$(-1,1)$ and are dense there on every progression. We will
+realize the following graph on distinct vertices, referring
+to their ordinary parities only in the proof.
+\begin{equation}\label{eq:swap-three-graph}
+ \begin{array}{c|l}
+   i,k&\text{condition for adjacency}\\\hline
+   \text{both even}&x_i+x_k>0\\
+   \text{both odd}&i+k\notin\Q_3^{\times2}\\
+   \text{mixed}&\text{the even index is smaller}
+ \end{array}
+\end{equation}
+
+\subsection{A test by simultaneous congruence}
+For $D\ne0$ take $H_D=\operatorname{diag}(1,-D)$ and
+$J_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Associate to scalar readings $a,b$ the pair of symmetric
+matrices
+\[
+ Z_n(D,a,b)=\big(a_n J_2\otimes H_D,\quad
+                      \operatorname{diag}(a_n,b_n)\otimes H_D\big).
+\]
+For $i\ne k$ suppose both differences $a_i-a_k,b_i-b_k$
+are nonzero. A single rational congruence sends both matrix
+differences to their negatives iff
+\begin{equation}\label{eq:quaternion-place}
+ t=\frac{b_i-b_k}{a_i-a_k}\quad\text{is nonsquare in every
+ completion ramifying the quaternion algebra }(-1,D).
+\end{equation}
+Indeed divide by $a_i-a_k$. The inverse of the first form
+times the second is
+$\left(\begin{smallmatrix}0&t\\1&0\end{smallmatrix}\right)
+\otimes I_2$. The required change of variables commutes with
+it, so is linear over $L=\Q[z]/(z^2-t)$, including the
+split case. The first form reads the $z$-coefficient of the
+$L$-bilinear form $H_D$ on $L^2$. Applying the test also
+after multiplying one input by $z$ reads its constant
+coefficient. Thus we need $H_D$ isometric to $-H_D$ over $L$.
+This says $u^2-Dv^2=-1$ there, by using the first column
+and conversely the matrix
+$\left(\begin{smallmatrix}u&Dv\\v&u\end{smallmatrix}\right)$.
+Equivalently $(-1,D)$ splits over $L$, which gives
+\eqref{eq:quaternion-place} by the local invariant formula
+and Brauer--Hasse--Noether. The ramified places for $D=33,21,-3$
+are respectively $\{3,11\},\{3,7\},\{3,\infty\}$. At odd
+primes the symbol is $(-1/p)^{v_p(D)}$ in Legendre notation,
+at infinity it is the sign of $D$, and reciprocity gives
+the value at two.
+
+\subsection{Selecting the three cases}
+Take six tests, using the triples $(D,a_n,b_n)$ in the table.
+Require both columns of some row.
+\[
+ \begin{array}{c|cc}
+   &\text{first test}&\text{second test}\\\hline
+   \text{even}&(33,c_n,c_n-c_n^2)&(-3,x_n,-2x_n^2)\\
+   \text{odd}&(33,c_n,c_n+2c_n^2)&(21,s_n,\tfrac23s_n^2)\\
+   \text{mixed}&(33,c_n,-c_n+3c_n^2)&(21,c_n,4c_n^2)
+ \end{array}
+\]
+Modulo three $c_n\equiv1$, $s_n\equiv0$ and $s_1/3\equiv2$.
+Modulo eleven $c_n\equiv(-1)^n$. In the first column
+$t$ is respectively $1-C,1+2C,-1+3C$ with $C=c_i+c_k$.
+All are two modulo three. Their residues modulo eleven for
+even, odd and mixed pairs, in that order, are the rows of
+\[
+                 \begin{pmatrix}10&3&1\\5&8&1\\5&4&10\end{pmatrix}.
+\]
+Precisely the diagonal entries are nonsquares, thus each row
+applies exactly in its indicated case. In the second column
+all ratios are nonzero by the valuations at seven.
+\begin{itemize}
+\item For two evens $t=-2(x_i+x_k)\equiv2\bmod3$.
+The other condition is negativity in $\R$.
+\item For two odds $t=(2/3)(s_i+s_k)$ has odd valuation
+$-\max(i,k)$ at seven. Put $m=(i+k)/2$, $l=(i-k)/2$.
+Then $s_i+s_k=2s_m c_l$ and $s_m/(m s_1)\equiv1\bmod3$
+by the binomial calculation in \S\ref{sec:local}. Thus
+$t/(i+k)\equiv 2s_1/3\equiv1\bmod3$, a local square.
+\item In the mixed case $t=4C\equiv2\bmod3$. For
+$m=\max(i,k)>0$, $t/(2\xi^{-m})\equiv1\bmod7$ by
+$2c_n=\xi^n+\xi^{-n}$ in the chosen embedding. Since two
+is a square at seven, $t$ is nonsquare there precisely for
+odd $m$.
+\end{itemize}
+This proves the required logic of \eqref{eq:swap-three-graph}.
+
+\subsection{One connected group for the three alternatives}
+For each row append the two-by-two form $c_nJ_2$. Denote by
+$Z_n$ the full list of forms, in their vector space $F$.
+Use the group
+\[
+ H=\GL_4^6\times\{(P_1,P_2,P_3)\in\GL_2^3:
+                             \prod_r\det P_r=1\}.
+\]
+It is connected. The second factor as a variety is
+$\GL_2^2\times\mathrm{SL}_2$, using a diagonal matrix to
+prescribe the last determinant. Each of the six matrix
+pairs has its own congruence action $B\mapsto PBP^t$ of
+$\GL_4$, multiplied on both forms by the character $\det P_r$
+of its row. On the extra form of row $r$ use congruence
+by $P_r$ alone.
+
+For $h(Z_i-Z_k)=-(Z_i-Z_k)$ we need
+$P_r J_2 P_r^t=-J_2$ in every row. Either determinant sign
+is possible, using $\operatorname{diag}(1,-1)$ or its product
+with $J_2$. At least one sign must be positive. Such a row
+must pass both tests. Conversely choose positive sign on
+one passing row and negative signs on the two others, using
+identity congruences for their four pairs. This implements
+the disjunction exactly.
+
+To keep the group faithful, let $F'$ be the sum of all its
+standard matrix representations. On $W_0=\Q\oplus F\oplus F'$
+take the group $G_0$ of transformations
+\[
+       (d,Z,u)\longmapsto\lambda(d,hZ+db,h'u),\qquad
+       \lambda\in\Gm,\quad h\in H,\quad b\in F ,
+\]
+where $h'$ denotes the action on $F'$. This is a closed
+connected group containing scalars. Over every extension the
+parameters are recovered from the scalar, standard blocks
+and translation column. On $z_n=(1,Z_n,0)$ a swap forces
+$\lambda=1$ and elimination of $b$ gives exactly the difference
+test above. All $z_n$ lie in one rational orbit by translation,
+with stabilizer isomorphic to $H$.
+
+\subsection{Three registers and three actual sites}
+The construction of \S\ref{sec:linear-swap} used just a
+closed group $G_0$ containing scalars with connected point
+stabilizers at the samples, a reading of bidegree $(2,2)$,
+pairwise independence on each of two planes and a linear
+matrix $K(w)$ giving rotations on the samples. Here use
+the coefficients on $1,j$ of $p_n=\alpha^n$,
+$q_n=\alpha^n/301^n$ in the proof. Their outer product is
+\[
+ w_n=p_n\otimes q_n=
+       \begin{pmatrix}(1+c_n)/2&s_n/2\\s_n/2&(1-c_n)/10\end{pmatrix}.
+\]
+Both families are pairwise independent by nontorsion of
+$\xi$. The four entries are linear on the actual three
+registers. Their combinations $w_{11}+5w_{22}$,
+$w_{11}-5w_{22}$ and $w_{12}+w_{21}$ give $1,c_n,s_n$.
+Use the first to homogenize $z_n$ to degree two in $w$,
+giving bidegree $(2,2)$ in $p,q$. Take
+$K(w)=(w_{11}+5w_{22})I_2$. Thus \eqref{eq:lifted-swap}
+applies with this $G_0,W_0$ and gives one concise orbit of
+actual tensors with connected stabilizer and a homogeneous
+linear reading on the three registers.
+
+Over $\R$ all tests of the odd row pass since their quaternion
+algebras split. Over every odd-degree number field a failed
+test still fails. Above a ramified witnessing place with $t$
+already square, some local degree is odd, preserving nonsplitting.
+Every rational success persists. The disjunction and both
+lifting steps work over these fields as well.
+
+\subsection{Reading the graph without any parameters}
+Discard the loops. Write $u\prec v$ if, outside $u,v$, the
+neighbors of $u$ form a proper subset of those of $v$.
+The evens are exactly the vertices $v$ for which such $u$
+exist. For even $v$ take a later even $u$ with $x_u<x_v$.
+Density gives strict inclusion on the even probes and the
+mixed case gives inclusion on odd probes. An even $u$
+cannot precede an odd $v$ this way as only $u$ has infinitely
+many even neighbors.
+
+Distinct odd rows are incomparable even after deletion of
+finitely many odd probes. Indeed put $d=v-u\ne0$. As odd
+$k$ vary, $t=u+k$ visits every open subset of $\Z_3$
+infinitely often. We need one of $t,t+d$ square and the
+other nonsquare in either orientation. For odd $v_3(d)$
+put $t$ or $t+d$ at a sufficiently small nonzero $3$-adic
+square, leaving the other near $d$ or $-d$, both nonsquares.
+For even valuation exchange $u,v$ if necessary so $d$ is
+a square. Take $t=d$ for one direction since two is nonsquare,
+and take $t+d$ a sufficiently small nonzero square for the
+other since $-1$ is nonsquare. All the conditions are open.
+
+We thus know parity. The mixed edges give the ordinary
+order across parities. Among evens the odd neighborhoods
+are strictly decreasing tails, and among odds the even
+neighborhoods are strictly increasing initial segments.
+This gives the ordinary order and pairs each even to the
+next odd. On evens, inclusion of even neighborhoods ignoring
+the endpoints recovers the angular order by density.
+
+Use the evens in time order as a copy of $\N$. Given a label
+ceiling $d$ choose the least $b>d$ such that all $j\le d$
+differ in their profiles of edges from their odd partners to
+the odd partners of probes $d<k\le b$. Such $b$ exists by
+the odd-row argument. Assign to $j$ the points $m>b$ with
+the same profile on this interval. This is a universal test
+over the probes. The sets are disjoint and each contains the
+tail of an arithmetic progression. Indeed all the tested sums
+for $j$ are nonzero and their square classes are unchanged for
+$m\equiv j$ modulo a sufficiently high power of three. Thus
+each set is dense in the angular order.
+
+In every bracketing interval of Theorem~\ref{thm:lists} take
+the earliest point of each such set as marker. Its record-list
+argument now gives both operations on the evens in their
+time ranks. Send an original vertex to the value $2n+e$ in
+this arithmetic, using the rank $n$ of its even partner or
+itself and its parity bit $e$. This definable bijection
+transports both operations to the original indices. The graph
+is recursive by \eqref{eq:swap-three-graph}, proving also
+the equivalence of theories. This completes
+Theorem~\ref{thm:swap-three}.

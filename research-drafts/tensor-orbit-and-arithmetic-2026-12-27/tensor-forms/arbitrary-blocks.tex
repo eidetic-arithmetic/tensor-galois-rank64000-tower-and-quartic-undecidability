@@ -1,0 +1,66 @@
+\section{Arbitrary matrices on matched blocks}\label{ab:chapter}
+
+\begin{thm}\label{ab:main}
+Over a number field take five sites, a singleton full digit,
+and rational facet and conditional triple letters. After
+the preliminary tests of \S\ref{cp:lists}, suppose there
+are surjections $p_i:Y_i\to L_i$ such that every Fourier
+table on types $i,j$ has either full support and rank one,
+or support of the form
+\[
+   \{(a,c): p_i(a)\in\operatorname{dom}f,\quad p_j(c)=f(p_i(a))\}
+\]
+for a partial bijection $f:L_i\dashrightarrow L_j$.
+Then cancellation against all concise tensors is decidable
+by finite computations. There are no further restrictions
+on the entries of the matched blocks.
+\end{thm}
+
+\begin{proof}
+Use \S\ref{ob:chapter}, including the unary labels and
+the isolated tests. Let $h=\max_i|Y_i|$. For each nonleader
+$i$ of a packet with leader $l$, in place of
+\eqref{ob:common} use
+\begin{equation}\label{ab:common}
+   a_i^{\otimes m} W D\simeq a_l^{\otimes m} W D,
+                            \qquad p(W)\ne0,
+\end{equation}
+where $W$ is full with values in $\mu_m$ and at most
+$2^{10}m^{10 h^m}$ letters per vertex. Use a separate
+$W$ for each comparison. This test is necessary for
+the actual packets by Theorem~\ref{dy:main}. Conversely
+it implies \eqref{pk:power} since $W D$ is full and
+$p(W D)=p(W)p(D)\ne0$. Thus the argument with the
+nonvanishings \eqref{ob:inequalities} and the exhaustiveness
+check on the chosen assignments applies unchanged.
+In particular no equality of unknown sums has been added.
+
+For each $W$ include its alphabet size at each vertex
+in the vertex label, using standard numbered alphabets.
+At every binary or unary label choose its whole $W$ table
+from the finite list with those alphabet sizes. The choices
+may vary among occurrences of the same original label.
+Equality of the products in \eqref{ab:common} is now a
+local check by \S\ref{ob:commonlocal}. Indeed use there
+$A=a_i^{\otimes m}W$ and $B=a_l^{\otimes m}W$. Their
+alphabets have uniformly bounded size, their tables are
+specified by the labels, and the only remaining list of
+unbounded size is that of $D$. Proportionality classes,
+their representatives, and the products of the root
+ratios in \eqref{ob:small} are determined by the same
+presence and residue checks on the refined labels.
+
+Finally $p(W)$ is itself the value of a finite model with
+vertex weights one and the specified binary and unary
+entries. Multiply it into the nonvanishing test in
+\S\ref{ob:decision} for each prescribed comparison.
+Lemma~\ref{ob:connected} decides the resulting test,
+proving the theorem.
+\end{proof}
+
+If all tables have full support, one can use a singleton
+$L_i$ at each type. The same theorem also applies when
+the matchings have several parts of equal even size and
+the entries in the blocks have even torsion in their
+mixed ratios. The preliminary choice of the surjections
+can always be made by finite search.

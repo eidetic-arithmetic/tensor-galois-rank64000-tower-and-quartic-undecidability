@@ -1,0 +1,18 @@
+Q(sqrt 2), shift 7/3, sample pairs 12
+d,j,m,q,sample pairs 2 5 4 3 5
+initial identities 448 all classes checked 6336 ordered entries 262144
+weighted cubes 3232 bound 3232
+32 subsets, output at the full set -397/3 386
+d,j,m,q,sample pairs 2 5 4 3 6
+initial identities 448 all classes checked 6336 ordered entries 262144
+weighted cubes 3264 bound 3264
+quadratic trace pairing and full multiplication verified
+cubic thickening invertible, all 36 ordered products
+d,j,m,q,sample pairs 6 3 3 2 12
+initial identities 4320 all classes checked 25920 ordered entries 110592
+weighted cubes 2016 bound 2016
+d,j,m,q,sample pairs 6 3 3 2 17
+initial identities 4320 all classes checked 25920 ordered entries 110592
+weighted cubes 2056 bound 2056
+cubic trace of epsilon coefficient verified
+GF(4096) over GF(64), modulus t^2+t+alpha, alpha code 32 cover classes 324

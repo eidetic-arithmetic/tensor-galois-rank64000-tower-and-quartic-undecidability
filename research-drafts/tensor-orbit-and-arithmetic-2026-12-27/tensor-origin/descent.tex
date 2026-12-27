@@ -78,7 +78,7 @@ the vertex sets.
 \begin{thm}[Small-site Hasse principle]\label{thm:hasse}
 For a jointly concise three-site list over a number field $k$,
 let $H$ be the identity component of its stabilizer. If
-\emph{one} site has size at most four, or if \emph{all} sites
+\emph{one} site has size at most four, or if \emph{two} sites
 have size at most five, then
 \[
                  \ker\left(H^1(k,H)\longrightarrow
@@ -218,33 +218,34 @@ suffices. Apply Lemma~\ref{lem:fiveactions} to the projected
 groups and the Borel-pair action above. This proves the claim
 as soon as some site has size at most four.
 
-If all sites have size at most five, a failure would require
-\eqref{eq:fourmean} at all three sites. Take a Sylow 2-subgroup
-of the common action. It maps onto one at each site. At each
-site subtract the fixed weight from the other four weights,
-regarding them as rational linear forms on $L$. The centered
-vertices form a tetrahedron of rank three whose only relation
-is that their sum is zero. Averaging each edge relation over
-the subgroup gives zero sum of the three fixed weights.
-Thus every edge has zero, two or three moving vertices.
+Suppose two sites have size five and let the third be
+arbitrary. Failure would force the two exceptional actions.
+A common Sylow 2-subgroup projects to a Sylow 2-subgroup at
+each of the two sites. Subtract the respective fixed weights
+from the vertex weights in $L^*\otimes\Q$. This gives
+$a_0=b_0=0$ and two tetrahedra $a_i,b_j$, $1\le i,j\le4$.
+Each has just the relation that its sum is zero.
 
-An edge with two moving vertices matches two tetrahedra by
-negation, via a bijection by transitivity. With such a matching
-a three-moving edge would give a vertex of the last tetrahedron
-equal to a difference of two distinct vertices of the first.
-The group contains an element interchanging these two vertices
-since either action on four letters contains the regular
-four-group of double transpositions. The last tetrahedron
-would then contain a pair of opposite vertices, impossible.
+Eliminate the third-site values from \eqref{eq:edges}.
+The only remaining requirements are equalities
+$a_i+b_j=a_{i'}+b_{j'}$ for pairs incident to a common
+third vertex. Some nontrivial equality must involve $a_0$.
+Otherwise one could change that label alone and solve for
+all third labels, violating \eqref{eq:fourmean}. Such an
+equality gives $a_i=b_j-b_{j'}$ with $i\ne0,\ j\ne j'$.
+If $j,j'$ were both nonzero a group element could exchange
+them, since either transitive noncyclic 2-group on four letters
+contains the regular four-group. The first tetrahedron would
+contain opposite vertices, impossible. Hence one tetrahedron
+is the other up to an overall sign, by transitivity. Relabel
+so that $b_i=\epsilon a_i$ with $\epsilon=\pm1$.
 
-If no matching occurs, the fixed vertices occur only together.
-Assign values $1,-1,0$ to them and zero to all other vertices.
-This solves \eqref{eq:edges} and violates \eqref{eq:fourmean}.
-If matchings occur they cover all sites and form a tree.
-A triangle would again put opposite vertices in one tetrahedron.
-Assign zero to all fixed vertices and arbitrary values to the
-four vertices at one site, propagating their negatives along
-each matching. This solves \eqref{eq:edges} and again need
-not satisfy \eqref{eq:fourmean}. Both cases contradict the
-projected relations, proving the theorem.
+In each resulting equality $a_i+\epsilon a_j=a_{i'}+\epsilon a_{j'}$
+the integral coefficient vector on the four nonzero labels is
+a multiple of $(1,1,1,1)$. Its coordinate sum has absolute
+value at most two, so the vector is zero. Consequently arbitrary
+integer assignments on the four $a_i$, with the corresponding
+signed assignments on the $b_i$ and both fixed values zero,
+extend to solutions of \eqref{eq:edges}. This contradicts
+\eqref{eq:fourmean} and proves the theorem.
 \end{proof}

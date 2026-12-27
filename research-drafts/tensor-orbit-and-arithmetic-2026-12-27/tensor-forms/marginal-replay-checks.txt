@@ -1,0 +1,10 @@
+two nontrivial ancestor tags, 45 backtrack insertions, and a three-cycle of roles checked
+orientation changes under truncation preserve the original signed column
+two distinct coarsenings keep their prescribed columns after exact common short re-lift
+249 deterministic reduced loops replayed on complete depth/orientation layers
+380 short/long address replays with exact involutions, all 27 color maps, abelian cuts, and Magnus agreement
+every D8 and Q8 assignment checked at length two, with an S3 distinction as a negative control
+1000 relative depth commutators checked in the Schreier kernel, 695 with nontrivial images
+tag restrictions commute with color return, color merger, and deletion
+odd-word sections fix the short Schreier generators and preserve class-two readings
+one tuple preserves two exact comparisons and a simultaneous depth-two coset

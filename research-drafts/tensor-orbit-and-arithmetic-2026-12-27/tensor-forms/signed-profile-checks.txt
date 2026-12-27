@@ -1,0 +1,9 @@
+A connected six-cycle has one active class on each side and no supported active pair.
+Signed tables give both characters. The naive path has sign and the other path kills it.
+Exhaustion of the support permutations confirms that the matrix is distinct from its negative.
+Adding a second coordinate gives two nontrivial characters with a common sign on one shift.
+The actual unexpanded matrix admits a signed deletion by two permutations.
+An inactive tree branch hides an incoherent shift in the sole unexpanded table.
+A four-copy variation preserves both margins and detects the shift.
+The live one-class phase has sum 2+2i. Its repeated diagonal shifts have no scalar sign.
+An off-diagonal two-copy shift acts by minus one. All 4096 mixed pairings project exactly.

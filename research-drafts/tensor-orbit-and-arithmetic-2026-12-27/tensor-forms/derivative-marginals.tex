@@ -1,0 +1,136 @@
+\section{Linear combinations of path derivatives}\label{dm:section}
+
+In \eqref{am:fox-pair} fix a first edge color $b\in Z$
+and remove the known terminal shift, assumed the same
+in the terms of the comparison.  The change of variables
+\begin{equation}\label{dm:change}
+                 (g,h)\longmapsto (g,b^{-1}g^{-1}h)
+\end{equation}
+on the two group elements gives an integral basis in
+which the linear equations split by length.  Arbitrary
+linear combinations of first derivatives can be used
+when their marked colors have this same image $b$.
+We include a version with several marks.
+
+For a letter map $p:A\to Z$ let $D^p_{\mathbf a}$
+denote the ordered group-ring derivative with respect
+to a list $\mathbf a=(a_1,\ldots,a_k)$ of letters of $A$.
+Namely, freely adjoin noncommuting variables $T_a$ to
+$\Z[F(Z)]$, work modulo terms with more than $k$ such
+variables, and use
+\[
+ a\longmapsto p(a)+T_a,\qquad
+ a^{-1}\longmapsto\sum_{j=0}^k(-1)^j
+                       p(a)^{-1}\big(T_a p(a)^{-1}\big)^j.
+\]
+Read the coefficient of $T_{a_1},\ldots,T_{a_k}$ in
+that order as an element of $A(Z)^{\otimes(k+1)}$ by
+keeping the $k+1$ intervening group-ring factors, including
+the two ends.  For $k=0$ this is the original substitution.
+For $k=1$ and $p(a)=b$ this is exactly the transform by
+\eqref{dm:change} of the linear map
+\[
+                         w\longmapsto\partial_a^p w\otimes[p(w)].
+\]
+In fact a positive occurrence in $w=u a v$ gives
+$[p(u)]\otimes[p(v)]$, and a negative one in
+$w=u a^{-1}v$ gives
+$-[p(u)b^{-1}]\otimes[b^{-1}p(v)]$.
+
+\begin{thm}\label{dm:main}
+Take finitely many unknown finite signed measures
+$m_s\in A(A_s)$ on the free groups of finite alphabets.
+Allow any finite list of equations
+\[
+                 \sum_j c_j D^{p_j}_{\mathbf a_j}(m_{s_j})=d
+                                    \quad(c_j\in\Z),
+\]
+with finite-support right sides.  Within one equation
+the maps $p_j:A_{s_j}\to Z$ send letters to letters,
+and $p_j(\mathbf a_j)$ is one fixed list
+$\mathbf b=(b_1,\ldots,b_k)$ in $Z$.  Assume that each
+$\mathbf a_j$ has no two equal consecutive entries.
+There is no such condition on $\mathbf b$.
+Solvability is decidable with construction.  In particular,
+no endpoint data or other derivatives are required alongside
+the first derivative equations.
+\end{thm}
+
+\begin{proof}
+Write $P_+$ for \eqref{wm:formula} and $P_-$ for the
+product starting with $1-x^{-1}$ and then alternating
+$x-1,1-x^{-1},\ldots$.  Both give integral bases, since
+$P_-$ is obtained from $P_+$ by the substitution of
+inverses for the free generators and a sign depending
+on length.  Use $+$ or $-$ also for the two kinds of
+slots, with $+$ at the first slot in $P_+$.
+
+In a basis element $P_+(w)$ of the input, select the $k$
+marked slots giving the required list $\mathbf a$.
+There can be no contribution using the same slot more
+than once, by the consecutive-entry hypothesis.  Each
+marked positive slot contributes $T_a$.  Each marked
+negative slot contributes $b^{-1} T_a b^{-1}$ with
+$b=p(a)$.  Thus the output is a sum indexed by all
+these selections.  A selection splits $w$ into $k+1$
+strings of unmarked letters with the marked slots
+between them.  Denote the strings after applying $p$
+by $u_0,\ldots,u_k$.
+
+We claim that the tensor contributed by one selection
+is the member indexed by $(u_0,\ldots,u_k)$ in a basis
+depending only on $\mathbf b$.  To see this, read the
+intervals from the left.  At an interval the starting
+sign $s$ is determined by the lengths already read,
+including the intervening marked slots.  For interval
+$j$ the factor has the form
+\begin{equation}\label{dm:interval}
+                      L_j P_s(u_j) R_j ,
+\end{equation}
+where $L_j=b_j^{-1}$ if there is a preceding negative
+mark and $1$ otherwise, and $R_j=b_{j+1}^{-1}$ if the
+following mark exists and is negative, $1$ otherwise.
+The preceding mark here means the one immediately
+before the interval.  The left multiplier is fixed
+by the starting sign and the list $\mathbf b$.
+For the right multiplier the sign of the next slot
+depends in addition on the length of $u_j$.
+
+For fixed previous intervals the factors
+\eqref{dm:interval} form an integral basis with a finite
+inverse on every input.  Left multiplication by $L_j$
+is invertible.  When the next slot is negative,
+\[
+           P_s(u)b^{-1}=P_s(u)-P_s(ub),
+                              \qquad b=b_{j+1}.
+\]
+The string $ub$ has positive next slot, so the right
+multiplier leaves its basis element alone.  This proves
+the assertion for an interval, including the final one
+where no right multiplier is used.  The tensor basis
+assertion follows by expanding successively in these
+bases, since each depends only on the preceding indices.
+The construction includes empty intervals.
+
+In this basis the terms from length $n$ in an input
+all have $\sum_{i=0}^k |u_i|=n-k$.  The coefficients
+are calculated simply by enumerating the choices of
+the $k$ slots.  The length splitting is the same for
+every term of one equation.  Use the finite inverse just
+proved on each right side, keep the input lengths thus
+required, and set all other input coordinates to zero.
+The remaining problem consists of finite integer linear
+systems.  This proves the theorem.
+\end{proof}
+
+Different equations may use different lists, lengths
+and target alphabets.  Finite vectors of coefficients
+are covered by taking components.  One may also impose
+constraints on input coefficients by support as in
+Theorem~\ref{wm:solve}, since the input basis has not
+changed.  The transformation does not automatically cover
+sums with contributions in the opposite order of the
+two edges, or arbitrary independent two-position terms
+in the same equation as \eqref{am:fox-pair}.  In
+particular Theorem~\ref{dm:main} is a result for the
+specified linear systems.

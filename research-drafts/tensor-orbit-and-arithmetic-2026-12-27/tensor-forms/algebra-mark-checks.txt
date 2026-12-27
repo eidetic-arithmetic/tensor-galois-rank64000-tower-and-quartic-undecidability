@@ -1,0 +1,12 @@
+integral table 10 Smith counts [(1, 6), (2, 4)]
+quadratic orbit coefficients [1, 1]
+rejected stabilizer divisibility, failed field automorphism compatibility, index condition, negative multiplicity
+empty ground mark witnesses [(('k', 1, ()), 2)] [(('F', 1, (0,)), 1)]
+biquaternion least degree 4 center k witnesses [('k', 4, (0, 0)), ('k', 4, (1, 1))] [('k', 4, (0, 1)), ('k', 4, (1, 0))]
+integral table 8 Smith counts [(1, 8)]
+biquaternion least degree 2 center K witnesses [('K', 2, (0, 0)), ('K', 2, (1, 1))] [('K', 2, (0, 1)), ('K', 2, (1, 0))]
+integral table 17 Smith counts [(1, 8), (2, 9)]
+integral table 80 Smith counts [(1, 40), (6, 40)]
+direct unramified products 6400
+comparison thresholds 288 all decoded
+two-block multipliers 1176 regular 500 witness degrees [(1, 666), (2, 10)]

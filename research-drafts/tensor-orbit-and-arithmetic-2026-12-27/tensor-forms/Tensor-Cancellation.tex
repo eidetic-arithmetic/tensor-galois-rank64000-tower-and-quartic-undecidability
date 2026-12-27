@@ -25,7 +25,7 @@
 \newcommand{\bq}{\mathcal B_Q}
 \newcommand{\ord}{\operatorname{ord}}
 \title{Cancellation by conditional labels\\[5pt]\large Compatible comparisons and arithmetic classes}
-\author{Jason Gray and Nick Etz\\[3pt]\small Eidetic Arithmetic research programme (Tensor Galois research notes)}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
 \begin{document}
 \maketitle
@@ -64,7 +64,13 @@ triple context we decide all classes by comparing two finite
 weighted models. With arbitrary conditional lists we prove
 that forms with a single full label witness every failure.
 The decision procedure extends to all connected bipartite
-Fourier supports, partial matchings and certain weighted blocks.
+Fourier supports, partial matchings and, for rational letters, matched
+blocks with arbitrary weights and connected support inside
+each block. In particular identical row neighborhoods and
+zeros inside a matched pair of parts can occur together.
+In the unrestricted five-site case with one full letter a
+finite list of equations on profinite words suffices, using
+matrix readings over inverse limits of finite groupoid algebras.
 \end{abstract}
 
 \paragraph{Conventions.}
@@ -144,7 +150,34 @@ most three components on each pair of positions, including
 all systems through five letters. Theorem~\ref{pk:component}
 selects a unique component of a product by integer signed
 sections. Theorem~\ref{pk:test} applies this to the phase
-equations with shared states.
+equations with shared states. On a fixed graph with trivial
+Galois group and full component matrices,
+Theorems~\ref{pf:main} and~\ref{of:main} replace an unbounded
+common system by a single explicit list of roots of unity
+when the group of mixed ratios has no element of order two.
+Theorem~\ref{ob:main} makes the resulting test uniform
+over graphs for matching blocks of arbitrary rank. In
+\S\ref{ef:chapter} we remove division by two from the phase
+calculation. Theorem~\ref{dy:main} then bounds a common
+factor without any restriction on the mixed ratios, and
+Theorem~\ref{ab:main} gives the decision procedure for
+arbitrary entries in matched blocks. For sparse blocks with
+connected supports, Theorem~\ref{sf:main} makes the common
+system full. Propositions~\ref{sb:independent} and~\ref{sb:uniformprop}
+reduce the remaining question to a bound for that common system.
+Theorem~\ref{sc:main} removes a common nondeleted sparse
+factor from a comparison of two full systems after powering
+and adjoining a full factor of nonzero sum. It uses signed
+weights and simultaneous comparisons on repeated classes.
+Theorem~\ref{sd:main} then decides all matched connected
+blocks. With unrelated partitions, Theorem~\ref{tp:main}
+replaces arbitrary finite lifts of finitely many transition
+patterns by one diagram of profinite paths. The
+patterns suffice in particular under the separation tests
+of \S\ref{tp:extensions}. Finally Theorem~\ref{ta:main}
+and Corollary~\ref{ta:group} handle all five-site tables
+with one full letter, including arbitrary Galois actions,
+by finitely many profinite words with matrix readings.
 See also \cite{Paths} for a criterion
 using weighted paths in the unmarked case with arbitrary classes.
 
@@ -176,6 +209,25 @@ using weighted paths in the unmarked case with arbitrary classes.
 \input{ternary-loops}
 \input{three-component-words}
 \input{connected-packets}
+\input{phase-feedback}
+\input{odd-feedback}
+\input{odd-blocks}
+\input{even-feedback}
+\input{dyadic-buffers}
+\input{arbitrary-blocks}
+\input{sparse-feedback}
+\input{sparse-blocks}
+\input{sparse-sections}
+\input{sparse-cancellation}
+\input{sparse-decision}
+\input{template-paths}
+\input{transition-algebras}
+
+\input{transition-locality}
+\input{matched-covers}
+
+\input{partial-covers}
+\input{binary-images}
 
 \small
 \begin{thebibliography}{9}

@@ -1,0 +1,371 @@
+\section{How small can a full orbit be?}\label{sec:matrices}
+A singleton site allows matrix examples. We keep actual
+arrays, so a scalar multiple can be a different vertex.
+Write $E_k(\boldsymbol x;\boldsymbol y)$ for existence of
+one triple of site maps sending each $x_i$ to $y_i$,
+$1\le i\le k$. Call $k$ the width.
+
+\begin{thm}[Thresholds on single rational orbits]\label{thm:matrix}
+With no supplied parameters the following hold.
+\begin{enumerate}
+\item For the graph $S$ the least format for a theory many-one
+equivalent to true arithmetic is $(1,2,2)$. The invertible
+matrix orbit permits a field interpretation with parameters.
+\item For a parameter-free interpretation of arithmetic by $S$
+the minimal sorted formats are $(1,2,3)$ and $(2,2,2)$.
+The minimum number of entries is six. With conciseness only
+$(2,2,2)$ is minimal.
+\item For the single ternary comparison $E_2(A,B;A,C)$
+the least format for a parameter-free field is $(1,2,2)$.
+\item On the nonzero simple tensor orbit width two is decidable
+in every format. Width three gives a parameter-free field if
+any site has dimension at least two. All widths together in
+the scalar format are decidable.
+\end{enumerate}
+All positive examples have connected geometric stabilizer.
+\end{thm}
+For the matrix examples the last assertion follows by putting
+a rank $r$ map in block form. One change preserves the kernel,
+the other the image, and their invertible induced $r$-blocks
+must agree after absorbing the singleton scalar. The other
+invertible diagonal blocks and the triangular entries are free.
+
+\subsection{Simple tensors}
+In the proof only, choose a representative of each rational
+projective point at each site. A nonzero simple tensor is a
+tuple of such points and a residual coefficient in $\Q^\times$.
+On two nonproportional tensors $E_2$ compares exactly the set
+of sites where the two projective points coincide. At one
+differing site there is independent freedom in the two scalar
+multipliers. On a proportional pair $E_2$ compares the ratios
+of coefficients. Thus we have a description in finitely many
+pure sets and the abelian group $\Q^\times$. In the scalar
+format all widths just compare ratios to the first term.
+
+For decidability write $\Q^\times$ as a sign and a finitely
+supported tuple of integers indexed by the primes. Eliminate
+the finite sign separately. Formulas reduce effectively to
+Boolean combinations of tests that at least $k$ coordinates
+satisfy a fixed local Presburger formula. Equalities have this
+form. For a projection classify each old coordinate by which
+truth profiles of all local tests are achievable there by the
+new integer, also marking old all-zero coordinates. This is
+Presburger. With $m$ profiles and a common cap $k\ge1$ on the
+requested counts, the possible capped profile counts from
+a finite class of size $n$ depend only on $\min(n,km)$.
+At the threshold one profile is saturated and can absorb any
+surplus. From above the threshold one may reduce counts without
+changing the caps. On the cofinite zero class the zero extension's
+profile must occur infinitely often, while each other possible
+profile may be assigned up to $k$ coordinates. Combine the
+finitely many capped possibilities by addition with truncation.
+This proves the reduction, and at a sentence only the all-zero
+class remains. Equality on pure sets is independently decidable.
+
+With $E_3$ one has $E_2$ by repetition. Proportionality of
+$x,y$ says the stabilizer of $x$ fixes $y$, expressible with
+$E_2$. Indeed sums of basis tensors fixed by that stabilizer
+are multiples of $x$, by diagonal scalings in adapted bases.
+Equivalence under $E_2$ on proportional pairs codes the nonzero
+ratios. Composition through a shared middle tensor multiplies
+ratios, and $-1$ is the unique nonidentity element of order two.
+Adjoin a zero code, for instance by identifying all
+nonproportional pairs.
+
+For nonproportional $x,y$ impose on a third tensor $z$ that
+it be fixed by the common stabilizer of $x,y$ and that every
+permutation of $(x,y,z)$ be attainable. Write $R(x,y,z)$ for
+this $E_3$ test. The fixed space is the span of $x,y$. In
+adapted bases any new basis direction can be scaled freely,
+and on differing sites ratios of the two diagonal entries
+are arbitrary subject to product one. Thus no mixed basis
+tensor is fixed. Write $z=ax+by$. Swapping $x,y$ gives $a=b$,
+and exchanging $x,z$ gives $a^2=1$, $a^2+a=0$. Consequently
+$z=-x-y$. Such a sum is simple exactly when only one site
+differs, by flattening at one differing site. In this case all
+permutations are realized there.
+
+For nonzero ratios $\lambda,\mu,\nu$, their addition
+$\lambda+\mu=\nu$ says exactly that some $X,Y,U,V$ satisfy
+\[
+ R(\lambda X,Y,-U),\qquad R(\mu X,-Y,-V),\qquad
+ R(-U,-V,\nu X).
+\]
+Indeed the sum follows, and conversely we can take independent
+$X,Y$ differing at just one site. Then $U=\lambda X+Y$ and
+$V=\mu X-Y$ are independent since $\nu\ne0$. Zero summands
+and zero result are handled by equality and negation.
+The stabilizer on a simple orbit is a product of line
+stabilizers with the product of line factors equal to one,
+so is connected.
+
+\subsection{An invertible two-by-two matrix}
+Let $A\perp B$ denote perpendicularity for the polar form of
+the determinant. Put $M=A^{-1}B$. Cancelling the site equations
+shows $S(A,B)$ equivalent to similarity of $M$ to its inverse.
+Trace and determinant decide this for nonscalars by cyclicity,
+and the scalar case is immediate. Thus
+\begin{equation}\label{eq:matrix-swap}
+ S(A,B)\iff \det B=\det A\quad\text{or}\quad
+   (\det B=-\det A\ \land\ A\perp B).
+\end{equation}
+Each component has two cliques of determinants $d,-d$ with
+perpendicularity as the cross-edges. Each vertex has a cross-edge
+by right multiplication by $\operatorname{diag}(1,-1)$, so
+distance at most two defines the component. Within it two vertices
+are on the same side iff they have a common nonneighbor there.
+For same-side vertices choose an opposite vertex avoiding both
+polar hyperplanes. The chart
+$\left(\begin{smallmatrix}a&b\\c&(d+bc)/a\end{smallmatrix}\right)$
+for a fixed determinant $d\ne0$ verifies that this is possible.
+
+Within a side equal opposite neighborhoods identify exactly
+$A,-A$. Indeed normalize $A$ to $I$ by left multiplication.
+The opposite neighbors, traceless matrices of determinant $-1$,
+span the traceless subspace. Use $\operatorname{diag}(1,-1)$
+and its upper and lower triangular modifications. Conversely
+opposites have the same polar hyperplane. This quotient gives
+two sets of projective points, of determinant square classes
+$d,-d$, with cross-perpendicularity.
+
+Same-side collinearity is double perpendicularity through the
+opposite side. Normalize two distinct points to $I,M$ with
+$M$ nonscalar. In a cyclic basis its traceless part is
+$\left(\begin{smallmatrix}0&c\\1&0\end{smallmatrix}\right)$.
+The common opposite neighbors include
+\[
+    \begin{pmatrix}a&-cb\\ b&-a\end{pmatrix},\qquad a^2-cb^2=1 .
+\]
+They span the required two-dimensional polar space. Use
+$(1,0)$ and $((1+ct^2)/(1-ct^2),2t/(1-ct^2))$ with suitable
+$t\ne0$, also when $c=0$.
+
+Select a vertex and take its opposite neighbors modulo sign,
+normalizing the vertex to $I$. We now have collinearity on
+the visible part of a projective plane
+\[
+       \begin{pmatrix}x&y\\z&-x\end{pmatrix},\qquad
+                   q=x^2+yz\in\Q^{\times2}.
+\]
+A visible line is the join of two different visible points
+restricted to its visible points. It contains infinitely many.
+In coordinates with $q|_L=s^2+ct^2$, obtained by diagonalizing
+from a point of norm one, take $[s:t]=[n^2-c:2n]$.
+A tangent to $q=0$ has $c=0$ and just one missing point.
+
+\begin{lem}\label{lem:tangents}
+A visible line $L$ is tangent exactly when there is a different
+visible line $M$ meeting it visibly and three different visible
+centers off both lines such that projection from each center
+maps every visible point of $M$ to a visible point of $L$.
+\end{lem}
+\begin{proof}
+A rational nilpotent ray is specified by its common kernel
+and image line. Conjugate two distinct such lines to the
+coordinate axes. The two tangents are then $y=0,z=0$.
+Their intersection is visible and the centers $[0:u^2:1]$
+for $u\ne0$ project missing point to missing point. This
+also proves that all rational tangents are visible.
+
+Conversely for one such projection $f$ take $q|_M=s^2+ct^2$.
+In a linear lift of $f$, divide $q|_L\circ f$ by its nonzero
+square value at $(1,0)$, obtaining $s^2+bst+at^2$. Substituting
+$(s,t)=(n^2-c,2n)$ shows that
+\[
+             n^4+2bn^3+(4a-2c)n^2-2bcn+c^2
+\]
+is a rational square for every large integer $n$. Choose
+$d$ so that $(n^2+bn+d)^2$ agrees in the leading three
+coefficients. The difference is $O(n)$. After scaling by
+a fixed square both are integer squares and a nonzero gap
+would be of order at least $n^2$. They agree identically.
+Thus $d^2=c^2$, $b(d+c)=0$. If $d=-c$, then $4a=b^2$
+and $L$ is tangent. Otherwise $d=c\ne0$, $b=0$ and $a=c$.
+Hence if $L$ is nontangent, $f$ matches the two geometric
+roots on $M$ with the two on $L$. The pairs are disjoint
+because the intersection is visible. Either matching determines
+at most one center by intersecting the lines joining matched
+roots. There cannot be three centers.
+\end{proof}
+
+Label the tangents by the rational projective line of kernel
+directions. The tangent $L_t$ consists of visible matrices
+preserving $t$, as is clear on the upper triangular tangent.
+Every visible point has two distinct rational eigenlines, and
+lies on exactly their two tangents. For distinct labels $a,b$,
+there is a unique visible nontangent $K$ meeting neither
+$L_a$ nor $L_b$ visibly. It joins the two missing points.
+For $a=0,b=\infty$ this is $x=0$. Define an involution
+$r_{ab}$ fixing $a,b$ and pairing the remaining distinct
+$c,d$ when $L_c\cap L_d$ belongs to $K$. In the normalized
+coordinates off-diagonal matrices have opposite eigenline
+coordinates. Hence $r_{0,\infty}(t)=-t$ and all other cases
+follow by projective conjugation.
+
+Choose three different labels $\infty,0,1$. On the affine
+part $r_{m,\infty}(x)=2m-x$. Thus $x+y=z$ holds exactly when
+some $m$ has $r_{m,\infty}(x)=y$, $r_{m,\infty}(0)=z$.
+For $a\ne0$ one has $r_{a,-a}(t)=a^2/t$, so $r_{a,-a}(1)$
+gives squaring. Include zero directly and polarize for
+multiplication. Each frame gives the same field up to
+isomorphism, so existentially choosing a frame translates
+sentences. Lemma~\ref{lem:blocks} still excludes a parameter-free
+infinite rigid interpretation.
+
+\subsection{Fix one matrix and move another}
+The ternary test $E_2(A,B;A,C)$ compares $A^{-1}B,A^{-1}C$
+for similarity. Proportionality $C\parallel B$ says $C$ is
+fixed by the stabilizer of $B$, since only scalars commute
+with all invertible matrices. Among $C\parallel B$ distinct
+from $B$, the unique one admitting some $A$ with
+$E_2(A,B;A,C)$ is $-B$. Determinants force this, and an
+invertible traceless matrix is similar to its negative.
+It follows that $E_2(A,B;A,-B)$ gives perpendicularity on
+the invertible rays in projective three-space.
+
+We detail how to complete this partial geometry. Call invertible
+rays visible. Double perpendicularity defines the visible part
+of the line joining any two distinct visible points. Indeed
+the two-dimensional polar subspace cannot be totally singular,
+since it would then equal its own perpendicular and contain
+an invertible matrix. Its visible points span it. Every visible
+line lacks at most two points.
+
+Two different visible lines $L,M$ meet, possibly invisibly,
+iff there are distinct visible $a,b\in L\setminus M$ and
+$c,d\in M\setminus L$ with a visible $x$ off both lines
+on $ac$ and $bd$. If the lines meet, choose $a,c$, then
+$x$ on $ac$ avoiding the finitely many forbidden points,
+and project a generic $b$ to $d$ from $x$. Conversely the
+intersecting joins span a plane containing both lines. The
+visible points of a plane spanned by meeting lines are exactly
+the visible points on them or on joins of distinct visible
+points from them, by taking a generic transversal. Every plane
+is so represented since a three-dimensional vector subspace
+cannot be totally singular.
+
+Represent a completed point by two distinct meeting visible
+lines. Outside their plane a visible line passes through this
+point iff it meets both. Inside their plane it passes through
+it iff it meets one such outside line. These exist by joining
+the intersection to visible points outside. Equality is equality
+of the resulting families of incident visible lines. A completed
+point is on a given plane iff it has an incident visible line
+in it. The line through two completed points is the intersection
+of all their common planes. This recovers full rational projective
+incidence and \S\ref{sec:field} gives a parameter-free field.
+
+\subsection{Exchange on the rectangular orbit}
+Take all injections $x:\Q^2\to\Q^3$. Denote the image plane
+by $P_x$, also viewed as a projective line. Within one plane
+use \eqref{eq:matrix-swap} in any target basis. If $P_x\ne P_y$,
+take $0\ne p\in P_x\cap P_y$, $a=x^{-1}p$, $b=y^{-1}p$. Then
+\begin{equation}\label{eq:rect-swap}
+              \neg S(x,y)\iff [a]=[b]\ \text{ and }\ a\ne\pm b .
+\end{equation}
+Indeed the equations $gx=yh$, $gy=xh$ require
+$ha=cb,hb=ca$ with a common nonzero scalar $c$ for agreement
+at $p$. This is possible for independent $a,b$, and in the
+proportional case precisely for $a=\pm b$. The two plane maps
+then agree on the intersection and give an invertible map on
+the sum.
+
+Write $N(x)$ for the neighborhood including the loop. Link
+$x,y$ when there exists $z$ with
+\begin{equation}\label{eq:rect-link}
+ N(z)\subseteq N(x)\cup N(y),\qquad
+                  N(z)\ne N(x),\qquad N(z)\ne N(y).
+\end{equation}
+We claim that distance at most three for this link, including
+equality, means exactly the same plane and the same determinant
+up to sign in that plane.
+
+\paragraph{Different planes.}
+Suppose $P_x\ne P_y$. For a proposed $z$ take a generic
+auxiliary projective line $M$ avoiding all intersections of
+distinct lines among $P_x,P_y,P_z$. The two points where it
+meets $P_x,P_y$ have different preimages under the projective
+parametrizations $x,y$. Indeed the points can vary independently
+on an open set by taking their join. If $P_z=P_x$ but $z$
+is not proportional to $x$, require different preimages at
+this intersection under $x,z$ too. Two distinct projectivities
+agree on at most two points. Likewise for $P_y$.
+
+Choose a projective parametrization $w$ of $M$ with the two
+specified matches to $x,y$. If $P_z$ is a third line, avoid
+a match to $z$. There is still one free parameter and a third
+match excludes at most one choice. A repeated source cannot
+match a third target. For $z$ on either given line and
+nonproportional, avoidance was already ensured. Scale a
+linear lift of $w$ to avoid the two vector matches up to
+sign. Then \eqref{eq:rect-swap} gives $w\in N(z)$ outside
+$N(x)\cup N(y)$.
+
+If $z=\lambda x$, $\lambda\ne\pm1$, instead lift $w$ to
+match $z$ exactly at the first intersection. Scale the value
+on the second independent preimage to avoid the vector match
+to $y$ up to sign. This gives the same contradiction. If
+$z=\pm x$, the neighborhoods coincide. The same argument
+applies to multiples of $y$.
+
+\paragraph{One plane.}
+Let $x,y$ lie over $P$. If $P_z\ne P$ take $w$ over $P$
+with determinant outside both signed pairs and intersection
+preimage different from that of $z$. Again $w$ contradicts
+\eqref{eq:rect-link}. For $P_z=P$, the loop forces $\det z$
+into one of the signed pairs. If these are disjoint, say
+it belongs to the pair of $x$, then inside that component
+$N(x)$ alone must cover $N(z)$. Opposite cliques are impossible
+as $x$ is not adjacent to the entire opposite clique.
+For equal determinants the inclusion of opposite neighbors
+forces the two polar hyperplanes to agree by the spanning
+argument above. Then $z=\pm x$, also impossible.
+
+\paragraph{Three steps suffice.}
+Let $x,y$ have opposite determinants in $P$ with $x^{-1}y$
+having no rational eigenline. No $w$ outside the plane can
+fail adjacency to both. By \eqref{eq:rect-swap} it would
+give a common projective preimage at the intersection with
+$P_w$. Within $P$ their two cliques cover the component.
+Take $z$ of the same determinant as $x$, nonproportional
+to $x$. Its neighborhood is covered and differs from both
+by the square-matrix description.
+
+For equal determinants put $R=y^{-1}x$ and take a basis
+with $R_{11}\ne0$ by choosing the second vector outside
+the lines on the first vector and its image. Use
+\[
+                H(n)=\begin{pmatrix}n&1\\1&0\end{pmatrix},
+                       \qquad w=xH(n).
+\]
+Both $H(n),RH(n)$ have determinant $-1$ and nonconstant
+affine trace $\tau$ in $n$. For large integer $n$, $\tau^2+4$
+is nonsquare. Clearing a fixed denominator $d$ puts
+$(d\tau)^2+4d^2$ strictly between consecutive squares.
+Thus two steps suffice. For opposite determinants take one
+step to the other clique by the same construction on a
+single matrix and then at most two there. This proves the claim.
+
+\paragraph{Recovering incidence.}
+Two distinct classes just defined have the same plane iff
+no $S$-edge goes between them. Indeed for different planes
+the two preimage lines can be chosen independently even at
+prescribed determinants. This defines the quotient of planes.
+Fix distinct planes $P,Q$ and $0\ne p\in P\cap Q$. On the
+fiber over $P$, equality of neighborhoods in the fiber over
+$Q$ means equality of $x^{-1}p$ up to sign. The possible
+preimages over $Q$ run through all nonzero vectors, with
+exactly the proportional ones other than the two signed matches
+forbidden. Three distinct lines $P,Q,R$ are concurrent iff
+the relations induced by $Q,R$ on the fiber of $P$ coincide.
+For different intersections one can keep the first preimage
+fixed and rescale the other independently. Thus we have
+collinearity on the full dual projective plane, giving a
+parameter-free field.
+
+This proves the positive assertions of Theorem~\ref{thm:matrix}
+together with Theorem~\ref{thm:intrinsic}. A format with at
+most one nonsingleton site has only the zero and simple orbits.
+The remaining smaller case $(1,2,2)$ has only the additional
+invertible orbit, already covered by Lemma~\ref{lem:blocks}.
+This proves all the minimality assertions.

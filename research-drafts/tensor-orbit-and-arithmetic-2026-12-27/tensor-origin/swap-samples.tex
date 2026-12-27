@@ -1,0 +1,325 @@
+\section{Can two samples be exchanged?}\label{sec:sample-swap}
+We restrict the two-sample language even further. The only
+question allowed on $i,j$ is
+\[
+ S(i,j)\iff \exists g\quad gT_i=T_j\ \text{ and }\ gT_j=T_i .
+\]
+Here $g$ is one triple of site maps. This undirected graph
+has a loop at each vertex. Its off-diagonal complement will
+carry all the information.
+
+\begin{thm}[A single undirected comparison]\label{thm:sparse}
+In the rational unit spectrum model the swap alone can define
+both index operations without parameters, with every sample in
+one concise rational orbit. Rational and real answers agree
+on every pair, as do the answers over all odd-degree fields.
+Under real agreement the least sorted format is $(4,4,5)$
+and the least register count is four, attained together.
+The stabilizer there has two components. With connected
+stabilizer both minima remain sharp separately, achieved
+in $(4,4,5)$ with five registers and $(5,5,6)$ with four.
+At $(4,4,5)$ with connected stabilizers five registers are
+necessary by Theorem~\ref{thm:exchange-connected}.
+\end{thm}
+The lower bounds follow from Theorems~\ref{thm:smallreal}
+and~\ref{thm:binary}. We build the graph first on an alternating
+product and then attain both bounds in \S\ref{sec:exchange-445}.
+All the graphs in this theorem are recursive, so the theories
+are many-one equivalent to true arithmetic.
+
+\subsection{A trace test in five dimensions}
+Let $V=\Q^2\oplus\Q^2$ with $\Omega$ the sum of the determinant
+forms. For $A\in\mathrm{SL}_2(\Q)$ put $A^\sharp=A\oplus A$ and
+\[
+ F((s,x),(t,y))=(st+\Omega(x,y),sy+tx),\qquad
+ X_A=\operatorname{diag}(1,A^\sharp)F .
+\]
+The unit of $F$ gives conciseness. The $X_A$ are all in
+the same rational orbit.
+\begin{lem}\label{lem:trace-swap}
+For $M=A^{-1}B$, the tensors $X_A,X_B$ admit a rational swap
+if and only if $M=\pm I$ or $|\Tr M|>2$. The same criterion
+holds over the reals and over every odd-degree extension.
+\end{lem}
+\begin{proof}
+As in \S\ref{sec:rotations}, the slices of rank at most two
+are precisely the pure vector-output ones and their kernels
+recover $V$ on both sides. Pulling back these slices, then
+the scalar slice, gives the stabilizer of $F$. Up to two
+input scalars with their product on the output it is
+\[
+ \begin{array}{ll}
+ (s,x)\mapsto(s,hx+su), & (t,y)\mapsto(t,hy-tu),\\
+ (r,z)\mapsto(r+\Omega(u,hz),hz), &
+ h\in\operatorname{Sp}(V,\Omega),\quad u\in V.
+ \end{array}
+\]
+Indeed the vector slices force identical linear parts and
+opposite translations. The unit coefficient stays one since
+$\Omega(u,u)=0$, forcing $h$ symplectic. Substitution proves
+the converse. In particular the stabilizer is connected.
+
+The output's vector block in the two directions must agree,
+so $B^\sharp h(A^\sharp)^{-1}=A^\sharp h(B^\sharp)^{-1}$.
+This also suffices by taking $u=0$. Equivalently $h$ conjugates
+$M^\sharp$ to $(M^{-1})^\sharp$. The scalar case is immediate.
+Otherwise let
+\[
+ J=M-\tfrac12(\Tr M)I,\qquad J^2=\Delta I,\qquad
+ \Delta=(\Tr M)^2/4-1 .
+\]
+The required $h$ anticommutes with $J^\sharp$, hence reverses
+the sign of $\Omega(v,J^\sharp v)$. In a common cyclic basis
+$e,Je$ on both planes this form is a nonzero multiple of
+$a^2+c^2-\Delta(b^2+d^2)$. For $\Delta\le0$ sign reversal
+is impossible over the reals, including at the Jordan points.
+
+For $\Delta>0$ let $L=\Q[j]/(j^2-\Delta)$, allowing the split
+case, with conjugation $j\mapsto-j$. There are $z,w\in L$
+with $N(z)+N(w)=-1$. In fact put $D=r^2\Delta$ a positive
+integer. One of $D,2D$ has odd valuation at two, hence is a
+sum of three squares by Legendre's theorem. Permute the squares
+to get $a^2+c^2+t^2=\Delta(b^2+d^2)$ with $t\ne0$, using
+$(b,d)=(r,0)$ or $(r,r)$. Take $z=(a+bj)/t$, $w=(c+dj)/t$.
+On $L^2$ the alternating form is proportional to the
+$j$-coefficient of $\bar v^{\,t}v'$ and $J^\sharp$ multiplies
+by $j$. The matrix with columns $(z,w)^t,(-\bar w,\bar z)^t$
+multiplies the Hermitian form by $-1$. Composing it with
+conjugation gives the rational symplectic anticommuter.
+Every number field of odd degree has a real place.
+\end{proof}
+
+\input{swap-torus}
+\input{exchange}
+
+\section{A second exchange graph from an area threshold}\label{sec:area}
+There is another way of recovering addition that avoids the
+classification of dense embeddings. It will also give a test
+case for a general construction needed in the rational-only
+problem.
+
+\subsection{The sample graph}
+Let
+\[
+ \xi_0=(3+4\mathrm i)/5,\quad \eta_0=(5+12\mathrm i)/13,
+ \quad\lambda_0=(8+15\mathrm i)/17,\qquad
+ (\xi,\eta,\lambda)=(\xi_0^2,\eta_0^2,\lambda_0^2).
+\]
+The three phases are independent modulo torsion by Gaussian
+valuations above $5,13,17$. Set
+\begin{equation}\label{eq:swap-coords}
+ x_n=\frac{1+\Re(\lambda\xi^n)}2,\qquad
+ y_n=\frac{1+\Re(\lambda\eta^n)}2,\qquad
+ A_n=\begin{pmatrix}1-64x_n y_n&8x_n\\-8y_n&1\end{pmatrix}.
+\end{equation}
+These points are dense in the open unit square with injective
+projections. Use the character test for density and the fact
+that unit complex numbers with equal real parts agree up to
+inversion. A constant, two rotation planes and their tensor
+product give $1+2+2+4=9$ registers for $T_n=X_{A_n}$.
+Since $\det A_n=1$ and
+$\Tr(A_m^{-1}A_n)=2-64(x_m-x_n)(y_m-y_n)$,
+the complement of the looped graph is exactly
+\begin{equation}\label{eq:area}
+ H(m,n)\iff 0<(x_m-x_n)(y_m-y_n)<h,\qquad h=1/16 .
+\end{equation}
+Indeed the lower equality gives the loop. The upper equality
+is impossible since the differences of $8x$ and $8y$ lie in
+$4\Z_{(2)}$ by odd denominators and their product cannot be
+four.
+
+\subsection{Defining the two orders from the cutoff graph}
+Call an ordered $H$-edge positive if both coordinates increase.
+We first define agreement of orientations. There is an integer
+$K$ such that for every point $p$ of the \emph{closed} square,
+at most $K$ samples $a$ have
+\[
+            (x_p-x_a)(y_p-y_a)\in\{0,h\}.
+\]
+At zero use injectivity. For $h$ apply the uniform bound
+of \S\ref{sec:windows} to the four independent functions
+$1,x,y,xy$ of the two rotations. Their evaluation rows span
+four dimensions on every progression by density. This is
+exactly the hypothesis needed in the minors argument.
+
+Choose a tuple $L$ of distinct samples of some fixed length
+to be specified. Let $Q_L(u,v)$ mean that $u,v$ disagree
+in adjacency to at most $K$ members of $L$.
+\begin{enumerate}
+\item For every $L$ there is a $\delta>0$ so all sample pairs
+at sup distance less than $\delta$ pass this test. Otherwise
+take a convergent subsequence of pairs with distance tending
+to zero and a fixed set of $K+1$ disagreements. All those
+boundary equations hold at the common limit.
+\item There is a finite tuple $L$ for which the test excludes
+every pair with product of differences at least $h$.
+Indeed each such pair in the closed square is distinguished
+by an open set of witnesses with strict margins. Put the lower
+point first. Above the cutoff take a witness inside the rectangle
+near that point. At equality, if one coordinate of the upper
+point is below one, put that coordinate of the witness slightly
+above it and the other just above the lower point's. This gives
+opposite signs, with the positive product below $h$. If the upper
+point is $(1,1)$, the lower one differs from $(0,0)$, so reverse
+the construction. Choose $K+1$ distinct sample witnesses for
+each pair. These still work on a neighborhood of the pair.
+Take the union for a finite subcover by compactness.
+\end{enumerate}
+
+Use the length from part 2. Link two ordered $H$-edges when
+their first endpoints or their second endpoints coincide,
+and the other endpoints $u,v$ are distinct, nonadjacent and
+pass $Q_L$. For the tuple of part 2 this preserves orientation.
+Indeed the other endpoints must be incomparable.
+
+For \emph{every} tuple of that length all positive edges are
+connected by links, with a bound depending on the tuple.
+Fix the lower endpoint $p$. The possible upper endpoints are
+the samples in an open region downward closed in the northeast
+rectangle based at $p$. To join two, pass through their
+coordinatewise minimum, subdivide the segments into steps of
+sup length less than $\delta/3$, and perturb intermediate points
+to samples there. For each step insert a sample with abscissa
+slightly below both and ordinate slightly above both. It exists
+in the region by downward closure followed by openness. Take
+it within $\delta$ of both endpoints. This gives two links
+per step, with a bound uniform in $p$. Reverse the argument
+for a fixed upper endpoint.
+
+To move the lower endpoint, subdivide its segment to the new
+lower endpoint into steps shorter than $\sqrt h/3$, taking
+nearby samples again. Consecutive points have a common upper
+neighbor just northeast of their coordinatewise maximum.
+Switch upper and lower endpoints in turn by the preceding
+argument. There are uniformly boundedly many steps. Reversing
+all edges does the same for negative edges.
+
+Fix a bound $N$ for the particular tuple of part 2. Admit
+any tuple of the chosen length for which link distance at
+most $N$ is transitive and never relates an edge to its
+reversal. These are first-order conditions. The tuple of
+part 2 qualifies. For any admitted tuple, finite connectivity
+and transitivity identify all edges of like orientation.
+The reversal test then prohibits identification of unlike
+orientations. Existential quantification of the tuple defines
+exactly agreement of orientations.
+
+Select either orientation by one edge. Its directed paths of
+length at most five give the full relation of simultaneous
+increase, or simultaneous decrease. Indeed subdivide the
+strictly increasing segment into fifths, of area less than
+$1/16$ each, and perturb interior points to samples. Orient
+the off-diagonal complement of full concordance by the
+six-link proof of Lemma~\ref{lem:concord}, selecting an
+ordered edge there too. Taking unions as in that proof
+recovers both coordinate orders up to exchange and simultaneous
+reversal. In each choice the normalized coordinates still
+satisfy \eqref{eq:area}, since reversal replaces each $t$
+by $1-t$.
+
+\subsection{Measuring lengths using a single area}
+The orders give independent rectangles. For sample coordinates
+$a>b$ on one axis and $c>d$ on the other we can test either
+strict inequality
+\[
+                        (a-b)(c-d)\gtrless h .
+\]
+Take sufficiently small open rectangles with sample endpoints
+about $(a,c)$ and $(b,d)$, separated in both orders. Require
+all pairs of samples from the two rectangles to fail $H$ for
+$>$, or to satisfy $H$ for $<$. Both signs occur arbitrarily
+near equality. Density proves exactness.
+
+Call a difference long if it exceeds $h$. Test this against
+some difference on the other axis using the displayed $>$.
+Two long lengths can be compared by finding a difference on
+the other axis strictly between the two thresholds $h/\text{length}$.
+To compare intervals separated by a gap longer than $h$, use
+crossed long lengths. Indeed for $a<b<c<d$ one has
+$b-a>d-c$ precisely when $c-a>d-b$.
+
+If two lengths are at most $1/8$, the first exceeds the
+second exactly when there is a third interval of strictly
+intermediate length separated from \emph{both} by gaps
+longer than $h$. Removing both intervals with their closed
+$h$-neighborhoods costs at most $1/2$. Among at most three
+remaining gaps one has length at least $1/6$, so density gives
+the required endpoints. This test always implies the claimed
+inequality. To handle arbitrary intervals, subdivide each into
+nine positive pieces at samples and require each first piece
+to beat the corresponding second piece by this test. Necessity
+follows by taking subdivisions near exact ninths, sufficiency
+by summation. Signs and equality give every comparison of
+differences on each axis.
+
+Use strict cuts against the dense samples to describe values
+in $[0,1]$. A lower cut determines the upper cut by separation.
+For any fixed continuous operation into $[0,1]$, comparisons
+of its output with interior samples extend from sampled inputs
+to inputs given by cuts. Tighten the threshold strictly by a
+sample and require the tightened inequality for all sample
+inputs in some relative neighborhoods of the arguments,
+allowing one-sided neighborhoods at endpoints. Continuity
+gives necessity and the margin gives sufficiency. This rule
+is applied only a fixed number of times, with no variables
+for cuts. For samples $u,v,w$ we have
+\[
+ \min(1,u+v)>w\iff \exists e\quad u-w>e-v
+\]
+with $e$ a positive sample on the same axis. Likewise
+$\max(0,u-v)>w$ compares $u$ with the clipped sum of $v,w$.
+Halving compares against a clipped double. This supplies
+dyadic affine operations within the interval.
+
+Between axes we have $f(u)=\min(1,h/u)$, with $f(0)=1$.
+For interior samples on different axes $uv>h$ iff
+$(u-a)(v-b)>h$ for some smaller samples $a,b$. For $uv<h$
+use larger samples $u',v'$ with $u'v'$ not above $h$. This
+gives the cut for $f$ and we extend by continuity.
+To square $s\in[0,1]$, take
+\[
+ u=(3-s)/4,\qquad v=(3+s)/4,\qquad m=(f(u)+f(v))/2 .
+\]
+No clipping is needed in the reciprocals, and
+$f(m)=2uv/(u+v)$ on the original axis. Thus
+\[
+                 s^2=12(3/4-f(m)),\qquad
+             st=((s+t)/2)^2-(|s-t|/2)^2 .
+\]
+Scale before adding so intermediate values fit the interval.
+Clearing rational denominators and rescaling both sides by a
+common power of two now give all fixed polynomial comparisons
+on either axis.
+
+\subsection{Removing the choices}
+On either recovered axis put $e_n=2x_n-1$ in the chosen
+orientation and write $\lambda=c+d\mathrm i$. In the true
+orientation one has
+\begin{equation}\label{eq:swap-double}
+       (e_k-c(2e_n^2-1))^2=4d^2 e_n^2(1-e_n^2)
+       \quad\Longleftrightarrow\quad k=2n .
+\end{equation}
+Indeed the two candidates are the real parts of
+$\bar\lambda(e_n\pm\mathrm i\sqrt{1-e_n^2})^2$. On the first
+axis they come from $\lambda\xi^{2n}$ and
+$\lambda^{-3}\xi^{-2n}$. The latter is impossible even up to
+inversion. Neither candidate is the negative of any sample,
+by the same independence modulo torsion. Reversal negates
+all $e$'s and leaves the candidate set unchanged. Thus the
+condition that an output exist for each input picks the
+correct orientation. The proof on the other axis uses $\eta$.
+
+Finally
+\[
+       v_n=\frac{e_{2n}-c(2e_n^2-1)}{2de_n}
+\]
+is the actual imaginary part, with denominator nonzero by
+independence. Addition $n+m=k$ is precisely
+\[
+              (e_n+\mathrm i v_n)(e_m+\mathrm i v_m)
+                  =\lambda(e_k+\mathrm i v_k).
+\]
+Clear denominators. Both choices of axis give the same
+operation. Now Theorem~\ref{thm:lists} supplies multiplication.
+All initial edge choices can be quantified existentially,
+subject to the orientation test.

@@ -1,0 +1,10 @@
+A literal path needs a negative term. Retaining a crossing node would add a boundary edge.
+Exhaustion checks 28736 old assignments on 20 four-vertex laminar families up to relabeling.
+All 18912830 noncrossing piece comparisons pass, including opposite signs.
+Another 2,000 larger fixtures exercise equal cuts, both inclusion directions, and nested paths with and without a retained intervening node.
+Over F_2, the marked expansion has 3 integral terms and 5 remainder terms. Enlarged packets overlap before partitioning.
+Over F_3, the marked expansion has 3 integral terms and 5 remainder terms. Enlarged packets overlap before partitioning.
+Over F_5, the marked expansion has 3 integral terms and 5 remainder terms. Enlarged packets overlap before partitioning.
+Two equivariant external slots split into one positive and one negative packet each.
+The replay checks each marked sum, each color sum, and compatibility after the split.
+The prime-enriched quotient has 144 states. Its exchange has no fixed lifts above either nonzero diagonal exponent pair.

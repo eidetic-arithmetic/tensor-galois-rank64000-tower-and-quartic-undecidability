@@ -1,0 +1,629 @@
+\section{One profinite word system for arbitrary supports and phases}\label{ta:chapter}
+
+We give a word criterion without a hypothesis on
+the supports, phases, Galois actions or sizes of transition
+patterns. The words are ordinary elements of finitely
+generated free profinite groups. The tests on them involve
+matrix entries in fixed profinite algebras. We give finite
+generators and a description of their finite levels using
+only the individual facet alphabets with their group
+actions and one finite field. The tests are more general
+than equality of the readings by letter maps in
+\eqref{sw:test}. We do not claim a decision procedure
+for these profinite equations.
+
+There are two ingredients. Local bijections are read
+as partial permutations indexed by the two letters.
+Passing to regular actions makes a single choice of
+a partial permutation work in all finite actions at
+once. The simultaneous equations at an edge are linear
+conditions on state entries. We express their universal
+consequences by membership in a left ideal. For the
+auxiliary equations a row in a submodule certifies that
+a specified set must have zero entries. Using these
+certificates in increasing order of subgroup sizes
+accounts for the support implications.
+
+Use the full setting of Theorem~\ref{cp:all} after
+the preliminary tests.
+
+\subsection{The individual alphabets}\label{ta:charts}
+
+For each $i,H$ with $H\le G$ use the $H$-set $Y=Y_i$.
+A bisection of a finite groupoid is a set of arrows with
+distinct sources and distinct targets. Multiplication
+is composition, the right factor applied first, using
+all composable pairs. Write $b^*$ for the inverse
+bisection. A set of objects is identified with the
+bisection of its identities. The domain and range of
+$b$ are $b^*b$ and $bb^*$. Bisections admit unions
+when their domains are disjoint and their ranges are
+disjoint. We also use complements of sets of objects.
+These operations give the Boolean inverse monoid of
+bisections.
+
+Use all nonempty finite groupoids with the following marked
+bisections, called charts for $Y,H$.
+\begin{enumerate}
+\item There are complementary sets of objects $e^-,e^+$,
+and bisections $t_{ab}$ from subsets of $e^-$ into
+$e^+$ for $a,b\in Y$. At fixed $a$ the domains as
+$b$ varies partition $e^-$. At fixed $b$ the ranges
+as $a$ varies partition $e^+$.
+\item For $h\in H$ there are bisections $u_h$ with
+full domain and range forming an action of $H$,
+preserving the two sides and satisfying
+$u_h t_{ab}u_h^{-1}=t_{ha,hb}$. Mark also the object
+sets $f_h$ where the arrow of $u_h$ is the identity
+arrow. In particular this is a condition on the arrow
+even at a fixed object of the action.
+\item The marked bisections generate all bisections by
+the operations just given.
+\end{enumerate}
+Use $f_I=\prod_{h\in I}f_h$ for $I\le H$.
+These are finite tests to enumerate the charts.
+
+A refinement gives a surjection of bisection monoids
+from the refining chart to the old one, respecting
+the operations and all marks, including $f_h$. Such a
+map is unique if it exists, by generation. To clarify
+generation and maps of partially defined unions, one
+can use the total operation which takes $b,c$ to $b$
+union the restriction of $c$ avoiding the domain and
+range of $b$ at its source and target respectively.
+This is expressed by the stated operations, and gives
+the usual union on disjoint domains and ranges.
+
+\begin{lem}\label{ta:regular}
+The charts are directed by refinement. Every finite
+equivariant bijection \eqref{cp:perm} is obtained by
+an action of a chart, with $e^-,e^+$ giving its states
+on the two sides, $t_{ab}$ the partial transitions and
+$f_I$ its actual $I$-fixed sets. Conversely every
+chart has such an action on its arrows, by left
+composition, faithful on bisections. The arrows with
+source a chosen object in one component alone give
+the same construction in that component.
+\end{lem}
+\begin{proof}
+For a given finite bijection use the indicated partial
+permutations of the disjoint union of the two sides.
+Take the finite collection they generate together with
+the actions, sides and fixed sets, under all the operations.
+The idempotents are partial identities, forming a Boolean
+algebra. Each partial permutation in the collection sends
+every atom in its domain bijectively to an atom, since
+conjugation identifies the Boolean algebras under its
+domain and range. Use the atoms as objects. Take as
+arrows the actual bijections of atoms obtained by
+restriction. They form a groupoid. The collection is
+exactly its bisection monoid since restrictions to atoms
+and disjoint unions are available. The marked sets $f_h$
+are the required ones since each atom is either contained
+in or disjoint from the actual fixed set.
+
+For a chart take the arrows as states, with side given by
+the target object, and let bisections act on the left.
+An arrow $g$ is fixed by $u_h$ precisely when the arrow
+of $u_h$ at its target is the identity, by cancellation.
+All the required conditions follow, with faithfulness
+by acting on the identity arrows. Left composition does
+not change the source. To refine two charts, use the
+disjoint union of their two actions on arrows and apply
+the first construction. Restriction to the original
+actions gives the two surjections. Here actions without
+a state fixed by the entire group are allowed in the
+construction of charts. The use of fixed states in the
+discrepancy test is addressed below.
+\end{proof}
+
+\subsection{The algebras}\label{ta:algebra}
+
+Choose $n_0$ divisible by $m$ and all the exponents of
+the groups $B_I$. Use a finite field $k_0$ with an
+embedding of the multiplicative group $\mu_{n_0}$ into
+$k_0^\times$. For example take an extension of a prime
+field of characteristic prime to $n_0$ with extension
+degree divisible by $\varphi(n_0)$. Read roots in this
+field by the chosen embedding. We will only use it on
+these roots, never on arbitrary sums of complex numbers.
+
+For a finite chart $C$ take the groupoid algebra
+$L(C)=k_0[C]$ with basis all the arrows, the product
+of noncomposable arrows zero and involution given by
+inversion, linear on coefficients. View a bisection
+as the sum of its arrows. This respects products and
+involution. A refinement map gives a surjection of
+algebras in the same direction. Send each basis arrow
+to the sum for the image of its singleton bisection.
+This respects products, including zero, and sends every
+bisection to its image by disjoint unions. It preserves
+the identity and is onto.
+
+Write $\mathcal B_{i,H}$ and $L_{i,H}$ for the inverse
+limits of the bisections and algebras, respectively.
+For two indices use
+\[
+      L_{i,H}\widehat\otimes L_{j,H'}
+           =\varprojlim_{C,C'} L(C)\otimes_{k_0}L(C').
+\]
+The finite algebras in the last limit are the algebras
+of the product groupoids. Use also the limit of their
+bisection monoids. Indeed a bisection in a product is a
+disjoint union of singleton arrows, and the tensor of
+the two refinement maps takes it to a bisection, since
+the domains and ranges remain pairwise disjoint. The
+idempotent bisections are exactly object sets at each
+level. A bisection satisfying $b^2=b$ in the algebra
+is also idempotent as a bisection, since different
+sets of arrows have different sums.
+
+Here is the elementary form of ideal membership we need.
+For a matrix $T$ over $L=L(C)$ its rows generate a left
+submodule in the free row module of the indicated length.
+Then
+\begin{equation}\label{ta:ann}
+       d f=0\ \text{for every column }f\text{ over }L
+         \text{ with }T f=0
+       \quad\Longleftrightarrow\quad d=z T
+                          \ \text{for a row }z\text{ over }L.
+\end{equation}
+In fact write $\lambda$ for the sum of the coefficients
+at all identity arrows. The pairing $\lambda(xy)$ is
+nondegenerate, with the basis arrows paired against
+their inverses. For the induced pairing of rows and
+columns, the annihilator of the left submodule is
+exactly the stated kernel, since arbitrary left multiples
+of each row can be tested. Take the double annihilator
+over $k_0$. This works equally for a product chart.
+For a single-column $T$ it is the left ideal criterion.
+The equations on coefficients of $f$ are precisely those
+on functions on the arrows under the regular action.
+A bisection acts on such functions by pushforward,
+extending by zero outside the range. Its inverse acts
+by reading the value at the image of each point in
+the domain.
+
+\subsection{Generators at one pair of vertex types}\label{ta:edge}
+
+Use the pair of labels $i,H$ and $j,H'$ with $i<j$.
+Fix representatives $r,s\in G$ for the endpoint cosets
+$rH,sH'$, put
+\[
+              K=rHr^{-1}\cap sH's^{-1},\qquad
+              L=L_{i,H}\widehat\otimes L_{j,H'},
+\]
+and use primes on the second chart. For $I\le K$ write
+\[
+  P_I^\pm=(e^\pm f_{r^{-1}Ir})\otimes
+                        (e'^\pm f'_{s^{-1}Is}),\qquad
+  P_I=P_I^-+P_I^+.
+\]
+For $k\in K$ use $D_k=u_{r^{-1}kr}\otimes u'_{s^{-1}ks}$.
+All these conventions transport the indices back to
+the representatives of the two vertex orbits.
+
+Use Theorem~\ref{al:equivalence} to split every matrix
+equation by the nonzero entry modulo $\mu_m$, including
+the auxiliary equations. This changes none of the state
+matrices in a discrepancy, though it may change the
+bijections. We henceforth use only comparisons satisfying
+the split equations. At a primary or auxiliary multiplier
+table $M$ of subgroup $I\le K$ form a list $\mathcal D_I(M)$
+of elements of $L$ as follows. Include $1-P_I$. For each
+$a,b\in Y_i^I$, $c,d\in Y_j^I$ use
+\[
+       t=(t_{r^{-1}a,r^{-1}b}\otimes
+                         t'_{s^{-1}c,s^{-1}d})P_I^-,
+       \qquad x=M(a,c),\quad y=M(b,d).
+\]
+The range of $t$ lies in $P_I^+$ by equivariance.
+\begin{enumerate}
+\item If $x,y\ne0$ and $x/y\in\mu_m$, include
+$t^*-(x/y)t^*t$.
+\item In all other cases include $t^*t$ if $x\ne0$
+and $tt^*$ if $y\ne0$.
+\end{enumerate}
+Thus each element of the list is required to annihilate
+the column of state entries viewed on pairs of states of
+both sides. The first element extends that column by
+zero off its allowed pairs. The remaining elements give
+exactly the split equations. Indeed a nonzero entry on
+one end must propagate by multiplying by $x/y$ if both
+labels agree. If they do not, each nonzero multiplier
+coefficient separately forces the corresponding state
+entry to be zero. At the auxiliary tables, nonzero
+matched entries have ratio one by positivity.
+
+We explain why the use of the finite field preserves
+the required consequences. A system of equations between
+individual entries consisting of forced zeros and
+equalities up to factors in $\mu_{n_0}$ has the same
+forced zeros and implies exactly the same such equations
+over either field. On a connected component of the
+equalities propagate from one point. A forced zero or
+a nonidentity multiplier around a loop forces the entire
+component to be zero. Otherwise one arbitrary initial
+value suffices. This proof uses only multiplication and
+equality of the factors. When the factors are one,
+the maximal possible support is obtained by taking one
+on every component not forced to zero.
+
+\subsection{The finite equations}\label{ta:equations}
+
+Use one variable $b_i$ in $\mathcal B_{i,H}$ for each
+$i,H$, suppressing $H$ in the subscript, and idempotent
+bisections $d_{i,\beta}$ for $\beta\in B_H$. Impose
+\begin{equation}\label{ta:bij}
+ b_i^*b_i=e^- f_H,\qquad b_i b_i^*=e^+ f_H,\qquad
+                     \bigsqcup_{\beta\in B_H}d_{i,\beta}=e^- f_H .
+\end{equation}
+Here a partition means pairwise zero products and sum
+the indicated identity on the subset. Empty parts are
+allowed. These equations choose the state bijection
+and the values of the shift on the fixed states.
+
+For each pair and cosets of \S\ref{ta:edge} make the
+following choices in $L$. Choose idempotent bisections
+$E_I$ on the product for $I\le K$, with
+$E_I P_I=E_I$ and $E_1=0$. Membership in $E_I$ will
+certify forced zero at the corresponding auxiliary
+matrix. For each $q>1$ occurring as a subgroup order,
+form a matrix $T_q$ with columns indexed by all $I\le K$
+of order $q$. Specify its rows by writing the equations
+$T_q\xi=0$ on a formal column with components $\xi_I$.
+\begin{align}
+   a \xi_I&=0 &&(a\in\mathcal D_I(m_{ij,I,0})),\nonumber\\
+   \xi_{k I k^{-1}}-D_k \xi_I&=0 &&(k\in K),\nonumber\\
+   E_J \xi_I&=0 &&(J<I). \label{ta:aux}
+\end{align}
+Require the row supported at $I$ with value $E_I$
+to be a left combination of these rows, for each $I$
+of order $q$. Precisely, with $e_I^{\rm row}$ the
+standard row, impose
+\begin{equation}\label{ta:cert}
+                   E_I e_I^{\rm row}=z_I T_q
+\end{equation}
+with a row of unknown entries of $L$.
+
+Finally, for each $J\le K$ and each primary edge
+character $\chi\in B_J^\vee$, take
+$M=m_{ij,J,\chi|_{C_J}}$. Form a column $T$ consisting
+of $\mathcal D_J(M)$ and $E_J$. For $\beta\in B_H$,
+$\gamma\in B_{H'}$ put
+\[
+             \omega_{\beta,\gamma}
+         = \mathbf e\big(\chi(\operatorname{res}_J(r\beta)
+                             -\operatorname{res}_J(s\gamma))\big)
+                       \in \mu_{n_0}.
+\]
+Transport of Brauer classes is understood here as in
+\eqref{cp:flow}. Impose one more equation, with a new
+row $z$ over $L$,
+\begin{equation}\label{ta:primary}
+ (e^- f_H)\otimes(e'^- f'_{H'})
+  -\sum_{\beta,\gamma}\omega_{\beta,\gamma}
+       (d_{i,\beta}\otimes d_{j,\gamma})(b_i^*\otimes b_j^*)
+                           = z T .
+\end{equation}
+There are no variables for the graph, the state sets,
+the transition labels, or the state matrices.
+
+\begin{thm}\label{ta:main}
+Over a number field take five sites and one full letter,
+with arbitrary Galois actions on the facets and arbitrary
+conditional lists on the triples. After the preliminary
+tests of \S\ref{cp:lists}, cancellation against all
+concise tensors is equivalent to solvability of
+\eqref{ta:bij}, \eqref{ta:cert} and \eqref{ta:primary}
+with the indicated finite choices of indices. Every
+unknown in these equations can be read from an
+ordinary profinite word on a specified finite alphabet,
+as in \S\ref{ta:words}.
+\end{thm}
+
+\subsection{Proof of the equivalence}\label{ta:proof}
+
+First consider fixed finite charts at all the vertex
+indices. On arrows in their regular actions, the
+auxiliary equations for a pair of vertex orbits
+can be considered once at each orbit of pairs of
+cosets, with transport by the stabilizer $K$ there.
+There is a greatest feasible auxiliary support. To
+construct it, take all ones at $1$, then work by
+increasing subgroup order. At order $q$ solve
+\eqref{ta:aux} using for $E_J$, $J<I$, the previously
+forced zero sets within the allowed pairs. The entries
+off the allowed pairs are zero as well. At lower
+subgroups every allowed pair at $I$ is still allowed,
+so no other conditions are needed. The first two
+lines exactly impose the split auxiliary equations and
+transport. All factors are one. Setting every unforced
+entry to one therefore gives a simultaneous solution
+of greatest support by the argument of \S\ref{ta:edge}.
+These supports dominate all feasible families by
+induction on the subgroup order.
+
+In the regular actions the forced zeros on arrows
+depend only on their targets, at both endpoints.
+Indeed all the equations act by left composition and
+target restrictions. Right multiplication in either
+groupoid identifies any two arrows to the same target
+and gives bijections of the corresponding sets of
+arrows with fixed source. These sets are preserved by
+all the equations. This also proves the assertion
+inductively for the lower subgroup restrictions. Thus
+the forced zeros within the allowed pairs are represented
+by object sets $E_I$ in the product groupoid. By
+\eqref{ta:ann} these choices satisfy \eqref{ta:cert}.
+Conversely any choices satisfying \eqref{ta:cert}
+give subsets of the forced zeros in any action of
+the charts having the indicated fixed sets. Indeed at
+each order, every admissible auxiliary family satisfies
+the displayed equations by induction, and is therefore
+annihilated at $I$ by $E_I$ by the row identity. Here
+one may take the zero-one indicators of the auxiliary
+supports and work in $k_0$.
+
+Suppose the profinite equations have a solution. Given
+finitely many vertex labels of Corollary~\ref{cp:universal},
+take their disjoint union at each $i,H$ and form the
+charts in Lemma~\ref{ta:regular}. Use any chart at
+an unused index. Project the solution to this tuple
+of charts. Each of the original vertex labels is
+preserved as a set of states by all the partial actions
+where defined, since the bisections are generated by
+the marks. Thus \eqref{ta:bij} supplies a bijection
+and shift on its fixed states. All actions on states
+extend linearly to representations of the groupoid
+algebras, by using the partial maps on the atoms.
+The same is true on pairs of labels.
+
+For any allowed primary matrix pair in the split test,
+the column of its entries is annihilated by $T$, using
+the forced-zero assertion and the split equations.
+In this statement over $k_0$ we mean the corresponding
+linear conditions on the same indices. Applying
+\eqref{ta:primary} gives exactly
+\eqref{cp:universal-shift}. By the propagation argument
+it holds over $F$ as well, for every feasible pair.
+This gives equality of the sums under the chosen
+bijections because of \eqref{cp:flow}. Hence no split
+discrepancy is possible. Theorem~\ref{al:equivalence}
+and Theorem~\ref{cp:all} give cancellation.
+
+Conversely suppose there is cancellation. In a tuple
+of finite charts take the greatest auxiliary supports
+on the regular actions as above. For each component
+of each individual chart use just the arrows from
+one fixed source object in that component as a vertex
+label, provided there are states fixed by the entire
+vertex group $H$. In such a component the fixed counts
+on the two sides are equal by the product bijection
+and existence of an $H$-fixed multiplier letter.
+The labels meet the nonemptiness requirement. Components
+without such states have no objects in $f_H$, so need
+no choice in \eqref{ta:bij}.
+
+On this finite family of vertex labels use the proof
+of Corollary~\ref{cp:universal}, allowing just the
+split product equations. Indeed the split equations
+are linear, and the greatest auxiliary supports on
+these labels exist by the same construction. Every
+graph from the resulting basis pairs gives a valid
+comparison, since the greatest supports work for all
+pairs simultaneously. A split discrepancy would be
+a discrepancy. Thus one gets bijections and shifts
+satisfying \eqref{cp:universal-shift} on all feasible
+primary pairs. In particular the equation holds on the
+restrictions of the regular actions using the auxiliary
+supports computed on all arrows, because those
+restrictions are feasible.
+
+Within this source of arrows, each object of $f_H$
+has the same number of arrows to it, the order of
+the isotropy group at the source. Between the negative
+and positive objects of $f_H$ take the regular
+bipartite multigraph of the state bijection, keeping
+the two targets of each matched pair of arrows.
+Take a perfect matching by Hall's theorem. For each
+selected matching edge, represented by $g\mapsto g'$
+with the same source, put the arrow $g'g^{-1}$ into
+$b_i$ and put the target of $g$ in $d_{i,\beta}$
+for the chosen shift $\beta$ at $g$. This specifies
+\eqref{ta:bij}.
+
+The universal equation now holds at \emph{all} pairs
+of regular arrows under these bisections and shifts.
+Indeed at any arrow $w$ to the target of $g$, right
+multiplication by $g^{-1}w$ transports $g$ to $w$
+and $g'$ to $g'g^{-1}w$. Pull back any solution of
+the primary equations on the two sets of arrows by
+these multiplications. They commute with the left
+actions, preserve the target restrictions, and hence
+give a feasible pair on the chosen labels. Use the
+universal equation at the selected representatives.
+The two multiplications can be chosen independently
+since the types at an edge are distinct.
+
+This proves by propagation the same universal equation
+over $k_0$ on the kernel of $T$ in the regular module.
+Its columns are exactly the primary solutions with
+the required zeros, because we used the greatest
+auxiliary supports. Apply \eqref{ta:ann} to obtain
+\eqref{ta:primary} at these charts. This proves
+solvability on every tuple of finite charts. All
+identities are preserved by the refinement maps, and
+any finitely many chart tuples have a common refinement.
+Compactness of products of finite sets gives compatible
+solutions in the stated inverse limits, as required.
+
+\subsection{A fixed number of profinite words}\label{ta:words}
+
+We give explicit word readings for the unknowns. A word
+here is an element of a free profinite group on the given
+finite list of generators. The evaluation maps below use
+fixed invertible matrices over the indicated algebras.
+Equivalently evaluate at every finite chart and use the
+compatible matrix entries. In each case the image is the
+closure of the readings of finite words by compactness.
+
+\begin{lem}\label{ta:block}
+For an individual chart family or a pair, there is
+a finite list of invertible $5$ by $5$ matrices such
+that the $(2,1)$ entries of all profinite words in this
+list are exactly the inverse limit of bisections.
+\end{lem}
+\begin{proof}
+For a pair take the marks in each factor times the
+identity of the other. These generate all product
+bisections at finite levels. In fact one first gets
+every arrow in one factor times the identity of the
+other by the individual operations, then the singletons
+by multiplication, then arbitrary disjoint unions.
+Two kinds of full bisections $g$ suffice.
+\begin{itemize}
+\item the group actions $u_h$,
+\item the swaps for $t=t_{ab}$, consisting of $t,t^*$
+and the identities on the remaining objects.
+\end{itemize}
+In the product use these in the respective factors.
+Include as matrix generators each such $g$ acting on
+all five slots at once and on slot two alone, acting
+as the identity elsewhere. Also include the even
+permutations of five slots applied on each of the
+following masks: all objects, $e^-$, and each $f_h$.
+Again the masks can be taken in either factor.
+A permutation $P$ on a mask $d$ means the matrix
+$dP+(1-d)1_5$. All these matrices are bisections of
+the groupoid with five slots at each object, where an
+arrow can use any starting and ending slot. Products
+and inverses remain such bisections. Each individual
+matrix entry is consequently a bisection.
+
+Work at a finite level. We can apply all even permutations
+on every mask in the Boolean algebra generated by the
+given ones and their images by words in the full
+bisections $g$. Indeed conjugation gives the images,
+complements use the full permutation and the inverse
+on the mask, and commutators of two permutations on
+different masks give their commutator on the intersection
+alone. The group of even permutations on five letters
+is perfect. This Boolean algebra contains every object
+set. The domain of $t_{ab}$ is the intersection of
+$e^-$ with the inverse image of $e^+$ under its swap.
+Thus every marked bisection is a restriction of a
+full word to a mask in the algebra. Piecewise such
+restrictions on disjoint domains and ranges are closed
+under all the generating operations, since masks can
+be transported by the full words. Generation now gives
+the claim about object sets. It also shows that every
+single arrow $a:p\to q$ is the restriction to $p$ of
+a word $g$ in the full bisections.
+
+Conjugate the slot cycle $(1,2,3)$ on the singleton
+$p$ by this word acting on slot two alone. This sends
+slot one at $p$ to slot two at $q$ by $a$ and uses
+only those two slots at those objects and slot three
+at $p$. For all the arrows of any desired bisection
+these sets of slots are disjoint. Multiplying the
+cycles realizes exactly that bisection in position
+$(2,1)$. This proves surjectivity at each finite
+level. For a prescribed compatible family the preimages
+under the word readings are closed and have the finite
+intersection property by refinement. This proves the
+lemma.
+\end{proof}
+
+\begin{lem}\label{ta:coefficient}
+For the same algebras there is a finite list of invertible
+$3$ by $3$ matrices such that the $(1,2)$ entries of all
+profinite words in this list are exactly the elements
+of the algebra.
+\end{lem}
+\begin{proof}
+The marks and their adjoints generate the whole algebra
+at each finite level as a unital $k_0$-algebra. Indeed
+the Boolean operations used for bisections are products,
+adjoints, subtraction from one on idempotents and
+addition on disjoint pieces. In a pair take again the
+marks in either factor. Include the elementary matrices
+$1+x E_{ij}$ for these generators and for scalar
+constants, for all distinct $i,j$ from three slots.
+Products at fixed $i,j$ add coefficients, and
+\[
+ (1+xE_{ij})(1+yE_{jl})(1-xE_{ij})(1-yE_{jl})
+                                     =1+xyE_{il}
+\]
+for distinct slots $i,j,l$. Thus all coefficients occur
+at every off-diagonal position over each finite algebra.
+The same compactness argument gives the assertion.
+\end{proof}
+
+Use Lemma~\ref{ta:block} once per unknown bisection,
+imposing idempotence when requested, and
+Lemma~\ref{ta:coefficient} once per entry of the
+coefficient rows. This proves the word assertion of
+Theorem~\ref{ta:main}. All the lists of matrix readings
+are fixed by the individual alphabets, group actions
+and the finite field. The actual Fourier tables enter
+the tests through their zeros, which ratios belong to
+$\mu_m$, and those ratios. The choices of charts do
+not use any of that information.
+
+For clarity, a finite level can be computed by listing
+all charts with at most a given number of arrows for
+each of the finitely many indices and taking a common
+refinement. Success at every level is the profinite
+criterion. A single word for each unknown
+works simultaneously in every action.
+The number of word variables and the formulas testing
+their entries are finite. This description does not
+give a stopping bound on the levels.
+
+\begin{cor}\label{ta:group}
+All the tests on the word variables can alternatively
+be given as a finite list of group identities on their
+readings. The target groups are $\GL_7(L)$ for single
+and paired indices, with the same profinite algebras
+as above. A reading of a variable is given by a fixed
+substitution of group elements for its free generators.
+\end{cor}
+\begin{proof}
+Use the five-slot and three-slot readings in the first
+five positions of seven slots, adjoining identities.
+For a single index used in a paired test, apply the
+unital embedding into the tensor product on that index.
+All adjoints of unknowns in the tests are adjoints of
+bisections. In a five-slot reading $W$ the adjoint of
+$W_{ij}$ is $(W^{-1})_{ji}$, since $W$ acts as a full
+bisection with slots. The same rule holds at every
+finite level.
+
+For distinct $a,b$ in the last two positions and $i,j$
+in the first five use the commutator, in the order
+$[g,h]=ghg^{-1}h^{-1}$,
+\[
+  [1+E_{ai},\ W(1+E_{jb})W^{-1}]
+                                 =1+W_{ij}E_{ab}.
+\]
+This holds over any associative unital ring. Permuting
+slots gives any off-diagonal position. Constants can
+be used in the same elementary matrices. Products,
+inverses and the three-position formula of
+Lemma~\ref{ta:coefficient} now give elementary matrices
+for sums, negatives and products of all the required
+coefficients. Tensors use the product of their two
+individual images. Every scalar equation in the
+algebras is therefore equivalent to the identity for
+a group expression, using the difference of its sides
+as one off-diagonal entry.
+\end{proof}
+
+In particular the larger targets in Corollary~\ref{ta:group}
+are independent of the Fourier tables once the alphabet
+actions and coefficient field $k_0$ are fixed. Their
+finite quotients used here are computable by the chart
+description. The reduction leaves the question of
+deciding simultaneous profinite identities in these
+targets.

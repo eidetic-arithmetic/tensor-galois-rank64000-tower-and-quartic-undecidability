@@ -87,7 +87,7 @@ def check(a, bound=3000):
             c, cc = t+a[i]*c+cc, c
             maximum = max(maximum, abs(c))
         assert c == 0
-    assert maximum <= 4
+    assert maximum == 1
     print("partial quotients", a[:6], "records", len(records),
           "prefix cells", levels, "sums", len(tests), "max carry", maximum)
 

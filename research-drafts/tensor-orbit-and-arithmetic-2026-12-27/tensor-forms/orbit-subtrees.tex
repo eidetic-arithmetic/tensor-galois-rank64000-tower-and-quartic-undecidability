@@ -1,0 +1,165 @@
+\section{Cosets and compact subtrees with return permutations}\label{os:section}
+
+The extra difficulty with permutations can occur already
+at a single prime. Suppose two letters $a,b$ are exchanged
+and $\ell$ is odd. In the free pro-$\ell$ group on these
+letters there is a fixed element with both exponents one.
+Work first in any invariant finite $\ell$-group quotient
+with the exponent conditions taken modulo a power of $\ell$,
+adjoining the finite exponent quotient if needed. The fibre
+of $(1,1)$ has odd size and is stable under the exchange.
+It has a fixed point. Compactness gives the assertion.
+In the ordinary free group on $a,b$ the only fixed word
+is the identity. Thus an equivariant finite fold on that
+pro-$\ell$ group cannot even keep the exponent tests of
+this element.
+
+We show how additional primes remove this obstruction.
+In this section let $\Gamma$ be a finite group permuting a
+finite alphabet $Y$. Take a nonempty set of primes
+$\mathcal P$ including every prime divisor of $|\Gamma|$.
+Let $G$ be the completion of $F(Y)$ on the finite solvable
+groups with orders supported in $\mathcal P$. One can
+also use the full profinite completion. Let $H_a$ be the
+closed subgroup on the letters other than $a$.
+
+\subsection{Connectivity tested by finite functions}
+
+The positive edges are $(g,a)$ from $g$ to $ga$. For
+a closed $C\subset G$ denote its internal edges, with
+both ends in $C$, by $E(C)$. Call a nonempty closed
+set $C$ a \emph{subtree} if every locally constant function
+on $G$ equal at both ends of all edges in $E(C)$ is
+constant on $C$. It suffices to use $\F_p$-valued
+functions, for any single prime $p$, by testing the
+individual level sets. This is a connectivity condition
+for the edges. In the topology of $G$ itself even two
+different points are separated by clopen sets.
+
+The whole group is a subtree by density. A coset $gH_a$
+is a subtree for the same reason. If $C$ is a subtree
+so is $CH_a$, by applying the test first on $C$ and
+then on each coset. Finite unions of subtrees with
+connected intersection graph are subtrees.
+
+\begin{lem}\label{os:integral}
+For $p\in\mathcal P$, any continuous $\F_p$-valued
+assignment $u$ to positive edges has a unique continuous
+primitive $f$ with
+\[
+              f(1)=0,\qquad f(ga)-f(g)=u(g,a).
+\]
+\end{lem}
+\begin{proof}
+Use signed sums on ordinary paths. They respect
+cancellation. The assignment factors through a finite
+quotient $Q$ in the chosen class. Summing from all
+initial states is a reading in $\F_p^Q\rtimes Q$,
+still in the class. Thus the sums give a continuous
+function on $G$, unique by density.
+\end{proof}
+
+\begin{lem}\label{os:helly}
+Nonempty finite intersections of subtrees are subtrees.
+For any finite family of subtrees its intersection graph
+has no induced cycle of length at least four. Every
+pairwise intersecting family of subtrees has a common point.
+\end{lem}
+\begin{proof}
+For two subtrees $C,D$ let $f$ be constant across the
+internal edges of $C\cap D$. Assign its differences to
+$E(C)$ and zero to $E(D)$, using values in $\F_p$ for
+$p\in\mathcal P$. These assignments agree on the overlap,
+so they extend to a locally constant assignment on all
+edges. Indeed disjoint compact sets in the profinite
+edge space have disjoint clopen neighborhoods. The
+primitive differs from $f$ by a constant on $C$ and
+is constant on $D$, proving the intersection assertion.
+
+Suppose $C,D$ meet and $R$ is another subtree meeting
+both but missing $C\cap D$. Choose a continuous $f$ equal
+to zero on $C\cap D$ and one on $C\cap R$. Assign its
+differences on $E(C)$ and zero on $E(D)\cup E(R)$.
+The primitive is constant on $D\cup R$, yet has distinct
+values where $C$ meets them, a contradiction. Taking $R$
+to be the union of all the other members along a
+chordless cycle proves the graph assertion. In a minimal
+finite pairwise intersecting family with empty intersection
+take two members as $C,D$ and the intersection of all
+others as $R$. This gives the same contradiction.
+Compactness handles infinite families.
+\end{proof}
+
+
+\begin{thm}\label{os:disjoint}
+Let $C$ be a subtree with $CH_a=C$ and $1\notin C$.
+For every $\sigma\in\Gamma$,
+\[
+              \sigma a\ne a\quad\Longrightarrow\quad
+                       C\cap\sigma C=\varnothing .
+\]
+In particular this holds for each nonroot coset of $H_a$.
+\end{thm}
+\begin{proof}
+Suppose $C$ and $\sigma C$ meet. The intersection graph
+of the finite cyclic orbit of $C$ is connected, vertex
+transitive and chordal, hence complete. Here is the
+elementary graph argument. In a finite chordal graph,
+outside any prescribed proper clique there is a
+vertex whose neighbors form a clique. This follows by
+induction, the complete case being immediate. Otherwise
+take a minimal separator of two nonadjacent vertices.
+Each separator vertex has a neighbor in both separated
+components, by minimality. Two nonadjacent separator
+vertices would therefore give a chordless cycle by
+shortest paths through the two components. Thus the
+separator is a clique. Choose a component avoiding the
+prescribed clique and apply induction on that component
+together with the separator, prescribing the latter.
+This proves the assertion. In a vertex-transitive graph
+all vertices then have this property, proving completeness
+when connected.
+
+By Lemma~\ref{os:helly} the intersection $K$ of all
+translates in this orbit is a nonempty subtree. Let
+$J$ be the cyclic orbit of $a$. At each $b\in J$
+intersect the translates of $C$ with corresponding
+color $b$, allowing all powers of $\sigma$. This
+gives a compact right $H_b$-invariant set missing $1$.
+Enclose it in a clopen set $U_b$ with the same
+properties. Such neighborhoods exist by passing to
+a finite quotient separating the compact set from $1$.
+Take the neighborhoods equivariantly for the cyclic
+action, by intersecting the translates under each
+stabilizer before transporting.
+
+If $|J|>1$, choose a prime $p$ dividing $|J|$ and put
+$u=\prod_{b\in J}1_{U_b}$ over $\F_p$. Decompose
+$u=\sum_{b\in J} f_b$ by Lemma~\ref{os:integral}, taking
+in $f_b$ just the differences of $u$ on edges of
+color $b$. The other colors outside $J$ make no
+changes and $u(1)=0$. Each $f_b$ is constant on $K$,
+since $u=1$ there and $K$ is a subtree. These
+constants are equal by equivariance and uniqueness
+of primitives. Their sum must be zero, whereas $u=1$
+on $K$. This proves the theorem.
+\end{proof}
+
+\begin{cor}\label{os:stabilizer}
+The stabilizer in $\Gamma$ of a nonroot coset $C=gH_a$
+fixes $a$ and every $b$ for which $1\notin CH_b$.
+Every element of $G$ fixed by a subgroup of $\Gamma$
+belongs to the closed subgroup generated by the
+letters fixed individually by that subgroup.
+\end{cor}
+\begin{proof}
+For the first assertion use Theorem~\ref{os:disjoint}
+on the coset. Then $CH_b$ meets every translate by
+the stabilizer of $C$ at $C$ itself. Apply the theorem
+again. For the second assertion, an element $g$ fixed
+by $\sigma$ lies in $H_a$ whenever $\sigma a\ne a$,
+by considering $gH_a$. Intersect all these subgroups.
+Deleting unwanted letters defines commuting retractions
+on the completion, whose product retracts onto the
+subgroup on the common letters.
+\end{proof}

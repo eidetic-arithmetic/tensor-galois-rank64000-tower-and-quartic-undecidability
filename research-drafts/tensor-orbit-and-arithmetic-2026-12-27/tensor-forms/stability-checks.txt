@@ -1,0 +1,10 @@
+integer inverse degree 7 matrix terms 1230 classes of monomials per output 6435
+three varying indices 510 entries 62898 coefficients before reduction
+averaging evaluations 16771 optimized window checks 165
+ordered two-block bounds divided by j 2^j
+j       F2        F4        F3        F5        char2     char0
+31 0.5474675 0.4117199 0.2289031 0.2023192 0.3511817 0.1755908
+100 0.6421432 0.4534491 0.2513823 0.2148171 0.3592473 0.1796237
+511 0.8757257 0.5924445 0.3321504 0.2785597 0.4509435 0.2254717
+1024 0.8893946 0.5976534 0.3355822 0.2806866 0.4520488 0.2260244
+2049 0.9405206 0.6298180 0.3538865 0.2954572 0.4745329 0.2372665

@@ -1,0 +1,12 @@
+signed third markers 48 identities 7056 coefficients
+quotient of dimension 8 product coefficients 512 degree 6
+quotient of dimension 10 product coefficients 1000 degree 6
+quotient of dimension 6 product coefficients 216 degree 4
+Laurent reading 24 terms per main mask 4455 checks 63 entries need correction
+n 1 exponent 0.6931471806 normalized 0.9449407874
+n 8 exponent 1.6958760861 normalized 0.8717911758
+n 64 exponent 2.0791895061 normalized 0.8460054302
+n 512 exponent 2.1401178462 normalized 0.8420208102
+n 4096 exponent 2.1479955029 normalized 0.8415079195
+n None exponent 2.1491257999 normalized 0.8414343723
+different split products, dimension 196608 rate 393216

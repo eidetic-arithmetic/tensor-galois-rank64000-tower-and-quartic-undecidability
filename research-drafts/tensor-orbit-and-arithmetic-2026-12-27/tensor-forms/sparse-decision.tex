@@ -1,0 +1,207 @@
+\section{Deciding cancellation for connected matched blocks}\label{sd:chapter}
+
+We work with $G=1$ and use the fixed-graph notation of
+\S\ref{sb:chapter}. A finite catalogue specifies the two
+alphabets at each vertex type and the two tables at each
+binary or unary label. Occurrences of a given label may
+repeat arbitrarily.
+
+\begin{lem}[Bounded full witnesses]\label{sd:full}
+Fix such a catalogue with edgewise connected multiplier
+tables. There are a computable integer $K\ge1$ and a
+computable finite set $\mathcal E\subset F^\times$ with
+the following property. Whenever nondeleted systems $A,B$
+from the catalogue admit an ordinary comparison
+$A X\simeq B Y$ with $X,Y$ full and live, they admit one
+with $X,Y$ full and live, at most $K$ letters at each
+vertex, and all entries in $\mathcal E$.
+\end{lem}
+
+\begin{proof}
+Use the independent comparison records of
+\S\S\ref{sb:two}--\ref{sb:finite}. First choose
+connected transition components at each vertex with
+both restricted sums nonzero. Such a choice exists by
+\S\ref{sb:two}. Indeed the two sums over all choices
+are nonzero, and two choices with opposite vanishing
+patterns would give a deletion by cross multiplication.
+The restricted state systems are still full.
+
+The finite choices needed in these records form a finite
+catalogue independent of the graph. Indeed the three-step
+records have bounded alphabets, and the ratios in the
+one-variable requests range over the finite lists in
+\S\ref{sb:two}. At a vertex normalize every request at
+the same left anchor. Two requests given by the same table
+then use the same coordinate, since their ratio is constant
+on the connected transition graph. Thus repeating incidences
+does not introduce new coordinates. This applies also to the
+one-variable requests at unary labels.
+After choosing the two mixed supports at an edge, normalize
+one supported mixed entry to one. The propagation equations
+of \S\ref{sb:two} then determine the entries along a graph
+of bounded size on the pairs of records. Their values belong
+to a computable finite list. The normalization rescales the
+two state tables by the same nonzero constant at that edge,
+so preserves both nonvanishings. Use full mixed supports on
+the occurring records, as supplied by the given full
+comparison.
+
+For each resulting vertex recipe, collect the multiplicities
+into a single Laurent vector. Its equations are
+\eqref{cp:Laurent} with the respective input and output
+alphabets and all requests active. In particular the kernel
+on the prescribed coordinates is a module over a rational
+Laurent polynomial ring. There are only finitely many such
+systems. For each, decide whether it has a nonnegative
+solution with every prescribed coordinate nonzero, as in
+\S\ref{cp:finite}. Discard the others. On each retained
+system find one rational such solution by enumeration, and
+compute a finite list of signed rational Laurent generators
+of the kernel.
+
+We can replace the generators by finitely many nonnegative
+integral solutions, nonzero on all prescribed coordinates,
+whose rational linear span contains the signed generators.
+For a generator $g$, take the chosen nonnegative solution
+$s$. For every negative coefficient in a coordinate of $g$,
+translate a monomial of positive coefficient in the same
+coordinate of $s$ to that position, shifting the entire
+vector by the same monomial. Add a sufficiently large
+positive rational multiple of each such shift, and one
+further copy of $s$. The sum $r$ and $g+r$ are nonnegative
+and nonzero on all prescribed coordinates. Both are in the
+kernel. Take a common positive denominator for these two
+vectors and clear it. The resulting two integral vectors
+span $g$ over $\Q$. Use the resulting finite list at each
+vertex recipe.
+
+For any fixed graph and actual finite choices, the two
+sums of the state systems are multilinear in the Laurent
+vectors at the vertices. Shifting a vector by a common
+monomial multiplies each sum by a nonzero scalar. Indeed
+each incident factor on either side evaluates the same
+free coordinate by a multiplicative character, and the
+finite parts of the records do not change. This also holds
+for repeated unary labels. Therefore, if either sum is
+nonzero at a feasible tuple, that sum is nonzero for some
+tuple from the finite lists just constructed. This follows
+by expanding each Laurent vector in monomial shifts of
+signed generators, then expanding the signed generators
+in the positive lists. This is the argument of
+Lemma~\ref{cp:span} applied to one sum at a time.
+
+Keep the finite choices of the live comparison. Choose
+one tuple $(s_v)_v$ from the lists on which the first sum
+is nonzero, and another tuple $(t_v)_v$ on which the second
+sum is nonzero. At vertex $v$ use
+\[
+                         s_v+z_v t_v .
+\]
+The first sum is nonzero as a polynomial in the $z_v$ by
+its constant coefficient. The second is nonzero by the
+coefficient of $\prod_v z_v$. Their product is nonzero,
+and has degree at most two in each $z_v$. In fact in each
+assignment a vertex multiplicity occurs just once in each
+sum, whatever the number of incidences at that vertex.
+A nonzero polynomial of individual degrees at most two is
+nonzero at some point of the grid $\{0,1,2\}^{V}$, by
+successive interpolation in one variable. The resulting
+vectors are integral solutions, positive in the required
+sense. At each vertex they are chosen from a finite list
+which is independent of the graph.
+
+Realize the transitions by matching the equal marginals of
+\eqref{cp:Laurent}, as in \S\ref{sb:finite}. Evaluate the
+one-variable factors at the resulting records and use the
+normalized mixed entries. The supported equations give
+the ordinary comparison. Neither state table vanishes at
+any tuple of its letters, since the chosen mixed supports
+are full and the one-variable factors are nonzero.
+The unary entries are nonzero as well. Both sums are
+nonzero by the grid choice.
+
+For $K$ take an upper bound on the totals of the state
+polynomials on either side in all the finite lists of
+$\{0,1,2\}$ combinations. All free exponents used by
+these vectors range over a computable finite set. Together
+with the finite torsion parts and the normalized mixed and
+unary data, they give the finite set $\mathcal E$ of entries.
+Neither bound uses the degree of a vertex.
+\end{proof}
+
+\begin{thm}\label{sd:main}
+Over a number field take five sites, one full letter
+and rational facet and conditional triple letters.
+After the preliminary tests of \S\ref{cp:lists}, suppose
+there is a partition of each facet alphabet such that
+each Fourier table either has full support and rank one
+or satisfies the following condition. Its support is a
+disjoint union along a partial matching of the two
+partitions, with a connected bipartite graph on all
+letters of each matched pair of parts. The entries on
+these graphs are arbitrary. Then cancellation against
+all concise tensors is decidable by finite computations.
+\end{thm}
+
+\begin{proof}
+We verify the hypothesis of Proposition~\ref{sb:uniformprop}.
+Take a pair $a,b$ of its assignments of parts, neither
+deleted, and suppose \eqref{pk:power} holds. Set
+$A=a^{\otimes m}$ and $B=b^{\otimes m}$. Theorem~\ref{sf:main}
+gives an ordinary comparison $A W\simeq B W$ with $W$ full
+and live. The multipliers $A,B$ are edgewise connected and
+neither is deleted. Indeed multiplicative marks in
+Lemma~\ref{pk:marks} show that a comparison
+$a^m x=a^m y$ implies $a x=a y$, by division at marks
+nonzero on $a$ and equality to zero at the others. The
+same argument applies to $b$.
+
+Lemma~\ref{sd:full} then supplies an ordinary
+$A X\simeq B Y$ with $X,Y$ full and live and with the
+uniform bounds $K,\mathcal E$. The catalogue of tables and alphabets for
+$A,B$ is obtained by taking fixed $m$th powers of the
+finitely many possible block and unary tables. Thus these
+bounds are computable from the original multiplier.
+
+Combining the two ordinary comparisons gives
+\[
+                      A X W\simeq B Y W\simeq A Y W.
+\]
+Theorem~\ref{sc:main} applies with multiplier $A$ and with
+the full live states $XW,YW$. It follows that for a full
+live $Z$ one has
+\[
+               X^{\otimes m}(W^{\otimes m}Z)
+                 \simeq Y^{\otimes m}(W^{\otimes m}Z).
+\]
+Thus $X,Y$ satisfy \eqref{pk:power}. They are nondeleted
+because they are live and the sum is multiplicative.
+Apply Theorem~\ref{dy:main} to $X,Y$. It gives a full
+live $V_0$ with entries in $\mu_m$ and with
+$| (V_0)_v |\le 2^{10}m^{10K^m}$, such that
+$X^{\otimes m}D V_0\simeq Y^{\otimes m}D V_0$.
+
+Raise $A X\simeq B Y$ to the $m$th power and multiply by
+$D V_0$. Using the last comparison yields
+\[
+         A^{\otimes m}X^{\otimes m}D V_0
+              \simeq B^{\otimes m}X^{\otimes m}D V_0 .
+\]
+Put $V=X^{\otimes m}V_0$. In any separating mark nonzero
+on $D V$, the values on $A,B$ have equal $m$th powers.
+They are either both zero or their ratio is one, since
+$A,B$ are already $m$th powers and the roots of unity
+in $F$ are exactly $\mu_m$. At a mark zero on $DV$
+both products have value zero. All products here are
+edgewise connected, so ordinary product agrees with the
+distinguished-component product. Separation now gives
+$A D V\simeq B D V$.
+
+The system $V$ is full and live. It has at most
+$K^m 2^{10} m^{10K^m}$ letters at each vertex, and its
+entries lie in the finite set of products of an element
+of $\mu_m$ with $m$ elements of $\mathcal E$. This is
+the uniform bound required in \eqref{sb:bounded}.
+Proposition~\ref{sb:uniformprop} proves the assertion.
+\end{proof}

@@ -1,0 +1,528 @@
+\section{Partial matchings together with connected supports}\label{pc:chapter}
+
+We extend Theorem~\ref{mc:main} to partial bijections
+on unrelated subsets. A single permutation cover
+no longer suffices. A walk can be defined on one
+subset of letters and unavailable at others. We use
+one transition graph per closed subset, with maps
+along inclusions, and replace the maps by embeddings.
+For this replacement it is important that the data
+from the connected matrices can be carried along a
+walk by finite partial bijections.
+
+\begin{thm}\label{pc:main}
+Over a number field, on five sites with a single full
+letter, take arbitrary Galois facet alphabets and
+arbitrary conditional lists. After the preliminary
+tests, suppose that every Fourier table has connected
+support on its participating rows and columns or
+has matching support in the sense of \S\ref{ms:chapter}.
+Then cancellation against all concise tensors is decidable
+by finite computations.
+\end{thm}
+
+At a table satisfying both conditions use the matching
+case. We test for letters $o_i\in Y_i^G$ in all
+incident projections and compatible with all the partial
+matchings. If this fails, cancellation fails. Indeed by
+\eqref{sw:test} cancellation supplies profinite odd words.
+Take the least subset at each word on which it is supported,
+using the intersection argument of \S\ref{sw:components}.
+These subsets are nonempty and consist of rational letters
+by Lemma~\ref{cw:fixed}. A partial matching maps one
+such subset bijectively to the other, carrying the words
+to each other, by using the two projections of its graph.
+Every permutation induced by a closed walk on a least
+subset fixes its word, hence fixes every letter there by
+Lemma~\ref{cw:fixed} and minimality. Thus one letter per
+component propagates to the required choices.
+
+We assume the origins exist. Start with a discrepancy.
+Use the families and coordinates of \S\ref{mc:graph}
+and the same normalization by splitting the equations.
+All nonzero entries of the state matrices are in $\mu_m$,
+and the auxiliary state matrices have entries zero or
+one. We will bound the sizes of state sets in a discrepancy
+by the input alone. The graph of the discrepancy and its
+flow will not change.
+
+\subsection{Walks on subsets}\label{pc:walks}
+
+Use the following steps on the alphabets of the orbit
+vertices. Each matching member $r$ of any family, primary
+or auxiliary, gives an edge from $v$ to $w$ with its
+partial bijection $f_r:A_r\to B_r$ of support projections.
+Allow the reverse edge with inverse map. Also allow at $v$
+each element of $H_v$ as a loop using its action on letters.
+A walk gives a partial bijection defined just where all
+the steps are possible. Every step carries the origin
+to the origin. For any member of a family use its two
+projections as subsets at its endpoints, and include the
+full alphabets as subsets.
+
+At $v$ take all subsets obtained by pulling these subsets
+back by walks out of $v$, including the empty walk.
+A pullback uses only letters where the walk is defined.
+Close this collection under intersections. Call its
+members the closed subsets at $v$. They all contain the
+origin. The least one is denoted by $P_v$.
+If a walk $p$ is defined on a closed $A$ at $v$ and ends
+at $w$, then $p(A)$ is closed there, by pullback along
+the reverse walk. In particular each matching step
+carries $P_v$ onto $P_w$, by applying minimality in both
+directions.
+
+Use objects $(v,A)$ for the closed subsets. Between two
+objects take as isomorphisms all bijections of their
+subsets induced by walks. We identify walks inducing
+the same bijection with the same objects. These arrows
+form a groupoid. The group $\Pi_A$ at $(v,A)$ is a
+subgroup of $\operatorname{Sym}(A)$, fixing the origin.
+We also use the inclusions $A\subseteq B$ at the same
+vertex. An isomorphism defined on $B$ restricts to an
+isomorphism on $A$ onto its image. The objects $(v,P_v)$
+give one isomorphism class per connected component of
+the graph of matching steps. An occurrence of $(v,A)$
+will mean a pair $(w,f)$ with $f$ the restriction to
+$A$ of any walk from $v$ to $w$ defined on $A$.
+The target object is $(w,f(A))$.
+
+\subsection{Finite labels from a connected matrix}\label{pc:rows}
+
+Consider the two sums of the discrepancy. For each
+nonmatching member use at each endpoint its transported
+subgroup and support projection. As in
+\S\ref{cs:restrict}, partition the choices of states
+on both sides together by their components in the fixed
+transition graphs for these requirements. Retain one
+part where the sums differ. At every such member the
+two selected components are complete and the restricted
+matrices have a nonzero entry, since some contribution
+is nonzero, also at all the required auxiliaries.
+Here completeness says that at any state in the component,
+every letter of the projection in the direction of travel
+leads to another state there with the opposite letter
+still in that projection. In particular we have a
+transition bijection on the projection and the two
+sets of states in the component.
+
+At these components label a state at a first endpoint
+by its entire row in the restricted state matrix of
+that side. At a second endpoint use its column. The
+number of labels on each side of an incidence is bounded
+by a computable constant. In fact
+Lemma~\ref{cs:factors} gives the three-step record
+and one scalar for a row or column. After normalization
+this scalar takes values in $\mu_m$, since the proof
+takes ratios of nonzero state entries. Thus we can
+use $m$ times the maximum number of three-step records.
+The labels may be numbered independently at each incidence.
+
+For each pair of letters $a,b$ of a transition in
+the first component, its two endpoint labels determine
+each other given $a,b$. Indeed for
+$(a,x)\mapsto(b,y)$ the row at $x$ determines the row
+at $y$ by
+\[
+             M(a,c) U(x,w)=M(b,d) V(y,t)
+                       \qquad ((c,w)\mapsto(d,t)).
+\]
+To read any entry at $t$, choose $d$ with $M(b,d)\ne0$
+and apply the inverse second transition. Conversely
+choose $c$ with $M(a,c)\ne0$. This proves the assertion,
+and the column case is the same. Thus the incident
+labels are carried by partial bijections indexed by
+the input and output letter. This uses the whole row
+or column as the label, even when the argument will
+subsequently use only a subset of the letters.
+
+\subsection{Synchronized arrays on closed subsets}\label{pc:arrays}
+
+For an object $(v,A)$ on each side use arrays $x$ with
+one state $x_{w,f}$ of $w$ for every occurrence $(w,f)$.
+Impose the following conditions.
+\begin{enumerate}
+\item For every $h\in H_w$ require
+$x_{w,h f}=h x_{w,f}$. Here $h f$ uses the action
+on the letters only. In particular the state is fixed
+by every element fixing $f(A)$ pointwise.
+\item For any matching step $e$ out of $w$ defined
+on $f(A)$ require a nonzero state entry between
+$x_{w,f}$ and $x_{w',e f}$ at this member. Use the
+transpose when traveling backwards.
+\item For every nonmatching incidence at $w$ whose
+projection contains $f(A)$ require $x_{w,f}$ in its
+selected component of \S\ref{pc:rows}.
+\end{enumerate}
+The fixed-state conventions needed here hold by the
+first condition. Indeed the subgroup of an incidence
+fixes its projection pointwise.
+
+These sets carry a transition bijection with alphabet
+$A$. For input letter $a\in A$ apply the transitions
+at every occurrence with letters $f(a)$. Write $b$
+for the output at $(v,\mathrm{id})$. Along any walk
+defined on $A$ the output letters are successive images
+of $b$ under its steps. This follows inductively by
+the nonzero products at matching steps and by
+equivariance at group steps. In particular every such
+walk is defined on $b$. Moreover at any endpoint
+projection containing the image of $A$ the output
+belongs to that projection. For a matching this follows
+from its step, for another incidence by completeness.
+Consequently $b$ belongs to every generating pullback
+containing $A$, so $b\in A$. This proves that all
+output letters are $f(b)$. The resulting states satisfy
+all three conditions by the same equations. Applying
+the argument backwards proves bijectivity.
+
+At the least objects $P_v$, the $\Pi_{P_v}$-fixed arrays
+for one representative of each isomorphism class give
+exactly the tuples in the retained sums with the matching
+nonvanishings imposed. Here the action of an automorphism
+$u$ is $(u x)_{w,f}=x_{w,f u}$. Indeed occurrences at
+each $w$ are a torsor under this action on the indices,
+since every walk carries least subsets onto least subsets.
+Thus a fixed array is constant at each $w$, and its
+values are $H_w$-fixed by the first condition. All matching
+steps and nonmatching incidences occur at the least objects.
+The additional nonvanishings do not change the sums, since
+any nonzero contribution already has them.
+
+Partition these choices further by the connected components
+of the transition graphs on the least objects. Retain
+one part with different sums. Fix a tuple giving a nonzero
+contribution in this part. For every $(v,A)$ use the
+array of its values at the vertices of the occurrences,
+constant for each vertex, as the anchor state on the
+side of this tuple. It satisfies the three conditions
+and is fixed by $\Pi_A$. Use just the connected component
+of this anchor, denoted by $S_A$ with sides $S_A^\pm$.
+At least objects these are precisely the selected
+components up to the stated isomorphisms.
+
+For an isomorphism $u:(v,A)\to(w,B)$ reindex the arrays
+by $(u x)_{z,f}=x_{z,f u}$. For $A\subseteq B$ at one
+vertex use the maps
+\begin{equation}\label{pc:forget}
+       S_A\longrightarrow S_B,\qquad
+               x\longmapsto (x_{w,f|_A})_{w,f}.
+\end{equation}
+The conditions on the larger alphabet are a subset of
+those required at the smaller one. These maps preserve
+anchors and commute with transitions using the indicated
+letters. They respect composition and restriction of
+isomorphisms to subsets, directly by the index formulas.
+Maps \eqref{pc:forget} need not be injective.
+
+\subsection{Bounding the simultaneous labels}\label{pc:records}
+
+On $S_A$ record at every occurrence all the row and
+column labels in the third condition and all the state
+entries in the second. Call the resulting tuple, with
+its side, the label on $S_A$. Isomorphisms transport
+labels by reindexing, and \eqref{pc:forget} induces
+a map on labels by retaining or duplicating the indicated
+coordinates. Keep the actual sets $R_A^\pm$ of labels
+and the actual transition labels
+\[
+                   T_A\subseteq A\times R_A^-\times A\times R_A^+ .
+\]
+Both the maps and the identities among them on states
+induce the same maps and identities on the occurring
+labels. In particular $\Pi_A$ acts on them.
+
+The cardinalities of $R_A^\pm$ are bounded in terms
+of the multiplier alone, even though a tuple may have
+arbitrarily many coordinates. In fact each coordinate
+takes a bounded number of values. In the second condition
+the matching equations propagate nonzero entries by
+the ratio of the two matching coefficients. In the
+third condition use \S\ref{pc:rows}. Thus each coordinate
+is carried in both directions by partial bijections
+on finite sets for each letter pair in $A\times A$,
+using the image letters at that occurrence. Number
+its possible values on each side using a common bound
+$k$, large enough also for $\mu_m$. Record the partial
+bijections for each pair, using only occurring steps,
+and its value at the anchor state. There are boundedly
+many such records, for example at most
+\[
+                   2k\, 2^{k^2 |A|^2}.
+\]
+Coordinates with the same record have the same numbered
+value throughout $S_A$ by propagation from the anchor.
+Thus $k$ raised to this last bound suffices on each
+side. This argument concerns only cardinalities. We
+retain all coordinates when using the maps of labels.
+
+\subsection{Replacing maps by embeddings}\label{pc:embed}
+
+We construct finite transition graphs $Z_A$ with
+the same alphabets, carrying labels from $R_A^\pm,T_A$.
+We keep isomorphisms and inclusions respecting all
+composition and restriction identities and their
+prescribed maps on labels. Our additional requirements
+are as follows.
+\begin{enumerate}
+\item The inclusions give embeddings. Inside $Z_B$,
+the copies of $Z_A,Z_C$ for $A,C\subseteq B$
+intersect precisely in the copy of $Z_{A\cap C}$.
+This applies to states and to transitions.
+\item For any state or transition of $Z_A$, its label
+already occurs in $S_A$ at some state or transition
+fixed by its stabilizer in $\Pi_A$.
+\end{enumerate}
+In particular an embedding is complete on its letters
+in both directions. The stabilizer condition allows
+smaller stabilizers than the original ones.
+
+For a single object use orbit counts for $\Pi_A$ over
+the two state label sets and the transition label set,
+as in \S\ref{mc:count}. Allow precisely the transitive
+types satisfying the second requirement on a representative.
+Impose the same two linear conditions, that the source
+and target projections of the transition set be
+equivariantly isomorphic over their respective bases to
+the products of $A$ with the corresponding state sets.
+As before any nonnegative integral solution gives an
+actual equivariant transition bijection using the two
+isomorphisms. A solution positive at every allowed type
+exists. To see this take products of $S_A$ with the
+transitive $\Pi_A$-sets $\Pi_A/K$ for all subgroups
+$K$, using the diagonal actions and leaving this extra
+coordinate unchanged in the transition. Take their
+disjoint union. A state or transition fixed by $K$
+at the prescribed label gives, at the identity coset,
+one with stabilizer exactly $K$.
+
+At least objects use one representative per isomorphism
+class. The selected difference of sums is multilinear
+in the orbit counts of these representatives, one
+vector per class. Indeed there is one $\Pi_{P_v}$-fixed
+state chosen per class and its label supplies every
+matching entry. The row and column labels at the
+corresponding occurrences determine every nonmatching
+entry, since the labels are the actual rows and columns.
+This includes a factor using the same class twice.
+The numbers of fixed states of prescribed labels are
+linear in the counts. The original $S_{P_v}$ give
+integral solutions, so as in \S\ref{mc:count} choose
+one integral ray generator at each representative
+retaining a nonzero difference. This specifies the
+least objects. They have fixed states on both sides,
+since the fixed origin gives equal fixed counts and
+one of the sums has a nonzero term.
+
+Continue in order of increasing $|A|$, treating one
+representative per isomorphism class. Transport any
+construction equivariantly to its class. More explicitly,
+choose one identification with the representative for
+each object of the class. Use these to transport the
+representative action for all isomorphisms, and to
+transport its inclusion maps from smaller objects by
+the restrictions of the chosen identifications. The
+construction below is equivariant for the whole
+automorphism group of the representative, as required
+for all restriction identities.
+
+At a nonleast $A$ first glue the already constructed
+graphs for all proper closed $C\subset A$ at this vertex
+by identifying their copies of all common smaller
+objects. This gives an equivariant partially specified
+transition bijection for the alphabet $A$. Here are
+details of the gluing. In any one of these smaller graphs
+a state has a unique least closed subset supporting it,
+by the intersection property already established. Its
+representative at that subset stays unchanged on passing
+to any larger proper subset. Indeed if a new support
+appeared, intersect it with the old one in the larger
+graph. Thus a glued state is specified by this least
+subset and the state there, and two smaller graphs
+intersect exactly as required. The same holds for
+transitions. A prescribed transition with given source
+state and input letter is unambiguous. If prescribed
+in two graphs, then the source and letter occur in
+their intersection, where the transition is already
+defined. The same applies at the target. All glued
+objects carry the induced labels at $A$ by the
+composition identities. The group $\Pi_A$ acts by
+its restrictions to the smaller subsets.
+
+Each glued state or transition satisfies the stabilizer
+condition at $A$. Let $C$ be its least supporting subset.
+The stabilizer in $\Pi_A$ preserves $C$ and restricts to
+a subgroup of the stabilizer in $\Pi_C$ of its representative
+there. By induction there is a point of $S_C$ of the
+same label fixed by that subgroup. Its image in $S_A$
+under \eqref{pc:forget} has the required label and is
+fixed by the original stabilizer, by compatibility
+with restriction.
+
+Now take a sufficiently large integral multiple of a
+solution positive on all the allowed types at $A$.
+Use its counts for states and transitions, retaining
+the glued parts by embedding their orbits over their
+labels. The prescribed identifications of the old
+transitions with incident source pairs and with
+incident target pairs extend equivariantly over the
+respective bases. Indeed the two total sets on either
+comparison are isomorphic over the base and the prescribed
+subsets have been matched equivariantly. Their complements
+are isomorphic by subtracting transitive counts over
+the base. These two extensions complete the transition
+and preserve all the smaller embeddings and intersections.
+This finishes the induction.
+
+The sizes needed in this construction are effectively
+bounded. Use the bounds of \S\ref{pc:records}, listing
+all finite label sets and group actions of those sizes
+or smaller, all transition label sets, and all subsets
+of allowed transitive types. Take a bound on state
+sizes at integral primitive ray generators and at one
+positive integral solution whenever the latter exists,
+for each of these finitely many rational cones.
+At a nonleast $A$ there are at most $2^{|A|}$ smaller
+graphs to glue, with state sizes bounded by induction
+and at most $|A|$ transitions per negative state.
+Thus a multiple greater than the total number of
+smaller states and transitions suffices in the completion.
+The induction has length at most the largest facet size.
+
+\subsection{The reconstructed comparison}\label{pc:reconstruct}
+
+At $v$ use $Z_{Y_i}$ at that vertex with the action of
+$H_v$ through its letter permutations, which are among
+the isomorphisms at this object. Every copy of $Z_A$
+is pointwise fixed by the elements fixing $A$ pointwise,
+by restriction of isomorphisms. In particular all
+states of the copies used below are fixed by the required
+subgroups. The fixed states at the least object give
+$H_v$-fixed states on both sides.
+
+For a nonmatching member use the two copies for its
+projections and the row and column labels at the identity
+occurrences there. Read its matrix on these copies from
+the two labels, extending by zero off their product.
+For a matching member $r$ use just the pairs
+\[
+              (x,(f_r)_*x),\qquad x\in Z_{A_r}
+\]
+in the two copies for its projections. Here $(f_r)_*$
+is the isomorphism to $Z_{B_r}$ from the step. Read
+the matching entry in the label at the identity occurrence
+at $A_r$. This entry is nonzero everywhere on that copy.
+
+The product equations hold. At a nonmatching member,
+whenever the source product is nonzero both input
+letters and states are in the two indicated copies
+with their alphabets. The transitions stay there.
+Each of their labels occurs at an actual transition
+of the corresponding $S$, and hence by projection
+at one of the original transitions in the selected
+component. The two actual choices are independent,
+so their equation gives the required one. At a matching
+member a nonzero source product gives matched letters
+and matched states. The output letters and states
+remain matched by the isomorphism. The equation follows
+from the recorded propagation of the matching entry
+along that transition. Both arguments reverse to
+handle nonzero target products.
+
+For $r\preceq t$ the projection copies at $r$ lie
+inside those at $t$. If $t$ is a matching, so is $r$,
+and its step is the restriction of the step at $t$.
+The nonzero entries therefore imply those at $t$.
+If neither is a matching, use the original implication
+at the two projected states. Indeed at each endpoint
+the labels on the smaller copy include the labels
+for both incidences, with the latter retained on
+inclusion. If only $r$ is a matching, use the label
+at its first projection. This includes the two occurrences
+at the identity and at $f_r$, so their labels for $t$
+come from a pair with a nonzero original entry for $r$.
+This gives the required implication in all cases.
+Combine the auxiliary families by transport and sums
+as in \S\ref{mc:count}, resetting the trivial-subgroup
+matrices to ones. For checking a contribution we may
+continue to use the implications within the individual
+families before their combination.
+
+Finally in any nonzero term of the reconstructed sums
+each vertex state lies in all its incident projection
+copies. Let $C_v$ be its least supporting closed subset.
+Every matching carries these least subsets bijectively
+to one another by the intersection and restriction
+properties. Indeed transport of the copy at $C_v$
+across the matching gives a supporting subset at the
+other end, and conversely. The same holds at each
+vertex group step by fixedness of the state. Thus
+$C_v$ lies in the domain of every walk out of $v$ and
+in the pullback of every endpoint projection. It is
+therefore $P_v$. The states at the least objects are
+carried to one another by all steps, which is precisely
+a fixed choice at one representative per isomorphism
+class. Conversely every such fixed choice gives a
+tuple on the original vertices. Its entries are exactly
+those read from the least labels in \S\ref{pc:embed},
+including zeros, by compatibility of the labels with
+all inclusions and isomorphisms. Thus the sums still
+differ. The size bound just proved can be used in
+Corollary~\ref{cp:universal}, proving Theorem~\ref{pc:main}.
+
+\subsection{Unbounded rows at three letters}\label{pc:limit}
+
+The bound on the number of row labels in \S\ref{pc:rows}
+uses connectedness of the multiplier support. This matters
+even with connected transition graphs and nowhere zero
+state matrices, already at a cancelling multiplier on two
+ternary facets. Take the table
+\[
+                   M=\begin{pmatrix}
+                      1&1&0\\ 1&-1&0\\ 0&0&1
+                   \end{pmatrix}.
+\]
+Over the rationals, for example, use an order-two Brauer
+class and multiplicities $2+M(a,c)$ at zero and
+$2-M(a,c)$ at this class, as in the construction of
+Theorem~\ref{sw:encode}. Use singletons and trivial data
+elsewhere. Thus the nontrivial Fourier table is $2M$
+and the other tables are nonzero constants.
+
+This multiplier cancels. In the moments of
+Lemma~\ref{sw:hom} each test has just one monomial.
+Up to a common nonzero factor its coefficient is a product
+over the connected components using occurrences of $M$,
+with additional positive factors from free elements.
+On such a component either all letters are the last
+letter, contributing one, or all are binary. In the
+binary case the sum is
+\[
+                 \sum_{x,y}(-1)^{x^{\mathsf T} C y}>0
+\]
+for a matrix $C$ over $\mathbb F_2$ of occurrence
+exponents, by summing first in $x$ and retaining the
+kernel of $C$. Thus all moments are nonzero. The proof
+of Lemma~\ref{sw:hom} applies and the last letters are
+compatible on all supports.
+
+Nevertheless for any $n\ge1$ use the states $\mathbb F_2^n$
+on both sides of both ternary vertices. On the first
+two letters, indexed by $0,1$, exchange the letter with
+the first coordinate of the state. At the last letter
+keep that letter and cyclically rotate the state.
+These are transition bijections. Their graphs are
+connected. One can cross with state unchanged, or
+change the first bit, or rotate, and these operations
+reach every state. Use
+\[
+                        U(x,y)=V(x,y)=(-1)^{x^{\mathsf T}y}.
+\]
+For binary letters \eqref{cp:matrix} exchanges one
+coordinate of the dot product with the letter product.
+For two last letters it preserves the dot product by
+the common rotation, and for mixed choices both entries
+of $M$ vanish. All $2^n$ rows of $U$ are distinct,
+even up to proportionality. This shows why retaining
+the entire row as a bounded label does not extend
+directly to a disconnected nonmatching incidence.

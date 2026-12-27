@@ -1,0 +1,133 @@
+\section{Interpolating one marked edge by finite folds}\label{em:section}
+
+A finite fold on $F(Y)$ will mean any rule as in
+\eqref{fm:line} from a finite $\ell$-group quotient,
+with $r(1)=1$.  We do not require that it fix its range.
+At $(g,y)$ in the $Y$-tree it traverses the segment
+from $r(g)$ to $r(gy)$, keeping the name $y$ on
+every step.  The state argument of $r$ is always read
+in its finite quotient.
+
+Let $\pi:Y\to Z$ be a letter map of finite alphabets
+and $T$ a finite rooted subtree of the $Z$-tree.
+Consider the $Y$-tree paths whose projections stay
+in $T$.  The usual map on directed edges sends
+$(g,y)$ to $(\pi g,y)$, retaining the original name
+even when several names have the same image in $Z$.
+For a fold, project its segment to $Z$ and take
+the resulting signed sum of edges, again retaining
+the name $y$.
+
+\begin{thm}\label{em:main}
+Modulo any power of $\ell$, the usual map on these
+edges is an integral linear combination of the maps
+given by finite folds.  The range of each fold is
+in a single geodesic from the root projecting
+isomorphically to a path in $T$.  The combination
+is effective and works simultaneously at all the
+indicated edges, even if there are infinitely many.
+\end{thm}
+
+\begin{proof}
+Write $M=\ell^a$ for the modulus, with $a\ge1$.
+First take a fold on $F(Z)$ fixing $T$ by
+Proposition~\ref{fm:tree}.  For a fixed named edge
+$(v,y)$ in $T$, with endpoints $v,v\pi(y)$, define
+$\phi:F(Y)\to\Z/M$ by the signed number of traversals
+of that edge during this fold on the projected word,
+keeping the actual name of the letter giving each
+step.  This is well defined by cancellation.  On
+our allowed edges the difference
+$\phi(g y)-\phi(g)$ gives exactly the coefficient
+wanted at $(v,y)$.  On all other names $y'\ne y$
+one has $\phi(g y')=\phi(g)$.
+
+The function $\phi$ factors through a finite $\ell$-group.
+Indeed use the states of the chosen fold and the
+accumulated counts in $\Z/M$ from all initial states,
+as in Theorem~\ref{fm:main}.  Consequently it is a
+finite linear combination modulo $M$ of coefficients
+of Magnus monomials.  Here is a verification.  The
+augmentation ideal of the group ring of a finite
+$\ell$-group over $\Z/M$ is nilpotent.  Modulo $\ell$
+this follows by induction using a central element $c$
+of order $\ell$, since $(c-1)^\ell=0$ and quotienting
+by $c-1$ reduces the group order.  A power landing
+in the ideal of multiples of $\ell$ gives nilpotence
+also modulo $M$.  Thus the linear extension of $\phi$
+kills a power of the augmentation ideal, and we can
+use the truncated Magnus expansion.  The multiplier
+of a monomial with string $a_1\cdots a_n$ is
+\[
+                     \phi\big((a_1-1)\cdots(a_n-1)\big)
+\]
+using linear extension.  In particular only nonempty
+strings ending in $y$ are needed.
+
+Take a string with nonzero multiplier.  Some positive
+subword, allowing omissions, has a traversal counted
+by $\phi$.  In the folded path before or up to that
+traversal one can read the colors along the geodesic
+to the nearer endpoint of the target edge in order,
+then the color of the edge itself.  In fact reaching
+either endpoint requires crossing all the preceding
+edges on the geodesic.  Each step of the folded path
+comes from one input slot, with repetitions possible
+since a slot may have output an entire segment.
+This gives a lift of the geodesic in $T$ through the
+target edge to a geodesic in the $Y$-tree.  Write its
+successive names as $u_1,\ldots,u_k$, ignoring signs.
+The last name is $y$.  The list occurs in order in
+$a_1\cdots a_n$, allowing an index to be repeated
+only for repetitions of the same name.
+
+Write $H_j=F(Y\setminus\{u_j\})$.  The coefficient
+function $\beta$ of this Magnus monomial is invariant
+under right multiplication by $H_k$ since its last
+letter is $y$.  It vanishes on $H_1\cdots H_k$.
+Indeed every monomial supported in that product can
+be divided into $k$ consecutive blocks with block $j$
+avoiding $u_j$.  The chosen string cannot be so divided.
+The indicated occurrence of $u_1$ must be after block
+one, then that of $u_2$ after block two, and so forth,
+also for repeated indices.
+
+Take the finite $\ell$-group of truncated Magnus series
+modulo $M$ through degree $n$, using the image of
+$F(Y)$.  It is an $\ell$-group since the set of all units
+with constant term one has cardinality a power of $\ell$.
+The assertions about $\beta$ hold for the images of the
+subgroups there.  Write $\beta$ as a linear combination
+of indicators of its nonzero level sets $A$.  For each
+of these sets put
+\[
+               B_k=A,\qquad B_j=B_{j+1} H_j\quad(j<k)
+\]
+in that finite group.  These are nested, $B_j$ is right
+$H_j$-invariant, and $1\notin B_1$ since
+$A\cap H_1\cdots H_k=\varnothing$.  Map each state to
+the vertex of the lifted path at the greatest index
+$j$ for which the state is in $B_j$, using the root
+if none.  This defines a fold by the same line
+argument as in Proposition~\ref{fm:tree}.  Make a
+second fold by omitting the final vertex, leaving the
+other $B_j$ unchanged.  The two signed segment maps
+differ only at the final edge.  There their difference,
+up to its orientation sign, is precisely
+\[
+                         1_A(g y)-1_A(g).
+\]
+Thus we have realized the contribution of $\beta$
+at the given named edge with zero contribution at
+every other edge.  Sum over monomials, level sets and
+named edges to prove the assertion.
+\end{proof}
+
+For readings $X\to Y\to Z$ this gives a linear
+combination of the induced maps on the first relative
+layer from the finer kernel to the coarser one, on
+loops whose coarser paths stay in $T$.  The proof
+uses one marked edge.  Tensoring the linear combination
+in several slots allows different folds in the slots.
+It therefore does not give an interpolation by single
+folds on all higher relative layers.

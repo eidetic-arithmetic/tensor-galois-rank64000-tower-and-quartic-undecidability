@@ -105,7 +105,7 @@ using their truth vector as the color.
 
 \begin{thm}[Exact decision criterion]\label{thm:word}
 The following problems for these fixed data are effectively
-interreducible.
+interreducible by truth-table reductions.
 \begin{enumerate}
 \item The first-order theory with addition and the window traces.
 \item The weak monadic second-order theory of the ordered positions
@@ -139,7 +139,7 @@ For addition let $t_i=b_i(x)+b_i(y)-b_i(z)$. We claim
  t_i=c_{i-1}-a_{i+1}c_i-c_{i+1}\quad(i\ge0)
 \end{equation}
 for some finitely supported integers $c_i$ with $c_{-1}=0$
-and $|c_i|\le4$. Without the bound this is just elimination
+and $|c_i|\le1$. Without the bound this is just elimination
 from the highest position down, using the relations
 $q_{i+1}-a_{i+1}q_i-q_{i-1}=0$ and $q_0=1$. Conversely any
 such relation telescopes. For the bound sum the recurrence
@@ -149,13 +149,18 @@ on the high side to get
   \sum_{j\le i}t_jq_j&=-c_i q_{i+1}-c_{i+1}q_i,\\
   \sum_{j>i}t_j\delta_j&=c_i\delta_{i+1}+c_{i+1}\delta_i.
 \end{align*}
-The first sum has absolute value below $2q_{i+1}$ by the
-prefix range, the second below $3e_i$ by the tail bounds.
-The two-by-two determinant has absolute value one, since
-$q_{i+1}e_i+q_i e_{i+1}=1$. Cramer's rule gives
-$|c_i|<2q_{i+1}e_i+3q_i e_i<5$. Thus the carries are coded
-by finitely many finite sets of positions, using only fixed
-integer multiples of the letter entries in the local tests.
+By the prefix and tail bounds these identities give
+\begin{align*}
+ -q_{i+1}&<-c_i q_{i+1}-c_{i+1}q_i<2q_{i+1},\\
+ -2e_i-e_{i+1}&<-c_i e_{i+1}+c_{i+1}e_i<e_i+2e_{i+1}.
+\end{align*}
+If $c_i\ge2$, the first line forces $c_{i+1}\le-2$, contradicting
+the lower bound in the second. If $c_i\le-2$, the first forces
+$c_{i+1}\ge1$, contradicting the upper bound. Both signs occur.
+The sum $1+(a_1-1)=q_1$ gives $c_0=-1$ and
+$q_1+a_2 q_1=q_2+(a_1-1)$ gives $c_0=1$.
+Thus two disjoint finite sets suffice for the carries, and all
+the tests are local Presburger conditions.
 
 For clarity, the unbounded digits themselves require no
 unbounded alphabet of quantified sets. Inductively we have a

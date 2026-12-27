@@ -1,0 +1,8 @@
+Symbolic determinant and pure quaternion norm verified.
+two triangles covered 24 separating 0
+three triangles covered 480 separating 99
+two squares / fixed covered 24 separating 0
+two squares / one swap covered 56 separating 0
+two squares / two swaps covered 88 separating 0
+three squares covered 96 separating 64
+independent swaps covered 16 separating 16

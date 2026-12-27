@@ -1,0 +1,23 @@
+F4 idempotents, slices, settings 1 3 3
+F4 x F2 idempotents, slices, settings 3 11 5
+M2 idempotents, slices, settings 7 21 8
+UT3 idempotents, slices, settings 25 159 14
+block_21 idempotents, slices, settings 33 287 16
+dual_M2 idempotents, slices, settings 25 327 20
+F4_F4 idempotents, slices, settings 3 21 8
+F4_F8 idempotents, slices, settings 1 63 14
+M2_F4 idempotents, slices, settings 21 315 20
+UT2_F4 idempotents, slices, settings 9 87 14
+UT2_UT2 idempotents, slices, settings 113 1919 23
+M2_UT2 idempotents, slices, settings 273 11727 35
+M4 idempotents, slices, settings 801 135375 50
+binary totals 1315 150315 230
+unramified local dimension <= 12 simple classes 21 lists 496 settings 16
+pairs 123256 different 122760 different tails with same first discrepancy 122760
+division test (1, 9) [(1, 1), (1, 1), (0, 0)]
+division test (1, 4) [(1, 1), (1, 1), (0, 0)]
+equal whole rate (1, 65536) [(1, 1), (0, 0), (0, 0)]
+dimension 100 settings upper, lower, semisimple lower 153 89 39
+dimension 1000 settings upper, lower, semisimple lower 1601 968 468
+dimension 10000 settings upper, lower, semisimple lower 16307 9899 4899
+dimension 1000000 settings upper, lower, semisimple lower 1643494 998999 498999

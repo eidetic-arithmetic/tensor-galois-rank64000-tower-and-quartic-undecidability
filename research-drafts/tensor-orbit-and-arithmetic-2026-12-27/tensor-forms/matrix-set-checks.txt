@@ -1,0 +1,4 @@
+two columns, 65535 sets, linear orbits by criterion [(False, 510), (True, 10945)]
+one-column sets 15, good 9
+positive supports, criterion and rank on one-column inputs [((False, 9), 3), ((False, 12), 3), ((False, 14), 12), ((False, 15), 45), ((True, 15), 32704)]
+trace pair kills 6 bad letters; trace-one needs two columns

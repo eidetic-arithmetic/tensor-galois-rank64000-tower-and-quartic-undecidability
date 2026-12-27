@@ -1,0 +1,291 @@
+\section{What does one more place buy?}\label{sec:mixed}
+The small rational format left open by \S\ref{sec:progressions}
+already displays a distinction between a local test, a global
+test and the two together. Throughout this section a local
+test means comparison of the very same tensors over the
+specified completion of $\Q$.
+
+\begin{thm}[Global and local on the same two registers]\label{thm:mixed}
+There is a rational reading of unital $(3,3,3)$ products in
+one geometric orbit with connected stabilizer, with two registers
+of unit spectrum, having the following properties over addition.
+\begin{enumerate}
+\item Each individual local bit has decidable theory. At a
+prime split in $\Q(\sqrt5)$ and at infinity it is constant.
+At any inert or ramified prime $p$ it is interdefinable
+with the order of $p$-adic valuations.
+\item The global bit is recursive and is automatic in
+\emph{no} integer base. No finite Boolean combination of
+semialgebraic tests of a semisimple unit spectrum reading
+gives this bit, even allowing finite changes.
+\item The global bit and any one nonconstant local bit together
+define multiplication on the indices. So do the global bit
+and any nontrivial open arc of any irrational rotation.
+\end{enumerate}
+In particular, for this example alone, defining multiplication
+from the global bit is equivalent to defining any one of its
+nonconstant local bits from it.
+\end{thm}
+
+\subsection{A global test with compulsory misses}
+Use $B=\Q(\sqrt5)$ and the product $F_a$ of \eqref{eq:small}.
+In the \emph{imaginary} quadratic field with $j^2=-5$ put
+\[
+ \rho=\frac{3+2j}{3-2j}=\frac{-11+12j}{29},\qquad
+ \xi=\rho^2=\frac{-599-264j}{841},\qquad
+ c_n+j s_n=\xi^n.
+\]
+This $\xi$ is the inverse square of the step in
+\S\ref{sec:norm}. For $n\ge1$ take
+\begin{equation}\label{eq:mixed-reading}
+    A_n=s_n/s_1,\qquad T_{n-1}=c_n F_{A_n/c_n},
+                         \qquad T=F_1 .
+\end{equation}
+The coefficients $c_n,A_n$ are linear on a rotation plane,
+both nonzero since $\xi$ has nonintegral trace. If
+$u+jv=\rho^n$, then $c_n=u^2-5v^2$ is a norm from $B$.
+By \eqref{eq:small} each question is thus whether $A_n$
+is a norm. Let $P(n)$ be the global answer. The shift by one
+is definable by addition.
+
+Only the inert primes need be checked globally. The real
+place splits and reciprocity takes care of the sole ramified
+prime $5$. At each inert prime a norm is exactly an element
+of even valuation. At $p=2,3$ one has
+\[
+                         v_p(A_n)=v_p(n).
+\]
+Indeed $p\mid s_1$, $c_1$ is a unit and for $p\nmid n$
+the binomial expansion gives $A_n\equiv n c_1^{n-1}\pmod p$.
+Doubling multiplies $s_n$ by $2c_n$, and tripling by
+$3-20s_n^2$. The relevant valuations are one at $2$ and
+$3$ respectively.
+
+At every other inert $q$, the primes in $s_1=-264/841$
+cause no problem since $11,29$ split. Write $r_q$ for the
+order of $\xi^2$ in the norm-one group modulo $q$ for
+$j^2=-5$. Its ambient group has order $q+(-1/q)$, twice
+an odd number prime to five since $q\equiv\pm2\bmod 5$.
+Thus $r_q>1$ is odd, prime to five and at most $(q+1)/2$.
+For $e_q=v_q(A_{r_q})$ we have
+\begin{equation}\label{eq:rank-q}
+ v_q(A_n)=
+ \begin{cases}
+ 0&r_q\nmid n,\\
+ e_q+v_q(n)&r_q\mid n .
+ \end{cases}
+\end{equation}
+Indeed vanishing of $s_n$ modulo $q$ means $\xi^{2n}=1$
+there, and lifting from $r_q$ gives the formula by the
+binomial expansion in the unramified algebra. In detail,
+raising a principal unit to an exponent prime to $q$ leaves
+the valuation of its difference from one unchanged, and
+raising to $q$ adds one.
+
+At $5$ one has $A_n/n\equiv1\bmod5$. The expansion is
+\[
+ \frac{A_n}{n}=\sum_{0\le 2h<n}
+       \frac{\binom{n-1}{2h}}{2h+1}
+          c_1^{n-2h-1}(-5s_1^2)^h .
+\]
+Use $c_1\equiv1\bmod5$ and $v_5(2h+1)<h$ for $h\ge1$.
+The Hilbert symbol $(A_n,5)_5$ is therefore the quadratic
+character of the first nonzero base-five digit of $n$.
+
+\begin{lem}\label{lem:downset}
+Let $\mathcal R=\{r_q:q>3\text{ inert},\ e_q\text{ odd}\}$.
+It contains every odd inert prime. For $n>0$,
+\[
+ P(n)\iff v_2(n)\ \text{is even and}\quad
+                      r\nmid n\quad\text{for all }r\in\mathcal R .
+\]
+\end{lem}
+\begin{proof}
+For each odd inert prime $p$ there is an inert $q>p$ with
+$r_q=p$ and $e_q$ odd. For $p=3$ use $q=7$ since
+$841^2 A_3=3\cdot7\cdot17\cdot2039$. Otherwise the symbol
+of $A_p$ at $5$ is negative, and those at $2,3$ positive.
+Reciprocity forces an odd valuation at some inert $q>3$.
+Then $r_q=p$ by primality and \eqref{eq:rank-q}, whence
+$q\ge2p-1>p$ and $e_q$ is odd.
+
+If $P(n)$ holds but some odd inert prime divides $n$, take
+the largest such $p$. Its witness $q$ cannot divide $n$.
+Equation~\eqref{eq:rank-q} gives odd valuation, impossible.
+With these prime factors excluded, $v_q(n)$ in the second
+line of \eqref{eq:rank-q} vanishes for every $q$ there.
+Avoiding $\mathcal R$ already excludes all odd inert prime
+factors. This proves both directions.
+\end{proof}
+
+Consequently $D(n)=P(n)\lor P(2n)$ says exactly that no
+member of $\mathcal R$ divides $n$. It contains $1$ and is
+unchanged under multiplication by $2$ or $5$. It misses all
+multiples of each odd inert prime. For every finite collection
+of affine forms of positive integer slopes one can make them
+all miss $D$ on a whole progression. Choose a fresh odd inert
+prime for each form avoiding its slope, then impose divisibility
+simultaneously by the Chinese remainder theorem.
+
+For any base $b\ge2$, every nonempty leading string without
+leading zeros has a continuation accepted by $P$. Indeed all
+$4^a5^c$ are accepted and at least one of $\log_b4,\log_b5$
+is irrational. Use density of its multiples modulo one.
+For a finite automaton reading most significant digits first,
+some such continuation would have length at most the number
+$N$ of states. But the finite list
+$b^j n+h$ for $0\le j\le N$, $0\le h<b^j$ admits simultaneous
+failure. Taking the digits of $n$ as prefix contradicts
+acceptance. Automaticity is unchanged by shifting the input
+by one, using the finite addition automaton.
+
+An infinite semialgebraic trace on a compact cyclic rotation
+has bounded gaps. On some component a regular open part is
+nonempty after finite corrections, by \S\ref{sec:windows}.
+Finitely many translates of an interior patch cover that
+component. Our progression of simultaneous misses for
+$n,\ldots,n+L$ exists for every $L$, proving the other
+assertion in part 2. Recursiveness follows by integer
+factorization.
+
+\subsection{Local tests and arbitrarily distant digits}
+Every local test above is automatic in the corresponding
+prime base. At inert $p$ the test gives valuation parity,
+using $r_p n$ and the fixed correction $e_p$ in
+\eqref{eq:rank-q} if $p>3$. Recover the valuation order
+as in \S\ref{sec:shared}. At $5$ write $e(n)$ for the
+character of the first nonzero digit. For $x,y>0$,
+\[
+ v_5(x)<v_5(y)\iff e(x+i y)=e(x)\quad(1\le i\le4).
+\]
+When the order is reversed the unit multiples take both
+signs. For equal valuations the four residues after dividing
+by the common power run over all residues except the first
+digit of $x$, in particular over an opposite character.
+Conversely the valuation order gives powers and digits as
+in \S\ref{sec:shared}. It gives parity of a position by a
+finite digit string with alternating zeros and ones up to
+that position, starting with one. This proves part 1.
+
+The following general fact explains why adjoining these
+decidable observations is effective.
+\begin{lem}\label{lem:padding}
+Suppose $D\subseteq\N_{>0}$ contains one, is closed under
+multiplication by some $a>1$ prime to $p$, and for
+infinitely many primes $q$ misses a residue class modulo some
+power of $q$. With addition
+and the order of $p$-adic valuations, $D$ defines multiplication.
+\end{lem}
+\begin{proof}
+Choose a power $G_0$ of $a$ congruent to one modulo $p$,
+and modulo four for $p=2$. Put $c=v_p(G_0-1)$.
+Then $v_p(G_0^{p^i}-1)=c+i$ by the binomial expansion,
+so powers of $G_0$ give all residues congruent to one modulo
+$p^c$ in every $p$-power quotient.
+
+For any distinct labels $i,j$ and any $N\ge c$ there are
+arbitrarily large multiples $h$ of $p^N$ with
+\[
+                 D(h+p^c i+1)\ne D(h+p^c j+1).
+\]
+Otherwise, writing $r=p^c i+1$ and $\Delta=p^c(j-i)$,
+all sufficiently large $y\equiv r\bmod p^N$ have
+$D(y)\iff D(y+\Delta)$. There are arbitrarily large hits
+in this class by the powers of $G_0$. Take $G>1$ a power
+of $G_0$ congruent to one modulo $p^N$. Both
+\[
+                f(y)=Gy,\qquad g(y)=G(y+\Delta)-\Delta
+\]
+preserve sufficiently large hits in the class and increase
+them. For $g$ use the equivalence before and after multiplying.
+Choose a forbidden prime $q\nmid G(G-1)\Delta$. Modulo the chosen power
+of $q$ these permutations generate a transitive group since
+$g f^{-1}$ is translation by $(G-1)\Delta$. Their inverses
+are positive powers on the finite residue set. Thus some
+forward word gives a hit in the omitted residue class,
+impossible.
+
+Use finitely many numbers as digit strings of variable length,
+one per track. For any ceiling $d$ and prescribed $j\le d$,
+choose one separating $h$ against each other $i\le d$, each
+with lowest nonzero digit above all digits used so far. Thus
+we can store them in disjoint successive blocks on a data
+track. Mark each block's start and there record the truth of
+$D(h+p^c j+1)$ on another track. These answers characterize
+$j$ among $i\le d$. For $d=0$ use one arbitrary block.
+Repeat to store any finite nonempty list of labels, marking
+each row's first block and the final end position.
+All delimiters are digit tests at powers of $p$. The value
+$h$ in a block is the unique integer having that block of
+digits in its original positions and zero elsewhere. This
+requires no shifting by a variable number of positions. On
+each row require that exactly one $i\le d$ matches all the
+answers. For pairs of labels store the separating blocks for
+both, recording both answers on each block. We have the lists
+of Theorem~\ref{thm:lists}, and its finite computation test
+defines multiplication.
+\end{proof}
+Apply the lemma with $a=5$ unless $p=5$, when $a=2$ works.
+This finishes the local assertion of part 3.
+
+\subsection{An irrational arc instead of a local field}
+Let $\alpha$ be irrational. Given the trace of a proper open
+arc of length strictly between zero and one, addition gives
+the order of the fractional parts of $n\alpha$ up to reflection
+by \S\ref{sec:decision}. We show that in every interval of
+this order one can realize every label $0\le j\le d$ as the
+least nonnegative offset with $D(n+j)$.
+
+There are arbitrarily long gaps followed by hits. Fix such
+a hit $s>d$ preceded by $d$ misses. For $1\le k\le d$ pick
+$r_k\in\mathcal R$ dividing $s-k$. Each is prime to ten.
+Choose $M\ge1$ so both $2^M,5^M$ are one modulo every $r_k$.
+Then all
+\[
+                    s'=s\,2^{Ma}5^{Mb},\qquad a,b\ge0,
+\]
+are hits with the same preceding $d$ misses. The fractional
+parts of $s'\alpha$ are dense by Furstenberg's theorem
+\cite{Furstenberg} applied to the independent multipliers
+$2^M,5^M$ and the irrational starting point $s\alpha$.
+Thus $n=s'-j$ realizes the desired label densely. For every
+bracketing gap in Theorem~\ref{thm:lists} take the first
+sample in the gap with each label. These distinct markers
+give its proof without change, omitting the single zero
+fractional part from the samples. This proves part 3 and
+Theorem~\ref{thm:mixed}.
+
+In particular the global bit is undefinable even in the
+expansion by addition and all arc tests of any one irrational
+rotation. A formula would use only finitely many arcs, in
+contradiction to Theorem~\ref{thm:rectangle}. Conversely a
+fixed recursive arc test, for example the sign of the sine
+of a power of $(3+4\mathrm i)/5$, is definable in arithmetic.
+For this global bit, recovering even one such nontrivial arc
+would also resolve the multiplication question.
+
+\subsection{The sharp format and register count together for a moving target}
+\begin{cor}\label{cor:moving-two}
+For addition and ordinary rational comparison $T_i\simeq_\Q T_j$
+the unit spectrum minimum is attained \emph{simultaneously}
+at $(3,3,3)$ and $d=2$, even for unital products in one
+geometric orbit with connected stabilizer.
+\end{cor}
+\begin{proof}
+Use \eqref{eq:mixed-reading}. Its moving test is precisely
+$A_n/A_m\in N_{B/\Q} B^\times$ since $c_n,c_m$ are norms.
+Taking $m=1$ gives $P(n)$. Also
+\[
+ A_{2n}/A_n=2c_n,\qquad
+ v_2(n)\ \text{even}\iff
+    \exists\ \text{odd }m>0\quad T_{n-1}\simeq_\Q T_{m-1}.
+\]
+For necessity take the odd part of $n$ and use that $4$ is
+a norm. For sufficiency use $v_2(A_n)=v_2(n)$ and inertness
+of two. This recovers the nonconstant local test at two from
+the same moving comparison. Apply Theorem~\ref{thm:mixed}.
+The lower bounds are Theorem~\ref{thm:pencils} and periodicity
+in one register. The two separate rotations in
+\S\ref{sec:shared} allow the simpler digit argument there
+and are unnecessary for the ordinary moving query.
+\end{proof}

@@ -1,0 +1,13 @@
+signed acyclic diagram square gives one distinguished component and two without rational sections
+  all 49 products of signed sections give the degree vector (1,0,0)
+tails give two discarded product components nonempty on both sorts
+nonintegral cycle square gives three rational components of degree 1/3 and no signed component
+phase-diagonal positivity gives 1/3 even for signed rational weights
+all 258 universal D moments at degrees 1–3 checked with triangle sum 46656
+three nonidentical local phase lists match after D and edge-gauge correction
+signed zero fiber and grouped moments agree, swapped free coordinates detected
+full odd-phase matrix with nonlinear mixed ratio, zero multiplier sum and nine-point Weyl quotient
+all 81 Weyl operator products checked, including the pure-translation obstruction
+Weyl normalization removes a nontrivial character and the product has exactly its two ordered splits
+full odd-phase Weyl routing uses one direct path, two common-factor hops through zeros, one disjoint cycle
+  zero input sum and nonzero common sum 64 with routed translation (1,1,2,0) checked

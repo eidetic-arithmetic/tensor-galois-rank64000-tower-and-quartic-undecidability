@@ -1,0 +1,104 @@
+\section{Why padding by one dimension changes the obstruction}
+\label{sec:exchange-455}
+Adding a zero coordinate to $(4,4,5)$ of course preserves the
+comparison. Requiring full use of that coordinate has a
+different effect.
+
+\begin{thm}\label{thm:finite-455}
+For a jointly concise list over $\Q$ of exact format $(4,5,5)$,
+the connected simultaneous stabilizer satisfies the finite-place
+criterion of Theorem~\ref{thm:finiteplaces}. In particular, on a
+unit spectrum sequence of concise samples of this format, a
+rational swap agreeing with the real answer is Presburger at
+\emph{every} register count. No connectedness hypothesis on
+the individual stabilizers is required for this assertion.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{thm:hasse} it is enough to exclude a class
+neutral at all finite places but nonneutral over $\R$. Apply
+Lemma~\ref{lem:realweights} to the first site. Its proof uses
+only that site and this condition on the class. Write the
+weights there as $m\pm a,m\pm b$ with independent $a,b$,
+negated by $\tau$. The action on this square contains the
+independent flips or a quarter turn.
+
+Use a bipartite graph on the distinct second input weights
+$y$ and the distinct output weights shifted by $-m$, denoted
+$z$. An edge means some nonzero entry in the list on those
+two weight spaces. Its first input label is determined by
+\[
+                        z-y\in\{\pm a,\pm b\}.
+\]
+The graph is simple with no isolated vertices. It must contain
+a cycle. On a forest arbitrary cocharacter values on the four
+first labels extend by assigning a starting value in each
+component and propagating the edge equations. This would
+contradict the first-site relation.
+
+Each side has at most five vertices and, by odd total dimension
+counting multiplicities, each has a $\tau$-fixed one. A component
+has at most one fixed vertex. Indeed all coordinate differences
+in it belong to $\Z a+\Z b$, negated by $\tau$, so two fixed
+vertices must coincide in position. On the same side this
+would give one vertex, and across the sides an odd number of
+unit steps cannot sum to zero. Choose components $C_y,C_z$
+containing a fixed vertex on the respective sides. They are
+distinct and $\tau$-stable. Their minimum side sizes are
+$(1,2)$ and $(2,1)$ since a neighbor of a fixed vertex comes
+with its distinct conjugate.
+
+A cycle outside these components must use the remaining two
+vertices on each side, giving a complete two-by-two graph.
+It would be the unique cyclic component, invariant under the
+whole action. Two distinct inputs with two common neighbors
+have difference $\pm a\pm b$, since a double step has only one
+midpoint. This diagonal direction would be preserved up to
+sign, impossible under independent flips or a quarter turn.
+
+A cycle in $C_y$ has room for at most three inputs and four
+outputs. Relative to the fixed vertex, the inputs must therefore
+be $0,u,-u$ and the outputs come in opposite pairs. There is
+a path of length two from zero to one of the other inputs by
+connectedness. Hence $u$ is a double step or a diagonal.
+The two inputs $\pm u$ cannot share a neighbor. A cycle must
+therefore use two common neighbors of $0$ and $u$ or $-u$.
+This forces a diagonal and, by opposition, all four outputs.
+Again this is the unique cyclic component, since $C_z$ now has
+at most one output. The action preserves its three input
+positions, hence their mean, and again the diagonal direction
+up to sign. This is impossible. The argument for $C_z$ uses
+the same symmetric step set with the sides interchanged.
+There is no possible cycle.
+
+This proves the finite-place claim. For the swap apply the
+proof of Theorem~\ref{thm:smallreal}. Every sampled pair
+has the required joint supports, including along all the
+rays in that argument.
+\end{proof}
+
+\begin{cor}\label{cor:connected-455}
+In maximum side five, under the other hypotheses of
+Theorem~\ref{thm:exchange-connected}, four registers can suffice
+only if generic pairs use all three five-dimensional sites.
+\end{cor}
+\begin{proof}
+If arithmetic is interpreted, take the dense obstructed pairs
+of \S\ref{sec:exchange-lower} on the open of constant joint
+support dimensions. Restriction to those supports preserves
+the component obstruction. By Theorems~\ref{thm:finiteplaces}
+and~\ref{thm:finite-455} the only smaller possibility is
+$(4,4,5)$ up to permutation.
+
+The joint-support and torus arguments of
+\S\ref{sec:exchange-lower} show that each individual tensor
+of such a pair already uses all the reduced supports. Hence
+the individual support maps to the Grassmannians agree on a
+dense set of pairs and are generically constant. The common
+spaces are rational by taking a sampled point. By linearity
+and density all samples lie in those same spaces. Restricting
+preserves connectedness of individual stabilizers, also for
+exceptional samples, by restriction to their actual supports
+and the connected kernels of the extension maps. Rational
+and real swaps are unchanged. Now apply
+Theorem~\ref{thm:exchange-connected}.
+\end{proof}

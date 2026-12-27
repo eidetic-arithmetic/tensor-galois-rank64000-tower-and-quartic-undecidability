@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Projection exchange for sets of matrices}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Projection exchange for sets of matrices}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\opp}{\mathrm{op}}
+\newcommand{\pd}{\mathsf P}
+\newcommand{\Affine}{\operatorname{aff}}
+\newcommand{\Fib}{\operatorname{Fib}}
+\newcommand{\cl}[1]{\overline{#1}}
+\title{Which sets of matrices cancel?\\[4pt]\large Projection exchange, affine spans and sums of products}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a vector space $W$ over a field and a nonempty Zariski closed set $X$ of matrices with output in $W$. Form products by concatenating columns, allowing arbitrary simultaneous changes of basis among all the columns. Over a field of characteristic zero, $X$ cancels against every other such set precisely when its affine span contains zero. Over any field the exact condition uses the smallest closed coset of an additive subgroup containing $X$. A positive sum cancels on multisets exactly when one term meets the condition. We prove the latter assertion by exchanging indecomposable projections, allowing translations while retaining enough parameters to obtain linear equivalences. The cancellative sets form a free commutative monoid. The application is to first derivatives of maps between local algebras and arbitrary tensors.
+\end{abstract}
+
+\section{Sets and products}\label{sec:theorem}
+Fix a field $k$ and a finite-dimensional $k$-space $W$. The objects are
+\[
+               \varnothing\ne X\subseteq\Hom_k(V,W)
+\]
+Zariski closed on $k$-points, with $V$ any finite-dimensional $k$-space. An isomorphism is the restriction of precomposition by a linear isomorphism of the domains. The output $W$ is fixed. The product on $V\oplus V'$ is the Cartesian product $X\times Y$. Thus on matrices we may mix all columns of the two factors. Write $\MM(W)$ for the resulting commutative monoid of classes. Its identity is the unique object with domain zero. The product is literal on the underlying tuples of columns before taking classes. We will also mention affine equivalence, which additionally permits translating the tuple by a fixed matrix.
+
+For $x\in X$ define
+\begin{equation}\label{eq:coset}
+            H_X=\cl{\langle X-X\rangle_{\Z}},\qquad
+            K_X=x+H_X .
+\end{equation}
+The closure is again a subgroup, by continuity of translations and inversion. Thus $K_X$ is independent of $x$. It is the smallest coset of a Zariski closed additive subgroup containing $X$. These definitions commute with products, as differences can be taken in one factor at a time. Call $X$ cancellative if $X\times Y\simeq X\times Z$ implies $Y\simeq Z$ for all objects.
+\begin{thm}[Single factor]\label{thm:single}
+An object is cancellative if and only if $0\in K_X$. In characteristic zero this is exactly $0\in\Affine(X)$. For finite $X$ in characteristic $p>0$ use the affine span over $\F_p$. Cancellative classes form a free commutative monoid on their indecomposable classes.
+\end{thm}
+In characteristic zero, the integer multiples of every nonzero vector are dense in its line, so $H_X$ is precisely the linear span of differences. In the finite-set positive-characteristic case the subgroup generated by differences is finite and closed. An example separating the two affine-span tests in characteristic two is $X=\{a,a+1\}$ in $\F_4$, $a\notin\F_2$. It spans the affine line over $\F_4$ and its smallest additive coset misses zero.
+
+Let $G$ be a free abelian group of finite or infinite rank, written multiplicatively. This permits extra degree tags, for example a tuple of positive integers viewed in a product of groups of positive rationals. A multiset is a finite sum in $\N[\MM(W)\times G]$ with nonnegative integer coefficients. Its product with another multiset takes every pair of terms and multiplies the tags as well as the classes.
+\begin{thm}[Positive sums]\label{thm:sums}
+For a nonempty multiset $P=\sum_i n_i[X_i,g_i]$ with $n_i>0$ the following are equivalent.
+\begin{enumerate}
+\item Multiplication by $P$ cancels on multisets.
+\item Multiplication by $P$ is injective on $\Q[\MM(W)\times G]$.
+\item At least one $X_i$ satisfies $0\in K_{X_i}$.
+\end{enumerate}
+The result still holds if the tags range in a submonoid of $G$.
+\end{thm}
+
+To see necessity in both theorems, the linear shear $(f,h)\mapsto(f,h+f)$ identifies
+\begin{equation}\label{eq:shear}
+                     X\times H_X\simeq X\times K_X.
+\end{equation}
+If $0\notin K_X$ the other two classes are different since just one contains zero. For a positive sum with every term failing the condition take the product of $[H_{X_i}]-[K_{X_i}]$ over the terms, using identity tags. It kills the sum. It is nonzero because exactly one term in its expansion contains the zero matrix. Separating signs gives two distinct multisets. Clearing denominators and separating signs also shows the equivalence of the first two conditions in general.
+
+The question here concerns a restricted group of changes on Cartesian products. General affine varieties with arbitrary polynomial isomorphisms may even fail to cancel an affine line, as in OpenAI's explicit example in dimension four \cite{OpenAI}. Our setting arises by recording the linear maps on tangent or cotangent spaces. In a finite counting approach to tensor products \cite{Orders} one can cancel a nonzero cardinality. These matrix sets keep an alternative to cardinality when the field is infinite.
+
+\section{Splitting projections and exchange}\label{sec:exchange}
+For $L\le V$ put $X_L=\{f|_L:f\in X\}$. A projection $p$ on $V$ splits $X$ if restriction makes $X$ the product $X_{\im p}\times X_{\ker p}$. Equivalently
+\begin{equation}\label{eq:mix}
+                 fp+g(1-p)\in X\qquad(f,g\in X).
+\end{equation}
+The two factors are closed by fixing an element of the other one and taking a section of the product. An object on a positive-dimensional domain is indecomposable if it has only the two trivial splitting projections. Splitting repeatedly terminates since domain dimensions decrease. Translation preserves the collection of splitting projections.
+
+Let $M_X$ consist of all endomorphisms $a$ of $V$ satisfying \eqref{eq:mix} with $a$ in place of $p$. It is Zariski closed by intersecting closed conditions for fixed $f,g$. It contains $0,1$, is closed under $a\mapsto 1-a$, and is a multiplicative monoid. Indeed
+\[
+        fab+g(1-ab)=(fa+g(1-a))b+g(1-b).
+\]
+An invertible element has its inverse in $M_X$. To see this, in $\GL(V)$ the closures of all tails of its positive powers form a descending chain which stabilizes. Multiplication by the element is a homeomorphism advancing these tails. Thus all the closures agree, including those starting at any negative power.
+\begin{lem}\label{lem:fitting}
+If $X$ is indecomposable then every element of $M_X$ is invertible or nilpotent.
+\end{lem}
+\begin{proof}
+By the linear Fitting decomposition take the stable image and stable kernel of $a\in M_X$. On the kernel high powers are zero. On the image they are powers of an invertible map, so the preceding closure argument puts the identity on the image in their closure. Thus projection onto the stable image along the stable kernel belongs to $M_X$. It splits $X$, proving the claim.
+\end{proof}
+
+\begin{lem}[Finding a partner]\label{lem:partner}
+Let $X$ have two product decompositions into indecomposable factors. For any projection $p$ onto an individual factor of the first, there is a projection $q$ onto a factor of the second such that the restrictions
+\[
+                    p|_{\im q}:\im q\to\im p,\qquad
+                    q|_{\im p}:\im p\to\im q
+\]
+are both isomorphisms.
+\end{lem}
+\begin{proof}
+Write $P=\im p$ and $q_J$ for the sum of any subfamily of the second projections. Then $a_J=pq_J|_P\in M_{X_P}$ by extending two restrictions with the same value on $\ker p$, mixing by $q_J$ and restricting again. Start with $J$ the full list, $a_J=1$. Whenever $a_J$ is invertible and $J=J_1\sqcup J_2$, both $a_{J_i} a_J^{-1}$ belong to $M_{X_P}$ and sum to the identity. At least one is invertible since a nilpotent has invertible complement. Descend to a singleton $q$. Then $pq|_P$ is invertible. By the same membership argument $qp|_{\im q}$ belongs to $M_{X_{\im q}}$ and is not nilpotent, since its powers restrict to an invertible action on $qP$. It is therefore invertible as well.
+\end{proof}
+
+\subsection{When a translation can be dropped}\label{sec:shift}
+We use two elementary observations.
+\begin{enumerate}
+\item Suppose invertible affine changes of the ambient tuples give inclusions $Y\to Z$ and $Z\to Y$ of closed objects. Both maps take the first set \emph{onto} the second in the indicated direction. In fact an invertible affine self-map taking $Y$ into $Y$ gives a descending chain of closed sets. Stabilization and application of the inverse force equality. Apply this to both composites.
+\item Suppose for every $u\in U$ the map $y\mapsto Ly+Bu$ identifies $Y$ with the same $Z$, with $B$ linear. The translations by $B(U-U)$ preserve $Z$. Its translation stabilizer is a closed additive subgroup, by testing both inclusions for each point. Thus $B H_U$ consists of translations preserving $Z$. If $0\in K_U$, then $U\subset H_U$, so $L$ alone identifies $Y$ with $Z$.
+\end{enumerate}
+
+For a matched pair $p,q$ in Lemma \ref{lem:partner}, write $P=\im p$, $Q=\im q$, $A=\ker p$, $B=\ker q$. Then $(1-p)|_B:B\to A$ and $(1-q)|_A:A\to B$ are isomorphisms. For example a vector in $B\cap P$ is killed by the injective $q|_P$, and dimensions agree. For any $u\in X_P$ the map
+\begin{equation}\label{eq:exchange}
+              a\in X_A\longmapsto
+                      a(1-p)|_B+u p|_B\ \in X_B
+\end{equation}
+is an inclusion because $X$ is a product on $P,A$. The reverse inclusion by an invertible affine map comes by symmetry, so \eqref{eq:exchange} is onto. Consequently the complements are affinely equivalent. If $0\in K_{X_P}$ they are linearly equivalent by the second observation. If $0\in K_{X_A}$, the same argument on the other pair of restrictions makes $X_P,X_Q$ linearly equivalent. Without either hypothesis \eqref{eq:exchange} gives a linear isomorphism
+\begin{equation}\label{eq:borrow}
+                        X_P\times X_A\simeq X_P\times X_B,
+\end{equation}
+by retaining $u$ as an input variable. The matrix is triangular with invertible diagonal on the ambient tuples, and is induced by a change of basis on the full domain.
+
+A useful consequence is unique factorization whenever $0\in K_X$. All factors in either decomposition satisfy the same condition, since taking $K$ commutes with products. Choose a partner by Lemma \ref{lem:partner}. Both the matched factors and their complements are linearly equivalent by the previous paragraph. Induct on domain dimension. This proves the freeness assertion once we know that all these factors cancel against arbitrary objects.
+
+\section{Removing a common factor from unequal complements}\label{sec:single}
+Consider $X\simeq C\times Y\simeq C\times Z$, where $C$ is indecomposable and $0\in K_C$. We transport both decompositions to the same set $X$ by linear changes. Use $p,q$ for their two $C$-projections, with $P,Q,A,B$ as above. If $pq|_P$ is invertible, so is $qp|_Q$ by equality of dimensions, and \eqref{eq:exchange} applies to give $Y\simeq Z$. Otherwise $pq|_P$ is nilpotent by Lemma \ref{lem:fitting}, and so is $qp|_Q$.
+
+Put $L=A\cap B$. In this second case
+\[
+       V=P\oplus Q\oplus L,\qquad
+       A=(1-p)Q\oplus L,\qquad B=(1-q)P\oplus L.
+\]
+Indeed the map $(p,q)$ applied to the sum of a vector from $P$ and one from $Q$ has block matrix with identities on the diagonal and off-diagonal maps $p|_Q,q|_P$. Its Schur complement is invertible by nilpotence. This proves the decompositions.
+
+Fix $u\in X_P$. We claim there is a bijection by the indicated invertible affine map
+\begin{equation}\label{eq:iteration}
+       X_A\longrightarrow X_Q\times X_L,\qquad
+       a\longmapsto (a(1-p)|_Q+u p|_Q,\ a|_L).
+\end{equation}
+Inclusion is immediate. For a prescribed pair $(v,w)$ start with $f\in X$ giving $w$ on $L$ and reset it to $u$ on $P$ by the $p$-splitting. If its restriction on $Q$ is $x$, reset it to $v$ on $Q$ by $q$, then again to $u$ on $P$ by $p$. Both steps leave the restriction on $L$ unchanged. The new error on $Q$ is
+\[
+                              (x-v)\,qp|_Q .
+\]
+Iteration terminates at zero. This proves surjectivity, and also proves that $X_Q\times X_L$ and hence $X_L$ are closed. Apply the second observation of Section \ref{sec:shift} to remove the translation in \eqref{eq:iteration}. We obtain
+\[
+               X_A\simeq X_Q\times X_L,\qquad
+               X_B\simeq X_P\times X_L
+\]
+linearly, the second by symmetry. Since $X_Q\simeq X_P$ this proves the required cancellation.
+
+For a decomposable $C$ apply this argument one indecomposable factor at a time. Together with \eqref{eq:shear} and Section \ref{sec:exchange} this proves Theorem \ref{thm:single}.
+
+\section{Relations after making some factors invertible}\label{sec:local}
+The remaining step for positive sums is more subtle. An unpointed factor in the same sum as a cancellative one might absorb a distinction. We keep track of the translations in \eqref{eq:exchange} until the comparison is finished.
+
+Let $C_1,\ldots,C_m$ be any list of indecomposable objects, with no coset hypothesis. Localize the monoid $\MM(W)$ by making all $C_i$ invertible. Concretely $X/a$ and $Y/b$, where $a,b$ are products from the list, are equal if
+\[
+                    X\times b\times c\simeq Y\times a\times c
+\]
+for some further product $c$ from the list. This description works even when multiplication is not cancellative. Write $\lat$ for the resulting set, with the action of $\Z^m$ multiplying by the corresponding factors and their inverses.
+
+\begin{lem}[No torsion in an orbit]\label{lem:orbit}
+Fix $u\in\lat$ and identify two indices $i,j$ if $u C_i=u C_j$. Then the stabilizer of $u$ consists exactly of exponent vectors whose sum in each resulting class of indices is zero. In particular every orbit is a copy of a free abelian group, with the indicated factors acting by translation in its coordinates.
+\end{lem}
+
+\begin{proof}
+The stated vectors stabilize since this is an abelian action. Conversely suppose $u a=u b$ for two words in the listed factors. Multiply out a denominator in $u$ and include the further product in the definition of equality. This gives an object $Z$, representing $u$ times a unit from the list, with
+\begin{equation}\label{eq:repeat}
+              Z\times a^N\simeq Z\times b^N
+                       \quad\text{for every }N\ge1 .
+\end{equation}
+Indeed the equality for $N=1$ can be applied repeatedly with the same $Z$. Fix an indecomposable decomposition of $Z$, with $s$ factors.
+
+We explain the bookkeeping for successive exchanges. At a typical step we have remaining left and right products $Y,Y'$ with an equivalence
+\begin{equation}\label{eq:withparameters}
+            (y,t)\longmapsto (yL+tM,t)
+                     \quad\text{from }Y\times T\text{ onto }Y'\times T,
+\end{equation}
+where the domain map inducing $L$ is invertible and $T$ consists only of reserved copies of listed factors. Initially $T$ is the identity. For each fixed $t$, translation does not affect which projections split the tuples. Thus a chosen indecomposable factor $C_i$ on the left has a matched factor on the right for the linear part $L$ by Lemma \ref{lem:partner}, transporting the right projections by $L$. This choice works for every $t$.
+
+Fixing the value $c$ of the chosen left factor and restricting the right tuple to the complement of its partner gives an affine inclusion of the remaining left product into the remaining right product, with invertible linear part. The invertibility follows from the complementary projection calculation in \eqref{eq:exchange}. Fixing a right partner value in the inverse map gives an affine inclusion back, so these maps are onto by Section \ref{sec:shift}. The offset in the forward map depends linearly on $t,c$. Retain both as the new parameters. This gives another equivalence of the form \eqref{eq:withparameters} on the shortened products, now with parameter set $T\times C_i$. In particular, each pair of remaining products is equal in $\lat$, the localized set.
+
+Apply the exchange to every listed factor on the left of \eqref{eq:repeat}, always leaving its $Z$ untouched. Whenever a chosen $C_i$ has partner $C_j$ from the right word, equality before and after this exchange gives
+\[
+                          u C_i=u C_j\quad\text{in }\lat.
+\]
+Indeed the common remaining object in the localized set is represented on the left by $Z$ times a product of listed factors, so it belongs to the orbit of $u$ and has the same stabilizer. At most $s$ exchanges can use a partner from the right $Z$, as these partners are removed and never put back in the product being matched. All left copies from $a^N$ can be processed because their domain dimensions are positive and equal total dimension is maintained on the remaining products.
+
+Hence in each class of indices, $N$ times its count in $a$ is at most $N$ times its count in $b$ plus $s$. Reverse the roles and let $N$ grow. The counts are equal, proving the lemma.
+\end{proof}
+
+\section{Positive sums}\label{sec:positive}
+\begin{proof}[Sufficiency in Theorem \ref{thm:sums}]
+Write $M=\MM(W)\times G$. If multiplication kills a nonzero $v\in\Q[M]$, decompose the finitely many untagged factors in the support of the multiplier into indecomposables $C_1,\ldots,C_m$. Use these as operators with identity tag. Choose a maximal subset $I$ of the indices for which
+\[
+                      \left(\prod_{i\in I} C_i\right)^n v\ne0
+                             \quad\text{for all }n\ge0.
+\]
+The empty set qualifies. Every factor of a term with $0\in K_{X_j}$ must lie in $I$ by Theorem \ref{thm:single}, since an injection on classes induces an injection on the free vector space.
+
+Localize at the factors in $I$. The vector $v$ remains nonzero. In detail, the vector space of the localization is the free rational vector space on the localized classes. Equality between finitely many pairs of basis elements in the localized set can be effected simultaneously by multiplying by one product from $I$, hence by a high power of their total product. This gives the stated nonvanishing. For each excluded factor $C_j$, maximality makes some power of it kill $v$ in the localization. By multiplying successively by the largest powers leaving the current vector nonzero, obtain a nonzero vector $v'$ killed by every excluded factor. All these operations commute.
+
+The original multiplier still kills $v'$, so the sum of just the terms made entirely from $I$ and the tags kills $v'$. At least one survives in this sum and all its coefficients are positive. By Lemma \ref{lem:orbit} for the list indexed by $I$, each orbit of the localized basis under these factors and the tags is a free abelian group with an origin chosen. The tags simply give a further direct factor $G$. On the span of each orbit the surviving sum acts as multiplication by a nonzero Laurent polynomial, because its positive coefficients cannot cancel when translations coincide. Such multiplication is injective, a contradiction. For submonoid tags embed the vector space in that for the group.
+\end{proof}
+
+Even over $\Q$ the sign hypothesis is substantial. Take the two scalar sets $C=\{0,1\}$ and $D=\{1,2\}$. Both cancel, and they are linearly inequivalent. Yet $[C]-[D]$ is killed by the singleton $\{1\}$, by the same shear as in \eqref{eq:shear}. Theorem \ref{thm:sums} is a statement about positive multipliers acting on \emph{arbitrary signed differences}.
+
+\section{How many columns are needed to see a failure?}\label{sec:width}
+For a subspace $E\subseteq V$ take the restrictions $X_E$ to $E$. In using \eqref{eq:coset} for these sets one can take their Zariski closure first, which leaves the smallest closed coset unchanged. Define
+\[
+        b(X)=\min\{\dim E:E\le V,\ 0\notin K_{X_E}\},
+                     \qquad \min\varnothing=\infty .
+\]
+\begin{thm}[Exact witness width]\label{thm:width}
+The least number of columns of $Y,Z$ such that $Y\not\simeq Z$ but $X\times Y\simeq X\times Z$ equals $b(X)$. Moreover
+\begin{equation}\label{eq:width}
+                       b(X\times X')=\min(b(X),b(X')) .
+\end{equation}
+\end{thm}
+\begin{proof}
+A witnessing $E$ gives the shear \eqref{eq:shear} using only the restriction $f|_E$ as the translating term. For \eqref{eq:width} the inequality $\le$ follows by using just one domain summand. Conversely, on an $E$ of dimension below both widths the two projections of $E$ also have dimension below those widths. The restriction to $E$ comes by adding two independent restrictions precomposed with the corresponding projections. Its closed difference subgroup contains the images of both difference subgroups by continuity and independence of choices. Thus it contains the sum of the two chosen base values, giving $0\in K_{(X\times X')_E}$.
+
+Suppose now that $X\times Y\simeq X\times Z$ with $Y,Z$ of domain dimension $r<b(X)$. Decompose $X$ into indecomposables and cancel all factors having $0$ in their closed coset by Theorem \ref{thm:single}. If the residual product is empty we are done. Every residual factor has dimension greater than $r$ by \eqref{eq:width}. Also the multiset of dimensions of indecomposable factors is intrinsic, even for objects missing zero in their closed coset. Indeed Lemma \ref{lem:partner} matches one factor of equal dimension, and \eqref{eq:exchange} leaves affinely equivalent complements. Translation leaves their splitting projections unchanged. Induct on dimension.
+
+Use $p,q$ for the projections onto the entire residual copies, with $P,Q,A,B$ as before. Put $a=pq|_P$. The rank of $1-a$ is at most $r$ since it factors through $B$. The stable kernel of $a$ has dimension at most $r$, because $1-a$ is invertible on that kernel. The Fitting projection of Section \ref{sec:exchange} splits $X_P$, so a nonzero stable kernel would give an indecomposable factor of dimension at most $r$. This is impossible. Hence $a$ is invertible, and the two projections are isomorphisms between $P$ and $Q$. Formula \eqref{eq:exchange} applies. Its offset uses only $u|_{pB}$, on a subspace of dimension at most $r$. That restriction has zero in its closed coset. The translation argument of Section \ref{sec:shift} gives a linear equivalence of $Y,Z$.
+\end{proof}
+
+\begin{thm}[A sharp distinction between fields]\label{thm:universal}
+Write $w=\dim W>0$.
+\begin{enumerate}
+\item In characteristic zero or over any finite field, there is a \emph{single pair} of linearly inequivalent objects on $w$ columns witnessing every failure for every single factor or positive sum with this output space. The width $w$ is sharp, already for single factors.
+\item Over every infinite field of positive characteristic the necessary width is unbounded even with $w=1$.
+\item Over every field, a finite family of noncancellative single factors has a simultaneous pair of witnesses on at most the sum of their widths.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the first assertion let $\lambda:k\to k_0$ be the identity in characteristic zero ($k_0=k$), or the absolute field trace for a finite field ($k_0=\F_p$). The common objects are
+\begin{equation}\label{eq:univ}
+        Y=\{h\in\End W:\lambda\Tr(h)=0\},\qquad
+        Z=\{h\in\End W:\lambda\Tr(h)=1\}.
+\end{equation}
+If $0\notin K_X$, linear separation over $k_0$ gives a linear functional with value one throughout $X$. By the nondegenerate trace pairing it has the form $f\mapsto\lambda\Tr(fB)$ for a $k$-linear $B:W\to V$. Thus $(f,h)\mapsto(f,h+fB)$ witnesses the equivalence. Apply a separate shear to each term of any failed positive sum. In fact Theorem \ref{thm:width} says $b(X)$ is exactly the minimum rank of such a $B$, since a functional on restrictions to $E$ corresponds to a $B$ with image there.
+
+For $X=Z$ itself the only $k_0$-linear functional equal to one throughout $X$ is the displayed one, as this is an entire affine hyperplane over $k_0$. Thus $B$ must be the identity, proving sharpness.
+
+For the second assertion take $k$ infinite of characteristic $p$ and
+\[
+                X=\{(x_0,\ldots,x_{n-1}):
+                           x_0+x_1^p+\cdots+x_{n-1}^{p^{n-1}}=1\}.
+\]
+This is a closed additive coset missing zero. It projects densely to the dual of every proper subspace of the domain $k^n$. Indeed over an algebraic closure, given any extension of the desired restriction, add a variable multiple of a nonzero vector in the kernel of restriction. The displayed left side varies by a nonconstant polynomial in that variable since the exponents are distinct, so one can achieve one. The $k$-points are dense in the geometric set by solving for $x_0$ freely in terms of the other variables and using infinitude of $k$. Hence $b(X)=n$.
+
+Finally choose a minimum witnessing restriction for each $X_i$, and write $H_i,h_i+H_i$ for its difference subgroup and smallest coset. Pad $h_i$ by zero on all other positions. In the direct sum of the restricted tuple spaces take
+\[
+      H=\prod_i H_i+\spn_{k_0}\{h_i-h_1:i>1\},\qquad K=h_1+H,
+\]
+using $k_0=\F_p$ also for infinite characteristic-$p$ fields. This is a closed subgroup in characteristic zero by linearity and in positive characteristic by finite union of translates. In the quotient by $\prod H_i$ the $h_i$ are independent over $k_0$ by disjoint support. Hence $0\notin K$. The restriction shear in the $i$-th position takes $H$ to $K$ using $X_i$. This proves simultaneity.
+\end{proof}
+
+\section{Additive equations and a sharp finite height bound}\label{sec:additive}
+Assume $\operatorname{char}k=p>0$. A scalar additive polynomial in matrix entries has the form
+\begin{equation}\label{eq:poly}
+             L(f)=\sum_{s=0}^h \sum_{i=1}^w \sum_{j=1}^{\dim V}
+                                c_{sij} f_{ij}^{p^s}.
+\end{equation}
+Its height is the highest $s$ used. For an infinite field define the minimum height of a noncancellative $X$ to be the minimum for which $L=1$ on $X$. We first justify existence.
+
+\begin{lem}[Equations of a closed additive subgroup]\label{lem:add}
+In any characteristic $p>0$ the reduced Gr\"obner basis of the vanishing ideal of a Zariski closed additive subgroup $H\subseteq k^n$ consists of additive polynomials. Consequently $0\notin K_X$ if and only if an equation \eqref{eq:poly} with value one holds throughout $X$.
+\end{lem}
+\begin{proof}
+Let $g$ be a member of a reduced basis. Its constant term is zero. The polynomial $g(x+y)-g(x)-g(y)$ vanishes on $H\times H$. Every monomial that remains is a product of a standard monomial in $x$ and a standard monomial in $y$. Indeed both factors are proper divisors of a monomial of $g$. The nonleading monomials are already standard and the leading monomial is a minimal generator of the initial ideal. Standard monomials are linearly independent as functions on $H$, using the full ideal of its $k$-points. Their pairwise products in disjoint variables are therefore independent on $H\times H$. The polynomial vanishes identically, so $g$ is additive. Separating the variables and applying the binomial theorem gives the form \eqref{eq:poly}. For a single exponent $d=p^s m$ with $p\nmid m$, $m>1$, the intermediate coefficient of $x^{p^s}y^{d-p^s}$ is $m$ modulo $p$.
+
+If $0\notin K_X$, take $x\in X$ outside $H_X$ and a basis equation for $H_X$ nonzero at $x$. Scale to value one. Conversely such an additive equation contains $X$ in a closed coset missing zero.
+\end{proof}
+
+For a given $L$ define the $k$-subspace of $V^\vee$
+\[
+          N_L=\{u:\textstyle\sum_j c_{sij}u_j^{p^s}=0
+                                     \text{ for every }s,i\}.
+\]
+It is closed under scalar multiplication since the equations are separate for each $s$. The least dimension of a domain restriction through which the polynomial $L$ factors is $\codim N_L$. Indeed a restriction to $E$ permits variation of any row by an arbitrary element of $E^\perp$. Vanishing of all the displayed forms there is precisely the condition for dependence only on the restricted columns, as can be seen in an adapted basis. Thus $b(X)$ is the least such codimension among equations $L=1$ on $X$, by Theorem \ref{thm:width} and Lemma \ref{lem:add} applied on the smaller domains.
+
+\begin{thm}[A universal pair at finite height]\label{thm:height}
+Let $k$ be infinite of characteristic $p$. Fix $h\ge0$ and $w>0$. Among all nonempty closed sets admitting an equation $L=1$ of height at most $h$, the sharp uniform witness width is
+\begin{equation}\label{eq:height}
+                            w\sum_{s=0}^h[k:k^{p^s}].
+\end{equation}
+An infinite term means there is no finite bound. When finite, one pair of objects of this width works simultaneously on the whole family.
+\end{thm}
+\begin{proof}
+For each $s$ choose a basis $(b_{sl})_l$ of $k$ over $k^{p^s}$, taking $b_{01}=1$. First assume the sum is finite. Make one column for each triple $(i,s,l)$, $1\le i\le w$. For a matrix $M$ on these columns set
+\[
+                           U(M)=\sum_{i,s,l} b_{sl} M_{i,(i,s,l)}^{p^s}.
+\]
+Use the two sets $U=0$ and $U=1$. Indeed for any $L$ of height at most $h$, expand $c_{sij}=\sum_l b_{sl}a_{sijl}^{p^s}$ with $a_{sijl}\in k$. Assign the column $(i,s,l)$ of $fB$ to be the sum of the columns $j$ of $f$ with coefficients $a_{sijl}$. Then $U(fB)=L(f)$. Translating $M$ by $fB$ is the required shear.
+
+For sharpness take $X$ itself to be $U=1$. Given any proper domain subspace, choose $u\ne0$ annihilating it. In a row $i$ for which $u$ has a nonzero coordinate $(i,s,l)$, variation by $t u$ changes $U$ by a nonconstant polynomial in $t$. The coefficient at the indicated power cannot vanish by independence of the $b_{sl}$ over $k^{p^s}$. The restriction thus has dense image, just as in Theorem \ref{thm:universal}, since $U=1$ has a free linear coordinate. The full width is necessary. In case of an infinite degree take arbitrarily large finite independent sublists instead, keeping the linear coordinate. The same proof gives unbounded width.
+\end{proof}
+
+For perfect infinite fields the answer is $w(h+1)$. Over fields with $[k:k^p]$ infinite, height one already gives unbounded width.
+
+\paragraph{Computing the difference subgroup.}
+Given the full vanishing ideal of $X(k)$, one can obtain the ideal of $H_X$ by elimination in characteristic $p$. Start at the closure of $X-X$, repeatedly take the closure of the sum with itself and stop at equality. Images of addition are computed by ordinary elimination on two independent copies. The $k$-points under consideration are dense even after passing to an algebraic closure, since equations with coefficients there split into $k$-coefficient equations in a basis of their coefficient span. Products of dense sets remain dense here.
+
+For termination take the geometric closure of $X-X$ and translate each of its finitely many irreducible components by a chosen point of that component to contain zero. Each translated component is contained in a bounded sum of the original symmetric set. Take the closure $J$ of the sum of these translated components, which is irreducible and contains zero. The closures of its repeated sums are nested and irreducible. They stabilize by dimension, to a subgroup since characteristic $p$ makes negatives repeated sums. The chosen translation points generate a finite subgroup of exponent $p$. The sum of these two groups is closed, contains the original set, and lies in the closure of a bounded sum of it. Thus the iteration stops. The full point ideal is an input to this procedure. Obtaining it from arbitrary defining equations over an arbitrary field is a separate problem.
+
+After this computation the minimum height, when finite, is also effective by linear algebra. A normalized basis equation as in Lemma \ref{lem:add} provides an upper bound. Up to each height reduce $1$ and the individual Frobenius powers of the coordinates modulo the vanishing ideal of $X$. The first height at which the former is a linear combination of the latter is the answer.
+
+\section{Exhaustive binary comparisons}\label{sec:checks}
+The file \texttt{matrix\_sets.py} acts on sets by genuine changes of columns over $\F_2$. The verifier \texttt{check\_matrix\_sets.py} uses $W=\F_2^2$. For two columns the $65\,535$ nonempty sets form $11\,455$ linear classes. Of these $10\,945$ have zero in their closed coset. For one column there are fifteen classes, nine satisfying the criterion.
+
+For every nonempty selection of the fifteen one-column classes as summands with coefficient one, multiply each individual one-column class by that sum. Form the matrix of these fifteen images in the basis of two-column classes. Compute the rank over $\Q$ by certifying full rank modulo $65\,537$ or falling back to rational row operations. The entire result is
+\[
+\begin{array}{c|rrrr}
+          &9&12&14&15\\ \hline
+  \text{cancels universally}&0&0&0&32\,704\\
+  \text{fails to cancel}&3&3&12&45
+\end{array}
+\]
+where columns are ranks and the row condition is Theorem \ref{thm:sums}. The last $45$ sums lose no information on multisets of one-column inputs but fail with two-column inputs. The verifier compares the trace pair in \eqref{eq:univ} after each of the six bad single factors, using both the explicit shear and full three-column orbit enumeration. The trace-one object itself separates all fifteen one-column classes.
+
+Theorem \ref{thm:height} addresses a different range from these checks. Evaluating coordinates only in one finite field would hide the distinction between a prescribed height and arbitrarily high additive equations. Further questions are to find the least simultaneous width of a general list, and to characterize regular \emph{signed} sums using the identified translations of Lemma \ref{lem:orbit}.
+
+\begin{thebibliography}{99}
+\bibitem{Orders} \href{https://github.com/Jason1649/Math/blob/1ddc2a0a9b6ed65d74690c089b368383e32fdf62/staging/tensor-galois-rank64000-tower-and-quartic-undecidability/papers/tensor-galois-rank64000-tower-and-quartic-undecidability/Tensor-Galois-Rank64000-Tower-and-Quartic-Undecidability.tex\#L164}{The common-multiplier erasure tower}, orbit formula and Lov\'asz homomorphism cancellation for orders.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026/build/sections/01-introduction.tex\#L42}{An explicit failure of complex affine space cancellation}, 23 September 2026, the dimension-four example.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+q 2 relation u dimension 8 ordered products both directions 128
+q 2 relation v dimension 8 ordered products both directions 128
+q 4 relation u dimension 33 ordered products both directions 2178
+q 4 relation v dimension 33 ordered products both directions 2178
+total ordered products 4612
+rectangular pairs 2628 regular 2620 failed with explicit degree-two witnesses 8

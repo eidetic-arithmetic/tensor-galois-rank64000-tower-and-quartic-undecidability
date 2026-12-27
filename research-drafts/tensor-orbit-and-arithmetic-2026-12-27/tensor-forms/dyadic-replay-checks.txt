@@ -1,0 +1,11 @@
+sign Fourier translation removes a zero sum and a quadratic chirp over mu_4 also becomes nonzero
+the nonsquare C2 diagonal has no mu_2 refinement and doubling roots repairs the C4 case
+114 cyclic dyadic diagonals agree exactly with the refinement parity condition
+two-letter buffers cancel off a proper H_Z, retain the mixed pairing, and have zero Weyl quotient
+  Fourier-corrected packet sum in the (1,i) basis (8, 8)
+nonprojection defect d=2I on C4^2 gives i*i=d, ii*=0, and adjoint pairings and zero quotient checked
+896 even Weyl lift changes preserve the tuple invariant, also after diagonal translation
+eight-copy exchange checked over Z/2, Z/8, Z/12, Z/16, including matrix-valued Gram blocks
+87380 columns over Z/8 show the mod-two-fixed obstruction for units 1 and 3
+mod-16 Gram error 8 realized on a C2 buffer, with a complementary C2 of the same pairing
+full 64-coordinate phases give |Q_A|=256, routed defect 48, and matching order-four complement buffers

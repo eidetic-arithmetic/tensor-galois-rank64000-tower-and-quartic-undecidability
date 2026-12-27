@@ -1,0 +1,4 @@
+Exact half-trace on 1296 ordered pairs. Loops, upper, lower, nonedges: [36, 310, 280, 670].
+Both directions checked on actual basis products, 550 tensor equations.
+Stabilizer Lie dimension for (5,5,5) is 16.
+Stabilizer Lie dimension for (5,6,6) is 17.

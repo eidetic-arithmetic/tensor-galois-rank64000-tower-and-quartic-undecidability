@@ -1,0 +1,5 @@
+Symplectic reversers verified for 66 integral traces with 2 < |trace| <= 35.
+1600 ordered pairs checked. Loops, upper tail, lower tail and nonedges: [40, 770, 482, 308].
+Both coordinates and both orientations checked on 6400 doubling tests.
+Both addition laws checked on 800 sums.
+Reciprocal averaging verified on 101 rational arguments including endpoints.

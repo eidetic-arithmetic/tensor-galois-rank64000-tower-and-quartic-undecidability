@@ -1,0 +1,11 @@
+A positive non-root reweighting preserves the total but is still detected after adding D.
+A global sign disappears on powering. Balanced twin signs give powered edge sums 144 and 0 but adding D gives a comparison.
+The connected sparse core has rank two and the four powered row classes each have four letters.
+Two support factors of the nonfull common system are transient. Exact overlap metrics add under the product.
+Three restricted steps and the reverse route settle on a full common block of sum 32.
+Different repeated neighborhoods at two incidences give three distinct simultaneous classes.
+Distinct sparse multipliers give restricted sum pairs 24 and 12 and 60 and 30.
+A prescribed row move with disjoint neighborhoods needs a detour and has an exact four-step lift.
+Matched sparse blocks can have signed sections with no supported assignment. A flipped return forces degree two.
+A connected sparse signed matrix has a deletion witness with sums one and minus one.
+Singleton support classes recover the D comparison with unary labels even when the reference pair is unsupported.

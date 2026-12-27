@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Field multiplication on subset coordinates}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Field multiplication on subset coordinates}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Perm}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\slot}{\mathcal R}
+\newcommand{\diff}{\mathop{\triangle}}
+\newcommand{\subconv}{\mathcal W}
+\title{Field multiplication on subset coordinates\\[4pt]\large When a coefficient extension costs only its dimension}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A separable degree-$d$ field extension of an infinite field costs $2d-1$ base-field products to multiply in isolation. For subset convolution on $j$ variables with coefficients in this extension the leading multiplier is only $d$. We prove this uniformly in $d$ if the rank-one summands are permuted as a multiset by all permutations fixing one chosen variable. Full symmetry gives the same answer in characteristic two, over large fields in the sense of Pop, and for quadratic extensions over every infinite field. The proof uses a polynomial with a prescribed residue algebra, a reciprocal sampling formula, a moving family of elliptic curves, and the isomorphism between a separable double fiber and the algebra of dual numbers over its residue field.
+\end{abstract}
+
+\section{The price of coefficients}\label{main}
+All tensor ranks and changes of coordinates in this paper are over the base field $k$. An input is a list $(v_S)_{S\subseteq[j]}$ with $v_S$ in a finite-dimensional commutative $k$-algebra $A$ with identity. The output on two such lists is
+\begin{equation}\label{op}
+                       (v*w)_S=\sum_{T\subseteq S}v_T w_{S\setminus T}.
+\end{equation}
+A product in a rank algorithm means the product of two \emph{scalar} linear forms, one on each input. The contribution of that product is an arbitrary fixed output vector. The action on the $j$ positions permutes the subsets and fixes the coefficient coordinates. Let $\slot_j(A)$ denote the minimum rank when the multiset of rank-one tensors is preserved by all permutations. Write $\slot_j^\circ(A)$ if only permutations fixing position $j$ are required. No invariance is required inside the coefficient algebra.
+
+Put
+\[
+        c_k=\begin{cases}1/4&\operatorname{char}k\ne2,\\
+                            1/2&\operatorname{char}k=2.
+             \end{cases}
+\]
+\begin{thm}[Coefficient extensions]\label{leading}
+Let $k$ be infinite and $E$ a separable field extension of degree $d$.
+\begin{enumerate}
+\item Uniformly in $d$ and $E$,
+\[
+                      \slot_j^\circ(E)=(c_k+o(1))\,d j2^j .
+\]
+\item The same formula for $\slot_j(E)$ holds in any of these cases:
+\begin{itemize}
+\item $\operatorname{char}k=2$;
+\item $d\le2$;
+\item $k$ is large, meaning that every smooth geometrically integral curve over $k$ with a $k$-point has infinitely many $k$-points.
+\end{itemize}
+\end{enumerate}
+In each case the upper bound has the form $d2^j(c_k j+O(\sqrt{j\log j}))$ with an absolute implied constant. The conclusions extend to finite products of such fields with $d$ the total dimension. In the trilinear presentation using the trace pairing the same leading costs hold if every term must be a weighted cube, with a common vector at the three sites.
+\end{thm}
+
+Examples of large fields include $\R$ and the $p$-adic fields. For their use here the elementary local square-root property near one suffices. The quadratic statement includes all quadratic number fields over $\Q$. The first assertion gives an upper bound on ordinary tensor rank for every separable extension. The symmetry hypothesis matters in the lower bound. In particular we do not claim the second assertion over $\Q$ for arbitrary higher degrees.
+
+For comparison, the multiplication in $E$ alone has rank exactly $2d-1$. In a rank expression the first-site forms span $E^\vee$, since no nonzero element annihilates the algebra. Kill $d-1$ independent forms by a nonzero input. The resulting multiplication map is invertible, requiring $d$ surviving terms. Conversely a primitive element identifies $E$ with $k[t]/(g)$, and the product of two representatives of degree less than $d$ is recovered by $2d-1$ evaluations. Thus for the cost with one variable fixed, the quotient of the cost with coefficients by the cost over $k$ tends to $d$ for fixed $E$. Even the first factor beyond dimension in the isolated price has disappeared. The linear work of the algorithm and the bit sizes of its constants are not included in the price.
+
+\subsection{The lower bound}
+For a monic $g$ of degree $d$ put $A_g=k[t]/(g)$ and let $\lambda_g$ take the coefficient of $t^{d-1}$ in the representative of degree less than $d$. The form $(x,y)\mapsto\lambda_g(xy)$ is perfect: multiply a polynomial of degree $r$ by $t^{d-1-r}$. We can therefore represent multiplication by the trilinear tensor
+\[
+                         P_g(x,y,z)=\lambda_g(xyz).
+\]
+Any functional $\lambda(u\cdot)$ with $u$ a unit and $\lambda$ giving a perfect pairing also works, at the cost of an invertible linear map at the output. This observation will initially let the interpolation nodes choose the pairing. When a particular pairing is required we use Section \ref{calibrate}. For an extension $E$ the trace presentation means the value $\Tr_{E/k}(xyz)$ on coefficient entries at each partition. A weighted cube is $w\,v^{\otimes3}$ for a scalar $w$ and a vector of coefficients of a single linear form.
+
+Write $W_j(A,B,C)$ for the indicator that the three subsets partition $[j]$. After complementing the output index and using the pairing, \eqref{op} has tensor $W_j\otimes P_g$ regrouped by sites. Setting the third coefficient input equal to $1$ gives a matrix of rank $d$. For full permutation symmetry \cite[Theorem 1.1]{Stability} gives the lower bound $(c_k-o(1))dj2^j$. For one distinguished position set its third bit to zero as well. Its two remaining sites form the two-by-two exchange matrix. Apply the same theorem at power $j-1$ with auxiliary dimension $2d$. The error is uniform in the auxiliary dimension. Direct products have a perfect pairing by summing the pairings, and concatenation gives the corresponding upper bounds.
+
+
+\section{Covers with a polynomial parameter}\label{cover}
+We first prove the upper bound in characteristic two. This works for every monogenic algebra $A_g$, with arbitrary multiplicities in $g$.
+\begin{prop}\label{coverbound}
+Over any infinite field and for $\lceil j/2\rceil\le B\le j$,
+\[
+   \slot_j(A_g)\le \big(d(3B-j)+3d-2\big)2^j
+                      +(3j+1)(3d-2)\sum_{s>B}\binom js .
+\]
+\end{prop}
+\begin{proof}
+Use the inclusion-exclusion formula of \cite[\S6]{Cubes}. For a mask $S$ at each site retain only input sets contained in $S$. A vector with values $v(I,x)$ is a linear form in the coefficient $x$ for each retained subset $I$. For masks of size at most $B$ use the same vectors at all three sites, of the form
+\[
+                  v_y(I,x)=g(y)^{|I|}x(y),
+\]
+where $x$ is represented by a polynomial of degree below $d$. Choose distinct $y$ away from the zeros of $g$, numbering $d(3B-j)+3d-2$. Put $G=x_1x_2x_3$ for the polynomial product of the three representatives and $l$ for the total size of their input sets.
+
+At $j\le l\le3B$, the polynomial $g^{l-j}G$ has degree at most the number of nodes minus one. Interpolate and apply $\lambda_g$ after reduction modulo $g$. Thus with weights equal to the readings of the Lagrange polynomials divided by $g(y)^j$ the cube sum has value
+\[
+                 H_l(G)=\begin{cases}
+                           \lambda_g(G\bmod g)& l=j,\\
+                           0 & j<l\le3B .
+                        \end{cases}
+\]
+For $l<j$ keep whatever linear functional $H_l$ the same weighted sum gives. For $l>3B$ define $H_l=0$.
+
+On larger masks realize this entire sequence of functionals for $0\le l\le3j$. Evaluation at $3d-2$ distinct points spans the dual of the polynomials of degree at most $3d-3$. For each such evaluation the coefficient sequence in $l$ is a linear combination of $3j+1$ geometric sequences by Vandermonde interpolation. The corresponding vectors are $x(y)\mu^{|I|}$. This gives the second count in the assertion.
+
+Multiply each mask's sum by $(-1)^{j-|S|}$. The values are consistent on all masks containing the input sets. Inclusion-exclusion now requires a cover of $[j]$. Every cover has $l\ge j$, with equality precisely for a partition, giving the desired tensor.
+\end{proof}
+For any specified functional $\lambda$ in place of $\lambda_g$ the same proof applies by reading the interpolated polynomial through $\lambda$. It gives weighted cubes in that presentation.
+
+Take $B=\min(j,\lceil j/2+\sqrt{j\log j}\rceil)$ for the stated estimate with $c_k=1/2$. We next give the faster construction when $\operatorname{char}k\ne2$.
+
+\section{Paired samples over a residue algebra}\label{samples}
+Write $g^*(t)=g(-t)$. Let $m>j/2$ be an integer with $q=(j+m)/3$ integral. Thus $j/2<q<m$. A suitable set of samples consists of $N$ distinct elements $y$ of $k$, in opposite pairs $\{y,-y\}$, with
+\begin{equation}\label{cond}
+        N\ge d(m+1)-1,\quad (g,g^*)=1,\quad
+            u(y)=g(y)/g^*(y)\in k^{\times2}.
+\end{equation}
+In particular the ratios must be defined and nonzero. No distinctness of the ratios is required.
+\begin{thm}[Cost of a sample set]\label{sample}
+If \eqref{cond} holds over an infinite field of characteristic different from two, then
+\[
+        \slot_j(A_g)\le \frac N2\,2^j+
+                   3(3j+1)(3d-2)\sum_{b=0}^{j-q}\binom jb .
+\]
+\end{thm}
+In applications we take the smallest even $N$ permitted. The smallest admissible $m$ at least $j/2+\tfrac32\sqrt{j\log j}$ then gives
+$d2^j(j/4+O(\sqrt{j\log j}))$ by the binomial tail estimate. The field, presentation and points may depend on the power.
+
+\subsection{Weights and the induced pairing}
+Let $P(t)=\prod_y(t-y)$ be the even node polynomial. Write
+\begin{equation}\label{lambda}
+       b_y=\frac{g^*(y)^{m-1}}{g(y)P'(y)},\qquad
+       M_e(G)=\sum_y b_y u(y)^e G(y).
+\end{equation}
+Here $G$ is any polynomial of degree at most $3d-3$. We have
+\begin{equation}\label{moment}
+  b_{-y}=-u(y)^m b_y,\qquad M_e=0\quad(1\le e<m),
+  \qquad
+  M_0(G)=-\lambda_g\left(\frac{(g^*)^{m-1}}P\,G\bmod g\right).
+\end{equation}
+The first identity uses $P'(-y)=-P'(y)$. For the zeros sum the leading interpolation coefficients of $g^{e-1}(g^*)^{m-1-e}G$, of degree at most $d(m+1)-3\le N-2$. For the last assertion let $L$ be the remainder of $(g^*)^{m-1}G/P$ modulo $g$, using the inverse of $P$ there. Write $(g^*)^{m-1}G=P L+g H$. We have $\deg H\le N-1$, and its coefficient at $t^{N-1}$ is minus that of $L$ at $t^{d-1}$ because $\deg((g^*)^{m-1}G)\le N+d-2$. Interpolate $H$ at the $N$ samples. This proves \eqref{moment} even for multiple roots of $g$. The multiplier in $M_0$ is a unit of $A_g$. Consequently $M_0(x_1x_2x_3)$ is a valid trilinear presentation of multiplication.
+
+\subsection{Using just one representative per pair}
+For subsets $I_1,I_2,I_3$ write $a_i=|I_i|$. Choose one $y$ per opposite pair and $z$ with $z^2=u=u(y)$. For a subset $I$ and coefficient $x$ define a linear reading
+\begin{equation}\label{row}
+            v_y(I,x)=z^{|I|}x(y)-u^q z^{-|I|}x(-y).
+\end{equation}
+As in \cite[\S2]{Cubes} use all masks $S\subseteq[j]$ with characters $\chi_S(I)=(-1)^{|S\cap I|}$. For each chosen $y$ and $S$ take the cube of $\chi_S v_y$ with weight $2^{-j}(-1)^{|S|} b_y z^{-j}$. This uses $N2^{j-1}$ products. The mask sum requires each position to belong to an odd number of input sets.
+
+
+For triples passing this requirement let $p_i$ count positions only in $I_i$, and let $t_0$ count positions common to all three. Set
+\[
+             G(s)=\prod_i x_i(s),\qquad
+             G_i(s)=x_i(s)\prod_{l\ne i}x_l(-s).
+\]
+The result after summing the samples is
+\begin{equation}\label{expansion}
+                       M_{t_0}(G)+\sum_{i=1}^3 M_{m-q+p_i}(G_i).
+\end{equation}
+Indeed $\sum a_i=j+2t_0$. The unreflected and fully reflected terms for the chosen $y$ give
+\[
+        b_y u^{t_0}G(y)- b_y u^{3q-j-t_0}G(-y).
+\]
+Use $3q-j=m$ and \eqref{moment}. For the mixed pair indexed by $i$, the size difference $\sum_{l\ne i} a_l-a_i$ is $j-2p_i$. The two terms are
+\[
+        b_y u^{2q-j+p_i}G_i(y)-b_y u^{q-p_i}G_i(-y).
+\]
+Here $2q-j=m-q$. In the first term the \emph{other two} coefficient readings are reflected. This is essential when $d>1$.
+
+Thus the contribution with $t_0=0$ in the first summand is exactly the desired one on partitions. The only possible errors are its values at $t_0\ge m$ and the mixed summands at $p_i\ge q$.
+
+\subsection{Removing the errors}
+Fix one error pattern, either $111$ or a singleton, and let its count be $\ell$. Complement the subsets in the sites with a one in this pattern, making the selected pattern $000$. Denote the transformed subsets by $J_i$. Passing the oddness requirement with that count is now equivalent to
+\[
+     J_1\triangle J_2\triangle J_3=\varnothing,\qquad
+             |J_1|+|J_2|+|J_3|=2r,\quad r=j-\ell\le j-q .
+\]
+On total size $2r$ the empty symmetric difference is detected by
+\begin{equation}\label{gamma}
+    \sum_{|S|\le r}\gamma_{r,|S|}\prod_i\chi_S(J_i),\qquad
+    \gamma_{r,b}=[X^r]\frac{((1+\sqrt{1-X})/2)^{j-b}
+                              ((1-\sqrt{1-X})/2)^b}{1-X}.
+\end{equation}
+The square root is the power series of constant term one. Multiplying position by position gives $[X^r](1-X)^{w/2-1}$ with $w=|J_1\triangle J_2\triangle J_3|$, an even integer from zero to $2r$. This is precisely the required indicator \cite[Lemma 4.1]{Cubes}.
+
+For a fixed mask $S$ of size at most $j-q$ sum the required negative error functionals with the weights in \eqref{gamma}. Use zero if $|S|>r$. For each total transformed size $l\in[0,3j]$ the result is a linear functional of the polynomial $G$ or $G_i$ of degree at most $3d-3$. Represent these functionals simultaneously using the same $3d-2$ evaluation points. For each point represent its coefficient sequence in $l$ by $3j+1$ geometric sequences. This initially uses $(3d-2)(3j+1)$ terms per mask and pattern. Explicitly the three factors are
+\[
+           \chi_S(J_i)\,\mu^{|J_i|} x_i(\sigma_i y'),
+\]
+where $\mu$ is a size node, $y'$ an auxiliary evaluation point and the signs $\sigma_i$ are those in $G$ or $G_i$. No constraint on the untransformed total size has been used in the interpolation. The formulas depend on a mask only through its size and its character. The multiset is therefore preserved by all permutations. Take the same interpolation nodes in all four corrections. At a fixed mask and node pair the $111$ pattern has the form $T h^{\otimes3}$ and the other three give
+\[
+                H(h\otimes v\otimes v+v\otimes h\otimes v+v\otimes v\otimes h),
+\]
+where $h(I,x)=\chi_S(I^c)\mu^{j-|I|}x(y')$ and $v(I,x)=\chi_S(I)\mu^{|I|}x(-y')$. The weights for the three singleton patterns agree by their common formula in \eqref{expansion}. Together the four terms are
+\[
+         (T-H)h^{\otimes3}
+             +\tfrac H2(v+h)^{\otimes3}-\tfrac H2(v-h)^{\otimes3}.
+\]
+This uses at most three weighted cubes per node pair and proves Theorem \ref{sample}.
+
+\subsection{Prescribing the pairing}\label{calibrate}
+Raise the lower requirement on $N$ to $d(m+3)-3$. To realize any prescribed functional $G\mapsto\lambda_g(u_0G)$ on the quotient, multiply the weights $b_y$ in \eqref{lambda} by $R(y)$, where $R$ is even of degree at most $2d-2$ and satisfies
+\[
+                     R\equiv-u_0 P/(g^*)^{m-1}\pmod g .
+\]
+Indeed prescribe the reflected congruence modulo $g^*$ at the same time. Coprimality gives a unique representative of degree less than $2d$ by the Chinese remainder theorem. Reflection preserves the solution, so the representative is even. The degree increase is at most $2d-2$, exactly the added sample allowance. Thus all degree arguments of \eqref{moment} remain valid, the inverse-pair weight relation is unchanged, and $M_0$ is the desired functional. Every linear functional on $A_g$ has this form by perfection of $\lambda_g$. A perfect pairing corresponds to $u_0$ a unit. This ensures the trace version of the upper bound without making different changes of coordinates at the three sites.
+
+\section{Getting the samples}\label{points}
+All the constructions in this section assume characteristic different from two. Translating the defining polynomial does not change its algebra. A translation with $(g,g^*)=1$ and $g(0)\ne0$ exists over any infinite field: avoid the finitely many shifts that make two roots opposite, allowing a repeated choice of the same root.
+
+\subsection{Squares, linear factors and large fields}
+If $g$ is a square polynomial satisfying this condition, all but finitely many nonzero $y$ work. The same holds for $g$ of the form $h^2(t)(t-a)$ with $a\ne0$ if one restricts $y$ to the inverse images of nonzero squares under the fractional linear map $(y-a)/(-y-a)$. These give arbitrarily many opposite pairs. In particular this proves the assertion for $d=1$.
+
+If $k$ is large, consider the equation $z^2=g(y)/g(-y)$ off the zeros and poles. It has the smooth rational point $(0,1)$. If the ratio is a square over $\overline{k}(y)$, it is already a square over $k(y)$: a square root regular at $0$ with value one is fixed under separable descent, or one may compare the numerator and denominator by unique factorization and normalize the constant. Otherwise the curve is geometrically integral and the rational point provides infinitely many $k$-points by the definition of large. Each $y$ has at most two lifts, so \eqref{cond} is available at all powers. This proves the full-symmetry assertion over large fields, more generally for every monogenic algebra. Over $\R$ or a nonarchimedean local field of characteristic different from two, the ratio is directly a square for $y$ sufficiently close to zero.
+
+
+\subsection{Quadratic extensions over an arbitrary infinite field}\label{quad}
+\begin{lem}[Vary the presentation]\label{moving}
+Let $D\in k^\times$ be a nonsquare. For every integer $L$ some $a\in k^\times$ makes
+\begin{equation}\label{family}
+                z^2=\frac{(y-a)^2-D}{(y+a)^2-D}
+\end{equation}
+solvable at at least $L$ distinct nonzero pairs $\{y,-y\}$.
+\end{lem}
+\begin{proof}
+Over the open set $a(a^2-D)\ne0$, the smooth projective model is a double cover of the line with four distinct branch points. It has genus one by Riemann--Hurwitz and a section $(y,z)=(0,1)$. Use this as the origin. The total space has a dense open rational over $k$. In fact put $b=y-a$, $c=y+a$ and $u=b-zc$. Then
+\[
+      (b-zc)(b+zc)=D(1-z^2),\qquad
+      b=\tfrac12\left(u+\frac{D(1-z^2)}u\right),\qquad
+      c=\frac1{2z}\left(\frac{D(1-z^2)}u-u\right).
+\]
+Thus $z,u$ recover $a=(c-b)/2$, $y=(b+c)/2$. This is a birational parametrization on the displayed open sets.
+
+On the generic fiber consider the maps $[1],\ldots,[4L]$. They are nonconstant and pairwise distinct because multiplication by a nonzero integer $r$ on an elliptic curve is finite of degree $r^2$ \cite{Silverman}, also when the characteristic divides $r$. Equality of two values requires a point in a finite kernel. Exclude these collisions and the preimages of $y=0,\infty$ and the zeros and poles of the ratio. Only finitely many points are excluded on the generic fiber. The finitely many maps and the required inequalities hold on a nonempty open of the total space, after restricting to smooth fibers. Equivalently, use the group law on the smooth family with the given section and remove the corresponding closed sets.
+
+The rational parametrization and infinitude of $k$ give a $k$-point of this open. Its $4L$ multiples are distinct $k$-points on one fiber with the required exclusions. Each opposite pair accounts for at most four of them. This proves the claim.
+\end{proof}
+
+Take $g=(t-a)^2-D$. Its opposite polynomial is coprime to it and its quotient algebra is always $k(\sqrt D)$. Lemma \ref{moving} supplies \eqref{cond} with the required number of samples at each power. The argument requires neither a rank assertion for a specified elliptic curve nor an infinite-order point over $k$ on any single fiber. The quantifiers also apply over infinite algebraic extensions of finite fields.
+
+\section{One distinguished variable}\label{thick}
+Take any monic separable $f$ of degree $d$ in characteristic different from two and translate so that $f,f^*$ are coprime. Put $E=k[t]/(f)$ and let $\alpha$ be the image of $t$. We have a $k$-algebra isomorphism
+\begin{equation}\label{double}
+        k[t]/(f^2)\ \longrightarrow\ E[\epsilon]/(\epsilon^2),\qquad
+               H\longmapsto H(\alpha)+\epsilon H'(\alpha).
+\end{equation}
+Indeed vanishing of the constant term means $H=fG$ and the linear coefficient is then $f'(\alpha)G(\alpha)$. Since $f'(\alpha)$ is a unit the kernel on polynomials is $(f^2)$. The dimensions agree. This is precisely where separability is used.
+
+The algebra of \eqref{op} is
+\[
+        E[X_1,\ldots,X_j]/(X_1^2,\ldots,X_j^2).
+\]
+Regard $X_j$ as $\epsilon$ in \eqref{double}. Then
+\begin{equation}\label{identity}
+                \slot_j^\circ(E)=\slot_{j-1}(k[t]/(f^2)),
+\end{equation}
+since the regrouping and algebra isomorphism intertwine the remaining permutations in both directions. The right side has a square defining polynomial. Use Theorem \ref{sample} with degree $2d$ and $j-1$ variables:
+\[
+        \slot_j^\circ(E)
+          \le 2d\,2^{j-1}
+              \left(\frac{j-1}{4}+O(\sqrt{j\log j})\right).
+\]
+For the trace version on $E$ prescribe the functional $a+\epsilon b\mapsto\Tr_{E/k}(b)$ in Section \ref{calibrate}, transferred via \eqref{double}. This reads the extra variable exactly once across the three sites. The isomorphism is applied identically to all three arguments, so the cube condition is preserved. The factor of two from the double fiber is paid for exactly by the removed binary variable. Together with the covering argument, the quadratic construction, the large-field argument and the uniform lower bound, this proves Theorem \ref{leading}.
+
+\paragraph{Where the square condition can fail.}
+For a fixed separable polynomial of degree $d$ with coprime opposite, the double cover has $2d$ geometric branch points and genus $d-1$. For $d\ge3$ over a number field, Faltings' theorem \cite{Faltings} rules out infinitely many points on this \emph{fixed} curve. Varying the presentation in Lemma \ref{moving} depends on the nonconstant group multiplication maps available in genus one. Equation \eqref{identity} instead changes the residue algebra, and so avoids a point-count assumption. Neither observation gives an obstruction to a different fully symmetric algorithm.
+
+\section{Computations}\label{examples}
+For $E=\Q(\sqrt2)$ take
+\[
+        g(t)=(t-7/3)^2-2=t^2-\tfrac{14}3t+\tfrac{31}9.
+\]
+The following are positive representatives of twelve opposite pairs satisfying \eqref{cond}:
+\[
+  4,\quad \tfrac23,\quad \tfrac{15}4,\quad \tfrac56,\quad
+  \tfrac{31}6,\quad \tfrac{104}9,\quad \tfrac{62}{15},\quad
+  \tfrac{11}{30},\quad \tfrac{310}{33},\quad
+  \tfrac{31}{36},\quad \tfrac{31}{104},\quad\tfrac{124}{135}.
+\]
+They were found by testing the square condition on rational arguments of bounded height. At $j=5,m=4$ the first five pairs suffice. With $t=7/3+\sqrt2$ the direct product of the two test lists and the interpolated algorithm both give $-397/3+386t$ at the full set, and agree at every one of the $32$ output subsets.
+
+For $f=t^3-2$ the double fiber has dimension six. The program checks invertibility of \eqref{double} and all $36$ products in its power basis. With $j=3,m=3$ use the twelve pairs $\{\pm1,\ldots,\pm12\}$ for $f^2$. This represents four subset variables over $\Q(\sqrt[3]2)$, with the fourth fixed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+algebra and subset variables & initial tests & all classes & ordered entries\\\hline
+quadratic, five &448&6,336&262,144\\
+double cubic, three &4,320&25,920&110,592
+\end{tabular}
+\end{center}
+The verifier checks the initial expansion \eqref{expansion} before the corrections. This detects, for example, reflecting just the coefficient at site $i$ in $G_i$. It then sums the final decomposition on every class, indexed by the eight counts of membership patterns and three coefficient basis indices. The auxiliary pairing is computed from $M_0$ and tested against actual multiplication modulo $g$. These are exact correctness tests at small powers deliberately using short initial lists and substantial corrections. The term counts in these examples are not intended to be optimal.
+
+The initial tests and all-class tests in the table are repeated with prescribed trace pairings. For the quadratic case use six pairs, prescribing the trace values $2,14/3$ on $1,t$. For the double cubic take seventeen pairs and the functional reading the trace of the $\epsilon$ coefficient, with values $(0,3,0,0,24,0)$ on its basis. The weighted cube counts are $3\,264$ and $2\,056$ respectively.
+
+The implementation is in \texttt{field\_convolution.py}. The verifier \texttt{check\_field\_convolution.py} also checks the covering method over a degree-two extension of $\F_{64}$. Use $\F_{64}=\F_2[v]/(v^6+v+1)$ and $g(t)=t^2+t+v^5$ with no root in this base field. At $j=8$, $B=5$ it checks $324$ combinations of union size, total size and coefficient monomial degree. This finite calculation only needs sufficiently many interpolation nodes in that instance.
+
+\paragraph{Open questions.}
+Is \eqref{identity}'s single marked variable dispensable over every infinite base field? How far beyond monogenic coefficient algebras does the dimension formula persist? Can one see an arithmetic difference between two coefficient fields in the next term of the price?
+
+\begin{thebibliography}{9}
+\bibitem{Cubes} \href{https://github.com/Jason1649/Math/blob/2c66bcfa66e81abef6458000379b7ffb6d4a97bb/research/tensor-galois/tensor-forms/Tensor-Cubes.tex\#L81}{The leading cost of symmetric subset convolution}, Sections 2--6, reciprocal interpolation, parity correction and covers.
+\bibitem{Stability} \href{https://github.com/Jason1649/Math/blob/9d9881324e290ea8eb2f69600b929bf35ca3d02f/research/tensor-galois/tensor-forms/Tensor-Stability.tex\#L86}{How much symmetry can a fast algorithm retain?}, Theorem 1.1, uniformity in the auxiliary size.
+\bibitem{Silverman} J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition, Springer, 2009, III.6, degree of multiplication.
+\bibitem{Faltings} G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Inventiones Mathematicae 73 (1983), 349--366.
+\end{thebibliography}
+\end{document}

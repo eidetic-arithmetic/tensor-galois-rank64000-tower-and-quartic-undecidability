@@ -1,0 +1,5 @@
+2-adic square class and 257-adic trace valuation checked for 159 positive gaps. Counts [failure, success] [89, 70]
+Both 445 versions and the 556 extension checked on 684 basis-product equations.
+Format (4,4,5), twist 0, stabilizer Lie dimension 6.
+Format (4,4,5), twist 1, stabilizer Lie dimension 6.
+Format (5,5,6), twist 1, stabilizer Lie dimension 8.

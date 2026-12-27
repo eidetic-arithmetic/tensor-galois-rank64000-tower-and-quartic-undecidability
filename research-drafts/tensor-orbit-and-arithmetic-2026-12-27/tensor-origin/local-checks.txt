@@ -1,0 +1,10 @@
+p=2 depth period=2 leading length=2. 14 nonconstant tables. 868 probes.
+p=2 depth period=1 leading length=3. 14 nonconstant tables. 1764 probes.
+p=3 depth period=2 leading length=1. 14 nonconstant tables. 1120 probes.
+p=5 depth period=1 leading length=1. 14 nonconstant tables. 4368 probes.
+Local square classes at 2 and 3 verified through 100.
+Local square classes at 2 and 5 verified through 100.
+Local square classes at 2 and 7 verified through 100.
+Local square classes at 3 and 5 verified through 100.
+Local square classes at 3 and 7 verified through 100.
+Local square classes at 5 and 7 verified through 100.

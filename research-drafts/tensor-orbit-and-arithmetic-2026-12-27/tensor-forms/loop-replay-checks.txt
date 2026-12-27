@@ -1,0 +1,11 @@
+At radius one the merger reverses both signed letter counts.
+At radius two a different merger example preserves relative edge counts and fails in nilpotency class two.
+The root Schreier generators for b and c give a nonzero central discrepancy over the field of three elements.
+The explicit short bases cover exactly the Schreier generators used by 59 short loops.
+Every enumerated short loop was fixed pointwise.
+All 17488 color-injective squares commute, including maps that merge letters within a fiber.
+All 10 refinements preserve 138 relative ideal probes and 69 relative congruences.
+The relative ideal probes include 69 nonzero cut images.
+All 4 absolute congruence probes land at the stated depths inside the short free factors.
+Repeated radius-two loop products preserve the required relative classes at depths two through four.
+The radius-one cut can reverse the order of two short loop outputs and changes their class-two reading.
