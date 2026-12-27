@@ -1,0 +1,3 @@
+Three support shapes, including the repeated-weight alternative, verified.
+Real plane exchanges with the two pullbacks checked: 18
+Reversals in conjugate bases with both pullbacks checked: 16

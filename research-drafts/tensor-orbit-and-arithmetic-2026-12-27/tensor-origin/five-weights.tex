@@ -1,0 +1,300 @@
+\section{Real obstructions in the five-cube}\label{sec:five-weights}
+We classify the possible joint supports of \emph{any} list
+with an obstruction at infinity alone for the identity component.
+We count the scalar direction in the rank of a site.
+
+Regard the tensors as trilinear forms. Use the common torus
+and the action $\Gamma$ including the Weyl group as in
+\S\ref{sec:exchange-lower}. In particular the torus is real
+and carries a representative of the real class. Its weights
+at a site are those on the argument space of the forms. Opposite
+labels below refer to the moving parts of weights, after
+subtracting their orbit means. The label $0$ will denote a
+distinguished weight, which need not be the zero character.
+
+\begin{thm}[Supports in dimension five]\label{thm:five-support}
+Let $H$ be the identity component of the simultaneous stabilizer
+of a jointly concise rational list of exact format $(5,5,5)$.
+Suppose some $H$-torsor is trivial at every finite place and
+nontrivial over $\R$. At each site there is exactly one
+$\Gamma$-fixed weight, of multiplicity one. Up to site
+permutations, the entire joint weight support has one of the
+following forms.
+\begin{enumerate}
+\item The twelve positions of \S\ref{sec:exchange-lower} on
+$(4,4,5)$ with two new labels and the one extra position
+$(0,0,0)$. The old third-site central label is its $0$.
+\item For each cyclic ordering $(i,j,k)$ the positions with
+$0$ at $i$ and $t,-t$ respectively at $j,k$, together with
+$(0,0,0)$. The common moving labels are $\pm a,\pm b$ on
+lines with $a,b$ independent, or $\pm a$ on two-dimensional
+spaces. In the latter case the real derived Levi acts
+irreducibly on each moving four-space.
+\item The same three matchings \emph{without} $(0,0,0)$.
+Here the four moving labels are on lines. Complex conjugation
+exchanges the opposite labels on each site. The common action
+on them contains the two independent flips or a quarter turn.
+\end{enumerate}
+This assertion concerns the union of the supports. No condition
+on the stabilizers of individual tensors is needed.
+\end{thm}
+
+\subsection{A projection on five coordinates}\label{sec:five-projection}
+By Lemma~\ref{lem:projection} the real class stays nontrivial
+on every site. Use $R,M$ and the faithful action $G$ for a
+projected Levi and its torus as in \S\ref{sec:smallreal}.
+Represent the real class on that torus by a vector in
+$\ker(1+\tau)/(\tau-1)M$, where $\tau$ is real conjugation.
+The full lattice case is impossible by the same proof as
+in \S\ref{sec:smallreal}, which has no dimension restriction
+in that case.
+
+We will use the following list of necessary possibilities.
+\begin{enumerate}
+\item[(i)] Rank two. After subtracting the fixed weight, the
+other weights are $\pm a$, each twice. The derived group over
+$\R$ is compact of type $A_1$ and the moving four-space is
+irreducible over $\R$.
+\item[(ii)] Five distinct labels, with a transitive orbit of
+four. There are three possibilities for the four weights.
+They form a tetrahedron with mean the fifth weight, a square
+with mean the fifth weight, or a square whose mean is independent
+of the fifth weight. In the last case the only relation is
+equality of opposite sums. The ranks are respectively four,
+three and four.
+\item[(iii)] Five distinct labels, in two independently flipped
+pairs and one singleton. The sole relation on cocharacters is
+\begin{equation}\label{eq:odd-rows}
+ h(x_1+x_2-2x_0)+k(x_3+x_4-2x_0)=0
+\end{equation}
+with $h,k$ relatively prime and both odd.
+\end{enumerate}
+Whenever the four labels have only the equal opposite sums
+relation and $x_0$ is free, the action and conjugation on
+those four are as in Lemma~\ref{lem:realweights}. Indeed
+scaling the singleton alone is a central cocharacter, being
+Weyl-fixed. The two blocks are defined over $\Q$ by descent
+and the projected Levi is the product of this scalar group
+and its restriction to the four-space. The latter contains
+the scalars. The proof of that lemma now applies on it.
+
+\begin{proof}[Proof of the list]
+First suppose $|G|\le2$. For a torus split by a quadratic
+field every nonzero real class is detected by a map to its
+norm-one torus. In fact choose an integral functional $l$ on
+$M^-=\ker(1+\tau)$ odd on the representative and even on
+$(1-\tau)M$, possible since the latter contains $2M^-$.
+The equivariant map $x\mapsto l((1-\tau)x)/2$ to the sign
+lattice does the job. Reciprocity excludes this case.
+A trivial real action has no real torus class.
+
+If a reflection occurs, the rank-one argument in
+\S\ref{sec:smallreal} leaves only a simply connected inner
+form of $\mathrm{SL}_2$ times a split torus, with the first
+factor compact over $\R$. Its central involution has nonzero
+negative space of dimension divisible by four, by the
+quaternion module argument there. Here the dimension is four.
+The space is irreducible over $\R$, since even the quaternion
+units act irreducibly. Over $\C$ it consists of two standard
+modules. The only other possibility with central sign minus,
+the irreducible four-dimensional module, has alternating
+invariant form and no symmetric one, whereas a compact group
+preserves a positive definite form over $\R$. The split center
+acts by scalars on this four-space. It cannot act by two
+independent scalings on that space and the last line, since
+then it would contain the central involution of the direct
+factor. This proves (i).
+
+For larger $G$ a five-cycle is impossible since its rational
+augmentation representation is irreducible. With a four-orbit
+there must be a remaining fixed line by the dimension and
+multiplicities. The moving summand on four letters is the
+whole three-dimensional augmentation space or a plane, since
+a line cannot separate four transitive labels. In the former
+case the only possible relation fixes the mean. In the latter,
+in an invariant Euclidean metric the four projected vertices
+are a rectangle centered at zero. Indeed a transitive group
+of plane isometries fixing the origin on four points contains
+a half turn (use cyclic or dihedral subgroups of the orthogonal
+group). Thus there are two opposite pairs, called a square in
+the weight coordinates $\pm a,\pm b$. The fixed space has
+dimension one or two. This gives (ii).
+
+Here is a useful way to remove one sign in the remaining
+cases. Suppose a pair of multiplicity-one labels is preserved
+as a set by $G$, $d=e_i-e_j$ belongs to $M$, and all differences
+$x_i-x_j$ are even. Then
+\[
+       M=\Z d\oplus\ker\delta,\qquad
+                    \delta(x)=(x_i-x_j)/2 .
+\]
+The first summand makes no contribution to the image of the
+real class in the Levi. To see this, a Weyl reflection that
+negates $d$ fixes the complement pointwise. Its root and
+coroot up to sign are $2\delta,d$ or $\delta,2d$. Any other
+reflection fixes $d$ and has coroot in the complement. This
+splits the root datum equivariantly. By the based datum and
+inner twisting, as in \S\ref{sec:smallreal}, the resulting
+direct factor is a one-dimensional torus, a form of
+$\mathrm{SL}_2$ or a form of $\mathrm{PGL}_2$. In the torus
+and adjoint cases reciprocity detects the class in the factor.
+A compact simply connected factor at infinity is impossible since
+$d(-1)$ has negative space of dimension only two. A class in
+a split simply connected factor is already neutral over $\R$.
+We may therefore discard the contribution of this summand
+when computing the real class in $R$.
+
+With a three-orbit, the whole augmentation plane of the
+three letters belongs to $M\otimes\Q$, by the three-cycle.
+Every difference between those letters is a cocharacter by
+saturation. A swap on them by $\tau$ contributes nothing to
+real cohomology, since its difference is obtained by applying
+$1-\tau$ to a difference from the third letter. We would need
+two remaining letters interchanged by $\tau$, necessarily
+of multiplicity one. Their difference also belongs to $M$ by subtracting
+the contribution on the triple from a vector minus its conjugate,
+then saturating. If some difference on this pair is odd, it
+gives the generator modulo twice that difference direction,
+after discarding the already trivial contribution on the
+triple. If all are even, use the preceding splitting. Both
+possibilities exclude a real obstruction.
+
+Only independent flips on two pairs remain, with five distinct
+weights by multiplicities. Both pair differences belong to $M$.
+If only constants are fixed, both signs split off as above.
+Otherwise the one relation has the form \eqref{eq:odd-rows}.
+For a primitive choice of $h,k$ the possible pair differences
+modulo two are spanned by $(k,h)$ modulo two. Indeed the pair
+sums after subtracting $2x_0$ range over the multiples of
+$(k,-h)$, and the individual differences can then be chosen
+with the same parities as the sums. If one coefficient is even,
+one sign splits off and the other has no residual real class.
+Thus both coefficients are odd, giving (iii).
+\end{proof}
+
+\subsection{How many components can a projection forget?}
+\label{sec:five-components}
+For a site $i$ form the bipartite graph on the other two sets
+of labels by forgetting $i$ from every edge. Denote the number
+of components by $b_i$. The kernel of projection of the joint
+cocharacter space to $i$ has dimension $b_i$. Indeed one
+assigns a constant on one side of each component and its
+negative on the other. In particular, writing $r_i$ for the
+projected rank, we have
+\begin{equation}\label{eq:component-rank}
+                         \operatorname{rank}H=r_i+b_i .
+\end{equation}
+The indicator of the vertices on \emph{either} side of one
+component must be an allowed cocharacter there. The partition
+into components is $\Gamma$-invariant.
+
+If $b_i>1$, both opposite sites have a free singleton and equal
+opposite sums, and $b_i=2$. For (i), a centered square or a
+tetrahedron, averaging shows that a zero-one vector in the
+projected lattice is constant. In \eqref{eq:odd-rows} take
+a block missing the singleton. If it meets the two pairs in
+$p,q$ letters, $hp+kq=0$ with $0\le p,q\le2$ forces $p=q$
+and $h=-k$, by oddness. A block taking one from each pair
+would intersect a distinct translate under a single flip.
+For the transitive free square a proper block avoiding the
+singleton also has to take one from each pair if it is smaller
+than four. Independent flips or a quarter turn again give a
+partially overlapping translate. This proves the claim. The
+two singleton blocks cannot be paired with the opposite
+four-blocks, since then the fixed label at $i$ could occur
+on no edge. Two fixed labels force the third one to be fixed.
+Thus one component consists just of the two singletons, with their
+one edge completed by the unique fixed label at $i$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five-support}]
+Suppose first $b_i=2$. The other two sites have rank four, so
+the joint rank is five or six. At six all three graphs would
+split in this way. Removing the isolated $(0,0,0)$ leaves
+three sets of four labels, with independent flips or a quarter
+turn at each site. The four-label argument in
+\S\ref{sec:smallreal} gives a full projection on one of the
+three sites, impossible since the removed equation uses only
+the three deleted labels.
+
+At rank five, take the other two sites as inputs. Their
+moving weights are squares with conjugation reversing both
+pairs. Delete their two fixed labels and the edge $(0,0,0)$.
+The other positions still use all five output labels, since
+otherwise the two other graphs would be disconnected. Every
+solution on the reduced support extends by solving the single
+deleted equation. Thus the input relations persist. The
+joint support proof in \S\ref{sec:exchange-lower}, starting
+with the two input squares, gives precisely its twelve
+positions. This is case 1.
+
+Now all $b_i=1$. The three ranks agree. Modulo the two site
+scalars the joint cocharacter space maps isomorphically to
+each projected space modulo its constant line, by
+\eqref{eq:component-rank}. These isomorphisms are equivariant.
+Consequently every site action is faithful and the three
+representations modulo constants, including any extra fixed
+direction, are isomorphic. Indeed an element acting trivially
+modulo the constants acts trivially by finite order and fixes
+all labels. In particular either all sites have one moving orbit
+or all are of type (iii). To check the only possible ambiguity,
+type (iii) has the four-group action with an extra fixed
+direction after removing constants. A transitive free square
+would have to contain an odd permutation, impossible for
+a transitive four-group on four letters.
+
+\paragraph{One moving orbit per site.}
+Project weights off the common fixed subspace by averaging.
+The projected moving labels at each site are distinct and
+nonzero. An edge with a singleton and two moving labels
+therefore matches the latter by opposition, and its orbit
+gives a whole matching. There must be matchings on at least
+two different pairs of sites. Otherwise two singletons occur
+only together on $(0,0,0)$, disconnecting their graph. Thus
+all three moving sets agree up to sign. No three moving
+labels can sum to zero. For a tetrahedron the sole relation
+is the sum of all four, which cannot result from three signed
+terms. For two or four opposite labels use parity in the
+independent directions.
+
+With just two matchings and $(0,0,0)$, there are at most
+$2m+1$ equations on $3(m+1)$ labels, where $m=2$ or $4$.
+The rank of $H$ is at least $m+2$, exceeding the respective
+bounds three and five. Hence there are all three matchings.
+This requires a centrally symmetric moving set, excluding
+the tetrahedron. Write $s$ for the sum of the three singleton
+values. Subtracting the corresponding singleton value from
+each cocharacter list, the three lists on the moving labels
+are identical, say $u_t$, with
+\[
+                            u_t+u_{-t}=-s .
+\]
+This follows by comparing two matchings incident to each
+label. Conversely these conditions solve every matching.
+With $(0,0,0)$ present, $s=0$, giving case 2. Without it $s$
+is free, giving the free square of case 3, since the two-label
+version would have full projection. In the repeated-weight
+case the real irreducibility follows from (i).
+
+\paragraph{Two moving orbits per site.}
+The same two distinct nontrivial sign characters of the
+four-group occur on all sites by the isomorphisms above.
+Each occurs at each site as a pair of opposite projections.
+On an edge any sign that occurs must occur at least twice.
+Thus besides $(0,0,0)$ only matchings on a given sign are
+possible. For each sign they cover all three sites, forming
+a path or a triangle on the sites. As above the projected
+labels along a matching are opposite.
+
+On subtracting singleton values let $l_{i,c}$ be the mean
+on the pair of sign $c$ at site $i$. The equations on means
+are exactly $l_{i,c}+l_{j,c}=-s$ along each matching. The
+differences give one free parameter per sign, using the
+aligned labels. In addition to the two site scalars, the
+joint rank five therefore allows just one free parameter
+among $s$ and the means. A triangle sets all its means to
+$-s/2$ and a path leaves one parameter free. If $s$ is free
+both signs give triangles, as in case 3. If $s=0$ is imposed
+by $(0,0,0)$, there is one triangle and one path. One mean
+would be zero and the other free at every site, contrary to
+\eqref{eq:odd-rows}. This completes the proof.
+\end{proof}

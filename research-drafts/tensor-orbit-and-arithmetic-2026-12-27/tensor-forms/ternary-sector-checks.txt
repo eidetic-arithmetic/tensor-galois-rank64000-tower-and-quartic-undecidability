@@ -1,0 +1,11 @@
+Two independent type coordinates have genuine noncommutation and an element of order eight.
+At visible period 1 the predicted and replayed dimensions are 1, with 1 variable position.
+At visible period 4 the predicted and replayed dimensions are 2, with 2 variable positions.
+At visible period 2 the predicted and replayed dimensions are 1, with 0 variable positions.
+At visible period 2 the predicted and replayed dimensions are 0, with 0 variable positions.
+The actual state graph recovers a four-cycle from shared partners.
+The block needs synchronized permutations and all return pairs stay in one sector.
+An unequal identity comparison isolates a single coordinate by subtraction.
+Outgoing and incoming replacements preserve spectator marks and cancel the fixed-copy factor.
+Both orientations retain the prescribed pairs (3,1), (2,0) and (0,2) before root rescaling.
+Mixed indicators kill either opposite reading while the two linked marks stay synchronized.

@@ -1,0 +1,516 @@
+\section{A singleton component and an arbitrary connected block}\label{sx:chapter}
+
+For a connected block paired with a singleton component
+the rows need not have a uniform bound, even up to
+proportionality, as seen in \S\ref{pc:limit}. We give
+a different finite decision that allows the other block
+to have arbitrary rank, zeros and phases. The incidences
+outside these tables will be required to see the
+distinguished letter against every opposite letter.
+
+Use $G=1$ and the other hypotheses of \S\ref{cp:lists}
+after the preliminary tests. Choose a collection of
+Fourier tables and one letter $s_i$ at each type
+occurring in this collection. Require the following.
+\begin{enumerate}
+\item Each chosen table between $i,j$ has support
+consisting of $(s_i,s_j)$ and a connected support
+on all the remaining letters at both ends. These
+remaining alphabets are nonempty and at least one
+has size greater than one.
+\item Every other table at a type $i$ with such a
+letter has full projections and supports $s_i$
+against every letter at the opposite end. Impose
+this at both ends when applicable.
+\item Tables between the other types have connected
+support or matching support.
+\end{enumerate}
+For example one may use a singleton and an arbitrary
+connected two by two block at some tables of ternary
+types with consistent distinguished letters, and
+arbitrary nowhere zero tables elsewhere.
+
+\begin{thm}\label{sx:main}
+Under these hypotheses cancellation against all concise
+tensors is decidable by finite computations.
+\end{thm}
+
+\subsection{Separating the incidences}\label{sx:separate}
+
+Start with a discrepancy. Use the normalization by
+splitting of \S\ref{bi:local}, including row and column
+degrees. At a chosen table also include the two
+cardinalities of the projections of the support
+component containing the entry. These labels are
+multiplicative because components in products of
+bipartite supports are exactly the products of components
+on their participating letters, as in \S\ref{cs:metric}.
+Thus at nonzero products the two blocks of the chosen
+table are distinguished. Use state entries in
+$\mu_m\cup\{0\}$ and restrict each vertex to one connected
+component of its full transition graph, retaining the
+distinction.
+
+Call a vertex active when some incident edge uses a
+chosen table. At such an edge every state at either
+end occurs in a nonzero entry, by full projections
+and connectedness of the transitions, as in
+\S\ref{bi:local}. Thus at each active vertex the
+distinguished letter is preserved at every state.
+Identify the two sides of its state set by the
+bijection at this letter. At every chosen edge we
+now have identical state matrices $U_e=V_e$, by
+using the two distinguished letters. On the remaining
+alphabets we still have the product equation using
+the connected block.
+
+Consider an unchosen edge at an active vertex $v$,
+written with that vertex first. Denote its table by
+$M$ and the distinguished letter by $s$. At a transition
+$(c,w)\mapsto(d,t)$ at the other vertex we have
+\[
+                 M(s,c)U(x,w)=M(s,d)V(x,t)
+\]
+for all $x$. Both coefficients are nonzero. The other
+transition graph is connected, so all the rows on
+the two sides together are proportional as pairs.
+Every row is nonzero by the same full projection
+argument. Hence
+\begin{equation}\label{sx:unary}
+               U(x,w)=u(x)v^-(w),\qquad
+               V(x,t)=u(x)v^+(t)
+\end{equation}
+with factors in $\mu_m$, using one row as reference.
+If the second endpoint is active too, $v^-=v^+$ by
+using its distinguished transition. Consequently
+the contributions in \eqref{sx:unary} can be read
+as individual unary factors. We retain the original
+sets of allowed pairs of letters of transitions at
+each vertex, allowing a subset in a reconstruction.
+
+At an active endpoint of this unchosen edge write
+\[
+                          R_a(c)=M(a,c)/M(s,c).
+\]
+These are nonzero vectors, possibly with some zero
+coordinates. For each transition with letters $a,b$
+there is a prescribed ratio $p(a,b)\in\mu_m$ such
+that
+\begin{equation}\label{sx:transport}
+    R_a(c)=p(a,b) R_b(d)
+         \quad\text{on all opposite transition pairs }c,d,
+       \qquad u(y)=p(a,b)u(x).
+\end{equation}
+This follows by substituting \eqref{sx:unary} in the
+product equation and using the equation at $s$.
+The first condition determines the ratio uniquely.
+For a second active endpoint apply the same argument
+to the transpose. At an inactive endpoint the ratio
+is $v^+(t)/v^-(w)=M(s,c)/M(s,d)$. Thus it suffices
+to retain the stated ratios on the allowed transitions
+when reconstructing. For two active endpoints the
+two ratios are compatible on every pair of allowed
+transitions since the original equation held for
+any such pair.
+
+For later use there is an invertible linear map $L$
+on the span of the $R_a$ for $a\ne s$ such that
+\begin{equation}\label{sx:L}
+                   L R_a=p(a,b) R_b
+\end{equation}
+on allowed pairs of nondistinguished letters.
+Indeed read a vector at the first coordinate of
+every opposite transition pair, or at the second.
+These are two injective maps from that span, since
+the pairs project onto both whole alphabets. Their
+images agree by \eqref{sx:transport} and the fact
+that the allowed pairs project onto both remaining
+alphabets at the active vertex. Take the first map
+followed by the inverse of the second. This also
+shows that $L$ permutes the finite set of all
+$\mu_m$-multiples of these rows. It has bounded
+order, and we can choose one common multiple $n\ge2$
+of all such orders using just the facet sizes and $m$.
+
+\subsection{A common state system from two independent ones}\label{sx:common}
+
+Take a connected component $D$ of the chosen edges
+on active vertices. Its contribution after the
+separation is a single scalar
+\[
+              p(Z)=\sum_{x}\prod_{e\in D}U_e(x_v,x_w)
+                              \prod_{v,l} u_{v,l}(x_v).
+\]
+Here $Z$ has the state sets, the binary state matrices
+on the chosen edges of $D$, and one unary factor
+per unchosen incidence at these vertices, including
+both incidences of an unchosen edge within $D$.
+This scalar is the same on both sides. It is nonzero,
+since each sum of the discrepancy factors over these
+components and the remaining system, and the sums
+differ.
+
+Use only the remaining alphabets, removing $s_i$,
+at the vertices of $D$. Consider independent state
+systems $X,Y$ with a product comparison on these
+alphabets satisfying the following rules.
+\begin{enumerate}
+\item The binary multiplier is the indicated connected
+block at each chosen edge, the same on both sides.
+Use the allowed pairs of letters of the original
+transitions.
+\item At each unary incidence use the prescribed
+ratio in \eqref{sx:transport} from the factor of
+$X$ to the factor of $Y$ on each transition.
+\end{enumerate}
+Require nonempty state sets, binary entries in
+$\mu_m\cup\{0\}$ and unary entries in $\mu_m$.
+The original $Z$ used on both sides gives such
+a comparison.
+
+\begin{lem}\label{sx:bounded}
+There is a bound independent of $D$ for independent
+comparisons whose pairs $(p(X),p(Y))$ span a space
+containing $(p(Z),p(Z))$. The bound is computable
+from the multiplier.
+\end{lem}
+\begin{proof}
+Split the original comparison into the choices of
+one connected transition component at each vertex,
+taking components on the remaining alphabets. The
+pairs of sums on these restrictions add to the
+original pair. In a choice with at least one sum
+nonzero, each binary state pair has a nonzero entry.
+Every connected block thus gives boundedly many
+row and column labels by \S\ref{pc:rows}, carried
+by partial bijections on each transition letter
+pair. The unary entries are already bounded labels
+with the same property. At a vertex keep all these
+labels simultaneously. Their number of possible
+tuples is bounded independently of the number of
+incidences, by the propagation argument of
+\S\ref{pc:records} starting at one arbitrary state
+of the connected transition component.
+
+Use the ordinary nonnegative counts on the occurring
+state and transition labels with the two degree
+equations, as in \S\ref{pc:embed} with trivial
+group. Every integral solution is realized by matching
+the two marginals. Each binary matrix is read from
+the row and column labels. All equations hold since
+each pair of transitions so used was already available,
+and the unary ratios hold by the individual transition
+labels. Both sums are multilinear in these counts,
+so their pair lies in the span of the pairs obtained
+by using one primitive integral ray generator per
+vertex. Nonzero generators give nonempty state
+sets since the alphabets are nonempty. The sizes
+needed are bounded by enumerating the finitely many
+possible label and transition sets up to the stated
+bounds. This proves the lemma.
+\end{proof}
+
+Choose at most two such bounded pairs spanning a
+space containing the given diagonal vector. Direct
+sums here use disjoint vertex sets and zero binary
+entries between different summands, with the unary
+factors on each summand unchanged. Comparisons take
+direct sums, and the scalars $p$ add by connectedness
+of $D$. We can therefore choose an independent
+comparison $X,Y$ of bounded size with
+\begin{equation}\label{sx:avoid}
+                   \sum_{j=0}^{n-1} p(X)^j p(Y)^{n-1-j}\ne0.
+\end{equation}
+Indeed the left hand side as a polynomial in the
+multiplicities of the at most two summands is not
+identically zero, by evaluation at the given
+nonzero diagonal vector. Use multiplicities in
+$\{0,\ldots,n-1\}$ by polynomial interpolation.
+
+Now take the same system on both sides, namely
+\[
+               W=\bigsqcup_{j=0}^{n-1}
+                          X^{\otimes j}Y^{\otimes(n-1-j)},
+\]
+using products of the corresponding entries at all
+binary and unary factors. Its sum is nonzero by
+\eqref{sx:avoid}. In summand $j\ge1$ apply the
+independent comparison to one copy of $X$, arriving
+in summand $j-1$. In summand zero apply its inverse
+$n-1$ times, always with the current multiplier
+letter and a fresh copy of $Y$. This gives a
+bijection to summand $n-1$. The binary product equations
+telescope on these steps. Off the equal summands
+both sides are zero because the summand permutation
+is the same at every vertex.
+
+There is a point concerning the letter pairs in
+the last step. They need not have occurred in the
+original comparison. Nevertheless they obey all
+the necessary unary equations against the opposite
+vertices. In fact the one-step unary equation is
+\[
+              L\big(R_a\,u_X(x)\big)=R_b\,u_Y(y)
+\]
+by \eqref{sx:L}, and $L^{-(n-1)}=L$. Thus on
+each unary incidence of $W$ every resulting transition
+satisfies \eqref{sx:transport} against the original
+opposite letter pairs. For an incidence between two
+active vertices we check simultaneous changes below.
+
+\subsection{The two ends of an unchosen edge}\label{sx:both}
+
+We detail the check when both ends are active. Both
+distinguished lines of $M$ are nowhere zero. Put
+\[
+        K(a,c)=\frac{M(a,c)M(s,s')}
+                        {M(a,s')M(s,c)}
+\]
+using the two distinguished letters $s,s'$. Allow
+zeros in $K$. At the first endpoint the ratio
+$p(a,b)$ on any original transition is $M(a,s')/M(b,s')$
+by the opposite distinguished transition. Similarly
+the other ratio is $M(s,c)/M(s,d)$. Thus
+\[
+                   K(a,c)=K(b,d)
+\]
+on every pair of original transitions, including
+the distinguished ones. In particular for any word
+of steps which can be performed simultaneously on
+the two letters, both forward or both backward at
+each step, the values of $K$ at its ends agree.
+
+For a resulting transition at the first endpoint
+use the first step or the $n-1$ inverse steps of
+\S\ref{sx:common}, allowing the distinguished letter
+to stand still. Its unary ratio telescopes to
+$M(a,s')/M(b,s')$ in either case. Moreover the row
+of $K$ at its new letter is the same as the row
+reached by any one original forward step out of
+its starting letter. Indeed \eqref{sx:L} holds on
+the new pair with the new ratio by $L^{-(n-1)}=L$.
+Comparing with any original step out of the same
+letter gives equal normalized rows. For the
+distinguished letter this is automatic. The same
+argument gives equality of the corresponding columns
+at the other endpoint. Replace each resulting output
+separately by an original output with that input.
+This does not change the value of $K$, and proves
+the displayed identity on the two new transitions.
+Together with the telescoped ratios it gives exactly
+the desired product equation.
+
+If there is just one active endpoint, use only original
+allowed letter pairs at the other endpoint. Then
+\eqref{sx:transport} against them already suffices,
+including the distinguished transition. All of these
+verifications hold independently at every unchosen
+incidence, so the different components $D$ may use
+their own choices of the bounded systems.
+
+\subsection{Reconstruction}\label{sx:end}
+
+At each active vertex use the new transition on the
+remaining alphabet, and at $s_i$ use the identity on
+the common states. At a chosen edge the new state
+matrix is the same on both sides. The product
+equations on the connected block have been checked,
+the distinguished pair gives equality, and the
+other products vanish. At unchosen incidences use
+the new unary factors as in \eqref{sx:unary}.
+
+The inactive vertices retain their original discrepancy
+after factoring out the nonzero scalars $p(Z)$.
+Their edges have connected or matching supports.
+They also carry unary factors at the ends of the
+separated edges to active vertices, with bounded
+values and prescribed ratios on the original
+letter pairs. Apply the bounded construction of
+\S\ref{pc:chapter} to this remaining system, with
+these extra unary labels as in \S\ref{bi:end}.
+The original nonempty origin requirements there
+follow from the necessary support word test on
+the connected and matching tables. If those origin
+requirements fail, cancellation fails already.
+The reconstructed inactive transitions use only
+the original letter pairs since their labels on
+the full alphabets are actual ones. All ratios
+and the difference of the remaining sums persist.
+The construction uses only the unchanged data of
+the inactive vertices and the separated unary
+factors there. The flow on the original graph
+is unchanged throughout.
+
+Combining the two constructions replaces the common
+nonzero scalars $p(Z)$ by the common nonzero scalars
+$p(W)$. The sums still differ. The direct sum and
+power bounds above and the bounds at inactive
+vertices give a computable bound on the state sizes
+for Corollary~\ref{cp:universal}. This proves
+Theorem~\ref{sx:main}.
+
+\begin{cor}\label{sx:extra}
+In Theorem~\ref{sx:main} allow also the two-block
+tables of Corollary~\ref{bi:partial} between types
+without a distinguished letter. Both versions hold
+with an arbitrary finite splitting group $G$ provided
+the facet letters are rational and every trivial
+character table is a nonzero constant. For these
+versions use the hypotheses on the Fourier tables
+at all subgroups.
+\end{cor}
+\begin{proof}
+For the first assertion apply the construction of
+\S\ref{bi:chapter} at the inactive vertices with
+the same extra unary labels. We detail why this
+works. At an inactive vertex include the unary values
+at each applicable occurrence of \S\ref{pc:records},
+with their original ratios on allowed letter pairs.
+They have full alphabet at that vertex and values
+in $\mu_m$. Thus they give bounded simultaneous
+labels, independently of the size of the graph.
+Their contributions are read at the least objects
+as additional factors of $\Delta$ independent of
+the variables in \eqref{bi:linear}. The lifted
+degree equations, gluing and order bound are unchanged.
+In \S\ref{bi:add} add edges only between inactive
+vertices, which are both of types without a
+distinguished letter. These additions preserve
+the flow on the whole graph. The reconstructed
+inactive transitions still use only the original
+letter pairs, and the unary ratios still hold.
+In the final passage from complex solutions to
+$\Q(\zeta_m)$ one may leave unchanged all unary
+factors at the edges to the active vertices, since
+these already lie in that field.
+
+For the assertion with $G$, first take auxiliary
+matrices of ones everywhere. Restrict each vertex
+to the states fixed by its whole vertex group.
+All its letters are fixed so the full transition
+bijection restricts to these states. The sums and
+all equations needed on these restrictions are
+unchanged, and the transported state sets can be
+identified by the representatives. Keep the orbit
+graph, including the subgroup and coset data and
+the edge characters. The proof just given uses only
+ordinary transitions and the resulting finite tables,
+retaining the flow. If adding edges, retain the full
+orbit specification as in \S\ref{bi:add}. For the
+origin test at the inactive types use \eqref{sw:test}
+at all subgroups. Realize the final bounded states
+with trivial vertex actions, transport the matrices
+to each orbit and use the constant auxiliary matrices
+of ones. The same size conclusion follows.
+\end{proof}
+
+\subsection{Different distinguished letters on ternary facets}\label{sx:ternary}
+
+There is also a case allowing unrelated distinguished
+letters at the same type. Keep the setting of
+Corollary~\ref{sx:extra} with the following changes.
+\begin{enumerate}
+\item Each type occurring in a chosen table is
+ternary. Each chosen table consists of a singleton
+and a connected two by two block $B$ as before,
+but the singletons can vary freely. Require either
+a three-entry support in $B$, or full support with
+\begin{equation}\label{sx:cross}
+             \frac{B_{00} B_{11}}{B_{01} B_{10}}
+                                \notin\{1,-1\}.
+\end{equation}
+\item At these types require all unchosen tables
+to be nowhere zero.
+\end{enumerate}
+
+\begin{thm}\label{sx:variable}
+Cancellation is decidable also under these hypotheses.
+\end{thm}
+\begin{proof}
+Use the same initial reduction to connected vertex
+transitions. Each chosen incidence forces preservation
+of its singleton letter in both directions. At a vertex
+with two different such letters, every transition
+therefore preserves its letter. We claim this property
+propagates across a chosen edge.
+
+Suppose the first endpoint preserves every letter.
+Use notation $a,c$ for letters in the branches, with
+a transition at the second endpoint sending
+$(c,w)$ to $(d,t)$. For a block with one missing
+entry, the row neighbors of $c$ in the block are
+also neighbors of $d$. Indeed take a nonzero state
+entry at $w$ and use all first letters in this
+neighbor set. The reverse argument using a nonzero
+state entry at $t$ gives the reverse inclusion.
+So $d=c$ by the distinct supports of the two columns.
+
+For a full block put $U_x,V_y$ for state rows
+on the two sides. For each first-end branch letter
+$a$ the transition at $a$ gives an isomorphism
+$L_a$ from the span of the first rows to the span
+of the second rows, carrying $U_x$ to $V_y$ when
+$(a,x)\mapsto(a,y)$. Indeed
+\[
+                   (L_a u)(t)=\frac{B_{ac}}{B_{ad}}u(w)
+\]
+on every second-end branch transition. As in
+\S\ref{bi:local} this formula is well defined on
+the span by the product equation, with inverse
+obtained on reversing transitions. Consequently
+\[
+             (L_1^{-1}L_0 u)(w)
+                =\frac{B_{1d}B_{0c}}{B_{1c}B_{0d}}u(w).
+\]
+Use a row nonzero at $w$. The two scalar values
+for inputs $c=0,1$ must agree, although the outputs
+$d$ may depend on $c$. The unchanged letter has
+scalar one, and the two possible changes have
+reciprocal scalars given by \eqref{sx:cross} and
+its inverse. All three are distinct. Thus only
+unchanged letters are possible. This proves the
+claim, also in the other direction by transposition.
+
+Separate the components of chosen edges into two
+kinds. Where there are no conflicting singletons
+at any vertex, use the common-system construction
+of \S\S\ref{sx:separate}--\ref{sx:end}. It needs
+the consistent singleton at the individual vertex
+only. At the other components every transition
+preserves its letter by the claim. Leave all these
+vertices in the remaining system, with the separated
+unary factors for any unchosen edges to components
+of the first kind.
+
+On every chosen edge in this remaining system replace
+the table by the indicator of the two complete blocks.
+The original equations imply these new equations.
+Indeed the nonzero coefficients cancel by preservation
+of letters. On the connected branch an equality for
+each supported pair implies the equality for every
+pair there. For instance along a path of letters
+$a,c_1,a_1,c$ use the transitions at $(a,c_1)$,
+the inverse at $(a_1,c_1)$ and the transitions at
+$(a_1,c)$. Each letter acts by a bijection, so this
+gives exactly the transition pair at $(a,c)$,
+including the missing pair if any.
+
+Now the new tables are two-block tables of the kind
+in \S\ref{bi:chapter}. Apply its bounded construction
+to this remaining system as in Corollary~\ref{sx:extra}.
+All unchosen incidences at types of the chosen tables
+are full and connected, and the other incidences are
+as allowed there. The origin test on the remaining
+matching and connected requirements follows from
+the original support test since the replacements
+have full projections. Any added edges use the
+original specifications, distinguishing those on
+which a replacement was made. At all endpoints
+of the replacements only letter-preserving transitions
+are used, since the original allowed pairs were
+retained. Restoring the old tables therefore preserves
+the equations, including on added copies. The same
+combination of the two systems as in \S\ref{sx:end}
+gives the bound for a discrepancy on the original
+data.
+\end{proof}

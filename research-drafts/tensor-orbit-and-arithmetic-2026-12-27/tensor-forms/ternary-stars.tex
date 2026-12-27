@@ -1,0 +1,449 @@
+\section{The other two-component supports on full ternary alphabets}\label{ts:chapter}
+
+The parameters of \S\ref{bi:chapter} can be used
+simultaneously with the boundary characters of
+\S\ref{ex:chapter}. This includes the case where a
+singleton at one end of a two-block table is paired
+with two letters at the other, and vice versa.
+
+\begin{thm}\label{ts:main}
+Take $G=1$ or rational facet letters and constant
+trivial character tables as in Corollary~\ref{sx:extra}.
+Use the following hypotheses in place of those in
+Theorem~\ref{ex:main}. Select some binary and ternary
+types. At a table incident to any of these types
+allow the following possibilities.
+\begin{enumerate}
+\item A nowhere zero table.
+\item Between two selected ternary types, a singleton
+and an arbitrary connected two by two block on the
+remaining letters. The distinguished letters can
+depend on the table.
+\item Between selected types, the graph in either
+direction of a surjection from a ternary to a binary
+alphabet, or two disjoint stars with opposite centers
+using both entire ternary alphabets. In the latter
+case the two rectangular blocks have sizes two by
+one and one by two.
+\end{enumerate}
+Between unselected types allow the tables of
+Corollary~\ref{bi:partial}. Then cancellation against
+all concise tensors is decidable.
+\end{thm}
+
+In particular with all facets of size at most three
+one can allow \emph{every} disconnected support with
+two components and full projections, together with
+arbitrary nowhere zero tables, including the binary
+diagonal by the variant below. We first prove the
+theorem without adding that diagonal.
+
+\subsection{Separating the stars}\label{ts:stars}
+
+Refer to cases two and three of the theorem as chosen
+tables and stars, respectively. Write $E_*$ for the
+star edges. We work first with $G=1$. Split the
+equations as in \S\S\ref{bi:local}, \ref{sx:separate}.
+Use the full connected transition components at the
+vertices, retaining a discrepancy. At each incidence
+of a star there is a singleton letter which is
+preserved on every transition. At a binary end use
+a fixed letter for this purpose throughout, since
+both letters are preserved. At a ternary end use
+the unique singleton part. Count the star incidences
+as well as the chosen incidences in declaring vertices
+active and in defining conflicts at ternary vertices.
+
+Fold the conflict vertices by type and restrict again
+as in \S\ref{ex:split}. This operation preserves the
+split star equations since all letters are preserved
+at a conflict. Apply \S\ref{bi:local} to each star
+and retain one eigenvalue contribution. Thus there
+are roots $z_e$ and one-variable factors $u_{w,e}^\pm$
+at the two ends, with the required ratios
+\begin{equation}\label{ts:ratio}
+       \frac{u_{w,e}^+(y)}{u_{w,e}^-(x)}
+       =\frac{\alpha_{w,e}(a)}{\alpha_{w,e}(b)}
+                              z_e^{s_{w,e}(a)}
+                         \qquad ((a,x)\mapsto(b,y)).
+\end{equation}
+Use the factor of the star at the indicated endpoint
+for $\alpha_{w,e}$ and the signed index of its block
+for $s_{w,e}$ as in \eqref{bi:monomial}. The ratios
+of $\alpha_{w,e}$ on the transitions lie in $\mu_m$.
+Every star incidence is now unary. Use the ordinary
+unary separation of \S\ref{sx:separate} at the
+nowhere zero tables incident to active vertices.
+
+Identify the two state sets at an active vertex $w$
+by its distinguished letter $r_w$, using a reference
+among the distinguished letters at a conflict.
+Write
+\[
+          \omega_{w,e}=z_e^{s_{w,e}(r_w)},\qquad
+                     \Omega=\prod_{w,e}\omega_{w,e}
+\]
+over the star incidences. In the new coordinates
+$u_{w,e}^+=\omega_{w,e}u_{w,e}^-$. Use the negative
+factor on both sides and multiply the entire positive
+sum by $\Omega$.
+
+At an active nonconflict vertex the two or fewer
+remaining letters have a common signed index at each
+star incidence. Calling this index $d_{w,e}$, put
+\[
+                \lambda_{w,e}
+                     =z_e^{d_{w,e}-s_{w,e}(r_w)} .
+\]
+On the remaining transitions the negative factor
+has ratio $\lambda_{w,e}\alpha_{w,e}(a)/\alpha_{w,e}(b)$.
+At a conflict the negative factor, normalized at
+the base state, instead gives a character
+\begin{equation}\label{ts:char}
+       \theta_{w,e}(p_a)= z_e^{s_{w,e}(a)-s_{w,e}(r_w)}
+\end{equation}
+on the free group. Include this character in the
+product $\theta_w$ of \S\ref{ex:split}. It need
+not have order dividing $m$.
+
+Split conflicts only along the chosen edges. A
+conflict letter used just for stars needs no boundary
+copy. Active nonconflict vertices not on any chosen
+edge are included as isolated components $D$ with
+one interior vertex. Thus all the star factors have
+been assigned, at interiors or at the conflicts.
+The formula \eqref{ex:total} holds with the additional
+factor $\Omega$ on the positive side. In the
+character argument of \S\ref{ex:characters} the
+only fact used about $\theta_w$ is that it kills
+the commutator subgroup. The period $P=2m$ still
+applies, and the bound on the number of copies is
+unchanged. With no boundary at a conflict the
+corresponding average just tests the triviality
+of $\theta_w$.
+
+\subsection{Adding the copies}\label{ts:add}
+
+Use the operation of \S\ref{bi:add} on the stars,
+including the two sets of occurring transition
+letter pairs in the specifications. Add a positive
+multiple of $m$ copies divisible by the order of
+the character, at every pair of available endpoints
+of the specification. The singleton assignments and
+the set of conflicts are unchanged, since each such
+endpoint already has this incidence. The new copies
+are given $z_e=1$ at first.
+
+Here the operation can be carried out directly
+before the separation into boundary characters.
+At either end of a new group of $k$ copies append
+$k$ coordinates in $\mu_m$ of product one to every
+state, independently at the two vertices. Let a
+transition with letters $a,b$ multiply each coordinate
+by $\alpha_{w,e}(a)/\alpha_{w,e}(b)$, preserving
+their product since $m\mid k$. Use these coordinates
+as the new unary factors and pull back the old
+state entries. This gives the equations by
+\eqref{ts:ratio} and scales both sums by the same
+positive integer. At a conflict take constant one
+instead of adjoining these coordinates since all
+letters are preserved. Thus neither the conflict
+actions nor any of their characters change. We
+can keep the whole enlarged systems elsewhere.
+Connectedness of their transitions is no longer
+needed for the separated unary factors.
+
+\subsection{The common systems with extra unary shifts}\label{ts:common}
+
+Apply \S\S\ref{ex:modes}--\ref{ex:sector} including
+the extra factors. For a component without boundary
+use a single position with period one. In that case
+the vector consists just of its nonzero scalar.
+In the independent comparisons defining $V_g$ for
+a component $D$ add a rule at each interior star
+incidence, for every type $g$:
+\begin{equation}\label{ts:ind}
+                 \alpha_{w,e}(a)u_X(x)=
+                            \alpha_{w,e}(b)u_Y(y).
+\end{equation}
+Allow only pairs with this coefficient ratio in
+$\mu_m$. This rule composes by telescoping, also
+in reverse, and identity comparisons work at the
+identity type. The finite span bound in
+\S\ref{ex:sector} persists since these are bounded
+unary labels with prescribed ratios. For an isolated
+vertex use the sum over its one state variable.
+There is no binary matrix to test, and the same
+degree and span arguments apply.
+
+The only modification to \eqref{ex:step} is
+\begin{equation}\label{ts:eta}
+    \eta_D=
+       \left(\prod_{b\in D}\zeta_b\right)
+       \left(\prod_{(w,e)\text{ interior in }D}
+                                         \lambda_{w,e}^{-1}\right).
+\end{equation}
+Indeed for $l$ steps multiply each target interior
+star factor also by $\lambda_{w,e}^{-l}$ to obtain
+\eqref{ts:ind}. After the change the transition
+ratios are in $\mu_m$, so the bounded span statement
+still applies after the normalizations there.
+Consequently in the diagonal case of
+Lemma~\ref{ex:span} the value \eqref{ts:eta} has
+bounded order. The same lemma holds with new roots
+for all the parameters, keeping this value fixed in
+the diagonal case. In its construction take the
+length divisible also by the new orders of the
+$\lambda_{w,e}$. Multiply each interior star
+factor in sector $i$ by the corresponding new
+$\lambda_{w,e}^i$. This supplies precisely the
+desired shift and makes the formula for the ratio
+of the sums in that lemma use \eqref{ts:eta}.
+All conditions on a common system have thus been
+accounted for. In particular the interior star
+comparison uses a coefficient ratio of the original
+star even if some individual letter pairs have
+changed, and the two parts of the alphabet there
+are preserved by construction.
+
+\subsection{Simultaneous torsion bounds}\label{ts:orders}
+
+At a conflict keep the values on the two generators
+of the product character
+\[
+          \theta_w(g)\prod_{b=(w,s)}\zeta_b^{f_s(g)}
+\]
+fixed. These values have bounded order by the
+argument of \S\ref{ex:roots}, using the quotient
+of bounded size from the position and $\mu_m$ data
+alone. Indeed after extracting this entire character,
+all the remaining functions of $g$ in the average
+factor through that quotient. If some average is
+nonzero, the character is trivial on its kernel.
+The two generator equations are monomial equations
+by \eqref{ts:char}. With them imposed, the difference
+of the contractions in \eqref{ex:contract} at
+the retained vectors is constant on the negative
+side and constant times a monomial on the positive
+side. The latter monomial is
+\[
+                   \Omega\prod_{b=(w,s)}
+                                      \zeta_b^{-f_s(p_s)}.
+\]
+The requirement that the difference be nonzero
+is retained, as are the conditions \eqref{ts:eta}
+in the diagonal cases.
+
+We detail why the order bound is uniform. As in
+\S\ref{bi:add}, use the products of the $z_e$ per
+vertex and star specification, with just one global
+equality of total products for each specification.
+At conflict vertices keep these variables separately,
+with all the $\zeta_b$ in one additional bounded
+list. Among interior vertices of a given $D$, group
+the products again by specification, endpoint role
+and the pair of signed indices at the distinguished
+and remaining letters. Use one variable per product
+of a group. This is a bounded number of variables
+at each $D$. All terms in \eqref{ts:eta}, $\Omega$
+and the global equalities use only these products.
+The generator conditions at the conflicts involve
+only the additional bounded list. There are only
+boundedly many components with a boundary. Include
+their variables in the additional list as well.
+All exponents are bounded, including separately
+at each of the remaining components, and all right
+sides of monomial equations have bounded order.
+
+Use the last part of \S\ref{bi:orders}, starting
+with the local monomial equations \eqref{ts:eta}
+where required and the nonzero difference just
+described. There is one local system for each
+remaining $D$, a bounded system for the additional
+list, and the bounded number of global equalities.
+The same grouping of exponent vectors, Smith
+forms and grid interpolation give roots of uniformly
+bounded order. Distribute the products to the
+individual incidences and lift to the star edges
+by the spanning tree argument of \S\ref{bi:add}.
+This gives new $z_e$ without increasing the common
+order.
+
+Use the modified Lemma~\ref{ex:span} and
+multilinearity as in \S\ref{ex:roots}. Reunite
+the copies as in \S\ref{ex:join}, using also the
+characters \eqref{ts:char} at conflicts. They all
+factor through a bounded common quotient since
+there are two generators and their values have
+bounded common order. A conflict with no copies
+uses just the regular group coordinate. Restore
+the positive factors at both ends of every star
+by the new $\omega_{w,e}$. This restores exactly
+\eqref{ts:ratio} and gives the stated factor
+$\Omega$ in the positive sum. All other equations
+and the nonzero difference are preserved as in
+\S\ref{ex:join}. In the rational-facet version
+use fixed states and restore trivial actions there,
+retaining the orbit specifications in adding
+the copies. This proves Theorem~\ref{ts:main}.
+
+\subsection{Adding binary matchings}\label{ts:binary}
+
+\begin{cor}\label{ts:bin}
+In Theorem~\ref{ts:main} allow also all graphs of
+bijections between selected binary alphabets.
+\end{cor}
+\begin{proof}
+Use the necessary word condition \eqref{sw:test}
+on these matchings. Equivalently for them we must
+be able to choose one letter per binary type carried
+to one another by the matchings, by the argument
+at the start of \S\ref{pc:chapter}. Use these as
+the distinguished letters on binary types, including
+at stars.
+
+In the discrepancy graph take the components of the
+binary matching edges. Whenever a star is incident
+to the component, letter preservation holds throughout
+it. Indeed this holds at the star end. At any
+matching edge every state has an active partner by
+the full projections and connectedness of the vertex
+transition graphs. Using the product equations with
+the matched input letters therefore propagates letter
+preservation to the next vertex. Declare every such
+component active. In it treat each binary matching
+as a chosen edge, with the selected pair as singleton
+and the other pair as its connected one by one block.
+The only use of unequal component sizes was to
+obtain preservation of the singleton, now proved
+directly. These binary vertices have no conflicts.
+The one-letter branch uses the same degree equations
+and independent comparisons. All boundary arguments
+in \S\ref{ex:characters} are still on ternary
+vertices with two by two blocks. The other binary
+matching components remain in the inactive system,
+where matching edges are allowed. Add star copies
+only at the vertices already incident to that star
+specification. All constructions, including the flow
+condition, now work as before.
+\end{proof}
+
+\subsection{Consistent ternary matchings}\label{ts:matching}
+
+There is a further version with full ternary matchings.
+Suppose that, after labeling the letters at each
+selected ternary type by a common three-element set,
+all the added ternary matchings between these types
+are the identity bijection. A simultaneous labeling
+exists precisely when all closed walks of the
+added matchings have trivial permutation.
+
+\begin{cor}\label{ts:ternary}
+Under this simultaneous labeling condition one may
+add all such full ternary matchings to
+Corollary~\ref{ts:bin}, with arbitrary nonzero weights.
+\end{cor}
+\begin{proof}
+Use the reduction of \S\ref{mc:graph} with just the
+added ternary matchings as its edges. The group
+$\Pi$ is trivial by hypothesis. Equivalently, after
+the initial splitting, take one new vertex for each
+component of the added matching edges. Its states
+on the two sides are tuples of original states
+satisfying the nonvanishings of all these edges.
+The transitions with one common input letter give
+a common output letter and a new tuple by the product
+equations. This is a bijection, by the reverse
+argument. Each matching edge becomes a nowhere zero
+unary factor with ratio $c(a)/c(b)$, where $c(a)$
+is its multiplier coefficient on the diagonal.
+All other edges pull back by projection to the
+appropriate original coordinates, still satisfying
+their equations. These edges may now be loops,
+using two independent states for the matrix equation
+and one state in an assignment. The sums are unchanged.
+
+Select connected components of the new transition
+graphs as usual. A unary ratio on an added matching
+lies in $\mu_m$ on the occurring transitions. At
+an active vertex its value does not change at the
+distinguished transition. Keep it as an ordinary
+unary factor in \S\ref{ex:sector}, imposing the same
+rule as \eqref{ts:ind} for its coefficient $c$ at
+all independent comparison types. This preserves
+all composition arguments. At a conflict the factor
+is constant since the letters are preserved and
+the graph is connected. At an inactive vertex keep
+it in the simultaneous labels as in \S\ref{pc:records}.
+
+For precision the following conventions ensure that
+the constructions continue to apply to this graph.
+\begin{itemize}
+\item At incidences use the alphabet identifications
+above, retaining the original types and edge data
+for all comparisons. Only finitely many multiplier
+tables and incidences on the labeled alphabets can
+occur. The matrix equations on a loop always test
+every pair of transitions independently. Thus the
+row labels, degree tests and component restrictions
+are unchanged. In the scalar sums a loop uses one
+state variable, so the multilinearity in vertex
+counts is unchanged as well.
+\item Fold two conflict vertices only when their
+matching components contain original vertices of
+the same type and vertex subgroup. Identify one
+such pair in the original graph, so the two
+matching components now form a single component.
+Use the product transition at the merged vertex,
+which is possible because both transitions preserve
+all letters. At the level of the contracted graph
+this is the fold in \S\ref{ex:split}, pulling back
+also all the unary factors. An edge between the
+two vertices becomes a loop with the two coordinate
+projections. The sums and comparisons are preserved
+and the flow persists at the identified original
+vertex by addition. After all possible such folds
+the remaining conflict components have disjoint
+sets of original types with vertex subgroups,
+giving the same uniform bound on their number.
+For a chosen loop its singleton incidences may
+belong to different copies. After
+splitting, the independent comparisons on a
+component use the same product equations also
+for a loop. Direct sums give addition of the
+scalars and products give multiplication exactly
+as before. This includes a single vertex with
+loops.
+\item Keep a record of the original vertex behind
+every incidence, even when folding vertices. In
+adding stars of a particular specification, connect
+the original endpoints carrying those incidences.
+Take their images in the merged and folded graph.
+The extra unary coordinates and the products of
+parameters are treated there. The two roles are
+kept separate even at a loop. In particular one
+can use a complete bipartite graph on the two
+lists of available original endpoints to assign
+the parameters. Within a group of equal specifications
+and signed indices the product can be allotted
+to one original endpoint as before. The added
+multiplicities preserve the flow at each original
+vertex individually.
+\end{itemize}
+
+Finally reconstruct on the original graph with
+the indicated identifications and added copies.
+Use the same bounded transition throughout each
+matching component. On its matching edges use
+the diagonal pairs of states with the prescribed
+unary factors. Their equations hold by the ratios
+above. At each remaining edge use the reconstructed
+matrix at the corresponding incidence, including
+for the two ends of a contracted loop. The matching
+factors are nowhere zero on the diagonal and zero
+elsewhere, so every nonzero contribution has one
+common state in each matching component. Thus the
+sums are exactly the distinguished sums from the
+contracted graph. All state sizes remain bounded
+and this proves the corollary.
+\end{proof}

@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{164E62}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
  bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,
- pdftitle={The tensor origin of arithmetic},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+ pdftitle={The tensor origin of arithmetic},pdfauthor={Jason Gray and Nick Etz with assistance from OpenAI Astra and OpenAI Luna}]{hyperref}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
 \fancyhead[R]{\small The tensor origin of arithmetic}\fancyfoot[C]{\thepage}
 \newtheorem{thm}{Theorem}[section]
@@ -29,7 +29,7 @@
 \setlength{\emergencystretch}{2em}
 \title{The tensor origin of arithmetic\\[5pt]
 \large What can one comparison recover?}
-\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra and OpenAI Luna}
 \date{27 December 2026}
 \begin{document}
 \maketitle
@@ -117,10 +117,15 @@ Rational orbit membership in general has no such hypothesis.
 \input{mixed}
 \input{local}
 \input{transfer}
+\input{support-arithmetic}
+\input{fixed-support}
 \input{swap-samples}
 \input{linear-swap}
 \input{exchange-lower}
 \input{exchange-455}
+\input{five-weights}
+\input{exchange-555}
+\input{exchange-rectangles}
 \input{swap-three}
 \input{arity}
 \input{intrinsic}
@@ -205,5 +210,13 @@ groups and forms by descent.
 the discussion following Corollary 4.21.
 \bibitem{Macintyre} A.~Macintyre, \emph{On definable subsets
 of $p$-adic fields}, Journal of Symbolic Logic 41 (1976), 605--610.
+\bibitem{Schulz} C.~Schulz,
+\href{https://doi.org/10.1017/jsl.2023.71}{Undefinability of
+multiplication in Presburger arithmetic with sets of powers},
+Journal of Symbolic Logic 90 (2025), 872--886.
+\bibitem{ESS} J.-H.~Evertse, H.~P.~Schlickewei and W.~M.~Schmidt,
+\href{https://arxiv.org/abs/math/0409604}{Linear equations in
+variables which lie in a multiplicative group},
+Annals of Mathematics 155 (2002), 807--836.
 \end{thebibliography}
 \end{document}

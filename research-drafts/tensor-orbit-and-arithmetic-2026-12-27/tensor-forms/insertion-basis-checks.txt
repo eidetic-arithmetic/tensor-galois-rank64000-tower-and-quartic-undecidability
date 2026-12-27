@@ -1,0 +1,8 @@
+Primitive pair cancellation supplies a at length one. The unscaled pair supplies only 2a as a leading term.
+A three-coefficient Bézout certificate works beyond 36 digits. Both self-overlaps and disjoint overlaps produce essential new relations.
+The integral intersection of the index 2, 3, and 10 ideals retains index 30.
+The three letter mergers violate distribution in shape length one.
+The triple intersection contains a nonzero alternating tensor in length two. Smith ranks through length four are [0, 0, 1, 8, 39].
+The loss bound 2 in the adapted basis gives a uniform depth 3 for obtaining one disjoint slot for each of the three merger lines.
+All 31 typed shapes agree with direct Hermite normal form. Checked 187 members and 185 nonmembers.
+The marked completion gives the uniform loss bound 3. Smith checks recover each first grade and certify 4 positive-loss lifts.

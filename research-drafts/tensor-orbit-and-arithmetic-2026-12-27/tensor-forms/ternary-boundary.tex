@@ -1,0 +1,557 @@
+\section{Conflicting ternary singletons without a cross-ratio condition}\label{ex:chapter}
+
+\begin{thm}\label{ex:main}
+In Theorem~\ref{sx:variable} the connected two by two
+blocks may be arbitrary. In particular the cross ratio
+$-1$ and the rank-one case are both allowed.
+\end{thm}
+
+The proof uses neither propagation of letter preservation
+through the graph nor a bound on all the rows. At a
+vertex with two different singleton letters the three
+letters are preserved. On separating such a vertex
+according to its singleton incidences, there are at most
+three copies. Their simultaneous contribution to a sum
+sees only certain characters of the commutator subgroup
+of a free group. We prove a uniform period bound on
+these characters, keeping one additional scalar per
+copy. Then the construction of a common system in
+\S\ref{sx:common} is replaced by a construction with
+periodic labels.
+
+\subsection{Separating the vertices}\label{ex:split}
+
+Use first $G=1$ and the initial reduction of
+\S\ref{sx:separate}. Call a vertex with at least
+two different singleton letters on chosen incidences
+a conflict vertex. Its transitions preserve every
+letter. We can assume there are at most five conflict
+vertices. Indeed merge all conflict vertices of a
+given type, taking the product of their state sets and
+acting at each letter by the product bijection.
+Pull back every incident matrix from its former
+coordinate. This preserves the product equations
+and both sums, and the flow persists by using the
+same vertex value at all vertices being merged.
+The types at the ends of an edge are distinct.
+Restrict again to one connected transition component
+retaining the discrepancy. All matrices still satisfy
+the split conditions on nonzero products. In particular
+every chosen incidence preserves its singleton.
+
+Use the distinguished transition at each active
+nonconflict vertex to identify its sides. At a
+conflict vertex $v$ do so by one reference letter
+$r$ among the singletons there. Write $P_a$ for
+the permutation at each letter, so $P_r=1$.
+Let the free group $F_v$ have generators $p_a$ for
+the other two letters and put $p_r=1$. Act on
+the states by $p_a\mapsto P_a$, with products
+acting on the left. This is a transitive action
+by connectedness of the transitions.
+
+Separate the unchosen edges exactly as in
+\eqref{sx:unary}--\eqref{sx:L}, using the reference
+letter at conflicts. At a conflict vertex the unary
+factors, one per unchosen incidence, satisfy
+\[
+                    u_l(P_a x)=\theta_l(p_a)u_l(x)
+\]
+for characters $\theta_l:F_v\to\mu_m$, by
+\eqref{sx:transport}. Write $\theta_v=\prod_l\theta_l$.
+We may normalize the factors at one common base
+state, rescaling the two sums by common nonzero
+scalars. Pull the states back to a finite quotient
+of $F_v$ acting regularly, by applying its elements
+to this base state. The two sums scale by the same
+factor by transitivity. We may enlarge the finite
+quotient at any time by replacing it by a common
+refinement. In these coordinates the factors are
+$\theta_l(g)$.
+
+In the graph of chosen edges split each conflict
+vertex $v$ into copies $b=(v,s)$, one for each
+singleton letter $s$ there, retaining the corresponding
+incidences at that copy. Call these copies boundary
+vertices. There are at most fifteen of them. Let
+$D$ run through the connected components of the
+resulting graph. The other vertices of $D$ will
+be called interior vertices. At a boundary vertex
+identify the positive states with the negative
+ones using $P_s$. Thus at every chosen edge the
+two state matrices, in the coordinates of $D$,
+are now the same matrix $U_e$. The transitions
+on the two remaining letters at a boundary vertex
+preserve those letters, using on states
+\[
+                       q_{s,a}=p_s^{-1}p_a
+                                      \qquad(a\ne s).
+\]
+These two elements form a free basis of $F_v$.
+The connected block equations hold on every edge
+of $D$ with these transitions at the boundary
+and the original remaining transitions in the
+interior.
+
+Let $W_D$ be the function of the boundary states
+obtained by summing over the interiors the product
+of the $U_e$ and the unary factors at interior vertices.
+Write $A^-,A^+$ for the two remaining sums on
+inactive vertices with their unary factors after
+separation. Up to common nonzero scaling the two
+values to be distinguished, for $\epsilon=0,1$, are
+\begin{equation}\label{ex:total}
+ A^\epsilon
+ \mathbb E_{(g_v)}
+        \left[\prod_v\theta_v(g_v)
+               \prod_D W_D\big((p_s^{-\epsilon}g_v)_{b=(v,s)\in D}\big)
+        \right].
+\end{equation}
+Use $A^0=A^-, A^1=A^+$ and independent uniform
+averages on the finite quotients. This follows
+from the two identifications of the positive states.
+A component without boundary contributes its same
+nonzero scalar to both sides and can already be
+treated by \S\ref{sx:common}.
+
+\subsection{Characters at a boundary vertex}\label{ex:characters}
+
+Fix $v,s$ and suppress $v$. Use the homomorphism
+$f_s:F_v\to\Z$ taking the two $q_{s,a}$ to one, and
+$N_s=\ker f_s$. Name one of the two generators $g_s$
+and write the other as $g_s k_s$. Then $N_s$ is
+generated by the $g_s^j k_s g_s^{-j}$, $j\in\Z$,
+by moving the powers of $g_s$ to the right.
+
+At a chosen incidence write $B$ for the connected
+block, with this boundary first. With the opposite
+state $z$ fixed, the column $x\mapsto U(x,z)$, if
+nonzero, is an eigenfunction under $N_s$ with a
+character in $\mu_m$. To prove this use a column
+letter $c$ adjacent to both row letters of $B$,
+which exists by connectedness. At $z$ let this
+letter go to $d$ and the next state be $t$. For
+each row letter $a$,
+\[
+             U(q_{s,a}x,t)=\frac{B(a,c)}{B(a,d)}U(x,z).
+\]
+Both denominators are nonzero and the ratios are
+in $\mu_m$ by a nonzero entry and splitting.
+Comparing the two equations gives the assertion
+for $k_s$. Moreover translation of any nonzero
+column by $g_s$ or $g_s^{-1}$ gives a scalar times
+another nonzero column. Use the displayed equations
+and their reverses, using a common neighbor in
+the direction of travel. This proves the assertion
+on all the generators of $N_s$.
+
+Each slice of $W_D$ at this boundary is therefore
+in the span of such eigenfunctions, by taking products
+and sums. Thus $W_D$ lies in the tensor product
+of these spans over its boundary vertices, since
+the assertion holds separately for each variable.
+Decompose each span as a direct sum by characters
+$\chi_s$ of $N_s$, with convention
+$h(kx)=\chi_s(k)h(x)$. This is a decomposition of
+the span of eigenfunctions in the full space of
+functions on the finite quotient. Expand both values
+of \eqref{ex:total} in these projections. For the
+next lemma choose any tuple with nonzero difference.
+
+\begin{lem}\label{ex:period}
+For every chosen character $\chi_s$ the values
+$\chi_s(g_s^j k_s g_s^{-j})$ are periodic with
+period dividing $P=2m$.
+\end{lem}
+\begin{proof}
+For one side $\epsilon$ the average of the selected
+term is nonzero. Put $C=[F_v,F_v]$. Translating
+$g_v$ on the left by an element of $C$ gives
+\[
+          \prod_s \chi_s(p_s^{-\epsilon} c p_s^\epsilon)=1
+                                  \qquad(c\in C).
+\]
+Here $\theta_v$ is trivial on $C$. Apply this also
+to $h c h^{-1}$ for every $h\in F_v$. For fixed $c$
+the resulting factor at $s$ is a function of
+$f_s(h)-\epsilon f_s(p_s)$ alone, since conjugation
+by $N_s$ preserves $\chi_s$. For any two different
+letters the two homomorphisms $f_s,f_t$ together
+map onto $\Z^2$. Indeed in the basis of the two
+nonreference letters the three possible rows are
+$(1,1),(-1,0),(0,-1)$.
+
+Fix $s$. For each of the at most two other letters
+$t$ take a multiplicative difference in $h$, translating
+by an element with $f_t=0$ and $f_s=1$. This kills
+the factor indexed by $t$ and takes a unit difference
+on the factor indexed by $s$. It follows that the
+second multiplicative difference of
+$\chi_s(g_s^j c g_s^{-j})$ is one. Apply this to
+$c=g_s k_s g_s^{-1}k_s^{-1}$, which gives the first
+difference of the sequence in the lemma. A sequence
+in $\mu_m$ with third difference one has form
+$\alpha\beta^j\gamma^{\binom j2}$ by successive
+differences. This has period dividing $2m$.
+\end{proof}
+
+\subsection{The remaining scalar at each copy}\label{ex:modes}
+
+By Lemma~\ref{ex:period} we can discard each term
+with a left character of period not dividing $P$.
+Keep the entire remaining sum for now. Each retained
+character is invariant under conjugation by $g_s^P$.
+Decompose further by left translation by $g_s^P$,
+a finite-order operator, with eigenvalue $\zeta_b^P$
+where $\zeta_b$ is a root of unity. Take a common
+finite quotient also recording $f_s\bmod P$.
+
+We need the shifts by \emph{left} translation to
+act by scalars depending only on the position.
+For this we regroup by \emph{right} characters.
+Write $K_s=f_s^{-1}(P\Z)$. On position $j$ the left
+character $\chi$ on $N_s$ becomes the right character
+\[
+                  n\longmapsto\chi(g_s^j n g_s^{-j}),
+\]
+since $x n=(x n x^{-1})x$ and $f_s(x)\equiv j\bmod P$.
+The eigenvalue on $g_s^P$ is unchanged, as conjugation
+by $x$ has the same effect on a left $K_s$-character
+as conjugation by $g_s^j$. The retained set of characters
+is closed under these changes. Thus on each position
+this is a reindexing of the full expansion with the
+period restriction. Now retain one tuple of right
+characters and eigenvalues giving a nonzero difference.
+Write $\delta_s$ for the character on $K_s$ with
+this right character on $N_s$ and value one on
+$g_s^P$, which exists by period invariance. Define
+\begin{equation}\label{ex:h}
+ j_s(x)= f_s(x)\bmod P,\qquad
+ h_b(x)=\zeta_b^{f_s(x)}
+            \delta_s\big(g_s^{-j_s(x)}x\big),
+\end{equation}
+using representatives $0,\ldots,P-1$. The second
+factor is unchanged by the representative choice.
+The selected functions on the regular quotient are
+spanned by $h_b\mathbf1_{j_s=j}$ over these $P$
+positions. In fact the character on $K_s$ is
+$\zeta_b^{f_s}\delta_s$, and the positions index
+its cosets. We may take a common finite quotient big
+enough for all these functions. Under left translation
+by $q_{s,a}$ the position increases by one and
+\begin{equation}\label{ex:d}
+       h_b(q_{s,a} x)^{-1}
+          = \zeta_b^{-1} d_{b,a,j_s(x)}\, h_b(x)^{-1},
+                         \qquad d_{b,a,j}\in\mu_m .
+\end{equation}
+Indeed $d_{b,a,j}=\delta_s(g_s^{-j-1}q_{s,a}g_s^j)^{-1}$
+depends only on the letter and position. The monomial action on positions
+and $\mu_m$ phases has bounded size. This proves
+also the finite-quotient assertion, adding the
+characters $\zeta_b^{f_s}$ if needed.
+
+In computing the retained projections in
+\eqref{ex:total}, form the following tensor $p_D$,
+with one index $j_b\in\Z/P$ per boundary vertex.
+Sum the product defining $W_D$ also over the
+boundary states, multiplying at boundary $b$ by
+$h_b(x)^{-1}\mathbf1_{j_s(x)=j_b}$. These are the
+coefficients of the projection up to common
+positive factors, by orthogonality on each coset.
+For clarity the projections can be made on the
+original $W_D$ by these coefficient sums. The
+subspaces for different characters or different
+eigenvalues are orthogonal by unitary translation.
+The two values, up to common scaling, now have the
+form
+\begin{equation}\label{ex:contract}
+   A^\epsilon\sum_{\mathbf j}
+       \prod_D p_D(\mathbf j|_D)
+       \prod_v B_v^\epsilon(\mathbf j|_v),
+\end{equation}
+where
+\[
+ B_v^\epsilon(\mathbf j|_v)=
+  \mathbb E_g\,\theta_v(g)
+       \prod_{b=(v,s)} h_b(p_s^{-\epsilon}g)
+          \mathbf1_{j_s(p_s^{-\epsilon}g)=j_b}.
+\]
+All coefficient sums use the original, unprojected
+state matrices. Enlarging the quotients throughout
+just scales each $p_D$ by a positive integer.
+We next bound the systems producing these tensors.
+
+\subsection{Comparisons on a component}\label{ex:sector}
+
+Fix $D$ with boundary. Separate $p_D$ into orbits
+of position tuples under adding one to all their
+entries, and by multilinearity retain one orbit
+per $D$ giving a nonzero difference. Write this
+orbit as $\mathbf j+t$, $t\in\Z/P$, suppressing $D$,
+and write $p_t$ for the corresponding entries.
+Thus at each $D$ at least one $p_t$ is nonzero.
+We can realize this restriction by using a sector
+$t$ at each vertex of $D$, setting binary entries
+zero between different sectors. At a boundary use
+only the indicated position in that sector and
+give it the extra unary factor $h_b^{-1}$. Interior
+states are copied to each sector. The remaining-letter
+transitions take each sector bijectively to the next
+with its letters, since this holds at each boundary
+by \eqref{ex:d}. At the singletons use the identity.
+The product equations on $D$ persist and the unary
+factors have their stated shifts. Connectedness gives
+exactly the required restriction on the tensor.
+
+Here is a finite group of comparison conditions. Use
+the group
+\[
+                H=(\Z/n)\times\prod_{b\in D,\ a\ne s}\mu_m
+\]
+where in the product $b=(v,s)$ ranges over boundary
+vertices and $n$ is as in \S\ref{sx:separate}, taken
+at least two. A comparison of type $(k,(d_{b,a}))$
+between two independent systems $X,Y$ on $D$ has
+the following rules.
+\begin{itemize}
+\item Use the connected block equations of
+\S\ref{sx:common}. At a boundary vertex preserve
+the letters and require the extra unary factor
+to change by $d_{b,a}$ at letter $a$.
+\item At an interior vertex use the original
+unary labels, one per unchosen incidence, requiring
+\[
+                 L_l^k(R_a u_X(x))=R_b u_Y(y)
+\]
+at a transition with letters $a,b$, using that
+incidence's $L_l$ and rows as in \eqref{sx:L}.
+Allow all pairs satisfying these conditions.
+\end{itemize}
+Use binary entries zero or in $\mu_m$ and unary
+entries in $\mu_m$. These conditions compose by
+multiplication in $H$, also on independent factors
+when the current multiplier letter is passed from
+one comparison to the next. This follows by
+telescoping the binary equations and the displayed
+linear equations, with the letters unchanged at
+the boundary. Inverses use the inverse type. At the
+identity type $(0,(1)_{b,a})$, identity comparisons work. A comparison
+of first coordinate $1\bmod n$ gives precisely
+the unary rule needed against the original opposite
+transitions in \S\ref{sx:both}, even if an interior
+letter pair has changed.
+
+Write $V_g\subseteq\C^2$ for the span of
+$(p(X),p(Y))$ from independent comparisons of type
+$g\in H$, where $p$ multiplies all unary and binary
+factors and sums over the vertex states. It is spanned
+using bounded systems, uniformly over $D$ and $g$.
+Indeed the proof of Lemma~\ref{sx:bounded} applies
+unchanged. At an interior unary condition the two
+nonzero rows determine the ratio uniquely for fixed
+letters, so its labels are still carried by partial
+bijections. The same span includes comparisons with
+arbitrary nonzero complex unary entries when their
+ratios on transitions belong to $\mu_m$. After
+restriction to connected transition components
+normalize at one state per unary incidence, which
+rescales the two sums together.
+
+Write $1$ for the identity of $H$ and use multiplicative
+notation for its group operation. Set
+\[
+       g_t=(1,(d_{b,a,j_b+t})_{b,a}),\qquad
+                         \eta=\prod_{b\in D}\zeta_b .
+\]
+For any $t$ and $l\ge0$ the original sector systems
+give
+\begin{equation}\label{ex:step}
+          (p_t,\eta^l p_{t+l})
+                       \in V_{g_t\cdots g_{t+l-1}} .
+\end{equation}
+In fact apply $l$ consecutive transitions and at
+the target multiply each extra boundary unary by
+$\zeta_b^l$. The boundary letters have not changed,
+so \eqref{ex:d} gives exactly the displayed type.
+This also works for $l=0$.
+
+\begin{lem}\label{ex:span}
+If $V_1$ is diagonal, $\eta$ has bounded order.
+Keeping its value fixed, the orbit vector $(p_t)$
+is in the span of orbit vectors obtainable by common
+systems with the boundary shifts \eqref{ex:d}, for
+any new roots $\zeta_b$ with that product.
+If $V_1$ is not diagonal the same holds for arbitrary
+new roots. The sizes of the new systems are bounded
+in terms of the input and the orders of the new roots.
+\end{lem}
+\begin{proof}
+The diagonal is always contained in $V_1$ by the
+one-state identity comparison with all entries one.
+In the diagonal case apply \eqref{ex:step} with
+$p_t\ne0$ and $l=P|H|$, proving $\eta^{P|H|}=1$.
+For any $g$ with a comparison of nonzero first sum,
+the second sum is then nonzero too. Otherwise taking
+$|H|$ fresh copies gives a nondiagonal pair at type
+one. Moreover all pairs at that type $g$ have a
+common ratio, since composing one comparison with
+the inverse of another on fresh factors gives
+equality of the two cross products at type one.
+
+Choose any $t$ with $p_t\ne0$. For the new roots
+write $\eta'$ for their product. Choose a positive
+length $l$ divisible by $P|H|$ and all new root
+orders. For each $1\le i<l$ put
+$G_i=g_t\cdots g_{t+i-1}$, with $G_0=G_l=1$.
+Take a bounded comparison $X_i\to Y_i$ of type
+$G_i$ with $p(X_i)\ne0$, possible by
+\eqref{ex:step} and the span assertion. Form $l$
+sectors, with sector zero the product of all
+$X_i$, and sector $i>0$ this same product with
+$X_i$ replaced by $Y_i$. To move one sector
+forward cyclically undo the current replacement
+and apply the next, using the identity at zero
+for the missing replacement. The type is
+$G_i^{-1}G_{i+1}=g_{t+i}$. Multiply the boundary
+unary at $b$ in sector $i$ by the new $\zeta_b^{-i}$.
+Assign it position $j_b+t+i$. Thus the boundary
+shifts are exactly \eqref{ex:d}, including across
+the last step. The sectors give an ordinary common
+system, using zero binary entries between different
+sectors as above. The sum in sector zero is nonzero
+and the ratio of the sum in sector $i>0$ to it is
+\[
+                     (\eta')^{-i}\frac{p(Y_i)}{p(X_i)} .
+\]
+In the diagonal case this is $p_{t+i}/p_t$ by the
+common ratio and \eqref{ex:step}. Summing over sectors
+of each position therefore gives a nonzero scalar
+multiple of the desired vector.
+
+In the nondiagonal case take a bounded comparison
+$X\to Y$ of type one with unequal sums. Multiply
+sector zero by $X$ and every other sector by $Y$,
+using this comparison on leaving zero, the inverse
+on returning and identities in between. Subtracting
+$p(Y)$ times the former vector isolates sector zero
+with nonzero coefficient. Thus every needed coordinate
+with $p_t\ne0$ is in the span, by repeating with
+that start. All bounds follow since $|H|$ is bounded,
+and $l$ may be the least common multiple indicated.
+\end{proof}
+
+\subsection{A bounded choice of scalar roots}\label{ex:roots}
+
+For a fixed $v$, the expressions in $B_v^\epsilon$
+apart from the powers of $\zeta_b$ factor through
+a group of bounded order. Indeed use the joint action
+by monomial matrices on the $P$ positions with
+$\mu_m$ factors from \eqref{ex:h}, omitting
+$\zeta_b^{f_s}$, and also $\theta_v$. At least one
+of these averages is nonzero for some positions and
+one side. Thus the character
+\[
+                    g\longmapsto
+                      \prod_{b=(v,s)}\zeta_b^{f_s(g)}
+\]
+is trivial on the kernel of this bounded quotient,
+by translation in the average. Keep its values on
+the two generators fixed. These are monomial equations
+with right sides of bounded order. The only other
+powers in $B_v^\epsilon$ are the constants
+$\prod_b\zeta_b^{-\epsilon f_s(p_s)}$.
+Impose also the bounded-order product conditions
+from Lemma~\ref{ex:span} in the diagonal cases.
+
+Consequently, with the selected orbit vectors held
+fixed, the nonzero difference in \eqref{ex:contract}
+is a Laurent polynomial of bounded individual degrees
+in at most fifteen variables, on a bounded list of
+monomial equations with bounded exponents and right
+sides of bounded order. The Smith form and interpolation
+argument of \S\ref{bi:orders} gives new roots of
+bounded order with the same nonvanishing. By
+Lemma~\ref{ex:span} and multilinearity we can now
+use actual bounded common systems at all the components
+while retaining that nonvanishing. The values of
+their extra unary factors are roots of bounded order.
+The remaining scalar factors at components without
+boundary can likewise use the bounded systems of
+\S\ref{sx:common}.
+
+\subsection{Reuniting the boundary copies}\label{ex:join}
+
+For each common system just constructed, the boundary
+states $x_b$ have positions $j_b(x_b)$ and extra
+unary values $u_b(x_b)$ with the shifts
+\eqref{ex:d}. Its two permutations at the boundary
+branch letters give an action of $F_v$ on this set
+by the free basis $q_{s,a}$. The tags consisting
+of position and value transform as do the position
+and inverse value in \eqref{ex:h}. Use a finite
+quotient of $F_v$ realizing $h_b,j_s,\theta_l$,
+of bounded order by the new root bounds and the
+finite monomial actions.
+
+At a conflict vertex take states $(g,(x_b)_{b=(v,s)})$
+subject to $j_s(g)=j_b(x_b)$ for each copy. Act on
+the left diagonally by $F_v$, and at letter $a$ use
+$p_a$ with letter unchanged. These actions preserve
+the state set and the weight
+\[
+                      \prod_{b=(v,s)} h_b(g) u_b(x_b)
+\]
+by the transformation rules. Give this vertex its
+external unary factors $\theta_l(g)$. For the moment
+use the displayed weight on both sides of its sum.
+
+On a negative chosen edge use the common matrix
+on the appropriate coordinate at each boundary
+end. On the positive side use that coordinate after
+applying $p_s^{-1}$ there. Interior coordinates are
+unchanged. The distinguished transitions thus give
+equality and the remaining transitions use exactly
+$q_{s,a}$ as required. At unchosen incidences use
+the separated factors and the verification in
+\S\ref{sx:both}. In particular at a conflict all
+letter pairs remain unchanged. Take a bounded choice
+at inactive vertices as in \S\ref{sx:end} and
+Corollary~\ref{sx:extra}. To clarify the order of
+this last choice, one can make it after all choices
+on active vertices. The difference is linear in
+the two remaining sums with fixed, possibly different,
+coefficients. The bounded construction there still
+applies, since it only uses nonvanishing of this
+linear combination. In \S\ref{bi:orders} these
+coefficients are among the allowed complex coefficients
+of the multilinear function. All unary ratios to
+be preserved at inactive vertices are the original
+ones.
+
+On the negative side direct expansion of these
+weighted sums gives \eqref{ex:contract} up to a
+common nonzero normalization. On the positive side
+replace each $x_b$ separately by $p_s^{-1}x_b$.
+Its position condition and the factor
+$h_b(g)u_b(x_b)$ become those with $p_s^{-1}g$
+and the new $x_b$, by simultaneous invariance.
+This gives precisely the other contraction.
+Finally the weights at each conflict vertex are
+constant on the orbits of its action. Expand the
+nonzero weighted difference by one orbit at each
+such vertex. Some choice has a nonzero unweighted
+difference. Restrict to these orbits, which preserves
+all product equations and both sides of each transition.
+Every state size is bounded since there are at most
+three copies per conflict and all the component
+systems and group actions used in the reconstruction
+are bounded. Return to the required coefficient
+field as in \S\ref{bi:local}. For the version with
+rational facet letters and constant trivial character
+tables take fixed states and restore trivial actions
+as in Corollary~\ref{sx:extra}. In that version
+merge conflict vertices only with the same type
+and vertex subgroup, and replace five and fifteen
+in the bounds by their products with the number
+of subgroups of $G$. All these numbers are fixed
+by the input. This proves Theorem~\ref{ex:main}.

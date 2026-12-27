@@ -1,0 +1,6 @@
+1125 raw generators, 1125 path generators and 1000 signed words invert exactly
+3375 independent Magnus weight checks, with 147 prefix-priority reversals
+222 charged-slot priorities and 166 path bounds hold, 6 at equality
+6147 path multisets cover 503 deficient reading tests, all charging weight strictly below N
+fixed priorities fail at N=4 on an exact-depth cube; weighted priorities pass the same word
+a noncommuting cube commutator passes the Magnus test at two distinct joins

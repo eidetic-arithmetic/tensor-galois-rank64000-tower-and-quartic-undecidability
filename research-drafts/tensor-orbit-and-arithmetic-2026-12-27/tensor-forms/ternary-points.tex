@@ -1,0 +1,627 @@
+\section{Singleton projections and prescribed transitions}\label{tpn:chapter}
+
+\begin{thm}\label{tpn:main}
+In Theorem~\ref{tau:main} each projection of a
+Fourier table can instead be either a singleton
+or the entire geometric facet alphabet. In
+particular nontrivial actions on the letters are
+allowed under this hypothesis.
+\end{thm}
+
+A proper projection here singles out one transition
+in a contributing assignment. At an active vertex
+it can require a transition on the two remaining
+letters. We give the two readings at such a vertex
+their own distinguished comparison step. The
+argument also allows auxiliary tables that require
+two vertices to follow the same sequence of
+permutations.
+
+\subsection{Reduction to prescribed transitions}\label{tpn:marks}
+
+Apply the origin test of \S\ref{mc:chapter},
+including every full matching and every projection.
+Write $o$ for the origin in the coordinates at a
+vertex. All proper projections at that vertex are
+$\{o\}$. As in \S\ref{bi:local}, at each vertex
+restrict to the states fixed by the kernel of
+the action of its group on the letters, retaining
+the action through its image. In particular a
+subgroup fixing the letters pointwise now fixes
+all these states. Use the splitting, families
+and matching cover of \S\ref{tau:pre}, retaining
+the vertex actions in \S\ref{mc:graph}. There
+can now be a full matching auxiliary of a primary
+with two proper projections. Use it in the cover
+too. Pull back on the indicated fixed subsets as
+in \S\ref{mc:entries}. For a covered primary with
+two proper projections use its unary entry
+\eqref{mc:unary} on the fixed states in the sum.
+When examining its equations we need only the
+transition of $o$ at a fixed state and the
+matched transition at the other end. The matching
+permutation fixes the origin. In particular
+an active pair in the sum gives a nonzero entry
+on the other side along that transition and the
+origin remains the output. This also follows
+directly at the two original vertices by the
+product equation with the two singleton letters.
+Auxiliary state supports at a member above a
+full matching in the support implications contain
+all matched pairs, as in \S\ref{tau:pre}.
+
+Call a contracted vertex marked if it has any
+proper projection there. This includes one forced
+by an auxiliary, since the primary projection
+is then proper too. In a tuple contributing a
+nonzero product at a marked vertex the transition
+with input $o$ has output $o$. Indeed use the
+corresponding nonzero primary entry and any
+neighboring opposite letter. The reverse holds
+on the positive side. Equivariance and the fixed
+origin make this a bijection between the fixed
+states with this property on the two sides.
+Partition the sums by this one transition at
+every marked vertex. Retain a part with a
+difference, and use just this prescribed fixed
+transition
+\begin{equation}\label{tpn:mark}
+                         (o,x)\longmapsto(o,y)
+\end{equation}
+in evaluating a marked vertex. All transitions
+remain in the product equations.
+
+Here are the resulting entries and equations for
+every member with a proper projection.
+\begin{enumerate}
+\item At a proper end support the state matrix
+only at $x$ on the negative side and $y$ on the
+positive side. With two proper ends a primary
+has the same nonzero scalar on the two prescribed
+pairs, which we normalize to one. With an auxiliary
+use one as well. These supports are valid by
+\eqref{tpn:mark} and its inverse. This applies
+also when both prescribed states come from
+one contracted vertex. In particular they are
+matched states for every full matching in that
+component.
+\item With just one proper projection, orient
+the edge with this end first. On the opposite
+full alphabet $M(o,c)$ is nowhere zero. Its
+subgroup fixes the entire opposite state set
+after the kernel restriction. On the indicated
+rows the primary entries give a unary factor
+$u^\pm$ at this other end obeying
+\begin{equation}\label{tpn:unary}
+                    M(o,c)u^-(w)=M(o,d)u^+(t)
+\end{equation}
+on each opposite transition $(c,w)\mapsto(d,t)$.
+For an auxiliary use zero-one entries with that
+same rule. Upon restricting to a connected
+transition component containing the contributing
+state at that end, all these entries are nonzero
+by propagation. Thus the auxiliary row can use
+ones exactly there, and the multiplier coefficients
+in its rule agree on all occurring letter pairs.
+At an active opposite end the distinguished
+transition identifies the two unary factors.
+Keep the primary unary rule just as for a matching
+coefficient in \eqref{ts:ind}. It telescopes,
+including on inverse comparisons. At an inactive
+end retain the factor as an ordinary label.
+\end{enumerate}
+These restrictions preserve all relevant support
+implications among members with proper projections,
+since the projections increase under those
+implications and the indicated states are the
+same wherever still prescribed. They preserve
+the restricted sums up to common nonzero factors.
+Conversely the prescribed supports force exactly
+the prescribed evaluations in the sums after
+the matching reconstruction. To see this also
+for a matching used only at an auxiliary, any
+nonzero primary contribution must use its auxiliary
+support. We will use the matched pairs for those
+supports, so that the argument of \S\ref{mc:entries}
+still forces one fixed state per matching component.
+
+Use connected transition components retaining the
+specified transitions and a discrepancy, as above.
+As in \S\ref{tau:pre} a full-projection singleton
+with connected block or a star, primary or auxiliary,
+makes its endpoints active. No other new activation
+is needed. Conflicts count all these requirements
+and their translates. At a marked conflict use the
+origin as reference even when different from all
+the singleton letters of such full-projection
+tables. This is possible since all letters are
+preserved there. In the fold of \S\ref{trn:contract}
+keep marked conflicts separate from unmarked ones.
+At a fold of marked conflicts prescribe the product
+transition at their common origin. The old proper
+entries can now be restricted to this one product
+transition at the folded vertex, by the same argument
+as before. The prescriptions still evaluate the
+same sums. All the bounds on numbers of conflicts
+and copies increase by at most another factor two.
+
+Apply the preceding constructions at full-projection
+members, including \S\ref{tc:chapter} on external
+tables. The extra unary factors \eqref{tpn:unary}
+at conflicts are constant by connectedness and
+letter preservation. Make the position constructions
+below before the star additions, and pull the
+positions back in those additions. Use all the
+lifted coordinates in constructing the new
+transitions. For the prescription at a marked
+vertex take just the lift with all new coordinates
+one, since the input and output letters agree.
+Both evaluations at this vertex therefore have
+multiplicity one in the lift. Restrict the proper
+supports accordingly. At a full matching their
+entry at the prescribed states is still present,
+since the chosen lift is fixed.
+
+\subsection{Auxiliaries that relate two prescribed transitions}\label{tpn:aux}
+
+For a primary with full projections use
+\S\ref{tau:pre} with the respective return groups
+after the cover. In particular all connected
+auxiliaries at an active vertex have full state
+support. The same conclusion holds for a connected
+auxiliary with full projections above any primary
+with a proper projection, if it touches an active
+vertex. Full-projection star auxiliaries can again
+use all ones by \S\ref{bi:local}. Full matching
+auxiliaries use the matched states, requiring
+only the original equality of diagonal coefficients
+on the occurring letter pairs. A full-projection
+disconnected auxiliary above a primary with a
+proper projection requires two proper primary
+projections. Indeed a full row or column in a
+support projecting onto both alphabets forces
+connectedness.
+
+The new case is an auxiliary with a singleton and
+a connected two by two block above a primary
+with two proper projections. Both endpoints are
+marked and active, possibly at the same contracted
+vertex. The product equation for this auxiliary
+is on all transitions, and its zero-one state
+support contains the two prescribed pairs, one
+on either side. For a block with three entries
+all letters are preserved by the split degrees,
+so all-one matrices suffice. For a full block
+write $N$ for the positive two by two table.
+The two parts are preserved at both ends and
+the auxiliary state support $E$ agrees on the
+two sides upon identification by the two singleton
+letters. Every state at each end has a partner
+in $E$. For each $(u,v)\in E$ we have
+\begin{equation}\label{tpn:two}
+                      N(a,c)=N(b_u(a),d_v(c))
+\end{equation}
+on the block, writing $b_u,d_v$ for the letter
+outputs there. All the pairs of resulting
+successors remain in $E$.
+
+If the two rows agree or the two columns agree,
+\eqref{tpn:two} imposes a condition at only one
+endpoint. Since every state has a partner, the
+equation is then valid on all state pairs.
+Use all-one matrices. Otherwise both maps in
+\eqref{tpn:two} are permutations, by distinctness
+of the rows and columns. A change of just one
+permutation cannot preserve $N$. Consequently
+the two permutations are both the identity or
+both the transposition. If either endpoint is
+a conflict, or if either permutation does not
+vary with its state, the other is constant too.
+Again use all ones. These conditions persist
+since the occurring letter pairs can only decrease.
+
+In the remaining case the two active vertices
+are nonconflicts and the permutations vary together.
+They admit extra cyclic positions as in
+\S\ref{tau:hidden}. For example on the first
+state set take the equivalence relation generated
+by sharing a partner in $E$. The permutation is
+constant on each class by \eqref{tpn:two}.
+For any two states sharing a partner, all their
+remaining successors share a successor of that
+partner. Thus each class has one successor class
+and all classes are reached. The same connectivity
+argument gives one cycle, with invariant positions
+under the return action. Use the analogous cycle
+at the other end. The two permutation sequences,
+read starting at the prescribed negative states,
+agree at every step, since that pair belongs to
+$E$ and successors stay related. The same argument
+holds in reverse starting from the positive pair.
+One can record all the cycles needed at one
+vertex by one simultaneous cycle, since every
+position increases by one. These statements
+include a loop of the contracted graph, using
+independent arguments for its equation.
+
+Join the two vertices for purposes of forming
+the components $D$ of \S\ref{ts:stars}. This is
+an extra link imposing simultaneous choice of
+permutations, without an extra factor in the sum.
+It connects two marked interior vertices. They
+are either both prescribed at the distinguished
+letter or both prescribed at a remaining letter,
+since the pair of origins lies in the support
+of the auxiliary. For a system with a common
+sector index on $D$, increasing by one on all
+remaining transitions, we can satisfy this
+auxiliary by setting $E$ equal to the pairs
+in the same sector. Require the simultaneous
+preservation \eqref{tpn:two} for the two chosen
+permutations at each sector. This gives all
+the equations. The two prescribed pairs belong
+to this $E$ whenever the negative prescribed
+states are in one sector, or equivalently the
+positive prescribed states are, since the two
+prescriptions have the same increment of sectors.
+
+We detail compatibility among several auxiliaries
+in such a family. A full matching auxiliary has
+matched pairs contained in any required common
+sector support, since the return action preserves
+sectors. If two singleton auxiliaries here are
+comparable, their singletons coincide and their
+blocks are nested. With a block of three entries
+at either one all letters are preserved. Otherwise
+the two supports in the multiplier agree. If the
+new simultaneous requirement is used for either,
+use the same-sector support for all auxiliaries
+with that multiplier support. Equation
+\eqref{tpn:two} at those imposing only individual
+conditions is then automatic on this subset.
+Connected full-projection successors have full
+state support at these active vertices. A proper
+support below such a disconnected auxiliary
+has both ends prescribed. This proves all needed
+implications.
+
+\subsection{Two readings of a marked vertex}\label{tpn:times}
+
+At a marked conflict the prescribed state is the
+same on the two sides in the reference coordinates.
+Use the evaluations of \S\ref{trn:evaluate} also
+at these conflicts, whether or not there is a
+return involution. At reconstruction a marked
+conflict can use the state $1$ of the regular
+quotient for its prescription, using the quotient
+with involution of \S\ref{trn:lift} if needed.
+Restrict the proper entries there to this state
+as in \S\ref{tpn:marks}. Thus exactly this one
+evaluation occurs. Include the homomorphism on
+external group labels as in \S\ref{tc:read}.
+These evaluations have the same fixed copies
+and two-position tests as in \eqref{trn:two}.
+
+Use the Fourier expansion \eqref{tc:characters}
+and the boundary projections as before, retaining
+one term with a nonzero difference. In all the
+sums the marked interiors now use their prescribed
+states. At a marked interior $v$ put
+\[
+      e_v=
+      \begin{cases}
+      0 &\text{if }o=s,\\
+      1 &\text{if }o\ne s ,
+      \end{cases}
+\]
+with $s$ its distinguished letter. In the first
+case both sides use the same state. In the second
+they use the source and target of one prescribed
+remaining transition. In a system with sectors
+their sector indices must therefore differ by $e_v$.
+
+Use the positions of \S\ref{tau:steps}, including
+the extra positions of \S\ref{tpn:aux}. For a
+fixed copy use period $L$ divisible by $P=2m$
+and all extra periods. For any combination of
+positions at a component $D$, the current states
+at a vertex with positions are the states in
+that position. They carry the comparison to
+the next sector exactly as in \S\ref{ex:sector}.
+At each interior vertex with an extra permutation
+prescription we know its permutation at each
+step. In choosing position tuples for a side
+keep just the actual positions at its marked
+states. Along the additional links of
+\S\ref{tpn:aux} the permutations then satisfy
+\eqref{tpn:two} at all simultaneous times by
+the successor property proved there. This uses
+that both ends of such a link are marked.
+
+Components without marked interiors work as
+in \S\ref{tau:steps}--\S\ref{tau:end}. At each
+other component consider the indicators $e_v$
+of its marked interiors together with $a_b$
+of its fixed copies from \eqref{trn:two}. Include
+only these two kinds of indicators. A fixed copy
+is tested at time zero on the negative side and
+time $a_b$ on the positive side, in a sequence
+with position zero at time zero. We give the
+details of the coefficient choices.
+\begin{enumerate}
+\item Suppose the indicators at this component
+are all the same $e$. Pair a tuple of positions
+on the negative side with the tuple obtained
+by adding $e$ everywhere on the positive side.
+This is a bijection of the allowed tuples before
+taking the actual coefficient sums. Indeed the
+marked positions change by $e$ under the prescribed
+transition, and each fixed-copy test changes by
+$e$. There is no restriction on the other
+positions. Thus by addition we can treat a single
+pair of these tuples in the contraction. In
+particular this works when some of the two
+coefficient sums vanish. At $e=0$ the two
+component sums agree, with ordinary averages
+and the coefficients of \eqref{tc:characters}
+kept outside as before. At $e=1$ they read a
+single step, with the prescribed transitions
+at all marked interiors.
+\item If there is a component with mixed
+indicators, it suffices to keep one side with
+a nonzero term. At each such component select
+one tuple of positions on that side. We will
+arrange the marked readings and fixed-copy
+tests in the same sector on this side and in
+different sectors on the other, making the other
+contraction zero. Indeed take a cyclic sequence
+of length at least two, using its whole length
+as the new period at all fixed copies. Read all
+the prescriptions and tests at time zero on
+the chosen side. On the other side an indicator
+zero requires this same time, and an indicator
+one requires the adjacent time, forward from
+the negative side or backward from the positive
+side. These times cannot occur together in a
+nonzero contribution. The chosen binary matrices
+are zero between different sectors. On an extra
+link the two marked times agree on each side,
+since their indicators agree. Thus the time is
+common along every path of $D$ in any nonzero
+contribution, proving the assertion.
+\end{enumerate}
+For precision, when there are no mixed components
+with marked interiors, retain one pair per marked
+component by multilinearity of the difference.
+When there is one, make all these choices by
+multilinearity of the one nonzero side. Use also
+the ordinary orbit choices at unmarked components.
+In both cases some side is nonzero after the
+choices. At a marked component use its time on
+this side as the anchor, so that the sector sum
+with the specified states there is nonzero.
+
+\subsection{One prescribed step in a short word}\label{tpn:step}
+
+Use the independent comparison types of
+\S\ref{tau:steps}, adding the permutation rules
+of \S\ref{tpn:aux} in the same manner. We restrict
+the step choices at the ends of its extra links
+to satisfy \eqref{tpn:two} jointly. No additional
+comparison factor is used for such a link. The
+type group still has exponent dividing $2m$.
+Write $p(X)$ for the independent sum with one
+specified fixed state at each marked interior of
+$X$. When requiring just a nonzero first sum do
+not prescribe any states in the target. The set
+of types admitting such a comparison is again a
+subgroup. Indeed mark the product states at
+the sources of two fresh comparisons. The
+source sums multiply, and the one-state identity
+comparison works. By the consecutive comparisons
+from the anchor all the prefix products of the
+original steps belong to this subgroup. In
+particular all the individual steps do, since
+the original sequence is periodic.
+
+When there is an indicator one at a marked
+interior, use a special comparison at the step
+out of the negative reading there. Require
+\eqref{tpn:mark} on all marked interiors with
+indicator one. At equal indicators one the
+pair of independent sums now reads the specified
+source and target states. If $p_-,p_+$ denote
+the two original sector sums with the specified
+states, then
+\begin{equation}\label{tpn:pair}
+                 (p_-,\eta_D p_+)
+\end{equation}
+is in the span of bounded independent pairs of
+this kind. Indeed this is the original one-step
+comparison with the target rescalings of
+\S\ref{tc:compare}. For mixed indicators use
+just the sum on the chosen side, requiring the
+prescriptions of increment one through the
+special step, and marking states at the other
+interiors with prescriptions just on this side.
+If only the fixed copies have increment one,
+or all indicators are zero, no special step
+is required.
+
+Here is the justification for the bounded
+comparisons in these assertions. Use the proof
+of Lemma~\ref{sx:bounded} with the return groups
+of \S\ref{trn:contract}. At a marked vertex keep
+the connected component of the specified state,
+or of the specified transition when required.
+It is invariant and contains all the specified
+data there. At the other vertices use the
+usual partition into components. In the label
+counts at a marked vertex choose an integral ray
+generator in which the specified state or
+transition occurs with full stabilizer and its
+original label. One exists by the original
+counts. Choose one actual such state or transition.
+The evaluations at that vertex in the required
+sums now use exactly its labels, with multiplicity
+one, so no interpolation in its counts is needed.
+In the two-sided case it is the same transition
+for the two labels. At all other vertices use
+multilinearity in the counts as before. The
+normalizations of scalar labels still multiply
+both sums by common nonzero factors. This proves
+the assertions on the spans. It also gives a
+bounded comparison with nonzero marked source
+sum at every type of the indicated subgroup.
+
+We explain how to assemble the comparisons with
+new roots. Keep $P$ consecutive original steps
+starting at the anchor when the special step
+is outgoing, or ending there when it is incoming.
+With no special step use the first convention.
+Repeat the steps to a length $l$ divisible by
+$P\cdot 2m$ and all required root orders. All
+the visible rules repeat and the simultaneous
+permutations on the extra links are valid at
+every step. At the fixed copies use the new
+period $l$, repeating the recorded increments
+and setting the new fixed-copy roots to one,
+as in \S\ref{trn:short}. Start their positions
+at the test on the chosen side. The whole type
+product is one. With the anchor numbered zero
+take the prefix comparisons for
+Lemma~\ref{ex:span}, using a nonzero marked
+source sum for all the ordinary factors.
+
+If the prescribed step leaves zero, take as
+the prefix comparison of length one the special
+comparison. In all spectator factors this step
+is the identity. Prescribe the product of the
+marked source states, and on the increment-one
+vertices the product of their corresponding
+targets in the next sector. The origin is
+preserved by this step. If the prescribed step
+enters zero, the prefix of length $l-1$ has
+type the inverse of the last step. Use the
+inverse special comparison at this prefix and
+proceed in the same way. The prescriptions of
+increment zero are only at time zero, where
+the distinguished transition is the identity.
+All the prescribed states are fixed since the
+actions on products are diagonal. Each prescription
+is therefore realized, including the new
+auxiliary supports along the extra links.
+
+With equal indicators one, a bounded independent
+pair $(q_-,q_+)$ used for the special comparison
+gives, up to common nonzero scaling, the pair
+of coefficients including the fixed-copy factors
+and leaving the ordinary averages outside
+\begin{equation}\label{tpn:result}
+       \left(q_-,\
+          \frac{\prod_{(w,e)\ \mathrm{interior\ in}\ D}\lambda_{w,e}}
+               {\prod_{b\ \mathrm{ordinary\ in}\ D}\zeta_b}
+                       q_+\right).
+\end{equation}
+Indeed all the spectators contribute their same
+nonzero sum at these readings. The sector scalings
+change the ratio by $\eta_D^{-1}$, also in crossing
+from the last sector to zero by the divisibility
+of $l$. The factors at the fixed copies in
+\eqref{trn:two} cancel their part of this ratio.
+This gives \eqref{tpn:result} without requiring
+either coordinate of the special pair to be
+nonzero. For equal indicators zero the bounded
+system has just its common nonzero coefficient.
+For mixed indicators it has the desired nonzero
+reading and kills the other one. In this last
+case take a bounded special comparison with
+nonzero sum on the chosen side when a special
+step is required. All the lengths here are bounded
+in terms of the input and the new root orders.
+
+\subsection{Returning to the whole graph}\label{tpn:end}
+
+Apply the root argument of \S\ref{tau:end} with
+the following additions. The two equal-indicator
+readings of increment one are now
+\eqref{tpn:result} in place of the single-step
+ratio of \S\ref{trn:short}. Indeed at the old
+parameters they include the needed pair in
+their span by \eqref{tpn:pair}. Use multilinearity
+to select one such expression per component where
+needed. The factor on its second coordinate is
+a monomial with bounded exponents in the same
+grouped variables as before. There can be many
+such components, but each term in the contraction
+uses just one entry per component. Hence the
+individual degree bound after grouping at
+each $D$ is unchanged up to a fixed constant.
+There is no condition on $\eta_D$ from a marked
+component. At mixed indicators the nonzero
+coordinate alone is needed, up to nonzero scale.
+When using the one nonzero side the interpolation
+is applied just to it. It follows again that
+the necessary root orders, hence the lengths
+and the state sizes in \S\ref{tpn:step}, are
+uniformly bounded. We obtain a nonzero difference
+in the contraction, using the vanishing at the
+mixed component if applicable.
+
+Carry out the ordinary and fixed-conflict
+reconstructions and the character shifts of
+\S\ref{tc:end}, using the prescribed states where
+required. The selection of orbits and evaluations
+is by multilinearity of the difference at this
+stage, including when one of the two contractions
+has been made zero. Keep the full actions for
+the equations at the marked conflicts while
+evaluating their sums at the identity element
+of the chosen quotient.
+
+At inactive vertices take all ordinary labels
+of \S\ref{tau:pre}, the external labels and the
+full-end unary factors of \eqref{tpn:unary}.
+Include the translates as usual. These are
+bounded simultaneous labels. At each marked
+inactive vertex use one bounded solution retaining
+the label of the prescribed fixed transition,
+as in \S\ref{tpn:step}. At the other inactive
+vertices retain the nonzero difference by the
+ordinary multilinearity in fixed counts. For
+support implications from a proper end into a
+full connected auxiliary at two inactive vertices,
+the test involving a prescribed state holds
+because its original label on the respective
+side is retained. If the other end of the smaller
+member is full, its row against this state was
+everywhere positive in the auxiliary on the
+chosen components by \eqref{tpn:unary} and
+the support implication. Thus the test holds
+against every other retained label in this case
+as well. Against a full matching auxiliary
+the two prescribed states are matched, as in
+\S\ref{tpn:marks}. All other auxiliary conditions
+were verified in \S\ref{tpn:aux} and
+\S\ref{tau:pre}.
+
+Finally restore the original vertices with the
+group actions through their images in the
+respective return groups. Use \eqref{mc:diag}
+on full matchings, the prescribed supports of
+\S\ref{tpn:marks} at proper projections, and
+the other full-projection entries as constructed.
+At a proper projection the prescribed state is
+fixed and the transition in both directions
+is exactly \eqref{tpn:mark}. Restriction to the
+actual subgroup fixed sets therefore poses no
+additional condition. Full matching auxiliaries
+impose the same one-state-per-component rule
+as the primary full matchings, by the support
+implications. Thus the two sums are the required
+ones. The coefficient field and auxiliary sums
+are handled as in \S\ref{tau:end}. We have made
+only the same folds and additions respecting the
+flow, with the original actions and cosets
+retained in the specifications. This proves
+Theorem~\ref{tpn:main}.

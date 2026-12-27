@@ -1,0 +1,4 @@
+Nonempty supports {'connected': 397, 'corner': 45, 'matching': 24, 'stars': 9, 'surjection': 36} corner subrelations 819
+228 distinct-row and distinct-column tables, 12 admit simultaneous swaps
+Signed time systems {'anchored': 792, 'free': 18, 'negative circuit': 270} odd period excluded
+1536 patterns on doubled periods, 13824 cyclic sums have the predicted span over F97

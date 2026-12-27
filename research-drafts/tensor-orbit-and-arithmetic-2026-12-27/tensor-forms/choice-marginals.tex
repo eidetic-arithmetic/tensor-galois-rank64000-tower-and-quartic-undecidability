@@ -1,0 +1,224 @@
+\section{Degree bounds for changes of prefix parameters}\label{cm:section}
+
+The degree condition of \S\ref{sm:degree} tests only
+choices between \emph{coordinates of single letters}.
+Here we show that it also controls masks, arbitrary
+slot powers and the parameter filtration. Use $V$
+stable under natural operations on the $Y$-loops.
+Let $N\triangleleft V$ have degree at most $b$
+at a partition $p$ in that sense.
+
+\subsection{Two lists at a time}\label{cm:lists}
+
+Consider the families of \S\ref{tmw:families} on
+inputs in $V$. Use consistently named colors, and
+take the positions and parameters over $Y$.
+For each bit allow any number of the following
+changes, in separate slots or central parts:
+\begin{enumerate}
+\item Change a path slot from one tag list to
+another of the same $p$-color. Fixed equal powers
+on the letters on the two sides and fixed inversions
+are allowed.
+\item In a path slot for a tag list $D$, choose
+between $P_n(D)$ and $D^n$, for any integer $n$.
+\item In the central part at a selected edge
+choose whether to retain the output or omit it.
+The path and its inverse in that event are retained
+in either case. Thus on omission the event is the
+identity. Registers are unchanged by all choices.
+\end{enumerate}
+
+\begin{lem}\label{cm:bits}
+Any word in such families, with any of the indicated
+choices, has trivial normalized factors in $V/N$
+on more than $b$ bits.
+\end{lem}
+\begin{proof}
+We realize the choices by projections from a single
+formal presentation over $Y$. For the first rule
+use the product of odd lists of \S\ref{wm:tags},
+with the two lists in the two coordinates. Apply
+any common power or inversion after forming the list.
+
+For the second write $D=x_1x_2^{-1}\cdots x_l$.
+Write $L(x,D)$ for the odd list of pairs $(x,x_i)$
+in this order with the signs of $D$. Use the word
+\[
+                \prod_{i=1}^l L(x_i,D)^{(-1)^{i-1}n}.
+\]
+The first projection gives $P_n(D)$ and the
+second gives $D^n$, since the signs sum to one.
+The formula respects reductions in $D$, both
+inside $L$ and in the outer list.
+
+For the third rule pair the actual letter $x$
+with the list $D$ on the selected edge, using
+$L(x,D)$ in place of $x$ in
+$x^{\epsilon_e}D^{-\epsilon_e}$, before taking
+$P_{k_s}$. Leave the second part of this central
+word unchanged, and make the same construction
+in the inverse on return. The second projection
+sets the event equal to one.
+
+Give separate formal colors to the paired slots,
+with the required two coordinate names. In the
+central rule the unpaired occurrences of the
+selected list use their own formal color. These
+rules commute with letter maps, including the
+backtrack check of \S\ref{tmw:families}: all
+lists used agree after an immediate cancellation
+and the two cancelling outputs are inverse.
+The result is a loop on the formal colors.
+For example, replace every actual color by a
+singleton. Each input then reduces to the empty
+word and so does the constructed output. The
+presentation on these singletons has exactly one
+letter per formal color. Hence the construction
+is an operation of the kind defining $V[E]$,
+also for a product of the families, using
+separate formal letters in the factors. The two
+projections at each changing formal color have
+the same $p$-reading. Apply the degree condition.
+\end{proof}
+
+The same proof works for the families based on
+the tree of a coarser reading $t$ of $Y$, when
+$p$ coarsens $t$. In a list the actual letters
+may then have several different $Y$-colors. Use
+formal colors recording the $Y$-color of each
+entry, including both entries of a pair. The
+$p$-reading of each alternative is still fixed.
+The reduction check on the alphabet of singletons
+of each $Y$-color again proves the loop property.
+
+\subsection{The parameter quotient}\label{cm:parameter}
+
+Assume in addition that $V/N$ is nilpotent of
+class at most $c$, $c\ge1$. Use any finite list
+of the families in Lemma~\ref{cm:bits} over the
+$Y$-tree, without the bit changes, to form
+$B,\Phi$ as in \S\ref{pg:weights}. The tags are
+from the prefix lists, allowing also the list
+on the selected edge.
+
+\begin{prop}\label{cm:weight}
+One has
+\[
+                          \Phi D_p(b+c+1)\subseteq N .
+\]
+\end{prop}
+\begin{proof}
+Use the changed parameter basis and the $P$ basis
+of the proof of Theorem~\ref{pg:distribution}
+for the single partition $p$. A bracket of length
+$j\le c$ in lifts of the basis columns of total
+weight at least $b+c+1$ has more than $b$ marks.
+In each mark use a switch setting the positive
+alternative to the zero alternative when off.
+Keep distinct switches even for repeated entries.
+The bracket of multiplicative differences becomes
+trivial when any switch is off.
+
+The marks on differences of tags use the first
+rule of \S\ref{cm:lists}. For a deleted letter
+$a[n]a[1]^{-n}$, changing it to the identity is
+the second rule, followed by the common factor
+$D^{-n}$. Negative slots use the reversed inverse
+word. Thus Lemma~\ref{cm:bits} kills the bracket
+in $V/N$. Now remove lifted bracket monomials
+of the leading ordinary lower central degree of
+an element of $D_p(b+c+1)$ successively, as in
+Theorem~\ref{pg:distribution}. Every lift keeps
+the required weight and maps into $N$. At degree
+$c+1$ the image is already trivial in $V/N$.
+\end{proof}
+
+\begin{cor}\label{cm:finite}
+Suppose $N$ contains $V\cap\prod_i\gamma_d L_i$
+for some $d$, where $L_i$ are the loop groups
+at the initial reading on $Y$. Then for any
+finite rooted tree $T$ at $p$, all images of
+$V$ by folds at $p$ with range in $T$ together
+generate a finitely generated subgroup of $V/N$.
+
+In a finite list of families generating $V$ to
+depth $d$ at $Y$, every finite $\ell$-group test
+of this bounded image after a fold through an
+$\ell$-group quotient is admissible on the
+parameters.
+\end{cor}
+\begin{proof}
+Use the generation of Corollary~\ref{ps:homogeneous},
+whose proof only needs the natural-operation
+stability of $V$. Folding at $p$ preserves the
+initial lower central subgroups, so every folded
+image in $V/N$ comes from these same families
+by the parameter transformation of
+Proposition~\ref{tmw:fold}. By
+Proposition~\ref{cm:weight} these images factor
+through the corresponding bounded group of
+\eqref{ph:finite}, at $n=b+c+1$. Its finite
+generation and Lemma~\ref{pf:finite} prove both
+assertions.
+\end{proof}
+
+\subsection{What is reduced for two readings}\label{cm:reduction}
+
+In the situation of \S\ref{im:section} use $V=H$
+and
+\[
+               N_p=H\cap\prod_i\gamma_d K_{ip},
+                    \qquad N_r=H\cap\prod_i\gamma_d K_{ir},
+\]
+with $d\ge2$ at least the required depths. At each
+of the two readings take one variable in the group
+$W$ of \S\ref{sm:subsets}, say $u$ and $v$.
+Require $u_Y$ to satisfy the conditions at $p$,
+and $v_Y$ those at $r$. Add the comparisons
+\begin{equation}\label{cm:system}
+                  \pi_S(u)\sim_S\pi_S(v)
+                      \qquad(\varnothing\ne S\subseteq Y).
+\end{equation}
+
+\begin{thm}\label{cm:two}
+The original ordinary problem is equivalent to this
+system. Every comparison in \eqref{cm:system} uses
+a quotient of $W_{\le S}$ with the following properties:
+\begin{enumerate}
+\item Its congruence is preserved by all natural
+loop operations over $\lambda_S=p|_S\vee r|_S$.
+\item All images by folds over $\lambda_S$ into
+one finite tree together generate a finitely
+generated nilpotent subgroup of the quotient,
+with admissible finite prime-power tests as in
+Corollary~\ref{cm:finite}.
+\item The congruence contains the corresponding
+depth-$d$ congruences at both $p|_S$ and $r|_S$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+An ordinary solution lifts to the same element in
+both variables by the surjection $W\to H$. In the
+other direction Theorem~\ref{sm:join} gives
+$u_Y v_Y^{-1}\in N_p N_r$, so that the two cosets
+$u_YN_p$ and $v_YN_r$ meet. Their intersection
+gives an ordinary solution.
+
+For the comparison apply Theorem~\ref{sm:join}
+with $b=c=d-1$, using the example in
+\S\ref{sm:degree}. In particular the congruence
+contains the depth-$d$ congruence on the initial
+reading $S$ and its quotient has class at most
+$d-1$. Lemma~\ref{sm:normal} and
+Corollary~\ref{cm:finite} now give the bounded
+image assertion.
+\end{proof}
+
+The bounded image in this theorem uses a different
+tree for each comparison. The result does not
+supply simultaneous folding of all comparisons.
+In particular when a color of $Y\setminus S$
+joins two distinct components of $\lambda_S$,
+the tree at $p\vee r$ on all of $Y$ cannot by itself
+serve as the tree at $\lambda_S$.

@@ -25,9 +25,8 @@
 \newcommand{\bq}{\mathcal B_Q}
 \newcommand{\ord}{\operatorname{ord}}
 \title{Cancellation by conditional labels\\[5pt]\large Compatible comparisons and arithmetic classes}
-\author{Jason Gray and Nick Etz\\[3pt]\small Tensor Galois research notes}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
-\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,6 +68,11 @@ Fourier supports, partial matchings and, for rational letters, matched
 blocks with arbitrary weights and connected support inside
 each block. In particular identical row neighborhoods and
 zeros inside a matched pair of parts can occur together.
+A cyclic sum of products handles certain larger
+disconnected tables. We decide cancellation for all
+five-site forms over number fields with one full letter
+and at most three letters at each facet. This allows
+arbitrary Galois actions, conditional lists and classes.
 In the unrestricted five-site case with one full letter a
 finite list of equations on profinite words suffices, using
 matrix readings over inverse limits of finite groupoid algebras.
@@ -175,10 +179,16 @@ blocks. With unrelated partitions, Theorem~\ref{tp:main}
 replaces arbitrary finite lifts of finitely many transition
 patterns by one diagram of profinite paths. The
 patterns suffice in particular under the separation tests
-of \S\ref{tp:extensions}. Finally Theorem~\ref{ta:main}
+of \S\ref{tp:extensions}. Theorem~\ref{ta:main}
 and Corollary~\ref{ta:group} handle all five-site tables
 with one full letter, including arbitrary Galois actions,
 by finitely many profinite words with matrix readings.
+The succeeding sections give stopping bounds, culminating
+in Theorem~\ref{tall:main} for arbitrary tables through
+three letters per facet. Proper pairs require cyclic
+averages at conflicts (\S\ref{tcy:chapter}), synchronized
+comparisons (\S\ref{tds:synchronize}) and a bounded
+interval of permutations (\S\ref{tall:add}).
 See also \cite{Paths} for a criterion
 using weighted paths in the unmarked case with arbitrary classes.
 
@@ -229,6 +239,19 @@ using weighted paths in the unmarked case with arbitrary classes.
 
 \input{partial-covers}
 \input{binary-images}
+\input{singleton-blocks}
+
+\input{ternary-boundary}
+\input{ternary-stars}
+\input{ternary-returns}
+\input{ternary-connected}
+\input{ternary-auxiliary}
+\input{ternary-points}
+
+\input{ternary-projected}
+\input{ternary-cyclic}
+\input{ternary-disconnected}
+\input{ternary-all}
 
 \small
 \begin{thebibliography}{9}

@@ -46,9 +46,8 @@
 \newcommand{\cut}{\operatorname{cut}}
 \title{An integral basis for free group comparisons\\[4pt]
 \large Signed marginals, equivariant folds and relative congruences}
-\author{Jason Gray and Nick Etz\\[3pt]\small Tensor Galois research notes}
+\author{Tensor Galois research notes}
 \date{27 December 2026}
-\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
 \begin{document}
 \maketitle
 
@@ -75,7 +74,23 @@ out a class of extensions to color mergers. Antichains in the
 color tree split the higher layers. In degree two we isolate
 a finite set of coefficient lattices and a system of path
 derivatives. A further basis change decides simultaneous
-equations in prescribed sums of derivatives. For nested readings at every relative depth, finite solvable tests on the ordinary exact subgroup suffice for simultaneous lifting, even when the colors are permuted on return. We obtain this by interpolating prime-power readings with equivariant folds on finite trees.
+equations in prescribed sums of derivatives. For nested readings at every relative depth, finite solvable tests on the ordinary exact subgroup suffice for simultaneous lifting, even when the colors are permuted on return. We interpolate prime-power readings with equivariant folds on
+finite trees. The lifting theorem extends to branching families
+whenever the two branches at each fork have a common cross
+join on the available colors. An exact extension by conjugation
+keeps track of missing colors on each support separately. For
+the free group of parameters we glue arbitrary unequal joins
+with linear loss. When comparing one reading with a family,
+the optimal uniform depth is the sum of the requested depths
+minus one per reading. The construction uses one change of
+variables before collecting commutators.
+For nested systems ordinary solutions are dense among the
+profinite solutions in the ambient closure of the exact
+subgroup. A finite edge-flow extension retains whole
+solvable readings under arbitrary color permutations.
+We also prove lifting for any list of binary readings
+and for every pair on at most five colors with consistent
+names.
 \end{abstract}
 
 \section{Finite coordinates on the integral group ring}\label{wm:basis}
@@ -638,6 +653,28 @@ appears before any deeper commutators are considered.
 \input{parameter-marginals}
 \input{parameter-folds}
 \input{incomparable-marginals}
+
+\input{pairwise-joins}
+\input{branch-closure}
+
+\input{marked-families}
+\input{mixed-parameters}
+\input{bridge-marginals}
+
+\input{prefix-marginals}
+\input{support-marginals}
+\input{choice-marginals}
+\input{insertion-marginals}
+\input{insertion-algorithm}
+\input{insertion-ideals}
+\input{priority-marginals}
+
+\input{solvable-prefix}
+\input{binary-supports}
+\input{binary-closure}
+\input{five-incidence}
+\input{encoded-templates}
+\input{solvable-returns}
 
 \begin{thebibliography}{9}
 \bibitem{Cancellation} Tensor Galois,

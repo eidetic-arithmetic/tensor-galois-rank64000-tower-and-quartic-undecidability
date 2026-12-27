@@ -1,0 +1,5 @@
+14 edge cases, 105 partition cases and 24 seeded typed cases agree integrally
+primitive lines (1,0), (1,2) give Smith factors (1,2); the wedge defeats threshold 1
+rank-one lattices 2Z and 4Z give product 8Z and subset-cut intersection 4Z
+primitive lines (1,2), (1,4), (1,0) give product of index 4 in the subset-cut intersection
+30 upper inclusions through length four and 5 sharp exterior witnesses

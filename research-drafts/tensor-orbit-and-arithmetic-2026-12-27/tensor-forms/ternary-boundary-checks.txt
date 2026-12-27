@@ -1,0 +1,7 @@
+Checked 23,409 quadratic sequences for orders 1 through 17.
+The smaller period m fails at every even order in that range.
+m=2 with period 4 passed 512 left shifts of right characters.
+The same left-character label in all positions fails in 24 shift classes.
+m=3 with period 6 passed 78,732 left shifts of right characters.
+The same left-character label in all positions fails in 96 shift classes.
+All 64 swap-fixed states among 9,216 chain states project to zero.
