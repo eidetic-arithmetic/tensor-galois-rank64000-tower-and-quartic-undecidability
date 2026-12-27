@@ -1,0 +1,271 @@
+\section{The swap graph of the dual numbers}\label{sec:dual}
+We prove the positive assertion of Theorem~\ref{thm:intrinsic}.
+Write juxtaposition for the tensor product in site order.
+Choose temporary bases $e_i,f_i$ in dimension two and consider
+\[
+             f_1e_2e_3+e_1f_2e_3+e_1e_2f_3.
+\]
+This is the dual-number product after exchanging output basis
+vectors. The flattenings all have rank two. At each site the
+contraction pencil has determinant the negative of a square,
+with a unique rank-one ray. The kernel of that contracting
+covector is the base line $\Q e_i$. Thus every tensor in the
+orbit has a canonical triple of base lines. This observation
+first concerns the linear action. We must recover the triples
+using the graph alone.
+
+For any finite collection of triples choose affine coordinates
+on each projective line containing all of them. Put
+$p_i(t_i)=e_i+t_i f_i$, let $P(t)$ be their tensor product,
+and let $P_i(t)$ replace the $i$th factor by $f_i$.
+The fiber $X_t$ over the base triple $t$ consists precisely of
+\[
+        x=zP(t)+\sum_i a_i P_i(t),\qquad z\in\Q,\quad a_i\ne0 .
+\]
+Indeed upper triangular changes at the base prescribe all three
+slopes and any intercept. In the displayed representative at
+$t=0$ a stabilizing map sends $e_i$ to $s_i e_i$ and $f_i$ to
+$s_i(r_i f_i+h_i e_i)$. The equations are
+$r_i=(\prod s_j)^{-1}$ and $\sum h_i=0$. This proves geometric
+connectedness.
+
+Write $a_*=\prod_i a_i$ and normalize by
+\[
+    A_i=a_i/a_*,\qquad Z=z/a_*,\qquad
+    D=\{A\in(\Q^\times)^3:\prod_i A_i\in(\Q^\times)^2\}.
+\]
+Every $(A,Z)\in D\times\Q$ occurs, by taking
+$a_*=\pm(\prod A_i)^{-1/2}$. The lifts $x,-x$ have identical
+neighborhoods, since we may negate one site map. Use
+$(u,B,W)$, with slopes $b_i$ and intercept $w$, for a second
+vertex $y$.
+
+\subsection{All four distances}
+Let $I=\{i:t_i\ne u_i\}$ and $d=|I|$. Use the condition
+\begin{equation}\label{eq:three-swap}
+                   Z+W=\sum_{i\in I}\frac{A_i-B_i}{u_i-t_i}.
+\end{equation}
+The exact swap criteria are as follows.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$d$&Necessary and sufficient condition\\
+\midrule
+$3$&Equation \eqref{eq:three-swap}.\\
+$2$&$A_k=B_k$ at the unchanged site $k$.\\
+$1$&$B_j=\pm A_j,\ B_k=\pm A_k$ at both unchanged sites,\\
+   &with \eqref{eq:three-swap} required only for two minus signs.\\
+$0$&$b_i=\pm a_i$ at every site.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Over $\Q$ the last line is equivalent to $B_i=\pm A_i$ for all
+$i$, since the product of these three signs must be positive and
+$a_i^2=A_i/(A_jA_k)$ for $\{i,j,k\}=\{1,2,3\}$.
+
+To check the table use the frames $(p_i(t_i),p_i(u_i))$ on
+changed sites and reverse them on the $y$ side. Leave the
+unchanged frames alone. The new intercepts are
+\[
+ z'=z-\sum_{i\in I}a_i/(u_i-t_i),\qquad
+ w'=w+\sum_{i\in I}b_i/(u_i-t_i).
+\]
+The new slopes on changed sites are $a_i'=a_i/(u_i-t_i)$ and
+$b_i'=-b_i/(u_i-t_i)$. Elsewhere they are unchanged.
+Extract the leading scalars of the three maps, with product
+$\lambda$. At a changed site the normalized map exchanges the
+two basis lines, sending the first vector to the second and the
+second to $r_i$ times the first. At an unchanged site it fixes
+the first vector and sends the second to $r_i$ times itself
+plus $h_i$ times the first. Thus $gx=y$ is exactly
+\[
+ r_i=b_i'/(\lambda a_i'),\qquad
+            \lambda\Big(z'+\sum_{i\notin I} a_i h_i\Big)=w'.
+\]
+
+For $d>0$, comparing a changed slope in $g^2x=x$, then all
+remaining slopes and the intercept, gives
+\[
+ \lambda^2\prod_{i\in I}r_i=1,\qquad
+ r_j^2=1\quad(j\notin I),\qquad
+             \sum_{j\notin I}a_j(1+r_j)h_j=0 .
+\]
+For $d=3$ this forces $\lambda=-b_*/a_*$ and gives
+\eqref{eq:three-swap}. For $d=2$ the product condition becomes
+$A_k=B_k$, and $\lambda=-b_k/a_k$ gives $r_k=-1$ leaving
+the translation free. For $I=\{i\}$ we have
+$\lambda=-a_i/b_i$ and $r_j=-A_k/B_k,\ r_k=-A_j/B_j$.
+A negative $r$ absorbs any intercept difference. When both
+are positive $\lambda=-b_*/a_*$ and the intercept condition
+is exactly \eqref{eq:three-swap}. Finally, for $d=0$ the
+squares on slopes give $(b_i/a_i)^2=1$. Conversely choose
+$\lambda=\pm1$ so some $r_i=-1$ and absorb the intercept
+difference at that site. This proves every entry including
+sufficiency. In particular, with the actual-slope version
+at $d=0$, a geometric swap of rational points of this orbit
+always descends.
+
+\subsection{Identifying each base fiber}
+Write $N(x)=\{w:S(x,w)\}$. Put $L(x,y)$ if $x,y$ are
+nonadjacent and there is a $z$ nonadjacent to both with
+\[
+                     N(x)\cap N(y)\subseteq N(z).
+\]
+We show that two vertices have the same base precisely if
+they are linked by at most three $L$-steps, allowing equality.
+
+\paragraph{A step cannot change the base.}
+Suppose instead that $t\ne u$ and $z=(s,C,U)$ witnesses a
+step, in finite coordinates for these three triples. For a
+generic auxiliary base $v$ differing at all sites from all
+three, a neighbor of $x$ with vector $D'\in D$ must have
+intercept
+\[
+      F_x(v,D')=-Z+\sum_i (A_i-D'_i)/(v_i-t_i).
+\]
+Define $F_y,F_z$ likewise. The plane $F_y-F_x=0$ in the
+variables $D'_i$ has a Zariski dense set of vectors in $D$
+for generic rational $v$.
+
+For one or two changes, solve for a changed coordinate, keeping
+it nonzero, and use a free coordinate to make the product a
+nonzero square. With just one change the solved coordinate is
+generically nonzero since the constant term has a pole at that
+site. With three changes write the equation as
+$\sum c_iD'_i=b$ with all $c_i\ne0$. Take $D'_1$ free and
+put
+\[
+  D'_2=\frac{b-c_1D'_1}{c_2+c_3h^2D'_1},\qquad
+  D'_3=h^2D'_1D'_2.
+\]
+Avoid zeros and poles. For each of infinitely many first
+coordinates there are infinitely many second coordinates,
+proving density.
+
+The inclusion of neighborhoods now forces
+$F_z-F_x=\rho(v)(F_y-F_x)$ as an identity of affine functions of
+$D'$. The multiplier is rational in $v$ by any changed coefficient,
+and the identity holds as a rational function by density.
+At unchanged sites $s_i=t_i=u_i$. At each changed site
+\[
+ \rho(v)=\frac{s_i-t_i}{u_i-t_i}\,\frac{v_i-u_i}{v_i-s_i}.
+\]
+With at least two changes the independent variables force
+constancy. The only constants are 0 and 1, which by poles
+and constant terms give the same normalized data as $x$ or $y$,
+contradicting nonadjacency. With only one change $i$, the
+remaining possibility is a nonconstant $\rho$ depending only
+on $v_i$. At every unchanged $j$ comparison of residues gives
+$C_j-A_j=\rho(v)(B_j-A_j)$. Thus $C_j=A_j=B_j$ for both such
+$j$, making $x,y$ adjacent by the one-change rule. This too
+is impossible.
+
+\paragraph{Three steps inside a fiber.}
+First let $A,B$ agree in one coordinate and differ even up to
+sign in the other two. Interpolate
+\[
+        (C,U)=(A,Z)+\theta\big((B,W)-(A,Z)\big).
+\]
+Choose $\theta\ne0,1$ with $C\in D$ and with each varying
+coordinate avoiding both signs of both endpoint values. This
+requires a nonzero square value of a polynomial of degree at
+most two having a nonzero square value at zero. There are
+infinitely many choices by lines through that rational point
+on the conic, or directly for a constant or a square polynomial.
+
+Any lift $z$ is nonadjacent to both endpoints. A common neighbor
+with all three sites changed is adjacent to $z$ by linearity of
+\eqref{eq:three-swap}. For two changes use equality of the
+remaining coordinate. With at most one change there can be no
+common neighbor, since it would need agreement up to sign on
+two coordinates. These arguments apply also at infinity. Indeed
+at a fixed base, replacing $p_i,f_i$ by $s_i p_i,c_i p_i+d_i f_i$
+and writing $s=\prod s_i,\ d'=\prod d_i$ gives
+\[
+      A'_i=sd'(s_i/d_i)A_i,\qquad
+      Z'=sd'\left(Z-\sum_i c_i A_i/d_i\right).
+\]
+So interpolation and agreements up to sign persist in any
+chart containing the additional base.
+
+For arbitrary $A,B\in D$ insert two vectors
+\[
+                  (A_1,C_2,C_3),\qquad (D_1,C_2,B_3).
+\]
+Choose $C_2$ nonzero, $C_3\in A_1 C_2(\Q^\times)^2$ and
+$D_1\in C_2 B_3(\Q^\times)^2$, each avoiding both signs of
+the corresponding coordinates of $A,B$. Take any intercepts.
+Each consecutive pair satisfies the one-coordinate agreement
+just treated. This proves the bounded-step claim.
+
+\subsection{Opposite fibers give affine space}
+We have recovered the base set and its fibers as a definable
+quotient. Distinct bases $t,u$ differ at exactly one site iff
+two vertices in $X_t$ have overlapping but unequal neighbor
+sets in $X_u$. For two or three changes the rows are equal
+or disjoint by the table. With one change take the same $A$
+at two distinct intercepts. Equal signs on the two common
+coordinates give shared neighbors, while reversing both
+signs forces different intercepts. Reversing both preserves
+membership in $D$. Distance in this graph of base triples is
+the number of differing sites, since one can change a single
+site at a time. In particular the set $U_t$ of bases at
+distance three from $t$ is definable.
+
+For $u\in U_t$ define $x\sim_u y$ on $X_t$ by equality of
+their neighbor sets in $X_u$. In affine coordinates containing
+$t$, put
+\[
+           r_i(u)=1/(u_i-t_i),\qquad r_i(u)=0
+                       \ \text{if }u_i=\infty .
+\]
+These parametrize $U_t$ bijectively by $\Q^3$.
+By \eqref{eq:three-swap} and the free intercept at $u$, the
+relation $\sim_u$ is equality of $Z-\sum_i r_i(u)A_i$.
+For the infinity convention, write
+$f_i=l_i p_i(t_i)+m_i p_i'$ with $p_i'$ the opposing base
+vector, using $f_i$ itself at infinity. In opposing frames the
+normalized intercept is
+$(Z+\sum_i l_i A_i)/\prod_i m_i$, with $l_i=-r_i(u)$.
+The other side has unrestricted normalized intercept, giving
+the same equality test.
+
+For distinct $u,v$ in $U_t$ define $w$ to be on their line
+if
+\[
+  \forall x,y\in X_t\qquad
+  (x\sim_u y\ \land\ x\sim_v y)\ \Longrightarrow\ x\sim_w y.
+\]
+Every vector in $\Q^3$ is a difference of two members of $D$.
+Indeed every rational $q$ is a difference of two nonzero
+squares by
+\[
+                  q=((h+q/h)/2)^2-((h-q/h)/2)^2
+\]
+for a suitable $h$. Use this independently in all coordinates.
+The intercept difference is free. Thus the implication states
+that every vector perpendicular to $r(u)-r(v)$ is perpendicular
+to $r(u)-r(w)$, exactly affine collinearity. We have recovered
+a full rational affine three-space.
+
+\subsection{Removing the chart parameter}
+Use the field codes in \S\ref{sec:field}. Two charts are linked
+by any line having the same set of base triples in both. This
+is first-order. The identification on the common line is affine.
+In fact each varying coordinate on a line in $U_t$ takes all
+projective values except $t_i$. If the line is contained in
+$U_{t'}$ we must have $t_i=t_i'$ at every such coordinate.
+Taking the same temporary projective coordinates gives the same
+varying coordinates and possibly different constant ones.
+Thus each triple of points on the line represents the same
+scalar in the two charts.
+
+A common line exists whenever two bases agree at one site.
+Vary that coordinate and keep the other two fixed away from
+both excluded values. Any two bases admit a third agreeing
+with the first at one site and the second at a different site.
+Hence equality of codes across all charts is first-order by
+using at most two common-line transfers and the within-chart
+test. Operations may be transferred to any common chart.
+This gives a single parameter-free field and finishes
+Theorem~\ref{thm:intrinsic}.

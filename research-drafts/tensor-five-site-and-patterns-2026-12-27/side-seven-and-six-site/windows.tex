@@ -1,0 +1,270 @@
+\section{Which real observations force arithmetic?}\label{sec:windows}
+We classify all unary semialgebraic observations on finite-dimensional
+unit spectrum systems. The dimension that matters here can be
+smaller than the number of independent rotations. A window may
+discard a whole subgroup.
+
+Write the compact torus $G_0=(S^1)^k$ additively. Fix $u$ with
+dense positive multiples and finitely many semialgebraic sets
+$A_\nu\subseteq G_0$, allowing real coefficients. The data are
+the predicates $nu\in A_\nu$ on $(\N,+)$. Form
+\[
+ W_\nu=\operatorname{int}\overline{\operatorname{int} A_\nu},
+ \quad H=\bigcap_\nu\{h:W_\nu+h=W_\nu\},
+ \quad G=G_0/H,\qquad r=\dim G .
+\]
+
+\begin{thm}[Dimension after removing periods]\label{thm:windows}
+If $r=0$ the predicates are eventually constant.
+If $r=1$ they cannot interpret arithmetic even with parameters.
+If $r\ge2$ multiplication of the original indices is definable
+without parameters. These conclusions also apply after splitting
+finitely many residue classes, using the common period subgroup
+of all the resulting windows. In that case $r=0$ gives eventual
+periodicity.
+\end{thm}
+The middle case is an interpretation bound. Its decision problem
+will be distinguished from this assertion. Here the term
+dimension refers to the quotient Lie group.
+
+\subsection{Finite corrections and bounded fibers}
+A lower-dimensional semialgebraic set of a torus lies on a proper
+Laurent hypersurface. Take the product of the nonidentically
+zero equations in a sign description, using real and imaginary
+parts as Laurent polynomials. Off their union membership is locally
+constant. Such a hypersurface meets the sequence only finitely
+often by Skolem--Mahler--Lech, since every nonconstant arithmetic
+subprogression is still dense. Consequently the regularization
+$A_\nu\mapsto W_\nu$ requires only finitely many corrections,
+which are definable using addition.
+
+Regular open sets $W=\operatorname{int}\overline W$ have
+closed period groups, since one can use $\overline W$ in the
+period condition. By the character description of closed torus
+subgroups, $G$ is a torus with quotient map given by a basis of
+the characters trivial on $H$. The descended windows, still
+written $W_\nu$, are semialgebraic by elimination and regular
+open since the quotient map is open and surjective. They have
+trivial common period. Their open exteriors
+$W_\nu^*=G\setminus\overline{W_\nu}$ are available too, by
+complementation and finite corrections at boundaries.
+Write $s(n)$ for the dense projected sequence. This proves
+the case $r=0$. The case $r=1$ is Theorem~\ref{thm:rectangle}.
+
+We also need a bound uniform in translation. Each boundary in
+$G$ is contained in a proper Laurent hypersurface. All translates
+of its equation belong to the span of a fixed finite list of
+distinct characters. For completeness, the uniform directions
+lemma of \cite{Tables} works as follows in this case. Among the
+rows of character values on samples satisfying a given nonzero
+equation take a basis of $a$ rows, fewer than the number of
+characters. Together with any further such row the rank is at
+most $a$. In $a+1$ independent indices this condition on minors
+is a fixed algebraic locus. Mordell--Lang gives a finite union
+of affine lattices of indices. Freeze the chosen $a$ indices
+in each lattice. If a nonzero progression survived in the last
+index, density would put all evaluation rows in the span of
+the first $a$, contrary to independence. Hence each lattice
+contributes at most one value. Take the maximum over the
+finitely many basis sizes. In particular a common $K$ bounds
+the number of samples on any translate of any boundary.
+
+\subsection{A shrinking family using just the predicates}
+Suppose $r\ge2$. There are $r$ ordinary hypersurface points
+$p_i\in\partial W_{\nu_i}$ whose normals are independent
+after identification by translation. To see this, stratify
+the boundaries into smooth patches, with lower-dimensional
+exceptional sets of dimension at most $r-2$. At an ordinary
+hypersurface point the two local sides are the window and its
+exterior. Regular openness excludes having the window on both
+sides and the boundary condition excludes having it on neither.
+
+If a nonzero constant vector annihilates every such normal,
+its flow preserves each smooth boundary locally by uniqueness
+for the tangent vector field. On a fixed bounded time interval
+the initial points meeting the exceptional sets have measure
+zero, since one adds at most one dimension by flowing these
+sets. For every other initial point off the boundaries, times
+on a given boundary are both closed and relatively open and
+therefore absent. Thus each fixed time translation preserves
+all windows up to measure zero. Regular open sets agreeing
+almost everywhere agree everywhere. This gives nontrivial
+common periods, a contradiction.
+
+Call a finite intersection of sample translates of windows and
+their open exteriors a patch. Here translating a test by a sample
+$a$ means applying the test to $x+a$. Patches are regular open. For any
+$c$ and open neighborhood $O$ of $c$ there is a patch containing
+$c$ with closure inside $O$. Indeed for each $g\notin O$ the
+translation $g-c$ changes some window. Different regular opens
+differ on opposing open sides in at least one direction.
+By density we can place $c+s(n)$ and $g+s(n)$ on opposing
+open sides. Requiring the side of the first excludes a
+neighborhood of the second even from the closure of the test.
+Use a finite subcover of the compact complement of $O$.
+
+By the inverse function theorem choose a patch $B_0$ about zero
+so small that in $\overline{B_0}$ the simultaneous conditions
+$x+p_i\in\partial W_{\nu_i}$ have only the solution zero.
+Use the family
+\[
+ B_t=B_0\cap\bigcap_{i=1}^r\{x:
+ x+s(t_i^+)\in W_{\nu_i},\
+ x+s(t_i^-)\in W_{\nu_i}^*\},
+\]
+with $t$ ranging over index tuples satisfying $0\in B_t$.
+These are uniformly definable on the samples, using addition
+of natural indices. They contain arbitrarily small neighborhoods
+in the sense that some $B_t$ lies inside any given neighborhood
+of zero. Indeed bring the two samples to $p_i$ from opposite
+sides for each $i$. Every limit of points of these patches
+must belong to $\overline{B_0}$ and meet all the displayed
+boundary conditions, hence must be zero.
+
+\begin{lem}[Testing an intersection off the orbit]\label{lem:buffer}
+For a patch $D'$ and a fixed finite number of sample translates
+$U_j$ of windows, the assertion
+\[
+                 D'\cap\bigcap_j\partial U_j\ne\varnothing
+\]
+is first-order on the indices of the translating samples,
+for any fixed patch pattern.
+\end{lem}
+\begin{proof}
+Require some allowed $\lambda$ such that for every allowed $t$
+there is a sample $z$ satisfying
+\begin{enumerate}
+\item $z+h\in D'$ for every sample $h\in B_\lambda$,
+\item for each $j$ there are samples $h_+,h_-\in B_t$ with
+       $z+h_+\in U_j$ and $z+h_-\in U_j^*$.
+\end{enumerate}
+
+If $g$ is in the intersection, take $B_\lambda$ so small
+that $z+B_\lambda\subset D'$ for all $z$ sufficiently close
+to $g$. For each $t$ choose a sample $z$ that close with
+$g\in z+B_t$. Both open sides of each boundary meet $z+B_t$,
+giving sample witnesses by density. Conversely take shrinking
+$B_t$ and a convergent subsequence of centers with limit $g$.
+The two sides put $g$ on each boundary. The first condition
+puts $g+h$ in $\overline{D'}$ for every sample $h\in B_\lambda$,
+so $g+B_\lambda\subseteq\overline{D'}$ by density. Regular
+openness gives $g\in D'$ as required.
+\end{proof}
+
+\subsection{Extracting two orders}
+Take fixed samples $a_i$ close to $p_i$ and set
+$U_i=\{z:z+a_i\in W_{\nu_i}\}$. By the inverse function
+theorem with parameters their boundaries still meet transversely
+at some $c$ near zero. Choose smooth defining functions $h_i$
+near $c$, positive on $U_i$ and negative on its exterior.
+The map $h=(h_i)$ is a coordinate system centered at $c$.
+In a small coordinate box the curve cut out by all the other
+boundaries is $z_i(t)=h^{-1}(te_i)$. For $x$ near zero the
+function
+\[
+                         t\longmapsto h_i(z_i(t)+x)
+\]
+is strictly increasing on a fixed smaller interval, since
+at $x=0$ its derivative is one. Its unique zero $f_i(x)$
+there satisfies $df_i(0)=-dh_i(c)$ after translation. Thus
+$f=(f_i)$ is a local diffeomorphism near zero.
+
+Take a patch $O$ about $c$ with closure inside the smaller
+box and a patch $V$ about zero on which $f$ is a diffeomorphism
+onto its image. Shrink $V$ so all the zeros lie on central
+axis segments contained in $O$. For samples $x,y\in V$,
+\begin{align*}
+ f_i(x)<f_i(y)\quad\Longleftrightarrow\quad
+ O\cap\{z:z+x\in U_i,\ z+y\in U_i^*\}
+              \cap\bigcap_{j\ne i}\partial U_j
+            \ne\varnothing .
+\end{align*}
+Strict increase proves both implications, using the central
+segment for existence of an intermediate point.
+Lemma~\ref{lem:buffer} defines this comparison.
+
+Trim $V$ by these strict comparisons against fixed samples of
+$V$, taking separate lower and upper bounds in each coordinate.
+By density they can be chosen so the resulting open box contains
+zero and has closure inside $f(V)$. Its preimage $U$ is open.
+The index set $D=\{n:s(n)\in U\}$ meets every interval of
+some fixed length. Indeed $U-s(j)$ for $j\ge0$ cover the
+compact group, so finitely many suffice. On $D$ the first two
+coordinates of $f$ are jointly dense in a product of open
+intervals. Each fiber of $f_i$ with value $t$ belongs to
+\[
+                 \{n:z_i(t)+s(n)+a_i\in\partial W_{\nu_i}\}.
+\]
+Thus the fiber sizes are bounded by $K$. Apply
+Corollary~\ref{cor:ties}. The finitely many fixed sample
+choices in these formulas are natural numerals, definable from
+addition. This proves Theorem~\ref{thm:windows}.
+
+\subsection{From a matrix to the common quotient}
+For a real semisimple unit spectrum update take a basis modulo
+torsion in the multiplicative group generated by its finitely
+many eigenvalues. Choose lifts and an integer $m>0$ killing
+the torsion. On each progression $mn+b$, the state is a
+Laurent-polynomial reading of the $n$th powers of the $m$th
+powers of the lifts. These form a dense cyclic orbit by
+independence modulo torsion. The tests pull back to semialgebraic
+sets on this one torus for all residues and predicates. The
+finite list of residue traces is interdefinable with the
+original observations using addition. Hence one takes their
+\emph{common} period group. Two different residues can together
+retain two independent directions even if neither does so
+separately.
+
+For algebraic update and algebraic windows the dimension test
+is effective. Multiplicative relations of algebraic numbers
+can be computed using ideals and the unit group of a number
+field. Regularization, periods and dimension are real closed
+field calculations. The classification does not require
+deciding the truth of arbitrary sentences about a given
+irrational angle.
+
+\begin{cor}\label{cor:rates}
+For semisimple algebraic updates of arbitrary moduli, algebraic
+initial data and unary semialgebraic tests over the real algebraic
+numbers, the same classification holds up to finite modifications.
+Use the windows given by the largest surviving modulus of each
+atomic sign test on each residue.
+\end{cor}
+\begin{proof}
+Discard zero eigenvalues after time zero, split the phases by
+residues as before and write each real polynomial sign input as
+\[
+                      \sum_{\rho>0}\rho^n P_\rho(s(n))
+\]
+with distinct positive algebraic rates and Laurent polynomials
+real on the compact torus. Combine identical characters and
+remove zero polynomials. An empty sum is identically zero.
+For the largest remaining rate the polynomial $P$ satisfies
+$|P(s(n))|>e^{-\epsilon n}$ eventually for every $\epsilon>0$.
+Thus its sign wins, taking $\epsilon$ smaller than the gap to
+the next logarithmic rate.
+
+Here are details of the standard Subspace Theorem estimate.
+Write $P(s(n))=\sum_{i=1}^a c_i\lambda_i^n$ with distinct
+characters, all coefficients nonzero and all phases of modulus
+one at the chosen embedding. A single term is immediate.
+In a common number field choose $S$ containing the infinite
+places and making the phases $S$-units. Use coordinate forms
+at every place of $S$, except at the chosen place where the first
+form becomes $\sum c_i X_i$. They remain independent. For
+$x_n=(\lambda_i^n)_i$ the product of absolute values of the
+forms over $S$ is exactly $|P(s(n))|$ raised to the local
+normalizing exponent, by the product formula. The projective
+height $H(x_n)$ is at most $B^n$ for a fixed $B>1$. Thus a
+violation at $n>0$ implies, for some fixed $\delta>0$,
+\[
+ \prod_{v\in S}\prod_{i=1}^a
+     \frac{|L_{v,i}(x_n)|_v}{\max_j|x_{n,j}|_v}
+             < H(x_n)^{-a-\delta}.
+\]
+By the number field Subspace Theorem these points lie in finitely
+many proper subspaces. Each contains only finitely many $x_n$
+by independence of the characters and Skolem--Mahler--Lech as
+above. This proves the assertion without requiring an effective
+bound for the last exceptional index.
+\end{proof}

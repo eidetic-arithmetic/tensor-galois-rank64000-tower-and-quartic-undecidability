@@ -2,6 +2,8 @@
 
 Jason Gray and Nick Etz · Eidetic Arithmetic · OpenAI-assisted research drafts. Exact historical sources at Math revision `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`; earlier [connected formats](../connected-formats-and-word-transport-2026-12-27/README.md) preserved.
 
+**14:42 UTC continuation:** [Sharp side-seven swap and complete one-six-site kernel classification](side-seven-and-six-site/README.md). This is a distinct result from the earlier five-site Hasse bound; the earlier PDF is retained.
+
 ## Results in this collection
 
 - [Tensor Origin](tensor-origin/Tensor-Origin.pdf) ([source](tensor-origin/Tensor-Origin.tex)) classifies connected Hasse failures with a five-dimensional tensor site under the projected Levi condition by quartic norm obstructions for locally cyclic V4 or A4 normal closures. The norm kernel has order two; minimal examples include 5×6×6 and 5×15×15, and distinct format minima apply for restricted or entire norm quotients. [Permutation groups](tensor-origin/permutation-groups.tex) gives 5×6×6 for the four-cycle and 5×8×8 for a literal swap under the stated connected joint stabilizer and finite-place hypotheses. Also contains conditional digit/automaticity and arithmetic interpretation work; not a general solution of rational tensor comparison or Hilbert's tenth over Q.

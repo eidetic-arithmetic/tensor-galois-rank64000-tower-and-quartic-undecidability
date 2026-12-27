@@ -1,0 +1,4 @@
+Modulo 59 at roots 8, 10, both Lie matrices have rank 142 of 147.
+Cyclic ratios: [40, 31, 38, 14]
+Common slice determinants: [56, 4, 4]
+2432 equations checked in the two directions.

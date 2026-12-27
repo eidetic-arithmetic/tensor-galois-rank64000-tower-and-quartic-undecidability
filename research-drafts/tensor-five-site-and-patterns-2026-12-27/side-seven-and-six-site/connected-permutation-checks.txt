@@ -1,0 +1,2 @@
+The determinant has coefficients 1, 6, 5. All four cross-pair traces differ.
+Both directions give 216 slice identities for 27 choices of multipliers.

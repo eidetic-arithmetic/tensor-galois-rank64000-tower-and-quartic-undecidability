@@ -1,0 +1,212 @@
+\section{A criterion for the prescribed answers}\label{sec:fixed-support}
+We now keep the given predicates fixed. The tests below take
+place entirely on the successful times. They apply to
+arbitrary unary observations, with no assumption about a
+machine, a number field or recursiveness.
+
+Let $P_1,\ldots,P_b$ be unary predicates on $\N$, and let
+$E$ be their union. More generally we may take any definable
+$E$ containing the union. Use the structure
+\[
+      \mathcal E=(E,\ P_1,\ldots,P_b,\enspace
+              \text{restrictions of Presburger relations}).
+\]
+In particular its quantifiers run only over $E$. By
+Lemma~\ref{lem:bounded-E} it carries the full induced structure.
+All fixed natural parameters are available through Presburger
+relations. A set $C\subseteq E$ is \emph{shattered} if for some
+one formula $\phi(x,z)$ of $\mathcal E$ with a \emph{single}
+object variable $x$ and a fixed length parameter tuple $z$,
+\[
+  \forall\ \text{finite }F\subseteq C,\quad
+  \{\{x\in F:\phi(x,z)\}:z\in E^{|z|}\}=2^F .
+\]
+We require all finite subsets of the specified set $C$ to admit
+every pattern. Shattering arbitrarily large unrelated finite
+sets would be a weaker condition.
+
+\begin{thm}[Arithmetic on a fixed unary expansion]\label{thm:fixed-support}
+For $(\N,+,P_1,\ldots,P_b)$ the following criteria are exact.
+\begin{enumerate}
+\item An interpretation of $\ar$ exists if and only if
+$\mathcal E$ has a definable shattered $C$ for which some
+$R_h(C)$ is infinite.
+\item Multiplication on $\N$ is definable if and only if
+some $B_m(E)$ is syndetic and $\mathcal E$ shatters $E$.
+Equivalently some definable shattered $C$ has a syndetic
+$B_m(C)$.
+\end{enumerate}
+In particular arithmetic is interpretable in the original
+expansion exactly when it is interpretable in $\mathcal E$.
+\end{thm}
+
+\subsection{Finite patterns give finite calculations}
+Let $C$ be definable and shattered. Every finite subset of $C$
+can be specified \emph{exactly} by one tuple, using an extra
+upper cutoff in $C$ and shattering the initial segment through
+that cutoff. The empty set is harmless. If $R_h(C)$ is infinite,
+the nonnegative elements of $R_h(C)$ form a definable set $Y$
+of order type $\omega$. For definability one asks for signed
+representations above every cutoff. The coding construction in
+\S\ref{sec:support} now writes any finite table of pairs of
+elements of $Y$ into one finite subset of $C$. Use just the
+finitely many blocks for the desired table. The same decoding
+formula works for every table.
+
+This gives both arithmetic operations in the order on $Y$.
+For addition in that order ask for a finite graph from the
+initial segment ending at the second argument into $Y$, starting
+at the first argument and advancing by successor at each step,
+with prescribed last value. For multiplication start at the
+least element and advance by adding the first argument. Existence
+of the tables and ordinary finite induction prove the two
+directions. If $B_m(C)$ is syndetic, there are $g>0,h$ with
+$g\Z\subseteq R_h(C)$. Use only the labels $gn$ and the
+definable correspondence with $n$. This defines the actual
+operations on $\N$.
+
+\subsection{Locating representatives on the support}
+Suppose arithmetic is interpreted in the original expansion.
+We may choose a definable set $Y\subseteq\N^d$ of unique
+representatives by taking lexicographic minima. Some fixed
+formula $\psi(y,z)$ shatters $Y$, by coding finite subsets in
+arithmetic. We claim $Y$ is covered by finitely many rational
+affine images of powers of $E$, allowing restriction to those
+tuples giving nonnegative integers. The support is infinite
+by Theorem~\ref{thm:support}. If $B_m(E)$ is syndetic, use
+signed sums and finitely many offsets in each coordinate.
+
+Otherwise all the $B_m(E)$ have zero upper density uniformly
+on long intervals. In this case $Y$ cannot contain arbitrarily
+long progressions with any fixed nonzero direction $v\in\Z^d$.
+Indeed write $\psi$ as in Lemma~\ref{lem:bounded-E} and restrict
+$y$ to $y_0+t v$. On increasing $t$ by a common congruence
+period $M$, changes of answer require
+\[
+                   a t\in B_k(E)+u(y_0,z)+F
+\]
+as in \S\ref{sec:support}, with finitely many choices of
+$a\ne0$, fixed $k$, integral linear form $u$ and finite $F$.
+On intervals of length $L$ this allows only $o(L)$ changes,
+uniformly in $y_0,z$. Shattering would allow alternation
+at every step $M$ of a progression in $Y$.
+
+Apply the same normal form to the definition of $Y$ itself.
+Its inequalities have finitely many row vectors $a$ on $y$,
+with boundaries
+\[
+                         a\cdot y=t(e)
+\]
+for integral affine forms of restricted variables. For each
+nonspanning subset of the row vectors choose a nonzero integral
+direction perpendicular to it, scaled to preserve all
+congruences. Choose $L$ so no such direction gives a progression
+of $L+1$ points in $Y$. Choose $D$ greater than all
+$L|a\cdot v|$ for the finitely many rows and directions.
+At $y\in Y$ take the rows with a boundary at residual distance
+at most $D$ for \emph{some} assignment of restricted variables.
+They span. Otherwise one of the chosen directions preserves
+all their inequalities and every other inequality stays fixed
+for $L$ steps, for every restricted assignment. This would
+give the forbidden progression starting at $y$.
+Solve $d$ independent boundary equations with integer errors in
+$[-D,D]$, using separate restricted tuples. This proves the
+claim about affine images.
+
+Choose one preimage per representative, again by minima,
+using finitely many fixed elements of $E$ to tag the maps
+and padding to one length. The interpreted copy therefore
+has a definable domain $W\subseteq E^r$ with definable
+operations. These definitions are in $\mathcal E$ by
+Lemma~\ref{lem:bounded-E}. This proves the assertion on
+interpretability in $\mathcal E$.
+
+\subsection{Retaining only witnesses indexed by the copy}
+It remains to get a \emph{single} shattered set with enough
+recurrent sums. The coordinates of $W$ alone need not account
+for the witnesses used to read a table.
+
+Take a formula on $W^3$ whose last argument codes arbitrary
+finite binary relations on $W$. In $\mathcal E$ write it
+with a quantifier prefix and matrix of Presburger relations
+and unary colors. We choose definable nonempty sets
+$C_1,\ldots,C_l\subseteq E$, one for each successive
+quantifier, so the formula is unchanged on $W^3$ on restricting
+each quantifier to its own set. At step $j$ take all triples
+from $W^3$ and all previous choices from $C_1,\ldots,C_{j-1}$.
+For each such input choose the least witness for a true
+existential or the least counterexample for a false universal,
+using the \emph{original} suffix. When no choice is required
+use $\min E$. Let $C_j$ be the image. Backward induction on
+the prefix proves preservation.
+
+Each $C_j$ is a definable image of a finite power of $W$,
+by induction and composition. Take $C$ to be the union of all
+these sets and the coordinate images of $W$. It is definable
+and shattered in $\mathcal E$. Indeed for each of the finitely
+many maps code a finite set of preimages using arithmetic
+on $W$, and take the union of their images. This specifies
+every finite subset of $C$ with fixed parameter length.
+
+With arbitrary unary subsets of $C$ available, one can now
+read the selected table formula on $W^3$ by using the
+$C_j$ as quantifier ranges and the old colors restricted to
+$C$. If all $R_h(C)$ were finite, the rectangle argument of
+\S\ref{sec:support} would preclude coding the finite identity
+matrices on $W$. That argument only requires the coding
+formula on the chosen rows and columns. Thus some $R_h(C)$
+is infinite. This proves necessity in part 1.
+
+Finally if multiplication on $\N$ is definable, some $B_m(E)$
+is syndetic by Theorem~\ref{thm:support}. Finite subsets of
+$E$ can be coded by one natural number, which in turn has
+a bounded signed presentation from $E$ with bounded offset.
+Use a tuple from $E$ to specify it and restrict the resulting
+formula by Lemma~\ref{lem:bounded-E}. This shatters $E$
+itself and finishes part 2.
+\hfill$\square$
+
+\begin{ex}
+The subset in part 1 can be essential even with a single
+predicate. Take the recursive color realizing interpretation
+on the support of Example~\ref{ex:distinct-support}, and name
+its complement $E$ instead. This preserves interpretation
+and still precludes defining multiplication. The complement
+has density one, so $B_2(E)=\Z$. Thus $\mathcal E$ cannot
+shatter $E$, though it shatters a definable subset meeting
+part 1.
+\end{ex}
+
+\begin{cor}[The fixed global problem on successful times]\label{cor:global-traces}
+For a single bit $P$ with infinite support $E$, use on $E$
+only the restricted integer linear inequalities and congruences.
+The two criteria in Theorem~\ref{thm:fixed-support} hold in
+this language. Its theory is many-one equivalent to that of
+$(\N,+,P)$, with the linear relations specified by their finite
+coefficient lists.
+
+In particular take $E=\{n>0:P(n)\}$ from
+\eqref{eq:mixed-reading}. Multiplication on the original
+indices is equivalent to the conjunction of
+\begin{enumerate}
+\item $\Z=B_m(E)$ for some $m$, and
+\item one formula using only the indicated relations on
+successful times shatters $E$.
+\end{enumerate}
+In the first condition one can equivalently use the set of
+positive integers avoiding all the divisors in $\mathcal R$.
+\end{cor}
+\begin{proof}
+The color on $E$ is constant. Relativization works in one
+direction and the proof of Lemma~\ref{lem:bounded-E} is an
+effective translation in the other, using ordinary Presburger
+elimination for the traces. Here $1\in E$, so finite offsets
+can be absorbed by increasing $m$. The divisor avoidance set
+is $E\cup 2E$ by Lemma~\ref{lem:downset}. Replace every doubled
+summand by two summands.
+\end{proof}
+
+This is a structural boundary, with no decision algorithm for
+the two conditions asserted. For the mixed example, neither
+bounded additive width nor the required shattering follows from
+the local parity laws or from failure of automaticity.

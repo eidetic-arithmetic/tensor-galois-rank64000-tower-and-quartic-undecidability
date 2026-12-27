@@ -1,0 +1,136 @@
+\section{Four registers with a four-dimensional site}\label{sec:swap-rectangles}
+The repeated coordinate on the two larger sites can also
+be used for exchange. There is a distinction between using
+every coordinate on a pair and using every coordinate on each
+of its members.
+
+\begin{thm}\label{thm:rectangular-swap}
+For exchange with connected individual stabilizers, unit
+spectrum, agreement of rational and real answers and four
+registers, the least sorted format for arithmetic is
+$(4,4,6)$. One can take a single rational orbit, with
+\emph{every distinct pair} jointly concise. In $(4,5,6)$
+one can also make every \emph{sample} concise. Both graphs
+define both operations on the original indices without
+parameters, and are unchanged over every odd-degree field.
+\end{thm}
+
+In both cases we realize again the translation graph of
+\S\ref{sec:compact-swap}. Use the phases $\xi,\eta$ with
+denominators $4097,257$ of \S\ref{sec:exchange-445}.
+Write $K(z)$ for multiplication by the unit complex number
+$z$ on a real plane, and $A_n$ for the matrix there, with
+the phases indicated in each construction. We will use the
+following calculation for a pair $i\ne j$. To extend
+the two arrows from the input maps to a common output
+map when the output changes are $L_i,L_j$, the original
+output action $D$ must satisfy
+\[
+ L_j D L_i^{-1}=L_i D L_j^{-1},\qquad
+       D(L_i^{-1}L_j)D^{-1}=L_j^{-1}L_i.
+\]
+The two equations are equivalent. The input maps determine
+$D$ uniquely for a concise model tensor.
+
+\subsection{A moving output line}
+Take $Z_1=(r,z)$ of \S\ref{sec:exchange-445} and read
+\[
+              T_n=\big(\xi^n r,\ (A_n\otimes I)z\big)
+                     \quad\text{in }\Q(i)\oplus(U\otimes V)
+\]
+with phases $\xi,\eta$ themselves. Its output support has
+dimension five. Two distinct lines $\Q\xi^i,\Q\xi^j$ span
+$\Q(i)$ by nontorsion. These are concise inputs and the
+pair is jointly concise. Each individual stabilizer is an
+extension of the old connected stabilizer by the connected
+group of maps fixing the five-space pointwise. Every output
+embedding here extends to an invertible rational change from
+one fixed embedding.
+
+In any swap the two inputs belong to one stabilizer of $Z_1$
+and give its unique action on the abstract five-space.
+The cross four-space is common, with action $c(g\otimes k)$
+before changing the output. The two arrows agree there
+exactly when $g$ reverses $A_i^{-1}A_j$. On the remaining
+plane one need only interchange $\xi^i,\xi^j$, multiplying
+both by $c\det g$. These prescriptions always give one
+invertible map. Hence the graph is precisely that of the
+five-register connected construction of
+\S\ref{sec:connected-445}, now homogeneous on four registers.
+The minimum follows since Theorem~\ref{thm:smallreal}
+requires every site to have size at least four, and
+Theorem~\ref{thm:exchange-five}
+requires a largest site of size at least six.
+
+\subsection{Two rotations on one four-space}
+Now take rational planes $U,V$ with determinant matrix $J$,
+and identify $U\otimes V$ with the matrices $w=u v^t$
+and their linear combinations. Use the format $(4,5,6)$
+with product
+\begin{equation}\label{eq:456}
+ Z((x,y),(s,w))=(s x,\ w J y,\ s y+w^t J x)
+                \in U\oplus U\oplus V .
+\end{equation}
+Each input acts faithfully and the outputs span. The full
+stabilizer, over any extension, has parameters
+$g\in\GL(U)$, $k\in\GL(V)$ and $c\ne0$. Its actions are
+\begin{align*}
+ (x,y)&\longmapsto(gx,ky),&
+ (s,w)&\longmapsto(cs,(c/\det g)\,g w k^t),\\
+ D&=c\big((\operatorname{diag}(1,\det k/\det g)\otimes g)
+                                      \oplus k\big).
+\end{align*}
+In particular it is connected.
+
+To verify completeness, a first-input slice has rank three
+on either nonzero pure block, and four on a mixed vector.
+Indeed for $x,y\ne0$ the map $w\mapsto(wJy,w^t Jx)$ has a
+one-dimensional kernel and the scalar contributes the
+independent first component. Thus the two blocks are intrinsic
+as an unordered pair. Their image spans meet in the last
+$V$. Modulo this $V$ the second-input kernels on the two
+blocks are respectively $\{s=0\}$ and $\{w=0\}$. Their
+dimensions exclude exchange and force the second input to
+preserve its two summands. The three output summands are
+now intrinsic by multiplying pure blocks. The scalar input
+forces output actions $cg,ck$ on the first and last.
+The last action gives the indicated map on $w$ since
+$g^t J g=(\det g)J$. The middle action follows by the same
+identity for $k$. These changes work by substitution.
+
+Set
+\[
+                   P_n=K((\xi\eta)^n),\qquad
+                   Q_n=K((\xi/\eta)^n),\qquad
+             L_n=(P_n\otimes Q_n)\oplus A_{2n} .
+\]
+Read $L_n Z$ using the original phases in $A_{2n}$. The four
+registers consist of the two real coordinate pairs of
+$\xi^{2n},\eta^{2n}$. Indeed the product-to-sum identities
+make every entry of $P_n\otimes Q_n$ linear in these four
+coordinates. Thus all changes are rational, the state has
+unit spectrum, and each sample is concise in one orbit.
+
+Let $d=j-i\ne0$. On the first four coordinates the two-arrow
+condition requires the diagonal matrix
+$\operatorname{diag}(1,\det k/\det g)$ to reverse $P_d$
+and $g$ to reverse $Q_d$. Initially the two requirements
+have reciprocal scalar factors by equality of pure tensors.
+Taking traces on the first plane removes those factors,
+since $P_d$ has nonzero trace by nontorsion.
+The diagonal condition says $\det k=-\det g$. The second
+condition makes $g$ multiplication by $p+q i$ followed
+by conjugation, of determinant $-(p^2+q^2)$, where here $i$
+denotes the imaginary unit. The last two coordinates require
+$k$ to reverse $M=A_{2i}^{-1}A_{2j}$. Its possible determinants
+are $\Delta v^2-u^2$ in a cyclic basis, where
+$\Delta=(\Tr M)^2/4-1$. Combining all the conditions gives
+exactly \eqref{eq:exchange-3squares}. Conversely the indicated
+reversors give both arrows with $c=1$.
+
+The calculations of \S\ref{sec:exchange-445} at the positive
+gap $2|d|$ now give equivalence to $\Delta>0$ over $\Q$ and
+$\R$, also over odd-degree fields. The squared phases remain
+independent modulo torsion, so the graph proof applies without
+change. This completes Theorem~\ref{thm:rectangular-swap}.
+\hfill$\square$

@@ -1,0 +1,164 @@
+\section{Which extra tests on blocks of digits give arithmetic?}
+\label{sec:digit-extensions}
+There is an exact alternative behind the use of distant
+digits. It does not require missing congruence classes,
+number fields, effectiveness or any bound on the arity.
+For $b\ge2$ let $V_b$ return the largest power of $b$
+dividing a positive integer, with $V_b(0)=0$.
+By a $b$-automatic relation we mean a finite automaton on
+the simultaneous base-$b$ expansions of a tuple of naturals,
+with zero padding.
+
+\begin{thm}\label{thm:digit-extension}
+Expand $(\N,+,V_b)$ by a finite family of relations, each
+of arbitrary finite arity. Suppose membership in each relation
+is unchanged on multiplying \emph{all} its inputs by $b$.
+\begin{enumerate}
+\item If all the relations are $b$-automatic, the theory is decidable.
+\item If even one is not $b$-automatic, multiplication on the
+original indices is definable without parameters.
+\end{enumerate}
+The same holds with simultaneous scaling by any fixed positive
+power of $b$, including when scaling by $b$ acts by a permutation
+of finitely many colors.
+\end{thm}
+
+We prove a word version. On the ordered positions
+$0,1,2,\ldots$ allow quantification over finite sets.
+A finite word on an interval $[x,y)$ is given by a fixed
+number of such tracks, one per letter, partitioning the
+interval. Suppose that for a language $\mathcal L$ on a
+finite alphabet one can ask whether such a word belongs to
+$\mathcal L$, independently of its starting position.
+
+\begin{lem}\label{lem:digit-word}
+If $\mathcal L$ is not regular, addition and multiplication
+of positions are definable. For any finite family of regular
+languages the expanded weak monadic theory is decidable.
+\end{lem}
+
+\subsection{Reading the length needed to distinguish two words}
+For words $u,v$ distinguishable by some continuation, put
+\[
+ e(u,v)=\min\{|w|:\ \text{exactly one of }uw,vw
+                                      \text{ belongs to }\mathcal L\}.
+\]
+Let $g(k)$ be the maximum of $0$ and the finite $e(u,v)$
+for $|u|,|v|\le k$. This function is nondecreasing and
+unbounded. Otherwise the finitely many answers on
+continuations up to a fixed length distinguish all distinct
+right languages. These give a finite automaton by starting
+with the empty prefix, appending one letter for a transition,
+and testing the empty continuation for acceptance.
+
+Although position addition is still unavailable, we can
+define the relation
+\begin{equation}\label{eq:extension-length}
+                 x\le y,\qquad z=y+g(y-x).
+\end{equation}
+Allow two words starting anywhere from $x$ through $y$,
+both ending at the cut $y$. A continuation on $[y,t)$ is
+shared by using the same tracks there. Distinguishability is
+an existential question over $t$ and the tracks. Take the
+least such $t$ for each distinguishable pair and then the
+greatest endpoint obtained, including $y$ as a default.
+The two prefixes may have different lengths. Only comparisons
+of endpoints have been used.
+
+\subsection{Storing positions arbitrarily far to the right}
+Put $J=\{k>0:g(k)>g(k-1)\}$. We can ask $y-x\in J$
+by comparing the endpoints in \eqref{eq:extension-length}
+for $x$ and its successor with $y$ fixed.
+Fix a variable ceiling $d$. We will store any finite
+nonempty list of labels from $[0,d]$ above any previously
+used positions.
+
+If $J$ is not ultimately periodic, for any distinct $i,j\le d$
+there are arbitrarily large $y$ with
+\[
+                    (y-i\in J)\ \ne\ (y-j\in J).
+\]
+Otherwise $|i-j|$ would be an eventual period. To store
+$j$, take one such position against each other label,
+recording the answer for $j$ on a second track. For a
+single label use one arbitrary position above $d$.
+Mark the first position of each row. Exactly one candidate
+must give all its recorded answers.
+
+If $J$ is ultimately periodic, it is infinite since $g$
+is unbounded. There are constants $D,B>0$ such that
+$g(k+B)>g(k)$ for $k\ge D$. For $y>d+D$ the endpoint
+\[
+                            z=y+g(y-j)
+\]
+therefore identifies $j$ up to a consecutive interval of
+at most $B$ candidates. Record also $j\bmod B$ using a
+fixed number of tracks. Residues of positions are definable
+by a periodic coloring of a finite initial segment.
+For each label mark the two endpoints, with the next pair
+starting beyond both. We may take $y$ so large that $z>y$.
+
+Both methods work for tuples by storing a fixed number
+of successive labels per row. All choices are finite.
+Require uniqueness at each decoding and mark row starts.
+Use the computation in Theorem~\ref{thm:lists} on positions,
+first for addition by successor, then for multiplication
+by addition. This proves the positive part of
+Lemma~\ref{lem:digit-word}. A regular interval test is
+already weak monadic by recording the states of an accepting
+run on the interval. The negative part follows by the finite
+word decision procedure \cite{Buchi}.
+\hfill$\square$
+
+\subsection{Returning from positions to the given numbers}
+In $(\N,+,V_b)$ the positions are the powers $b^i$ in order.
+Tests of digits are definable. For example to read digit $a$
+at $u=b^i$, write $n=h+au+r$ with $r<u$ and $h=0$ or
+$V_b(h)\ge bu$. Finite sets of positions are just numbers
+using digits zero and one. Conversely $V_b$ and addition
+are automatic in these digits, including for composite $b$.
+
+For a relation on $s$ naturals use the language of digit
+columns from $\{0,\ldots,b-1\}^s$ giving membership, least
+significant first. To test a word on $[x,y)$ take the actual
+numbers with these digits in their given positions and zeros
+elsewhere. Compared to starting at zero the tuple is scaled
+by $b^x$, so the test is exact. Nonautomaticity gives a
+nonregular language. By Lemma~\ref{lem:digit-word} we have
+arithmetic on positions. In that arithmetic the base-$b$
+digit relation is definable, for exponentiation is arithmetically
+definable. Thus the map sending a number $n$ to position $n$
+is definable by agreement of every digit of the number with
+the internal digits of the position. Transport multiplication
+along this map. In the automatic case the usual finite word
+procedure handles quantifiers, with extra zero columns for
+longer witnesses.
+
+For invariance under $b^r$ use that base. Grouping $r$ digits
+preserves automaticity in both directions. The powers with
+exponent divisible by $r$ are recognizable on the original
+positions, giving $V_{b^r}$ from $V_b$. This proves
+Theorem~\ref{thm:digit-extension}.
+\hfill$\square$
+
+\begin{cor}\label{cor:automatic-boundary}
+An \emph{arbitrary} expansion of $(\N,+,V_b)$ defines
+multiplication if and only if it defines some unary subset
+unchanged by multiplication by $b$ which is not $b$-automatic.
+One can equivalently allow relations in any finite arity.
+\end{cor}
+\begin{proof}
+For necessity use the numbers whose positive base-$b$ digits
+consist of exactly two ones, at a distance which is a
+positive square. This is arithmetical. On words starting
+and ending with the ones its language is not regular,
+since the allowed distances have unbounded gaps. Theorem
+\ref{thm:digit-extension} proves sufficiency.
+\end{proof}
+
+For instance the bit of \eqref{eq:mixed-reading} is unchanged
+by multiplying the positive time by four or by five, by
+Lemma~\ref{lem:downset}. Its nonautomaticity alone now
+suffices for the conclusions with $V_2$ or $V_5$ adjoined.
+In the absence of a digit system this argument gives no
+way to quantify the tracks.

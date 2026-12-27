@@ -1,0 +1,352 @@
+\subsection{The unrestricted normalizer criterion}
+\label{sec:permutation-groups}
+
+The normalizer in the preceding argument gives a classification
+in every prescribed dimension. Put $G=\GL(V)$ over a field $k$
+of characteristic zero. Let $P$ be a closed subgroup containing
+the scalars, and set $W(P)=N_G(P)/P$.
+
+\begin{thm}[All finite permutation actions at one site]
+\label{thm:permutation-groups}
+In a three-site list with first site $V$, let $P$ be the
+projection of its full pointwise stabilizer. Each permutation
+implementable geometrically determines a point of $W(P)(k)$.
+The assignment is a homomorphism. Its point gives the full
+coset of possible first-site maps. Over every extension a
+permutation is possible exactly when its coset has a point.
+
+Conversely if $\dim V\ge3$, every finite subgroup
+$D\le W(P)(k)$ occurs faithfully, with exactly its regular
+permutation action on $|D|$ distinct concise tensors.
+The joint and all individual stabilizers project onto $P$,
+with connected kernels. Thus they are connected if $P$ is.
+The projection from the group preserving the unordered set
+onto the preimage of $D$ even has a group section.
+
+In particular for a literal swap, the possible nonidentity
+cosets are precisely the rational involutions of these
+normalizer quotients. For a specified connected $P$, the
+obstructed classes in $H^1(k,P)$ are exactly the boundaries
+of such involutions with nontrivial boundary.
+\end{thm}
+
+\begin{proof}
+The full transporter of a permutation is a translate of
+the pointwise stabilizer. Conjugation preserves this group
+and the cosets compose as asserted. They are Galois
+invariant because the entries are separately rational.
+A prescribed rational first map in a coset lifts by the
+linear equations argument of Theorem~\ref{thm:one-site}.
+The homomorphism need not be injective for a given list.
+
+For the converse take a Chevalley line $\ell$ for $P$
+in a $\mathrm{PGL}(V)$-module $M$. Each $a\in D$ gives
+a rational line $\ell_a=a\ell$ independent of the chosen
+geometric lift. These distinct lines all have stabilizer
+$P$ in $G$. Choose rational vectors $v_a$ spanning them.
+A lift $g$ of $b\in D$ takes $v_a$ to
+$\lambda_{g,a}v_{ba}$. Individual scalar factors need not
+agree. Fix an ordering of $D$ and use the ordered tensors
+\[
+       w_a=\bigotimes_{c\in D} v_{ac}\in M^{\otimes |D|}.
+\]
+Each has line stabilizer $P$, by uniqueness of nonzero
+pure tensor factors up to scalars. Moreover
+\[
+          g w_a=\lambda(g)w_{ba},\qquad
+              \lambda(g)=\prod_{c\in D}\lambda_{g,c}.
+\]
+This is one character of the preimage of $D$, independent
+of $a$. Conversely a projective map induced by $g$ taking
+$w_1$ to $w_b$ forces $g\in bP$ already by its first
+factor, taking the identity first.
+
+Apply Theorem~\ref{thm:one-site} to the vectors $w_a$.
+The common scalar is exactly what is needed for the
+simultaneous lift. In its construction use $\alpha=1$,
+$\beta=\lambda(g)$ for the vertex scalars. The multiplicative
+sections in Lemma~\ref{lem:arrow} give the asserted group
+section. The projection kernels are connected by the
+intertwining algebra description. The swap assertion follows
+using a group of order two. For the last assertion use the
+boundary of $1\to P\to N_G(P)\to W(P)\to1$, which is the
+class of the coset itself.
+\end{proof}
+
+For instance, a permutation induces an everywhere locally
+soluble but globally insoluble coset for some connected
+$P$ exactly when the corresponding finite-order point has
+nonzero boundary in $\mathrm{Sha}^1(P)$. This is a criterion
+with the site representation fixed. Merely having nontrivial
+$\mathrm{Sha}^1(P)$ does not specify the coset or its order.
+
+\subsection{A five-dimensional site and a locally soluble permutation}
+\label{sec:quartic-permutation}
+
+Use $\Q$ and connected \emph{joint} stabilizers throughout
+this subsection. The individual stabilizers may differ.
+
+\begin{thm}[Order and format]\label{thm:quartic-permutation}
+Suppose one permutation of a list with a five-dimensional
+site is possible over every completion but impossible over
+$\Q$.
+\begin{enumerate}
+\item In Theorem~\ref{thm:quartic-hasse} the quartic field
+$K$ must have $-1$ as an everywhere local norm that is
+not a global norm. Its class is the entire obstruction.
+The permutation has even order.
+\item If another site has dimension at most seven, the
+order must be divisible by four. A four-cycle works in
+$(5,6,6)$ with connected individual stabilizers too.
+\item For a literal swap the least sorted format with a
+five-dimensional site is $(5,8,8)$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}[The sign]
+By connectedness the transporter is a torsor for the joint
+stabilizer $H$. Apply Theorem~\ref{thm:quartic-hasse} on
+the joint supports, which must retain all five dimensions
+at the specified site by Theorem~\ref{thm:hasse}.
+The projected Levi on that site is $T=\Gm\times R^1_{K/\Q}\Gm$.
+Correct to normalize $T$ as in
+\S\ref{sec:permutation-norm}. Its five lines are distinct
+and the middle line is distinguished by the relation
+between the weights. Divide by the scalar on that line.
+The four remaining multipliers $h_i$ have product
+$t=\prod h_i$, a character on the geometric normalizer
+trivial on $T$ and defined over $\Q$. The other part of the
+coset is a permutation of the four embeddings commuting
+with Galois. It has a rational lift by an automorphism of
+$K$. Thus the obstruction is exactly $t\bmod N_K K^\times$.
+The permutation order kills $t$ since the joint stabilizer
+is connected. Necessarily $t=-1$.
+\end{proof}
+
+
+\begin{proof}[Why a swap needs eight on both other sites]
+If the order is twice an odd number take the corresponding
+odd power of the given arrow. This is still locally soluble
+by taking powers of the local arrows, and still has multiplier
+$-1$. We are reduced to a permutation squaring to the identity.
+
+Suppose $\dim B\le7$ in the grading of
+\S\ref{sec:quartic-graph}. Work with a rational maximal
+torus $S$ of $H$. The size argument of
+\S\ref{sec:quartic-sizes} forces $V_4$ with a unique
+essential component. Its grade shift is nonzero and the
+kernel has order two. Every Galois orbit there has at least
+two vertices, with translations of grades by two.
+The six required matched input vertices therefore exhaust
+that component on $B$, each with multiplicity one. There is
+no room for a further orbit or further multiplicity.
+As at the minimum, two opposite grades have a single
+match each, and the other two have a pair each. Indeed the
+involution in the kernel of the shift can fix vertices in
+at most two grades, of the same parity.
+
+The Weyl group acts trivially on $A$ and hence on this
+component, since translations of a finite set are trivial.
+It thus acts trivially on $B$, with at most one further
+line. All weights on $A,B$ are simple. A Levi has trivial
+derived group, since all coroots pair trivially with these
+weights, and the action on the two inputs is faithful by
+joint conciseness. Also a unipotent element centralizing
+$S$ acts trivially on both inputs. Hence $N_H(S)=S$.
+After correcting a geometric arrow to normalize $S$, the
+resulting coset of $S$ is Galois invariant and its square
+is $S$.
+
+On the colors such an arrow induces a permutation $\pi$
+centralizing the regular $V_4$, thus in that same $V_4$.
+On the essential component its action agrees with that of
+$\pi$ in Galois, by uniqueness up to translation. Write
+$P,Q$ for the two singleton matched positions on $B$.
+Choose Galois-permuted bases of all the input weight lines,
+possible by descent on each orbit. Normalize the distinguished
+first-site scalar to one. Write $d_P,d_Q$ for the coefficients
+of the arrow from the corresponding lines to their images,
+and $h_i$ for its four first-site coefficients.
+
+Lift the difference $Q-P$ of positions to
+$\Delta\in\Z^4$ of sum two. This lift is unique since the
+grades differ by two. Under an element interchanging $P,Q$
+it becomes $\mathbf1-\Delta$, and under an element fixing
+them it stays unchanged. Form the scalar
+\[
+                       s=\frac{d_Q}{d_P}\,h^{-\Delta}.
+\]
+It is invariant on right cosets of $S$. Indeed on $S$
+the ratio on the two lines is exactly the monomial given
+by their weight difference. Thus $s$ is fixed by Galois
+elements fixing the two positions. An element interchanging
+them sends $s$ to $t^{-1}/s$, by the lift formula and
+Galois invariance of the coset.
+
+Now apply the arrow twice. If $\pi$ interchanges the two
+positions, the ratio of the two composite coefficients is
+one, while the product of the color monomials is
+$h^{\Delta+\pi\Delta}=t$. The square belongs to $S$,
+so $t=1$. If $\pi$ fixes them the square gives $s^2=1$.
+Then $s$ is rational and the Galois element interchanging
+the positions gives $t=1$ again. Both contradict the
+required sign. This proves the order restriction.
+\end{proof}
+
+\begin{proof}[One field for both examples]
+Take
+\[
+ E=\Q(\sqrt5),\qquad K=E(\sqrt{41}),\qquad
+                      u=(1+\sqrt5)/2 .
+\]
+All decomposition groups are cyclic. At two and five the
+number $41$ is a square, and at 41 the number $5$ is a
+square. The element $-1$ is a local norm from $K$ everywhere.
+At unramified primes it is a unit, at the two ramified
+odd primes it is already a square, and the real algebra
+is split.
+
+Yet $-1$ is not a global norm. We have $N_E u=-1$,
+and $u$ is a unit. At the two places of $E$ over 41 its
+residues are $7,-6$, both nonsquares since
+$\sqrt5\equiv\pm13$ and $7$ is a nonsquare modulo 41.
+Thus $(u,41)$ has exactly these two negative local signs.
+If $N_K w=-1$ then
+\[
+                 N_{K/E}w=u\,z/\bar z
+                       \qquad (z\in E^\times)
+\]
+by Hilbert 90. At each split place of $E/\Q$ the product
+of the two signs of $(z,41)$ must be the sign of $(u,41)$
+at either place upstairs. At each nonsplit place $41$ is
+a square over the completion of $E$ by local cyclicity.
+Hence the product of all signs of $(z,41)$ would be $-1$,
+contrary to reciprocity.
+\end{proof}
+
+\begin{proof}[A four-cycle at the Hasse minimum]
+Use the pencil of \S\ref{sec:hasse-rectangle} with
+$q_i=1+\epsilon\sqrt5+\delta\sqrt{41}$ and $t=1$ there.
+Denote it by $X(q)$, and let $\theta$ change $\epsilon$.
+Set
+\[
+               (U q)_{\theta i}=q_i/u_\epsilon,\qquad
+                 u_\epsilon=(1+\epsilon\sqrt5)/2 .
+\]
+Then $U^2 q=-q$. The four pencils $X(U^j q)$,
+$0\le j<4$, are distinct. Their pair sums are nonzero
+and the four within-pair ratios in each pencil are distinct.
+Thus the calculation in \S\ref{sec:hasse-rectangle}
+gives the same connected torus as full stabilizer for
+each pencil and for the list.
+
+The arrow taking each pencil to the next uses the color
+permutation $\theta$. Indeed the ratios in the ordered
+products force precisely this permutation. Write $h_i$
+for the four coefficients after normalizing the leading
+one. On the other two sites take the same map with
+permutation $\theta$ on the labels and coefficients $d$
+satisfying
+\[
+  d_{v_i}=h_i d_{u_\epsilon},\qquad
+  d_{u_{-\epsilon}}/d_{u_\epsilon}=h_i h_{\bar i}/u_\epsilon .
+\]
+Here subscripts $u_\epsilon$ on $d$ denote the two basis
+labels of that pencil. Substitution on its two kinds of
+arrows gives exactly $U$ for every $q$. Consistency requires
+$\prod h_i=-1$, also necessary by the determinant.
+Given these multipliers the common intertwiner is unique
+up to scalar, so for rational multipliers the line descends
+over the comparison field. This proves local success and
+global failure for the four-cycle.
+\end{proof}
+
+
+\begin{proof}[An actual swap on eight-spaces]
+Number the embeddings so that $\sigma=(13)(24)$ changes
+the sign of $\sqrt{41}$ and $\theta=(12)(34)$ changes
+the sign of $\sqrt5$. In $K$ put
+\[
+ w=11+5\sqrt5+(1+\sqrt5)\sqrt{41},\qquad
+ a=w/\theta w .
+\]
+Then $w\sigma w=28\sqrt5$, whence
+\[
+                    a\theta a=1,\qquad a\sigma a=-1 .
+\]
+In particular $a,a^{-1},-a^{-1},-a$ are distinct since
+$K$ is real and $a\ne\pm1$.
+
+Take the two oriented cycles of \S\ref{sec:quartic-second}
+with $+=(1234)$ and $-=(1432)$ as permutations of the colors.
+On the eight labels $(\nu,i)$ use the coefficients
+\[
+ \begin{array}{c|rrrr}
+      &1&2&3&4\\\hline
+     +&a&1&-a^{-1}&1\\
+     -&1&a^{-1}&1&-a
+ \end{array}
+ \qquad = (r_{\nu,i}) .
+\]
+Galois acts on the orientations by conjugation. The table
+is equivariant, its product around each cycle is $-1$ and
+$r_{\theta\nu\theta^{-1},\theta i}=r_{\nu,i}^{-1}$.
+Write $X=x_0 I+\sum_i x_i M_i$ for the unweighted pencil
+of \S\ref{sec:quartic-second} and $Y=x_0 I+\sum_i x_i N_i$
+for the one with
+\[
+                  N_i v_{\nu,i}=r_{\nu,i}v_{\nu,\nu i},
+              \qquad N_i v_{\nu,j}=0\quad(j\ne i).
+\]
+Both are concise and rational.
+
+Their determinants are $(x_0^4-\prod x_i)^2$ and
+$(x_0^4+\prod x_i)^2$ respectively. In either reduced
+quartic the singular locus spans $x_0=0$, since there
+$x_i=x_j=0$ for two different colors describes its
+components. Restriction to that hyperplane recovers the
+color coordinates up to a monomial map, and the terms
+$x_0 x_i x_j x_k$ kill translations. Thus after normalizing
+the leading coefficient we have a common similarity and
+a permutation $\pi$ of the colors with coefficients $h_i$.
+The determinant requires $\prod h_i=1$ for a common
+stabilizer and $-1$ for a swap.
+
+Products of four successive colors of $X$ project onto
+the individual starting lines. Comparing the two pencils
+therefore forces a permutation of the eight lines in the
+joint stabilizer. It must preserve the ratio on each arrow,
+so it fixes the four lines with coefficients different
+from one individually. These lines have all four outgoing colors, hence
+$\pi=1$. Products now fix all the lines. The diagonal
+scalings propagate around the two cycles with one free
+scalar per cycle and the sole color condition
+$\prod h_i=1$. Including the two site scalars gives a
+connected joint stabilizer.
+
+For exchange use $\pi=\theta$ and send
+$v_{\nu,i}$ to $d_{\nu,i}v_{\theta\nu\theta^{-1},\theta i}$.
+Take
+\[
+                     d_{\nu,\nu i}/d_{\nu,i}
+                               =h_i/r_{\nu,i}.
+\]
+These equations close on both cycles when $\prod h_i=-1$.
+The reciprocal identity in the table gives both arrows
+of the swap. For a tuple $h$ over the comparison field
+the linear space of these intertwiners descends, and its
+nonempty open set of invertible elements has a rational
+point over that field. Thus over every extension the
+test is precisely that $-1$ be a norm from the extended
+quartic algebra. The two pencils can be exchanged over
+all completions and cannot be exchanged over $\Q$.
+This completes Theorem~\ref{thm:quartic-permutation}.
+\end{proof}
+
+Here the individual stabilizers in the swap have extra
+components. For $X$ one can rotate both oriented cycles
+by two steps, and for $Y$ the same permutation lifts using
+diagonal corrections since the cycle products are unchanged.
+The color permutation is discrete by the determinant.
+The question with connected \emph{individual} stabilizers
+and a connected joint stabilizer calls for a separate bound.

@@ -1,0 +1,80 @@
+\subsection{The matching rectangular format}\label{sec:hasse-rectangle}
+For general three-site tensors we can save a dimension at one
+site. This also gives a shorter upper bound when a unit is
+not required.
+
+\begin{thm}\label{thm:hasseformat}
+Among three-site tensors with connected stabilizer the least
+format, in sorted dimensions, for a failure of the Hasse
+principle is $(5,6,6)$. One affine pencil in that format
+realizes the same biquadratic obstruction, hence the same
+two-register valuation predicate as in Theorem~\ref{thm:six}.
+\end{thm}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:hasse}. Use
+$K=\Q(\sqrt5,\sqrt{29})$, indexing its embeddings by
+$i=(\epsilon,\delta)$ with both signs independent.
+Write $\bar i=(\epsilon,-\delta)$ and
+$q_i=1+\epsilon\sqrt5+\delta\sqrt{29}$. On the space
+$\Q(\sqrt5)\oplus K$ write $u_\epsilon,v_i$ for the
+geometric labels. Take $x_0,x_i$ on $\Q\oplus K$. Using
+matrix units with row label first, form
+\[
+ X_t(x)=x_0 I+\sum_i x_i M_i(t),\qquad
+ M_i(t)=t E_{v_i,u_\epsilon}+q_i E_{u_{-\epsilon},v_{\bar i}},
+ \qquad t\in\Q^\times .
+\]
+The array descends by equivariance. The five slices are
+independent, with an identity slice, proving conciseness.
+Eliminating the four $v$ coordinates gives
+\[
+ \det X_t=x_0^2\left(x_0^4-
+  t^2(q_{++}+q_{+-})(q_{-+}+q_{--})\prod_i x_i\right).
+\]
+The coefficient is nonzero. The quartic is geometrically
+irreducible as a primitive linear polynomial in any $x_i$.
+Thus the $x_0$ hyperplane is intrinsic. Restricting the
+quartic there forces a permutation and scaling of the other
+four coordinates modulo $x_0$. The terms $x_0 x_i x_j x_k$
+for distinct $i,j,k$ then kill all translations by $x_0$.
+The identity slice now forces simultaneous similarity of the
+$M_i$ up to these scalings and permutation.
+
+For distinct $i,j$ the products of $M_i,M_j$ in the two
+orders are proportional precisely for $j=\bar i$. Then
+\[
+                 M_{\bar i}M_i=(q_{\bar i}/q_i)M_iM_{\bar i}.
+\]
+The four ratios are distinct, since
+$\delta\sqrt{29}/(1+\epsilon\sqrt5)$ takes four distinct
+values. Thus no permutation survives. The matrices generate
+the full matrix algebra. The products for the two pairs
+supply both off-diagonal matrix units on $u_+,u_-$ up to
+scalars, hence the two diagonal projectors. Multiplying
+by the $M_i$ isolates the directed edges of a strongly
+connected graph, giving all matrix units by composition.
+In particular the simultaneous centralizer is scalar.
+
+Normalize the leading scalar at $x_0$ to one. To compare
+with $X_1$ we need $D M_i(t)D^{-1}=h_i M_i(1)$.
+The determinant requires $\prod h_i=t^2$. Conversely take
+a diagonal $D$ with
+\[
+      D_{u_+}=1,\qquad D_{u_-}=h_{++}h_{+-}/t,\qquad
+                        D_{v_i}=h_iD_{u_\epsilon}/t.
+\]
+Indeed $D_{u_{-\epsilon}}/D_{u_\epsilon}=h_i h_{\bar i}/t$.
+Every other solution for these multipliers differs by a
+scalar. This shows geometric equivalence and gives a
+five-dimensional geometric torus as full stabilizer, counting
+the two independent site scalars.
+
+Over the ground field the tuple of multipliers must be an
+element of $K^\times$ in embedding coordinates. Conversely
+for such multipliers the line of intertwiners is rationally
+defined. Any nonzero rational point on it is invertible.
+This works over any extension, with the corresponding étale
+algebra. Thus the sole test is $t^2\in N_{K/\Q}K^\times$.
+All local tests pass, and $C_n X_{D_n/C_n}$ is a homogeneous
+reading with the required rational bit by Theorem~\ref{thm:parity}.
+\end{proof}

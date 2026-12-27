@@ -1,0 +1,147 @@
+\subsection{Keeping both individual stabilizers connected}
+\label{sec:connected-permutation}
+
+\begin{thm}\label{thm:connected-permutation}
+The minimum $(5,8,8)$ for the locally soluble swap with a
+five-dimensional site in Theorem~\ref{thm:quartic-permutation}
+is unchanged if both individual stabilizers must also be
+connected. In fact the individual stabilizers can be
+\emph{equal} to the connected joint stabilizer and every
+map taking the first tensor to the second can be a swap.
+\end{thm}
+
+\begin{proof}
+We double the two singleton spaces of the six-dimensional
+pencil. This lets the square of a matrix contribute a
+scalar that was impossible on a line.
+
+Keep $K,E,u,\sigma,\theta$ from the preceding examples,
+and write $e_i=\epsilon\sqrt5$, $f_i=\delta\sqrt{41}$ for
+the two values at color $i=(\epsilon,\delta)$. Write
+$\bar i=\sigma i$ and $u_\epsilon=(1+e_i)/2$. Thus
+$\theta$ changes the sign of $e_i$ alone.
+The eight-space has four lines $v_i$ and two planes
+$U_\epsilon$. Use a basis $w_i,w_{\bar i}$ of
+$U_{-\epsilon}$, with these labels permuted by Galois.
+Choose the linear forms $\ell_i$ on $U_\epsilon$ by
+\[
+    b_{i,\theta i}=\ell_i(w_{\theta i})=1+e_i+f_i,\qquad
+    b_{i,\sigma\theta i}=\ell_i(w_{\sigma\theta i})=1+f_i .
+\]
+Define $X=x_0 I+\sum_i x_i M_i$ by
+\[
+      M_i|_{U_\epsilon}=v_i\ell_i,\qquad
+      M_i v_{\bar i}=w_i ,
+\]
+zero on the remaining summands. The coefficients descend,
+and the identity and the independent slices give conciseness.
+
+\paragraph{The full stabilizer.}
+With $P=\prod_i x_i$ we have
+\[
+                   \det X=(x_0^4+P)(x_0^4+5P).
+\]
+Indeed eliminate the four $v_i$. The map from $U_\epsilon$
+to $U_{-\epsilon}$ in the square of the nonconstant part is
+$x_i x_{\bar i} B_\epsilon$ with
+$B_\epsilon=w_{\bar i}\ell_i+w_i\ell_{\bar i}$.
+The two-by-two matrices of the forms have determinants
+$5+2e_i$ in the corresponding orders, so
+$\det(B_- B_+)=5$. Their composite has trace
+\[
+       \sum_{\epsilon_i=+,\ \epsilon_j=-} c_{ij}=-6,
+                \qquad c_{ij}=b_{j,\bar i}b_{i,\bar j}.
+\]
+In fact the four unordered cross pairs give the distinct
+values $42\pm2\sqrt{41}$ and $-45\pm2\sqrt{205}$.
+
+As before the two reduced quartics recover the distinguished
+hyperplane, the four colors and the leading line. A similarity
+after normalizing the leading coefficient must have
+$\prod_i h_i=1$, since multiplying the pair of constants
+$1,5$ by this product preserves the pair. The lines
+$\im(M_j M_i)$ for $i\ne j$ consist of $w_j$ for
+$i=\bar j$ and $v_j$ for the two other choices. Thus
+the permutation preserves the pairing. The traces
+\[
+                   \Tr(M_{\bar j}M_j M_{\bar i}M_i)=c_{ij}
+\]
+must also be preserved. A permutation fixing every unordered
+cross pair fixes every letter by intersection, so it is the
+identity. The eight image lines then give a diagonal similarity.
+
+Writing $H_\epsilon=h_i h_{\bar i}$, every stabilizing
+similarity is scalar $z_\epsilon$ on $U_\epsilon$ and
+has coefficient $h_i z_\epsilon$ on $v_i$, where
+\[
+                       z_{-\epsilon}/z_\epsilon=H_\epsilon .
+\]
+Indeed both coefficients of $\ell_i$ are nonzero, forcing
+the same diagonal entry on both lines of the plane. These
+conditions also suffice. We have exactly the connected
+torus of the six-dimensional pencil, with the two plane
+weights repeated.
+
+\paragraph{An arrow whose square fixes the pencil.}
+Put $\alpha=5-\sqrt5$ in $E$ and
+\[
+ c=\frac{-12+7\sqrt5+(2-\sqrt5)\sqrt{41}}2 .
+\]
+Direct multiplication gives
+\[
+              c\,\sigma c=\alpha,\qquad
+              \theta\alpha/\alpha=u^2,\qquad u\,\theta u=-1.
+\]
+Use the respective conjugates $\alpha_\epsilon,c_i$.
+On each $U_\epsilon$ take $G_\epsilon$ with square
+$\alpha_\epsilon I$, equivariantly. For instance use
+$\left(\begin{smallmatrix}0&\alpha_\epsilon\\1&0\end{smallmatrix}\right)$
+in the basis $w_j+w_{\bar j},(w_j-w_{\bar j})/f_j$ with
+$\epsilon_j=-\epsilon$.
+
+Temporarily work geometrically. On the five-site take
+the map fixing the distinguished vector and sending color
+$i$ to $h_i$ times color $\bar i$, where $\prod h_i=-1$.
+On both eight-spaces take
+\[
+ D|_{U_\epsilon}=\lambda_\epsilon G_\epsilon,\qquad
+ Dv_i=\lambda_\epsilon h_i c_i v_{\bar i},\qquad
+         \frac{\lambda_{-\epsilon}}{\lambda_\epsilon}
+                              =\frac{H_\epsilon}{u_\epsilon}.
+\]
+The two ratio equations are consistent. Transport $X$
+by this triple to $Y=x_0 I+\sum x_i M'_i$. The calculation
+$D M_i D^{-1}=h_i M'_{\bar i}$ gives
+\[
+  M'_{\bar i}|_{U_\epsilon}=c_i v_{\bar i}\ell_i G_\epsilon^{-1},
+      \qquad M'_{\bar i}v_i=
+               \frac{G_{-\epsilon}w_i}{u_\epsilon c_{\bar i}} .
+\]
+All other blocks vanish. Thus $Y$ is independent of the
+choices and rational by equivariance.
+
+On squaring the five-site coefficients become $H_\epsilon$
+on both colors of that sign. On the two planes the new
+scalars $z_\epsilon=\lambda_\epsilon^2\alpha_\epsilon$
+have ratio
+\[
+ \frac{z_{-\epsilon}}{z_\epsilon}
+      =\frac{H_\epsilon^2}{u_\epsilon^2}
+                         \frac{\alpha_{-\epsilon}}{\alpha_\epsilon}
+      =H_\epsilon^2 .
+\]
+On $v_i$ the coefficient is precisely $H_\epsilon z_\epsilon$
+by $c_i c_{\bar i}=\alpha_\epsilon$. The square therefore
+fixes $X$. Also the triple normalizes its full stabilizer,
+by the displayed scalar actions on the planes and the
+pair permutation on the lines. The two stabilizers coincide
+and every forward arrow is a swap.
+
+The possible normalized first maps are exactly the indicated
+pair permutation with product $-1$, by the full stabilizer.
+A rational tuple of such coefficients in the extended
+quartic algebra gives a rational arrow by the linear
+lifting argument. Thus once again the test over every
+extension is that $-1$ be a quartic norm. Apply the field
+calculation in Theorem~\ref{thm:quartic-permutation}.
+\end{proof}

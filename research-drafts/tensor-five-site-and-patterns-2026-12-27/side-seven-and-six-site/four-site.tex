@@ -1,0 +1,443 @@
+\section{All arithmetic obstructions at a four-dimensional site}\label{sec:four-site}
+We can now classify the one-site problem in dimension four.
+A quadratic or cubic étale algebra in this section may be
+a product. We use $N_{A/B}$ for the norm, also on products,
+and write $N_{A/B}A^\times$ for its image on units. In tests
+over an extension every displayed algebra is extended as well.
+
+\begin{thm}[One site of dimension four]\label{thm:four-site}
+Let $H$ be the connected component of a simultaneous
+three-site stabilizer over a field $k$ of characteristic zero.
+If one site has dimension at most four there is a single
+type of test for neutrality of its torsors over every extension.
+Apart from a constant test, a quadratic norm or comparison to
+a fixed quaternion as in Theorem~\ref{thm:scalar}, the list is
+\begin{enumerate}
+\item a cubic norm $t\in N_{L/k}L^\times$,
+\item a relative norm up to a scalar
+\[
+                 t\in k^\times N_{K/F}K^\times,\qquad
+                 t\in F^\times,\quad [K:F]=[F:k]=2,
+\]
+\item comparison of two quaternions \emph{after restriction}
+to a quadratic étale $F/k$,
+\[
+              (f,g)\otimes_k F\simeq D_0\otimes_k F.
+\]
+\end{enumerate}
+In the third case both quaternions come from the base.
+The étale algebras and target $D_0$ are fixed by $H$ and
+the site representation. The varying scalars belong to the
+field of the torsor, with the indicated two coordinates in
+case 2. Each type is realizable by a single tensor comparison
+with one site of dimension four and connected stabilizer.
+\end{thm}
+All statements about stabilizers allow passage to joint
+supports. Restriction to the supports has connected kernel
+with a filtration by vector groups and general linear groups,
+and detects neutrality.
+
+\begin{thm}[Two sites of dimension four]\label{thm:two-four}
+If two sites have dimension at most four, the cubic alternative
+is unnecessary. With these two bounds the relative norm of
+part 2 fits in $(4,4,5)$ with connected stabilizer. For a
+single tensor with \emph{connected} stabilizer the only tests
+needed are those of Theorem~\ref{thm:scalar} and part 2,
+regardless of the third dimension. Without connectedness
+the restricted quaternion comparison of part 3 is realized
+in $(4,4,7)$. For lists it is realized by two tensors in
+$(4,4,6)$ with connected common stabilizer. These output
+dimensions seven and six are the least for the proper
+orthogonal projection with nonsplit discriminant on
+two four-spaces, for a single tensor and a list respectively.
+\end{thm}
+
+\subsection{The missing projections}
+Use Lemma~\ref{lem:projection} at the bounded site and its
+projected Levi $R$, with the saturated lattice $M$ and faithful
+action $\Gamma_0$ of \S\ref{sec:smallreal}. There the full
+lattice, groups of order at most two and the transitive
+Klein group were treated already, including inner forms.
+What remains has four distinct labels, rank three and an
+action of order greater than two. Indeed a rank at most two
+leaves at most a line besides the scalars.
+
+If a three-cycle occurs, its augmentation plane together
+with the constants gives the whole cocharacter space, hence
+\[
+                           x_1+x_2+x_3=3x_4 .
+\]
+In particular the fourth label is fixed. With no roots,
+subtracting the fourth coordinate gives the norm-one torus
+of the cubic algebra of the first three letters, together
+with a scalar. Hilbert 90 gives part 1. With a root, its
+reflection is a transposition on those three letters and
+conjugation supplies all of them. The three-space and the
+line descend, since the correcting elements and the Levi
+preserve them. In these blocks $R$ is the entire group
+$\det A=c^3$ by dimension, with $c$ on the line. This is
+a scalar times a split $\mathrm{SL}_3$, with trivial first
+cohomology.
+
+The remaining action is a 2-group. On four letters it
+contains two independent transpositions or a four-cycle.
+In either case
+\[
+                           x_1+x_2=x_3+x_4
+\]
+up to relabelling. For independent transpositions the two
+differences must occur to separate the labels. For a four-cycle
+the faithful plane is its quarter-turn plane. These determine
+the lattice by saturation. Center the weights to
+$\pm a,\pm b$ as in \S\ref{sec:exchange-lower}, and call
+the two opposite pairs the planes.
+
+With no roots the group is the torus
+\[
+           \{u\in K^\times:N_{K/F}u\in k^\times\}.
+\]
+Here $K$ is the algebra of the four labels and $F$ that of
+the two pairs. The norm followed by quotient by the base
+scalars maps $\operatorname{Res}_{K/k}\Gm$ onto
+$(\operatorname{Res}_{F/k}\Gm)/\Gm$ with this kernel.
+Hilbert 90 twice gives exactly part 2.
+
+The roots are among the differences of labels. For long
+roots alone there is a full matrix group on each rooted
+plane, and just the quadratic unit torus on an unrooted one,
+with the two determinants equal. Indeed the planes are
+preserved by the connected group and the determinant relation
+holds on its maximal torus. Dimension gives equality.
+If both are rooted this is the subgroup of
+$\operatorname{Res}_{F/k}\GL_2$ whose determinant is in
+the scalar torus. Its first cohomology is trivial by the
+same exact sequence, since determinant is onto on points.
+With just one rooted plane, both planes descend separately
+and the condition is $\det A=N(u)$. Again determinant on
+the rooted plane gives surjectivity, so all classes are neutral.
+
+If a short root occurs, both pairs of short roots occur by
+the odd permutation in the action. A long root in addition
+gives all roots. The representation is then the standard
+four-space of type $C_2$ and its invariant alternating line
+descends. This gives the full symplectic similitude group by
+dimension, with trivial first cohomology. With just the short
+roots, over the algebraic closure the two $\mathrm{SL}_2$
+factors in the simply connected cover act by the tensor
+product of their planes. This follows also from the two
+strings of length two in either direction in the rectangle
+of weights. The unique invariant symmetric line descends,
+giving a nonsingular quadratic form $q$. Thus $R$ is the
+proper similitude group $\operatorname{GSO}(q)$, again by
+dimension. Here proper means determinant equal to the
+square of the multiplier.
+
+\subsection{What the orientation remembers}
+Let $F$ be the discriminant algebra of $q$. For
+$q=\langle a,b,c,d\rangle$ its even Clifford algebra is
+\[
+               C_0(q)\simeq(-ab,-ac)\otimes_k F .
+\]
+Indeed the first basis vector multiplied by the second and
+third gives the two generators, and the product of all four
+generates the center. There is an exact sequence
+\[
+  1\longrightarrow \Gm\longrightarrow\operatorname{GSO}(q)
+    \longrightarrow
+    \operatorname{Res}_{F/k}\operatorname{Aut}_F C_0(q)
+    \longrightarrow1 ,
+\]
+where the last term denotes the restriction of the algebra
+automorphism group over $F$. A similitude $s$ of multiplier
+$\mu$ sends $v w$ to $\mu^{-1}s(v)s(w)$. It fixes the
+central volume precisely when proper. Its kernel consists
+of scalars since on the bivectors it acts by
+$\mu^{-1}\Lambda^2s$. The target is connected of dimension
+six and the source has dimension seven, giving surjectivity.
+
+This detects neutrality by Hilbert 90. On twisting, $q$
+becomes a quadratic form $q'$ with the same discriminant
+algebra and an identification of centers. Indeed its value
+line twists by the multiplier and one chooses a basis of
+that line. Even Clifford multiplication transforms by the
+displayed formula. Scaling the form does not change the
+algebra, and either identification of the center gives the
+same class over $F$ by the diagonal formula. Applying that
+formula to $q'$ proves part 3, including the restriction on
+both entries.
+
+\subsection{Why a second small site removes the cubic}
+We may assume both bounded dimensions are four. Work on
+joint supports, and use the notation $b_i,r_i$ of
+\eqref{eq:component-rank}. If the other four-site projection
+is already handled by \S\ref{sec:smallreal}, use it.
+Otherwise both ranks are three.
+
+Suppose the first site has the triangle and its center.
+A zero-one cocharacter there is constant by the mean
+equation. Thus forgetting the second site gives one connected
+component. The common rank is four, so forgetting the first
+also gives one component. In particular the joint characters
+over $\Q$ are spanned by either site's weights together with
+the other site's scalar direction. The kernels of these two
+projections on the common finite action are trivial, since
+the two site means are fixed. Consequently a three-cycle acts
+on both sites, and each has a triangle and its center.
+
+Use the sites as inputs, with output labels their sums.
+Their two difference lattices are equal. Indeed any two
+second-site labels are joined by a chain alternating between
+second-site and output vertices when forgetting the first.
+At each shared output the difference is a difference of
+first-site labels. Interchange the inputs for the reverse
+inclusion. After subtracting the centers each triangle with
+its center has labels $0,u,\zeta u,\zeta^2u$ for the same
+order-three operator $\zeta$ on the common plane. Equality
+of the lattices says that their two generators differ by a
+unit of $\Z[\zeta]$, hence by a signed power of $\zeta$ by
+the norm $a^2-ab+b^2$.
+
+Thus after relabelling the lists coincide up to an overall
+sign. Equalities of two input sums impose no condition on
+the values assigned to the first list. Indeed after cancelling
+the center, the coefficients of the three triangle vectors
+in such an equality must all be equal. Their sum has absolute
+value at most two and is therefore zero. Copy arbitrary values
+on the first list to the second with the indicated sign,
+giving the center value zero on both after subtracting
+constants. The output values are then consistent. By
+\eqref{eq:edges} this contradicts the mean equation.
+
+\subsection{The orthogonal case on two four-spaces}
+For the remaining square, the same two graphs are connected.
+A proper component indicator on the four-site would have to
+take one letter from each pair. An independent flip or a
+quarter turn gives a distinct translate overlapping it,
+impossible for components. Thus the common rank is four.
+As before both centered weight planes coincide and their
+difference lattices are equal. In fact the two squares
+coincide. In the absence of a four-cycle the independent
+flips generate the action. The other square has
+two opposite pairs. If the pairs are each preserved, they
+lie on the two axes and equality of the lattices fixes their
+lengths. If the pairs are interchanged by a flip, the action
+on that square is regular Klein, already handled by
+\S\ref{sec:smallreal}. For a quarter turn write the two
+directions of the second square as $(u,v),(-v,u)$ in the first
+basis. The difference lattices have equal covolumes, so
+$u^2+v^2=1$. The two sums $u+v,u-v$ are integers of the same
+parity by inclusion in the first difference lattice
+$\{(i,j)\in\Z^2:i+j\ \text{even}\}$. Thus $u,v$ are integers
+and the squares agree.
+
+If the short-root case occurs, the two four-spaces are the
+same tensor product representation of the two simple factors,
+up to their scalar actions. A root cannot disappear on the
+second site since all the centered characters are present
+there. Their tensor product is multiplicity free, with
+summands of dimensions $1,3,3,9$. Explicitly these are the
+scalar form, the two alternating three-spaces and the
+traceless symmetric tensors, by taking the symmetric and
+alternating squares of the two planes separately.
+The action includes an odd permutation of the four labels,
+so it exchanges the two short root pairs, hence the two
+three-spaces. For a single tensor the kernel of the output
+map is therefore a sum of these summands which takes both
+three-spaces or neither. Each such kernel is preserved by
+an improper orthogonal map acting simultaneously on both
+inputs in the chosen identifications. It gives a stabilizer
+element outside the proper projected Levi, even allowing
+the unipotent radical. Indeed a unipotent radical on the
+first input has a nonzero fixed space invariant under the
+Levi and therefore acts trivially by irreducibility.
+This contradicts connectedness of the full stabilizer.
+It proves the exclusion in Theorem~\ref{thm:two-four}.
+
+For the dimension assertion one can start directly with
+a proper orthogonal projection of nonsplit discriminant.
+The Weyl group acts regularly on the four weights and
+Galois exchanges the two simple factors, so the combined
+action is dihedral of order eight. The first graph argument
+still applies. In fact the second input must see both simple
+factors. Otherwise their missing factor acts trivially on
+that input and the other one must too, by Galois. The
+first input is irreducible, so each tensor then only
+maps copies of that four-space to copies of it. Arbitrary
+changes of that space preserve the common kernel and
+enlarge the projection. If both factors act, the second
+input has either the same tensor product or a sum of their
+two standard planes. In the latter case the two pairs of
+weights on the simple factors are half the diagonals
+of the first square. The first graph gives a joint torus
+of rank four, and both sites have rank three, so the other
+graph is connected too. This contradicts equality of the
+difference lattices. Thus the same $1,3,3,9$ decomposition
+applies. Below output dimension six only copies of the scalar
+can occur for a list. Their common kernel allows arbitrary
+changes of the first input with the contragredient changes
+of the second. At dimension six a single tensor would keep
+just the alternating square, whose kernel again allows
+every simultaneous change of the inputs.
+
+\subsection{Explicit realizations}
+\paragraph{The relative norm.}
+Take $V=K$ and write the nonidentity relative involution
+as a bar. Choose $c\in K^\times$ such that $c/\bar c$
+has four distinct geometric coordinates. This is a nonempty
+open condition in the four-space over an infinite field,
+as is seen after splitting $K$. Over a splitting field
+for $F$ write $V=U\oplus W$ for the two planes. Use the map
+\[
+ \begin{split}
+ Z_t(v,v')&=\big(\Tr_{K/k}(tc\,v\bar v'),\ B(v,v')\big),\\
+ B((x,y),(x',y'))&=x\otimes y'+x'\otimes y .
+ \end{split}
+\]
+The four-space of cross products descends inside $S^2 V$,
+with the factors exchanged when the planes are exchanged.
+The input and output dimensions are $4,4,5$.
+
+The proof of Proposition~\ref{prop:445} applies over the
+splitting field. The two scalar blocks are off-diagonal in
+the four idempotents, with inverse proportional to the
+original block and disjoint asymmetry spectra by the choice
+of $c$. Thus the cross slices are recovered from low ranks.
+After comparison the input maps are proportional to one
+another and commute with the asymmetry with four distinct
+eigenvalues. Its centralizer is the multiplication algebra
+$K$, as is checked in the idempotents. Hence over the base
+the two maps are multiplication by $z$ and $b z$ for
+$z\in K^\times$, $b\in k^\times$. Comparison from $Z_t$
+to $Z_1$ requires exactly
+\[
+                       N_{K/F}(z)/t\in k^\times .
+\]
+The cross coordinates then transform by the induced invertible
+map and the output is forced. The stabilizer is the product
+of a scalar and the connected torus of part 2. This proves
+the claimed realization even for conjugate planes.
+
+\paragraph{Restricted quaternions.}
+Write $F=k[\sqrt{\delta}]$ as an étale algebra. Use the forms
+\[
+                   q_{f,g}=\langle 1,-f,-g,\delta fg\rangle .
+\]
+They have discriminant $\delta$ modulo squares and even
+Clifford algebra $(f,g)\otimes_k F$. Fix a presentation
+$(f_0,g_0)$ of $D_0$. For two such forms the transporter
+of similarities with the prescribed identification of
+centers is a torsor for the proper similitude group.
+It is nonempty geometrically, since a reflection exchanges
+the identifications. The exact sequence above says that
+it has a point if and only if the two quaternions agree
+over $F$. The same holds without the orientation condition,
+since there is also a reflection over the base field.
+
+In format $(4,4,7)$ take
+\[
+                         (v,w)\longmapsto(q(v,w),v\wedge w).
+\]
+Its nonzero input pairs with zero output are exactly the
+proportional pairs on the isotropic quadric. Thus over
+the algebraic closure the two comparing maps agree
+projectively on that quadric, which spans the space and
+is irreducible. The eigenspaces of their quotient force
+proportionality on the entire space. The quadric determines
+the form up to scale. Conversely every similarity works
+and the output change is forced. This realization keeps
+both components of the similitude group.
+
+For the connected list of format $(4,4,6)$ fix a volume
+form $\omega$. Let $J(r,s)=\omega(r\wedge s)$ on the
+bivectors and define $H_{f,g}$ by
+\[
+               J(H_{f,g}r,s)=(fg)^{-1}(\Lambda^2 q_{f,g})(r,s).
+\]
+Here $\Lambda^2 q$ denotes the induced pairing by two-by-two
+minors. Use the ordered pair of maps
+\[
+                    v\wedge w,\qquad H_{f,g}(v\wedge w).
+\]
+The first forces the two input maps to be $s$ and $b s$,
+since its zero pairs are the dependent pairs. The output
+is then $b\Lambda^2 s$. The second asks that $\Lambda^2 s$
+intertwine the two $H$'s. Since it scales $J$ by $\det s$,
+this says that the second exterior power of the pulled-back
+target form equals $f_0g_0\det(s)/(fg)$ times that of the
+source. An invertible map with scalar second exterior power
+preserves every two-plane, hence is scalar. Thus the
+pulled-back form is $\mu q_{f,g}$ with
+$f_0g_0\det s=\mu^2fg$, exactly the proper comparison.
+The common stabilizer is a scalar times the proper similitude
+group and each tensor is concise. When reading a sequence
+one can multiply \emph{both} tensors by $fg$ to clear the
+denominator.
+
+For a connected realization with the first site prescribed,
+fix a volume form $\omega$ and take the projective vector
+\[
+                 [\,q_{f,g}\otimes q_{f,g},\; fg\,\omega\,]
+       \quad\text{in}\quad
+   \mathbb P\big((S^2(S^2V^*)\oplus\Lambda^4 V^*)\otimes\det V\big).
+\]
+The determinant twist makes this a projective linear group
+module. Pulling the target back to the source requires
+$q_{f_0,g_0}\circ s=\mu q_{f,g}$ and
+$f_0g_0\det s=\mu^2 fg$. This selects the proper component
+for the chosen volume normalizations. Theorem~\ref{thm:one-site}
+therefore gives the assertion with connected stabilizer.
+Taking $F$ split includes quaternion comparison over $k$,
+and $(d,t)$ against a split target includes quadratic norms.
+
+\paragraph{Cubic norms.}
+On $V=k\oplus L$ take the cubic
+\[
+                            N_{L/k}x+t s^3
+             \qquad ((s,x)\in k\oplus L).
+\]
+Tensor it with the tuple consisting of $1$ and the
+multiplication operators of a fixed basis of $k\oplus L$,
+acted on by conjugation. Projective comparison now requires
+the input map to commute with the whole multiplication
+algebra, hence to be multiplication by $(b,z)$. Comparing
+to the target $t=1$ gives $t=b^3/N_{L/k}z$, exactly the
+norm condition. The stabilizer in $\GL(V)$ is a scalar
+times the norm-one torus, by dividing $z$ by $b$.
+The fourth tensor power of this marked vector twisted by
+$(\det V)^3$ has trivial central action and preserves the
+projective comparison, since pure powers determine their
+lines. Apply Theorem~\ref{thm:one-site} again. This finishes
+both theorems.
+
+\begin{cor}[One bounded site in the unit spectrum model]\label{cor:four-menu}
+For fixed rational targets, even for lists and disconnected
+stabilizers, one site of dimension at most four gives the
+following reduction over addition. After progression
+subdivision and finite changes use a finite disjunction of
+tests of one type in Theorem~\ref{thm:four-site}, with the
+fixed data common to every progression and branch. All scalar
+coordinates are rational linear readings of unit spectrum.
+The tested elements are units on the retained progressions.
+For two bounded sites as in Theorem~\ref{thm:two-four} the
+cubic may be omitted, and for a single connected target there
+the restricted test of part 3 may be omitted as well.
+
+Conversely each such finite menu can be read on separate
+progressions against one target with a site of dimension
+four and connected stabilizer. For the two-site versions use
+the formats above, allowing disconnected stabilizer for
+part 3. Neither direction needs to increase multiplicative rank.
+\end{cor}
+\begin{proof}
+Apply the proof of Theorem~\ref{thm:compress} to the same
+projected group on every branch. The torus quotients, twisted
+form, discriminant identification and Clifford algebra
+isomorphisms all spread out on a common open, being specified
+by finitely many coordinates and identities. For a cubic
+norm clear denominators by a cube. For part 2 multiply both
+base coordinates by the same denominator, permitted by the
+scalar freedom. For part 3 use squares as for the quaternion
+over the base. These operations and all polynomials in
+the realizations preserve the eigenvalue group up to torsion.
+Use the same interleaving as in Theorem~\ref{thm:compress}.
+\end{proof}

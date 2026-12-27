@@ -1,0 +1,555 @@
+\section{Why fixed shifts cannot isolate a prime}\label{sec:transfer}
+The moving comparison of Corollary~\ref{cor:moving-two}
+selects an unbounded witness. Can finitely many fixed shifts
+and dilations of quadratic norm or quaternion tests do the
+same job? We give an obstruction covering the sine, cosine
+and translated power examples, including tests with two
+varying entries on different circles.
+
+Write $T_K$ for the norm-one torus of an imaginary quadratic
+field $K$. Take finitely many nontorsion points
+$\alpha_i\in T_{K_i}(\Q)$. Allow a scalar factor
+$f(\alpha_i^n)$ with $f\in\Q(T_{K_i})^\times$ provided each
+geometric zero or pole $\beta$ \emph{on the torus} satisfies
+\begin{equation}\label{eq:divisor-condition}
+                    \beta^d=\alpha_i^b\qquad
+                           (d>0,\ b\in\Z).
+\end{equation}
+Zeros and poles at the excluded ends of a split torus do not
+enter this condition. We ignore finitely many undefined samples.
+Use bits testing whether
+\begin{equation}\label{eq:brauer-menu}
+             C+\sum_j (F_j(n),G_j(n))=0
+                       \quad\text{in }\operatorname{Br}(\Q),
+\end{equation}
+where $C$ is a fixed class killed by two and each slot is a
+product of such factors and rational constants. The parentheses
+are quaternion symbols. No independence of the original points
+is required.
+
+\begin{thm}[A common vector of answers]\label{thm:common-vector}
+Fix finitely many bits \eqref{eq:brauer-menu}, a prime $p$,
+$c\in\Z_p$ and a residue class modulo an integer prime to $p$.
+Some one vector of answers occurs at arbitrarily large indices
+in that class in \emph{every} nonempty open subset of a sufficiently
+small neighborhood of $c$.
+\end{thm}
+
+\begin{cor}\label{cor:affine-obstruction}
+Any Boolean combination of these bits on fixed affine arguments,
+with Presburger conditions, which also has a description by
+finitely many local observations as in Theorem~\ref{thm:local}
+is ultimately periodic. In particular this method cannot recover
+a nonperiodic valuation parity, a leading digit test or an
+irrational arc. This applies to the global bit of
+Theorem~\ref{thm:mixed}.
+\end{cor}
+A fixed affine change of variable keeps \eqref{eq:divisor-condition}
+by pulling $f$ back along $z\mapsto\alpha_i^a z^m$.
+For example, the two zeros of a sine on its circle are torsion
+points, as are the two zeros of a cosine. For the mixed example
+the tested norm has slot $s_n/s_1$.
+
+We prove the theorem by transporting failures, one at a time.
+Reciprocity supplies a witness away from $p$. The difficult
+case is a witness at a prime $q$ for which the reduction order
+of a phase imposes too many digits at $p$. We replace $q$ by
+a new prime. The new witness must also respect all the strides
+already imposed, separate any coincident zeros and give a
+specified quadratic character for the remaining factors.
+
+\subsection{A nonsquare specialization}
+\begin{lem}\label{lem:cyclotomic-odd}
+Let $E$ be a number field. If $R\in E(X)^\times$ has a zero
+or pole of odd order in $\overline E^\times$, then for every
+large enough prime $l$ and every primitive $l$th root $\zeta$,
+$R(\zeta)$ is a nonsquare in $E(\zeta)$.
+\end{lem}
+\begin{proof}
+Multiplying by a square yields a polynomial
+$P\in\mathcal O_E[X]$ still with an odd-order zero away from
+zero. Suppose $\theta^2=P(\zeta)$ for infinitely many primes.
+
+For $l$ unramified in $E$ the degree over $E$ is $l-1$
+and the ring of integers is $\mathcal O_E[\zeta]$.
+Indeed $\Phi_l(1+X)$ is Eisenstein at every prime over $l$,
+and the order is étale away from $l$. Thus
+$\theta=\sum_{a=0}^{l-1} c_a\zeta^a$ with integral $c_a\in E$.
+All conjugates of $\theta$ have squared absolute value at most
+a fixed $M$ by the coefficients of $P$. With $D=[E:\Q]$,
+Parseval gives
+\[
+ \sum_{a<b}\sum_{\sigma:E\hookrightarrow\C}
+          |\sigma(c_a-c_b)|^2
+  =\sum_\sigma\sum_{k=1}^{l-1}
+       \left|\sum_a\sigma(c_a)\zeta^{ka}\right|^2
+   \le D(l-1)M .
+\]
+Every unequal pair contributes at least $D$ by the nonzero
+integral norm and the arithmetic-geometric mean inequality.
+If the greatest coefficient multiplicity is $L$, there are
+at least $l(l-L)/2$ unequal pairs. Subtract the commonest
+coefficient throughout. This leaves the value unchanged, with
+at most $2M$ nonzero coefficients. Comparing each remaining
+one with the at least $l-2M$ zeros shows that all its conjugates
+are uniformly bounded. There are only finitely many such
+algebraic integers in $E$.
+
+Pass to an infinite subsequence with fixed nonzero coefficients
+$b_1,\ldots,b_m$ and variable exponents $a_i$. Then
+\[
+                 \Big(\sum_i b_i X^{a_i}\Big)^2=P(X)
+                              \pmod{X^l-1}.
+\]
+Indeed the reduced difference vanishes at $\zeta$ and has
+bounded support, so for large $l$ it cannot be a nonzero
+multiple of $\Phi_l$ of degree below $l$.
+
+Fix on a further subsequence the partition of the formal terms
+on both sides according to equality of exponents modulo $l$.
+Each part cancels. The fixed system of integral linear equations
+on the exponents, comparing $a_i+a_j$ to one another and to
+constant exponents, has a rational solution $A_i$ since it
+has solutions modulo infinitely many primes. Otherwise elimination
+would give $0=b$ for a nonzero integer $b$. Clearing denominators
+by $d>0$ gives a Laurent polynomial identity
+\[
+                  \Big(\sum_i b_i X^{dA_i}\Big)^2=P(X^d).
+\]
+Further coincidences do not affect cancellation. The odd-order
+zero persists on the right, a contradiction.
+\end{proof}
+
+\subsection{Coordinates adapted to a divisor}\label{sec:transfer-coordinates}
+Within each quadratic field choose a basis modulo torsion of
+the group generated by the phases, represented by norm-one
+points $\gamma_i$. The union of these bases is independent
+modulo torsion. Indeed each field contributes its own distinct
+quadratic character in the rational vector space of the
+generated multiplicative group. Restrict indices to a progression
+killing the torsion factors. One such progression among the
+permitted indices suffices, chosen to contain $c$ in its
+$p$-adic closure. Its parametrization carries a neighborhood
+of a new center homeomorphically onto a neighborhood of $c$.
+Continue to denote the index by $n$.
+
+The factors are now rational functions of monomials in a block
+belonging to one field, evaluated on a product of circles with
+generator $\gamma=(\gamma_i)$. Its powers are dense in the
+real points on every progression. In split coordinates the
+geometric divisor components have the form
+\[
+          D:\ z^\nu=\beta,\qquad \beta^d=(\gamma^\nu)^b
+\]
+with $\nu$ primitive in one block. Indeed one divides the
+exponent vector by its content and takes the corresponding
+roots of the constant. The relation follows on raising to
+a suitable positive power.
+
+A unimodular basis change within that block puts a selected
+$D$ in the form $z_1=\beta$. Use such coordinates separately
+for each possible choice. Write $k_D$ for its field of definition,
+using $\beta$ as a torus point. At $D$, for entries with leading
+terms $u x^a,v x^b$ in a local parameter $x$, form the tame
+residue
+\[
+                       R_D=\prod_j(-1)^{ab}u^b v^{-a}
+\]
+in the function field of $D$ modulo squares, using the respective
+orders and leading units for each symbol in a given bit.
+Changing the parameter does not change the expression. It
+is a function over $k_D$ on the remaining circles. Over a
+splitting field it is a constant times a monomial times powers
+of primitive binomials $z^w-a_0$. Indeed a parallel factor gives
+a constant leading term and other factors restrict to functions
+of nonconstant monomials.
+
+If all orders of $R_D$ on the open product of remaining tori
+are even, then for $r=0,1$,
+\begin{equation}\label{eq:parity-residue}
+       R_D(\gamma_{\rm free}^{\,r} z^2)
+                       =\lambda_{D,r} H_{D,r}(z)^2,\qquad
+                     \lambda_{D,r}\in k_D^\times
+\end{equation}
+over $k_D$. Complete each circle to a rational projective
+line. The squaring map has index two at both ends over the
+splitting field. Thus every divisor order becomes even on
+the completion, and unique factorization in rational coordinates
+over $k_D$ proves the assertion.
+
+\subsection{Choosing one divisor from a local failure}\label{sec:transfer-choice}
+Take a finite Galois field $F/\Q$ containing the splitting data,
+the divisor constants, the relevant torsion shifts in
+\eqref{eq:divisor-condition} and the data of
+\eqref{eq:parity-residue}, including the square roots of its
+constants, for all choices. Enlarge the finite set $S$ of
+exceptional primes to include $2,3,p$, any prescribed modulus
+primes, ramification of $F$, the prime supports of all constant
+data, including the phases, all primes dividing the $d$'s,
+the supports of the classes $C$ and all primes of bad reduction.
+In particular distinct parallel components remain disjoint
+and leading constants are units. This costs only finitely many
+primes, by the explicit binomial factorizations.
+
+At a prime $q\notin S$ where a bit fails, some divisor must be
+hit on reduction, since quaternion symbols on units vanish.
+Each hit component is fixed by arithmetic Frobenius at a chosen
+place over $q$. In fact the Galois action on a character from
+one block is by a sign, so the component goes to a parallel
+component and distinct ones are disjoint. In particular $k_D$
+at this place embeds in $\Q_q$.
+
+If some hit $D$ has an odd order in $R_D$ on the remaining
+open torus, choose it. Otherwise we claim some hit $D$
+has nonsquare unit $\lambda_{D,r}$ at $q$, with
+$r=n\bmod 2$. This includes the case of several simultaneous
+zeros. We justify the claim by separating them on a line.
+
+Use rational local coordinates about $y=\gamma^n$ over $\Q_q$,
+obtained by translating rational charts at the identity.
+A local equation of each hit $D_i$ is a parameter about the
+identity applied to $\beta_i^{-1}z^{\nu_i}$. Its differential
+is nonzero on reduction by primitivity.
+
+Choose a line through $y$ transverse on reduction to every hit.
+We take $q$ larger than the number of components so these finitely
+many hyperplanes of directions do not cover. Choose the line also
+to miss their pairwise intersections on the generic fiber.
+The projections of the intersections from $y$ lie in proper
+closed subsets of the space of directions by codimension, and
+each nonempty $q$-adic open set of directions is Zariski dense.
+
+On the line, for $t\in q\Z_q$ with $y$ at $0$, each hit has a
+unique simple root $t_i$ by Hensel's lemma. They are distinct
+and nonzero. Each local equation is $(t-t_i)$ times an analytic
+unit of constant reduction, by Taylor expansion. Every slot thus
+has square class a unit constant times powers of $t-t_i$, since
+principal units are squares. This calculation also gives the
+leading units at each root after removing the corresponding power.
+By bilinearity and the identities
+\[
+ \begin{split}
+ (t-t_i,t-t_j)&=(t-t_i,t_i-t_j)+(t-t_j,t_j-t_i),\\
+ (x,x)&=(x,-1),
+ \end{split}
+\]
+the first from the Steinberg relation, the class on the line is
+\[
+                     \sum_i(t-t_i,R_{D_i}(y(t_i))).
+\]
+Indeed pairs of units vanish and the coefficient paired with each
+$t-t_i$ is precisely its tame residue. In the coordinates for
+$D_i$ the free entries at $y(t_i)$ differ multiplicatively from
+$\gamma_{\rm free}^n$ by principal units in the tori, hence by
+squares there. Apply \eqref{eq:parity-residue} at a preimage.
+The value is a regular unit at this point since no other divisor
+passes through it, and a rational square root of a unit is regular
+in the smooth local ring by normality. Thus its square class is
+$\lambda_{D_i,r}$. Evaluating the displayed sum at zero proves
+the claim.
+
+\subsection{Changing the order at one prime}\label{sec:transfer-order}
+Write $\alpha=\gamma_1$ in the coordinates for the selected
+hit $z_1=\beta$, with $\beta^d=\alpha^b$. Use split coordinates
+for the fields of radicals. In the tower
+\[
+        \Omega=F\big(\mu_{\ell^\infty},
+                          \alpha^{1/\ell^\infty}:\ell\in S\big)
+\]
+take compatible roots. It contains the corresponding radicals of
+$\beta$ since the denominator primes and torsion orders are in
+$S$. This extension is unramified outside $S$.
+
+The image over $F$ in
+$\prod_{\ell\in S}(\Z_\ell\rtimes\Z_\ell^\times)$, acting on
+radicals by translations and on torsion by the cyclotomic
+character, is open. At one $\ell$ the cyclotomic projection
+is open. If the translation kernel were zero the image would
+be abelian, so its translation cocycle $u$ and cyclotomic
+character $\kappa$ would satisfy
+\[
+                 (\kappa(g)-1)u(h)=(\kappa(h)-1)u(g).
+\]
+Taking a $g$ with $\kappa(g)\ne1$ shows that some $\ell^e u$
+is an integral coboundary. Adjusting the roots by compatible
+roots of unity gives $\ell^m$th roots of $\alpha^{\ell^e}$ in
+$F$ for all $m$. This is impossible since $\alpha$ has a nonzero
+finite valuation. Otherwise all conjugates have modulus one
+and Kronecker's theorem makes $\alpha$ torsion. A nonzero
+closed translation subgroup is open, proving the one-prime
+claim. For the product, intersect the image with a product
+of open pro-$\ell$ subgroups. Its projections are still open.
+Taking limits of integer powers with exponents tending to one
+at one prime and zero at the others separates every coordinate.
+This proves openness.
+
+Let $g$ be the old arithmetic Frobenius at $q$ on $\Omega$ and
+$\chi=\pm1$ its sign on the quadratic splitting field of the
+first circle. The finite torus has order $q-\chi$. We can
+right-multiply $g$ by an element fixing the chosen radicals of
+$\alpha$ and all other cyclotomic coordinates, while changing
+its $p$-cyclotomic value by any factor in $1+p^H\Z_p$ for
+a fixed sufficiently large $H$.
+
+We prescribe a new Frobenius at a prime $q'$ so as to have
+$\alpha^{n'}=\beta$ on the $S$-primary parts in its reduction.
+Only finite levels of the tower will be needed. For
+$\ell\in S$, write $q-\chi=\ell^A B$ with $B$ a unit at $\ell$.
+If $\delta^{\ell^A}=z$ for $z=\alpha,\beta$, the root of unity
+$g(\delta)^\chi/\delta$ reduces to $z^{\chi B}$. This determines
+the $\ell$-part of $z$, since the remaining part is killed and
+$B$ is a unit. One keeps these data by fixing the corresponding
+radical action and the cyclotomic value to sufficiently high
+precision. At $\ell\ne p$ keep the old data, with $n'$ sufficiently
+close to $n$ at $\ell$.
+
+At $p$ let $k=v_p(n-c)$ be finite and sufficiently large.
+Take a desired new $p$-adic index in an open piece of
+$c+p^k\Z_p$, of finite depth $k'\ge k$, and require $n'$ as
+close to it as needed. Write $p^h$ for the order of the $p$-part
+of $\alpha$ at the old prime. If $h\le k$, keep the old data
+also at $p$. If $h>k$, then $h\le v_p(dn-b)$ forces $dc=b$
+once $k$ exceeds the finitely many finite $v_p(dc-b)$ in play.
+
+Write $c=b_1/d_1$ in lowest terms, with $p\nmid d_1$.
+Let $\zeta_p$ be the $p$-part of $\beta^{d_1}\alpha^{-b_1}$,
+a torsion point. Then
+\[
+             (\alpha_{(p)})^{d_1(n-c)}=\zeta_p,\qquad
+                       \ord(\zeta_p)=p^u,\quad u=h-k>0 .
+\]
+Here the subscript $(p)$ denotes the primary component in the
+finite torus, identified with a root of unity by the chosen
+place. Take $A=v_p(q-\chi)=k+t$ so that $t\ge u$, and now
+$B=(q-\chi)/p^{k+t}$. With $N=(n-c)/p^k$ and
+$N'=(n'-c)/p^{k'}$, prescribe new $p$-cyclotomic value
+\[
+           \chi+p^{k'+t}B',\qquad
+                B'\equiv BN'/N\pmod{p^u}.
+\]
+Use the target index to prescribe $N'$ to this precision.
+The change is allowed by openness for $k\ge H$. The action on
+the chosen $p^t$th root of $\alpha$ is unchanged, giving
+\[
+            (\alpha_{(p),{\rm new}})^{p^{k'} B'}
+                     =(\alpha_{(p),{\rm old}})^{p^k B}
+\]
+in the common group of roots of unity. Raising to
+$d_1 N'/B'\equiv d_1 N/B\bmod p^u$ recovers $\zeta_p$,
+which is fixed in the prescription on $F$. Since $d_1$ is
+a $p$-unit this gives exactly the required equality. This
+completes the $S$-part prescription.
+
+\subsection{Isolating the chosen hit}\label{sec:transfer-isolate}
+We next arrange that no other divisor is hit at $q'$ and that
+$R_D$ there is nonsquare. Write $\chi_j$ for the respective
+signs of the prescribed action on the quadratic fields. For both
+$\epsilon=\pm1$ fix in advance the $S$-part
+$H_\epsilon=(q'-\epsilon)_S$ and the residue of
+$(q'-\epsilon)/H_\epsilon$ modulo $dH_\epsilon$. This requires
+only finite cyclotomic precision, since the prescribed coordinates
+differ from $\pm1$ at every prime. Fix $n'$ modulo both
+$H_\epsilon$ using the old index away from $p$ and the target
+at $p$.
+
+For every free coordinate $j$ choose $\delta_j$ with
+$\delta_j^d=\gamma_j^b$ if $\chi_j=\chi$, and take $\delta_j=1$
+otherwise. Here and below one may adjoin finitely many additional
+radicals supported at $S$ and extend the prescribed automorphism
+arbitrarily to their normal closure. These fields are unramified
+outside $S$. Set $H=H_{\chi_j}$, $A=(q'-\chi_j)/H$ temporarily.
+For $z=\delta_j,\gamma_j$ take an $H$th root $w$ of $z$. If
+$g'$ denotes the prescribed Frobenius, then
+$g'(w)^{\chi_j}/w$ is a $dH$th root of unity reducing to
+$z^{\chi_j A}$. The reduction of $z$ has order dividing
+$dHA$ since $z^d$ is fixed as a torus point. Thus by inversion
+of $\chi_j A$ modulo $dH$ we have determined its $S$-part
+$z_S$ as a specific root of unity before choosing the prime.
+
+The point
+\[
+              x_j=\delta_j(\gamma_j)_S^{\,n'}/(\delta_j)_S
+\]
+is fixed as a torus point by $g'$. For example, its reduction
+has order dividing $q'-\chi_j$ at every prime realizing the
+finite data, since the prime-to-$S$ part of $\delta_j$ has
+order dividing $A$. There are infinitely many such places by
+Chebotarev, so $g'(x_j)^{\chi_j}=x_j$ holds algebraically.
+
+Keep a finite list of all previously required modulus primes
+outside $S$. Require $q'\not\equiv\pm1$ modulo each such prime,
+possible since they exceed three. Their cyclotomic fields are
+disjoint from the preceding data by ramification. Indeed the
+inertia groups at the distinct new primes generate the full
+product of their cyclotomic Galois groups.
+
+For each free coordinate choose a separate large fresh prime
+$l_j$ and prescribe
+\[
+ \begin{split}
+ q'&\equiv\chi_j+l_j\pmod{l_j^2},\\
+ l_j&\mid\ord(\gamma_j\bmod q'),\qquad
+ l_j\nmid\ord(\gamma_k\bmod q')\quad(k\ne j).
+ \end{split}
+\]
+To see these are possible, the finite valuation vectors of the
+independent phases are linearly independent over $\Q$. Any
+integral relation would make the corresponding product a unit
+with every conjugate of modulus one. Thus a nonzero maximal
+minor stays nonzero modulo large $l_j$. The added cyclotomic
+extensions are unramified at the support primes. Kummer theory
+over the cyclotomic compositum therefore allows independent
+translations on the $l_j$th roots of all phases.
+
+In torus coordinates Frobenius acts on the root fibers for
+phases of sign $\chi_j$ by translations. Choose a nonzero
+translation for $\gamma_j$ and zero for the others of that
+sign. The opposite sign has ambient order prime to $l_j$.
+Since $l_j$ divides $q'-\chi_j$ exactly once this gives the
+stated orders. Distinct auxiliary primes give compatible
+radical choices by coprime degrees over the cyclotomic base.
+
+For each $j$ take a primitive $l_j$th root $\zeta_j$.
+Our intended point on $D$ has free entries $x_j\zeta_j$,
+fixed as torus points by the prescribed action. For large
+enough distinct $l_j$ this avoids all other divisor components.
+Indeed any nonparallel incidence would impose a nonconstant
+monomial equation in the free entries. This would equate a
+product of the distinct-prime roots with fixed exponents to
+a fixed algebraic number. Either the number is nontorsion or
+its order is bounded. In either case sufficiently large primes
+exclude equality.
+
+In case \eqref{eq:parity-residue} we already prescribed the
+nonsquare constant character. Otherwise take a primitive
+binomial of odd order in $R_D$ and leave a variable occurring
+in it until last. This binomial gives simple roots in the last
+variable away from zero and infinity. Nonparallel binomials
+involving that variable can share a root only on a nonconstant
+monomial equation in the earlier variables, by elimination.
+Exclude these finitely many equations when choosing their
+primes, and likewise all unwanted incidences independent of
+the last variable. Distinct parallel binomials have no common
+root. Thus after substituting $x_j\zeta_j$ in the earlier
+variables and $x_j X$ in the last, the resulting rational
+function of $X$ has an odd-order zero or pole away from zero
+and infinity.
+
+Use Lemma~\ref{lem:cyclotomic-odd} over the finite field
+extension of $\Q$ containing all earlier data and radicals,
+before choosing the last prime $l$. At a primitive $l$th
+root the result stays nonsquare after adjoining $\mu_{l^2}$
+and the extra $l$th radicals, by odd degree over the field
+with $\mu_l$. Here take the last prime sufficiently large
+for the Kummer prescriptions over that same earlier field.
+The specialized value of $R_D$ is fixed by the prescribed
+automorphism since the point and residue are defined over
+its fixed field. Extend the automorphism to negate a square
+root of the value.
+
+Take a finite normal closure and apply Chebotarev, choosing a
+place realizing the element itself and $q'$ arbitrarily large.
+Exclude denominators and prime divisors of all required
+nonzero specialized quantities. Write $D_\epsilon$ for the
+part of $q'-\epsilon$ outside $S$ and the auxiliary primes.
+Prescribe
+\[
+             dn'\equiv b\pmod{D_\chi},\qquad
+               n'\equiv0\pmod{D_{-\chi}} .
+\]
+The moduli are coprime since $2\in S$, and miss every earlier
+modulus prime outside $S$. The first congruence forces the
+distinguished hit on this part, since $d$ is a unit there.
+It gives the corresponding parts of the $\delta_j$ for phases
+of the same sign. The second congruence gives trivial parts
+for opposite signs. At each $l_j$ prescribe $n'$ to give the
+desired $l_j$-part of $x_j\zeta_j$, possible by the order
+prescriptions and independent of all other coordinates.
+Combined with the $S$-parts this realizes exactly the desired
+point on reduction. Thus $R_D$ is nonsquare, also in the
+constant case by \eqref{eq:parity-residue} with the same parity
+and the original action on $F$.
+
+Finally, at this isolated hit the local symbol is nontrivial
+precisely for odd valuation of a transverse parameter, by the
+odd-prime Hilbert formula. Put $r'=\ord(\alpha\bmod q')$ and
+measure valuations in an unramified splitting field. Outside
+the finitely many exact coincidences,
+\[
+ v_{q'}(\alpha^{n'}-\beta)
+ =v_{q'}(\alpha^{dn'-b}-1)
+ =v_{q'}(\alpha^{r'}-1)+v_{q'}(dn'-b).
+\]
+The first equality uses that the $d$th power map is étale
+here, the second is lifting the exponent with $q'\nmid r'$.
+Choose $n'\bmod q'^2$ to make the last summand zero or one
+as needed. This argument does not assume any bound on the
+first summand. Include \emph{all} the new outside-$S$ modulus
+primes, including the auxiliary primes and $q'$ itself, in
+the avoidance list for the next witness.
+
+\subsection{Assembling the answers}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:common-vector}]
+Each failed bit has a witness away from $p$ by the local-global
+theorem for the Brauer group and reciprocity \cite{ClassField}.
+At any $q\in S$ other than $p$, a failure at a sufficiently late
+index $n$ can be preserved by congruences with bounded precision
+at $p$, uniformly in $n$. Indeed for a unit phase the powers
+are continuous on progressions of a fixed stride followed by
+arbitrary powers of $q$. At a nonunit phase the torus splits
+locally. Each factor near zero or infinity is a constant times
+a monomial times a function tending to one, so its square
+class on a tail depends only on parity. This uses the original
+factorization by individual circles. Include any extra modulus
+primes outside $S$ in the initial avoidance list.
+
+Among sufficiently late allowed indices at sufficiently large
+finite depth $k=v_p(n-c)$ choose one maximizing the number
+of failed bits. The lower bounds on time and depth are fixed
+before maximizing, by the finitely many data above. In any
+nonempty open piece of $c+p^k\Z_p$ choose a target point of
+finite depth $k'\ge k$. Preserve the exceptional witnesses
+and transfer all other finite witnesses away from $p$ one at a
+time. All the congruences at $S$ are compatible since they use
+one target at $p$ and the old index elsewhere. The remaining
+congruences are compatible by the avoidance list. At infinity
+keep the open set of signs about the original sample. The
+Chinese remainder theorem and density on every progression
+give arbitrarily late samples with those signs and congruences.
+By maximality these have precisely the same failed bits. This
+proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:affine-obstruction}]
+First every progression admits a subprogression on which
+the entire Boolean combination is constant. Split off the
+Presburger conditions. Each global failure has a finite prime
+witness by reciprocity, and on a sufficiently late tail each
+such failure persists on a progression through the sample by
+the local argument just given. Here the tail for nonunit phases
+can be chosen once, since they occur at only finitely many
+primes. Preserve one failed bit at a time until all remaining
+bits hold on the progression.
+
+Apply the normal form of Theorem~\ref{thm:local}, splitting
+progressions as needed. Fix any available finite-place settings
+off the exceptional centers by open congruences. The resulting
+regular real window must be constant. Otherwise both answers
+occur on every subprogression by connected rotation density.
+
+If a finite prime $p$ remains active, fix the other settings
+on open congruences prime to $p$. By activity, arbitrarily near
+one $p$-adic center there are open pieces of opposite answers.
+The common vector theorem applied on the normal-form progression
+contradicts this. Only the periodic table and finitely many
+exceptions remain.
+\end{proof}
+
+The use of \eqref{eq:divisor-condition} is substantial. It
+controls the entire part of a new reduction order prime to $S$
+by one linear congruence and it permits the final valuation
+adjustment. The result neither assumes nor proves a comparable
+transfer at an unrelated divisor. The fixed affine arguments
+also matter. The proof preserves any prescribed finite list
+of failures and makes no assertion about all choices of a
+quantified witness at once.

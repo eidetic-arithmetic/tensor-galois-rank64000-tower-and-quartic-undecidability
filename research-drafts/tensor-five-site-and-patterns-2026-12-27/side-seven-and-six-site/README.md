@@ -1,0 +1,12 @@
+# Sharp side-seven swap and the complete one-six-site localization test — 27 December 2026 UTC
+
+Jason Gray and Nick Etz · Eidetic Arithmetic · Assisted by OpenAI Astra and OpenAI Luna. **Research draft**, not a new independent proof certification.
+
+[Exact updated PDF](Tensor-Origin.pdf) · [TeX and direct inputs](Tensor-Origin.tex) · [Prior public edition](../tensor-origin/Tensor-Origin.pdf).
+
+- [Sharp five-site swap](connected-permutation.tex): for a five-dimensional site the (5\times8\times8) minimum remains even with equal connected individual and joint stabilizers.
+- [Seven-cube example](seven-swap.tex): the entire quartic norm quotient is represented by bilinear products with a common unit; in a rational example (P_1,P_{-1}) can be exchanged over every completion but not globally.
+- [Side-six bound](six-bound.tex): a permutation of order not divisible by four for a list with connected joint stabilizer, soluble at every completion, is globally soluble when all three sides are at most six. Thus seven is the least possible **maximum side** for such a locally soluble but globally impossible swap, attained by the seven-cube. This is not the minimum for general Hasse failure.
+- [One-six-site theorem](six-site.tex): the localization kernel of the identity component has at most two elements for a jointly concise list over a number field with one six-dimensional site. It classifies the exceptional weight-lattice cases by Sylow 2 action and decomposition groups. [Dihedral case](dihedral.tex): in that particular case the other two sides in increasing order must be at least eight and ten, attained by a single pencil with connected stabilizer over Q. This is **not** a classification of all sorted swap formats or a dihedral swap claim.
+
+Exact source pin `52a29c14fca93c0aeaef5ff135ef8358aecc6e00` (13:26:54 UTC); [blob inventory](SOURCE-BLOBS.tsv). The supplied [connected](connected-permutation-checks.txt), [seven-cube](seven-swap-checks.txt), [side-six](six-bound-checks.txt) and [dihedral](dihedral-checks.txt) diagnostics report respectively 216 slice identities, Lie rank 142 of 147 with 2,432 equations, 64 pair-sum triples and 50 square cases, and Lie rank 194 of 200 with 16 support permutations and 17,496 comparison equations. The finite checks are not an independent verification of the arithmetic or group-cohomological proof. No fresh full Lean replay or independent proof audit claimed. The previous publication is preserved.

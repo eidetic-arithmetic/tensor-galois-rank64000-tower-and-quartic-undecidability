@@ -1,0 +1,163 @@
+\subsection{All Hasse kernels with one six-dimensional site}
+\label{sec:six-site}
+
+We now remove the bounds on the other two sites. A new
+dihedral possibility appears. It involves a quadratic field
+\emph{outside} the quartic field.
+
+\begin{thm}\label{thm:six-site}
+Over a number field let $H$ be the identity component of
+the stabilizer of a jointly concise list with a site of
+dimension six. Take the Borel-pair action on the distinct
+weights of the projected Levi at this site. Write $\Gamma$
+for its faithful Galois image and $G$ for a Sylow 2-subgroup.
+Then $\mathrm{Sha}^1(H)$ has order two precisely when
+no decomposition group in $\Gamma$ contains a conjugate of
+$G$ and one of the following cases holds. Otherwise it is
+trivial.
+\begin{enumerate}
+\item $G=V_4$ and the lattice is as in (b) or (c) of
+\S\ref{sec:six-bound}. In (b) the equal-pair condition
+$\lambda=\mu\ne0\bmod 2A$ of that proof is required.
+\item $G=V_4$ acts regularly on four weights with sum $X$.
+The remaining weights are one or two fixed letters $z_j$,
+with sole primitive relation
+\[
+                 uX=\sum_j a_j z_j,\qquad 4\mid a_j
+                                    \quad\text{for all }j.
+\]
+\item There are four letters with sum $X$ and an extra pair
+$y_1,y_2$ with sole relation $X=2(y_1+y_2)$. Either
+$G=V_4$ acts regularly on the four and transitively on
+the pair, or $G=D_8$ acts on the square and the stabilizer
+of a member of the pair is the group of rotations.
+\end{enumerate}
+In all exceptional cases the projected Levi is a torus.
+\end{thm}
+
+\begin{proof}
+By \S\ref{sec:six-bound} only the free tetrahedron remains
+to calculate. In (b) the explicit character equations gave
+a kernel of order two under exactly the indicated condition.
+In (c) this follows from the computation for $J$.
+Write $U$ for the character lattice at the given site and
+$X$ for the sum of the four letters. In the free case all
+relations use the quartet only through $X$. There is at
+least one other letter. If the others are two fixed letters,
+the invariant space has rank at least two since they are
+distinct and both take value one on scalars. Thus there
+is at most one relation. The same holds for a moving pair
+by independence of its moving direction. Without a relation
+the lattice is a permutation lattice. The action on the
+quartet is the regular four-group or the dihedral group.
+
+\paragraph{Fixed extra letters.}
+For one extra letter the result follows from the calculation
+for $J$. For two use the relation in the statement, where
+$\sum a_j=4u$. If either $a_j$ is odd we can eliminate its
+letter over $\Z_{(2)}$, leaving a permutation lattice.
+If both are divisible by four, $u$ is odd and $X/4$ is
+integral at two. Subtracting it from the quartet leaves
+$J$ and two trivial summands. The only other case gives,
+apart from a trivial summand, the lattice
+\[
+                U_2=\langle x_1,x_2,x_3,x_4,w
+                             \mid \textstyle\sum x_i=2w\rangle
+\]
+with $w$ fixed. Indeed $X/2$ then gives a primitive
+combination of the two extra letters at two.
+
+For $V_4=\langle s,t\rangle$ let a locally coboundary
+1-cocycle with coefficients $U_2\otimes\Q/\Z$ be adjusted
+to vanish at $s$. Represent its value at $t$ by
+$(t-1)y$ on the four letters alone. In order $1,t,s,st$
+this is $(a,-a,b,-b)$. Invariance of that value under $s$
+gives $b-a=c$ with $2c=0$, since the kernel on the four
+coordinates consists of constant vectors killed by two.
+The value at $st$ equals the value at $t$. For a coboundary
+there the sum on each $st$-pair must vanish, even allowing
+the constant ambiguity. Thus $c=0$, and one can take $y$
+itself $s$-invariant.
+
+For $D_8$ use $0\to\Z w\to U_2\to J\to0$. The cyclic
+kernel on $J$ vanishes. A remaining character on $w$
+must vanish on every reflection. Indeed under an involution
+the difference of a correcting vector on the four letters,
+if a constant vector, has constant killed by two and so
+represents zero in $U_2\otimes\Q/\Z$. The reflections
+generate. This excludes $U_2$ in both cases.
+
+\paragraph{A moving pair.}
+The scalar gives the sole relation $X=2(y_1+y_2)$.
+For a regular four-group acting on both orbits, send each
+of the four letters equivariantly to one of the two $y_i$
+and subtract its image. This gives $J$ plus the pair
+permutation lattice $P$. The same action on the quartet
+with an independent pair flip cannot work. To see this
+and treat the dihedral case, use
+\[
+                   0\longrightarrow P\longrightarrow U
+                              \longrightarrow J\longrightarrow0 .
+\]
+A class in $B(G,U)$ maps to zero for a dihedral quartet
+by the computation for $J$. For a regular quartet with
+independent flip, restrict to the subgroup fixing both
+$y_i$. There the lattice is $U_2$ plus one fixed letter.
+This again gives zero image, since on $J$ classes in the
+cyclic kernel descend to the faithful action.
+
+Let $H_y$ be the stabilizer of $y_1$. By Shapiro a remaining
+class comes from a character of $H_y$. It vanishes on
+involutions there. Indeed, on any subgroup fixing the pair
+the map
+\[
+          H^1(-,J)\longrightarrow H^2(-,P)
+\]
+is the ordinary connecting map for $J$ followed by the
+diagonal with coefficient two. This follows by pushing
+out $1\mapsto\sum x_i$ along $1\mapsto2(y_1+y_2)$.
+Thus on a subgroup of order two the map is zero. Every
+possible $H_y$ is generated by involutions except the
+rotation subgroup of $D_8$.
+
+In that case the unique quadratic character of $H_y=C_4$
+does survive. The connecting map for the full group into
+$H^2(G,P)$ is restriction of a character of $D_8$ to $C_4$
+followed by doubling, hence zero. On the rotations the
+class restricts to the pair $(1/2,1/2)$ on a generator,
+in the image of the connecting map there. Indeed the four
+letters are regular for $C_4$ so one can double the
+character of value $1/4$. On a reflection the two letters
+are interchanged, giving zero by Shapiro. More generally
+the character class restricts to zero on every proper
+subgroup. Apart from $C_4$ each intersects the rotations
+in a group of exponent at most two, so the same follows
+by restriction in Shapiro's lemma.
+
+\paragraph{From the Sylow subgroup to the kernel.}
+In all surviving cases $B(G,U)$ has order two and its
+generator vanishes on every proper subgroup of $G$.
+Corestrict it to $\Gamma$. Its restriction back is the
+original generator. In the double coset formula only the
+normalizer contributes, with $[N_\Gamma(G):G]$ odd, and
+every normalizing element preserves the unique nonzero
+class. By the same formula its restriction to any subgroup
+not containing a conjugate of $G$ vanishes. Together with
+the exclusion of odd parts this proves the stated test on
+the character lattice.
+
+In the four-plus-two transitive case the Weyl argument at
+the end of \S\ref{sec:six-bound} applies unchanged.
+In the fixed-letter case any Weyl permutation preserves
+the unique relation up to sign. The coefficient repeated
+four times is odd and the others divisible by four, so
+the quartet is preserved. Transitivity under the Borel-pair
+action precludes roots between its members, and the two
+fixed-letter coefficients, if both present, are unequal
+since $u$ is odd. Thus the projected Levi is again a torus.
+A repeated weight does not affect the argument, since roots
+in the Lie algebra must be nonzero differences of weights.
+Now use torus duality as in \S\ref{sec:descent} and the
+bijection of Theorem~\ref{thm:projected-forms}. This proves
+both necessity and sufficiency.
+\end{proof}

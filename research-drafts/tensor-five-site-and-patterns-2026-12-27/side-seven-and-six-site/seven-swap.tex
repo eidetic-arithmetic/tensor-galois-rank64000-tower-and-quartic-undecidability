@@ -1,0 +1,112 @@
+\subsection{A full quartic norm and a sign swap in the seven-cube}
+\label{sec:seven-swap}
+
+Freeing the smallest site allows the other two to shrink.
+It also lets the entire norm quotient occur on three sites
+of equal size, with a common unit.
+
+\begin{thm}\label{thm:seven-swap}
+Let $K/E/k$ be two quadratic extensions in characteristic
+zero. There is an affine pencil $P_t$ of seven-dimensional
+bilinear products with a common unit, for $t\ne0$. These
+products have the same connected stabilizer. It is the
+product of two scalar tori and the norm-one torus of $K/k$.
+Over every extension of $k$ one has
+\[
+              P_t\simeq P_{t'}
+        \quad\Longleftrightarrow\quad t'/t\in N_K K^\times,
+\]
+using the extended algebra. Every equivalence between
+$P_1$ and $P_{-1}$ is a swap. Over $\Q$ they can be
+exchangeable at every completion but not globally.
+\end{thm}
+
+\begin{proof}
+Use the three argument spaces $K\oplus E\oplus k$ of a
+trilinear form. Label the four embeddings $i$, in pairs
+$i,\bar i$ over an embedding $a$ of $E$. Write $-a$ for the
+other embedding. Denote the four, two and one labels
+respectively by $x_i,y_a,z$. Take $q\in K$ with coordinates
+$q_i$. Use the following positions, with cyclic order on
+the three sites.
+\[
+\begin{array}{c|c}
+ \text{position}&\text{coefficient}\\ \hline
+ (z,z,z)&t\\
+ (z,y_a,y_{-a})\text{ and its rotations}&1\\
+ (y_{-a},x_i,x_{\bar i})&q_i\\
+ \text{the two other rotations of }(y_{-a},x_i,x_{\bar i})&1
+\end{array}
+\]
+The array descends. Use nonzero $q_i$ with all four ratios
+$q_i/q_{\bar i}$ distinct. We specify two more open
+conditions and check joint nonemptiness below.
+
+\paragraph{The torus.}
+Consider pullback of the form at $t'$ to the form at $t$
+by diagonal matrices. Remove the three scalars on $z$,
+whose product must be $t/t'$. The six positions with
+one $z$ imply that the remaining entries on $y_a$ coincide
+at the three sites, say $u_a$, with $u_a u_{-a}=t'/t$.
+For each $i$, the entries on $x_i,x_{\bar i}$ at any two
+different sites have product $u_a$. Using the third site
+shows that the entries on $x_i$ are again common, say $h_i$.
+Thus all the necessary and sufficient conditions left are
+\[
+                 h_i h_{\bar i}=u_a,\qquad \prod_i h_i=t'/t .
+\]
+In particular all parameters give one geometric orbit.
+At $t=t'$ this exhibits a five-dimensional torus, with
+distinct weights on each site.
+
+Require the Lie algebra of the stabilizer at $t=1$ to have
+dimension five. The torus is then the entire identity
+component throughout. Any stabilizer normalizes it and so
+is monomial. The support degrees of $z,y_a,x_i$ are three,
+four and two respectively. The opposite pairs on the
+positions with one $z$ force a common permutation of the
+$y$'s. Likewise the $x$ permutations must be common and
+respect the pairing over the $y$ permutation, by the last
+two rows of the table. Multiply the three coefficients for
+$i$ in those rows and divide by the product for $\bar i$.
+This ratio is unchanged by diagonal scalings since at each
+site the two products use the same labels. It is precisely
+$q_i/q_{\bar i}$. Hence no nonidentity permutation survives.
+This proves connectedness for the full three-site group and
+the asserted comparison. For $t'/t=-1$ all the equations
+are unchanged when the two parameters are interchanged.
+
+\paragraph{A common unit.}
+Let $a_0,b_0$ have all $x,y$ coordinates one and $z$
+coordinate zero in the first and second spaces.
+For the bilinear map $T_t$ into the dual of the third
+space require $f=T_t(a_0,-)$ and $g=T_t(-,b_0)$ invertible.
+Both are independent of $t$. Then
+\[
+                 P_t(v,w)=T_t(g^{-1}v,f^{-1}w)
+\]
+has fixed two-sided unit $T_t(a_0,b_0)$. These basis
+identifications are common, so they preserve all comparisons
+and swaps.
+
+\paragraph{Simultaneous certificates.}
+Here are small rank checks proving the open conditions
+nonempty. Use $K=\Q(\sqrt5,\sqrt{41})$, $E=\Q(\sqrt5)$
+and $q=1+\sqrt5+\sqrt{41}$. Reduce at 59 with the roots
+$8,10$. In the order of signs $++,+-,-+,--$ the four ratios
+are $40,31,38,14$. In each space order $x$ first, then
+$y_+,y_-$, then $z$. The determinants for contraction on
+the first two sites are $56,4$. The Lie matrix has rank
+142 modulo 59. To reproduce that computation start with
+343 zero rows and 147 columns. For each table entry
+$T_e$, each site $j$ and each label $b$, put $T_e$ in
+row $e$ with entry $j$ replaced by $b$, column $(j,e_j,b)$.
+Pivot on the first nonzero column of each row after subtracting
+earlier pivot rows. The rank lower bound in characteristic
+zero is sharp by the torus. These computations prove the
+open conditions over a split algebra, so over any given
+$K/E/k$ their common open in the affine space of $q$ has
+a $k$-point by infinitude. In the displayed rational example
+the failure for $-1$ is exactly the one proved in
+\S\ref{sec:quartic-permutation}.
+\end{proof}

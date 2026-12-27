@@ -1,0 +1,132 @@
+\section{Compressing a fixed target}\label{sec:scalar-readings}
+Write $(f,g)$ for the quaternion algebra with generators
+$i^2=f$, $j^2=g$, $ji=-ij$. In this section every comparison
+is rational and the update has unit spectrum.
+
+\begin{thm}[Reduction to one quadratic field or one quaternion]\label{thm:compress}
+Let the bit at $n$ compare a rational linear reading to one
+fixed target, allowing even simultaneous lists and disconnected
+stabilizers. After splitting into progressions and finite
+changes the following descriptions hold.
+\begin{enumerate}
+\item With maximum side at most three it is a finite
+disjunction of tests
+\[
+                         f(n)\in N_{E/\Q}E^\times
+\]
+for one quadratic field $E$ common to all progressions and
+branches.
+\item With a site of size at most three or maximum side
+at most four, one may use a finite disjunction of tests
+\[
+                        (f(n),g(n))\simeq D_0
+\]
+for one fixed quaternion algebra $D_0$ throughout.
+\end{enumerate}
+The scalar inputs are nonvanishing rational linear readings
+of unit spectrum. Constant answers are allowed.
+
+Conversely a finite menu of the first kind with common $E$
+can be read using one fixed target of format $(3,3,3)$.
+For the second kind with common $D_0$ use $(3,3,4)$, or
+$(4,4,4)$ for a unital product. All these implementations
+have connected stabilizer and a single geometric orbit.
+The reduction and implementation need not increase the
+multiplicative rank of the eigenvalues modulo torsion.
+They can increase the register count.
+\end{thm}
+Here the implementation supplies all menu answers on separate
+progressions, so over addition it defines the old bit. We
+claim this direction of definability, which suffices to transfer
+an arithmetic construction.
+
+\begin{proof}
+Use the component argument of \S\ref{sec:progressions} with
+the fixed target as source, in its concise supports. Over
+each reindexed torus open the finitely many sections give
+torsors under the \emph{same} connected stabilizer. The
+rational comparison asks if at least one torsor is neutral.
+Apply Theorem~\ref{thm:scalar} over the function field.
+In the quadratic case the obstruction is a cyclic class
+$(d,f)$ with $E=\Q(\sqrt d)$. In the quaternion case the
+twisted degree-two algebra has a presentation $(f,g)$.
+The first case is also of the second kind with $D_0$ split.
+
+The presentations and identities of Brauer classes persist
+on an open, by spreading out isomorphisms of finite-dimensional
+algebras, after matrix stabilization for a Brauer identity.
+Equivalently choose a finite splitting cover for the generic
+torsor as in \S\ref{sec:progressions} and extend the cocycles
+and the finitely many identities for the projected classes
+on that cover. The tests then apply on every retained fiber.
+Multiply each rational function by its own squared denominator,
+preserving the symbol and making the entries regular on the
+torus. Delete finitely many indices by the same density and
+recurrence argument. On a common tail all the entries in use
+are nonzero. Regular functions along torus powers are linear
+readings, by the finite-dimensional span of their translates
+over $\Q$. Over the splitting field they are sums of characters.
+Their eigenvalues are monomials in the original ones, since
+characters of a subtorus extend to the ambient split torus.
+
+For a quadratic field use $F_a$ of \eqref{eq:small}, replacing
+$5$ by $d$. The trace matrix has determinant $4d(d-1)$
+and the symmetric and alternating parts remain nonsingular.
+For the quaternion test set
+\[
+ Q=\operatorname{diag}(-f,-g,fg),\qquad
+            M(s,u)=sQ+[u]_\times\qquad(u\in\Q^3)
+\]
+where $[u]_\times$ is the skew matrix of cross product by $u$.
+Use the tensor with this four-dimensional space of three-by-three
+slices. It is concise. The determinant is
+\[
+                  \det M(s,u)=s\big(s^2\det Q+u^t Q u\big).
+\]
+The second factor is a nonsingular quadric, so the alternating
+slice space is intrinsic by the unique linear component, even
+geometrically. If $P,R$ are the two input maps, every
+alternating form pulls back to an alternating form. Thus
+$Px,Rx$ are proportional for every $x$, forcing $R=\lambda P$.
+The symmetric part then gives similarity of the two $Q$'s,
+and conversely any similarity works. The third-site map
+is forced. The stabilizer is
+$\Gm\times\operatorname{GO}_3\simeq\Gm^2\times
+\operatorname{SO}_3$ over the algebraic closure, connected.
+
+This $Q$ is the norm on the pure quaternions of $(f,g)$.
+Two such forms are similar precisely when the algebras are
+isomorphic. The determinants are squares, so a similarity
+multiplier is a square in odd dimension, giving an isometry.
+The images of $i,j$ are then orthogonal pure quaternions
+squaring to $f,g$ and anticommuting by polarization. They
+give a unital homomorphism of the algebras, an isomorphism
+by simplicity and dimension. Conversely any isomorphism
+preserves reduced trace and norm. This proves the rectangular
+implementation by taking the corresponding slices for $D_0$
+as target.
+
+For the unital version take the multiplication of $(f,g)$
+itself in the basis $1,i,j,ij$. An isotopy of associative
+unital algebras becomes an algebra isomorphism on removing
+the left and right unit factors as in \cite[\S3]{Realization}.
+The stabilizer is a product as a variety of two copies of
+the unit group and the automorphism group, connected by
+Skolem--Noether. All degree-two algebras split geometrically.
+Both constructions use only $1,f,g,fg$ in the coefficients.
+Finally interleave the menu by the cyclic slots of
+\S\ref{sec:shared}. Products, sums and finite interleaving
+of linear readings preserve unit spectrum and introduce at
+most products, fixed roots and torsion factors among the
+eigenvalues. This gives the rank assertion.
+\end{proof}
+
+Thus in searching with unrestricted register count there is
+no gain from going to larger formats with one site of size
+three after $(3,3,4)$. In particular a proof of impossibility
+in $(3,3,3)$ must exclude a common-field menu of quadratic
+norm tests, even when an arbitrary first-order formula uses
+the menu at quantified indices. The corresponding problem
+in maximum side four concerns one fixed quaternion, with
+\emph{both} slots allowed to move. Neither question is settled
+by excluding direct readings of individual arcs.

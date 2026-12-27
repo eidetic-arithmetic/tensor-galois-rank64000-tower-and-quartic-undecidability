@@ -1,0 +1,299 @@
+\subsection{Universal success and the entire range of the classes}
+\label{sec:universal-norm}
+There is also a converse to the step that starts from a
+failed local comparison. In the same setting the presence
+of ramification after a sufficiently deep power substitution
+\emph{produces} failed comparisons. This has an algorithmic
+consequence even when both quaternion entries vary.
+
+Use the independent product of circles $T$ and generator
+$\gamma$ of \S\ref{sec:transfer-coordinates}, after the
+preliminary subdivision to remove torsion. Work on each
+of those progressions separately. Let $\mathcal B\in
+\operatorname{Br}(\Q(T))[2]$ be the expression on the left
+of \eqref{eq:brauer-menu}. All the hypotheses on the
+factors, including \eqref{eq:divisor-condition}, remain in
+force. A sample is defined when all slots are defined and
+nonzero. Write
+\[
+               \pi_{r,M}(z)=\gamma^r z^M,\qquad M>0 .
+\]
+
+\begin{thm}[Finite range or fresh ramification]\label{thm:universal-norm}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The classes $\mathcal B(\gamma^n)$ at the defined
+samples lie in a finite set.
+\item Outside a fixed finite set of primes every such class
+vanishes locally at every sufficiently late defined sample,
+with one common time cutoff.
+\item There exists $M>0$ such that for each $0\le r<M$,
+$\pi_{r,M}^*\mathcal B$ comes from $\operatorname{Br}(\Q)$.
+\end{enumerate}
+In this case the \emph{classes} are periodic on their
+defined domain, from the start. Otherwise a set of primes
+of positive lower density has the following property.
+For each such prime there is a whole progression of indices
+on which the class is nonzero at that prime at every
+sufficiently late sample.
+
+In particular one can decide whether the test in
+\eqref{eq:brauer-menu} succeeds at every defined sample,
+or equivalently at every sufficiently late defined sample.
+The same holds on any specified arithmetic progression.
+\end{thm}
+
+\begin{proof}
+A finite set of classes has finite ramification support.
+Conversely the two-torsion classes supported on a finite
+set of places are finite by the invariant theorem. A
+constant identity on the function field specializes wherever
+the given slots are units. For example approach the point
+over each completion by points of the open where a matrix
+isomorphism giving the identity is defined. Local symbols
+on nonzero slots are locally constant and reciprocity
+identifies the global class. This proves the easy implications
+and the periodicity assertion.
+
+\smallskip\noindent
+\textbf{Starting from a residue on a cover.}
+Choose $F,S$ with the finite data of
+\S\ref{sec:transfer-choice}, including both parities for
+\eqref{eq:parity-residue}. The size of $S$ can be increased
+at the outset, and no extra index condition is needed.
+Take
+\[
+                          M=\prod_{\ell\in S}\ell^H
+\]
+with $H$ sufficiently large, fixed below. Suppose a
+pullback for some $r$ has nontrivial residue on the open
+torus. It lies above an original geometric divisor
+$D:z_1=\beta$, in adapted coordinates with generator
+$\alpha$ on the first circle and $\beta^d=\alpha^b$.
+The covering component has equation $z_1=\delta$ where
+\[
+                       \delta^M=\beta\alpha^{-r}.
+\]
+Use torus points, so that fixing a point allows inversion in
+split coordinates when the quadratic field is conjugated.
+The map is étale there and the residue is the pullback of
+$R_D$ over the point field of $\delta$. If the orders of
+$R_D$ on the remaining open torus are even, this pullback
+is $\lambda_{D,r\bmod2}$ times a square by
+\eqref{eq:parity-residue}. Thus we may choose an element
+$g$ of absolute Galois fixing $\delta$ and negating the
+square root of this constant. In the other case choose
+any $g$ fixing $\delta$. In both cases $g$ fixes $\beta$.
+
+We will arrange a hit $\alpha^n=\beta$ on reduction,
+with $n\equiv r\bmod2$, while retaining the chosen action
+on $F$. It is not necessary to keep the original $\delta$
+or the residue $r$ modulo all of $M$. This freedom is
+important when the generator has deep roots in the residue
+torus.
+
+\smallskip\noindent
+\textbf{The finite set of primary parts.}
+At each $\ell\in S$ write $u$ for the action of $g$ on
+the circle's $\ell$-power torsion. This is the cyclotomic
+value times the sign of the splitting field. Write $v$
+for its translation on a compatible system of $\ell$-power
+roots of $\alpha$, in additive coordinates on the Tate
+module $\Z_\ell$. For a Frobenius with this data to finite
+precision, the $\ell$-part of the finite circle has size
+$\ell^A$, $A=v_\ell(u-1)$. When $A$ is finite this order
+is prescribed by fixing $u$ modulo $\ell^{A+1}$. For
+$e\le A$, $\alpha$ is divisible by $\ell^e$ in this group
+exactly when $v\equiv0\bmod\ell^e$. Indeed Frobenius fixes
+the torsion of this level and acts by the same translation
+on the whole root fiber.
+
+If $A\le H$, preserve this order and the action on the
+$\ell^H$-root of $\beta\alpha^{-r}$ given by $\delta$.
+Then $\beta=\alpha^r$ on the primary part. If $A>H$,
+including $A=\infty$, but $v\not\equiv0\bmod\ell^H$,
+keep the data through level $H$ including this root.
+In the cyclic primary group, $\alpha$ has divisibility
+exactly $\ell^a$ for $a=v_\ell(v)<H$, while
+$\beta\alpha^{-r}$ is divisible by $\ell^H$. Thus the
+latter is a power of $\alpha$ with exponent divisible by
+$\ell$. This still permits $n\equiv r\bmod\ell$.
+The order parameter can always be made finite while keeping
+these finite data by openness in \S\ref{sec:transfer-order}.
+
+It remains to handle
+\[
+                    u\equiv1,\quad v\equiv0\pmod{\ell^H}.
+\]
+Put $r_0=r\bmod2$ in $\{0,1\}$ and
+$\theta=\beta\alpha^{-r_0}$. If $\theta$ is nontorsion
+use its root tower at this prime in place of the one for
+$\alpha$. Its translation under $g$ is divisible by
+$\ell^{H-v_\ell(d)}$. Indeed $\theta^d=\alpha^{b-dr_0}$,
+and at level $H$ the torsion action is trivial, so the
+translations satisfy the same relation modulo $\ell^H$
+regardless of the chosen roots. For sufficiently large $H$
+openness now allows changing the action to make the
+translation on the roots of $\theta$ zero, and $u$ as
+close to one as desired but different from one. For the
+resulting finite $A$ this makes $\theta$ divisible by
+$\ell^A$ in the finite circle. Thus $n=r_0$ works on this
+primary part.
+
+If $\theta$ is torsion, keep the $\alpha$ tower. Prescribe
+translation of valuation $H$ and finite
+$A>H+v_\ell(\ord\theta)$. Then the order of the primary
+part of $\alpha$ is strictly greater than that of $\theta$.
+The cyclic group therefore permits the exponent
+$n-r_0$ to be divisible by $\ell$ when realizing $\theta$.
+
+For clarity, these open-image uses are simultaneous.
+For each prime one takes the tower of one nontorsion
+point, either $\alpha$ or $\theta$, over $F$. Each
+has a nonzero finite valuation, and the proof in
+\S\ref{sec:transfer-order} works for this product as
+well. In detail, intersect the joint image with a product
+of open pro-$\ell$ subgroups. Its projections have finite
+index in the original open projections. For any element
+of the intersection, powers with exponents tending to one
+at one prime and to zero at every other prime converge
+to its isolated coordinate. Closedness therefore puts
+the product of the new projections in the image. This uses
+only one point per prime, even when two chosen points
+are multiplicatively dependent. There are only finitely
+many choices, since the
+original divisors and $r_0$ range over finite sets.
+Take $H$ larger than the needed openness levels plus
+all $v_\ell(d)$. Over $F$ one can then vary the indicated
+high translations and torsion actions independently by
+composition, retaining arbitrary finite precision at the
+other primes. All prime supports in these towers are in
+$S$. In the first two cases the required roots of
+$\beta\alpha^{-r}$ of $\ell$-power degree are available
+in the $\alpha$ tower over $F$ since $\beta^d=\alpha^b$,
+with the prime-to-$\ell$ divisibility handled by B\'ezout
+and $\beta$ itself. Take the final cyclotomic values
+different from both $1$ and $-1$. Only finite levels are
+then needed. We have specified $n$ on the $S$-parts of
+the finite circle orders including its parity.
+
+\smallskip\noindent
+\textbf{Completing the local witness.}
+Apply \S\ref{sec:transfer-isolate} starting with these
+primary data, with no previous modulus primes to avoid.
+In particular prescribe the other signs' $S$-parts of
+$n$ compatibly with those just chosen. The free variables
+are separated by a fresh prime each. If $R_D$ has an
+odd-order divisor on the open torus, the last free
+variable supplies the nonsquare by
+Lemma~\ref{lem:cyclotomic-odd}. Otherwise the prescribed
+action on $F$ and the parity of $n$ give the nonsquare.
+The specialization argument requires just the fixed
+finite data now available. The congruences
+$dn\equiv b$ on the remaining part of the first circle
+order and $n\equiv0$ on the remaining opposite part are
+compatible as there. At the isolated hit adjust $n$ modulo
+$q^2$ for odd valuation, using
+\[
+            v_q(\alpha^n-\beta)=v_q(\alpha^{\ord_q\alpha}-1)
+                                         +v_q(dn-b)
+\]
+in the split coordinates at the chosen place.
+This gives a progression of local failures for every prime
+in a Chebotarev class outside a finite set. In particular
+there are positively many in the sense of lower density.
+The first term of this valuation formula need not equal one.
+
+\smallskip\noindent
+\textbf{Removing the ends of the circles.}
+If part 2 holds, no such residue on the open torus is
+possible for any $r$ at this $M$. Complete $T$ to a product
+of rational projective lines. After one further squaring
+in each coordinate, with either needed translation by
+$\gamma$, all boundary residues also vanish. In fact on
+each factor the power map is ramified with index two at
+the two geometric ends. The tame residue of a two-torsion
+class pulls back there with this factor. All other divisors
+remain unramified since the map is finite.
+The resulting class is constant by the Faddeev sequence
+\cite[\S6.4]{CSA}. Explicitly use one projective line at a
+time over the function field of the others. Its closed-point
+residues vanish by taking the corresponding prime divisors
+on the product. Residues on the remaining factors still
+vanish after descending the class since adjoining a rational
+variable does not kill a nonsquare. This proves part 3
+with $2M$ and also proves the positive-density assertion
+when part 3 fails.
+
+For the decision assertion, take exact algebraic input and
+a presentation of the constant class. The preliminary
+subdivision and bases can be found with finite valuation
+vectors and integer linear algebra, since units of an
+imaginary quadratic field are torsion. Search in parallel
+for a failing defined sample by rational Hilbert symbols and
+for an $M$ with generic splittings on every translate in
+part 3. Such splittings have finite certificates. Enumerate
+matrix isomorphisms over the rational function fields and
+check their identities by clearing denominators. Eventual
+success implies finite range and all the constants of part 3
+must be zero since each class of indices has arbitrarily
+large defined samples. Conversely the generic splittings
+imply success at every defined sample as above. Thus one of
+the searches terminates. Restriction to a progression
+retains \eqref{eq:divisor-condition}.
+\end{proof}
+
+\subsection{Removing the outer norm under universal local solubility}
+\label{sec:remove-outer}
+For a quadratic field $E$ and a function $f$ of the allowed
+type, apply the theorem to the symbol for being an $E$-norm.
+If all late values are norms, on each of finitely many
+power translates $f$ is \emph{generically} an $E$-norm.
+Indeed this is the cyclic algebra criterion over the
+function field. Two such generic identities at once
+give a useful reduction for the Hasse problem.
+
+\begin{cor}\label{cor:remove-outer}
+Let $K=EH$ be biquadratic, with distinct quadratic subfields
+$E,H$. Let $f$ be a product of the factors allowed in
+\S\ref{sec:transfer} and constants. If all late $f(\gamma^n)$
+are locally quartic norms everywhere, then on finitely many
+power translates, over $D=\Q(T)$,
+\[
+                    f(\gamma^r z^M)=N_{K_D/D}(w)\,a^2
+          \qquad (w\in K_D^\times,\ a\in D^\times).
+\]
+If every decomposition group is cyclic, the global bits
+are therefore, up to finite changes, tests of the single
+character of Lemma~\ref{lem:character} on scalar unit
+spectrum readings, with the corresponding quadratic
+generators of $K$. Conversely all such character readings
+have an implementation in $(5,6,6)$ with every local
+comparison affirmative.
+\end{cor}
+
+\begin{proof}
+Local quartic norms are local norms from $E,H$.
+The quadratic Hasse norm theorem and Theorem
+\ref{thm:universal-norm} give, on a common refinement,
+\[
+           f(\gamma^r z^M)=u\bar u=v\bar v=t,\qquad
+                       u\in E_D^\times,\ v\in H_D^\times .
+\]
+Write $w=u+v$. Then
+\[
+             N_{K_D/E_D}w=u(u+\bar u+v+\bar v)
+\]
+and the full norm is $t$ times the square of the parenthesis.
+If $w=0$, change the sign of $v$. For a locally cyclic
+extension apply the character calculation to $a$ after
+specializing, clearing its denominator by a square.
+All identities specialize off a proper closed set, which
+costs finitely many samples on that progression. Conversely
+use $u=a$ in the first restricted construction of
+Corollary~\ref{cor:quartic-reading} and local cyclicity.
+\end{proof}
+
+No divisor condition on the new scalar $a$ is claimed.
+The reduction from the two generic norms to a square takes
+a trace sum, which may introduce unrelated zeros.

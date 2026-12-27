@@ -1,0 +1,229 @@
+\section{Three by three by three, with no supplied operations}\label{sec:shared}
+The comparison in this section is applied directly to tensors in
+the sequence. There is no joint reading of two states.
+Write
+\[
+ E(i,j;k,l)\quad\Longleftrightarrow\quad
+      (\exists g)\quad gT_i=T_k,\quad gT_j=T_l ,
+\]
+where $g$ is a single triple of rational site maps.
+
+\begin{thm}\label{thm:shared}
+In the unit spectrum model the following minima are both $(3,3,3)$.
+\begin{enumerate}
+\item Recovering multiplication from addition and the ordinary
+moving comparison $T_i\simeq_{\Q}T_j$.
+\item Recovering both addition and multiplication on the original
+indices from $E$ alone.
+\end{enumerate}
+The same sequence works for both, with concise tensors in a
+single geometric orbit with connected stabilizer. Either theory
+is many-one equivalent to true arithmetic. In part 2 length two
+is least. Even with addition no fixed simultaneous list length
+can help in a format with a smaller site.
+\end{thm}
+
+\subsection{The comparison}
+For $K=\Q(\sqrt5)$ with conjugation denoted by a bar, set
+\begin{align*}
+ B(x,y)&=\Tr_{K/\Q}\big((1+\sqrt5)x\bar y\big),\\
+ F_a((s,x),(t,y))&=(st+aB(x,y),\ sy+tx),\qquad a\ne0 .
+\end{align*}
+These products have unit $(1,0)$. Over any extension of $\Q$
+all comparisons from $F_a$ to $F_{a'}$ are
+\begin{equation}\label{eq:small}
+ (cH,dH,cdH),\qquad H(s,x)=(s,bx),\qquad b\bar b=a/a',
+\end{equation}
+with $c,d$ nonzero scalars. In fact $B$ in the basis $1,\sqrt5$
+has matrix $2\left(\begin{smallmatrix}1&-5\\5&-5\end{smallmatrix}\right)$.
+The output slice with coefficients $r,\ell$ has determinant
+\[
+             ar\big(a r^2\det B-\ell\operatorname{adj}(B)\ell^t\big).
+\]
+The quadratic factor is nonsingular, so even geometrically $r=0$
+is the unique linear component. This identifies exactly the
+same subspace of slices as the rank argument in
+\S\ref{sec:rotations}. Their two kernel spans give the copies of
+$K$. Normalizing the input scalars gives a common linear part on
+$K$ and opposite translations along the unit. The translations
+vanish by nondegeneracy of the symmetric part of $B$. The
+symmetric and alternating parts now force a similitude commuting
+with multiplication by $\sqrt5$, proving \eqref{eq:small}.
+The converse is immediate. In particular the geometric stabilizer
+is a three-dimensional torus and all nonzero parameters give
+one geometric orbit.
+
+\subsection{Using a variable second sample}
+For $p=2,3$ respectively choose $(D_p,k_p)=(5,20),(15,30)$.
+With $j_p^2=-D_p$ set
+\[
+ r_p=\frac{1+k_p j_p}{1-k_p j_p},\qquad
+ c_{p,n}+j_p s_{p,n}=r_p^{2n},\qquad
+ a_{2,n}=s_{2,n},\qquad a_{3,n}=23s_{3,n}\qquad(n\ge1).
+\]
+The prime 23 divides $1+D_p k_p^2=2001,13501$ respectively
+exactly once. It splits in each imaginary quadratic field and
+$r_p$ has valuations $1,-1$ above it. Thus
+$v_{23}(s_{p,n})=-2n$ by taking the difference of the two
+conjugates and dividing by $2j_p$. All these parameters are
+nonzero, different from 1 and pairwise distinct across both
+sequences.
+
+Let $\mathcal N=N_{K/\Q}(K^\times)$. We have
+\begin{equation}\label{eq:val-laws}
+ v_p(a_{p,n})=v_p(a_{p,1})+v_p(n),\qquad
+                     a_{p,pn}/a_{p,n}\in p\mathcal N .
+\end{equation}
+Indeed $c_{p,1}$ is a $p$-adic unit and $p$ divides $s_{p,1}$.
+For $p\nmid m$ expand the $m$th power to get
+$s_{p,m}/s_{p,1}\equiv m c_{p,1}^{m-1}\pmod p$. For doubling,
+write $u+j_2v=r_2^n$ and use
+\[
+       s_{2,2n}/s_{2,n}=2c_{2,n}=2(u^2-5v^2).
+\]
+For tripling, use
+\[
+       s_{3,3n}/s_{3,n}=3(1-20s_{3,n}^2)
+                   =3N_{K/\Q}(1+2\sqrt5\,s_{3,n}).
+\]
+In both cases the factors after $p$ are $p$-adic units.
+This proves \eqref{eq:val-laws}. Since 2 and 3 are inert in $K$,
+all norms have even valuation there. The crucial test is
+\begin{equation}\label{eq:parity-probe}
+ v_p(n)\text{ even}\iff
+       \exists m\ge1\quad p\nmid m,\quad
+                    F_{a_{p,n}}\simeq_{\Q}F_{a_{p,m}} .
+\end{equation}
+The forward implication uses the prime-to-$p$ part of $n$
+as witness and $p^2\in\mathcal N$. The converse follows from
+the valuation. No control of the other inert primes is needed.
+Their contributions cancel between the two moving samples.
+
+\subsection{Recovering the index}
+On the output rotate the plane of the scalar coordinate and the
+coefficient of $1\in K$ by $(3+4i)/5$, fixing the third coordinate.
+Denote this map by $R$. Take
+\begin{equation}\label{eq:interleave}
+ T_{2h}=R^h F_1,\qquad T_{4h+1}=R^{2h} F_{a_{2,h+1}},\qquad
+ T_{4h+3}=R^{2h+1} F_{a_{3,h+1}} .
+\end{equation}
+The notation means postcomposition. On each of the four residues
+modulo four the tensor is read linearly from the state with update
+$R^2\otimes(1\oplus r_2^2\oplus r_3^2)$, using multiplication on
+the two imaginary quadratic planes in the second factor. For the
+first factor take a vector with nonzero third coordinate and first
+two coordinates $(1,0)$, so the full rotating matrix is recovered
+linearly. Fixed initial shifts are absorbed in the readings.
+Place copies of this common state space in four slots. Move the
+state cyclically, applying the update only on wraparound, and
+sum the four prescribed linear readings, starting in slot zero.
+The fourth power is a direct sum of the common update. This gives
+a rational semisimple unit spectrum machine with at most 60
+registers. All terms are bounded. The output rotations preserve
+conciseness and the geometric orbit. We do not impose a unit on
+the rotated products.
+
+Write $h(x)=\lfloor x/2\rfloor$ and $a(x)$ for the parameter at $x$.
+Then
+\begin{equation}\label{eq:midpoint}
+ E(y,x;y,z)\iff a(x)=a(z)\quad\text{and}\quad
+          |h(x)-h(y)|=|h(z)-h(y)|.
+\end{equation}
+In fact the common input changes force the same normalized $H$
+in \eqref{eq:small}. Fixing $T_y$ gives $b\bar b=1$, hence
+$a(x)=a(z)$. Equating the output maps gives
+\[
+ H R^{h(x)-h(y)}H^{-1}=R^{h(z)-h(y)} .
+\]
+The spectra give the claimed absolute values, since $R$ has
+infinite order. Both signs occur, using $b=1$ or $b=-1$.
+The latter $H$ has diagonal $(1,-1,-1)$, reversing the
+chosen plane.
+
+Precisely the even $x$ admit $y,z$ with $x\ne z$ and $E(y,x;y,z)$.
+For the forward direction use the even endpoint two steps away
+in the $h$-coordinate. On these even indices, for distinct
+endpoints \eqref{eq:midpoint} is the midpoint relation on their
+$h$-coordinates. Adjoin the case of three equal points. Zero is
+the unique point never a nontrivial midpoint. Thus doubling is
+definable, and $x+z=w$ in this copy means that $w$ is the midpoint
+of the doubles of $x,z$. For each even index its odd partner
+is the unique odd center reflecting exactly the same distinct
+pairs of even endpoints, since the empty collection singles
+out $h=0$. Hence the parameters $a_{2,n},a_{3,n}$ occur at
+the odd partners of the even-copy numbers $2(n-1),2(n-1)+1$.
+
+\subsection{Two valuations replace the two angles}
+In the even copy we can now use \eqref{eq:parity-probe}, since
+$E(x,x;y,y)$ is ordinary comparison and the output changes
+cancel from its truth value. With addition supplied on the
+original indices, the same probes are available immediately on
+the two odd progressions of \eqref{eq:interleave}.
+
+For completeness, from parity and addition we can compare $p$-adic
+valuations for either prime. On different parities the parity
+of the sum identifies the smaller valuation. On equal parities
+$v_p(x)<v_p(y)$ is equivalent to $v_p(px)<v_p(y)$ for positive
+$x,y$. Give zero infinite valuation. The strict records of
+valuation among positive integers are precisely $q=p^k$, starting
+at 1. The base-$p$ digit at $q$ is $j$ exactly when
+\[
+ \exists r\quad jq\le r<(j+1)q,\qquad v_p(|n-r|)>v_p(q)
+ \qquad(0\le j<p).
+\]
+Here the choices of $j$ are fixed. This defines the lexicographic
+order of the digits of $n+1$ starting with the least significant.
+It is the order of the real number in $(0,1)$ with these digits
+after the radix point. The values have no repeats. The orders
+for 2 and 3 are jointly dense by prescribing arbitrary finite
+digit prefixes and using the Chinese remainder theorem.
+Theorem~\ref{thm:lists} gives multiplication.
+
+Map every original index to the even-copy number $2h+\epsilon$,
+where $h$ is the coordinate of its even partner or itself and
+$\epsilon$ is the odd indicator. This definable bijection gives
+the two operations on the original indices. Conversely the
+existence of rational site maps between the coded lists is an
+arithmetic condition. This proves both reductions of theories.
+For the lower bounds apply Theorem~\ref{thm:pencils}. With
+length one on bare samples, ordinary comparison is just an
+equivalence relation. There is a nontrivial automorphism, either
+inside a nonsingleton class or interchanging two singletons if
+all classes are singletons. This precludes defining even addition
+on $\N$, which is rigid. This finishes Theorem~\ref{thm:shared}.
+
+\begin{cor}[One ternary query]\label{cor:ternaryshared}
+With one zero sample allowed, the sharp format $(3,3,3)$
+is already attained for the single relation
+$R(y,x,z)=E(y,x;y,z)$ on bare indices.
+\end{cor}
+\begin{proof}
+In \eqref{eq:interleave} change only the track at $4h+1$ to
+\[
+           s_{2,h}\,R_0^{2h} F_{a_{2,h}},
+\]
+where $R_0$ denotes the previous rotation and
+$s_{2,0}=a_{2,0}=0$, using the displayed product formula also
+at zero. Products of entries are read using tensor products
+of states, retaining semisimple unit spectrum. The sole zero
+is at index 1. It is the unique $y$ such that
+\[
+           \forall u,x,z\quad R(u,x,z)\Longrightarrow R(y,x,z).
+\]
+Indeed fixing zero imposes no constraint, so that $R(y,x,z)$
+there is ordinary comparison. No nonzero center reflects all
+distinct even pairs. At a nonzero center the added scalar
+cancels from the fixed equation, forcing the norm-one condition
+as before. A distinct related pair cannot involve zero and
+must have equal parameters. Thus it consists of even indices,
+where the reflection test is unchanged.
+
+Use only nonzero centers to define the even copy and its
+midpoints. Each positive center still has a unique odd partner
+and we pair the zero tensor with center zero. The two positive
+tracks at argument $n$ are now the partners of $2n$ and
+$2(n-1)+1$ in the even copy. Use the zero tensor as center
+to apply \eqref{eq:parity-probe}. The preceding recovery
+therefore defines both operations. The lower bound follows
+from Theorem~\ref{thm:pencils}.
+\end{proof}

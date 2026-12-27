@@ -1,0 +1,3 @@
+Three disjoint pairs: all 64 triples of sums give only coboundaries.
+Square with optional extra flip: 50 cases, 1 surviving case.
+Six positions give 8 transitions. All 8 matching label choices force a square.

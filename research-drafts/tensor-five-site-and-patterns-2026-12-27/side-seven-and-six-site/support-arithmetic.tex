@@ -1,0 +1,276 @@
+\section{How much can an unrestricted unary support carry?}\label{sec:support}
+The passage from affine calls to arbitrary quantifiers has a
+sharp obstruction that only uses \emph{where} a reading can
+succeed. In this section one may choose any unary predicate
+supported there. A negative result applies to the original
+reading. In a positive result we specify when the choice of
+predicate matters.
+
+For $E\subseteq\N$ put
+\[
+ B_m(E)=\left\{\sum_{i=1}^j\epsilon_i e_i:
+       j\le m,\ e_i\in E,\ \epsilon_i=\pm1\right\},\qquad
+ R_m(E)=\bigcap_{H\ge0}B_m(E\cap(H,\infty)).
+\]
+Allow repetitions and the empty sum. An integer in $R_m$ has
+representations with \emph{every} operand arbitrarily large.
+Call a subset of $\Z$ syndetic if adding a finite set covers
+$\Z$.
+
+\begin{thm}[Two thresholds for a support]\label{thm:support}
+Expand $(\N,+)$ by all unary subsets of $E$.
+\begin{enumerate}
+\item The expansion interprets $\ar$ exactly when some $R_m(E)$
+is infinite.
+\item It defines multiplication on $\N$ exactly when some
+$B_m(E)$ is syndetic. Equivalently some $B_m(E)$ has positive
+upper density, or some $R_k(E)$ contains $g\Z$ for a positive
+integer $g$.
+\end{enumerate}
+In either positive case one unary subset suffices, without
+parameters. In the second it can be chosen recursive relative
+to $E$. The exclusions hold even with parameters.
+\end{thm}
+
+Schulz~\cite[Theorems A and C]{Schulz} gives the obstruction to
+defining multiplication for finite lists of powers and a general
+criterion using ideals of small sets, even allowing relations of
+higher arity on the support. We give the argument needed here.
+For interpretation the restriction to unary predicates is essential.
+Two ternary relations on any infinite set could simply give the
+graphs of both operations.
+
+\subsection{Putting every witness on the support}
+\begin{lem}\label{lem:bounded-E}
+Every formula is equivalent to one with only quantifiers restricted
+to $E$, Boolean operations, linear inequalities and congruences,
+and colors of restricted variables.
+\end{lem}
+\begin{proof}
+We may add $0$ to $E$, expanding the extra case separately at
+each quantifier at the end.
+Replace a color test on $t$ by
+$\exists e\in E\ (e=t\land C(e))$. To eliminate an unrestricted
+$\exists x$ from a formula already of the specified form, bring
+the restricted quantifiers to the front inside it. Take a common
+period $M>0$ of the congruences in $x$. If a least witness exists,
+try first $0,\ldots,M-1$. Otherwise, for a least witness $x\ge M$
+the truth at $x$ and $x-M$ differs. Thus at \emph{some} assignment
+of the restricted variables the matrices differ. A linear inequality
+involving $x$ has changed. Writing its boundary as $a x=t$ with
+$a>0$, one has
+\[
+                            a x=t+i,\qquad |i|\le aM .
+\]
+This gives finitely many substitutions, each using fresh existential
+variables on $E$ in $t$. Require divisibility by $a$ and
+nonnegativity. Substitute in the whole original restricted formula,
+leaving its bound variables independent of the new ones. Clearing
+the denominator also multiplies a congruence modulus by $a$.
+Every successful substitution gives a witness. This proves closure
+under ordinary existential quantification and finishes the induction.
+\end{proof}
+
+First suppose no $B_m$ is syndetic. Each then has zero upper
+density, even measuring on arbitrary intervals of increasing
+length. Indeed if a set has positive upper density along such
+intervals, a disjoint family of translates has bounded size,
+by taking limits for each finite subfamily on the same intervals.
+Maximality gives syndeticity of the difference set, here contained
+in $B_{2m}$. Conversely a syndetic set has positive lower density.
+
+For any definable unary $U$, take $M$ as in the lemma.
+Every $n$ with $U(n)\ne U(n+M)$ satisfies $a n\in B_m+F$
+for one of finitely many positive $a$, some fixed $m$ and
+finite $F$. This follows from the same changed inequality,
+including the fixed parameters in $F$. The change set has
+upper density zero. In arithmetic the set
+$\{n:\{n\sqrt2\}<1/2\}$ is definable by squaring inequalities
+with nonnegative sides. Its change set for each $M>0$ has
+positive density by equidistribution, since translation by
+$M\sqrt2$ changes the half-circle on an open set.
+This proves necessity in part 2.
+
+\subsection{Separating rows from columns}
+Suppose each $R_m$ is finite. For any fixed formula
+$\varphi(x,y,z)$ with tuple variables there is a number $C$
+with the following property. Given a finite set of rows $x$
+and infinitely many possible columns $y$, one can retain infinitely
+many columns on which, \emph{for every $z$}, the matrix is a
+union of at most $C$ rectangles. The choice of columns precedes
+the choice of the code $z$.
+
+Use Lemma~\ref{lem:bounded-E} and a prefix of $d$ restricted
+quantifiers. In each inequality separate the row linear form,
+the column form $v(y)$, the parameter form $w(z)$, the constant
+and the restricted variables. Choose a common integer $A\ge1$
+bounding the sum of the absolute values of all coefficients
+and the constant in each inequality.
+Take cuts $L_0<\cdots<L_{2^d}$, with $L_0\ge1$ covering all
+row coordinates. For each consecutive $L,H$ require
+\[
+ B_{6A}(E\cap(H,\infty))\cap[-2AL,2AL]\ \subseteq\ R_{6A}.
+\]
+This is possible by stabilization on a finite interval.
+
+Enumerate the columns. For $j<k$ record the set of integers
+$t\in[-2AL,2AL]$ having a presentation
+\[
+ t=v(y_j)-v(y_k)+b,\qquad b\in B_{2A}(E\cap(H,\infty)).
+\]
+By infinite Ramsey thin to an infinite subsequence with the same
+records for all pairs, simultaneously for all consecutive cuts
+and all forms $v$. Every recorded $t$ belongs to $R_{6A}$.
+Indeed take the presentations for $(j,k)$ and $(k,l)$ and
+subtract the one for $(j,l)$. Their left sides give $t$ and
+their column terms cancel.
+
+Now assign each restricted variable either to the row side with
+value $\le L$ or to the column side with value $>H$. The row side
+of an inequality, including the constant, has absolute value at
+most $AL$. With $z$ fixed, all column sides
+\[
+                 v(y)+w(z)+\sum_{\rm column}a_i e_i
+\]
+in $[-AL,AL]$ have pairwise differences in $R_{6A}$. For different
+columns this is the record argument and symmetry, and for the same
+column it follows directly from the cuts. There are thus at most
+$|R_{6A}|$ such values. The two tails require at most two more
+cases. Each case gives a rectangle. Congruences separate by residues
+and every color belongs to one side. Bounded unions of rectangles
+are closed under Boolean operations with a new uniform bound.
+
+To handle the prefix, start with the full interval of cuts. At
+each quantifier split its range at the middle cut. For a variable
+at most the middle cut retain the upper half of the interval
+and put the variable on the row side. For a larger variable
+retain the lower half and put it on the column side. After $d$
+choices the cuts are consecutive and all assigned variables satisfy
+the required bounds. Work back up this finite tree. Projection
+of a variable in its assigned range is a projection on one side
+alone. Use complements for universal quantification. The bound
+depends only on the formula and $E$, as asserted.
+
+An interpretation would now give, as in Theorem~\ref{thm:rectangle},
+a formula coding all finite binary relations on representatives.
+Take $C+1$ inequivalent rows and infinitely many inequivalent
+candidate columns. After thinning, code the identity matrix on
+those rows and $C+1$ surviving columns. It needs at least $C+1$
+rectangles. This proves necessity in part 1.
+
+\subsection{Moving all the operands out}
+Suppose $B_s$ is syndetic. More generally suppose
+\[
+                       \N\subseteq B_s+R_m+F
+\]
+for a finite $F$, initially with $m=0$. If $R_m$ is not
+syndetic, take positive $t_i$ at distances tending to infinity
+from $R_m$, using symmetry. For each $x\in\N$ represent
+$t_i+x=b_{i,x}+r_{i,x}+f_{i,x}$ in this sum. By diagonal
+subsequence, for each fixed $x$ the finite part stabilizes to
+$f_x$, the length and signs in $b_{i,x}$ stabilize, and every
+operand there is eventually fixed or tends to infinity. At
+least one must tend to infinity, by the distances. Thus the
+fixed operands give $a_x\in B_{s-1}$. Subtract the representation
+for $x=0$. We obtain
+\[
+                 x-a_x+a_0-f_x+f_0\in R_{2s+2m}.
+\]
+Indeed after any cutoff we may take $i$ large, then represent
+both $r$ terms beyond that cutoff as well. We have reduced $s$
+by one with the new finite set $F-a_0-f_0$. At $s=0$ the
+distance condition is impossible. Thus some $R_m$ is syndetic.
+
+Write $\langle R_m\rangle=g\Z$ with $g>0$. For a covering
+$\Z=R_m+F'$ only the offsets in $F'\cap g\Z$ are used on
+$g\Z$. Each such offset is a bounded sum from the symmetric
+$R_m$ and there are only finitely many. Consequently $g\Z$
+lies in some $R_k$. The reverse implication to syndeticity of
+$B_k$ is immediate.
+
+\subsection{Writing tables in a single unary subset}
+Fix $h$ with $R_h$ infinite. We show how to record any finite
+list of relations of arity at most three on nonnegative integer
+labels from $R_h$, even allowing a bounded integer offset on
+each label. Enumerate the true tuples with their relation names.
+For each tuple, use at most $3h$ operands from $E$, all beyond
+any previous bound. List them in increasing order, deleting
+duplicates, and record as a finite type the relation name, the
+length, the signed coefficients at each position for each entry
+and all offsets. Use one dummy operand if the list would be empty.
+
+Here are details ensuring that a \emph{single} subset suffices.
+There are arbitrarily high pairs $u<v$ in $E$ with $v\le Ku$,
+where $K=2h+2$. Otherwise in a representation of a fixed nonzero
+element of $R_h$ far enough out, collect equal terms and delete
+cancellations. The largest remaining operand exceeds $K$ times
+any smaller one, so the absolute value of the sum is at least
+half that operand, a contradiction.
+
+Form the selected subset in increasing order. Separate successive
+pieces by a factor greater than $K$. The pieces for one tuple are
+the list of data operands, then a singleton, then $r$ pairs
+as above, then a singleton. Choose distinct integers $r>3h$ for
+the finitely many types. The data thus determine the run length
+before the pairs have to be chosen.
+
+In the selected order join consecutive points whose ratio is
+at most $K$. The resulting clusters have bounded size. The exact
+runs of $r$ two-point clusters between singleton clusters identify
+the types without error, since each data list contains at most
+$3h$ points and is isolated from such runs by singletons.
+All these tests use a bounded number of successor steps. From
+the opening singleton read the prescribed number of predecessors,
+and test the specified linear equalities. These are first-order
+definitions in addition and the unary predicate.
+
+For part 1 take an increasing sequence of positive labels from
+$R_h$, and write the graphs of addition and multiplication under
+this numbering. Their projections give the domain. For part 2 take
+$g\Z\subseteq R_h$ and use offsets $0,\ldots,g-1$ to write
+the multiplication table on the actual indices.
+With $g,h$ fixed, a search in $E$ finds each next
+pair and each next representation. A computable enumeration
+of the table makes the selected sequence increasing and unbounded,
+so its range is recursive relative to $E$.
+This finishes the proof of Theorem~\ref{thm:support}.
+\hfill$\square$
+
+\begin{ex}\label{ex:distinct-support}
+The two thresholds differ even for recursive sets. For $i\ge1$
+take $2^{2i}$ and $2^{2i}+2^{v_2(i)}$ in $E$ and no other
+points. Then $R_2$ contains every power of two. Modulo $2^L$
+each $B_m$ occupies at most $(2L+1)^{2m}$ classes, precluding
+syndeticity. The table on the labels $2^j$ can be written
+recursively by the preceding construction.
+\end{ex}
+
+\begin{cor}[A necessary condition at prime times]\label{cor:prime-times}
+If $E$ consists of positive integers supported on a fixed finite
+set of primes, no choice of unary predicates on $E$ permits an
+interpretation of $\ar$ with addition. In particular an
+interpretation from the global bit of \eqref{eq:mixed-reading}
+requires infinitely many split primes $p$ with $A_p$ a norm
+from $\Q(\sqrt5)$. Defining actual multiplication further
+requires a uniform $k$ and $g>0$ such that every multiple of
+$g$ is a signed sum of at most $k$ successful times, with all
+times above any prescribed bound.
+\end{cor}
+\begin{proof}
+For a fixed nonzero $t$ in $R_m$, discard vanishing subsums
+and divide the equation by $t$. The finite-rank unit equation
+theorem~\cite[Theorem 1.1]{ESS} gives only finitely many remaining
+solutions for each choice of length and signs, impossible
+arbitrarily far out. In Lemma~\ref{lem:downset} every odd
+prime divisor of a successful time is itself successful,
+and apart from $5$ it must split. Apply both parts of
+Theorem~\ref{thm:support} to $\{n>0:P(n)\}$, translating the
+sample index by one.
+\end{proof}
+
+The corollary imposes conditions on the actual global comparison
+even if the definition uses unrestricted quantification. The
+table construction is a converse for \emph{freely chosen}
+subsets. It does not turn a representation by successful times
+into a way of distinguishing the rows of a table using the
+given comparison alone.

@@ -1,0 +1,5 @@
+Modulo 149 the roots are [7, 10, 142, 139] and the imaginary unit is 44.
+Lie rank 194 of 200 at both 1 and 3.
+Ratios [131, 48, 35, 64] and inverses [91, 59, 132, 7]
+16 support permutations. Only the identity preserves the ratios.
+All 17496 comparison equations pass in the split reduction.

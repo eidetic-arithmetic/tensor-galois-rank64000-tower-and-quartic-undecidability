@@ -1,0 +1,139 @@
+\section{Connected stabilizers and ordinary field norms}\label{sec:cyclic}
+The square bit of \S\ref{sec:bounded} has a disconnected
+stabilizer. A connected example is possible on the very next
+side length. The underlying fact about norms also gives a way
+to extract a local predicate by quantification.
+
+\begin{thm}\label{thm:cyclic}
+For every nontrivial cyclic number field $K/\Q$ the predicate
+\[
+                       D(n):\quad n>0,\qquad n\in N_{K/\Q}K^\times
+\]
+defines multiplication over addition. This includes the set
+of positive sums of two integer squares. Among bounded rational
+linear readings with a fixed rational target and connected
+stabilizer, the simultaneous minima are $d=2$ and format
+$(3,3,3)$. They are attained with unital products in one
+geometric orbit.
+\end{thm}
+
+\subsection{Five tests with two witnesses}
+Here is a more general extraction principle. Let $p$ be prime,
+$m\ge2$, and $D$ a set of positive integers with the following
+properties.
+\begin{enumerate}
+\item Every $n\in D$ has $v_p(n)\equiv0\bmod m$.
+\item $p^mD\subseteq D$.
+\item For some $M$ prime to $p$, $D$ contains every sufficiently
+large prime congruent to one modulo $M$.
+\end{enumerate}
+Then $v_p(n)\equiv0\bmod m$ on $n>0$ is defined by an
+existential formula in addition and $D$. We may enlarge $M$
+to include all primes below five other than $p$.
+Take positive $b,d$ such that
+\[
+         p+p^2 b\equiv p^2(1+d)\equiv1\pmod M,\qquad d>pb.
+\]
+Such choices exist by invertibility of $p$ modulo $M$.
+
+Ask for $x,y>0$ with the following five numbers in $D$.
+\begin{equation}\label{eq:five-forms}
+    x,\quad y,\quad
+    Mn+p x+p^2 b y,\quad Mn+p y+p^2 b x,\quad
+                         Mn+p^2 x+p^2 d y .
+\end{equation}
+Let $h=\min(v_p(x),v_p(y))$, a multiple of $m$. If
+$k=v_p(n)>h+1$, one of the middle two mixed forms has
+valuation exactly $h+1$, impossible. Thus $k\le h+1$ and
+the last form has valuation exactly $k$, proving necessity.
+
+For sufficiency let $m\mid k$ and write $n=p^k n_0$.
+It suffices to find witnesses at $n_0$ and multiply them
+by $p^k$. In the five forms at $n_0$ set $x=1+M u$,
+$y=1+M v$. The linear parts in $u,v$ are pairwise
+nonproportional since their five slopes include $pb,1/(pb),d$
+and the two coordinate directions. At primes dividing $M$
+all values are one modulo the prime. At $p$ take $u=v=0$
+so $x=y=1$ and the other three values are units because
+$p\nmid Mn_0$. At every remaining prime $q\ge5$ the linear parts
+are nonzero modulo $q$. The two coordinate lines intersect,
+so the five excluded lines cover at most $5q-1<q^2$ pairs.
+
+The Green--Tao theorem on affine forms in primes, with the
+inverse theorem of Green--Tao--Ziegler and the Möbius theorem
+of Green--Tao \cite{GT,GTZ,Mobius}, now applies. We use the
+qualitative statement of \cite[Corollary 1.9]{GT} on the cone
+$0<u<v<2u$, where every linear part is positive. It gives
+infinitely many pairs with all forms prime, hence some with
+every value above the fixed threshold since both variables
+grow. They are one modulo $M$. This proves sufficiency.
+The integer $n_0$ is fixed in each application of the theorem.
+No uniformity in its size is needed.
+
+For the sum of two squares take $p=3$, $m=2$, $M=4$, $b=2$,
+$d=8$. In this case the five tests are simply on
+\[
+         x,\quad y,\quad 4n+3x+18y,\quad
+                4n+18x+3y,\quad 4n+9x+72y .
+\]
+By the sum-of-two-squares theorem, this $D$ is exactly the
+positive integer part of the rational norm from $\Q(\mathrm i)$.
+
+\subsection{From the valuation predicate to multiplication}
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}]
+Put $m=[K:\Q]$ and choose a totally inert prime $p$ by
+Chebotarev. Rational norms have valuation divisible by $m$
+there, and the norm of the rational integer $p$ is $p^m$.
+Take $M$ divisible by a conductor for the cyclic extension
+and sufficiently high powers of all ramified primes, with
+$p\nmid M$. Any sufficiently large prime one modulo $M$
+splits completely and is a local $m$th power at all ramified
+places. At the remaining unramified places where it is a unit
+it is a local norm. Positivity handles the archimedean place.
+The cyclic Hasse norm theorem \cite{ClassField} therefore
+puts it in $D$.
+
+The five tests give $v_p(n)\bmod m$, by also testing $p^i n$
+for $0\le i<m$. For different valuation residues of $x,y$,
+we have $v_p(x)<v_p(y)$ exactly when $x+y$ has the residue
+of $x$. For equal residues replace $x$ by $px$ in this test.
+Its residue changes and the desired inequality is preserved
+because a positive difference of the original valuations was
+at least $m$.
+
+Now use Lemma~\ref{lem:padding} with $a$ the $m$th power of
+a prime distinct from $p$. Here $D$ misses a residue class
+modulo $q^2$ for every totally inert $q$, namely $q\bmod q^2$.
+The proof of the lemma works with this condition as well.
+Thus multiplication is definable. The converse reduction to
+arithmetic also follows by coding the rational norm equation.
+All the needed numerals are fixed once $K$ is fixed.
+
+For the tensor conclusion take $K=\Q(\mathrm i)$ and use
+the product of \eqref{eq:small} with this field and $1+\mathrm i$
+in the trace form. By the same conic and slice proof it has
+connected geometric stabilizer. Use the two registers of
+\S\ref{sec:bounded}, now with
+\[
+                 T_n=2^{-n}F_{n+1},\qquad T=F_1 .
+\]
+The coefficients are linear in those registers, and the bit
+is $D(n+1)$. The scalar multiple still gives a unital product
+and all samples are in a single geometric orbit.
+
+One register cannot suffice. With a site of size at most two
+and connected target stabilizer, geometric comparison already
+suffices for rational comparison, by the projective component
+argument of Theorem~\ref{thm:pencils}. Geometric membership is
+constructible. Substitute a general linear reading into its
+polynomial equations and apply Skolem--Mahler--Lech as in
+\S\ref{sec:bounded}. Each bit is ultimately periodic. This
+proves both lower bounds.
+\end{proof}
+
+The five forms use ordinary primes in the \emph{values} of
+the norm argument. In \eqref{eq:mixed-reading} the argument
+is instead the sine quotient $A_n$. The primality of an
+index gives no corresponding primality assertion for that
+quotient. Thus the proof also identifies a specific hypothesis
+to check before transferring the construction to unit spectrum.

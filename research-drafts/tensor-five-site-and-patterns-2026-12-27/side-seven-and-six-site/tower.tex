@@ -1,0 +1,258 @@
+\section{The exact rational register minimum}\label{sec:tower}
+We combine the two tests in a single unital product. This will
+give a family in which changing one integer coefficient changes
+the complete theory from decidable to true arithmetic.
+
+\subsection{Two norms and a real sign}
+Let $\tau$ be as above and let $\sigma$ generate
+$\operatorname{Gal}(K/F)$. Use the bilinear forms
+\begin{align*}
+ C(y,y')&=\Tr_{F/\Q}\big((1+\sqrt{145})y\,\tau(y')\big),\\
+ D(x,x')&=\Tr_{K/F}\big((1+\sqrt5)x\,\sigma(x')\big).
+\end{align*}
+Write $B$ for the four-dimensional form of \S\ref{sec:rotations}.
+Each form, and also its symmetric part, is nondegenerate over
+its indicated base. On $\Q\oplus K\oplus F\oplus V$, of
+dimension $11$, set
+\begin{align}
+ A_{t,a}((s,x,y,z),(s',x',y',z'))=
+ \big(&ss'+C(y,y')+a B(z,z'),\ sx'+s'x,\notag\\[-2pt]
+      &sy'+s'y+tD(x,x'),\ sz'+s'z\big).\label{eq:tower}
+\end{align}
+Use $t,a\in\Q^\times$. The product has identity $(1,0,0,0)$.
+The version omitting $V$ and its terms has dimension $7$.
+
+\begin{lem}[All comparisons of the tower]\label{lem:tower}
+Over any field extension of $\Q$, extend $K,F,V$ by scalars.
+All comparisons from $A_{t,a}$ to $A_{1,1}$ are
+$(cH,dH,cdH)$, where $c,d$ are nonzero scalars and
+\[
+ H(s,x,y,z)=(s,bx,ey,hz),\quad
+ N_{K/F} b=te,\quad N_{F/\Q}e=1,\quad
+ B(hz,hz')=aB(z,z').
+\]
+Thus the rational bit says exactly
+$t^2\in N_{K/\Q}K^\times$ and $a>0$.
+All products lie in one geometric orbit and their stabilizers
+are connected. The assertions without the sign condition hold
+in dimension seven.
+\end{lem}
+\begin{proof}
+Denote the three vector summands in input order by $X,Y,Z$,
+and their sum by $W$. Use slice coefficients $(r,\ell,f,p)$ in
+the dual output summands. The rank-at-most-two locus consists
+exactly of $r=f=0$. Indeed when $r\ne0$ the restriction to
+$Y\oplus Z$ has rank six. When $r=0$ and $f\ne0$, the $X$ block
+$t fD$ has rank at least two, and the scalar and $Y$ blocks add
+two more. To see the last assertion take a $Y$ vector pairing
+nontrivially with $f$ on each side. The block on these two
+directions and the scalar coordinate has off-diagonal nonzero
+entries and the $Y$ directions have zero cross terms with $X$.
+For $fD$, after splitting $F$ one has two nondegenerate
+two-dimensional forms on disjoint summands, with at least
+one coefficient nonzero.
+
+In the seven-dimensional version the case $r\ne0$ needs an
+extra check. If $f\ne0$ the $X,Y$ restriction already has rank
+at least four. If $f=0$ the scalar coefficient is nonzero and
+the $Y$ block contributes two, giving rank at least three.
+
+The left kernels of the nonzero low slices span $W$ and intersect
+in $Y$, and the right kernels do the same. Thus the input changes
+preserve both. Slices vanishing on $Y\times Y$ are exactly those
+with $r=0$. Their restrictions to $W\times W$ have common left
+and right radicals $Y\oplus Z$, since $D$ is nondegenerate.
+Hence this flag is preserved too.
+
+Normalize both input maps to induce the identity on the scalar
+quotient. Pulling back the low slices gives a common map on
+$W/Y=X\oplus Z$ and opposite translations in this quotient
+along the scalar axis. In the pullback of the scalar slice,
+pairing $Y$ against $X$ and $Z$ in either order gives zero.
+Since both maps preserve $Y$ and $C$ is nondegenerate, neither
+$X$ nor $Z$ can map into $Y$ even in part. Pairing $Z$ against
+$X$ similarly rules out components of $X$ in $Z$.
+Thus the maps on $W$ are block diagonal with common $X$ and
+$Z$ blocks.
+
+The scalar slice now pulls back with no $f$ term by restriction
+to $X\times X$. Its two scalar--$Y$ terms vanish, killing the
+$Y$ translations. Its two scalar--$Z$ coefficients must be the
+same functional, so the opposite $Z$ translations vanish by
+nondegeneracy of the symmetric part of $B$. In the pullbacks of
+the $F$-valued output the mixed $X$ terms agree in the same way,
+killing the $X$ translations by the symmetric part of $D$.
+The mixed $Y$ terms give identical $Y$ maps on both inputs.
+Thus both inputs use one common $H$ fixing the unit, and
+substitution of the unit forces this same output map.
+
+On $Y$ the symmetric and skew parts of $C$ force commutation
+with multiplication by $\sqrt{145}$, followed by the equation
+$e\tau(e)=1$. On $X$ the map $g$ satisfies
+$D(gx,gx')=teD(x,x')$. Comparing $g(\lambda x)$ with
+$\lambda gx$ against every $gx'$ makes $g$ linear over the
+extended algebra $F$. The symmetric and skew parts over $F$
+force commutation with $\sqrt5$, hence multiplication by $b$
+with $b\sigma(b)=te$. These commutation arguments use that
+the two generators still generate after scalar extension.
+Conversely substitution verifies every listed triple.
+
+Eliminating $e$ gives exactly $N_{K/\Q}b=t^2$, and
+\eqref{eq:bit} gives the sign condition. After geometric splitting
+the norm can take every nonzero value, and the unitary multiplier
+can too. At $t=a=1$ the full stabilizer consists of the two scalar
+factors, the norm-one torus of $K/\Q$ and the binary unitary group.
+All are geometrically connected. In characteristic zero the groups
+are smooth. Omitting $Z$ simply omits its block and conditions.
+\end{proof}
+
+\subsection{A family with a decision threshold}
+For each fixed integer $h$ use the same two-dimensional update
+of \S\ref{sec:norm} and the homogeneous tensor reading
+\begin{equation}\label{eq:tworeg}
+       T_{n-1}=C_n A_{t_n,\,1-ht_n}\quad(n\ge1),\qquad T=A_{1,1}.
+\end{equation}
+The three coefficients used are $C_n,D_n,C_n-hD_n$.
+The third is nonzero by $v_2(t_n)\ge2$. All entries are bounded
+for each fixed $h$, and the unit in the scaled product is
+$(1/C_n,0,0,0)$. Denote the rational bit at time $n$ by $B_h(n)$,
+read at the original index $n-1$.
+
+\begin{thm}[Two registers, including the unit spectrum constraint]
+\label{thm:two}
+With addition of indices, the bit in \eqref{eq:tworeg} has
+decidable theory at $h=0$ and defines multiplication on the original
+indices at every $h\ne0$. In the latter case the theory is many-one
+equivalent to true arithmetic. Two is the minimum register count
+even with the unital, connected, bounded and unit spectrum conditions
+together. The same dichotomy holds for any fixed odd field degree.
+Every even degree gives the constant affirmative bit.
+\end{thm}
+\begin{proof}
+First consider the field degrees. For a comparison over an
+odd-degree field of degree $d$, the real place forces the stated
+sign, and the total norm to $\Q$ gives
+$t_n^{2d}\in N_{K/\Q}K^\times$. Indeed take the norm back to $K$
+in the tensor product of the fields before taking the norm to
+$\Q$. Since $t_n^4$ is a norm, so is $t_n^2$.
+Conversely rational success persists.
+
+Over $\Q(i)$ the sign restriction disappears. The proof of
+Lemma~\ref{lem:character} works over this base too. The fields
+$K$ and $\Q(i)$ are disjoint and the decomposition groups
+remain cyclic. At each rational place split in $F$ the product
+of the lifted symbols is the square of the rational symbol by
+the local degree formula. A nonsplit place becoming split in
+$F(i)/\Q(i)$ necessarily has even local degree over the
+rational base, so contributes trivially as well. Thus every
+$t_n^2$ is a norm after this extension. Taking extensions of
+$\Q(i)$ gives every even degree.
+
+Write $P(n)$ for oddness of $v_2(n)$ on $n\ge1$. Fix the
+embedding $j=i\sqrt5$ and put
+$\alpha=\arg(\xi)/\pi$, which is irrational. By the two preceding
+sections the sole bit is
+\begin{equation}\label{eq:mask}
+       B_h(n)\ \Longleftrightarrow\
+          P(n)\ \land\ \big(1-h\tan(\pi n\alpha)/\sqrt5>0\big).
+\end{equation}
+At $h=0$ only $P$ remains. Read nonnegative integers in binary
+least significant digit first with arbitrary zero padding.
+A finite automaton recognizes $P$ by the parity of the position
+of the first one, and addition by a single carry. Standard
+Boolean operations and projection decide the first-order theory.
+For projection allow arbitrarily many extra zero columns on the
+retained tracks before acceptance, so longer witnesses are included.
+
+Suppose $h\ne0$. The rejected angles of the parenthesized
+test form a nonempty open arc $I$ in $\R/\Z$ of length less
+than $1/2$, with closure missing zero. Here and below both
+endpoints are omitted, as none is sampled. One is a pole and
+the other would give $ht_n=1$. For every positive $c$ with
+$v_2(c)=1$ we have the observable test
+\[
+                   \neg B_h(4m+c)\iff 4m\alpha+c\alpha\in I
+                              \pmod1 .
+\]
+Such $c\alpha$ are dense. Intersect two of these translated arcs
+to obtain a small open neighborhood $U$ of zero disjoint from
+$\overline I$. Indeed put the translating samples just inside
+the opposite endpoints of $I$. The intersection shrinks to zero
+since the length is less than $1/2$. We can test $4m\alpha\in U$
+using just two fixed numerals.
+
+There is a fixed $M$ such that for every $x$ on the circle some
+$1\le k\le M$ satisfies $kx\in U$, by pigeonholing
+$0,x,\ldots,Mx$ in sufficiently short intervals. For $x=4n\alpha$
+and any such $k$, the bit $B_h(4kn)$ is precisely $P(4kn)$.
+It gives $P(n)$ after the fixed correction for $v_2(k)$.
+A finite disjunction recovers $P$ everywhere. All products by
+fixed numerals in this argument are repeated additions.
+
+We explain why these data suffice. On positive $x,y$ of
+different valuation parity,
+\[
+             v_2(x)<v_2(y)\quad\Longleftrightarrow\quad
+                         P(x+y)=P(x).
+\]
+When the parities agree, $v_2(x)<v_2(y)$ iff
+$v_2(2x)<v_2(y)$, reducing to the previous case.
+Treat zero as having infinite valuation.
+On the definable set
+\[
+          D_0=\{m\in\N:\neg B_h(4m+2)\}
+\]
+the angles $(4m+2)\alpha$ lie densely in $I$. Their betweenness
+is definable. For distinct $i,j,k\in D_0$, the point $j$ lies
+between $i,k$ exactly when
+\[
+    \forall r\in\N\qquad i+r,k+r\in D_0\ \Longrightarrow\
+                                         j+r\in D_0 .
+\]
+Any arc of this length containing the two endpoints contains
+their shorter joining segment. If $j$ is outside it, move the arc
+to exclude $j$ strictly while keeping both endpoints strictly
+inside. Density of $4r\alpha$ supplies the test. Orient this
+betweenness by taking the first two members in ordinary order
+as an increasing pair. This gives a dense order $X$ on $D_0$,
+possibly reversed.
+
+Use Theorem~\ref{thm:lists} with the following modification of
+its markers. Given $d$, take $w$ of largest valuation among
+$1,\ldots,d+1$. For each $j\le d$, use the first $m\in D_0$
+in the stipulated $X$-interval satisfying
+\[
+                          v_2(|m-j|)>v_2(w).
+\]
+These classes are disjoint because the modulus
+$2^{v_2(w)+1}$ exceeds $d$. Each meets every open subinterval
+by density on arithmetic progressions. No variable exponent
+occurs in the formula. The remainder of the record construction
+uses only $D_0$, its ordinary order and $X$, taking records and
+brackets among members of $D_0$. The labels still range over
+\emph{all} indices through $d$. This gives multiplication.
+The converse reduction follows from \eqref{eq:mask} evaluated
+by rational iteration. One register is insufficient as in
+\S\ref{sec:bounded}.
+\end{proof}
+
+At every completion the first norm test always succeeds for the
+sampled parameters. At the real place only the arc test survives.
+Thus passing from a real to a rational bit genuinely lowers the
+register minimum.
+
+\begin{ex}[A finite formula for $h=1$]\label{ex:158}
+One can use the single shift $c=158$ and $M=16$. In fact
+$I=(\arctan(\sqrt5)/\pi,1/2)$ has length below $1/4$.
+The translate $I-158\alpha$ contains $(-1/16,1/16)$ modulo
+one. Here is an integer certificate. Both
+$-(11+12j)^{158}(100\pm9j)$ have coordinates $0<X<Y$
+in the basis $1,j$. The angle $\delta=\arg(100+9j)$ is below
+$\pi/4$ and exceeds $\pi/16$, since the real part of
+$(100+9j)^8$ is $-210398530799375$. The two rays separated
+by $2\delta$ are in the stated arc, proving the containment.
+As $I-158\alpha$ contains zero, its length also ensures
+it misses $I$. Thus find any $1\le k\le16$ with
+$\neg B_1(4kn+158)$, then use $B_1(4kn)$ with the parity
+correction above.
+\end{ex}
