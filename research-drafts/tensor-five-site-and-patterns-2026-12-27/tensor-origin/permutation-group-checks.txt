@@ -1,0 +1,4 @@
+The two residues of the unit at 41 are nonsquares.
+The four conjugates of a are distinct, with relative norms 1 and -1.
+Four-cycle: 864 arrow identities for 27 split multiplier choices.
+Swap: 432 arrow identities, one allowed color permutation per direction.

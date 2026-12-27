@@ -1,0 +1,137 @@
+\section{Separating groups of readings}
+\label{pcs:section}
+
+This section gives a test for the pattern diagrams left by
+Theorem~\ref{cst:main}, also useful for other tensor comparisons.
+A single variable can have several large readings. We try
+to separate them by smaller ones, even if no order works in
+Proposition~\ref{ss:order}. We use two kinds of separation.
+One retains the common information of two \emph{tuples} of
+readings. The other discards all comparisons between the
+two groups when each cross pair has one-class join.
+
+Take an exact pattern diagram in the sense of
+\cite[\S63]{Marginals}. Its variables are paths with prescribed
+endpoints in finite patterns. Its equations compare images of
+variables by pattern maps or prescribe an image as a fixed
+ordinary path. Variables may recur and may appear on both
+sides. We can also put any conditions on joint values of
+finitely many finite group readings, computed in loop
+coordinates after right division by reference paths. An
+\emph{occurrence} at a variable is a map in one of the
+equations. Its size is the number of image letters. Write
+$r$ for the largest size, taking $r=0$ for no equations.
+The density assertion for such a diagram means that every
+profinite solution can be matched by an ordinary solution in
+arbitrary additional finite readings. We always allow the
+prescribed endpoints and finite tests.
+
+\subsection{The two cuts}
+
+Let $X$ be the pattern at one variable. Take the partitions
+of the local alphabet given by its occurrences and keep the
+distinct maximal ones for fineness, in a list $M$. Assign
+every occurrence to a member of $M$ refining its partition.
+For a division $M=S\sqcup T$ into two nonempty groups, take
+two copies of the variable, sending each occurrence to the
+copy indicated by its assignment. Give both copies the same
+endpoints. Denote the meet partitions by
+\[
+                 p_S=\bigwedge_{p\in S}p,\qquad
+                 p_T=\bigwedge_{p\in T}p .
+\]
+A representative occurrence in each maximal partition
+provides tuple maps as in \S\ref{ss:section}.
+\begin{itemize}
+\item In a \emph{joint cut} require equality of the two
+copies under the common projection with partition
+\begin{equation}\label{pcs:h}
+                         h=p_S\vee p_T .
+\end{equation}
+Use the image pattern $Y_h$ of \cite[\S63]{Marginals},
+obtained by \cite[Theorem~59.1]{Marginals} on the tuple
+maps. The two letter functions are the same quotient map.
+\item An \emph{independent cut} is allowed when $p\vee q$
+has one class for every $p\in S,q\in T$. Impose no equation
+between the copies.
+\end{itemize}
+In both cases keep all the other equations. The procedure
+concerns density at points coming from the original diagram.
+It is enough to have density for the new diagram for all
+finite tests and connected finite covers, with endpoints
+specified on them. Such covers leave all the letter maps
+unchanged.
+
+\begin{lem}\label{pcs:cut}
+For either cut this suffices to obtain density for the
+original diagram. For a joint cut one can in fact obtain
+an exact elimination in both categories by adding a finite
+test.
+\end{lem}
+\begin{proof}
+Fix a profinite solution and any readings to be retained.
+Fix all the original finite values at that solution.
+One can pass to a connected finite cover of $X$ with
+endpoints prescribed to retain the specified values for this
+variable, as in \cite[\S61]{Marginals}. Perform the cut
+there. Its two copies initially have identical profinite
+paths. Use $L$ for the ordinary loop group of this cover
+at the starting vertex.
+
+For a joint cut let $K_S,K_T$ be the loop kernels of the
+two tuple maps. A path combining their respective projections
+of the two paths exists precisely when the difference of
+the paths belongs to $K_S K_T$, by intersecting the two
+cosets in $L$ after division by a common reference path.
+On completion use the closures. By
+\cite[Theorems 59.1 and 61.1]{Marginals} this condition is
+equality under the indicated map to $Y_h$ together with
+equality in a finite quotient of $L$ on loop coordinates.
+Thus density with the extra finite test gives an ordinary
+pair with a common ordinary lift of these projections.
+The lift works for every assigned occurrence since each
+factors through the corresponding tuple image pattern.
+For exact elimination with arbitrary original finite
+conditions one first takes the finitely many choices of
+their values. In the reverse direction the two copies
+may always be identical.
+
+For the independent cut write $K_p$ for the loop kernel
+for $p\in M$. For every cross pair, $K_pK_q$ has finite
+index in $L$ by the same pair kernel theorem, since the
+one-letter join pattern consists of a single edge. With
+finite readings fixed, the ordinary solutions of the new
+diagram form a subgroup coset in the product of loop groups
+when nonempty. In fact after right division by a solution
+the equations compare homomorphisms and the readings
+have trivial values. The repeated profinite point belongs
+to the ambient closure of this coset by hypothesis.
+Impose on the two ordinary copies $a,b$ the additional
+conditions
+\[
+              ab^{-1}\in\gamma_{d}(K_p K_q)
+              \qquad(p\in S,\ q\in T),
+              \qquad d=b_{|M|}(1)
+\]
+with the simultaneous lifting bound of
+\cite[Theorem~13.4]{Cancellation}. Here $\gamma$ is the
+lower central series starting with the group itself.
+This is possible by \cite[Lemma~46.2]{Marginals} since
+the two coordinates agree at the repeated point and all
+the indicated subgroups have finite index. We use the
+same reference path on the two copies.
+Assign $a$ to each member of $S$ and $b$ to each member
+of $T$. Within each group the differences are trivial.
+The simultaneous lifting theorem now gives a single
+ordinary path with all these maximal projections.
+It gives the assigned nonmaximal ones as well by
+factorization. In both arguments returning from the cover
+retains every required reading.
+\end{proof}
+
+The distinction between the two cuts matters. A letter
+can be determined by a tuple even if it shares no nonconstant
+function with any individual coordinate. For example in
+the graph of addition on a finite cyclic group, any two
+of the three coordinates determine the third, but all
+pairwise joins have one class.

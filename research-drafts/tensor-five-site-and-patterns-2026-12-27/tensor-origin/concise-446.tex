@@ -1,0 +1,704 @@
+\section{Using all six output coordinates}\label{sec:concise-446}
+\begin{thm}\label{thm:concise-446}
+For four registers of unit spectrum, connected individual
+stabilizers and agreement of rational and real exchange,
+the least possible maximum side for arithmetic with
+\emph{concise samples} is six. Among formats attaining
+that bound the least is $(4,5,6)$. In $(4,4,6)$ even generic individual
+conciseness precludes an interpretation, with parameters.
+\end{thm}
+The upper bound is Theorem~\ref{thm:rectangular-swap}.
+It remains to prove the assertion in $(4,4,6)$. We use the
+same state torus $\mathcal A$, dense obstructed pairs
+$X=T_x,Y=T_y$ and open orbit condition as in
+\S\ref{sec:exchange-lower}. The open can be chosen invariant
+under $x\mapsto-x$. Conditions expressed by the existence
+of geometric bases, with polynomial equations and inequations,
+are constructible. When they hold densely we may use them on
+an open. In particular we use $Y=X$ and $Y=-X$ to test closed
+identities on our charts.
+
+\subsection{The common square}
+The two inputs have the squares of Lemma~\ref{lem:realweights}.
+They coincide, by the two-site argument of
+\S\ref{sec:four-site}. Use labels $1,2,3,4$ for $a,-a,b,-b$
+with planes $U,V$ and opposite indices denoted by bars.
+Conjugation on the real torus reverses both pairs.
+The action $\Gamma$ including Weyl elements contains both
+independent flips or a quarter turn, and acts faithfully on
+the square. The joint rank is four.
+
+As in \S\ref{sec:exchange-lower}, all four diagonal sums
+$\pm a\pm b$ must occur, with both ordered decompositions.
+Otherwise first-site values are free in \eqref{eq:edges}.
+The central sum zero must use both pairs and both signs,
+since otherwise the same two value lists with arbitrary first
+values work. The sixth output dimension is necessarily another
+copy at zero, since any nonzero sum has orbit of length at
+least two. Thus the cross outputs are four lines and the
+central output is a plane $K$.
+
+The joint Levi is a torus or has just the short roots,
+by the real cohomology argument of
+\S\ref{sec:exchange-lower}. In the latter case the two
+inputs are identified up to scalar as representations of
+the derived group. They are the tensor product of the two
+standard planes. In the decomposition $1,3,3,9$ of
+\S\ref{sec:four-site} the output can only be the two
+three-spaces, hence the full exterior square. Both maps are
+the wedge map after the same input identification, followed
+by independent isomorphisms of the output. Their relative
+change is scalar on each of the two three-spaces.
+
+In the torus case take a normalizing swap in the prescribed
+component. Its permutation $w$ commutes with $\Gamma$ and
+belongs to $\Gamma$, as in \S\ref{sec:exchange-lower}.
+The individual supports are therefore the same and both full.
+After choosing bases and scaling the cross outputs, a sample
+has central entries
+\[
+  X_{12}=A_1,\quad X_{21}=A_2,\qquad
+  X_{34}=B_3,\quad X_{43}=B_4
+\]
+and cross entries
+\[
+  X_{ij}=e_{ij},\qquad X_{ji}=\gamma_{ij} e_{ij}
+                       \qquad(i=1,2,\ j=3,4).
+\]
+All are nonzero, and the four central vectors span $K$ by
+individual conciseness. Use primes on $U',V'$ for the
+corresponding planes on the second input.
+
+\subsection{A determinant on two fixed planes}\label{sec:central-pair}
+Here is an observation used twice below. Suppose that on
+a dense set of obstructed pairs the same two real planes
+occur at each input, with each plane paired to its specified
+partner on the second input. Suppose also that the two
+same-plane products of each sample are each supported on a
+line, necessarily two different lines in $K$. The sum $K$
+of the lines is fixed by pairwise equality. We claim that
+each of the two nonsingular bilinear forms on the corresponding
+input planes is \emph{projectively constant} on the family.
+
+Write the two products as
+\[
+                     p_x\otimes M_x,\qquad q_x\otimes N_x
+\]
+where $p_x,q_x\in K$. These decompositions are unique up to
+rescaling. The quartic
+\[
+               I(x)=\det[p_x,q_x]^2\det M_x\det N_x
+\]
+is independent of those scalings. It is polynomial in the
+two products by expanding and pairing the two occurrences
+of each vector with the two entries of its matrix. For a
+swap preserving or exchanging the two planes, the factor
+by which $I$ changes is the same in both directions.
+Indeed it is the square of the determinant on $K$ divided
+by the product of all four input block determinants. Hence
+$I(x)^2=I(y)^2$. So $I$ is constant and nonzero.
+
+Use real Segre coordinates $u=(u_1,u_2),v=(v_1,v_2)$, by
+identifying the two state circles with the complex products
+$uv,u\bar v$ of two unit complex numbers. This covers the
+real torus. Each linear reading becomes bilinear, and the
+resulting polynomial identities for homogeneous expressions
+extend by scaling. We can factor each rank-one product
+bihomogeneously over $\R[u,v]$, by taking a primitive
+polynomial vector in the common column direction and
+clearing its coprime entries. The two factors have
+complementary bidegrees adding to $(1,1)$. Write $L=u\cdot u$
+and $M=v\cdot v$. Then
+\[
+                 \det[p_x,q_x]^2\det M_x\det N_x
+                         =\mathrm{const}\,L^2 M^2 .
+\]
+Each nonzero factor on the left is a constant times powers
+of $L,M$, since these quadrics are irreducible over $\R$.
+In particular $p_x$ and $q_x$ have identical bidegrees by
+parity in each variable.
+
+They cannot both be constant. Otherwise the two output
+lines agree separately across the pair, and all four
+first-site values in \eqref{eq:edges} are free. Indeed
+copy the list to the second input and give the two lines
+the two independent opposite sums. This is an actual
+torus enlarging the joint torus, by scaling the two lines
+separately. If both have degree $(1,1)$ the claim holds.
+In the remaining case $M_x,N_x$ are matrix pencils on
+the same single circle, say $v$, with determinants nonzero
+constants times $v\cdot v$. Each is a constant invertible
+matrix times $v_1 I+v_2 J$ with $J^2=-I$, by the determinant
+identity. Hence the two relative changes $M_x^{-1}M_y$
+and $N_x^{-1}N_y$ have identical ratios of eigenvalues
+up to inversion, generically different from $1,-1$.
+
+These two ratios in the common labelled bases are the ratios
+of the corresponding two changes of opposite entries on each
+plane. The equality of ratios, in one of the two orders,
+is preserved by $\Gamma$. Indeed the ratios are independent
+of the chosen volume, the two output generators and the
+scaling of each input line. Apply Galois and the common
+correcting stabilizer element to both tensors. An independent
+flip inverts just one ratio. A quarter turn exchanges the
+ratios and inverts just one. Both force a ratio to equal
+its inverse, a contradiction. This proves the claim.
+
+
+\subsection{When the individual map is not an exterior square}
+Call a plane collinear if its two central entries are
+proportional. For a single sample the diagonal input
+infinitesimals have values $a_i$ and $a_i+d$ on corresponding
+labels, from the cross equations. On the central entries
+the output acts with eigenvalues $a_1+a_2+d$ and
+$a_3+a_4+d$. They must be equal unless both planes are
+collinear. Thus the common torus is maximal individually
+unless both are collinear, when its enlargement by the
+independent opposite sums gives a maximal torus. This
+follows by taking the centralizer of the common torus,
+since the two input maps determine the output.
+
+We give the Lie calculation, including possible unipotent
+directions. A long weight $2a$ requires
+$A_1 t+A_2 t'=0$ for the two entries changing $2$ to $1$.
+Thus it requires collinearity and both entries are nonzero.
+For the short weight $a-b$ write the variations on the
+two inputs as
+\[
+              tE_{13}+sE_{42},\qquad t'E_{13}+s'E_{42}.
+\]
+Writing $\ell$ for the output entry from $K$ to $e_{14}$,
+the equations include
+\begin{align*}
+ t+\gamma_{13}t'&=0,& s'+\gamma_{24}s&=0,\\
+ \ell(A_1)&=s',& \ell(A_2)&=\gamma_{14}s,\\
+ \ell(B_3)&=t,& \ell(B_4)&=\gamma_{14}t',\\
+ t A_1+s' B_3&=\gamma_{23}(s B_4+t'A_2).
+\end{align*}
+All other directions follow by relabelling.
+In particular $t\ne0,s=0$ implies $A_1,A_2$ proportional,
+and $s\ne0,t=0$ implies the same for $B_3,B_4$.
+
+If a short direction has both entries nonzero and neither
+single-entry direction in that weight occurs, its bracket
+with its real conjugate has nonzero diagonal. Thus it survives
+modulo the unipotent radical. With at least one noncollinear
+plane the common torus is maximal, so this is a root.
+The odd element of $\Gamma$ supplies the other short pair.
+There can be no long root as well, since then both long pairs
+would occur, requiring both planes collinear. The same
+$1,3,3,9$ argument as for the joint Levi gives an exterior
+square. In the case of two collinear planes any short
+direction splits into its single entries by the enlarged
+diagonal torus.
+
+Suppose a single-entry direction occurs, say $t\ne0,s=0$.
+The last equation gives $A_1/A_2=-\gamma_{23}/\gamma_{13}$
+in coordinates on their common line. The simultaneous
+reversal of the labels gives
+$A_1/A_2=-\gamma_{24}/\gamma_{14}$. Thus
+$(\gamma_{ij})$ has rank one. Rescale the second-input
+coordinates to make all its entries $-1$. Now $A_2=-A_1$
+and $B_3+B_4\in\langle A_1\rangle$ by the equations on
+$\ell$. If $V$ is also collinear this gives $B_4=-B_3$,
+hence the full exterior square. Otherwise the Lie algebra
+preserves $U,U'$ and the two labelled quotient lines on
+each input. Indeed a single entry in the other direction
+requires $V$ collinear, a mixed short direction was disposed
+of above (or gives both single entries by subtraction), and
+$V$ has no long root. By connectedness the group has the
+same markings. But simultaneously exchanging $3,4$ on both
+inputs, leaving $U,U'$ alone, is a symmetry. On $K$ fix
+$A_1$ and negate $B_3-B_4$, which is independent of $A_1$
+by the sum condition. This contradiction excludes the case.
+
+For a long root on $U$ the cross equations require
+$\gamma_{1j} t'=\gamma_{2j} t$ for both $j$. Again one can
+make all $\gamma_{ij}=-1$, with $A_2=-A_1$. Thus long
+roots on both planes give the full exterior square.
+
+Outside that orbit, there remain no short directions and
+at most one long pair. With none, all input lines are
+preserved by the individual stabilizers. With one, say on
+$U$, the two planes and the two labelled $V$ lines on each
+input are preserved. The same plane is rooted for both
+samples, since $\Gamma$ preserves the rooted pair and
+$w\in\Gamma$. These markings are constant on the open
+state family. Indeed the invariant input lines are exactly
+the ones indicated, by the individual maximal torus and
+the root actions, and $U$ in the second case is the image
+of the action of the derived Lie algebra. Transport along
+the orbit is regular. The unordered markings agree on
+dense pairs, hence are constant, and each ordered choice
+is constant by irreducibility. In particular any comparison
+preserves each of the marked lines. With no roots a fixed
+ordered cross product therefore takes values in a fixed
+line, by equality of the cross lines on dense pairs. Its
+nonzero linear coefficient has constant square by the two
+arrows, impossible at the antipode.
+
+\paragraph{An alignment in the one-root case.}
+With the long pair on $U$ consider the line of maps from
+the first input to the second, carrying the planes to
+their partners and making $X(v,B_X v)$ vanish on the cross
+coordinates. Here the central plane and the cross space are
+intrinsic as the images of the same-plane and the mixed
+products. In the normalized bases this requires
+$x\otimes B_V y=B_U x\otimes y$ for every $x,y$, so
+$B_X$ is uniquely determined up to scalar and is invertible.
+The alternating part
+\[
+           C_X(v\wedge v')=
+              \tfrac12\big(X(v,B_Xv')-X(v',B_Xv)\big)
+\]
+is invertible as well. Otherwise $B_3-B_4$ is a multiple
+of $A_1$ and $B_3+B_4$ is independent of it. Interchange
+$3,4$ simultaneously and take a common map of determinant
+$-1$ on the two $U$ planes. On $K$ fix $B_3+B_4$ and negate
+$A_1$. This is an individual symmetry moving the marked
+lines, impossible. We have reduced to an invertible
+alternating part with a projectively unique alignment.
+For the full exterior square use its usual alignment
+characterized by $X(v,B_Xv)=0$.
+
+\subsection{Reversing the two relative maps}\label{sec:446-arrows}
+On a dense open take fixed linear normalizations for $B_X$,
+so $B_{-X}=B_X$ and $C_{-X}=-C_X$. These maps are rational
+in the data, over the reals for the marked planes, and over
+$\Q$ for the full exterior square. For sample pairs in our
+weight bases $B_X,B_Y$ match corresponding lines. Indeed
+on the exterior square this follows from equivariance and
+matching the mean weights. In the marked case it also
+follows from the cross equations. A normalizing swap
+$(P,Q,R)$ satisfies
+\begin{align*}
+ Q B_X&=a B_Y P,& Q B_Y&=b B_X P,\\
+ R C_X&=a C_Y\Lambda^2 P,& R C_Y&=b C_X\Lambda^2 P .
+\end{align*}
+Thus with $D=B_X^{-1}B_Y$, $S=C_X^{-1}C_Y$ and
+$\lambda=b/a$,
+\begin{equation}\label{eq:446-reverse}
+      P D P^{-1}=\lambda D^{-1},\qquad
+      (\Lambda^2 P)S(\Lambda^2 P)^{-1}=\lambda S^{-1}.
+\end{equation}
+Generically $D$ and $S$ have no eigenvalue in common even
+up to sign. Opposite eigenvalues are excluded by the
+resultant at $Y=X$, equal ones at $Y=-X$. The rational
+function $\lambda=\Tr D/\Tr D^{-1}$ is regular and one at
+$Y=X$. Hence $\det D=\lambda^2$ and $\det S=\lambda^3$
+by taking determinants and testing the signs there.
+
+For the joint torus case $D$ is diagonal and $S$ is diagonal
+on the four cross bivectors, with a two-by-two block $S_0$
+on the plane of volumes. In the marked case the cross lines
+here are those of the alternating part, still the original
+cross lines. The permutation $w$ cannot be the identity,
+since that gives common eigenvalues up to sign. When $w$
+preserves the planes the cross eigenvalues pair to products
+$\lambda$ for each flip type other than identity. Thus
+$\det S_0=\lambda$. Conjugation by
+$\operatorname{diag}(\det P_U,\det P_V)$ requires
+\[
+                  S_0=\begin{pmatrix}a_0&b_0\\c_0&a_0\end{pmatrix},
+ \qquad \det P_U=-\det P_V\quad\text{if }(b_0,c_0)\ne(0,0).
+\]
+For a single flip choose real maps with those permutations
+on the conjugate lines, one of determinant $1$ and the
+other of determinant $-1$. If the block is scalar and a
+determinant ratio was not forced, one must still match the
+original ratio. In the single-flip case the scalar block
+is impossible since $D$ has a fixed label and the two
+spectra would meet up to sign. Thus the real choices differ
+from $P$ by a diagonal map with equal determinants on the
+two planes. This lies in the first projection of the common
+torus. The resulting swap with real first input gives a
+real swap by linear solution on the other two sites.
+This excludes the one-root individual case, since $w$
+must fix the two marked lines there.
+
+From now on the map is the full exterior square. Both
+equations \eqref{eq:446-reverse} together are sufficient
+for a swap, by taking $a=1$ and solving for $Q,R$ in the
+first column of the arrow equations. The remaining
+plane-preserving case is the double flip, with a nonscalar
+$S_0$ since otherwise a real double flip works. A permutation
+interchanging planes has to be a quarter turn by the
+centralizer description. Here $D$ is scalar on each real
+plane with the two scalars multiplying to $\lambda$.
+The cross eigenvalues alternate $z,\lambda/z,z,\lambda/z$
+around the four-cycle, hence are real. They are distinct
+in adjacent positions, since otherwise arbitrary real
+plane exchanges realize the reversal. Indeed the action
+on volumes of a plane exchange is antidiagonal, and the
+condition on its two entries is a real linear equation
+of intertwining with $S_0$, with an invertible geometric
+solution. Any real invertible such matrix is realized by
+choosing the two real determinants.
+
+
+\subsection{Detecting a moving alignment by a cubic}\label{sec:446-cubic}
+Write $W$ for the first four-space. Suppose that $[B_X]$
+varies. The joint short-root case already has $D$ scalar
+on dense pairs, so we are in the joint torus case. We
+allow the labels and planes to depend on \emph{both}
+samples. For a fixed open $x$ consider
+\[
+       u\longmapsto u\wedge C_X^{-1}T_y(u,B_Xu)
+                         \qquad (u\in W).
+\]
+This cubic with values in $\Lambda^3W$ is linear in the
+state $y$. It vanishes on the tangent hyperplane at $x$
+to the cone of states $p\cdot p=q\cdot q$. Indeed the
+alignment extends projectively over the cone by homogeneity.
+Differentiate $T_x(u,B_Xu)=0$ in a tangent direction.
+After $C_X^{-1}$ the alignment derivative contributes
+$u\wedge B_X^{-1}\dot B_X u$, killed by the extra wedge.
+Thus for generic $y$ the cubic is a scalar multiple of one
+fixed cubic $R_x$. This applies also with $x,y$ interchanged.
+
+In joint bases put $G=D^{-1}=\operatorname{diag}(g_i)$.
+The cubic is $u\wedge S(u\wedge G u)$. Identify the third
+exterior power with the dual by a volume form. Write $s_{ij}$
+for the cross eigenvalues of $S$, and set
+\[
+   \eta_{ij}=s_{ij}(g_j-g_i)\quad(i<j),\qquad
+   s_{12}=(S_0)_{11},\qquad s_{34}=(S_0)_{22}.
+\]
+Its four covector coordinates are
+\begin{equation}\label{eq:446-cubic}
+\begin{pmatrix}
+  A u_1u_2^2+r_1 u_2u_3u_4\\
+ -A u_1^2u_2+r_2 u_1u_3u_4\\
+  B u_3u_4^2+r_3 u_1u_2u_4\\
+ -B u_3^2u_4+r_4 u_1u_2u_3
+\end{pmatrix},
+\quad
+\begin{aligned}
+ A&=(S_0)_{21}(g_2-g_1),\\
+ B&=(S_0)_{12}(g_4-g_3).
+\end{aligned}
+\end{equation}
+Here $r_i=(-1)^{i-1}(\eta_{jk}+\eta_{kl}-\eta_{jl})$
+for $j<k<l$ complementary to $i$.
+
+For a quarter turn, $g_1=g_2\ne g_3=g_4$. The two alternating
+cross eigenvalues are distinct. Thus $A=B=0$ and every
+$r_i$ is nonzero. For a double flip normalize by scaling
+$B_Y$ so that $\lambda=1$ for this pair. This is possible
+over $\R$, since the eigenvalues of $D$ in each opposite
+pair are conjugate with product $\lambda$. Now
+\[
+   g_2=\bar g_1=1/g_1,\qquad g_4=\bar g_3=1/g_3,\qquad
+            |s_{ij}|=1 \quad\text{on the cross space}.
+\]
+The block $S_0$ has equal real diagonals and determinant
+one in real volume bases. At least one of $A,B$ is nonzero.
+Indeed the block is nonscalar. If one off-diagonal is zero,
+the block has eigenvalue $1$ or $-1$, so neither plane
+can have scalar $D$ by the resultant. If both are nonzero,
+vanishing of $A,B$ would give two scalar planes, with
+the scalars equal up to sign. Opposite eigenvalues of $D$
+are excluded generically by testing at $Y=X$. These
+arguments give a nonzero $R_x$ in all cases.
+
+\paragraph{What the cubic determines.}
+The projective stabilizer of \eqref{eq:446-cubic} contains
+the projected common torus. Its Lie algebra is stable
+under the action on weights by $\Gamma$: use rationality
+of the two samples and invariance under the common changes
+of bases. For the latter, each joint symmetry preserves
+both alignments projectively. Its conjugation scales $D$
+by the ratio of these two scalars, necessarily one by
+$\Tr D\ne0$, and the two arrow identities for stabilizers
+then give commutation with $S$ on the exterior square.
+This also shows that the equalities among the $g_i$ and
+among cross eigenvalues are preserved under $\Gamma$.
+
+Here are the infinitesimal equations, to include possible
+nonreductive stabilizers of the cubic. For a matrix $L$
+of nonzero weight, differentiate
+$(I+tL)^t R_x((I+tL)u)$ at zero, using the transpose
+on covectors. The derivative has to vanish.
+For $L=E_{12}$ this requires $A=r_3=r_4=0$.
+For $L=tE_{13}+sE_{42}$ the equations include
+\begin{align*}
+ tA+s r_1=tA+s r_3&=0,&
+ t r_2-sB=t r_4-sB&=0,\\
+                2tA&=s(r_2+r_4),&
+                2sB&=-t(r_3+r_1).
+\end{align*}
+If $ts\ne0$ we have
+$r_1=r_3=-r_2=-r_4\ne0$ since the cubic is nonzero.
+The other short pair then requires
+$r_1=r_4=-r_2=-r_3$, impossible. It does occur under
+the odd permutation, which interchanges short pairs.
+A single entry forces all $r_i=0$, using the simultaneous
+reversal for the other two zeros, and also forces $A$ or
+$B$ zero. The other weights are obtained by relabelling.
+
+Consequently for a quarter turn the connected stabilizer
+fixes every labelled line. For a double flip, outside the
+case of all $r_i=0$ with just one of $A,B$ nonzero, it
+preserves both planes and at least one pair of labelled
+lines. In either assertion the indicated lines or planes
+belong to a finite set determined by the cubic alone.
+Indeed a subspace invariant under its connected stabilizer
+is a sum of the four distinct weight lines of any one
+torus as above. Apply this at both endpoints of a pair.
+After passing to a dense subset, the indicated subspaces
+are fixed throughout the family. To see this formally,
+the finite sets of invariant subspaces at $x$ and $y$
+have a common member of the specified kind for dense
+pairs. These are constructible conditions, using the Lie
+algebra to test invariance. Fix a generic $x$ to obtain
+finitely many candidates, of which only those holding
+generically can persist. Equivalently the incidence of
+pairs admitting a common member that varies in a positive
+dimensional family has dimension below that of the product,
+by finite fibers over each endpoint. The same argument
+works for tuples of markings. For a quarter turn the
+calculation at the reverse endpoint uses the inverse
+relative maps in the corresponding bases, with the same
+labels on the first input. In the double-flip case the
+nonzero off-diagonal pattern is unchanged. If just one
+of $A,B$ is nonzero, the all-$r_i$ exception is handled
+below whenever it occurs densely in either direction.
+
+For a quarter turn, fixed first lines give fixed second
+lines by $B_X,B_Y$, and fixed output lines on every cross
+position, again by equality on dense pairs. Evaluating
+there gives nonzero linear readings $f_{ij}(x)$ in fixed
+coordinates. The two arrows imply that
+$f_{ij}(x)f_{w(i)w(j)}(x)$ is constant. Here one may use
+the ordered inputs, so the next position interchanges
+the planes. Two steps send each position to its complex
+conjugate. Therefore a linear reading is proportional to
+its conjugate and has a linear multiplicative inverse up
+to a constant on $\mathcal A$. After scaling it is real,
+impossible since a real odd linear form vanishes on the
+connected real torus.
+
+For a double flip, fixed first planes give fixed second
+planes. Apply \S\ref{sec:central-pair}, since the exterior
+square gives one central line from each plane. The two
+same-plane pairings determine the two restrictions of
+$B_X$ projectively, by taking the alternating alignment
+on a plane. Thus $D$ is scalar on each, which was excluded.
+
+
+\paragraph{The exceptional cubic.}
+Let $A\ne0$, $B=0$, all $r_i=0$. Then $g_1\ne g_2$.
+No adjacent $g_i$ agree, since the orbit of any such
+equality identifies the entire square. If $g_3=g_4$,
+the equations $r_1=r_2=0$ give $s_{i3}=s_{i4}$ for each
+$i=1,2$. One can now reverse only $U$ and leave $V$
+unchanged, choosing opposite real determinants of equal
+magnitude. These solve \eqref{eq:446-reverse}, a
+contradiction.
+
+Thus $g_3\ne g_4$, and $(S_0)_{12}=0$, so
+$a_0=(S_0)_{11}=(S_0)_{22}=\pm1$. Vanishing of the
+four triangle sums says $\eta_{ij}=h_j-h_i$ for some
+$h_i$. On each plane $h_i-a_0g_i$ is constant. Consequently
+for all cross entries
+\[
+                  s_{ij}=a_0+\frac{\delta}{g_j-g_i}
+\]
+with one real $\delta$, real by the conjugate pairs.
+The condition $|s_{ij}|=1$ gives
+$\delta(\delta+2a_0\Re(g_j-g_i))=0$, with the same real
+part in all four equations. Hence either all $s_{ij}=a_0$
+or all $s_{ij}=a_0/(g_i g_j)$, since
+$\bar g_j-\bar g_i=-(g_j-g_i)/(g_ig_j)$.
+In the second case interchange the inputs. Indeed the
+new output isomorphism is $-C_X\Lambda^2(B_X^{-1})$,
+so its relative change is conjugate by $\Lambda^2 B_X$
+to $S\Lambda^2 G$. This reduces to the first case
+with the same triangular volume change.
+
+The exceptional cubic has zero locus the two hyperplanes
+$u_1=0$, $u_2=0$, whose intersection is $V$. At the
+reverse endpoint the same plane is intrinsic. Indeed
+in the first case $S^{-1}$ still has constant cross and
+diagonal entries and the same nonzero lower entry pattern,
+so the triangle sums still vanish. After interchanging
+inputs the statement applies to the corresponding plane
+on the other input. Thus the planes $V,V'$ are fixed.
+One can also recover $V$ from the image of the nonscalar
+part of $S$, which is the line $\Lambda^2 V$.
+In the original normalizations for a dense set of pairs
+we have proved
+\[
+                   S=\sigma (I+\tau N),\qquad
+                   \sigma^2=\lambda .
+\]
+Here $N$ is a fixed nonzero real map from
+$\Lambda^2(W/V)$ to $\Lambda^2 V$, composed with projection
+and inclusion. In particular $N^2=0$.
+
+Fix a generic first sample as base and identify the inputs
+by its alignment and the output by its exterior square
+map. Divide each new alignment and output map by the
+corresponding $\sigma$, read from $\Tr S/6$. With $G_x$
+now the inverse normalized alignment the family has the
+form
+\[
+              T_x(u,v)=(I+\tau(x)N)(u\wedge G_xv).
+\]
+All these data are rational functions on the state torus.
+The map $G_x$ preserves $V$ and has determinant one on
+$W/V$ by $\sigma^2=\lambda$. Modulo $\Lambda^2V$ the
+display recovers $G_x$ linearly. Indeed for $w\ne0$ the
+space $W\wedge w$ has dimension three and cannot lie in
+a line. Subtracting the recovered wedge term now shows
+$\tau(x)$ times the induced map of $G_x$ on $W/V$ is
+linear as well. Thus $\tau(x)^2$ is a quadratic reading
+by taking determinants on this quotient.
+
+Over $\C$ the coordinate ring of $\mathcal A$ is a Laurent
+polynomial ring in the two circle coordinates. It is
+integrally closed, so $\tau$ belongs to it. The exponents
+of its square have absolute coordinate sum at most two,
+so those of $\tau$ have absolute coordinate sum at most
+one. For example maximize each of the four signed linear
+forms on the support, using that a nonzero leading part
+has nonzero square. But $\tau$ is even under the simultaneous
+antipode by the two linear maps just recovered. It must be
+constant. Its base value is zero, contradicting the nonzero
+lower entry. This proves that the alignment is constant.
+
+\subsection{A linear family on the full exterior square}\label{sec:446-fixed}
+Identify the inputs by their common alignment. Then
+$D=I$, $\lambda=1$, and $C_x$ is linear on the entire
+state space. Its determinant is constant nonzero on
+$\mathcal A$, since $\det S=1$ on dense pairs. Use $J$
+for the symmetric exterior product pairing in dimension
+six, and write $S^*$ for the adjoint relative to $J$.
+
+First dispose of the joint short-root case. Its two
+three-spaces are orthogonal for $J$ since the representations
+are inequivalent and self-dual. Both are real, since
+conjugation reverses both pairs of labels, preserving
+each of the two short root pairs. Thus the relative map
+is self-adjoint with real eigenvalues on every obstructed
+pair of this type. Self-adjointness extends to all pairs.
+At a fixed real base $x$ the operators $T_y=C_x^{-1}C_y$
+therefore commute, since they and their pairwise quotients
+are self-adjoint. Take a common complex eigenvector with
+eigenvalue $f(y)$, a linear reading never zero on $\mathcal A$.
+Every ratio $f(z)/f(y)$ is real on dense obstructed pairs.
+Clearing denominators in the equality with its conjugate
+makes $f$ real up to a constant. This contradicts the
+antipode.
+
+\paragraph{Double flips.}
+On the two volumes $S$ is self-adjoint, since the two
+diagonals agree and the pairing there is hyperbolic in
+the volume basis. On the cross space $S^*=S^{-1}$ by
+the products of opposite eigenvalues. No eigenvalue equals
+$1$ or $-1$, by the resultant with $D$. The two opposite
+pairs on the cross space have \emph{different} sums.
+Otherwise $s_{13}=s_{14}$ or $s_{13}=s_{23}$. A single
+real flip, on the first plane in the former case and
+the second in the latter, would reverse $S$, using
+opposite determinants of equal magnitude. Nor can a
+cross eigenvalue occur on the volumes. Its whole orbit
+would have to occur there by $\Gamma$, which is transitive
+on the four cross labels. Hence $S$ has simple spectrum.
+
+We exploit normality $[S,S^*]=0$. It holds on all state
+pairs by polynomial continuation. For fixed $x$,
+$T_z=C_x^{-1}C_z$ is normal even for arbitrary $z$ in the
+linear state space. Indeed translating $z$ by a multiple
+of $x$ preserves normality in either direction, and a
+generic such line hits the cone over $\mathcal A$ away
+from its exceptional locus.
+
+Choose a real obstructed pair $x,y$ as above. In a common
+eigenbasis of $S,S^*$ write their eigenvalues as $s_i,a_i$
+respectively, $1\le i\le6$. Put $T=T_z$. Polarizing
+normality first at base $x$ with $S,T$ and then at base
+$y$ with $S^{-1}, S^{-1}T$ gives
+\begin{align*}
+     (s_i-s_j) T^*_{ij}&=(a_i-a_j)T_{ij},\\
+     (s_i^{-1}-s_j^{-1})T^*_{ij}/a_j
+        &=(a_i^{-1}-a_j^{-1})T_{ij}/s_i .
+\end{align*}
+It follows that
+\[
+                     (a_i-a_j)(s_j-a_i)T_{ij}=0.
+\]
+Since both spectra are simple, the only possible
+off-diagonal entries are within opposite cross pairs,
+where $a_i=s_j$ and $a_j=s_i$. On such a pair the pairing
+matrix is antidiagonal and the other lines are orthogonal
+to the pair. Thus $T^*_{ij}=T_{ij}$. The first polarized
+equation gives $T_{ij}=0$ there too.
+
+Every $T$ is therefore diagonal in this one basis. Its
+six entries are linear readings with product one on the
+state torus, each normalized at $x$. The units of the
+Laurent coordinate ring are monomials times constants.
+The only monomials available in linear readings are the
+two circle coordinates and their inverses. This leaves
+at most four distinct eigenvalues at $y$, contrary to
+the simple spectrum of $S$.
+
+\paragraph{Quarter turns.}
+In this case $S^*=S$ on the cross space. Indeed the
+opposite lines paired by $J$ are now \emph{two} steps
+apart in the cycle, hence have equal eigenvalues.
+The double-flip formula $S^*=S^{-1}$ on that space
+does not apply here.
+Write $L=p\cdot p$, $M=q\cdot q$, $F=L-M$ in the original
+linear state coordinates $(p,q)$, using the same letters
+for the associated bilinear forms. Normalize $P=\det C$
+by a constant to be one on $\mathcal A$. Then for $x,y$
+on this torus
+\[
+                      P(x+t y)=P(y+t x).
+\]
+Indeed $S$ is conjugate to its inverse with determinant
+one on dense pairs. Write $P=L^3+F H_4$ by homogeneity
+and irreducibility of the cone $F=0$. The terms $L,F$
+agree at the two arguments, and $F(x+t y)=2t F(x,y)$
+is generically nonzero. Cancel it and set $t=0$ to see
+that $H_4$ is constant on the torus. Subtract this constant
+times $L^2$ and repeat with the quotient by $F$. Thus $P$
+is a homogeneous cubic in $L,M$, and over $\C$
+\[
+                     P=\prod_{j=1}^3 Q_j,\qquad
+              Q_j=a_j L+(1-a_j)M .
+\]
+Each factor on a secant gives
+$1+2t Q_j(x,y)+t^2$, one reciprocal pair.
+
+The two alternating cross values $z,z^{-1}$ are real,
+distinct and occur twice each. Thus on a dense subset
+one fixed factor $Q$ has $|Q(x,y)|>1$. Its coefficient
+is real and outside $[0,1]$, so $Q$ has rank four and
+defines an irreducible projective quadric. At the two
+intersections $r,s$ of the secant with this quadric,
+$K_r=\ker C_r$ and $K_s=\ker C_s$ are the two corresponding
+eigenspaces of $S$. Each contains a nondegenerate plane
+for $J$, from one opposite cross pair. These planes are
+orthogonal to one another and to the volume plane. Each
+eigenspace can have at most one additional dimension,
+in the volume plane, since the two eigenvalues are reciprocal
+and distinct and $\det S_0=1$. Consequently
+\[
+                 \operatorname{rank} J(K_r,K_s)\le1 .
+\]
+
+This holds on a dense set of pairs on $Q=0$. Indeed the
+secants through pairs of state points dominate the space
+of projective lines, since a generic line cuts $F=0$ in
+two distinct points which rescale to state points. The
+same line cuts $Q=0$ in two points, so generic unordered
+pairs there also correspond to generic lines. The rank
+condition is symmetric. On the open of constant kernel
+dimension it is closed by minors. Specialize to $s=r$.
+The rank would still be at most one, contrary to the
+nondegenerate plane in $K_r$ at the original generic
+intersections. This finishes Theorem~\ref{thm:concise-446}.
+\hfill$\square$

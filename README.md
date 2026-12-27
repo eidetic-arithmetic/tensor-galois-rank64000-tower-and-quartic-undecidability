@@ -108,3 +108,5 @@ Part of the `eidetic-arithmetic` release series.
 - [Tensor origin of arithmetic and orbit geometry (27 December 2026)](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/README.md): sharp connected Hasse-format result, arithmetic interpretation, interpolation and permutation-symmetric tensor rank, exact dated source and verification scope.
 
 - [Connected tensor formats and simultaneous word transport — 27 December 2026](research-drafts/connected-formats-and-word-transport-2026-12-27/README.md): sharp concise exchange formats (4,5,6), (4,4,8), two-register Hasse arithmetic and simultaneous word comparison/cancellation drafts.
+
+- [Five-site Hasse menus and tensor pattern comparisons — 27 December 2026](research-drafts/tensor-five-site-and-patterns-2026-12-27/README.md): quartic norm menu classification and ternary decision tests, with stated hypotheses and exact check scope.

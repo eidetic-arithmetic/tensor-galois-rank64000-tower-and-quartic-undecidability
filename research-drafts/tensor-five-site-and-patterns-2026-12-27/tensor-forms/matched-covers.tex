@@ -1,0 +1,431 @@
+\section{Connected supports together with bijections of alphabets}\label{mc:chapter}
+
+The two kinds of support in \S\S\ref{cs:connected},
+\ref{ms:chapter} can occur together. We give a decision
+theorem allowing arbitrary weights on all the tables,
+including on the connected ones. A graph of bijections
+of alphabets can carry nontrivial permutations around
+its loops. A finite cover using these permutations will
+give a single state set at a whole connected component
+of that graph. The equations on this state set include
+some one-variable equations, even for proper subsets
+of the alphabets. We then bound the number of states,
+independently of the graph, by counting orbits over
+finite sets of labels.
+
+Use the number field, five sites, one full letter,
+arbitrary Galois actions and the preliminary tests
+of \S\ref{cp:lists}. Call a table a \emph{full matching}
+if its support is the graph of a bijection
+$Y_i\to Y_j$ between the entire geometric alphabets,
+of size at least two. In particular its subgroup fixes
+every letter of both alphabets. Say that a table at
+$J$ is \emph{covered} if it is a full matching or
+some $m_{ij,I,0}$ with $I\le J$ is a full matching.
+Its support is then a nonempty subset of the graph
+of each such bijection, by the fixed-letter implication
+of \S\ref{sw:necessity}.
+
+\begin{thm}\label{mc:main}
+Suppose every Fourier table has connected support on
+its participating rows and columns or is covered.
+Then cancellation against all concise tensors is decidable
+by finite computations. In particular any mixture of
+connected supports and full matchings is allowed.
+\end{thm}
+
+\begin{cor}\label{mc:binary}
+On five sites with one full letter and at most two
+letters at each facet, cancellation against all concise
+tensors over a number field is decidable for arbitrary
+conditional lists.
+\end{cor}
+\begin{proof}
+After the preliminary tests any disconnected support
+must have two nonempty components, each using one row
+and one column. These use both entire alphabets, so
+the table is a full matching.
+\end{proof}
+
+We first test for origins $o_i\in Y_i^G$ in all
+the projections at their respective types, compatible
+with every full matching. If none exist, cancellation
+fails. In fact the necessary word system
+\eqref{sw:test} puts each word on all the corresponding
+projections, and identifies words along the full
+matchings. In one component of types linked by full
+matchings identify alphabets by a spanning tree.
+The common word is fixed by all remaining permutations
+and by the transported copies of $G$. Lemma~\ref{cw:fixed}
+and the intersection argument of \S\ref{sw:components}
+give a letter in all the projections fixed by all
+these permutations. This includes an isolated type.
+
+We prove that, after this test, there is a computable
+bound in Corollary~\ref{cp:universal}. We start with
+a discrepancy on an arbitrary graph. By
+Theorem~\ref{al:equivalence} split the equations by
+the labels modulo $\mu_m$, keeping the same state
+matrices. We retain the original tables in
+\eqref{cp:matrix}. At the auxiliaries replace all
+positive entries by one. This works since at any
+nonzero product the two positive multiplier coefficients
+have ratio in $\mu_m$, hence agree. At each primary
+edge use matrices with entries in $\mu_m\cup\{0\}$.
+Indeed any nonzero entry propagates with ratios in
+$\mu_m$ on its component of the split equations.
+Write the given pair as a linear combination of pairs
+supported on one such component and normalized to one
+at a chosen entry. Multilinearity retains a discrepancy
+on one choice at each edge, with all auxiliary support
+conditions preserved.
+
+\subsection{A graph on the orbit vertices}\label{mc:graph}
+
+For each edge representative of \S\ref{cp:graph} use
+a family consisting of its primary table and its
+auxiliary tables at every $I\le J$, together with their
+state matrices. Work in the coordinates of the vertex
+representatives by pulling the letters and states
+back along the two given cosets. Write $v,w$ for
+the orbit vertices. In this family write $r\preceq t$
+if $r=t$ or $t$ is auxiliary at a subgroup of that
+of $r$, allowing equality of subgroups. Thus
+\[
+                  r\preceq t\quad\Longrightarrow\quad
+                  \supp M_r\subseteq\supp M_t .
+\]
+The same implication holds on state supports. The
+subgroups acting at either endpoint are transported
+to subgroups of the respective vertex groups. Use
+$U_r^-,U_r^+$ for the two state matrices of a member
+$r$ of a family.
+
+Make a graph on the orbit vertices with one edge
+for each full matching $t$ in each family, retaining
+parallel edges. Work in one component $D$, allowing
+an isolated vertex. Identify its alphabets with one
+set $Y$ along a spanning tree. Each full matching
+now gives a permutation $\gamma_t$ of $Y$, from
+$v$ to $w$, and each vertex group gives an action
+$\eta_v:H_v\to\operatorname{Sym}(Y)$. Let $\Pi$
+be the subgroup generated by all these permutations
+and actions in $D$. The chosen origins give a common
+$\Pi$-fixed letter. Indeed transport to a coset
+does not change an origin.
+
+Make two sets $S_D^\pm$ of arrays
+\[
+              x=(x_{v,g})_{v\in D,\ g\in\Pi},
+                   \qquad x_{v,g}\in X_v^\pm .
+\]
+On each side impose
+\begin{align}
+  x_{v,\eta_v(h)g}&=h x_{v,g} &&(h\in H_v),\nonumber\\
+  U_t^\pm(x_{v,g},x_{w,\gamma_t g})&\ne0
+                    &&(t\text{ a full matching}). \label{mc:arrays}
+\end{align}
+Use $(u x)_{v,g}=x_{v,gu}$ for the action of
+$u\in\Pi$. The map $p_v(x)=x_{v,1}$ is equivariant
+for $\eta_v$. In particular it has values fixed by
+the kernel of $\eta_v$. All entries in
+\eqref{mc:arrays} are defined, since the subgroups
+of a full matching act trivially on the alphabets.
+
+There is a $\Pi$-equivariant transition bijection
+\begin{equation}\label{mc:trans}
+                   Y\times S_D^-\longrightarrow Y\times S_D^+ .
+\end{equation}
+For input $(a,x)$ apply the original transitions to
+$(ga,x_{v,g})$ at all positions. The outputs have
+letters $gb$ for one $b$ and states $y_{v,g}$ satisfying
+\eqref{mc:arrays}. Indeed at each full matching
+\eqref{cp:matrix} gives the matched output letters
+and a nonzero entry again, and equivariance gives the
+same assertions for steps by $h\in H_v$. The graph
+of these steps on $(v,g)$ is connected. The tree
+identifies positions with the same $g$ and the other
+steps generate $\Pi$ by left multiplication. Hence
+$g^{-1}$ applied to the output letter is constant.
+The construction reverses in exactly the same way
+and commutes with the stated action.
+
+\subsection{Unary and two-variable entries}\label{mc:entries}
+
+For a member $r$ let $L_v(r),L_w(r)$ be the images
+under $\eta_v,\eta_w$ of its transported subgroups.
+For an uncovered $r$ pull its matrices back along
+$p_v,p_w$ to states fixed by these two subgroups
+of the respective permutation groups. This is a
+two-variable equation on the corresponding fixed
+transition graphs of \eqref{mc:trans}. Indeed the
+projection $p_v$ reads the transition at $(v,1)$,
+and similarly at $w$. The same component $D$ is
+allowed at both ends, using independent arguments.
+
+For a covered $r$ let $F_r$ consist of all full
+matchings $t$ in its family with $r\preceq t$.
+Choose one of them and write $\gamma_r$ for its
+permutation, using the given one for a full matching.
+Write $A_r$ for the first projection of $\supp M_r$.
+Then its second projection is $\gamma_r A_r$ and
+\[
+ \begin{split}
+ Q_r&=\big\langle L_v(r),\ \gamma_r^{-1}L_w(r)\gamma_r,\
+                          \gamma_r^{-1}\gamma_t\ (t\in F_r)
+                                               \big\rangle\le\Pi,\\
+ A_r&\subseteq Y^{Q_r}.
+ \end{split}
+\]
+The inclusion follows since the matchings agree on
+this support and both letters are fixed by the group
+of $r$. Define on the $Q_r$-fixed states
+\begin{equation}\label{mc:unary}
+      h_r^\pm(x)=U_r^\pm(p_v x,p_w(\gamma_r x)),\qquad
+      c_r(a)=M_r(a,\gamma_r a).
+\end{equation}
+For every $Q_r$-fixed transition $(a,x)\mapsto(b,y)$,
+\begin{equation}\label{mc:ratio}
+                    c_r(a)h_r^-(x)=c_r(b)h_r^+(y).
+\end{equation}
+Indeed the second transition with input
+$(\gamma_r a,\gamma_r x)$ has output
+$(\gamma_r b,\gamma_r y)$ by equivariance, so the
+original product equation applies. A full matching
+has $Q_r=1$, $A_r=Y$ and $h_r$ nowhere zero.
+
+The two sums now use one $\Pi$-fixed state per $D$.
+At a covered primary use $h_r$ on that state and
+else use the pulled-back two-variable factor.
+These are exactly the original sums. In fact
+$\Pi$-fixed arrays are constant in $g$. They correspond
+to choices of $H_v$-fixed states satisfying all the
+nonvanishings at full matchings. Every nonzero term
+already satisfies these conditions, also at the
+auxiliaries by the support implications.
+
+We state how to go back, including the conditions needed
+on the auxiliary supports. Given \eqref{mc:trans},
+use this same transition at every $v\in D$, with
+action by $\eta_v$ and the alphabet identification
+at $v$. Keep the two-variable matrices at uncovered
+members. At a covered member use
+\begin{equation}\label{mc:diag}
+      (x,x')\longmapsto
+        \begin{cases}
+          h_r^\pm(x) & x\text{ fixed by } Q_r,\ x'=\gamma_r x,\\
+          0 &\text{otherwise}.
+        \end{cases}
+\end{equation}
+This satisfies \eqref{cp:matrix} by \eqref{mc:ratio}.
+Indeed for a nonzero source product both letters
+are matched and the first is $Q_r$-fixed. The states
+are matched in the same way, so the target letters
+and states have these properties too. The reverse
+argument handles a nonzero target product.
+
+For the pulled-back data all required support
+implications hold in this reconstruction. If
+$r\preceq t$ and $t$ is covered, then $r$ is covered,
+$F_t\subseteq F_r$, $Q_t\le Q_r$, and
+$\gamma_t x=\gamma_r x$ on $Q_r$-fixed states.
+These assertions follow from the generators of
+$Q_r$, using also the inclusions of transported
+subgroups. Thus a nonzero entry of \eqref{mc:diag}
+for $r$ gives a nonzero entry for $t$ by the original
+implication at the projected states. If $t$ is
+uncovered the same conclusion follows directly
+from the two projections, whether $r$ is covered
+or not.
+
+Conversely the reconstructed sums are the sums on
+the $\Pi$-fixed states, provided full matchings
+have nowhere zero unary factors and these support
+implications hold. In any contributing tuple, every
+full matching requires $x_w=\gamma_t x_v$, including
+an auxiliary full matching since the primary entry
+is nonzero. The tree equates all states in $D$ and
+the remaining permutations and the vertex group
+actions impose precisely $\Pi$-fixedness. On these
+states the two formulas for the sums agree.
+
+\subsection{Components and records}\label{mc:records}
+
+We restrict the preceding data so they are described
+by bounded sets of labels, as in \S\ref{cs:restrict}.
+A requirement at $D$ is a subgroup $L\le\Pi$ and
+an alphabet $A\subseteq Y^L$ containing the origin.
+Take $(1,Y)$, both endpoint requirements of every
+uncovered member using $L_v(r),L_w(r)$ and the support
+projections, and $(Q_r,A_r)$ for every covered member.
+Include all their $\Pi$-translates. At each use the
+graph on $L$-fixed states with both letters in $A$.
+Partition the choices in the two sums by the components
+at these requirements, on both sides together. Retain
+a part with nonzero difference and choose a contributing
+tuple in it.
+
+The components of this tuple are complete. For an
+uncovered member this is the nonzero-row and nonzero-column
+argument of \S\ref{cs:restrict} applied to the pulled-back
+matrices. For a covered one use \eqref{mc:ratio} in
+both directions. The tuple has all the needed auxiliary
+nonvanishings. Translates work by fixedness of the tuple.
+At each $D$ the transition at the origin out of the
+chosen state, in the appropriate direction, belongs to
+all the selected components. Call it the anchor.
+The components are carried to one another by transport.
+They are nested under decreasing the subgroup and
+increasing the alphabet.
+
+Keep just the component at $(1,Y)$ as the ambient
+transition, which is $\Pi$-stable. Restrict each
+two-variable matrix to its two selected components
+and each unary function to its selected component,
+extending by zero elsewhere on the respective fixed
+sets. The equations persist by completeness. So do
+the support implications for \eqref{mc:diag}.
+Indeed for $r\preceq t$ both uncovered use nesting
+at each endpoint. For both covered use $Q_t\le Q_r$
+and $A_r\subseteq A_t$. For $r$ covered and $t$
+uncovered the selected component at $(Q_r,A_r)$
+lies in the first component of $t$ and its translate
+by $\gamma_r$ lies in the second. Here the anchor
+is fixed by $\Pi$. Full matchings still have nowhere
+zero unary factors. The new sums give the retained
+part, since a nonzero term requires membership in
+every primary component and hence every auxiliary
+component. This uses the implications just checked
+and the translations on fixed choices. At the
+trivial subgroup the constant auxiliary matrices
+of ones remain constant on the ambient components.
+
+There are now finite state records of bounded size
+on the entire sets $S_D^\pm$. We explain the bound
+independently of the number of factors.
+\begin{itemize}
+\item Record the side, membership in the chosen component
+of each requirement and, there, the three-step record
+of \S\ref{cs:local}, blank elsewhere.
+\item For a covered member normalize the function in
+\eqref{mc:unary} to be one at the left anchor.
+It is nowhere zero on its chosen component, by
+\eqref{mc:ratio} and connectedness. The normalized
+values belong to $\mu_m$ and are determined uniquely
+on that component by the transition ratios
+$c_r(a)/c_r(b)$. Thus one coordinate per requirement
+and ratio table suffices. Use one at unused arguments
+of the ratio table. A value off the component is zero. For auxiliaries the nonzero values are one.
+\item For an uncovered member the support of its
+multiplier is connected. Use Lemma~\ref{cs:factors}
+on the two complete transition graphs, with the
+restricted state matrices. They have a nonzero entry
+by the chosen tuple, and both arguments are independent
+even when they come from the same $D$. The one-variable
+factors normalized at the left anchor have values
+in $\mu_m$. Indeed the proof uses ratios of nonzero
+state entries for the normalized factors. Store these
+values as in \S\ref{cs:decision}, once per requirement
+and table of transition ratios on the two three-step
+records and two letters. Give the table value one
+on unused arguments. The normalized factors for each
+such request are unique by connectedness. The two
+matrices are functions of the two records by
+\eqref{cs:mixed}.
+\end{itemize}
+The normalizations of primary unary functions scale
+both sums by a common nonzero factor. All records
+can be made equivariant by also recording their values
+at the translates by every element of $\Pi$, with
+the action permuting positions. This is still a
+computable finite bound. Indeed $|Y|$ is bounded
+by the largest facet alphabet, $\Pi\le\operatorname{Sym}(Y)$,
+there are only finitely many subgroup and alphabet
+requirements and three-step records, and all transition
+ratio tables in use on active arguments have values
+in $\mu_m$. One can allow all functions on the indicated
+finite arguments with those values. Include the exact
+stabilizer of a state in its label, with the conjugation
+action.
+
+\subsection{Counting orbits over the records}\label{mc:count}
+
+Write $R^-,R^+$ for the two finite sets of labels at
+one $D$. For the transition labels take the actual
+subset
+\[
+       P\ \subseteq\ Y\times R^-\times Y\times R^+
+\]
+of occurring pairs of letters and endpoint labels.
+It is $\Pi$-stable. We can replace both state sets
+and the transition by any finite $\Pi$-sets over
+$R^-,R^+,P$, respectively, subject to the following
+conditions. Denote them by $Z^-,Z^+,W$.
+\begin{enumerate}
+\item Every state has exactly the stabilizer in its
+label.
+\item The projection of $W$ to $Y\times R^-$ gives
+a set over that base isomorphic to $Y\times Z^-$
+over the same base, equivariantly. Impose the analogous
+condition for $Y\times R^+$ and $Y\times Z^+$.
+\end{enumerate}
+These give a transition by the two isomorphisms.
+Use the recorded functions on the new states.
+All the equations and support implications still
+hold. For two-variable equations every pair of
+occurring transitions could already be tested in
+the old data. The exact stabilizers guarantee the
+same fixed-set conditions. The same applies to
+one-variable equations. For support implications
+between two-variable factors use independent states,
+and for those from a unary factor use its state and
+the prescribed translate of that state, whose record
+is given by equivariance. Between unary factors
+the equality of the two prescribed translates
+on the required fixed set was proved above. This
+argument does not require the new records to describe
+actual walks in the new transition graph.
+
+For a finite $\Pi$-set over a finite base, count
+orbits of each transitive isomorphism type over that
+base. The types are finite and computable by listing
+subgroups and the possible images of the identity coset.
+Discard forbidden stabilizers on states. The two
+isomorphism conditions are homogeneous linear equations
+in the nonnegative integral orbit counts. Indeed
+projection to a new base and taking a product with
+$Y$ preserve disjoint unions. The nonnegative real
+solution cone is generated by a computable finite
+list of integral solutions, for example the primitive
+generators of its extremal rays, by rational polyhedrality.
+In the difference of the two sums we use just one
+$\Pi$-fixed state per $D$. The number of such states
+of each label is linear in the counts. Thus the
+difference is multilinear in the count vectors,
+one per $D$, also for factors with both ends in
+the same $D$. Since the original difference is nonzero,
+one can choose one generator at each $D$ retaining
+a nonzero difference.
+
+Both new sets have fixed states under $\Pi$. Indeed
+one of the sums has a nonzero term and the fixed counts
+on the two sides agree by \eqref{mc:trans} and the
+fixed origin. Use the reconstruction of
+\S\ref{mc:entries} at every original vertex and
+family. For the common auxiliary matrices include
+all translates of every family's auxiliary choices
+and add at each pair and subgroup, using zero for
+an empty sum and resetting to one at the trivial
+subgroup. This works by the union of positive supports
+as in \S\ref{cs:decision}. The flow is unchanged and
+the reconstructed sums still differ.
+
+Finally the sizes of the state sets at all such
+generators are effectively bounded by the input alone.
+Enumerate all possible alphabets, permutation groups,
+label sets with actions and stabilizer labels up to
+the bounds of \S\ref{mc:records}, and all indicated
+subsets $P$. Use the maximum state size at a generator
+of the resulting finitely many cones, or one if larger.
+This is the promised bound in
+Corollary~\ref{cp:universal}, proving Theorem~\ref{mc:main}.

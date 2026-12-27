@@ -1,0 +1,249 @@
+\section{Refining a transported partition}\label{rf:section}
+
+We give a relative version of the induction on charts.
+In particular the initial partition can have arbitrary
+permutations along loops.  Missing sections at the initial
+partition and at its first refinements are allowed.
+
+On a finite connected diagram of surjective letter maps
+suppose $q_i:X_i\to Y_i$ are surjective readings with
+$q_j f=\alpha_f q_i$ for \emph{bijections}
+$\alpha_f:Y_i\to Y_j$.  Put $k=|Y_i|$ and write
+\[
+                   L_i=\ker(F(X_i)\to F(Y_i)).
+\]
+In $\mathcal C_r$ of \S\ref{ow:decision} use just the
+vertices whose partitions refine $q_i$.  They form entire
+components, since the arrows are surjective and transport
+the initial partitions bijectively.  Call these the
+refinement charts.  At ranks $r\ge k+2$ assume
+\begin{enumerate}
+\item[(i)] no refinement chart contains two different
+labelings of the same partition at the same variable,
+\item[(ii)] every color of every refinement chart has a
+compatible ordinary odd section.
+\end{enumerate}
+
+\begin{thm}\label{rf:main}
+The two hypotheses can be tested jointly.  Under them,
+existence of compatible profinite odd words is equivalent
+to existence of compatible ordinary odd words and is
+decidable.  In fact a compatible profinite tuple in the
+full free groups can be matched by an exactly compatible
+ordinary tuple in any finite group readings
+$\lambda_i:F(X_i)\to B_i$ for which $\lambda_i(L_i)$
+is nilpotent.  For odd words one has the same approximation
+with finite readings on $E(X_i)$ whose restrictions to
+$E(X_i)\cap L_i$ have nilpotent image.
+\end{thm}
+
+For example let $Y$ have at least four letters including
+$a,b$.  At a source replace $b$ by $b_1,b_2,b_3$ and at
+a target by $b',b''$.  Use three arrows, fixing the other
+letters, with arrow $j$ taking $b_j$ to $b'$ and the other
+two to $b''$.  Add the projection of the target to $Y$
+and a nontrivial permutation loop at $Y$ fixing $a$.  Use
+the evident readings on $Y$.  The $b$-fiber of the
+three parallel arrows lacks a section by the signed count
+test, and the return permutation violates (A).  At ranks
+at least $|Y|+2$ only isolated source copies occur.  The
+common choice $a$ is a solution.
+
+\subsection{Exact equations on pieces}\label{rf:pieces}
+
+We first use the injection setup of \S\ref{iw:section},
+allowing arbitrary maps of letters.  Here $L_i$ is the
+full kernel as above.  Partition the vertices into pieces,
+retaining a specified set of arrows inside each piece as
+exact equations.  The other arrows are links.  Assume on
+each piece the following approximation property:
+\begin{quote}
+Every profinite tuple on the full free groups satisfying
+the exact equations can be matched by an ordinary tuple
+satisfying them, in arbitrary finite readings $\lambda_i$
+with $\lambda_i(L_i)$ nilpotent.
+\end{quote}
+A single vertex without equations always has this property.
+
+\begin{lem}\label{rf:links}
+For $d\ge1$, under this assumption let a compatible profinite tuple
+be given on the whole diagram in the full free groups.
+There are ordinary tuples satisfying the exact equations,
+agreeing on all links modulo $\gamma_d L_j$ at the target
+$j$, and matching any prescribed finite readings
+$\lambda_i$ with $\lambda_i(L_i)$ nilpotent.
+\end{lem}
+\begin{proof}
+Here are two consequences of the assumption.  First let
+$L_i\subseteq V_i\triangleleft F(X_i)$ with $V_i$ of
+finite index.  If the given profinite tuple on a piece
+lies vertexwise in the closures of the $V_i$, we can match
+it by an exact ordinary tuple lying in the $V_i$, in any
+finite nilpotent readings on those groups.  Indeed take
+the cores in $F(X_i)$ of the kernels of the finite readings.
+The intersections of finitely many conjugates still have
+nilpotent quotient inside $V_i$, by embedding this quotient
+in a product.  Thus the finite readings of the full groups
+modulo the cores satisfy the hypothesis.
+
+Second, suppose a color is carried along the exact arrows
+of a piece and we have compatible profinite odd words on
+its fibers.  They can be matched by compatible ordinary
+odd words in arbitrary finite nilpotent readings of the even
+fiber groups.  First obtain some ordinary section on the
+piece.  Apply the hypothesis to the given words in the full
+groups, matching the parities of the numbers of letters of
+this color.  Keeping these letters and passing to the free
+product of groups of order two as in Theorem~\ref{rw:common}
+gives the desired section $b_i$.  This works because the
+injections on colors prevent any other color from entering
+the selected fiber.  To match the specified readings,
+divide the given words by $b_i$ on the right.  Retract the
+full free groups to the even fiber groups by
+$x\mapsto x b_i^{-1}$ on the fiber and by killing all other
+letters.  These maps respect the exact equations.  Use the
+hypothesis with the readings composed with the retractions,
+apply the retractions to the approximants and multiply back
+by $b_i$.
+
+We now repeat the proof of Theorem~\ref{iw:main}.  Identify
+the supports of the projected words on each connected
+component with one alphabet.  For every color of the
+support take the compatible profinite odd sections furnished
+there.  For their ordinary replacements use the second
+consequence piece by piece.  Namely take the coset of images
+of the exactly compatible sections on each piece in the
+class-$(d-1)$ quotients of the even fiber groups and in the
+finite readings of the sections.  The finite readings here
+are nilpotent on the even fiber groups, which are contained
+in $L_i$.  The given sections supply the point in the closures.
+The nilpotent coset argument therefore gives ordinary sections
+exact on the pieces and with the required link agreement
+and finite readings.  This deals with the lifted factor of
+the projected word as in Theorem~\ref{iw:main}.
+
+For the remaining tuple of trivial projection, or directly
+for a component of empty support, apply the construction of
+Lemma~\ref{iw:null}.  Take $V_i=L_{0,i}$ in the notation
+of that lemma.  We may refine $Q$ of Lemma~\ref{iw:states}
+so $\lambda_i(V_i)$ is nilpotent at each vertex.  Indeed
+$F(X_i)\to\lambda_i(F(X_i))/\lambda_i(L_i)$ factors through
+the free group on the image of $q_i$.  Extend this finite
+quotient map to $F(U)$ and include all its transforms under
+the allowed substitutions in forming $Q$.  The construction
+of the paths works with this refinement as well.
+
+Use the images of exact tuples on the pieces in the $V_i$
+for the coset argument of Lemma~\ref{iw:null}.  Compare
+the links modulo $\gamma_{D_d}V_j$ and prescribe the
+finite readings.  The first consequence above puts the
+specified readings in the closures.  This gives ordinary
+tuples in the $V_i$, still exact on the pieces.  The fold
+of \S\ref{iw:fold} preserves the exact equations by
+naturality and gives the required link agreements by
+Lemma~\ref{iw:depth}.  Multiplying by the lifted factor
+proves the lemma.
+\end{proof}
+
+\subsection{Two steps above the initial partition}\label{rf:shift}
+
+\begin{lem}\label{rf:step}
+Suppose (i) and (ii) hold at all ranks at least $k+2$.
+Use the \emph{unlabeled} refinement charts of rank $k+1$,
+with a vertex for each partition and the arrows transporting
+it, and use those partitions as their initial readings.
+If each such chart has the approximation property of
+\S\ref{rf:pieces}, then so does the original diagram with
+its readings $q_i$.
+\end{lem}
+\begin{proof}
+Form pieces consisting of the unlabeled charts of rank
+$k+1$ and also one separate vertex for each original
+variable.  Throughout this comparison use the readings
+$q_i$.  The property assumed on the charts is sufficient
+because the kernel for a refinement is contained in that
+for $q_i$.  Use the original arrows as links between the
+separate vertices, and identity links from each chart
+vertex to the corresponding separate vertex.  Use all
+the chart arrows as exact equations.
+
+By Lemma~\ref{rf:links} there are ordinary words $v_i$ at
+the separate vertices and exactly compatible tuples at
+rank $k+1$, all agreeing over $q_i$ to arbitrarily high
+depth on the links, and retaining the prescribed finite
+readings.  These tuples can be pulled back to labeled
+charts, invariant under relabeling.
+
+For the higher ranks use the proof of
+Lemma~\ref{ow:passlemma}, keeping only refinements of the
+initial partitions.  On a chart of rank $r\ge k+2$ the
+partition of its $r$ colors induced by $q_i$ is independent
+of the vertex, since the $q_i$ transport by bijections.
+Pull back the tuples for the proper coarsenings strictly
+finer than this partition.  Two such coarsenings have
+a common coarsening given by their join, still refining
+the initial partition.  If the join is the initial
+partition use agreement with $v_i$ there.  Otherwise use
+the earlier tuple for that join.  Condition (ii) allows
+Theorem~\ref{ow:simultaneous} inside the chart, and (i)
+allows choosing the resulting tuples invariantly under
+relabeling.  The depth recursion of
+Lemma~\ref{ow:passlemma}, counting just the partitions
+used, gives agreement to any desired final depth by starting
+sufficiently high.  Every tuple still agrees with $v_i$
+over $q_i$, using any coarsening of rank $k+1$.
+
+Finally take the words of the identity partitions at ranks
+above $k$ and use $v_i$ when $|X_i|=k$.  For any arrow the
+reading by that arrow refines the initial partition at its
+source since the initial colors transport bijectively.  Thus
+for target size greater than $k$ the equation follows just
+as in Lemma~\ref{ow:passlemma}.  For target size $k$ the
+kernel of its initial reading is trivial, so the original
+link agreement and agreement with the source representative
+suffice.  The final depth over $q_i$ can be taken greater
+than the classes of the finite nilpotent groups
+$\lambda_i(L_i)$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rf:main}]
+Prove the full approximation assertion by induction on
+$\max_i |X_i|-k$.  At zero every arrow is a bijection.
+Lemma~\ref{rf:links} with individual vertices gives the
+assertion directly since all $L_i$ are trivial.
+
+For the induction step apply the assertion to each unlabeled
+refinement chart of rank $k+1$, using its own partition
+as initial.  Its parameter is strictly smaller.  Every
+further refinement chart of rank at least $k+3$ satisfies
+(i) and (ii) by projection to the original diagram.  Thus
+we get exactly the approximation property needed in
+Lemma~\ref{rf:step}, without a hypothesis on the return
+permutations at rank $k+1$.  Applying that lemma proves
+the induction step.
+
+For odd words use the quotient of the full free group by
+the relations $x^2=1$ of Theorem~\ref{rw:common}.  In a
+given finite reading of the even subgroup intersect its
+kernel with the conjugate by a chosen origin involution.
+This gives a normal subgroup of finite index in the whole
+quotient.  The image there of $L_i$ lies in the even
+subgroup and is nilpotent.  Indeed its image before this
+last finite quotient lies in the kernel of the induced
+reading on even words over $Y_i$, and conjugation by
+the origin preserves that kernel.  The two finite tests
+on it have nilpotent image by hypothesis.  Apply the full
+approximation just proved with these finite quotients,
+then pass to the groups with $x^2=1$.  The parities are
+retained, so the resulting ordinary words are odd and
+have the prescribed finite readings.
+
+Finally (i) is a finite check.  To test (ii) first check
+(B) on every fiber of the indicated refinement charts by
+Corollary~\ref{ow:sections}.  Failure on such a fiber
+would contradict (ii), by extending its charts and keeping
+the other colors separate.  If these checks pass, the
+same corollary decides the section question on each fiber.
+The ordinary and finite obstruction searches give the
+remaining decision.
+\end{proof}

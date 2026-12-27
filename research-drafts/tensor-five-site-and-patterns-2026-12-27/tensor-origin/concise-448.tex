@@ -1,0 +1,131 @@
+\subsection{The other minimum for concise samples}\label{sec:concise-448}
+\begin{thm}\label{thm:concise-448}
+For literal exchange with four registers of unit spectrum,
+concise samples, connected individual stabilizers and
+rational and real agreement, the minimal sorted formats
+in the coordinatewise order are
+\[
+                             (4,5,6),\qquad (4,4,8).
+\]
+Both constructions have a single rational orbit, define
+both operations on the original indices and give the same
+graph over every odd-degree field. In every smaller format
+even an interpretation with parameters is impossible.
+\end{thm}
+Theorem~\ref{thm:concise-446} settles maximum side six,
+and Theorem~\ref{thm:smallreal} requires every side at
+least four. We must exclude $(4,4,7)$ and construct $(4,4,8)$.
+
+\paragraph{Seven outputs.}
+Repeat the common square argument of
+\S\ref{sec:concise-446}. A joint or individual Levi with
+just the short roots on these weights is impossible.
+Indeed the decomposition $1,3,3,9$ forces each concise
+output of dimension seven to retain precisely the scalar
+form and the exterior square. The stabilizer of this
+single tensor is disconnected by the zero-pair proof in
+\S\ref{sec:four-site}. Thus the joint Levi is again a
+torus. A normalizing swap has $w\in\Gamma$ and the
+individual supports coincide. We have four cross lines
+with both decompositions and all four nonzero central
+entries. The three remaining dimensions give just two
+possibilities, a central three-space, or a central line
+with both doubles of one plane. Indeed each cross label
+has the same multiplicity, and doubles occur in opposite
+pairs with multiplicity one.
+
+Suppose first $\dim K=3$. If both central pairs are
+independent, their spans meet in a line, so the common
+torus is maximal individually by the same argument on
+weight-zero maps. A long weight is impossible and so is
+a single-entry short weight by the equations in
+\S\ref{sec:concise-446}. A mixed short weight gives
+both short roots as there, already excluded. Consequently
+all input lines are marked, and a fixed cross coefficient
+contradicts the antipode.
+
+Otherwise, say $A_1,A_2$ are collinear and $B_3,B_4$
+independent, with their span complementary to that line.
+The enlarged diagonal torus separates the two entries
+of any short weight. Only entries from $V$ to $U$ are
+possible, and there is no long root on $V$. Thus the
+labelled quotient lines modulo $U,U'$ are preserved.
+If there is any short direction or a long one on $U$,
+the calculation in \S\ref{sec:concise-446} gives rank
+one for $(\gamma_{ij})$, so make every entry $-1$.
+Simultaneously interchanging $3,4$, interchanging $B_3,B_4$
+on the output and fixing $A_1$ now contradicts connectedness.
+With no such directions the fixed cross coefficient works
+as before.
+
+Finally take a central line, with both doubles on $U$.
+The common torus is maximal individually. A long weight
+on $U$ would require the output variation from $K$ to
+the corresponding double to vanish, by applying it to
+the opposite products on $V$. Applying it on $U$ then
+forces both input entries to vanish since the double
+is nonzero. For a short direction the four equations
+involving $\ell$ still hold. Since $K$ is a line and all
+central entries are nonzero they make all four input
+coefficients nonzero. As before the bracket gives a root,
+hence both short pairs, and any long root as well would
+force both longs. These alternatives were excluded. Thus
+the individual groups preserve the labelled lines of $U,U'$,
+distinguished by the occurrence of the doubles. Their
+opposite product has the same output line $K$ in both
+samples. Transport of markings and the two arrows give
+the odd linear coefficient contradiction again.
+
+\paragraph{Eight outputs.}
+Use rational planes $U,V$, the matrix $J$ of
+\S\ref{sec:exchange-445}, and $B(y,y')=y^t(I+J)y'$ on
+$V$. Regard $J$ also as the bivector $e_1\otimes e_2-
+e_2\otimes e_1$ in $U\otimes U$. Set
+\[
+ Z((x,y),(x',y'))=
+        \big(x\otimes x'+B(y,y')J,\quad
+                 x\otimes y'+x'\otimes y\big)
+\]
+with output $(U\otimes U)\oplus(U\otimes V)$. The outputs
+span. A nonzero vector on $V$ gives a slice of rank three
+on either side. If $x\ne0$ the slice is injective, since
+$x\otimes x'$ cannot be a nonzero multiple of $J$, and
+then $x'=0$ forces $y'=0$ in the kernel. This proves
+conciseness and makes $V$ intrinsic in both inputs.
+
+All stabilizer maps are, over every extension,
+\[
+  g\oplus k,\qquad c(g\oplus k),\qquad
+  c\big((g\otimes g)\oplus(g\otimes k)\big),
+              \qquad k^t(I+J)k=\det(g)(I+J).
+\]
+Indeed $V$ times $V$ gives the line of $J$. Modulo that
+line the two equal mixed products require
+$gx\otimes k'y=g'x\otimes ky$, so $g'=cg,k'=ck$.
+Normalize $c=1$ and allow shears $L,H:U\to V$.
+The alternating difference of the two ordered basis
+products on $U$ has output on the line of $J$.
+Its transformed cross component is
+\[
+           ge_1\otimes(H-L)e_2-ge_2\otimes(H-L)e_1,
+\]
+so $H=L$. Equality of the two mixed products gives
+$B(Lx,ky)=B(ky,Lx)$ for all $x,y$. The alternating part
+is nonsingular, so $L=0$. The action on $J$ is now by
+$\det g$, giving exactly the displayed stabilizer.
+It is connected as for $Z_1$ of \S\ref{sec:exchange-445}.
+
+With exactly the phases of that section use the output
+changes
+\[
+               L_n=(A_n\otimes I_U)\oplus(A_n\otimes I_V),
+                          \qquad T_n=L_n Z .
+\]
+The two copies require only the original four registers.
+Both reversal equations on the output say just that $g$
+reverses $A_i^{-1}A_j$. With $k$ a proper similitude of
+multiplier $\det g$ this is exactly
+\eqref{eq:exchange-3squares}. The same local calculation
+and the same translation graph give all the assertions
+of Theorem~\ref{thm:concise-448}.
+\hfill$\square$

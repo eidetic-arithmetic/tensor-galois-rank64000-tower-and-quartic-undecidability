@@ -1,0 +1,203 @@
+\section{One basis for all the demands}\label{ip:section}
+
+The split-sum hypothesis of \S\ref{in:lifting} gives
+much smaller bounds. The same elementary construction
+works when the slots are all different. We also determine
+the lattice of disjoint markings exactly.
+
+\subsection{Reading the tensor from left to right}
+
+Fix integers $d_1,\ldots,d_m\ge1$ and put $D=\sum_i d_i$.
+Use the notation of \S\ref{in:higman}. Write
+$L_A=\sum_{i\in A}L_i$ and $d_A=\sum_{i\in A}d_i$.
+Assume throughout that every $L_A$ is a direct summand
+at every slot. A label on a slot is an index $i$ such
+that its vector is in $L_i$. We allow unlabelled slots.
+
+\begin{thm}\label{ip:basis}
+Every shape has an integral basis of pure tensors with
+at most one label per slot and at most $d_i$ labels of
+each kind $i$. For every nonempty subset $C$, the basis
+expansion of
+\[
+                         W_{L_C}(D-|C|+1)
+\]
+uses only basis tensors having a full $d_i$ labels for
+at least one $i\in C$. In particular Theorem~\ref{in:section-map}
+holds with $n=md$ for equal demands $d$. This bound is
+sharp uniformly in the slot systems.
+\end{thm}
+\begin{proof}
+At the next slot use the list of indices whose demands
+are still unmet. Order them arbitrarily. Choose a basis
+adapted to the successive partial sums of their $L_i$,
+taking new basis letters at stage $i$ inside $L_i$ and
+labelling them $i$. This is possible by lifting a basis
+of the new sum modulo the preceding one. Complete to a
+basis of the slot with unlabelled vectors. Continue
+separately below every basis letter, updating the counts.
+The resulting pure tensors form a basis by successive
+direct sums.
+
+Suppose no demand in $C$ was met along a given path.
+Each slot where the input was in $L_C$ must contribute
+a label for the path to have nonzero coefficient.
+There are at most $D-|C|$ labels. This proves the
+assertion on pure inputs and hence on their span.
+For the section, label the whole path by the set of
+met demands, and expand its vectors in the specified
+generating lists, retaining the demanded slots.
+Take all slot modules and all $L_i$ equal to $\Z$
+in length $D-1$ for sharpness.
+\end{proof}
+
+For the Boolean implication of Lemma~\ref{in:formulas}
+one may thus take $n=md$. For each clause $C$ of the
+conclusion, the saturated premise lies in $W_{L_C}(n)$
+by the two-element-chain argument there. In the single
+basis above every surviving term satisfies all clauses
+at once. More generally the same proof allows threshold
+$D-|C|+1$ on the sum for each clause.
+
+\subsection{The integral cut equations}
+
+Write $P(\mathbf d)$ for the span of tensors with
+disjoint sets of $d_i$ slots in $L_i$, allowing zero
+demands here. Unlike the basis theorem the following
+test concerns a single lattice.
+
+\begin{thm}\label{ip:cuts}
+In every shape,
+\begin{equation}\label{ip:formula}
+                       P(\mathbf d)=
+            \bigcap_{\varnothing\ne A\subseteq[m]}
+                          W_{L_A}(d_A).
+\end{equation}
+The lattice is saturated. Formation of the displayed
+intersection commutes with reduction modulo every prime.
+\end{thm}
+
+\begin{proof}
+We give the field argument for the product formula
+of Conca and Herzog, as recalled in
+\href{https://arxiv.org/pdf/1910.01955#page=7}{Conca and
+Tsakiris, \emph{Resolution of ideals associated to subspace
+arrangements}, opening of \S3}. In a polynomial ring
+$\operatorname{Sym}(V)$ over a field let $J_i$ be generated
+by a subspace $H_i\subseteq V$ of linear forms. For a
+finite list, including repetitions,
+\[
+                  \prod_{i=1}^t J_i =
+             \bigcap_{\varnothing\ne A\subseteq[t]}
+                           \bigg(\sum_{i\in A}J_i\bigg)^{|A|}.
+\]
+Extend the field to an infinite field. Induct on
+$t+\dim V$, the empty list and a zero factor being
+immediate. Choose $x\in H_t$ nonzero outside all sums
+$H_A$ that do not contain $H_t$. Modulo $x$ the image
+of the right side lies in the corresponding intersection
+and therefore in the product by induction. Subtract a
+lift from the product, leaving $xg$. For $A\subseteq[t-1]$
+nonempty with $x\notin H_A$, membership in the power
+for $A$ implies the same membership for $g$, by a linear
+choice of coordinates. For $x\in H_A$ use the power for
+$A\cup\{t\}$, with the same sum of forms and one higher
+exponent. Thus $g\in\prod_{i<t}J_i$ by induction, which
+proves the formula.
+
+
+Use a separate copy of the slot space for each position
+and take their direct sum for $V$. For each $i$ take the
+direct sum of the corresponding $L_i$ as $H_i$, repeated
+$d_i$ times. In the degree one in every position, the
+product is exactly the span of the disjoint markings.
+For any subset of indices the strongest exponent uses
+all its copies. The corresponding power in this degree
+is $W_{L_A}(d_A)$. This proves \eqref{ip:formula} over
+every field.
+
+Integrally the left side is the image of one integer
+matrix, from all marked placements. The right side is
+the kernel of one integer matrix, using the direct sum
+of the quotients by the displayed $W$'s. These quotients
+are free by the split-sum assumption. Both matrices
+therefore still give the indicated image and kernel
+over each field. In passing from $\Q$ to $\F_p$ the
+image dimension can only drop and the kernel dimension
+can only rise. Equality over both fields forces the same
+dimensions. The image is thus saturated by Smith normal
+form, giving the integral equality and the assertion on
+reduction.
+\end{proof}
+
+The condition on sums matters even for primitive lines.
+Take the three lines generated by $e+2f,e+4f,e$ in
+$\Z e\oplus\Z f$, with demand one each. The tensor
+\[
+                       4(e\otimes f-f\otimes e)\otimes f
+\]
+passes every cut. The alternating pair gives each
+singleton. Each pair sum contains $e,4f$, and the full
+sum contains $e,2f$. Yet in a product generator every
+coefficient with two $f$'s is divisible by eight. The
+Smith factors of the product and intersection are
+$(1,2,2,8,8)$ and $(1,2,2,4,4)$ respectively.
+
+\begin{cor}\label{ip:free}
+In the integral group ring of a free group take
+identification ideals $I_i=I_{f_i}$ as in
+\S\ref{wm:basis}. Sum the ordered products with
+$d_i$ copies of each $I_i$, over all orders. The sum is
+\[
+           \bigcap_{\varnothing\ne A\subseteq[m]}
+                          \bigg(\sum_{i\in A}I_i\bigg)^{d_A}.
+\]
+\end{cor}
+\begin{proof}
+The sum of identification ideals corresponds to the
+equivalence relation generated by the identifications,
+including the identity as a possible letter. This
+follows by taking differences along paths, both for
+the ideals and for the linear kernels. The latter sums
+are direct summands. Now apply Corollary~\ref{wm:ordered}
+and Theorem~\ref{ip:cuts} in every tensor length.
+For infinite alphabets each calculation takes place on
+a finite set after adjoining the finitely many paths
+needed for the indicated differences.
+\end{proof}
+
+\subsection{The exact threshold for lines}
+
+\begin{cor}\label{ip:lines}
+For one type and nonzero lines $L_i$ with split sums,
+the least $n\ge0$ such that $\bigcap_i W_i(n)$ lies
+in $P(\mathbf d)$ in every length is
+\[
+                        \max_{\varnothing\ne A\subseteq[m]}
+                      \left\lceil\frac{d_A}
+                                   {\operatorname{rank} L_A}\right\rceil .
+\]
+\end{cor}
+\begin{proof}
+For $A$ of rank $r$ choose $r$ independent lines in
+it. They give a basis of $L_A$ by the split-sum
+hypothesis. Using this basis, membership in every
+$W_i(n)$ forces $rn$ marks in $L_A$. This proves
+sufficiency by Theorem~\ref{ip:cuts}.
+
+If $rn<d_A$, enlarge $A$ to include every line in its
+span. Take $n$ tensor copies of the alternating tensor
+of a basis of $L_A$. It has one mark per copy for
+every line in $A$, since a primitive generator of
+each can start a basis. Append $n$ copies of a generator
+of every remaining line. The result has exact $L_A$
+depth $rn$, as seen by projecting just the appended
+slots modulo $L_A$. It violates the cut for $A$.
+\end{proof}
+
+In particular the three pair mergers of three letters
+require exactly $\lceil 3d/2\rceil$ simultaneous marks
+per merger for $d$ disjoint marks of each kind. For
+$d=1$ this improves the general insertion computation
+from three to two. The alternating tensor at length two
+explains the failure at one.

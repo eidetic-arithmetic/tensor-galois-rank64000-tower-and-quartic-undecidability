@@ -1,0 +1,102 @@
+\section{Which finite kernels can occur?}
+\label{pfk:section}
+
+Every finite group occurs as the kernel in
+Theorem~\ref{pker:finite}. In fact the action of the free
+quotient on this kernel can be prescribed.
+
+\begin{thm}\label{pfk:realize}
+Let $N$ be a finite group, and let $F_r$ act on $N$ by
+automorphisms, with $r\geq 0$. There are two pattern maps
+$p,q$ from a connected finite pattern $X$ for which
+\[
+              L/(K_pK_q)\simeq N\rtimes F_r.
+\]
+The map to the loop group of the join pattern $U$ in
+Theorem~\ref{pker:finite} identifies with the projection to $F_r$.
+In particular $K_z/(K_pK_q)\simeq N$.
+\end{thm}
+
+\begin{proof}
+Choose generators $n_1,\ldots,n_d$ of $N$ and write
+$\alpha_j$ for the automorphism given by the $j$th free
+generator. Start with a pattern $D$ having one state
+on each side and one edge per letter
+\[
+              o,\quad a_1,\ldots,a_d,\quad
+              c_1,\ldots,c_d,\quad z_1,\ldots,z_r .
+\]
+Each edge has the same label at both ends. The reference
+letter $o$ identifies the loop group with the free group
+on the other letters, by $a_i\mapsto a_i o^{-1}$ and
+likewise for $c_i,z_j$.
+
+Use the connected cover $X\to D$ with sheets $s\in N$.
+The transitions on sheets from the negative to the
+positive side are
+\[
+    o:s\mapsto s,\qquad
+    a_i:s\mapsto s n_i,\qquad
+    c_i:s\mapsto n_i^{-1}s,\qquad
+    z_j:s\mapsto\alpha_j^{-1}(s).
+\]
+These are permutations, and the $a_i o^{-1}$ reach every
+sheet from $1$. Use sheet $1$ on the negative side as base.
+The map $p$ collapses all $a_i$ to $o$ and keeps
+$c_i,z_j$ distinct. The map $q$ collapses all $c_i$ to $o$
+and keeps $a_i,z_j$ distinct. Their targets each have one
+state on each side and use the displayed local letters.
+
+Write $G=N\rtimes F_r$. On the two target loop groups
+use homomorphisms $\phi_p,\phi_q$ to $G$ sending each
+private basis letter to the corresponding $n_i$ and each
+common $z_j$ to the chosen free generator in $G$. Evaluate
+paths by the product of these signed edge readings, with
+$o$ sent to $1$. The sheet reached from $1$
+after any path is
+\[
+                  \phi_p(p(w))^{-1}\phi_q(q(w)).
+\]
+Indeed the common free coordinates cancel, and appending
+a positive edge replaces the current difference $s$ by
+$\phi_p(p(e))^{-1}s\phi_q(q(e))$, which gives exactly the
+four transitions above. Reversals invert these updates.
+
+Before taking the cover, the joint map from $\pi_1(D)$
+onto the fiber product of the target loop groups over
+$F_r$ is surjective. Its image contains the common
+free lifts and the private normal generators in each
+coordinate. Conjugating the private generators by the common
+lifts supplies their full normal closures in the respective
+coordinates. These two normal closures and the common
+lifts generate the fiber product.
+The sheet condition therefore says that the joint loop
+image of $X$ is exactly the fiber product over $G$.
+In particular both projections are surjective. In a fiber
+product over $G$ of two surjections, the kernel of the
+common map to $G$ is the product of the two coordinate
+kernels. Pulling this statement back to $L$ gives
+$L/(K_pK_q)\simeq G$.
+
+The participating targets already have surjective loop
+maps. Both have one state on each side, so each
+incidence graph $B_\epsilon$ has one connected component.
+The join on letters identifies all private letters with
+$o$ and leaves the $z_j$ separate. Thus $U$ is the
+one-state-per-side pattern with letters $o,z_1,\ldots,z_r$,
+and its loop map is the indicated projection.
+\end{proof}
+
+For a two-sheet example take $N=C_2$ and $r=0$. There
+are three local letters, with $a_1,c_1$ exchanging the two
+sheets and $o$ fixing them. The joint image of the two
+target loop groups is
+\[
+                   \{(i,j)\in\mathbb Z^2:i+j\equiv0\pmod2\}.
+\]
+A generator in one target and the identity in the other
+have equal images in the join, but fail the finite test
+of Theorem~\ref{pelim:pair}. Taking $N=C_3$ and one free
+generator acting by inversion gives a nontrivial action
+on the finite kernel. Its finite test can be taken in
+$C_3\rtimes C_2$ by reducing the free generator modulo two.

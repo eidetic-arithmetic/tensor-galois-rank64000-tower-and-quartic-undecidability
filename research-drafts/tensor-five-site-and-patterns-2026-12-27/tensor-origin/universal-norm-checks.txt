@@ -1,0 +1,2 @@
+Primary parts: 416 small orders, 33719 finite divisibilities, 140 deep torsion cases.
+Common quadratic norm to a quartic norm times a square: 8800 tests.

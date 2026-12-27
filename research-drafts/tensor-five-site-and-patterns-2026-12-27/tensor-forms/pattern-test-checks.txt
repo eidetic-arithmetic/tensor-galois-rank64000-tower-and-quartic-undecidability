@@ -1,0 +1,10 @@
+Shared-pair triangle: 32 letters, rank 6; all six orders miss the last joint cut
+  three joint cuts reduce to rank 3; an added shared-pair reading defeats distinct joins while cuts still pass
+Rank three: three unrelated ternary cuts fail legacy pair descent and pass its current terminal case
+Legacy pair descent: a genuine rank-5 diagram reduces through rank 4 to rank 0
+Distinct joins: a common binary bit certifies a rank-4 system with no admissible cut
+Independent cuts: cyclic addition passes, although every joint cut is too large
+Common palettes: failed block-level joins become valid after a true return narrows the alphabet
+  three prescribed spellings retain all four potential letters; empty and partially overlapping blocks checked
+Choice enumeration: the two eligible occurrences of a coarse map are assigned independently in all four ways
+Common-letter propagation agrees with independent Cartesian enumeration on 284 seeded blocks

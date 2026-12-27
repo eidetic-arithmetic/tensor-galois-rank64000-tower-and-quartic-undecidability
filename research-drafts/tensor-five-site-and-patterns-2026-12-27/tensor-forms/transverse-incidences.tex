@@ -1,0 +1,661 @@
+\section{Different component partitions at one vertex}
+\label{ti:chapter}
+
+We use the rank test to handle a family of unrelated
+partitions with no separation requirement. In this
+section take $G=1$ and suppose each Fourier matrix has
+full projections. Suppose its support is a disjoint
+union of complete bipartite components, and on each
+component it has rank one. The nonzero entries
+are arbitrary.
+
+\subsection{The local hypothesis}\label{ti:tests}
+
+At each end of a matrix, project its letters to its
+support components. Group the projections at any one
+type which induce the same partition, choosing one
+naming of its parts in each group. We call the result
+a reading. Each matrix now equates two readings through
+a bijection of their color sets.
+
+On a component $c$ of an individual matrix write the
+nonzero entries as $m_c u(a)v(b)$, normalizing the
+least values of $\bar u$ and $\bar v$ to one in a
+translation-invariant total order on $F^\times/\mu_m$
+as in \S\ref{bp:lists}. The normalized quotient values
+are independent of the factorization. Call these values
+the row and column indices. Fix a lift $L(r)$ of each
+index occurring on the row side, and similarly $L'(t)$
+on columns, and choose the same lift $m_c$ for equal
+$\bar m_c$. Thus on a component we have
+\begin{equation}\label{ti:normal}
+      M(a,b)=\lambda(a)\lambda'(b)
+                    m_c L(r(a))L'(t(b)),\qquad
+             \lambda(a),\lambda'(b)\in\mu_m.
+\end{equation}
+One may absorb the last root in the choice of $m_c$
+at one end. The primary multiplier positions of
+\S\ref{ir:edge} are the pairs of a color $c$ and an
+index in that color. Use the central factor $m_c L(r)L'(t)$
+as the entry of $K$ and the functions $\lambda,\lambda'$
+as the letter factors. This normalization is allowed.
+Indeed multiplying a letter factor on a position
+element by $\eta(r)\in\mu_m$ divides $K$ by that
+factor, and replaces $k_s(r,u)$ in
+\eqref{ir:positions} by $k_s(r,u)\eta(r')/\eta(r)$.
+The two comparison identities are unchanged with this
+convention, and it merely chooses a different root
+multiple as representative. Here the argument $r$ of
+$\eta$ denotes the whole position element.
+
+At a star of \S\ref{trw:data} take one coordinate for
+each \emph{distinct} reading present, even if many
+incidences use it. Write $p$ for a tuple of colors in
+this product. Separately let $j$ specify one index per
+incident specification, using the same index at all its
+copies. Write $a\mid(p,j)$ for a letter giving exactly
+these colors and indices. Use
+\[
+ N_j(p)=\#\{a:a\mid(p,j)\},\qquad
+ A_j(p)=\sum_{a\mid(p,j)}
+                        \prod_{d\in D}\lambda_d(a)^{\nu_d},
+\]
+where $\lambda_d$ denotes the factor at this end
+in \eqref{ti:normal}. Use the two supports in the color
+product given by
+\begin{equation}\label{ti:arrays}
+             \bigcup_j\supp N_j,\qquad
+             \bigcup_j\supp A_j .
+\end{equation}
+For each support and each coordinate, form the bipartite
+graph with that coordinate on one side and the product
+of the remaining coordinates on the other. An empty
+product gives a single vertex.
+
+\begin{thm}\label{ti:main}
+Suppose at every star all the bipartite graphs so obtained
+are connected on the participating vertices. Then cancellation
+is decidable. No pattern of matching among the readings of
+different specifications is required, and the component
+sizes and weights need not distinguish the components.
+\end{thm}
+
+For instance the condition holds when every collection
+of the readings is jointly surjective and for every
+tuple of the chosen colors some $A_j$ is nonzero there.
+The test allows zeros even when the readings are jointly
+surjective. Neither the full support in the first test of
+\eqref{ti:arrays} nor the surviving support in the second
+is required to project onto all complementary tuples. The
+second may even omit colors of an individual reading. An
+empty second support at any star already gives failure
+by Theorem~\ref{trw:main}.
+
+We prove a bound on the ranks of the \emph{state}
+matrices. The proof first makes each of these matrices
+a matching, possibly between very large sets. We will
+synchronize the matchings using the equal readings.
+Different readings at a vertex are then separate
+arguments of an array supported as in \eqref{ti:arrays}.
+
+\subsection{One set of states shared at each edge}\label{ti:shared}
+
+Take any normalized discrepancy as in \S\ref{ir:chapter},
+omitting isolated vertices. Restrict to one connected
+component of the transition graph at each vertex, keeping
+a discrepancy by partitioning the sums. Every state now
+participates in every incident state matrix. Indeed there
+is a contributing tuple on one side and participation
+propagates in both directions along every transition by
+the full projections. Transfer to the positions of
+\S\ref{ip:comparison} with the normalization
+\eqref{ti:normal}. Use the split comparisons there
+preserving \eqref{trw:label}, and the star coefficient
+modulo $\mu_m$ at nonzero products. Include the fiber
+size as a separate unary label even at zero coefficients.
+It multiplies by the same fiber bijection argument, and
+the splitting proof applies. Thus whenever a multiplier
+tuple and a state tuple are realized at a vertex, their
+images have the same multiplier fiber size $N_j(p)$.
+The change of comparison in splitting does not change
+the state matrices or participation. There are no
+private positions.
+
+\begin{lem}\label{ti:reduce}
+At an edge with states on the two positions denoted by
+$u,w$, let $t=(u,w)$ range over
+$\mathcal T_e^\pm=\supp W^\pm$, with $W^\pm$ from
+\eqref{ir:pair}. There is one transition bijection
+\[
+  C_e\times\mathcal T_e^-
+            \longrightarrow C_e\times\mathcal T_e^+,
+                    \qquad (c,t)\longmapsto(c',t')
+\]
+with $C_e$ the color set of the edge. On this support
+the maps at the two positions in \eqref{ir:positions}
+act by this bijection and keep the row and column
+indices unchanged. At a transition $c\to c'$ the
+sets of indices at both ends and the lifted $m_c$
+agree for the two colors. The two primary functions
+$k_s,k_{s'}$ in \eqref{ir:pair} on these inputs are
+independent of the indices.
+\end{lem}
+\begin{proof}
+Fix $c,t$ and vary the two indices independently.
+The two output colors must agree in the naming of the
+edge by \eqref{ir:pair}. Each depends only on its own
+input position, so their common value $c'$ is independent
+of the indices. By the pointed projective label,
+the original two multiplier components are projectively
+isomorphic. In particular their two sets of normalized
+indices agree and $m_c=m_{c'}$. The equality modulo
+$\mu_m$ of the nonzero entries in \eqref{ir:pair} now
+says that the change of row index is a fixed translation
+in the quotient group, and that the column index changes
+by the inverse translation. This follows by varying
+the indices independently. The translation takes the
+nonempty finite set of row indices into itself, so it
+is trivial.
+
+Two input rows differing just in their multiplier
+index have proportional product rows. Hence the output
+state rows are proportional, and they coincide as state
+position elements since nonzero state entries lie in
+$\mu_m$. The same applies to columns. Thus $t'$ is
+independent of the indices. Applying the argument in
+reverse proves bijectivity. Finally the central entries
+of $K$ are equal, so
+\[
+              W^-(t)=k_s k_{s'} W^+(t').
+\]
+Independence of the two choices of index shows each
+factor is independent of its index.
+\end{proof}
+
+At a vertex write $Q_v^\pm$ for the set of tuples
+$\mathbf t=(t_e)_{e\ni v}$ on the incident edges for
+which the readings at this vertex form a realized
+state tuple $q$ of \S\ref{ir:vertex}. For an edge out
+of $v$ take its first reading, and for an edge into
+$v$ its second. Give this tuple the coefficient
+\[
+      B_v^\pm(\mathbf t)= b_v^\pm(q)
+                         \prod_{e\ {\rm out\ of}\ v} W_e^\pm(t_e)
+\]
+and use zero elsewhere. The two sums \eqref{ir:sum}
+are now the sums over one common $t_e$ per edge of the
+products of the $B_v^\pm$. In fact every term supported
+at all the $W_e$ gives a unique choice of the pairs
+$t_e$, and conversely. Modify the function at the
+outgoing end of each edge at $(c,t)\mapsto(c',t')$
+by multiplying it by $W^+(t')/W^-(t)$, keeping the
+other function. Call the resulting factors $k_{ve}$.
+They are reciprocal at the ends of each transition.
+
+Use one copy of the color at a given reading at all
+incidences of that reading. For $N_j(p)>0$ and
+$\mathbf t\in Q_v^-$ apply Lemma~\ref{ti:reduce} at
+all incidences. The new colors again agree at repeated
+readings. They give $p'$ and the new states give
+$\mathbf t'\in Q_v^+$, with
+\begin{equation}\label{ti:vertex}
+ \begin{aligned}
+             N_j(p')&=N_j(p),\\
+        A_j(p')B_v^+(\mathbf t')
+             &= A_j(p) B_v^-(\mathbf t)
+                       \prod_{e\ni v} k_{ve}.
+ \end{aligned}
+\end{equation}
+Indeed the products of realized fibers correspond by the
+position maps, and the second equation is
+\eqref{ir:weighted} with the indicated redistribution
+of $W$ factors. At a nonzero product $A_j(p')/A_j(p)$
+is in $\mu_m$ by the unary splitting. The assertions
+apply also in reverse.
+
+\subsection{Synchronizing the repeated readings}\label{ti:sync}
+
+Make a vertex $g$ for each group of incidences of one
+reading at a vertex $v$. Each original edge gives an
+edge between its two groups. At $g$ take as local states
+the projections of $Q_v^\pm$ to that group, denoted
+by $Q_g^\pm$. There is a transition bijection on
+colors times these states, obtained by applying the
+edge bijections of Lemma~\ref{ti:reduce} with the
+same input color in the naming of $g$. Indeed any
+color and any local state lift independently to a
+tuple with $N_j(p)>0$ for some $j$ and a tuple in
+$Q_v^-$. Thus \eqref{ti:vertex} and the preceding
+assertions give a common output color and a member
+of $Q_g^+$. The outputs are determined by the local
+inputs. Apply the same argument in reverse.
+
+In each connected component $D$ of this graph of
+groups identify the color sets along a spanning tree
+with one set $Y$. The edge identifications are now
+permutations $\gamma_e$ of $Y$, the identity on
+tree edges, carrying colors from the first group of
+$e$ to the second. Let $\Pi$ be the group they
+generate. Use the arrays
+\[
+  z=(z_{g,\xi})_{g\in D,\ \xi\in\Pi},\qquad
+   z_{g,\xi}\in Q_g^\pm,\qquad
+   (z_{g,\xi})_e=(z_{h,\gamma_e\xi})_e\quad(e=gh),
+\]
+where the last equality concerns the state $t_e$.
+Write $\Sigma_D^\pm$ for these sets. As in
+\S\ref{mc:graph} there is a $\Pi$-equivariant bijection
+\begin{equation}\label{ti:T}
+       Y\times\Sigma_D^-\longrightarrow Y\times\Sigma_D^+,
+                       \qquad (c,z)\mapsto(d,y).
+\end{equation}
+Here $(\eta z)_{g,\xi}=z_{g,\xi\eta}$. Use input
+$\xi c$ at $z_{g,\xi}$ in the local bijection.
+The same edge transition is used at both positions
+of each equality above, so the output states satisfy
+the equalities and the output colors agree after the
+specified identification. The graph on $(g,\xi)$
+with these links is connected by the spanning tree
+and the generators of $\Pi$. Thus all output colors
+are $\xi d$ for one $d$. This argument reverses and
+the construction commutes with the action.
+
+Pull the indicator of $Q_v^\pm$ and the function $B_v^\pm$
+back using $z_{g,1}$ at each argument $g$ of $v$, using
+independent arguments even for several groups of the
+same $D$. Denote the resulting arrays by $Q_v^\pm$ and
+$B_v^\pm$ again, writing $Q_v^\pm$ now as a zero-one
+function. To compute the sums use just one $\Pi$-fixed
+state per component $D$, substituting it at every
+occurrence of that component. Indeed a fixed array uses
+the same local state at all $\xi$ for a given $g$.
+Thus its equalities give exactly the sharing of each
+$t_e$ between the two groups. Conversely every contributing
+assignment gives one such tuple of fixed arrays.
+
+Partition these sums according to connected components
+of the transition graphs \eqref{ti:T}. Use one at each
+$D$, retaining a difference. These choices are $\Pi$-stable
+since they contain fixed states on at least one side.
+Restrict the pulled back arrays to them and continue to
+write $\Sigma_D^\pm$ for the new state sets.
+For a transition $T=(c,z)\mapsto(d,y)$ write $k_{ge}(T)$
+for the factor at edge $e$ at $(g,1)$, and
+$\kappa_g(T)=\prod_{e\ni g} k_{ge}(T)$. We have
+\begin{equation}\label{ti:reciprocal}
+                  k_{ge}(T)k_{he}(\gamma_e T)=1
+                                         \quad(e=gh).
+\end{equation}
+For arbitrary independent transitions $T_g$ at the
+arguments of $v$, with letters $p_g,p'_g$ and states
+$z_g,y_g$ respectively, we get for every $j$
+\begin{equation}\label{ti:pull}
+ \begin{aligned}
+      N_j(p')Q_v^+(\mathbf y)&=N_j(p)Q_v^-(\mathbf z),\\
+      A_j(p')B_v^+(\mathbf y)&=A_j(p)B_v^-(\mathbf z)
+                                  \prod_{g\ {\rm at}\ v}\kappa_g(T_g).
+ \end{aligned}
+\end{equation}
+Indeed when the first product is supported on either
+side this is \eqref{ti:vertex} or its reverse. Otherwise
+both products in the second line vanish. At nonzero
+products in that line the two $A_j$ entries still
+agree modulo roots.
+
+\subsection{A finite record and one factor per component}
+\label{ti:record}
+
+In the first line of \eqref{ti:pull} sum over
+$j$ to obtain a multiplier $N$ with the first support
+in \eqref{ti:arrays}. For the second take a linear
+combination over $F$ of the equations with coefficients
+chosen so that $A=\sum_j a_j A_j$ has exactly the second
+support there. This is possible by avoidance of finitely
+many proper linear subspaces. At a supported product
+the two entries of $A$ agree modulo roots. In fact
+some individual product in the second line of
+\eqref{ti:pull} is nonzero, and the ratio of multiplier
+entries is the same for all such products and for the
+linear combination.
+
+For $g$ at $v$ let $U_g\subseteq Y$ be the projection
+of $\supp A$ at that argument. On each side call a
+state active for $g$ if it participates in $B_v^\pm$
+there. A transition out of an active state with
+input letter in $U_g$ ends at an active state with
+output letter in $U_g$. To see this, complete the
+state and letter independently to supported tuples
+of $B_v^-$ and $A$ and use the combined equation.
+The reverse statement holds too. Thus these states
+and the restricted transitions form a graph of complete
+components over the alphabet $U_g$.
+
+Partition the two sums by the components of the chosen
+fixed states for all these latter restrictions, ignoring
+terms with an inactive state at some $g$. Keep one
+part with a difference. Write $C_g$ for the selected
+component at $g$, and replace the values of $B_v^\pm$
+by zero outside the product of these components. The
+second line of \eqref{ti:pull} still holds for every
+$j$ by closure in both directions, since a contributing
+input color belongs to $U_g$. This change retains
+precisely the desired part in the sums. Make no change
+to $Q_v^\pm$ or to the full transition systems.
+For fixed $D$ the components $C_g$ all contain a
+common state, by any contributing tuple in this part.
+Thus the same subset $U_g$ at two groups in $D$
+gives the very same $C_g$. Indeed both are complete
+components of the graph of all transitions with both
+letters in that subset.
+
+\begin{lem}\label{ti:factor}
+At states of each $D$ there is one label $h(z)$ with
+a computably bounded number of values, independent of
+the size of the graph. At each $v$ the pulled back
+$Q_v^\pm$ depend only on these labels at their arguments.
+There are functions $\lambda_g^\pm(z)\in\mu_m$ with
+\[
+ B_v^\pm(\mathbf z)=
+            L_v^\pm\big((h(z_g))_g\big)
+                         \prod_{g\ {\rm at}\ v}\lambda_g^\pm(z_g)
+\]
+for arrays $L_v^\pm$ over $F$.
+\end{lem}
+\begin{proof}
+Fix $g$ at $v$ and put the remaining arguments together
+as the column argument. Use separately the comparisons
+with multipliers $N,A$. For $N$ the row transition graph
+is \eqref{ti:T} on the selected connected component used
+since \S\ref{ti:sync}, with full color set $Y$. For $A$
+use $C_g$ with color set $U_g$. Call the row graph $T_0$
+in either case. On columns use the product transitions
+of the other arguments, with singleton sets and one
+transition if there are no other arguments. Restrict
+these column transitions to the participating column
+letters of the multiplier and the participating state
+columns. As for single arguments, this restriction gives
+complete components by completing to supported tuples,
+using the equations in both directions. The multiplier
+matrix is connected on the participating letters by
+hypothesis.
+
+Use one such complete column component $J$ at a time.
+With the whole row graph $T_0$ this gives a comparison
+with a nonzero state matrix on at least one side, since
+active columns have a neighbor in that row graph.
+The support argument of \S\ref{cs:metric} and
+Lemma~\ref{cs:slices} applies. The state supports on
+both sides are connected on all rows and columns of the
+restriction, and the row support is determined by the
+three-step row record $h_0(z)$ of \S\ref{cs:local}.
+The nonzero factors of \eqref{ti:pull} do not affect
+this assertion. For $Q$ these records determine the
+whole row since the assertion holds for every $J$,
+and the remaining columns are zero. Changing one
+argument at a time proves the assertion about $Q$.
+
+For $B$ the proof of \eqref{cs:ratio} also applies on
+this restriction. For two column states supported at
+a common row, apply Lemma~\ref{cs:path} with the row
+projection freely reducing to the empty path and
+with its reduced prefixes of length at most three.
+Replay it at a second row of the same record. The
+multiplier ratios agree step by step. The column
+transition factors in \eqref{ti:pull} are the same in
+both walks. In each walk the factors $\kappa_g$ at
+the row cancel by the free reduction, since a reversal
+uses the reciprocal of the factor for that exact
+transition. This proves equality of the two ratios
+within the rows. Moreover all nonzero entries of $B$
+in this restriction, on both sides together, agree
+modulo roots. Indeed the graph of simultaneous
+supported transitions is connected as after
+Lemma~\ref{cs:path}, and each step has ratio in
+$\mu_m$.
+
+Choose a representative state for each row record
+in $T_0$, using the same representatives for all
+column components. Within $J$ the state row at $z$
+is therefore a multiple $r_J(z)\in\mu_m$ of the row
+of its representative. For a row transition
+$T=(c,z)\mapsto(d,y)$ we have
+\begin{equation}\label{ti:rel}
+  r_J(y)/r_J(z)
+         =\kappa_g(T)\,P_J(h_0(z),h_0(y),c,d)
+\end{equation}
+for a table $P_J$ with values in $\mu_m$. To see this,
+compare two transitions of those same records and
+letters. Choose a column letter supported at $c$ and
+a column state in $J$ supported at $z$. It is supported
+also at the second input row, by equality of row
+records. Use the very same column transition in the
+two comparisons. The multiplier values and the column
+transition factors agree. At each end the representative
+row used for the two calculations is identical. Dividing
+the equations proves \eqref{ti:rel}.
+
+Choose one column component $J_0$. Put
+$\lambda_g(z)=r_{J_0}(z)$ on $C_g$ and use one
+outside it. The ratios $r_J(z)/r_{J_0}(z)$ have
+transition rule $P_J/P_{J_0}$, since the possibly
+arbitrary $\kappa_g(T)$ cancels. On the connected
+row graph each such function is determined by its
+table and its value at one state. Thus across all
+$g$ with this same row graph and all $J$ there
+are only boundedly many different functions. This
+bound uses only the row alphabet and $m$.
+
+Include in $h$ the full three-step record and, for
+each of the boundedly many possible $C_g$ in $D$,
+membership in it, the restricted three-step record
+there and the values of all these different functions
+there, using any one ordering. This is a bounded
+label as claimed. On dividing $B$ by the unary
+factor at one argument, its row is now determined
+by this label on every column component, and all
+other entries are zero. Doing this in every argument
+gives the asserted formula.
+\end{proof}
+
+Choose a root $g_0$ in each component $D$. Put
+\[
+             \Lambda_D^\pm(z)=
+                       \prod_{g\in D}\lambda_g^\pm(z).
+\]
+Modify the $B_v^\pm$ by using just this one unary
+factor at $g_0$ and using one at the other groups in
+$D$, for all $D$. Denote the modified arrays by
+$\widetilde B_v^\pm$. The products evaluated in
+the two sums are unchanged since those evaluations
+substitute the same argument throughout $D$.
+
+We can preserve \eqref{ti:pull} with these modified
+arrays by changing the $k_{ge}$ in \eqref{ti:reciprocal}.
+Write $d_g^\pm(z)$ for the ratio of the old unary
+factor to the new one. At a transition $T$ multiply
+$\kappa_g(T)$ by $d_g^-(z)/d_g^+(y)$ to obtain the
+desired $\widetilde\kappa_g(T)$. These changes have
+product one over $D$ at each $T$. Thus they are
+obtained by changing the factors of the spanning
+tree, using reciprocal multipliers at its two ends.
+Indeed eliminate leaves toward the root, realizing
+the required product at each leaf, and the product
+at the root is automatic. This works separately at
+each $T$ since the tree identifications are identities.
+Write $\widetilde k_{ge}$ for the resulting factors.
+
+Use the finite state labels
+\begin{equation}\label{ti:record2}
+           \ell(z)=
+                \big(h(\xi z),\Lambda_D^\pm(\xi z)\big)_{\xi\in\Pi}.
+\end{equation}
+These are equivariant for the permutation of indices.
+Both $Q_v^\pm$ and $\widetilde B_v^\pm$ depend only
+on the labels of their arguments.
+
+\subsection{Small alphabets at all the edges}\label{ti:small}
+
+\begin{proof}[Proof of Theorem~\ref{ti:main}]
+The data at $D$ now have bounded labels independent of
+the graph. We replace \eqref{ti:T} by a bounded equivariant
+bijection preserving the needed labels and the discrepancy.
+For each side take counts of transitive $\Pi$-sets over
+the label set \eqref{ti:record2}, up to equivariant
+bijection preserving labels. Take also counts of
+transitive $\Pi$-sets over transition labels
+$(\ell(z),\ell(y),c,d)$. Use only types occurring in
+the given system. The two margins of the transition
+counts must be those of colors times states, at input
+and at output. More explicitly, use the maps from the
+transition labels to $(c,\ell(z))$ and $(d,\ell(y))$.
+The counts they give of transitive sets over each of
+these label spaces must be the counts obtained from
+the corresponding state sets by taking products with
+$Y$ and decomposing into orbits. These are linear
+equations. Conversely any nonnegative integer solution
+is realized by the two equivariant bijections respecting
+labels supplied by equality of these counts. Composing
+one bijection with the inverse of the other gives the
+new transition system.
+
+There are only finitely many possible such systems of
+equations and choices of allowed types. For each use a
+finite list of integral generators of the rational cone
+of nonnegative solutions, obtained by scaling its rays.
+For the original graph and the modified vertex arrays,
+the difference of the two sums is multilinear in the
+count vectors at the $D$. Indeed the number of fixed
+states of each label is linear in the counts, and a
+single fixed state is substituted at all occurrences
+of each $D$. Some choice of one vector from the lists
+at each $D$ therefore retains a difference. Use these
+vectors in the realization. This gives a computable
+bound on the new state sizes, independent even of the
+number of groups in a component.
+
+Pull the functions $Q_v^\pm,\widetilde B_v^\pm$ to the
+new systems by the labels. Identify each
+new transition orbit with one old orbit by an
+equivariant label-preserving bijection and copy the
+individual functions $\widetilde k_{ge}$ using this
+identification. Thus \eqref{ti:reciprocal} holds for
+the modified factors. Every identity in
+\eqref{ti:pull} with the modified arrays and factors
+still holds. Indeed for each new transition use the
+corresponding old transition from the orbit
+identification. The labels and letters agree and
+all factors agree. One can make this substitution
+independently at the different arguments of $v$.
+No equality of state names or higher neighborhoods
+between the new and old systems is needed.
+
+We verify the data of Proposition~\ref{ir:characterize}
+for these bounded alphabets. At an edge $e=gh$ of $D$
+use a copy of the new state set of $D$ at each end
+and take
+\[
+                      W_e^\pm(z,w)=
+                             \mathbf 1_{\{w=\gamma_e z\}}.
+\]
+At the position at $g$, use the new \eqref{ti:T}
+on the color and state, keeping the multiplier index
+unchanged. This is a bijection of the required sets,
+since every occurring color change preserves the
+sets of indices by Lemma~\ref{ti:reduce}. Use
+$\widetilde k_{ge}(T)$ for the primary factor there
+and the analogous rule at $h$. A pair of colors and
+states is matched by $\gamma_e$ exactly when the
+outputs are so matched, by equivariance and bijectivity.
+On such a pair the central entries in \eqref{ti:normal}
+are unchanged by Lemma~\ref{ti:reduce}, and the two
+factors are reciprocal. This gives \eqref{ir:pair}.
+
+At a vertex use arrays repeating the same state at all
+incidences of each $g$. Take the counts $n_1$ there
+to be $Q_v^\pm$ and the coefficients $b$ to be
+$\widetilde B_v^\pm$, all zero elsewhere. In particular
+there are no absent coordinates on realized arrays.
+The requirement $\supp b\subseteq\supp n_1$ holds by
+the corresponding inclusion on the original states
+and dependence on labels. The combined tuples with
+both colors and states repeating in each group are
+preserved in both directions, since every position
+of the group uses the same bijection on the color
+and state. All indices are unchanged. Thus on these
+tuples \eqref{ir:counts} and \eqref{ir:weighted} are
+the two lines of \eqref{ti:pull}, with the modified
+arrays and factors. Inconsistent index repetitions
+at one specification are impossible on either side.
+All other combined tuples have zero on both sides.
+
+With the indicated matchings $W_e$, the choice of
+a repeating state at each $g$ which contributes to
+\eqref{ir:sum} must agree along the tree and satisfy
+the remaining permutations. This is precisely one
+$\Pi$-fixed state per $D$. The two sums therefore
+differ by construction. In particular all vertices
+have positive total $n_1$ on at least one common
+side, and the count equations with nonempty multiplier
+alphabets imply positivity on the other side.
+
+The ranks of these $W_e^\pm$ are bounded by the
+computed state sizes. Realize the comparison by
+Proposition~\ref{ir:characterize} and use
+Theorem~\ref{ir:main} at this bound. It detects
+every failure under the stated hypotheses, proving
+decidability.
+\end{proof}
+
+\subsection{A failure invisible on the retained classes}
+
+On each of the first three facets take a pair of bits
+$(a_i,b_i)$, and take singletons elsewhere. Use a
+group of colors of order two and rational letters
+throughout. For the nontrivial character use a triangle
+in the cyclic order $1,2,3,1$. On the edge from $i$
+to its successor $j$ use
+\[
+              (-1)^{a_i b_i}\,\mathbf 1_{\{b_i=a_j\}},
+\]
+transposing the table when required by the orientation
+of the specification. Use ones elsewhere, allowing
+common positive scales as in Theorem~\ref{sw:encode},
+whose construction realizes the signed tables as well.
+
+All readings at a vertex are the two bits separately
+or a constant. For any star, if both bits occur each
+pair of bit values determines a single letter. With
+only one bit read, the zero value always has nonzero
+sum over the unread bit, and without either reading
+all weights are one. Thus the two supports in
+\eqref{ti:arrays} satisfy Theorem~\ref{ti:main}.
+Taking all bits zero also passes the first diagram of
+Theorem~\ref{trw:main}.
+
+Nevertheless cancellation fails. Use one copy of
+the triangle, with a common extension to $B_1$ of
+the order two character and signs given by the
+cyclic orientation. Its restriction to the colors is unchanged and the
+incidence contributions then sum to zero.
+
+Use Proposition~\ref{ir:characterize}, normalizing the
+edge entries to $K=1$ on the bit matching. At each
+position use a single state on each side. Complement
+its multiplier bit $x$ in $\theta_s$. Use $k_s=(-1)^{x+1}$
+at the cyclic outgoing position and $k_s=(-1)^x$ at
+the cyclic incoming position. On every edge use
+$W^-=1,W^+=-1$. This is \eqref{ir:pair} since the two
+factors have product $-1$ at equal bits. The one state
+tuple at each vertex has count one and coefficient
+one on both sides, with zeros on all other arrays.
+The multiplier counts on the color pairs are one.
+The change of its star coefficient under complementation
+is
+\[
+                \frac{(-1)^{(a+1)(b+1)}}{(-1)^{ab}}
+                              =(-1)^{a+b+1},
+\]
+exactly the required product of the two factors.
+The sums in \eqref{ir:sum} are $1$ and $-1$. In
+particular the loss here involves simultaneous phase
+changes at two different readings of the same letter.

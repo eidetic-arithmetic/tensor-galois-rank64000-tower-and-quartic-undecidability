@@ -1,0 +1,71 @@
+\section{Diagrams with small alphabets}
+\label{psmall:section}
+
+\begin{cor}\label{psmall:small}
+Every exact pattern diagram of rank at most two
+has full density and a decision procedure.
+The same holds at rank at most three provided
+the graph on maximal refinements at each source
+has maximum degree at most one. In particular
+the conclusion holds if each source either has
+at most three local letters or has at most two
+maximal refinements, and all its occurrences
+use at most three colors.
+\end{cor}
+\begin{proof}
+Two distinct binary partitions have indiscrete
+join. A one-class partition cannot occur in
+the maximal antichain with any other partition.
+Thus the first test always passes at rank at
+most two, and the next rank is smaller. At
+rank three there is just the initial graph
+condition to check. On a set of three letters
+a ternary partition refines everything else.
+Apply Theorem~\ref{pdes:main}.
+\end{proof}
+
+The restriction on size here is on the local
+letters. The state sets, numbers of vertices
+of the diagram, arities of constraints before
+putting them into path form and numbers of
+cycles are unrestricted.
+
+\begin{cor}\label{psmall:patterns}
+In the finite diagrams of \latePC{template-paths}{53.2},
+suppose the alphabet at each individual pattern
+has at most three letters. The diagrams are
+decidable. Every profinite solution, including
+the witnesses chosen for the alternatives, can
+be matched in any prescribed finite path readings
+by an ordinary solution. No bound of three is
+needed on the alphabet of a simultaneous transition
+graph.
+\end{cor}
+\begin{proof}
+Fix the finite choices, including an alternative
+at each unmarked tuple. Use one path variable
+per witness and the common variable at each
+individual pattern and state. On an unmarked
+component the two projections are pattern maps
+by \S\ref{pelim:section}. Thus the witness has
+at most two partitions, of sizes at most three.
+Individual variables only have their identity
+readings. The scalar conditions are finite tests
+and the projections required to be trivial are
+prescriptions. Apply Corollary~\ref{psmall:small}
+and take the finite disjunction.
+\end{proof}
+
+For \latePC{incidence-paths}{76.1} and
+\latePC{index-paths}{79.3} the same conclusion
+holds if the individual alphabets have at most
+two letters, with arbitrary numbers of arguments.
+For three letters it suffices to check the graph
+condition of Corollary~\ref{psmall:small} at
+each simultaneous witness. Indeed the projections
+are again pattern maps, and the action conditions
+at the individual patterns are comparisons under
+permutations of their alphabets. A positive-side
+requirement using inverse paths can be reversed
+in its entirety, inverting the scalar as well.
+The two orientations thus use the same variables.

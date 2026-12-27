@@ -1,0 +1,210 @@
+\section{Lifting joint comparisons to linear readings}\label{sec:linear-swap}
+We also realize the area graph on four registers. We first encode a quadratic
+reading by a linear one with a larger group, then implement
+the group by independent site changes. Both steps must preserve
+the requirement of a \emph{common} witness.
+
+\subsection{Lifting a polynomial reading}
+Let $U,V$ be rational planes with determinant forms,
+$D=U\otimes V$ and
+\[
+   p_n=\lambda_0\xi_0^n\in U,\quad q_n=\lambda_0\eta_0^n\in V,
+   \quad w_n=p_n\otimes q_n\in D .
+\]
+Here complex numbers mean coordinate pairs. The update is the
+tensor product of the two rotations. For $i\ne j$ both
+$p_i,p_j$ and $q_i,q_j$ are independent. By \eqref{eq:swap-coords}
+we have $x_n=p_{n,1}^2$, $y_n=q_{n,1}^2$. Thus $X_{A_n}$ is
+$T(p_n,q_n)$ for a polynomial of bidegree $(2,2)$ with values
+in the original tensor space $W_0$. Homogenize by the sums of
+squares on the two planes. Denote the effective group of the
+original independent site changes by $G_0$.
+
+Use the nondegenerate pairing
+\[
+ E_{p\otimes q}(u\otimes v)=\det(p,u)\det(q,v).
+\]
+There is a rational linear $R:D\to D\otimes W_0$ with
+$(E_w\otimes1)R(w)=T(p,q)$ at $w=p\otimes q$. Each monomial
+is the product of two linear coordinates on $D$ there, so
+use the pairing to represent the first factor. Put
+\[
+ W=D\oplus(D\otimes W_0),\qquad r(w)=(w,R(w)).
+\]
+Let $G$ consist of the transformations
+\[
+ (w,Z)\longmapsto\big(Lw,(L\otimes g)Z+\Phi(Lw)\big),
+ \qquad L=P\otimes Q,\quad g\in G_0 ,
+\]
+where $P,Q$ are invertible on their planes and
+\[
+ \Phi(p\otimes q)=p\otimes f(q)+k(p)\otimes q,\qquad
+ f:V\to V\otimes W_0,\quad k:U\to U\otimes W_0
+\]
+with factors reordered as needed. This is a closed connected
+linear algebraic group containing the scalars. Indeed the
+block diagonal group is a product of tensor groups and
+normalizes the translation space. The factor descriptions
+work over each extension field. Invertible decomposable
+operators have factors over that field by taking slices, and
+translations lift by linear algebra.
+
+A swap of $r(w_i),r(w_j)$ by $G$ induces a swap of the
+original tensors by $(\det P)(\det Q)g$. Indeed
+$E_{Lw}(Lu)=(\det P)(\det Q)E_w(u)$, and the pairing kills
+$\Phi(w)$ on a decomposable state. Conversely, for $i\ne j$
+choose $P,Q$ interchanging the respective vectors, both of
+determinant $-1$. Use the given original swap for $g$.
+The remaining errors at each target $w=p\otimes q$ belong to
+\[
+              \ker E_w\otimes W_0
+                   =(p\otimes V+U\otimes q)\otimes W_0 .
+\]
+Decompose them in this sum. Independence in each pair lets
+one $f$ take the two prescribed values on $q_i,q_j$, and
+likewise for $k$ on $p_i,p_j$. One translation thus corrects
+both errors. The same argument with just one arrow puts all
+$r(w_n)$ in a single rational orbit.
+
+The stabilizer of $r(w_n)$ is connected. To fix $w=p\otimes q$
+requires $Pp=ap$, $Qq=a^{-1}q$ for a nonzero scalar $a$.
+These pairs form a connected group. The remaining diagonal
+condition says $(\det P)(\det Q)g$ stabilizes $T(p,q)$,
+whose stabilizer is connected by Lemma~\ref{lem:trace-swap}
+and its proof. The translations correcting the error are a
+coset of the kernel of evaluation at $w$, with a fixed linear
+splitting. The line stabilizer is connected too, since $G$
+contains scalars.
+
+\subsection{Enforcing a linear group with three sites}
+Use the algebra $A$ of \cite[\S\S 2--3]{Realization} for
+$G\subset\GL(W)$. We recall precisely the features needed.
+It is associative and unital with a grading in degrees zero,
+one and two. The positive ideal $J$ has cube zero, and the
+degree-zero algebra is a product of copies of $\Q$, one
+per vertex. In a degree-one arrow from a source there is a
+copy $\iota(W)$ on which the graded vertex-fixing automorphisms
+act by $G$ times an overall scalar. Every element of $G$
+lifts exactly. In the notation of that construction take
+the first matrix row of the arrow from $a$ to $o$. The marking
+$X\mapsto Xg$ sends the symbol $x_{ij}$ to
+$\sum_k x_{ik}g_{kj}$, giving $g$ on the coefficient column.
+Other graded parameters are free nonzero scalars. A general
+automorphism is a graded one followed by conjugation by an
+element of $1+J$. This description works over each extension.
+
+Set $N=\dim A$, $s(w)=\iota(r(w))$, and take a basis
+$m_1,\ldots,m_b$ for the kernel $M$ of multiplication
+$\mu:A\otimes A\to A$, so $b=N^2-N$. On $E=\Q^2$ let
+$K(p\otimes q)$ be complex multiplication by $pq$, extended
+linearly to $D$. At each sample it is a rotation. Let $B(w)$
+be the block diagonal matrix of $d/2$ copies of $K(w)$ for
+an even $d>N$. On sites
+\[
+ (E\otimes A)\oplus\Q^d,\qquad A\oplus\Q^d,\qquad
+                 \Q e\oplus (E\otimes\Q^b)
+\]
+use the tensor
+\begin{equation}\label{eq:lifted-swap}
+ \begin{split}
+ \mathcal U(w)={}&
+     \big[((e_1\otimes1_A)\otimes s(w))\oplus B(w)\big]\otimes e\\
+   &+\sum_{a=1}^b\sum_{\ell=1}^2(e_\ell\otimes m_a)
+                        \otimes(K(w)e_\ell\otimes e_a).
+ \end{split}
+\end{equation}
+The $e_\ell,e_a$ denote the respective standard bases.
+The direct sum of matrices means block diagonal concatenation.
+Every term is linear in $w$.
+
+At a sample the third-site slices of rank at most $N$ are
+exactly $E\otimes M$. All others have an invertible block of
+size $d$. Their low-rank subspace determines the line $\Q e$
+by annihilation and recovers the two core summands on the
+first sites by its supports. Indeed $M$ has full supports
+because it contains $x\otimes1-1\otimes x$ for all $x$.
+The samples are concise by these supports, invertibility of
+$B(w)$ and independence of the slices. Site maps preserve
+the cores and are initially block triangular. The two mixed
+blocks of the distinguished slice vanish modulo the low-rank
+space. Each transformed mixed block is the off-diagonal part
+of one site map times the invertible added block and the other
+invertible diagonal map, up to transpose. Hence both site
+maps are block diagonal.
+
+Write $P,Q$ for the core maps on $E\otimes A,A$. Preservation
+of $E\otimes M$ induces an invertible $C$ on $E\otimes A$
+via $1_E\otimes\mu$. In two-by-two blocks,
+\[
+                      P_{kl}(x)Q(y)=C_{kl}(xy).
+\]
+Taking $y=1$ makes $v=Q(1)$ a unit since $P,C$ are invertible.
+Taking $x=1$ then gives
+\[
+   Q(y)=\phi(y)v,\quad P_{kl}(x)=u_{kl}\phi(x),\quad
+   C_{kl}(x)=u_{kl}\phi(x)v ,
+\]
+where $u_{kl}=P_{kl}(1)$ and $\phi(y)=Q(y)v^{-1}$.
+The matrix $u$ lies in $\GL_2(A)$ by invertibility of $P$,
+since an invertible right-module map has a right-module inverse.
+Cancelling $u$ forces $\phi$ multiplicative. Thus $\phi$ is
+an algebra automorphism, and these formulas also suffice.
+
+If the third map sends $e$ to $\gamma e$, a simultaneous
+swap requires
+\[
+           \gamma C(e_1\otimes s(w_i))=e_1\otimes s(w_j)
+\]
+and its reverse. Reducing modulo $J^2$ gives in both directions
+\[
+             U'e_1\otimes g r(w_i)=e_1\otimes r(w_j)
+\]
+for the same $U'\in\GL_2$, $g\in G$. Left multiplication uses
+the initial vertex block of $u$, right multiplication a scalar
+at the terminal vertex, and inner adjustment disappears.
+The scalar relating $U'e_1$ to $e_1$ can be absorbed into $G$.
+This proves necessity for a $G$-swap.
+
+Conversely lift the given $G$-swap to a graded automorphism
+$\phi$. Put $D_0=\operatorname{diag}(1,-1)$ and
+$K_i=K(w_i)$. Then
+\[
+              L=K_jD_0K_i^{-1}=K_iD_0K_j^{-1},
+\]
+since $D_0$ reverses rotations. Take $P=D_0\otimes\phi$,
+$Q=\phi$ on the cores and repeated copies of $L,D_0$ on the
+added blocks respectively. On the third site fix $e$ and take
+$L\otimes Z^{-t}$ on the second summand, where
+$Z=(\phi\otimes\phi)|_M$ in the displayed basis. Substitution
+in \eqref{eq:lifted-swap} gives both equations because
+$LK_iD_0=K_j$ and $LK_jD_0=K_i$. The single-arrow argument
+again gives one rational orbit.
+
+\subsection{Connectedness after imposing the constraints}
+For the stabilizer at one sample, the first two maps must
+preserve the slice space. They then determine the third by
+inverse transpose since the slices are independent. In the
+core write $\phi=\operatorname{Int}(a)\psi$ for $a\in1+J$,
+$\psi$ graded vertex-fixing. Absorb $a,a^{-1}$ into $u,v$
+in the formula for $C$, retaining $a$ as a free parameter.
+Writing $s=s(w_i)$, the condition is
+\[
+                    C(e_1\otimes s)=\rho e_1\otimes s
+                    \quad(\rho\ne0).
+\]
+Modulo $J^2$ this requires the $G$ factor of $\psi$ to
+stabilize the line of $r(w_i)$ and the initial vertex block
+of the adjusted $u$ to preserve the line on $e_1$.
+These parameter spaces are connected. The other vertex
+blocks and arrow scalars are free and $\rho$ is determined.
+
+In degree one $\psi(s)$ is already a scalar times $s$.
+Positive-degree terms kill $s$ on the left since its initial
+vertex is a source. The only further equation is $s v_1=0$
+for the degree-one part of the adjusted $v$. This leaves
+a vector space, independent of all preceding choices. The
+degree-two part is free since $J^3=0$. On the added blocks
+one invertible map is arbitrary and the other is determined
+by matching the multiple $\rho$ of the invertible block.
+These connected spaces parametrize the full stabilizer.
+This gives the second four-register realization.

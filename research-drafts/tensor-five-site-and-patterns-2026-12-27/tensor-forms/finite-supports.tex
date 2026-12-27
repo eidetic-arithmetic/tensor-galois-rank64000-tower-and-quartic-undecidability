@@ -1,0 +1,215 @@
+\section{Continuity after bounding one set of colors}
+\label{fs:section}
+
+We continue with the notation of \S\ref{mr:section}.
+Let $U_I$ be the subgroup of $U$ supported on
+the vertices $I=A_0 C$ in the free product of
+Proposition~\ref{ew:identity}. In particular $f_*U$
+lies in $U_I$. The remaining addresses in $A_0$
+are unrestricted words in a finitely generated
+free group, all trivial under $q$.
+
+\subsection{A test on the bounded subgroup}
+
+\begin{lem}\label{fs:test}
+There is a homomorphism $\sigma$ from $U_I$ to
+a finite nilpotent group, trivial on $U_I\cap J_t$,
+such that
+\[
+           \ker\sigma\cap N\ \subseteq\ \pi^{-1}H,
+            \qquad
+           U_I\cap N\cap\pi^{-1}H\ \subseteq\ \ker\sigma.
+\]
+\end{lem}
+\begin{proof}
+We first prove that $U_I/(U_I\cap N)$ is finitely
+generated. Use finitely many endpoint families
+generating $U_I$ modulo $U_I\cap J_t$, with
+parameters in $I$. To see this directly, the
+proof of Theorem~\ref{ew:finite} works before
+the projection $\pi$. Masking reduces to at most
+$t-1$ nonroot vertices, and one can store them
+at any fixed distinct nonroot positions in $I$.
+Only numbers of positions actually available
+need be used. At those positions the subgroup
+of tagged tuples modulo $J_t$ lies in a product
+of finitely generated nilpotent groups. Indeed
+the free product on the retained positions is a
+free factor of the full loop group, hence has the
+induced lower central filtration. Choose finitely
+many generators there and apply the pointed maps
+from the fixed positions to arbitrary assignments.
+These maps preserve $U_I$ and the indicated depth.
+
+For each family fix the final factors in $C$ of
+its addresses. Vary its initial words in $P'$
+by switching signed letters on and off. All
+these switches are at $q$, so by
+\S\ref{mr:fixed} the normalized factors using
+at least $d$ bits belong to $N$. Here use the
+endpoint rule on the family stored at its
+fixed positions, making its other addresses
+trivial. Consequently the values with total
+initial length at most $d-1$ generate the image
+of the family modulo $U_I\cap N$. There are
+only finitely many such values.
+
+By \eqref{mr:finite} and finiteness of $K_iW_i/H$,
+\[
+                (U_I\cap N)/(U_I\cap N\cap\pi^{-1}H)
+\]
+is finite. The quotient of $U_I$ by the denominator
+is therefore finitely generated as well. It is
+nilpotent since the denominator contains
+$U_I\cap J_t$. By residual finiteness take a
+finite quotient injective on the displayed
+finite subgroup. This gives $\sigma$.
+\end{proof}
+
+At this point the test need not be given by
+an ambient reading. We next control its dependence
+on the free addresses.
+
+\begin{lem}\label{fs:addresses}
+There is a finite group reading of $A_0$ such
+that for all the families of Lemma~\ref{fs:test}
+the value of $\sigma$ at addresses $a h$,
+$a\in A_0$, $h\in C$, depends only on the
+readings of the initial words $a$ and on the
+final factors $h$.
+\end{lem}
+\begin{proof}
+Fix one initial word $a$, leaving the other
+addresses arbitrary. Allow optional blocks in
+this word belonging to
+\[
+                          L=A_0\cap\ker\lambda.
+\]
+The evaluated family in $U_I$ is a choice at
+$q$ in all these bits, since $A_0\subseteq\ker q$.
+Thus with at least $d+1$ blocks its full normalized
+factor belongs to $U_I\cap N$. We claim that
+this factor maps under $\pi$ into $H$ as well.
+
+Use one block as the extra bit of
+Lemma~\ref{mr:batch}, and divide the others
+among the batches. For each of the ordinary
+blocks, interpolate from the empty word to that
+block by changes of type $i$ and $j$ for its
+batch $j$. This is possible by \eqref{mr:kernel},
+as in Proposition~\ref{mr:first}. All the changes
+are at fixed slots in the address, using one
+tag throughout each occurrence of that address.
+The intermediate words may leave $A_0$, but
+the values are always in $U$ before projection.
+Thus the type conditions hold by
+\S\ref{mr:fixed}. The two settings of the extra
+bit give the same $\chi$ reading after projection
+everywhere on the grid, since this block is
+trivial under $\lambda$. The lemma proves
+the claim. The full normalized factor is
+therefore killed by $\sigma$.
+
+For clarity, project the target of $\sigma$
+to any Sylow factor $D_0$ of prime $\ell$.
+Choose $s\ge1$ with $I(D_0)^s=0$ over $\F_\ell$.
+As in Theorem~\ref{oc:continuous}, the basis
+vector of the tested value in $\F_\ell[D_0]$
+has additive degree at most $d(s-1)$ in the
+optional blocks. Indeed write the normalized
+factors as one plus an augmentation term and
+multiply, retaining at most $s-1$ such terms,
+each using at most $d$ bits.
+Thus the linear extension of the tested function
+of $a$ kills $\mathfrak a^{1+d(s-1)}$ where
+\[
+                 \mathfrak a=\ker\big(
+                      \F_\ell[A_0]\to\F_\ell[A_0/L]\big).
+\]
+Products of the required number of $v-1$ with
+$v\in L$, with arbitrary words of $A_0$ between
+and at the ends, suffice for this assertion.
+The quotient algebra by that power is finite,
+by coset decomposition and finite generation of
+$L$, which has finite index in $A_0$. Use the
+finite group of images of $A_0$ in its units.
+This bound is independent of the remaining
+addresses. Taking the product for the primes
+and replacing one address at a time proves
+the lemma.
+\end{proof}
+
+\subsection{A finite set of endpoints}
+
+Choose $r_0:A_0\to A_0$ constant on the fibers
+of the reading of Lemma~\ref{fs:addresses}, with
+$r_0(1)=1$ and each $r_0(a)$ in the same fiber
+as $a$. On $I$ take the pointed map
+\[
+                         ah\longmapsto r_0(a)h
+\]
+and denote it by $f_0$. This is well defined by
+uniqueness of the displayed form. For all
+$u\in U_I$ one has
+\begin{equation}\label{fs:second}
+                      \sigma((f_0)_*u)=\sigma(u).
+\end{equation}
+Indeed this holds on all the families by the
+lemma and on $U_I\cap J_t$ since the map preserves
+$J_t$. Use the generation in Lemma~\ref{fs:test}.
+
+\begin{lem}\label{fs:ambient}
+The homomorphism $u\mapsto\sigma((f_0 f)_*u)$
+on $U$ is controlled by an ambient finite group
+reading on the tagged alphabets.
+\end{lem}
+\begin{proof}
+The pointed map $f_0 f$ on $F(B)$ has finite image
+$E$ and is determined by a finite group reading.
+In fact track the $Q$-prefix $h$ under $\lambda$.
+At each letter $p^{\pm1}$ of $P$ accumulate
+$r(h)p^{\pm1}r(h)^{-1}$ in the finite group of
+Lemma~\ref{fs:addresses}. The resulting product
+determines the $r_0$ value, and the final state
+determines the factor in $C$. The updates are
+permutations, inverse for opposite letters, so
+their finite permutation group gives the reading.
+
+On the subgroup of $U_I$ supported on $E$,
+$\sigma$ factors through the image in the product
+of the class-$(t-1)$ quotients of the free
+products on $E\setminus\{1\}$. Indeed its kernel
+contains $U_I\cap J_t$. The product of those
+quotients is finitely generated nilpotent, so
+a finite test on the subgroup is controlled by
+a finite test on that product, by the subgroup
+separability argument in \S\ref{nm:cosets}.
+
+At a tagged step from $g$ to $g'$ with tag $z$
+compute the images $a,a'$ of $g,g'$ under $f_0 f$
+by the finite prefix state. With one fixed origin
+$o$ in this alphabet, accumulate in the last test
+the image of
+\[
+                         b_{a,z}^{-1}b_{a',z},
+              \qquad b_{a,z}=a_z a_o^{-1}.
+\]
+The product on a loop gives precisely the required
+pointed substitution, by \eqref{mr:step}. This
+time the origin is used only in the finite test,
+independently at each alphabet. The updates on
+prefix state and test value are again permutations
+with the required inverses. Take the product of
+the finite permutation groups over the alphabets,
+and express the basis $B$ back in $S$ if necessary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mr:main}]
+Use Lemma~\ref{fs:ambient} for $\theta$. For $u$
+as in the theorem, Proposition~\ref{mr:first}
+gives $f_*u\in U_I\cap N$. It is trivial in
+$\sigma$ by the choice of $\theta$ and
+\eqref{fs:second}. Hence $\pi(f_*u)\in H$
+by Lemma~\ref{fs:test}. The same is true of
+$\pi(u)$ by Proposition~\ref{mr:first}.
+\end{proof}

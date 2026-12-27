@@ -1,0 +1,3 @@
+Continuation maxima for 51 cuts [0, 3, 5, 7, 9, 11, 13] ... 101
+Rows decoded by endpoint and residue 2112
+Rows decoded by nonperiodic jumps 378 separators 6552

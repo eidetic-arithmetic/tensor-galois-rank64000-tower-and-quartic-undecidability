@@ -1,0 +1,205 @@
+\section{Requiring passage to coarser readings}
+\label{pft:chapter}
+
+For a variable with alphabet $Y$ and a surjection
+$q:Y\to C$, consider this additional condition on
+its transition. There must be a transition bijection
+on $C$ with some finite state sets and maps to
+these sets from the given states on the two sides,
+such that applying $q$ and the state maps commutes
+with the two transitions. No group action is required
+on the sets at $C$.
+
+\begin{lem}\label{pft:behavior}
+The condition is equivalent to the following one.
+From each initial state, for any prescribed walk,
+the sequence of output letters after applying $q$
+depends only on the input sequence after applying
+$q$. Use letters in the direction of travel.
+\end{lem}
+\begin{proof}
+One implication follows by using the new transition
+and its inverse. Conversely take the behavior at
+a state to be the function on all sequences of
+$C$ giving the outputs in $C$, which is defined
+by the stated condition and surjectivity. The
+behavior and the next input in $C$ determine
+the next output and the next behavior by
+continuation. In reverse the latter behavior
+and the output determine the input and original
+behavior, by reversing the actual step. This
+gives the required bijection on the finite
+sets of occurring behaviors.
+\end{proof}
+
+\subsection{An argument used just once}
+
+In a system as in \S\ref{pge:systems} one can impose
+the condition by a private variable used at one
+place of just one occurrence. Attach such a variable
+with alphabet $C$, trivial group and constant unary
+label. Use the ordinary relation with support the
+graph of $q$, constant label and weight one. If the
+condition holds, use the transition in
+Lemma~\ref{pft:behavior} and the indicator of the
+behavior map as the state relation. Summing over
+the new state gives one at every original state.
+
+Conversely suppose there is a discrepancy with
+these occurrences, allowing arbitrary state entries
+at each of them. At an original transition
+$(a,x)\mapsto(b,y)$ the private transition out of
+each neighbor of $x$ in the state relation, with
+input $q(a)$, gives output $q(b)$ and a neighbor
+of $y$ with the same entry. This is a bijection
+of the neighbor sets by the reverse assertion.
+Consequently the sum over the private state in
+that relation is constant along each component
+of the original transition graph. Partition the
+sums by components at the original variables,
+retaining a discrepancy. The retained components
+contain fixed states on at least one side, so
+they are stable under the given actions. Each
+private sum is constant there and nonzero, since
+otherwise there would be no difference. Drop
+these factors. Every state of the retained
+component has a neighbor in the private relation,
+so an entire walk can be followed from a single
+such neighbor using the inputs after $q$. This
+gives the required condition. This argument
+uses only one occurrence per private variable.
+
+For a finite list of required maps at a variable
+type, take a new relation type per required map
+and require its presence at each original variable
+of this type, with arbitrary positive multiplicity.
+Each copy uses a fresh private variable. The
+presence requirement preserves additivity of the
+original profiles. One must still ensure use
+exactly once at the private variables. We give
+the needed version of elimination.
+
+\subsection{Profiles permitting private variables}
+\label{pft:profiles}
+
+Call a variable type private if its allowed profiles
+are specified by a list of argument places at which
+it can occur exactly once, with all other places
+absent. Here exactly one place from that list must
+be used. Other types are called ordinary in this
+subsection and have the additive profile conditions
+of \S\ref{ppe:systems}. Keep the actual requirement
+of one occurrence, even for a type serving just
+one possible relation.
+
+\begin{thm}\label{pft:main}
+The operation of Theorem~\ref{pge:main} extends
+to these profiles. The resulting system again
+has only ordinary and private types, with the
+same rule for the least supports and their
+maps. In particular the decision procedure for
+chains remains valid when passage to any of the
+specified strictly earlier readings is required
+at variables.
+\end{thm}
+
+\begin{proof}
+For a private upper variable use one actual upper
+occurrence at its permitted place, with only one
+actual choice of its tuple of lower roles. No
+other part of the upper construction changes.
+For private lower variables use the following
+modifications in \S\ref{pge:types}.
+
+First consider a new variable type with at least
+one ordinary role. Allow private roles there
+only at replacement places $q$ also listing an
+ordinary role. Each old lower place of private
+type must be permitted at that type. Require
+$\gamma_l=1$ at all such private places. Expand
+the profile as before at the ordinary roles
+only, requiring the old allowed profiles there.
+Keep the requirement that every role occurs.
+Use the connectedness rule just on the ordinary
+roles, making the following change in each clique
+calculation.
+
+Regard a clique at $q$ as having an auxiliary
+vertex with loop group $\rho_q(H_i)$ and edges
+to the roles labeled by $\gamma_l$, as in the
+proof of \S\ref{pge:lower}. At this auxiliary
+vertex enlarge the loop group by all the $H_r$
+of the private roles used at this place, taking
+the subgroup generated by the indicated groups.
+Use the elements of this larger group in place
+of $\rho_q(g)$ in the formula for the clique
+on ordinary roles. This gives precisely the
+connection rule obtained by attaching a separate
+vertex for \emph{each} private place, with
+its loop group and edge label one, and then
+forgetting these pendant vertices. Indeed a
+path to such a vertex and back multiplies the
+second index by an element of its loop group,
+and these excursions can be repeated. Repeated
+copies of a given group do not affect the rule.
+These conditions are additive, since they
+use permitted places, the expanded additive
+profiles and connectedness under union. They
+define an ordinary new type.
+
+For a new type with only private roles require
+exactly one occurrence at a single new place.
+For an unchanged lower relation this can only
+be one role at its old permitted place. For a
+replacement place all the private roles must
+be present there at permitted places and with
+$\gamma_l=1$. Use the same graph test with
+separate private vertices for the actual places.
+Since there is only one clique before adjoining
+the second indices, its connectedness amounts
+to generation of $\Pi$ by $\rho_q(H_i)$ and
+the loop groups of the private roles. In the
+unchanged single-role case require $\Pi=H_r$.
+All these conditions use just the data at the
+one place of its relation type, so give a finite
+list of allowed choices for a private new type.
+
+To verify the forward construction, a private
+lower variable at a replacement place is pendant
+in the graph with auxiliary vertices, before
+adding the loops. Thus all its edges there are
+tree edges and have residual label one. A private
+variable used at an unchanged lower place is
+isolated apart from its loops. In particular a
+component on private vertices alone either comes
+from a single clique or a single unchanged place.
+A clique using only private variables cannot
+occur in a component containing an ordinary
+one. The modified graph conditions follow from
+the original connectedness on vertices paired
+with indices, by precisely the calculation above.
+All support and fixed count calculations in
+\S\ref{pge:lower} remain unchanged.
+
+In the reverse construction make one old lower
+variable per ordinary role, and a fresh one
+per actual place of private role, using the
+indicated actions and transitions of
+\S\ref{pge:reverse} at each copy. The old
+profile conditions now hold at all the variables.
+The graph with these separate private vertices
+paired with the second indices is connected,
+by the modified conditions. Thus the proof on
+fixed assignments at the end of
+\S\ref{pge:reverse} still gives one common fixed
+state at each new variable. No other part of
+the proof uses any identification of copies
+of a private role. This proves the equivalence.
+
+For the last assertion attach private variables
+as above. A required map to an earlier level
+given by the chain surjection followed by a
+permutation of the target group gives a new
+relation of exactly the permitted form. Apply
+the chain argument with the modified profiles.
+\end{proof}

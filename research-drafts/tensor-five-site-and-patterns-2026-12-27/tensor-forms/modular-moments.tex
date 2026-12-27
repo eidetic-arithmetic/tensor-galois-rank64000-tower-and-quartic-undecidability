@@ -1,0 +1,208 @@
+\section{Dividing nonzero character sums by a finite field test}\label{mm:intro}
+
+We allow ambiguous entries even after the pointed comparison
+of \S\ref{pr:chapter}. There is a useful distinction between
+being able to recover the phase of each entry and being able
+to divide by a nonzero sum of phases. We give a finite test
+for the latter over any one residue field. It handles all
+test graphs, including arbitrarily many cycles and parallel
+edges, in a single computation.
+
+\subsection{A universal nonvanishing test}
+
+Take finitely many types with finite sets $X_i$, a finite
+list of labels $e:i\to j$ with $i\ne j$ and a matrix
+$W_e:X_i\times X_j\to\F_q$ for each. Write $p$ for the
+characteristic. On any graph $D$ with the indicated vertex
+types and edge labels form
+\[
+ Z(D)=\sum_{x_v\in X_{i(v)}}\prod_{e:vu} W_e(x_v,x_u),
+\]
+with one variable per vertex and one factor per occurrence
+of a label. A symmetry is a simultaneous permutation at
+each type respecting all the entries.
+
+\begin{thm}\label{mm:test}
+To decide whether $Z(D)\ne0$ for every finite graph without
+isolated vertices, perform these finite steps.
+\begin{enumerate}
+\item Replace the sets and matrices by their $(q-1)$-fold
+Cartesian and Kronecker powers respectively.
+\item Adjoin between zero and $p-1$ states at each type to make
+each size congruent to one modulo $p$. Use zero for every
+entry at an added state.
+\item While there is a symmetry of order $p$, restrict the
+sets and matrices to its fixed states.
+\end{enumerate}
+Accept exactly if one state remains at every type and every
+entry is one. Any order of reductions gives the same verdict.
+\end{thm}
+\begin{proof}
+The power converts $Z(D)$ to $Z(D)^{q-1}$, the indicator of
+nonvanishing. Padding does not change this value on graphs
+without isolated vertices. Each isolated vertex now contributes
+one in the field, so the question is equality with the model
+having one state per type and all entries one on \emph{all}
+graphs. Each symmetry reduction preserves every answer by
+orbits of size one or $p$. It strictly decreases the total
+number of states.
+
+For completeness, let a reduced model have the same answers
+as the one-state model. For any graph with specified
+\emph{exact} entries on its edges one can count maps attaining
+the entries modulo $p$. Use
+$1-(W_e-u)^{q-1}$ for the requirement $W_e=u$, expand, and
+use repeated edges for powers, retaining all vertices even
+when an exponent is zero. The answers therefore agree for
+these counts too. By inclusion-exclusion on equal images at
+a type, the injective counts agree. No division by a factorial
+is involved. Use as test the reduced model itself, with every
+entry specified including zeros. Its injective count into
+itself is the order of its symmetry group, nonzero modulo $p$
+by Cauchy's theorem. It embeds into the one-state model, and
+each of its sizes is still one modulo $p$. This proves the
+test.
+\end{proof}
+
+The proof gives a finite graph witnessing rejection. If
+$N_i$ are the reduced sizes, one can use at most $N_i$
+vertices of type $i$ and at most
+$(q-1)N_iN_j$ occurrences of each label $e:i\to j$, deleting
+isolated vertices at the end. Indeed the discrepancy of
+injective counts must persist for at least one graph in the
+indicated expansion.
+
+
+\subsection{The finite model of alternative letters}
+
+Use the setting and preliminary tests of \S\ref{sw:chapter}.
+At each supported pair of an individual table $M=m_{ij,J,\chi}$
+record its class in $\Lambda$ and any multiplicative labels
+of Lemma~\ref{pr:criterion}, for example \eqref{pr:label}.
+Write $t_M^*(a,c)$ for the combined record. Choose nonempty
+subrelations $S_r\subseteq R_r$, using the full relations
+if desired. The following single finite model uses just the
+multiplier. Choose any residue map
+$\Z[\zeta_m]\to\F_q$. For example reduce at a prime ideal
+over any specified rational prime, including primes dividing $m$.
+
+\begin{enumerate}
+\item Use types $(i,T,a)$ with $T\le G$ and $a\in Y_i^T$.
+The states of this type are all $x\in Y_i^T$.
+\item Between types $(i,T,a)$ and $(j,U,c)$ use all choices
+of $g,h\in G$, $r=(i,j,J,\chi)$ and $0\le\nu<m$ such that
+\[
+     J\le gTg^{-1}\cap hUh^{-1},\qquad (ga,hc)\in S_r .
+\]
+At $(x,y)$ use zero unless $(gx,hy)\in R_r$ and
+$t_M^*(gx,hy)=t_M^*(ga,hc)$. Otherwise use the residue of
+\begin{equation}\label{mm:value}
+                      \left(\frac{M(gx,hy)}{M(ga,hc)}\right)^\nu .
+\end{equation}
+This is an $m$th root of unity before reduction, so we never
+have to divide in the residue field by a table entry. The
+support and label tests apply also when $\nu=0$.
+\end{enumerate}
+
+\begin{thm}\label{mm:main}
+Suppose this model passes Theorem~\ref{mm:test}. Then a
+profinite solution of \eqref{sw:test} with $S_r$ in place of
+$R_r$ implies cancellation against all concise tensors.
+If we used the full supports, cancellation is equivalent to
+\eqref{sw:test}.
+\end{thm}
+\begin{proof}
+Consider any test of Lemma~\ref{pr:criterion} with a chosen
+map to the $S_r$. In its polynomial for the multiplier use
+the monomial of this particular map. We prove that its
+coefficient is nonzero. Divide the coefficient by the
+nonzero weight of the chosen map. The result is a sum of
+products of roots of unity as in \eqref{mm:value}.
+
+To see precisely which sum, at each vertex representative
+with group $H$ split its test set into $H$-orbits. On an orbit
+choose a base element with stabilizer $T\le H$. If the chosen
+map sends it to $a$, an alternative equivariant map is given
+by an arbitrary $x\in Y_i^T$, independently on these orbits.
+After transport to the specified coset, a given occurrence
+uses a translate $ga$ of this choice, with alternative $gx$.
+Its required fixedness means $J\le gTg^{-1}$. Do the same
+at its other endpoint. The condition that the map contribute
+to the very same monomial is exactly the two tests before
+\eqref{mm:value}, occurrence by occurrence. The normalized
+weight is the product of the displayed ratios.
+
+An orbit meeting no occurrence contributes a positive integer
+before reduction, since the chosen map exists. Remove these
+factors first. The remaining sum reduces to $Z(D)$ for a
+graph with no isolated vertices in the displayed model and
+is therefore nonzero. The original coefficient cannot have
+vanished. Lemma~\ref{pr:criterion} proves sufficiency.
+Necessity on the full supports is Theorem~\ref{sw:main}.
+\end{proof}
+
+One may also use different records for different occurrences,
+provided the product comparisons preserve the chosen records.
+The test is sufficient over characteristic zero for any one
+successful reduction. A rejection is a witness to vanishing
+in the residue field. It need not give a failure over the
+number field. For example a constant table with two identical
+available rows can give an even count, although every
+character sum with this constant nonzero entry is nonzero
+before reduction.
+
+
+\subsection{Arbitrary diagrams with ambiguous signs}
+
+\begin{cor}\label{mm:encode}
+The encoding of every finite diagram in
+Theorem~\ref{sw:encode} can be made with the following
+additional features. In each of the tables prescribing the
+diagram, every nonzero entry has another of opposite sign
+with the same pointed label \eqref{pr:label}. The test of
+Theorem~\ref{mm:main} passes with the full supports in
+characteristic two.
+\end{cor}
+\begin{proof}
+Use the two enlarged alphabets of that theorem. If necessary
+give each one additional dummy letters so that both have odd
+size. Always include the test restricting to $P\times P$ and
+extend the other readings to the extra letters. Replace every
+letter at these two facets by three copies. Use the inverse
+images of the supports under the forgetful maps. Projection
+and the sections choosing the first copy show that existence
+of compatible words is unchanged.
+
+For each assigned nontrivial character choose distinct positive
+integers $b_\chi(a,c)$ on its supported pairs of base letters
+and zero off the support. Use on the three copies
+\[
+                b_\chi(a,c)\epsilon_u,\qquad
+                            (\epsilon_1,\epsilon_2,\epsilon_3)
+                                         =(1,1,-1),
+\]
+where $u$ is the copy on the first side. This is realized
+up to a common positive factor as in
+Theorem~\ref{sw:encode}, increasing the constant term of the
+multiplicity formula beyond the sum of the absolute values.
+Keep all unused tables constant and nonzero. The trivial
+character is constant too. Exchanging two copies on the
+first side and correcting signs on those rows shows that every
+supported position in an assigned table has a position of
+opposite sign with the same pointed label. Auxiliary labels
+are constant.
+
+Use the ordinary record in $\Lambda$ in the finite model.
+At every occurrence of an assigned table, the prescribed
+absolute value forces the two base letters, leaving all
+copies free. These requirements are consistent since the
+chosen colors satisfy them. A variable with no such incidence
+can use its entire alphabet, also of odd size. Every permitted
+weight reduces to one, so each graph has sum one in $\F_2$.
+Theorem~\ref{mm:main} applies.
+\end{proof}
+
+In this example one could instead use any common odd number
+of copies at least three. The key fact is that the ambiguity
+of the signs can be retained through every identification of
+equal colors in the homomorphism argument.

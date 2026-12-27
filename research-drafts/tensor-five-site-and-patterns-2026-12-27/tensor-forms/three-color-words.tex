@@ -1,0 +1,128 @@
+\section{A test using three-color fibers}\label{tw:section}
+
+In the surjective setting of \S\ref{ow:decision} assume (A), and
+replace (B) by the following condition.
+\begin{enumerate}
+\item[($\mathrm B_3$)] On every three-color chart, each of the
+three fiber diagrams has compatible ordinary odd words.
+\end{enumerate}
+It follows that every chart with at least three colors has a
+section on each color.  Just retain the color in question and
+divide the others into two nonempty sets.
+
+\begin{thm}\label{tw:main}
+The conditions (A) and $(\mathrm B_3)$ are decidable.
+Under these conditions existence of compatible profinite odd
+words is equivalent to existence of compatible ordinary odd
+words and is decidable.  Moreover every compatible profinite
+odd tuple can be matched by a compatible ordinary odd tuple
+in any prescribed finite nilpotent readings.
+\end{thm}
+
+Here missing sections in two-color charts are allowed.  For
+example, take three arrows from $\{*,1,2,3\}$ to $\{*,a,b\}$.
+Each preserves $*$, and arrow $j$ sends $j$ to $a$ and the
+other two numbers to $b$.  On the two-color chart separating
+$*$ the other fiber has no compatible odd words.  The three
+signed counts would be equal and sum to one.  Yet $(\mathrm B_3)$
+holds.  For a fixed three-color labeling of the target the
+three source readings are distinct and each has just one
+outgoing arrow of that chart.  Each fiber therefore has
+a compatible choice of letters.  Remaining three-color charts
+are isolated vertices.  The same description proves (A) at
+three colors.  At two colors the color of $*$ is preserved
+along any path, and the four-color charts are singletons.
+The constant choice of $*$ solves this diagram.
+
+\begin{lem}\label{tw:product}
+Assume (A) and $(\mathrm B_3)$.  On a connected diagram of
+copies over a common surjective reading $q_i:X_i\to Y$,
+$|Y|\ge 2$, let each alphabet be a product of any fixed
+nonempty list of the fibers of $q_i$, with repetitions allowed
+and with the coordinate maps.  The product diagram satisfies
+(A) and (B).
+\end{lem}
+\begin{proof}
+Take a connected diagram of copies in this product.  For
+\emph{each} $y\in Y$, used or unused, take the finest family
+of partitions of the $y$-fiber carried bijectively by all arrows,
+as in \S\ref{ow:parameter}.  Combining these partitions without
+mixing distinct fibers gives a transported family on the
+original alphabets.  By (A) its transport around loops is
+trivial, as is that of each factor.  The finest family on the
+product is the product of the finest families, by the
+one-coordinate argument of \S\ref{ow:parameter}.  In particular
+its transport too is trivial. Applying this to the diagram
+along any loop of transported partitions proves (A) for the
+product.
+
+If the copies form a chart of the product with at least two
+colors, some factor has a nontrivial finest partition.  Thus the
+combined family on the original alphabets has at least $|Y|+1$
+colors.  Label these consistently around the chart.  Its copies
+project to a chart of the original diagram, where
+$(\mathrm B_3)$ supplies sections on every one of the combined
+colors.  This gives sections on the finest classes of each
+factor, including every factor with trivial finest partition.
+Substitution gives sections on products of these classes as in
+\S\ref{ow:parameter}.  Each color of the product chart contains
+one such product, proving (B).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tw:main}]
+Assume a compatible profinite odd tuple is given.  On a
+two-color chart call a color available if its fiber has a
+compatible profinite odd tuple.  The common projected word is
+supported on the available colors by the first part of the
+proof of Theorem~\ref{rw:common}.  At least one is available.
+By Lemma~\ref{tw:product} with a one-term list and
+Theorem~\ref{ow:main}, choose compatible ordinary odd words on
+each available fiber.  Substituting these words into the common
+projected word gives a compatible profinite odd tuple on the
+chart.  It can be approximated in the prescribed readings by
+compatible ordinary odd tuples, simply by approximating the
+common word on the available colors.
+
+Divide the given tuple on the right by the substituted tuple.
+The result is a compatible even tuple projecting to the identity
+on the colors.  Take its images in the pronilpotent completions
+of the full free groups.  For every string in
+Lemma~\ref{rw:split} the resulting tuple words have exponent
+zero, and their diagram satisfies (A) and (B) by
+Lemma~\ref{tw:product}.  Proposition~\ref{ow:full} gives
+exactly compatible ordinary approximants of exponent zero
+for these words in any prescribed finite nilpotent readings.
+To read in the original even groups use the compatible
+retractions $x\mapsto x b_i^{-1}$ with $b_i$ the chosen
+ordinary section of one available color.  Compose the readings
+with these retractions and the bracket substitutions.
+Only strings through the maximum nilpotency class are needed.
+Multiplying back by the odd approximants proves that on each
+two-color chart the original readings are in the closure of
+the readings of exactly compatible ordinary odd tuples.
+
+The proof of Lemma~\ref{ow:passlemma} uses (B) only at ranks
+at least three, so it applies with $(\mathrm B_3)$.  Use its
+depth $D$ for final agreement to depth $a$ greater than all
+the prescribed nilpotency classes.  In the absolute quotients
+$E(X_i)/\gamma_D E(X_i)$ require the repetitions of one
+word per variable to lie in the images of the compatible
+ordinary odd tuples on the two-color charts.  Also impose
+the given finite readings.  These are simultaneous coset
+conditions, and the original profinite words give a point
+of the closures by the preceding paragraphs.  The nilpotent
+coset argument of Theorem~\ref{nw:test} supplies ordinary
+representatives, and Lemma~\ref{ow:passlemma} gives a compatible
+ordinary tuple retaining the prescribed readings.
+
+Finally (A) is a finite graph test.  To check $(\mathrm B_3)$
+independently, first check (B) on each three-color fiber by
+Corollary~\ref{ow:sections}.  Failure on any such fiber implies
+failure of $(\mathrm B_3)$, since a nontrivial chart there
+extends to a chart on copies of the original alphabets by
+keeping the other two colors separate.  If (B) holds on each
+fiber, Corollary~\ref{ow:sections} decides the odd word question
+on each.  This decides $(\mathrm B_3)$.  Under the two hypotheses
+the ordinary and finite obstruction searches decide the
+original question.
+\end{proof}

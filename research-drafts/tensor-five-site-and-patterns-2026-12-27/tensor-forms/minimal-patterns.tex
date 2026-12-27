@@ -1,0 +1,178 @@
+\section{Reducing the state sets to minimum images}
+\label{minp:section}
+
+There is another way to obtain genuine paths from a
+comparison of free words. It works at arbitrary ranks
+under a test on finite maps of states. It includes a
+test on the letters alone, independent of the transitions.
+
+Use all the objects and arrows of an exact pattern diagram
+as in \S\ref{pblk:section}. Use a separate copy of a
+target for a comparison if desired. For a local letter $a$
+write
+\[
+           F_{T,a}^\epsilon:T^\epsilon\longrightarrow
+                                              T^{-\epsilon}
+\]
+for taking the transition incident with $a$ from the
+indicated side and keeping just the new state. It need
+not be a permutation. A string of local letters starting
+on one side gives a function by iterating these steps
+on alternating sides. Let $m_T$ be the smallest possible
+cardinality of an image, allowing the empty string.
+It is attainable from either side and ending on either
+side, by prepending or appending any single step as
+necessary. These numbers are computable in the finite
+sets of functions.
+
+A compatible choice of letters is one local letter $a_T$
+at every object, with $f(a_T)=a_{T'}$ along each arrow
+$f:T\to T'$. Use the following test, on connected components
+of the diagram separately.
+\begin{itemize}
+\item Starting on each side, some even string of compatible
+choices attains rank $m_T$ at every $T$.
+\end{itemize}
+This too is a finite test on functions. Equivalently each
+object separately can attain its own minimum using the
+projection of the compatible choices. Indeed if there is
+a choice, adjust lengths and starting sides as above and
+concatenate strings for the different objects. Composition
+cannot increase the rank of a factor. With no choices the
+test just asks for the empty strings to work. In particular
+the test passes if every local letter at every object occurs
+in a compatible choice.
+
+\begin{thm}\label{minp:main}
+For an exact pattern diagram passing this test, ordinary
+solutions are dense in the profinite solutions. Existence
+with arbitrary finite readings is decidable.
+\end{thm}
+
+The argument uses minimum images of the transition maps.
+Compare the
+\href{https://github.com/Jason1649/Math/blob/ee636af86/research/tensor-galois/stupid-questions/HANDOFF.md\#L115}{question on arbitrary finite states}
+and the
+\href{https://github.com/Jason1649/Math/blob/ee636af86/research/tensor-galois/stupid-questions/Kakeya.tex\#L297}{minimum image argument for linear maps}.
+Here we need an action by permutations which recovers
+\emph{every} actual edge, with its two original endpoints,
+including when the kernels of different maps of minimum
+rank differ.
+
+\subsection{Transporting an actual edge}
+
+Choose the strings in the test on the two sides. Take a
+common positive power of each so that every resulting
+map is idempotent, and denote it by
+\[
+                        r_T^\epsilon:T^\epsilon\to R_T^\epsilon
+                                                \subseteq T^\epsilon .
+\]
+Write $p(x)$ for the actual path of the chosen powered
+string starting at $x$, and $r(x)$ for its end, suppressing
+the object and side. All these data commute with every
+arrow since the letters in the strings do.
+
+For each $x\in T^-$ take the list of incident letters for
+the reverse traversal of $p(x)$. Run this list on arbitrary
+negative states of $T$, calling the resulting function
+$Q_x:T^-\to T^-$. Then
+\[
+                    Q_x(r(x))=x,\qquad
+                    f Q_x=Q_{f(x)} f.
+\]
+The second equality uses the letters for the actual
+reverse steps, which may differ from the letters of the
+original list.
+
+Take any positive edge $e:x\to y$ with local letter $a$
+at $x$. The following two functions are bijections:
+\begin{equation}\label{minp:two}
+ \begin{aligned}
+  \theta_x &=r_T^- Q_x\big|_{R_T^-}:R_T^-\longrightarrow R_T^-,\\
+  \eta_e &=r_T^+ F_{T,a}^- Q_x\big|_{R_T^-}:
+                                     R_T^-\longrightarrow R_T^+ .
+ \end{aligned}
+\end{equation}
+Indeed precomposing each with $r_T^-$ gives a legal
+string of steps on all negative states. Hence its rank
+is at least $m_T$, the size of both reduced state sets.
+The two functions commute with the diagram, with $x,e$
+transported by the arrows. Their inverses therefore also
+commute, even when an arrow on states is noninjective.
+
+At $s\in R_T^-$ let $e$ act by the bijection
+$\eta_e\theta_x^{-1}$. To obtain a path for this action put
+\[
+     \bar x=Q_x\theta_x^{-1}(s),\qquad
+     \bar y=F_{T,a}^-(\bar x),
+\]
+and take the edge $\bar e:\bar x\to\bar y$ with incident
+letter $a$ at $\bar x$. Emit
+\begin{equation}\label{minp:output}
+                       p(\bar x)^{-1}\,\bar e\,p(\bar y).
+\end{equation}
+This starts at $s$ and ends at $\eta_e\theta_x^{-1}(s)$,
+as required by \eqref{minp:two}. The action and emission
+are natural on all states. In particular, at $s=r(x)$,
+the permutation $\theta_x$ fixes $s$ and $\bar x=x$.
+The emitted path is exactly $p(x)^{-1} e p(y)$.
+From a positive reduced state use the inverse bijection
+and the reversed corresponding emission. This gives an
+involution on the disjoint union of the two reduced
+state sets with mutually inverse path outputs.
+
+\subsection{Reading arbitrary words}
+
+\begin{proof}[Proof of Theorem~\ref{minp:main}]
+For each object use the free group on its actual edges,
+with positive orientation. Read each letter of a word
+by its involution above, for either exponent, and
+concatenate the corresponding emissions. Adjacent inverse
+letters have inverse outputs and restore the state.
+Thus this reading is well defined on free words,
+including ones which do not spell paths. Naturality
+holds for the functions on actual edges induced by
+pattern maps. In particular any new cancellations after
+a map are allowed.
+
+With prescribed endpoints $x_0,x_1$, start at $r(x_0)$
+and require the final state $r(x_1)$. Prepend $p(x_0)$
+and append $p(x_1)^{-1}$ to the emitted path. On a
+genuine path word the resulting path is precisely the
+original path by \eqref{minp:output} and telescoping.
+
+The final state is a finite group reading condition.
+So is any given finite test of the recovered path.
+Indeed take a finite cover recording the test and keep
+a lift of the current reduced state. Each action lifts
+by the emitted path, and this is again an involution on
+the finite set of such lifts. The initial and final
+fixed paths just specify the lifts to use in the test.
+In particular every profinite genuine path gives an
+edge word in the profinite free group having these
+finite readings, by continuity. The edge word map is
+continuous by taking ordinary reference paths to reduce
+to homomorphisms on loops.
+
+At a profinite solution take these edge words. They
+satisfy the exact word comparisons, with the actual
+edge functions and the word spellings of prescriptions.
+Apply \href{https://github.com/Jason1649/Math/blob/b4168293156c5c09e9880f4fa5bd36f2c95f92b5/research/tensor-galois/tensor-forms/Word-Comparisons.tex\#L91}{\emph{Deciding simultaneous word comparisons},
+Theorem~1.1} to retain all the required finite readings
+by ordinary words satisfying those comparisons. Recover
+the paths as above. They have the desired endpoints
+and tests. Naturality gives every comparison and the
+identity on genuine paths retains every prescription.
+This proves density and also gives a decision procedure
+by the same word test.
+\end{proof}
+
+For example, if every incident letter acts by a bijection
+of the state sets, the empty lists pass the test, even
+when there is no compatible letter. At the other extreme
+the transition $(a,x)\mapsto(x,a)$ on two copies of the
+alphabet admits a constant map of states after one
+letter. A single compatible choice in a component of
+such objects suffices. More generally the ranks at
+different objects may differ.

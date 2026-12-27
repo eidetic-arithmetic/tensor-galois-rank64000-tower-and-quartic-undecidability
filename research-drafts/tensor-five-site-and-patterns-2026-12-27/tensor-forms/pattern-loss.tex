@@ -1,0 +1,140 @@
+\section{Depth under the bounded operation}
+\label{ploss:section}
+
+We prove the remaining estimate of
+Theorem~\ref{pcol:fold}. It concerns any
+arrow $h:T\to T'$ over the colors, and in
+particular the arrow to the projected pattern.
+The estimate also applies if that arrow is
+followed by an injection on local letters,
+since such a map is injective on path sets.
+
+\begin{proof}[Proof of \eqref{pcol:estimate}]
+Use $m=|B|(d-1)+1$. By naturality, the point
+of the pullback of the universal cover of $T'$
+at the end of the output is determined by the
+$h$-image of the input and its endpoint in $T$.
+Use a tree in the component of this pullback
+containing the starting state. After lifting
+a path and erasing tree edges, the non-tree
+edges give a word in a free basis of $K_h$,
+using the tree to reach the final state.
+A common final lifted point gives a common
+reference, so differences of these words
+are the loop differences in question.
+
+Consider first $m$ loops $k_i$ in $K_h$ and
+any path $w$ starting at the base. Take the
+inputs
+\begin{equation}\label{ploss:bits}
+                  k_1^{\epsilon_1}\cdots k_m^{\epsilon_m}w,
+                    \qquad \epsilon_i\in\{0,1\}.
+\end{equation}
+All their outputs end at the same lifted point.
+We claim that a potential individual edge
+traversal in the lifted output, including
+its presence, direction and position in
+the pullback, depends on at most $|B|$ bits.
+
+Use the displayed expressions without reduction.
+Use unreduced registers as well and totally
+order potential output traversals by the input
+steps, the nested choices of list entries and
+the position in the selected correction path.
+Concretely index a register entry by the input
+step at which it was appended. A bit can remove
+steps but does not alter the path states in $T$
+or $Q$ at surviving steps of other blocks, since
+each $k_i$ is a loop trivial under $h$, hence
+also under the coarser reading. In a fixed
+register the sign of an entry at a surviving
+step does not change. At an output step from
+the inverse rule use reversed orders, including
+inside any inverse of an inner value, as specified
+by the signs. Thus the potential traversals
+can all be taken from the expression with all
+bits on, with deletions in place.
+
+An individual traversal uses its input step
+and at most one entry for each of the other
+members of $S$ at that step. These use at most
+$|B|$ bits. They determine its presence, actual
+edge and direction. To see that they determine
+its lifted position too, omit any block not
+containing one of these chosen positions.
+If it is before the current step, the projected
+output up to the beginning of that step is
+unchanged under $h$, by naturality on prefixes.
+At that step, in every register the omitted
+block deletes a consecutive list that becomes
+freely trivial under $h$. Indeed on the projected
+input the block reduces to the empty walk, and
+each consecutive reversal appends mutually
+inverse entries or nothing. This works in
+every register regardless of the state at
+entry into the block.
+
+In a full inner value of the nested rule,
+deleting such sublists has no effect after $h$.
+The loops for individual choices map by $h$
+to the loops for the projected choices, and
+adjacent inverse entries cancel whole inner
+values. For the prefix up to the specified
+traversal this still holds. In the outer list
+all entries before the selected one use whole
+inner values. An omitted sublist of that outer
+list is wholly before or wholly after the
+selected entry, and the same statement applies
+inside the selected entry at the next list.
+This argument works also for a reversed list
+in an inverse expression. It proves by induction
+through the lists that the $h$-image of the
+prefix to the specified traversal is unchanged.
+The actual position in $T$ at the traversal
+is already determined by the selected data.
+This proves the claim.
+
+In the Magnus expansion on non-tree edges,
+a coefficient of degree $j$ has bit degree
+at most $j|B|$. Indeed it is a sum over ordered
+slots of products involving at most $j$ actual
+traversals, allowing repetition for inverse
+letters. The identity contribution at a deleted
+or tree slot requires no bit. Hence the alternating
+sum over \eqref{ploss:bits} vanishes through
+degree $d-1$.
+
+Finally if $u v^{-1}\in\gamma_m K_h$ then
+$u v^{-1}-1$ lies in the $m$th augmentation
+power of $\Z[K_h]$. Multiply on the right by
+$v$ to see that the formal difference of paths
+$u-v$ is a sum of alternating cubes of the
+form \eqref{ploss:bits}. All paths involved
+have the same $h$-projection and endpoint.
+Apply the coefficient conclusions linearly.
+The two output expansions agree through
+degree $d-1$, so the Magnus criterion gives
+\eqref{pcol:estimate}.
+
+For $h=c$ take the tree to extend a tree of
+the bounded subgraph. The same estimate holds
+in its free loop group. For profinite inputs
+as usual approximate the second path and the
+discrepancy separately and use part 2 for
+continuity. This completes the proof of
+Theorem~\ref{pcol:fold}.
+\end{proof}
+
+\subsection{What is needed from naturality}
+
+The proof uses the actual edges of the input
+graphs. Their two end labels may differ.
+A single correction can depend on several
+entries of registers, even though its projected
+path is fixed. It is this dependence that
+accounts for the factor $|B|$ in the estimate.
+The proof would still work with the maximum
+number of chosen positions used in a correction
+including the current step. The estimate in
+Theorem~\ref{pcol:fold} is uniform over the
+finite graphs, tests and prescribed paths.

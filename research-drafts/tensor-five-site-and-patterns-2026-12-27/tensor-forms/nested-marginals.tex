@@ -1,0 +1,266 @@
+\section{A finite bound for a chain of readings}\label{jm:section}
+
+Here we work directly with ordinary solutions.  The
+construction handles all relative lower central depths,
+without sections, when the readings form a chain.  The
+main operation shortens paths at one reading while
+keeping the entire tuple at the preceding reading through
+any specified relative degree.
+
+\subsection{The bound}\label{jm:bound}
+
+At the vertices $i$ of a finite diagram take finite
+alphabets $X_i$ with readings
+\[
+        p_{ij}:X_i\longrightarrow Y_{ij}
+                        \quad (1\le j\le m).
+\]
+Assume the readings are surjective and that $p_{i,j-1}$
+factors through $p_{ij}$.  Each letter map on the diagram
+induces bijections on all these sets of colors, commuting
+with the readings.  Arbitrary return permutations are
+allowed.  Write
+\[
+            K_{ij}=\ker F(p_{ij}),\qquad
+            H\ \le\ \prod_i K_{im}
+\]
+for the subgroup of tuples satisfying a specified list
+of exact arrow equations.  Allow the following additional
+requirements at any of the levels $j$, with arbitrary
+depths $d\ge1$, of the forms
+\begin{equation}\label{jm:req}
+          f(u_i)u_{i'}^{-1}\in\gamma_d K_{i'j},
+             \qquad
+          u_i b^{-1}\in\gamma_d K_{ij}\quad(b\in K_{ij}).
+\end{equation}
+Here $f$ is an arrow of the diagram.  Use ordinary
+reduced word lengths in the color trees.  The radius
+of a loop is the largest distance from the root reached
+by its color path.  Loops of radius at most $R$ form
+a subgroup.  All traversals are in the graph with
+parallel edges of \S\ref{wm:tags} over the tree ball.
+For finite alphabets this is a finite graph and its
+loop group is a finite-rank free factor of the full
+kernel by the non-tree generators there.
+
+For each $j$ let $B_j$ be the sum of the ordinary lengths
+of all prescribed words $b$ in \eqref{jm:req} at levels
+$k\ge j$.  Take $D_j$ to be the largest depth required
+through level $j$, including $1$ in taking the maximum.
+Put
+\[
+   R_1=B_1,\qquad
+   R_j=2\big(B_j+R_{j-1}(D_{j-1}-1)\big)
+                    \quad(2\le j\le m).
+\]
+\begin{thm}\label{jm:main}
+If an ordinary tuple in $H$ meets the requirements,
+there is one with radius at most $R_j$ at every level
+$j$.  In particular when the list of exact equations
+is empty, the problem is decidable with construction.
+\end{thm}
+
+One may include dummy arrows imposing no condition on
+the tuple.  All the comparisons in \eqref{jm:req} use
+arrows respecting the whole chain.  The hypothesis of
+a chain concerns the readings at one vertex, not the
+shape of the diagram.
+
+\subsection{Excursions above a coarser tree}\label{jm:excursions}
+
+Use two consecutive levels and temporarily suppress $i$.
+Write $q:X\to Y$ for the finer reading, $p:X\to Z$
+for the coarser, $p=\pi q$, and $K_q,K_p$ for the two
+kernels.  Work in the subtree of the $Y$-tree consisting
+of paths from the root whose projections to $Z$ stay
+in a fixed ball of radius $R$.  This subtree can be
+infinite.  Each edge traversed outward in the $Y$-tree
+projects either outward or inward in the $Z$-tree.
+
+Give one bit to each edge of this subtree projecting
+outward, using a single bit on each orbit under transport
+by all arrows and their inverses.  On a geodesic from
+the root, an outward step in $Z$ starts an excursion.
+An inward step closes the most recent open excursion.
+Thus each inward step has a unique matching outward step
+earlier on the geodesic.  To an edge of the $Y$-tree
+assign a subset of bits by these rules.
+\begin{itemize}
+\item For an outward projection, take the bits of the
+open excursions just after the step.
+\item For an inward projection, take the bits of the
+open excursions just before the step.
+\end{itemize}
+These rules use the geodesic to the farther endpoint
+in the $Y$-tree.  The assigned set has size at most $R$.
+
+For a bit setting retain precisely those edges on which
+all assigned bits are one.  In an actual word keep each
+traversal of a retained edge unchanged, deleting all
+others, in either direction.  This defines a homomorphism
+on the subgroup of $K_q$ with $p$-radius at most $R$.
+Indeed cancellations have opposite traversals of the same
+edge, and concatenation restarts at the root of the
+$Y$-tree.  The $Y$-path of the output is a loop, since
+each cancellation of the projected input is respected.
+The rule commutes with the arrows by transport, even
+when new cancellations appear.  It also sends loops for
+any finer reading to loops for that reading.  A pair of
+steps that cancels during reduction for that reading
+traverses the same $Y$-edge in opposite senses.
+
+\begin{lem}\label{jm:mask}
+For every retained traversal its position in the
+$Z$-tree in the output is exactly its position in the
+input.  The output has $p$-radius at most $R$.
+If only $s$ bits are one it has $q$-radius at most $2s$.
+\end{lem}
+\begin{proof}
+At any prefix first cancel its projected $Y$-path to
+the geodesic.  This does not change the endpoint of the
+retained $Y$-path, by the cancellation check.
+On the geodesic, a completed $Z$-excursion has retained
+projection a loop.  If a bit of that excursion or of
+one of its open ancestors is zero it disappears entirely.
+Otherwise it keeps its first and last steps, and the
+same argument applies recursively to the intervening
+excursions.  The remaining open excursions retain an
+initial segment of the path of open steps.  Thus at
+either endpoint of a retained edge the projected position
+is unchanged, including on traversing the edge in reverse.
+This proves the first two assertions.
+
+Along the geodesic the bits of distinct outward
+projections are distinct, since their edges are at
+different $Y$-depths.  Each retained outward projection
+accounts for at most one retained return.  Thus at
+most $2s$ steps remain on the geodesic.  This proves
+the last assertion.
+\end{proof}
+
+\subsection{Interpolation in the lower central series}\label{jm:interpolation}
+
+We give the elementary multiplicative interpolation
+used with the masks.  Let $G$ be a finite product of
+free groups.  To each subset $A$ of a finite set $J$
+assign $U_A\in G$, using the indicator of $A$ as a
+bit setting.  Suppose that in each factor the Magnus
+coefficients of degree $r$ are polynomials of degree
+at most $Rr$ in the bits.  Fix a total order on subsets
+extending inclusion.  Define $V_A$ successively by
+\[
+                       U_A=\prod_{B\subseteq A} V_B
+\]
+in that order.
+\begin{lem}\label{jm:interpolate}
+If $|A|>R(d-1)$ then $V_A\in\gamma_d G$.  Thus
+$U_J$ is congruent modulo $\gamma_d G$ to the ordered
+product of the $V_A$ with $|A|\le R(d-1)$.  If all
+$U_A$ are in a common left coset, this product lies
+in that coset too.
+\end{lem}
+\begin{proof}
+We prove by induction on $|A|$ that the Magnus
+coefficients of $V_A$ in degrees $r\ge1$ with $Rr<|A|$
+vanish.  Vary the bits on $A$ with all others zero,
+writing $C\subseteq A$ for their support.  Consider
+\[
+       \left(\prod_{B\subsetneq A}
+                       V_B^{\prod_{b\in B} s_b}\right)^{-1}
+                         U_C ,
+\]
+where $s_b$ are the bits.  By induction every factor
+in the inverse product has degree-$r$ coefficients
+of bit degree at most $Rr$.  Indeed the nonconstant
+terms of the Magnus series of $V_B$ or $V_B^{-1}$
+are multiplied by the indicator of $B\subseteq C$,
+of degree $|B|$.  The same bounds persist on multiplication.
+The displayed expression equals $1$ on every proper
+subset of $A$, and equals $V_A$ on $A$.  An integral
+polynomial on the bits supported only at the all-one
+setting has degree at least $|A|$ unless identically
+zero, by multilinear expansion.  This proves the
+induction.  The Magnus criterion for a free group
+now gives the depth assertion.  Finally $V_\varnothing$
+is the first factor, and all the other $V_A$ lie
+in the subgroup of the left coset by induction.
+\end{proof}
+
+Apply the lemma to tuples of masked words, using the
+non-tree generators for the $K_p$.  By
+Lemma~\ref{jm:mask} every actual traversal gives a
+fixed generator, its inverse or the identity when
+retained, and the identity when deleted.  Its retention
+indicator has bit degree at most $R$.  Consequently
+a degree-$r$ Magnus coefficient of a masked word has
+bit degree at most $Rr$.  This argument works unchanged
+with any specified bits forced to one, counting only
+the remaining bits.  Only finitely many bits enter for
+a finite tuple of words.
+
+\begin{proof}[Proof of Theorem~\ref{jm:main}]
+First prune the level-one trees to radius $R_1$,
+deleting the traversals outside them as in
+Proposition~\ref{am:antichains}.  This fixes all the
+prescribed words and is a homomorphism on each kernel
+at every level, commuting with the arrows.  In particular
+it preserves all the requirements.
+
+Now suppose the bounds have been achieved through level
+$j-1$.  Use the masks with $q=p_{ij}$ and $p=p_{i,j-1}$
+and $R=R_{j-1}$.  To apply the homomorphisms also to
+comparisons involving prescribed words, use the same
+rule on the entire $Y$-tree, giving bits also to
+excursions outside the ball.  For the prescribed words
+at levels at least $j$ force the bits of all outward
+projections used on the geodesics of their prefixes
+to one.  There are at most $B_j$ such bits, because
+every edge of a prefix geodesic was crossed in that
+word.  This fixes those words.  The bit degree bound
+is needed only for the current tuple, whose paths
+already have $p$-radius at most $R$.
+
+Every masked tuple still belongs to $H$ and satisfies
+all the conditions from level $j$ onwards, by the
+homomorphism and naturality assertions.  These conditions
+together define a left coset, since comparisons are
+preimages of diagonals in group quotients and
+prescriptions are preimages of points.  Apply
+Lemma~\ref{jm:interpolate} with $d=D_{j-1}$.  When
+all relevant bits are one the tuple is the original
+one.  The truncated product therefore still satisfies
+all the conditions from level $j$ onwards and agrees
+with that tuple modulo $\prod_i\gamma_d K_{i,j-1}$.
+This ensures every earlier condition as well.
+
+Each factor of the truncated product is obtained by
+group operations on masked tuples with at most
+$B_j+R(d-1)$ bits one.  Lemma~\ref{jm:mask} gives
+the stated new radius, and the earlier radius bounds
+are preserved since every retained position at level
+$j-1$ projects to the original one at each earlier
+level.  These radius conditions are subgroups.  This
+finishes the induction.
+
+For the decision assertion, at each vertex take the
+finite rooted subtree in the finest tree specified by
+all the radius bounds on the path and its projections.
+The corresponding loop group is a free group with
+an explicit finite basis.  In every target of a
+comparison or prescription, use the bounded tree at
+that level, enlarged if necessary to include the
+prescribed paths.  Its loop group has the induced
+lower central series by retraction.  With no exact
+equations, the problem is now an intersection of the
+image of a finite product of the finite-rank free
+groups with a coset in a finitely generated nilpotent
+group, using all comparison quotients simultaneously.
+The coset argument of \cite[Theorem~3.1]{Cancellation}
+gives the decision and an ordinary witness.
+\end{proof}
+
+The bound uses ordinary solutions as input to the
+shortening argument.  An excursion bit is defined on
+a geodesic, so these masks need not be continuous for
+finite group tests.  The theorem alone does not give
+a simultaneous closure statement for several levels.

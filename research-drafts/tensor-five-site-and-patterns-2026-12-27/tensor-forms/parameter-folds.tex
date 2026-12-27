@@ -1,0 +1,201 @@
+\section{Finite folds on the parameter group}\label{pf:section}
+
+Fix the finite list of families and the group $B$ of
+\S\ref{pg:section}.  For a partition $p$ of $Y$ and
+a fold $r$ through a finite $\ell$-group on $Y/p$,
+use the endomorphism $\Theta_{p,r}$ of $B$ sending
+each generator to the generator with parameters
+$\theta_r(W,k)$ of \S\ref{tmw:powers}.  In particular
+\begin{equation}\label{pf:natural}
+                        \Phi\Theta_{p,r}=C_r\Phi
+\end{equation}
+by Proposition~\ref{tmw:fold}, since $C_r$ is a
+homomorphism on the loop groups in question.
+
+\subsection{Finite readings on parameters}\label{pf:readings}
+
+Call a homomorphism from $B$ to a finite $\ell$-group
+admissible if its value on $[\tau,W,k]$ is determined
+by the following data.
+\begin{itemize}
+\item The family $\tau$ and the integers $k_s$ modulo
+some $\ell^l$.
+\item For each $s$ a finite $\ell$-group reading of
+$W_s$ in which the value of $a[n]$ depends on $a$
+and $n$ modulo $\ell^l$, with value one for
+$n\equiv0\pmod{\ell^l}$.
+\end{itemize}
+The exponent $l$ and all the finite readings may
+depend on the test.  Finite products of admissible
+tests are admissible.  An ambient finite $\ell$-group
+reading after $\Phi$ is admissible. The list of events
+in each family is finite and their substitutions use
+only powers of individual letters, which are periodic
+as required.  We will use closures in the product
+of all the admissible readings for a given prime.
+Equivalently one takes the inverse limit of the
+finite images, with their natural projections.
+
+\begin{lem}\label{pf:tests}
+Admissible tests remain admissible after precomposition
+by $\Theta_{p,r}$.  Given any finite list of such tests
+and a finite rooted tree $T$ in $F(Y/p)$, for every
+finite tuple of elements of $B$ one fold $r$ fixing
+$T$ preserves all their specified readings under
+$\Theta_{p,r}$.  The fold can be chosen from a finite
+list independent of the tuple, for each fixed number
+of elements.  This holds also on the indicated closure.
+\end{lem}
+\begin{proof}
+For the first assertion the input state in a role
+is in the finite $\ell$-group of the fold.  On reading
+$a[n]$ of color $z$ the output is $a[k(g,z,n)]$
+as in \S\ref{tmw:powers}.  The state change and this
+integer depend on $n$ modulo the order of $z$ in that
+group, and at a multiple of the order there is no
+change or output.  Record the product of the new
+letter readings from every starting state together
+with the state change.  This gives a finite $\ell$-group
+reading of $W_s$ by the same semidirect product as
+in Theorem~\ref{fm:main}.  The terminal change has
+the corresponding periodicity in $k_s$.
+
+For the interpolation, the new integer of a slot is
+\[
+                  k(g,z,n)=e^r_z(gz^n)-e^r_z(g).
+\]
+Thus any finite reading of the new slot as in the
+definition is a function of a bounded number of digits
+of these two exponents.  Here $g$ is computed along
+the original projected parameter path.  The formula
+holds with the inverse rule for a reverse slot.
+The terminal change has the same property, using
+the signed segment.  Over $\F_\ell$, every function
+of the finitely many digits has a polynomial expression
+of bounded weight.  For a product of such slot readings
+in a finite $\ell$-group, take the basis vector in
+its group algebra.  Each slot contributes one plus
+a polynomial with values in the augmentation ideal.
+Nilpotence bounds the weight of the resulting product
+independently of the number of slots.  The indicator
+coordinates of the product give the reading of each
+whole parameter word.  Any function of these readings
+and the terminal residues still has bounded weight,
+using the finite number of roles and families.
+Apply the group-algebra product argument once more
+to the given word on the generators of $B$, using
+inverse readings when needed.  This gives a weight
+bound independent of every word length.
+
+Now apply Theorem~\ref{di:main}, including the
+indicators on $T$ as in Theorem~\ref{di:tests-main}.
+The true exponents $e_z$ give $k(g,z,n)=n$, hence
+the original readings.  To adjust the amplitudes
+when fixing the tree, take the adjusting power of
+$\ell$ divisible by all the periods in the admissible
+tests.  This suffices to leave all their results
+unchanged.  The finite list and continuity assertions
+follow as in that theorem, using the first assertion
+of this lemma.
+\end{proof}
+
+\subsection{Finite rank at a fixed depth}\label{pf:rank}
+
+\begin{lem}\label{pf:finite}
+For any $n\ge1$ and any collection of folds over
+the same $p$ with ranges in one finite tree, the
+images of their endomorphisms together generate
+a finitely generated nilpotent subgroup $V$ in
+$B/D_p(n)$.  For a fold in the collection through a
+finite $\ell$-group, every finite $\ell$-group reading
+of $V$ after that endomorphism is admissible.
+\end{lem}
+\begin{proof}
+View $B/D_p(n)$ by its definition inside the group
+of units with constant term one in the tensor ring
+of $U$ truncated in weight below $n$.  The case
+$n=1$ is immediate, so take $n\ge2$.  We first
+describe bases for this truncation.
+
+In one role let $\beta:F(\widetilde A_s)\to F(pS_{\tau s})$
+be its map.  Choose a lift of each color $z$ by a
+tag letter $a[1]$ projecting to $z$, giving a
+section $\sigma$.  In the kernel use the non-tree
+basis with elements
+\begin{equation}\label{pf:basis}
+          \sigma(g)\,a[b]\,\sigma(gz^b)^{-1},
+                   \qquad z=p(y_a),
+\end{equation}
+for $g$ in the color group and $a[b]$ outside the
+chosen lift alphabet.  This follows from the covering
+graph, whose edges for $a[b]$ go from $g$ to $gz^b$.
+The chosen lift alphabet gives a spanning tree.
+For the product of roles use the product of these
+sections and kernels.  With $K=\ker\beta_{\tau p}$,
+splitting the group ring by right cosets gives
+\[
+           I_{\tau p}^l=\bigoplus_g I(K)^l\,\sigma(g).
+\]
+Indeed $I(K)$ generates the kernel ideal, and the
+section group normalizes each of its powers.  In
+$\Z[K]/I(K)^n$ use the tensor product of the ordinary
+truncated Magnus coordinates in the separate free
+groups of the direct product, with total degree
+less than $n$.  These are integral coordinates by
+the finite geometric series for inverse letters in
+each factor.  Weight in $U$ is one plus this degree,
+with the endpoint, family and $k$ as additional indices.
+Taking tensor products and discarding total weight
+at least $n$ gives the asserted bases.
+
+After any of the folds the projected paths of the
+new $W_s$ stay in a fixed finite tree and all new
+integers in the slots and terminal indices are bounded.
+For the projected paths this holds also inside each
+segment because its endpoints are in the tree.
+Thus only finitely many basis letters
+\eqref{pf:basis}, endpoints and remaining indices
+can occur.  All the resulting generators of $V$
+therefore lie in $1+J$, where $J$ is a positive
+integrally graded nilpotent ring of finite free
+abelian rank. Take the positive tensor words of
+weight below $n$ on these finitely many coordinates,
+with truncated multiplication.  This proves the
+finite generation as in Lemma~\ref{tmw:coefficients}.
+
+For any subgroup of $1+J$, its finite $\ell$-group
+readings are controlled by reduction modulo sufficiently
+high powers of $\ell$ in $J$.  Here is the argument.
+Intersect the subgroup with the filtration by minimum
+degree $j$ and argue downwards in $j$.  At level $j$
+choose lifts of a basis of the lattice of leading
+coordinates in the degree-$j$ free abelian group.
+If a leading coordinate is divisible by $\ell^m$ in
+the ambient group then its coefficients in the
+lattice basis are divisible by $\ell^{m-c}$ for a
+fixed $c$ and $m\ge c$, by Smith normal form.
+For sufficiently large $m$ the corresponding powers
+of the lifts are trivial both in the given finite
+reading and in the reduction needed at the next
+level.  The latter reduction is a finite $\ell$-group
+by counting the elements of $1+J/\ell^lJ$.
+For an element originally congruent to one modulo
+$\ell^m$, removing these powers gives an element
+of the next level, still congruent to one in the
+required reduction.
+The induction proves the assertion.
+
+Finally, for a fold through an $\ell$-group, the
+coordinates modulo $\ell^m$ in the description above
+are read by finite $\ell$-groups on the original
+parameter words.  At each input state record the
+non-tree basis step \eqref{pf:basis} of the folded
+letter or its inverse, omitting tree steps, and
+accumulate its truncated Magnus product modulo
+$\ell^m$.  The units with constant term one here
+form a finite $\ell$-group.  The state rule and
+power periodicity are those in Lemma~\ref{pf:tests}.
+The endpoint is also determined by the final state.
+Taking all initial states gives admissible readings,
+as required.
+\end{proof}

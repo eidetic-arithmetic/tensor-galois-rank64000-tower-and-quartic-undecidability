@@ -1,0 +1,138 @@
+\section{Ternary projections and a system over binary patterns}
+\label{plin:section}
+
+We remove the graph condition in
+Corollary~\ref{psmall:small} at rank three.
+
+\begin{thm}\label{plin:main}
+For every exact pattern diagram in which each
+occurrence uses at most three local letters,
+ordinary solutions are dense in the profinite
+solutions. Existence is decidable with arbitrary
+finite readings.
+\end{thm}
+
+The number of letters at a source may be arbitrarily
+large. For example, the coordinates of a single
+relation on arbitrarily many ternary sets may
+be read simultaneously. Any number of these
+coordinates can share a binary coarsening. We
+will separate the binary coarsenings, using one
+path at each of them. For one coarsening the
+universal cover of the projected pattern is a
+line. The two local labels at a well-chosen edge
+of the line will supply all the data needed to
+insert compensating turns and bound the paths.
+After this step we must reunite several lifts
+with the same ternary projection. That step uses
+the splitting of an epimorphism onto a free group.
+
+\subsection{The intermediate system}
+
+Use the notation and blocks of
+\S\ref{pblk:section}. Take a profinite solution
+of the exact diagram. All prescribed blocks
+have their fixed ordinary values. If a block
+has empty alphabet, use just the constant path.
+For a source $X_i$ with alphabet $A_i$, use
+the following sets of partitions.
+\begin{itemize}
+\item $P_i$ consists of the distinct ternary
+partitions given by occurrences at this source.
+\item $D_i$ consists of all the binary partitions
+given by occurrences, and all binary joins of
+distinct members of $P_i$.
+\end{itemize}
+Every member $\lambda$ of $D_i$ has a pattern
+realization, by Theorem~\ref{pker:finite} in
+the case of a join. Write $Y_\lambda$ for its
+image pattern as in \S\ref{pblk:section},
+suppressing $i$ in the notation. A one-letter
+occurrence is automatic on the indicated endpoints.
+Its image pattern has only one edge.
+
+For every $\lambda\in D_i$ take a separate
+path $a_{i,\lambda}$ in $X_i$ with the original
+endpoints. Use every occurrence partition $p$
+with $p$ refining $\lambda$ and $|A_i/p|\ge2$,
+allowing $p=\lambda$. Denote by $B$ the block
+of $(i,p)$, by $W_B$ its pattern and by
+\[
+                     r_{i,p}:W_B\longrightarrow Y_p
+\]
+the projection. This map is injective on
+letters. Put $h:Y_p\to Y_\lambda$ for the
+map induced by refinement. Pull the two colors
+back to the alphabet of $W_B$ by $h r_{i,p}$
+and write $d$ for the partition obtained. It
+can have just one class. For an empty alphabet
+there is no need to use $d$.
+
+Take a path $v_{B,d}$ in $W_B$ for each different
+such $d$, always with the specified block endpoints
+and retaining any prescription. We use different
+copies only for different partitions, so renaming
+the colors has no effect. For a fixed $n\ge1$
+impose
+\begin{equation}\label{plin:stage}
+        \pi_p(a_{i,\lambda})\,r_{i,p}(v_{B,d})^{-1}
+                         \in\gamma_n K_h
+                  \qquad(p\ \text{refines}\ \lambda).
+\end{equation}
+At an empty block use the indicated constant
+projection. As always the kernel and lower central
+subgroup are in the loop group at the initial
+state of the target. Use the ambient closure of
+this subgroup on completion. For $p=\lambda$
+this is an exact comparison.
+
+\begin{prop}\label{plin:stage-thm}
+The ordinary solutions of \eqref{plin:stage}
+are dense in its profinite solutions, with the
+prescriptions above and any finite readings.
+\end{prop}
+
+The proof occupies the next two sections.
+The essential feature of \eqref{plin:stage}
+is the common binary projection at each variable
+with a two-color reading. Another is that at
+a ternary target above two colors exactly one
+color has multiplicity two. The maps from the
+blocks are injective on letters, including when
+they use only part of a target.
+
+\subsection{Preliminary conventions on the line}
+
+A binary pattern $V$ is a connected 2-regular
+bipartite graph, hence a cycle, including the
+possibility of two parallel edges. Root its
+universal cover at the start of the paths in
+question, choose an orientation and use $\Z$ in
+order along the line, with the root at $0$.
+For a pattern map $c:T\to V$, write $\widetilde T$
+for the pullback to the line. Vertices have the
+form $(u,j)$ with $u$ a state of $T$ over the
+vertex at $j$. A path from a given starting
+state lifts uniquely from level zero. A based
+loop of $T$ lifts closed if and only if it
+belongs to $K_c$. The lifted endpoint coordinate
+of a path is its displacement. For fixed endpoints
+this coordinate is a fixed integer plus the
+cycle length times the winding number of a loop
+after division by a reference path. Thus for
+profinite paths it takes values in
+$\widehat{\Z}$. A covering of based binary
+patterns identifies their universal lines up
+to a sign in these coordinates, respecting the
+edge labels by the accompanying relabeling of
+the two colors.
+
+The displacement determines a path in $V$
+with the given endpoints, also on completion.
+For ordinary paths this follows from the tree,
+and on completion it follows since multiplication
+by a positive integer is injective on
+$\widehat{\Z}$. Whenever two paths are compared
+as in \eqref{plin:stage} their projections to
+$Y_\lambda$ agree, so their displacements agree
+in that line.

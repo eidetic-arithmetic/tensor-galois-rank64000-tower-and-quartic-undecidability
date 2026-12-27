@@ -1,0 +1,366 @@
+\section{Separating the orbits of diagonal scalings}
+\label{pof:chapter}
+
+We return to arbitrary tables of Theorem~\ref{cp:all}.
+Even when the groups of \S\ref{ipe:chapter} are
+nontrivial, one can separate the positions up to their
+orbits. Moreover, within each pair of orbits the
+permutation is affine, and a single homomorphism governs
+all the orbits of each component pair. This applies also
+to sparse components, where the groups need not act
+freely.
+
+\subsection{The two actions}
+
+For any matrix $P$ over $F$ on one support component,
+let
+\[
+        T(P)= R(P^{\rm t})/\mu_m,\qquad
+        S(P)= R(P)/\mu_m
+\]
+use the groups of \eqref{ipe:group}, dividing by the
+constants. Thus $T(P)$ consists of column scalings
+which preserve the multiset of rows modulo multiplication
+of individual rows by roots. It acts on the row
+positions of \S\ref{ir:edge}. The group $S(P)$ acts
+on the column positions. Use additive notation for
+the two groups, and write $ta,sb$ for the actions
+on positions. Each action is faithful. Indeed a
+column scaling fixing every row position must be
+constant on the neighbors of each row, hence constant
+by connectedness. The same argument works at the
+columns.
+
+\begin{lem}\label{pof:product}
+There are natural identifications
+\[
+       T(P\otimes Q)=T(P)\oplus T(Q),\qquad
+       S(P\otimes Q)=S(P)\oplus S(Q)
+\]
+if at least one matrix has all its nonzero entries
+in $\mu_m$. The positions of the product
+are pairs of positions and the actions on them are the
+product actions.
+\end{lem}
+\begin{proof}
+For the assertion on positions one must check the
+scalar ambiguity in proportionality of pure tensors.
+The proportionality factor on the matrix with entries
+in $\mu_m\cup\{0\}$ must be a root, hence so must
+the one on the other factor. This gives the assertion
+on positions.
+
+Let $h_{bc}$ be a representative of a column scaling
+of the product. For any row $(a,x)$ the function $h$
+on $N_a\times N_x$ is a product of a function of $b$
+and a function of $c$, by dividing the resulting
+product row by the original one there. Thus
+$h_{bc}/h_{b'c}$ is independent of $c$ on every
+$N_x$ whenever $b,b'$ have a common neighbor.
+Connectedness first in $Q$ and then in $P$ gives
+$h_{bc}=t_b u_c$ globally, with factors in $\mu_m$.
+The action preserves the multiset of pairs of
+positions. Projecting to either factor, the projected
+multiset repeats each letter of that factor as many
+times as there are letters of the other. Hence $t,u$
+preserve the two multisets individually. Conversely
+their product works, and the factorization is unique
+modulo constants. Transpose for the second assertion.
+\end{proof}
+
+There is a natural bicharacter
+\begin{equation}\label{pof:pair}
+          B_P:T(P)\times S(P)\longrightarrow\mu_m,
+             \qquad B_P(t,s)=s_{ta}/s_a=t_{sb}/t_b .
+\end{equation}
+Here $s_a,t_b$ denote values of representatives of
+the scaling classes at original letters. These values
+are constant within each position. For example, if
+two rows are root multiples then taking ratios in
+the defining relation for $s$ makes its values on
+them equal. To verify \eqref{pof:pair}, the changes
+of entries at $ta$ and at $sb$ have the forms
+\[
+         P(ta,b)=d_a t_b P(a,b),\qquad
+         P(a,sb)=e_b s_a P(a,b)
+\]
+with factors $d_a,e_b$ in $\mu_m$, using representatives
+of the positions for the entries. Compute $P(ta,sb)$
+in the two orders at a supported pair. This gives the
+equality, so the two ratios are constant by
+connectedness. Their two expressions give multiplicativity
+in the two arguments. This bicharacter is natural under
+projective isomorphisms and on the products of
+Lemma~\ref{pof:product} it is the product of the
+two bicharacters.
+
+\subsection{A second use of the mixed moments}
+
+Use normalized state matrices and the splittings of
+Theorem~\ref{ipe:restriction}. Enlarge the list lengths
+in the mixed moments up to the larger of the sizes
+of the multiplier and state alphabets in question.
+Use also all the balanced exponents on two entries
+$(m,-m)$. This is still a finite splitting for every
+given comparison. We use the following consequence
+on a product of components
+\begin{equation}\label{pof:comparison}
+                    P\otimes Q\simeq P'\otimes Q'
+\end{equation}
+of a primary equation, with the original letters
+and the original product bijections. The entries of
+$Q,Q'$ are roots or zero. All the mixed moments used
+within a component are the same as on the original
+matrix, since the lists are nonempty and the common
+neighbors are in this component. Both factors' labels
+are preserved individually at supported observations.
+
+\begin{lem}\label{pof:orbit}
+Fix an input row of $Q$ and vary the input row of $P$.
+All resulting $Q'$-row positions lie in a single
+$T(Q')$-orbit. The analogous statement holds fixing
+the $P$ row and varying the $Q$ row, with target
+$T(P')$. Both assertions hold for columns too.
+\end{lem}
+\begin{proof}
+Take $a,a'$ sharing a neighbor in $P$ and use one
+fixed $x$ in $Q$. Write the outputs as $(b,y)$ and
+$(b',y')$. The pair-overlap observations of
+\S\ref{ipe:chapter} give the same nonempty support
+$D$ for $y,y'$. Also $b,b'$ have a common neighbor
+$d$ by the product comparison. For every column
+$t$ of $Q'$ take the inverse column transition
+\[
+                      (d,t)\longmapsto(c_t,w_t).
+\]
+All $c_t$ have the same neighbors by the pair-overlap
+observations, now with repeated $d$ and chaining
+through the columns of $Q'$. These neighbors include
+$a,a'$ by using any $t\in D$ first.
+
+Put $v_t=\epsilon(P(a,c_t))/\epsilon(P(a',c_t))$.
+We claim that $v$, divided by one fixed entry,
+is a representative of an element of $T(Q')$.
+Indeed use any list $I$ of distinct columns $t$
+of $Q'$ and balanced exponents $n$ from the splitting.
+If $S_n((Q')^{\rm t};I)\ne0$, then on the repeated
+list of $d$ the $P'$ label is one by balance.
+Its inverse image gives
+\[
+                S_n(P^{\rm t};(c_t)_{t\in I})
+                   =\xi S_0(P^{\rm t};(c_t)_{t\in I}),
+                      \qquad |\xi|=1 .
+\]
+Augmenting and using equality in the triangle inequality
+shows that the phase of every summand is the same.
+Comparing the two common neighbors $a,a'$ gives
+\[
+                           \prod_{t\in I} v_t^{n_t}=1.
+\]
+For adjacent columns in $Q'$ use $(m,-m)$, whose
+moment is nonzero because all the nonzero entries
+of $Q'$ are roots. Thus the $v_t$ agree modulo roots
+on the component. The claim now follows by Fourier
+inversion and descending induction on column subsets
+as after \eqref{ipe:ann}, applied to $(Q')^{\rm t}$.
+
+For $t\in D$ take ratios in the actual product
+comparison to obtain
+\[
+          \frac{Q'(y,t)}{Q'(y',t)}
+             =\frac{P'(b',d)}{P'(b,d)}
+                       \frac{P(a,c_t)}{P(a',c_t)}.
+\]
+Taking phases shows that these ratios are the
+restriction of $v$ up to a constant. Both the
+normalized $v$ and the ratios themselves have
+values in $\mu_m$, so the remaining constant is
+a root. This proves the desired orbit relation and
+chaining proves it on all rows.
+
+For the other assertion interchange $P,Q$ and
+$P',Q'$ in this argument. Now the analogues of
+the $v_t$ are roots from the outset, since they
+are phase ratios in $Q$, so the $(m,-m)$ step is
+unnecessary. In the last ratio identity the right
+side consists entirely of roots from $Q,Q'$.
+Hence the new output rows in $P'$ are related by
+the asserted scaling and a root even with the actual
+entries. Transposition proves the column statements.
+\end{proof}
+
+\subsection{The affine maps on the fibers}
+
+\begin{thm}\label{pof:main}
+For arbitrary multipliers one can choose the comparison
+as in Theorem~\ref{ipe:restriction} so that on every
+primary component pair \eqref{pof:comparison} the map
+of row positions induces separate bijections
+\[
+ \{\text{row orbits of }P\}\longrightarrow
+                    \{\text{row orbits of }P'\},\qquad
+ \{\text{row orbits of }Q\}\longrightarrow
+                    \{\text{row orbits of }Q'\}.
+\]
+The column maps have the same property. There are
+isomorphisms
+\[
+ \begin{aligned}
+ \phi:T(P)\oplus T(Q)&\longrightarrow T(P')\oplus T(Q'),\\
+ \psi:S(P)\oplus S(Q)&\longrightarrow S(P')\oplus S(Q')
+ \end{aligned}
+\]
+preserving the product bicharacters together. On
+each pair of row orbits use their groups modulo the
+respective stabilizers as coordinates, with arbitrary
+origins. The map on this pair is a translation
+composed with the map of quotients induced by
+$\phi$. For column orbits the same assertion uses
+$\psi$.
+\end{thm}
+\begin{proof}
+Any product isomorphism conjugates the two scaling
+groups by the underlying permutations of the opposite
+letters. Lemma~\ref{pof:product} gives the two displayed
+isomorphisms and \eqref{pof:pair} proves their joint
+preservation assertion. In particular pairs of orbits
+map bijectively to pairs of orbits. Lemma~\ref{pof:orbit}
+says each new orbit is independent of the other input
+factor. This gives the separate bijections. Conjugation
+carries the stabilizer of each pair of positions onto
+the stabilizer of its image, and carries every translate
+to the translate by the corresponding image element.
+This proves the affine formulas on the quotients.
+\end{proof}
+
+\subsection{Splitting off a character table}\label{pof:split}
+
+For a finite abelian group $L$ use its characters
+in $\mu_m$ when its exponent divides $m$.
+The bicharacter also identifies actual matrix factors.
+
+\begin{prop}\label{pof:table}
+Let $P$ be any matrix over $F$ with connected support
+on all its rows and columns. If $T_0\le T(P)$ and
+$S_0\le S(P)$ pair perfectly under $B_P$, then $P$
+is projectively isomorphic to
+\[
+        \big(B_P(t,s)\big)_{t\in T_0,\,s\in S_0}
+                                  \otimes P_0
+\]
+for a matrix $P_0$ on a connected support. Its two
+groups are the annihilators of $S_0,T_0$ in $T(P),S(P)$
+and its bicharacter is the restriction. In particular
+if $B_P$ is perfect then $P_0$ satisfies
+\eqref{iin:condition}.
+\end{prop}
+\begin{proof}
+Choose a row and a column as origins. Represent
+each $t\in T_0$ by a column scaling equal to one
+at the column origin, and similarly normalize
+$s\in S_0$ at the row origin. These choices are
+homomorphic. At each row position $a$ take the
+character $s\mapsto s_a$ of $S_0$, and at each
+column position $b$ take $t\mapsto t_b$. The
+action by $t$ at a row multiplies its character
+by $B_P(t,-)$, and similarly at a column by
+\eqref{pof:pair}. Thus each orbit of $T_0$ or
+$S_0$ has a unique position of trivial character,
+and these two actions are free.
+
+Take $P_0$ to be the restriction to positions of
+trivial character on the two sides, retaining all
+letters at these positions. The positions in one
+orbit have the same number of letters by the
+scaling action. Match those letters arbitrarily
+to those at the trivial position. With $a,b$
+now letters of $P_0$, and $ta,sb$ the matched
+letters, use the defining scalings to get
+\[
+       P(ta,sb)=d_a(t)e_b(s)\,B_P(t,s)\,P(a,b)
+\]
+for roots $d_a(t),e_b(s)$. Indeed the normalized
+scalings have $t_b=s_a=1$ here, and $t_{sb}$
+equals $B_P(t,s)$. This is the desired equivalence,
+and the projection of the connected support gives
+connectedness for $P_0$.
+
+On the character table itself the two groups are
+exactly $T_0,S_0$. For instance any column scaling
+must send the all-ones row to one of the character
+rows up to a constant. On the product these actions
+are precisely the given subgroups, since
+$t_{sb}=B_P(t,s)$ and $s_{ta}=B_P(t,s)$ for the
+chosen representatives. Apply
+Lemma~\ref{pof:product} and the product description
+of the pairing. Perfectness on these subgroups
+gives the asserted annihilators.
+\end{proof}
+
+\subsection{A refinement of the polymorphism test}
+\label{pof:patterns}
+
+For $G=1$ and full projections one can also apply
+Corollary~\ref{ppat:anchor} with more readings and
+fewer required polymorphisms. At an incidence use
+any of the three readings on the multiplier letters
+given by the support components, the orbits of
+positions just constructed, and the positions
+themselves. These use rows at the first end and
+columns at the second. One may use several of them
+at the same incidence.
+
+Use the same test as in Lemma~\ref{ppat:finite},
+but require it only for polymorphisms whose sections
+at each reading obey the following restrictions.
+A component can be sent only to a projectively
+isomorphic component. At the orbit reading the map
+within a component must be a bijection onto the
+orbits of the new component. At the position reading
+it must induce such an orbit bijection. Moreover
+on the positions of one component $P$ the section
+$f$ must satisfy
+\[
+                    f(ta)=\alpha(t) f(a)
+\]
+for a single homomorphism $\alpha:T(P)\to T(P')$
+to the group of the image component, with the
+column version using $S$. These tests are finite
+and the arity bound is unchanged by the identification
+of duplicate inputs.
+
+\begin{cor}\label{pof:anchor}
+If a selection of these readings at every vertex
+separates the letters and satisfies the refined
+test there, any discrepancy on this graph gives
+one lifting patterns with at most $|Y_i|$ vertices
+on each side at a vertex of type $i$.
+\end{cor}
+\begin{proof}
+Use the simultaneous splitting of
+Theorem~\ref{pof:main}, including the pointed
+labels \eqref{trw:label}. To ensure connected
+transition graphs choose a discrepancy on this
+graph minimizing the total number of states before
+the splitting. This works since one can always
+restrict to one connected component at each
+vertex retaining a discrepancy, as in
+\S\ref{ppat:chapter}. The splitting retains the
+state sets. Thus the new transition graphs are
+connected and all states participate.
+
+Every indicated reading gives a bijection on
+pairs of multiplier and state readings by the
+product comparison and Theorem~\ref{pof:main}.
+Consequently Lemma~\ref{ppat:history} applies
+verbatim to these readings. On the last step of
+a history the state is fixed before the last input
+is varied. The component restriction follows from
+the pointed labels. The orbit bijections are those
+of Theorem~\ref{pof:main}, and projecting its $\phi$
+to the multiplier summand after restricting to
+$T(P)$ gives the required $\alpha$ on all orbits.
+Use $\psi$ on columns. Thus the sections obey
+the restrictions, and the proof of
+Corollary~\ref{ppat:anchor} gives the conclusion.
+\end{proof}

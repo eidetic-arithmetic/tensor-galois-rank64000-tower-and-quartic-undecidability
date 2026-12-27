@@ -1,0 +1,390 @@
+\section{Combining steps with unequal fiber sizes}\label{js:section}
+
+We can dispense with equality of the fixed counts in
+\S\ref{mt:balance}. We prove a general lifting result
+for paths and then give the precise test on the fixed
+graphs. The issue is that choosing just one edge above
+each desired step need not respect a subsequent reversal.
+Universal covering trees will solve this problem for
+ordinary paths. We use a separate argument to retain
+finite readings.
+
+Let $\mathcal D$ be a finite partially ordered set with
+least element $i$ and binary joins $j\vee k$. At each
+$j$ take a finite graph $D_j$. There are graph maps
+$\pi_{jk}:D_j\to D_k$ for $k\ge j$, composing along chains
+and the identity for $j=k$. Each takes one oriented
+edge to one oriented edge. A step from a vertex can
+traverse an edge in either direction, distinguished
+even for loops. A tuple on an upward closed subset
+of $\mathcal D$ is compatible if its entries agree
+under all projections. For paths this means equality
+after cancellation.
+
+\begin{quote}
+\textbf{Step condition.}
+At each $j$ with strict successors and each vertex
+$v\in D_j$, take any compatible tuple of steps from
+$\pi_{jk}v$ in $D_k$ for all $k>j$. There is a step
+from $v$ projecting to exactly these steps.
+\end{quote}
+No condition on multiplicities is imposed. The graphs
+need not be connected. Only this finite condition uses
+the actual edges in place of paths.
+
+\begin{thm}\label{js:local}
+Assume the step condition. Fix a starting vertex
+$o\in D_i$ and its images $o_j$. Then the following hold.
+\begin{enumerate}
+\item Every compatible tuple of ordinary paths at $j>i$
+from $o_j$ lifts to a path from $o$, with final vertex
+unspecified.
+\item Fix an end $o'\in D_i$. At any profinite path
+from $o$ to $o'$ prescribe its values in any finite
+list of finite group readings. Every sufficiently close
+compatible \emph{ordinary} tuple of strict projections
+lifts to an ordinary path from $o$ to $o'$ with these
+readings. Here closeness uses only the separate profinite
+topologies on the strict projections, with their endpoints
+fixed.
+\end{enumerate}
+\end{thm}
+
+\subsection{Lifting a single correction}
+
+At a vertex $v$ write $T(D,v)$ for the tree of reduced
+paths starting there. Its edges append one step and
+cancel if necessary. A rooted graph map gives a map
+on trees by reducing the projected paths. On a single
+tree edge it still gives one edge, possibly towards the
+root.
+
+\begin{lem}\label{js:root}
+Fix $j$ and a starting vertex $v\in D_i$, with images
+$v_k$. Any path in $D_j$ from $v_j$ can be lifted from
+$v$ so that its projection to $D_k$ is constant whenever
+the given path projects to a constant path in $D_{j\vee k}$.
+\end{lem}
+\begin{proof}
+Make rooted tree maps
+\[
+ t_k:T(D_{j\vee k},v_{j\vee k})\longrightarrow T(D_k,v_k)
+\]
+such that for $l\ge k$
+\begin{equation}\label{js:triangle}
+        \pi_{kl}t_k=t_l\pi_{j\vee k,j\vee l}
+\end{equation}
+on trees. For $k\ge j$ take identities. Proceed from
+larger to smaller $k$. For $k\not\ge j$ the right sides
+for all $l>k$ are already defined and commute with every
+projection among them. Send root to root. For an edge
+going away from the root whose initial image has been
+defined, use the steps given by all those right sides.
+They are compatible and start at the projections of
+the current image vertex, by induction along the tree.
+The step condition at $k$ gives a lift to $D_k$.
+Lift it from the current vertex in the target tree.
+This defines the image of the next vertex and gives
+\eqref{js:triangle} there. There is no second parent.
+Reversal is respected since an edge is assigned just
+once. This completes the construction.
+
+Use $t_i$ on the vertex given by the prescribed path
+after reduction. Its $j$ projection is the prescribed
+path, by the identity at $j$. Each further assertion
+follows from \eqref{js:triangle} at $i,k$, since $t_k$
+takes root to root.
+\end{proof}
+
+For the first part of Theorem~\ref{js:local}, start
+with the constant path at $o$. Visit $j>i$ in an order
+putting strict successors first. To the current path
+append a lift, from its actual endpoint, of the reversal
+of its $j$ projection followed by the desired $j$ path.
+If $k$ is earlier, $j\vee k$ is a strict successor of
+$j$, so this correction projects to a constant there.
+By Lemma~\ref{js:root} the lift can keep every earlier
+$k$ projection unchanged. This proves the assertion.
+In particular it holds also on every interval of the
+form $\{k:k\ge j\}$ with any start there.
+
+\subsection{The induced topology near the identity}
+
+Use $L_j=\pi_1(D_j,o_j)$ and the induced homomorphisms,
+still denoted by $\pi_{jk}$. Define
+\[
+                  M_j=\lim_{k>j} L_k ,
+\]
+the group of all compatible tuples, trivial for an
+empty index set. The image of $L_j$ in $M_j$ has
+finite index. Indeed by the first part every tuple
+of loops lifts to a path from $o_j$. If two chosen
+lifts end at the same vertex, the first followed by
+the reverse of the second is a loop. Thus there
+are at most $|V(D_j)|$ cosets.
+
+The next observation is useful even for diagrams
+given only by homomorphisms. The topology on $M_i$
+in this observation is the subspace topology from
+the finite product of the individual groups with
+their profinite topologies.
+
+\begin{lem}\label{js:open}
+On the same poset let $L_j$ be finitely generated
+free groups. If $L_j\to M_j$ has finite-index image
+for all $j$, then $L_i\to M_i$ takes open subgroups
+to open subgroups. In fact it has a continuous section
+near the identity, taking the identity to the identity.
+Consequently $M_i$ has its full profinite topology.
+\end{lem}
+
+\begin{proof}
+Fix $j>i$. As in \eqref{js:triangle} construct a family
+of homomorphisms
+\[
+          s_k:U_k\longrightarrow L_k,\qquad
+          U_k\le L_{j\vee k}\quad\text{of finite index}
+\]
+such that for $l\ge k$ we have
+\[
+ \pi_{j\vee k,j\vee l} U_k\subseteq U_l,\qquad
+          \pi_{kl}s_k=s_l\pi_{j\vee k,j\vee l}
+                                     \quad\text{on }U_k.
+\]
+Start with identities on the full groups at $k\ge j$.
+At any other $k$ intersect the inverse images of the
+already chosen domains for $l>k$. On this finite-index
+subgroup the required projections of $s_k$ give
+a homomorphism to $M_k$, by compatibility for all
+those $l$. Restrict again to the inverse image of
+the image of $L_k$. This gives $U_k$ of finite
+index. Lift the homomorphism to $L_k$ by lifting
+a free basis of $U_k$. Every map so obtained
+is continuous in the induced topologies, since
+finite-index subgroups inherit the full profinite
+topology.
+
+Use the resulting $s_i$ separately for each $j>i$.
+For $(a_k)_{k>i}\in M_i$ near the identity start
+with $g=1$ in $L_i$. In order of strict successors
+first, at $j$ replace
+\[
+                  g\ \longleftarrow\
+                  g\,s_i\big((\pi_{ij}g)^{-1}a_j\big).
+\]
+The argument lies in the required finite-index
+domain on some neighborhood of the identity, by
+induction and continuity. The new $j$ projection
+is $a_j$. At every earlier $k$ the correction
+projects to one because it factors through
+$j\vee k$, as in Lemma~\ref{js:root}. This gives
+a continuous section on the intersection of
+finitely many neighborhoods, as claimed.
+An open subgroup in $L_i$ therefore has image
+containing a neighborhood of the identity in $M_i$.
+In particular the image of $L_i$ is open. Every
+finite-index subgroup of $M_i$ contains the image
+of its finite-index preimage in $L_i$, so is open
+in the stated topology. This proves the last assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{js:local}]
+Let $N\le L_i$ be the kernel of the prescribed
+readings on loops. Choose an ordinary path $w$
+between the two required vertices arbitrarily
+close to the given profinite path, with the
+prescribed readings. By Lemma~\ref{js:open}
+the image of $N$ contains a neighborhood of the
+identity among the ordinary compatible strict
+tuples of loops. If $w$ is sufficiently close,
+then for every sufficiently close compatible
+ordinary target tuple $(a_j)$ the tuple
+\[
+                        (a_j(\pi_{ij} w)^{-1})_{j>i}
+\]
+lies in that neighborhood. Indeed closeness
+for this test uses just finitely many finite
+readings at the individual $j$. Lift the tuple
+to $N$ and prepend that loop to $w$.
+\end{proof}
+
+There is no continuity assertion about the
+choices of edges in Lemma~\ref{js:root}. Its
+role was to prove the finite-index hypothesis.
+The local sections in Lemma~\ref{js:open}
+use the free groups at the individual joins
+even if a joint group $M_k$ is far from free.
+
+\section{The support test on fixed diagrams}\label{js:apply}
+
+As in \S\ref{mt:algorithm} fix the premise data, the
+test $Q$ and the endpoint maps $x,y$. Take once
+again a finite group $G$ through which the actions
+factor. A slot is $(I,q)$ for $|I|\ge3$, $q\in Q_I$.
+
+Use the fixed graphs $G_I^{H_{I,q}}$. We can either
+use these as they stand, or begin with their restrictions
+to the base edges $B_{I,q}$ of \S\ref{mt:algorithm}.
+In increasing order of $|I|$, intersect the graph
+at each slot with the images of the graphs already
+obtained at all slots $(L,r)$ projecting to it,
+$L\subsetneq I$. Intersect both vertices and edges.
+Write $R_{I,q}$ for the resulting graph. Every path
+in a profinite solution belongs to the completed
+graph at its slot, by induction using the fixed path
+and intersection arguments of Lemma~\ref{mt:allowed}.
+The operations commute with $G$. Detect a missing
+required endpoint as an immediate failure.
+
+For a slot $(I,q)$ make the following separate diagram
+on the subsets $J\supseteq I$, with join given by union:
+\begin{equation}\label{js:images}
+                 D_J=\pi_{IJ}(R_{I,q})\subseteq G_J .
+\end{equation}
+In particular $D_I=R_{I,q}$. At each strict successor
+$J$ this graph contains $R_{J,q_J}$ by construction.
+It can be strictly larger. The graphs in
+\eqref{js:images} have the required projections.
+
+\begin{thm}\label{js:global}
+Suppose the step condition of \S\ref{js:section}
+holds on \eqref{js:images} for every slot. Then
+all conclusions of Theorem~\ref{mt:ordinary} hold
+for these data. In fact it suffices that in each
+diagram the loop groups based at the projections
+of $x_I(q)$ satisfy the finite-index hypothesis of
+Lemma~\ref{js:open}.
+\end{thm}
+\begin{proof}
+Let a compatible profinite system be given. We
+approximate it by an ordinary system. Fix any
+required finite readings of the outputs. At a
+representative of an orbit of slots include also
+the pullbacks of all finite readings required at
+its translates. By the second part of
+Theorem~\ref{js:local}, retaining these readings
+is possible whenever the already constructed paths
+at all strict successors are sufficiently close to
+the given ones. The same proof applies under just
+the stated finite-index hypothesis. The closeness
+required is specified by finitely many finite
+readings in each $D_J$. By restriction these are
+finite readings at the actual slots $(J,q_J)$.
+Thus from smaller to larger supports we can pass
+all the required neighborhoods to the strict
+successors. There are finitely many slots.
+
+Now choose the ordinary paths from larger to
+smaller supports, at one representative per orbit.
+The strict paths already chosen are compatible in
+the graphs $D_J$. Indeed their paths belong to
+$R_{J,q_J}\subseteq D_J$, and equality can be
+checked in $G_J$ by reduction of walks. Use the
+local lifting theorem at each slot to attain
+exactly those strict paths and retain all readings
+requested there. Transport to the other slots
+in its orbit, which is well defined since the
+entire graph $R_{I,q}$ is pointwise fixed by
+$H_{I,q}$. This proves density with all endpoints
+retained.
+
+
+For computation test each possible joint value of
+the requested readings. Enumerate ordinary systems
+for a positive certificate. In parallel use the
+finite levels on the original graphs for a negative
+certificate, including the finite readings once the
+levels retain them. Every finite test is effective.
+Compactness gives a profinite solution if all levels
+succeed. Density then gives an ordinary one. This
+decides each of the finitely many possibilities.
+The arithmetic calculation is the same as in
+Theorem~\ref{mt:ordinary}.
+\end{proof}
+
+The proof also works with any equivariantly chosen
+restrictions $R_{I,q}$ to subgraphs of the fixed
+graphs known to retain all profinite solutions, and
+any diagrams with $D_I=R_{I,q}$,
+$R_{J,q_J}\subseteq D_J\subseteq G_J$ and the
+given maps. One must check the hypotheses on
+those diagrams. In particular the following
+sufficient test is independent of $Q$.
+
+\begin{cor}\label{js:positive}
+In the condition of \S\ref{mt:balance} replace
+the requirement of the same positive integer by
+positivity alone. Then all conclusions of
+Theorem~\ref{mt:ordinary} and Corollary~\ref{mt:finitary}
+hold. This works for cancellation and for linear
+implications with the specified premise data.
+\end{cor}
+\begin{proof}
+Take $R_{I,q}=G_I^{H_{I,q}}[B_{I,q}]$. At each
+slot use for $J\supseteq I$ the diagram
+\[
+                    D_J=G_J^{H_{I,q}}[B_{I,q}].
+\]
+The required containments follow by
+\eqref{mt:nesting} and $H_{I,q}\le H_{J,q_J}$.
+
+Check the step condition at $J\ne V$. A compatible
+tuple above it specifies a common full step
+$\beta$ and direction, hence the premise and the
+two coefficient occurrences. In the direction
+of travel all their initial readings give one
+compatible tuple of fixed strict ancestor digits
+at $J$. The strict ancestor states are the projections
+of the given state at $J$. The full step has a
+fixed lift at $I$ by the definition of $B_{I,q}$.
+Thus the positivity hypothesis gives a fixed
+choice of the initial digit at $J$. Together with
+the prescribed state it determines a step, fixed
+by equivariance. All the required projections
+follow from the commuting premise maps. This
+works in reverse using the other occurrence.
+Apply Theorem~\ref{js:global}.
+\end{proof}
+
+
+In particular, if for every digit of each coefficient
+each ancestor tuple has a choice fixed by its
+stabilizer, the positive condition follows. This
+includes every conditional action of a finite
+$p$-group with all proper digit sizes prime to $p$,
+by the orbit count modulo $p$. The fixed counts at
+a given support can vary. For example take five
+sites with one full letter, a split binary facet
+and a triple inside that facet with three choices.
+Let an involution act trivially over the first
+facet value and exchange two of the three choices
+over the second. With the identity premise this
+gives fixed counts three and one over the same
+full step. Corollary~\ref{js:positive} applies
+whereas the numbering of \S\ref{mt:balance}
+would require these counts to be equal.
+
+Even zeros can occur. In the same example take
+two choices at the triple and interchange them
+over the second facet value. Take the auxiliary
+and variable diagrams to be points with
+the identity product comparison. The fixed graph
+for the triple sees only the first facet value.
+The image restriction consequently retains only
+this value at the facet. The other supports
+have no added digits. For the slots containing
+that triple as a subset the allowed diagrams
+now use only this value wherever this digit is present. For any other slot
+use \eqref{js:images}. Each of its diagrams
+uses either one choice or both choices for
+the single facet digit, consistently on all
+subsets of the facet in that diagram. The step
+condition holds throughout, even though the
+positivity condition fails. Without an image
+restriction an unsupported step at the facet
+would have to lift at the triple.
+
+Both tests concern the specified premise data.
+Even in the positive case the size of a premise
+diagram is still unrestricted in
+Theorems~\ref{mt:main} and \ref{mt:linear-th}.

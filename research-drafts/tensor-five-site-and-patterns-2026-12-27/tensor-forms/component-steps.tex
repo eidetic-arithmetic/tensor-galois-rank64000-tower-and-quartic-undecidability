@@ -1,0 +1,186 @@
+\section{Comparisons on the components of fixed pairs}
+\label{cst:section}
+
+On five sites one can go further. For $H\le G_0$
+and a triple $I$ in \S\ref{ss:section} let
+$C_{I,H}$ be the disjoint union over the fixed
+full values of the sets of nonempty connected
+components in Corollary~\ref{ss:five}. The
+unions are over all full values, so in particular
+$|C_{I,1}|$ is the size of the full digit.
+Over a fixed full value with no allowed pairs
+there is no component.
+
+\begin{thm}\label{cst:main}
+For fixed cancellation premise data on five sites
+and prescribed endpoints, the test on profinite
+paths with any prescribed finite readings reduces
+to a finite disjunction of exact pattern diagrams
+as in \cite[\S63]{Marginals}. Each remaining
+comparison uses at most
+\[
+                       c=\max_{I,H}|C_{I,H}|
+\]
+local letters in its target. If all resulting
+diagrams pass the recursive test of
+\cite[Theorem~64.1]{Marginals}, the assertions
+of Theorem~\ref{mt:ordinary} hold for these data.
+In particular they hold unconditionally when
+$c\le3$.
+\end{thm}
+
+A pattern diagram here has path variables with
+specified endpoints, comparisons of two projected
+paths by fixed letter substitutions and finite
+tests. The number of states and the sizes of the
+individual facet alphabets do not enter $c$.
+
+\begin{proof}
+Take one variable per orbit of slots. At a slot
+with stabilizer $H'$ use the fixed graph for $H'$,
+using $H$ for its image in $G_0$. Take the component
+of the initial vertex and check the final vertex.
+The fixed path lemma applies on completion. At a
+translated slot use the corresponding translated
+path, which is well defined. Thus the equations
+are between paths at different supports, with
+fixed group elements allowed in the projections.
+Use just projections from triples to facets and
+from facets to the full support. The other
+comparisons follow by composition. It suffices
+to impose all immediate projections from each
+representative since each support is fixed by
+the group.
+
+For a triple path, its two projections to the fixed
+graphs of the facets for $H'$ are pattern maps
+as in \S\ref{ss:section}. The path required at a
+facet maps into this fixed graph by translation
+to the indicated slot and inclusion, since the
+facet stabilizer there contains $H'$. The join
+of the two letter partitions at the triple has
+alphabet $C_{I,H}$, by taking the components of
+the two projections of $P_I^H$. All connected
+components of the source graph have this same
+alphabet before joining, namely $P_I^H$, since
+each fixed label occurs at every incident star.
+A graph with no edges is handled directly by
+the condition of a constant path. For the
+cancellation matching the two ends are on
+opposite sides so this gives failure.
+
+
+Choose joint values of the finite readings by
+finite cases. Absorb the readings at each triple
+in a connected finite cover with specified ends,
+which leaves the alphabets and the two image
+graphs unchanged. Use
+\href{https://github.com/Jason1649/Math/blob/08c4d17a1/research/tensor-galois/tensor-forms/pattern-elimination.tex\#L20}{Theorem~61.1}
+of \cite{Marginals} on this covered source.
+The exact replacement for the triple path has
+three requirements.
+\begin{enumerate}
+\item Each requested facet path, in the translated
+naming, belongs to the participating image graph.
+\item It lifts to a specified finite cover of
+that image with prescribed endpoints.
+\item The two lifted paths agree after projection
+to the join pattern on $C_{I,H}$ and satisfy a
+finite condition there on their readings before
+projection.
+\end{enumerate}
+These replacements hold in both categories and
+use no common choices among different triple
+representatives.
+
+For clarity we detail simultaneous implementation.
+At each facet variable pull the participating
+graphs back through the given translations and
+inclusions, and intersect them with its fixed
+graph. Pullback through a graph embedding here
+means intersection inside the larger graph.
+Membership in all the completed subgraphs is
+membership in the completed intersection, as
+in Lemma~\ref{mt:allowed}. Each intersection
+still uses one common set of letters at every
+remaining vertex. Indeed the image of a triple
+component has at each of its vertices exactly
+the projected set of its letters from the
+corresponding end. This holds at both ends
+and is unaffected by translation. The assertion
+now follows from uniqueness of the edge with
+a given label at a specified end. Take the
+connected component of the initial vertex again
+and check the other endpoint.
+
+Pull back all the indicated covers to this
+component and take their fiber product with
+the specified lifts of the endpoints. Use the
+component of the initial lift, checking the
+final lift. This gives one new pattern for each
+facet variable. Each path in the old pattern
+lifts uniquely from the specified start if it
+lies in the required subgraph. The appropriate
+ends are exactly the simultaneous cover tests.
+These facts hold in completions by the full
+induced topology on finite-index subgroups.
+The maps from the new pattern to the separate
+covers are pattern maps since they use just
+the indicated changes of names and inclusions
+on letters.
+
+Thus all remaining equations are comparisons
+by pattern maps. At a triple we now compare
+in the join pattern of the two readings, and
+in a projection from a facet to the full support
+we compare in a graph whose alphabet is contained
+in the full digit. In both cases the claimed
+bound follows. The additional conditions involve
+only finite readings of the paths, by composition
+with the projections of the covers.
+
+
+Use \cite[Theorem~64.1]{Marginals}. The recursive
+test only uses the letter maps. In particular,
+requiring further finite readings at the triples
+changes the covers, with no change in the
+participating subgraphs or the letter maps.
+Every surviving case for the further tests
+therefore still passes if the original ones did.
+When starting with a profinite solution one can
+require any such readings at their given values.
+Obtain an ordinary solution on the new diagrams
+and lift back by the ordinary pair theorem for
+each triple with the specified readings absorbed.
+This gives density, including at all the triples.
+Decidability follows as in Theorem~\ref{js:global}.
+Finally every exact pattern diagram of rank at
+most three has these conclusions directly by
+\href{https://github.com/Jason1649/Math/blob/a9aaccd13/research/tensor-galois/tensor-forms/pattern-lines.tex\#L7}{Theorem~66.1}
+of \cite{Marginals}. The rank there counts image
+letters at an occurrence, so the displayed bound
+on targets suffices.
+\end{proof}
+
+For example with a single full letter, take
+arbitrarily large split alphabets at two facets,
+each partitioned into three nonempty parts. In the
+common triple use two choices. An involution fixes
+both over pairs in corresponding parts and
+interchanges them over the other pairs. Give
+all remaining digits size one. The nontrivial
+subgroup sees three components there, and every
+other nonempty graph used in the maximum has
+one component. The resulting test thus needs
+only ternary comparisons, with all finite
+conditions retained. One can use unrelated
+three-part divisions at every such meeting of two
+facets by taking the conditional actions on
+the separate triples simultaneously.
+
+This result concerns a specified premise. It
+does not require the Fourier support of any
+arithmetic weight table to satisfy a bound on
+its number of components. Here only the
+\emph{fixed choices of letters} enter the
+graph of components.

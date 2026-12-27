@@ -1,0 +1,208 @@
+\section{Synchronizing the projections of a pattern diagram}
+\label{pblk:section}
+
+Use a finite list of path variables $w_i$ in finite
+patterns $X_i$, with specified initial and final
+states. An \emph{exact pattern diagram} compares
+\begin{equation}\label{pblk:comparison}
+                      f(w_i)=g(w_j)
+\end{equation}
+under pattern maps to a common target, or prescribes
+$f(w_i)$ as an ordinary path. We allow finite group
+readings of the variables, including arbitrary
+finite conditions on their joint values. The
+endpoints in a comparison must match. Indices
+can repeat, and the local letter functions need
+not be onto. We continue to take paths modulo
+reversals. We will give a terminating reduction
+for a class of these diagrams, including all
+diagrams with at most three local letters at
+each variable.
+
+\subsection{A partition at a source}
+
+Let $X$ have local alphabet $A$. For each partition
+$p$ given by some occurrence of this variable
+use a pattern $Y_p$ with alphabet $A/p$ and map
+\[
+                         \pi_p:X\longrightarrow Y_p
+\]
+from the image construction of \S\ref{pker:section}.
+Thus $Y_p$ is the graph denoted there by $\bar Y$
+for one such occurrence, relabeling the participating
+letters by their classes. The map is onto on
+states, stars and loop groups.
+
+Every pattern map $f$ on $X$ whose label function
+is constant on the classes of $p$ factors through
+$\pi_p$ by a pattern map. Indeed a path null in
+the $\pi_p$ projection is null in the $f$ projection
+by the cancellation test of \S\ref{pker:section}.
+Thus $f$ agrees on the identified states. Its
+values on the incident labels at these states
+give a well-defined map on transitions. In
+particular the construction is independent of
+the occurrence up to the unique isomorphism
+commuting with $\pi_p$. If $p$ refines $q$ we
+obtain the map $Y_p\to Y_q$ with the usual
+quotient function on labels. Also, replacing
+$X$ by a connected finite cover gives a new
+$Y'_p$ covering $Y_p$, by the factorization
+for the composite and the identity on local
+letters. The same statements on maps apply
+between the associated profinite path sets.
+
+Replace the occurrence of $w_i$ at partition $p$
+by a path $v_{i,p}$ in the corresponding $Y_p$,
+with the indicated endpoints. Use the same
+variable for all occurrences with this partition.
+By factorization, all comparisons on these new
+variables use injections on the local alphabets.
+These are the \emph{split comparisons}. They
+still have to be supplemented by the requirement
+that all $v_{i,p}$ at a given $i$ come from one
+$w_i$. Finite readings of that $w_i$ can first be
+absorbed into a cover of $X_i$.
+
+\subsection{A connected block of injections}
+
+Use a connected component of the graph of
+comparisons between variables, with each
+prescription attached at its own variable.
+In this subsection write the patterns of this
+block as $T_j$, with alphabets $B_j$. All maps
+out of them are injective on local letters.
+Let $D\subseteq\prod_j B_j$ be the letters in
+common, that is, the tuples of letters satisfying
+all the comparisons of letter functions between
+variables. Do not use prescriptions yet. Each
+projection $D\to B_j$ is injective, by connectedness.
+
+Use the tuples of states of common side satisfying
+the state comparisons. At such a tuple take a
+transition with one common incoming local letter
+in $D$, going either way. In each comparison
+the two projected states and the two local letters
+there agree, so the projected transitions coincide.
+Thus the new states satisfy the state comparisons
+and the output labels again form a member of $D$.
+This gives a transition bijection on the
+synchronized states with local alphabet $D$.
+Take the component $W$ of the tuple of initial
+states. Require the tuple of final states in it.
+For $D=\varnothing$ use a single isolated state,
+allowing just the constant path.
+
+For a pattern with alphabet $B$ record its path
+as a word in $F(B\times B)$, with pairs of labels
+in negative-to-positive order and with the
+exponent given by the direction. At fixed start
+the ordinary reading is injective. A reduced
+walk gives a reduced word by uniqueness of the
+incident edge with a specified label at a vertex,
+and the walk is recovered one step at a time.
+The reading extends continuously on completion
+by choosing reference paths.
+
+\begin{lem}\label{pblk:ordinary}
+An ordinary word on the label pairs of a pattern
+which is the reading of a profinite path with
+specified endpoints is the reading of an ordinary
+path with those endpoints.
+\end{lem}
+\begin{proof}
+The ordinary readings with fixed endpoints form
+a coset of a finitely generated subgroup of
+the free group. They are closed in its profinite
+topology by Marshall Hall's theorem, and the
+profinite readings are their closure in the
+completion by compactness. This proves the
+assertion.
+\end{proof}
+
+\begin{lem}\label{pblk:lift}
+In the absence of prescriptions, the simultaneous
+solutions of a block of injections are exactly the
+images of a single path in $W$ under the coordinate
+maps. This holds both ordinarily and profinitely.
+Any prescription fixes that path, which must then
+be ordinary and can be checked effectively.
+\end{lem}
+\begin{proof}
+For ordinary solutions the reduced words have
+the same sequence of signs and pointwise matching
+pairs of labels, since the letter functions are
+injective. Thus they give a walk in $W$. We give
+the additional argument for a profinite solution.
+The pair readings then satisfy the same equations
+between their images by injective letter functions.
+They can be matched in any finite word readings
+by ordinary words satisfying those equations, by
+\href{https://github.com/Jason1649/Math/blob/b4168293156c5c09e9880f4fa5bd36f2c95f92b5/research/tensor-galois/tensor-forms/Word-Comparisons.tex\#L91}{\emph{Deciding simultaneous word comparisons},
+Theorem~1.1}. Only the injection case is needed
+here, which also follows from the proof of
+\cite[Lemma~2.1]{Cancellation} by identifying
+alphabets along a spanning tree, taking the
+common subalphabet and imposing the resulting
+permutations around cycles. Again the ordinary
+words are images of one word on $D\times D$.
+At this point they need not read walks at all.
+
+At each variable fix any finite path tests
+and use a finite cover of its pattern recording
+them by the final state from a chosen initial
+lift. On the states of that cover let a pair of
+labels act by interchanging the two ends of
+each lifted edge with these labels, fixing
+the other states. This is a permutation since
+these edges form a matching. On genuine paths
+the resulting finite word reading records
+the actual final state in the cover, also for
+profinite paths by continuity.
+
+Apply the common ordinary word just obtained,
+matching all these permutation readings, to
+the initial lifts. At each step all coordinates
+move or all stay still. In fact at a synchronized
+negative tuple the first local letter gives
+one transition with a single determined output
+tuple in $D$. Matching that output at any one
+coordinate tests its equality with the prescribed
+second letter, by injectivity of $D\to B_j$.
+At a positive tuple use the reverse argument.
+The sign in the ordinary word is immaterial
+for the permutations. Keep the actual moves,
+in the directions traveled, omitting the stationary
+steps. This gives a walk in $W$ with all the
+required endpoints and tests. In particular
+the final tuple lies in the indicated component.
+Compactness now gives a single profinite path
+projecting to the original solutions. Conversely
+every such path satisfies all the comparisons,
+by the construction of $W$.
+
+The same permutation argument shows that a pair
+reading determines a profinite path from a fixed
+start, since the readings detect its lifted
+endpoint in every finite cover. A prescription
+in the block thus determines the path in $W$
+by an injective function of letter pairs.
+If it is attained profinitely, its ordinary
+reduced word uses only letters in the image
+of that function, by the retraction deleting
+the other letters. Pull it back to an ordinary
+word $u$. By Lemma~\ref{pblk:ordinary}
+it must then read a genuine ordinary path with
+the prescribed endpoints. Read $u$ from the
+given start to check the path and its endpoint,
+and verify all other prescriptions directly.
+\end{proof}
+
+Thus for the split comparisons one has a list
+of independent block paths, each either prescribed
+or free to range over paths with given endpoints
+on a single pattern. Every projection out of
+a block uses an injection on alphabets. The
+argument with the interchanges is needed because
+the pair words obtained from the free group tests
+do not have to be path words.

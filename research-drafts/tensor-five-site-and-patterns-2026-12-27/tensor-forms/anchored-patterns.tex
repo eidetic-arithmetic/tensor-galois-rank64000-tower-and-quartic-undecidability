@@ -1,0 +1,291 @@
+\section{Gluing paths subject to earlier comparisons}
+\label{anc:section}
+
+We give an application of Theorem~\ref{adp:glue} in which
+a solution is itself a tuple subject to comparisons. We
+will keep those comparisons at their specified depths.
+In particular the solution group need not be free or
+finitely generated.
+
+Take a finite diagram of based finite patterns $T_a$ with
+maps $c_a:T_a\to V$ to one based pattern $V$. All arrows
+$f:T_a\to T_b$ in the diagram are over $V$, so $c_b f=c_a$.
+Composites and identities are allowed. Use this hypothesis.
+
+\begin{itemize}
+\item For every local letter $y$ of $V$ choose at each
+object $a$ a letter $s_a(y)$ over $y$, with
+$f(s_a(y))=s_b(y)$ at every arrow.
+\end{itemize}
+
+We call such choices anchors. We impose no compatibility
+of the transitions using these letters with the chosen
+letters at their other ends. For instance the incident
+labels of a compatible family of actual edges can provide
+anchors.
+
+Take loop variables $w_a$ at some of the objects. Require
+a common projection to $\pi_1(V)$ and any list of
+\emph{earlier} comparisons of the form
+\begin{equation}\label{anc:old}
+                  f(w_a)g(w_b)^{-1}\in\gamma_l K_h
+\end{equation}
+using diagram arrows to an object $T$ and out of it,
+respectively. Allow the second word to be the identity and
+allow exact equality. Call the resulting subgroup $H$.
+The earlier constraints in \eqref{anc:old} can thus involve
+kernels strictly smaller than that of the projection to $V$.
+
+\begin{thm}\label{anc:glue}
+Given $r,d\ge1$, take $b=b(r,d^2)$ as in
+Theorem~\ref{adp:glue} and $b'=b_r(b)$ from
+\cite[Theorem~13.4]{Cancellation}, increasing each if needed
+to have $b'\ge b\ge d$. For any finite tests there is a
+connected finite based cover $V'\to V$, with the following
+property. Write $G=\pi_1(V')\le\pi_1(V)$ and $L_a$ for the
+loops at $T_a$ projecting into $G$. Use arbitrary normal
+subgroups $M_i\lhd G$ for $1\le i\le r$. Let $u_i\in H$
+be tuples with common finite readings across the $i$ and
+satisfying at every variable
+\begin{equation}\label{anc:hyp}
+      u_{i,a}u_{j,a}^{-1}\in\gamma_{b'}
+                        (c_a^{-1}(M_i M_j))\qquad (i\ne j).
+\end{equation}
+Here all inverse images of subgroups of $G$ are in $L_a$.
+There is one $u\in H$ retaining the finite readings and
+satisfying
+\[
+            u_a u_{i,a}^{-1}\in\gamma_d(c_a^{-1}(M_i))
+                                      \qquad\text{for all }a,i .
+\]
+The input tuples themselves need not project into $G$.
+\end{thm}
+
+\subsection{Simultaneous lifts at all states}
+
+Use finite regular covers of the $T_a$ recording the finite
+tests. At each state $v$ of $V$ take one index for every
+pair $(a,x)$ with $c_a(x)=v$. Consider the graph of tuples
+of states at these indices in the test covers. Require
+the same projection to $V$ throughout a tuple. In $T_a$,
+before the test covers, require all compatibilities at
+arrows $f:T_a\to T_b$ between the indices $(a,x)$ and
+$(b,f(x))$. Use the same conditions on edges. Take as
+starting tuple any lifts of all the $x$.
+
+At any tuple in this graph one can follow an arbitrary
+transition of $V$ with incident letter $y$. Use the
+anchors $s_a(y)$ at the indices, then lift in the covers.
+The transitions agree along the arrows by uniqueness
+at each star. As in Lemma~\ref{pcol:assign}, the image of
+the based loop group in $\pi_1(V,v)$ has finite index.
+Conjugate back to the base of $V$ by one path to each $v$.
+Take a finite-index normal subgroup $G$ contained in all
+these groups. By normality the choice of paths for the
+conjugations is immaterial.
+
+Take the cover $V'$ of $G$ and pull each $T_a$ back to
+$V'$, writing $T'_a$ for the result. Use all components
+when sections at arbitrary vertices are desired. The
+based loop groups of the pullbacks are the $L_a$, and
+all diagram arrows lift. For every $v'\in V'$ take the
+path $p_{v'}$ to it in a fixed based spanning tree of
+$V'$. At every $x'\in T'_a$ over $v'$ we have simultaneous
+homomorphisms
+\begin{equation}\label{anc:sections}
+          S_{a,x'}:G\longrightarrow\pi_1(T'_a,x'),
+                   \qquad c_a S_{a,x'}(g)=p_{v'}^{-1}g p_{v'} .
+\end{equation}
+Indeed lift the conjugates of a free basis of $G$ to
+loops of the tuple graph at $v$, the image of $v'$.
+They lift to $T'_a$ over the indicated paths in $V'$
+as path classes, since the latter is a cover. Take their
+homomorphic extensions. These sections commute with every
+arrow on the states and are trivial in the finite tests
+at every state by regularity of the test covers.
+
+\subsection{Recording positions by separate letters}
+
+For an oriented edge $e:x\to y$ of $T'_a$ in its positive
+orientation put
+\[
+                 q_e=p_{c_a(x)}\,c_a(e)\,p_{c_a(y)}^{-1}\in G .
+\]
+Subscripts on $c_a$ are retained in the pullbacks.
+At each $T'_a$ make a graph $T'_a[S]$ by giving every
+edge a separate copy $e_s$ for each $s$ of a nonempty
+set $S$, with its two ends unchanged. Lift all arrows
+using the identity on $S$. For $S=G$ a path from the base
+in $T'_a$ has a position reading $\rho$ in this graph.
+At a positive step record $e_g$ with $g$ the product of
+the $q$ letters so far. At an inverse step use $e_g^{-1}$
+with $g$ the position just \emph{after} that step. This
+is independent of backtracks. On loops with trivial
+projection it is a homomorphism, and it commutes with
+the lifted arrows.
+
+For a base loop $w$ in $T'_a$, the substitution
+$e\mapsto e q_e$ into $F(E_a)*G$, with $E_a$ the set of
+edges of $T'_a$, gives
+\[
+                         \rho(w)\,c_a(w),
+\]
+where in the first factor we read $e_g=g e g^{-1}$.
+It sends $c_a^{-1}(M)$ into $N_{E_a}(G,M)$ for every
+$M\lhd G$. In particular if $c_a(w)=1$ and
+$w\in\gamma_n(c_a^{-1}(M))$, then
+\begin{equation}\label{anc:in}
+                       \rho(w)\in\gamma_n N_{E_a}(G,M).
+\end{equation}
+
+Define a map on paths back to $T'_a$ by
+\begin{equation}\label{anc:out}
+      P(e_g)=S_{a,x}(g)\ e\ S_{a,y}(g q_e)^{-1}
+                                          \qquad(e:x\to y).
+\end{equation}
+It respects backtracks and commutes with the diagram.
+On a path the projection of this evaluation is the tree
+path between its projected ends. In particular it is
+null on loops. Telescoping gives $P\rho(w)=w$ on loops
+with trivial projection.
+
+\begin{lem}\label{anc:evaluate}
+For a loop $z$ in $T'_a[G]$ at the base, suppose its
+edge word belongs to $\gamma_{d^2}N_{E_a}(G,M)$.
+Then $P(z)\in\gamma_d(c_a^{-1}(M))$.
+\end{lem}
+\begin{proof}
+The case $d=1$ follows from the projection just noted.
+For $d\ge2$, lift to the cover corresponding to
+$c_a^{-1}(M)$ and read paths in the Magnus expansion
+on non-tree edges, erasing tree edges. We can lift each
+$P(e_g)$ between fixed lifts of its ends independently of
+$g$. In fact use the pullback of the cover of $V'$ for
+$M$ and choose the lifts over the tree $p_{v'}$.
+The projection of \eqref{anc:out} gives exactly these
+endpoints. Take a spanning tree in the based component.
+Other components do not occur in the path considered.
+
+In the expansion of $P(e_g)$ every coefficient of degree
+$j<d$, considered as a function of $g$, annihilates $I_M^d$
+by linear extension. To prove this use the alternating
+cube $g=m_1^{\epsilon_1}\cdots m_d^{\epsilon_d}h$ with
+$m_i\in M$, $h\in G$. In \eqref{anc:out} each inserted
+$S_{a,x}(m_i)$ and inverse $S_{a,y}(m_i)^{-1}$ lifts
+as a loop. The intermediate lifted states between these
+insertions are fixed. Each term of Magnus degree $j$ thus
+uses at most $j$ bits. These alternating cubes span
+$I_M^d$ by normality.
+
+Now substitute the positive-degree part of each expansion
+for the corresponding variable in the Magnus expansion
+of the edge word of $z$ in $B_{E_a}(G)$. This computes
+the expansion of $P(z)$, also for inverse steps by formal
+inversion. Through degree $d-1$ each tensor coefficient
+of the edge word is used only through the projection to
+$V_d$ in all positions, in the notation of
+\S\ref{adp:section}. All positive-degree coefficients
+through this range have zero projection. Indeed the proof
+of Lemma~\ref{adp:detect} with $t=d-1$, $b=d$ kills the
+entire positive part of the truncated expansion for
+a word of depth at least $(d-1)d+1$. In particular it
+applies with the asserted $d^2$. Thus the output expansion
+is trivial through degree $d-1$, proving the lemma.
+\end{proof}
+
+\subsection{Restoring all earlier comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{anc:glue}]
+Translate all $u_i$ on the right by $u_1^{-1}$.
+They now belong to the pullbacks by \eqref{anc:hyp}
+and are trivial in the finite tests. Denote their
+common projections across the coordinates by $g_i\in G$.
+By \eqref{anc:hyp} and
+\cite[Theorem~13.4]{Cancellation} take one $g\in G$
+with $g g_i^{-1}\in\gamma_b M_i$ for each $i$.
+If a comparison with the identity occurs, all $g_i=1$
+and take $g=1$.
+
+At each coordinate multiply the $i$th tuple on the left
+by the section of $g g_i^{-1}$ at its base. These
+corrections satisfy the earlier comparisons even exactly
+and are trivial in the finite tests. They belong to
+$\gamma_b(c_a^{-1}(M_i))$. Hence pairwise agreement in
+\eqref{anc:hyp} holds at depth $b$ and all projections
+now agree. Divide on the right by the first corrected
+tuple to make all projections trivial. Write $v_i$ for
+the tuples thus obtained.
+
+Use the groups $A(S)$ of tuples of based loops in
+$T'_a[S]$ at the variable objects satisfying all the
+earlier conditions \eqref{anc:old} with the lifted arrows
+on these graphs. Impose also triviality in the finite
+tests after forgetting the indices $s$. These are
+subgroups of the indicated products of edge word groups,
+since a loop is read faithfully as its edge word.
+They have the stability \eqref{adp:odd}. Indeed every
+such replacement is a map of path groupoids identical
+on states, commuting with all arrows. It therefore
+preserves all the kernel conditions at their stated
+depths. On forgetting positions it is the identity.
+
+We have $\rho(v_i)\in A(G)$. For \eqref{anc:old}, each
+element of $K_h$ has trivial projection and lifts to an
+element of the corresponding kernel on the pullback.
+Since $\rho$ is homomorphic on trivial projections and
+commutes with the arrows, the lifted relative comparison
+holds at the same depth. The tests are immediate.
+By \eqref{anc:in} the pair conditions of
+Theorem~\ref{adp:glue} hold at depth $b$. Obtain a tuple
+$z\in A(G)$ satisfying its conclusion at depth $d^2$.
+
+Apply $P$ to $z$. It preserves the earlier conditions
+because \eqref{anc:out} commutes with the arrows.
+Its projections are trivial and its finite tests still
+trivial, since each section has trivial tests. Lemma
+\ref{anc:evaluate} applied to the differences from
+$\rho(v_i)$ gives
+\[
+                      P(z)_a v_{i,a}^{-1}
+                                   \in\gamma_d(c_a^{-1}(M_i)).
+\]
+Undo the two common right translations. The individual
+left corrections are harmless since they already belonged
+to the indicated subgroups at depth $b\ge d$.
+Project back to the original graphs. This proves the
+theorem.
+\end{proof}
+
+\begin{cor}\label{anc:joins}
+Take pattern maps $\lambda_i$ out of $V$ and fixed
+finite readings as in the theorem. There are stronger
+finite readings at the variables such that, for tuples
+$u_i\in H$ agreeing in those readings, it suffices to
+impose
+\[
+     u_{i,a}u_{j,a}^{-1}\in
+        \gamma_{b'} K_{(\lambda_i\vee\lambda_j)c_a}
+\]
+\emph{in the finite covers recording the stronger readings}.
+Here $\lambda_i\vee\lambda_j$ is the join pattern map.
+The resulting $u\in H$ retains the initially specified
+readings and agrees with each $u_i$ at depth $d$ for
+$K_{\lambda_i c_a}$ in the original graphs.
+\end{cor}
+\begin{proof}
+Use $V'$ of the theorem and let $M_i$ be the kernel
+on $G$ of the composite with $\lambda_i$. Apply
+Theorem~\ref{pker:finite} at $V'$ to each pair. Its
+join kernel $J_{ij}$ has $M_iM_j$ of finite index
+and is the restriction of the original join kernel
+by the test on incident labels. There is a finite-index
+normal subgroup $G_0$ of $G$ with
+$G_0\cap J_{ij}\subseteq M_i M_j$ simultaneously,
+by the finite tests in that theorem. Use finite readings
+requiring all differences to project into $G_0$, taking
+the normal core in $\pi_1(V)$ if needed, and include
+the initial readings. The join kernels in these covers
+then map into $c_a^{-1}(M_i M_j)$, so the displayed
+hypotheses give \eqref{anc:hyp}. The conclusion follows
+by projecting from the cover.
+\end{proof}

@@ -1,0 +1,255 @@
+\section{Removing the zeros of a common system}\label{sf:chapter}
+
+We give a reduction for the power comparison when the
+multiplier matrices themselves have zeros. Use $G=1$ and
+a connected graph with at least one binary edge, allowing
+the unary labels of \S\ref{ob:unary}. Say a system is
+\emph{edgewise connected} if each binary support graph is
+connected on all letters at its two ends. The unary labels
+are nowhere zero. At each vertex partition the letters by
+equality of their support neighborhoods at every binary
+incidence. We call these the support classes.
+
+\begin{thm}\label{sf:main}
+For edgewise connected $a,b$, condition \eqref{pk:power}
+holds if and only if
+\begin{equation}\label{sf:full}
+            A W\simeq B W,\qquad p(W)\ne0,
+        \qquad A=a^{\otimes m},\quad B=b^{\otimes m}
+\end{equation}
+for some \emph{full} $W$. A comparison can then be
+chosen with a bijection of the support classes of $A$ and
+$B$ at each vertex, sending each class times the entire
+alphabet of $W$ onto the corresponding product.
+\end{thm}
+
+The reduction uses the metrics of \S\ref{cs:metric}.
+Different factors of one metric can spend different numbers
+of steps inside the common system. We cancel the products
+accumulated during these steps using two comparisons on
+a graph of full matrices. In particular the argument does
+not require that any individual sum on the multiplier be
+nonzero.
+
+\subsection{A minimal comparison}
+
+An edgewise connected system has a signed section. Choose
+a letter at every vertex. At a binary edge take a path in
+the support between the two chosen letters and place weights
+$1,-1,1,\ldots,1$ successively on its edges, adding on
+repetitions. This gives the two desired point masses.
+Also $R_1$ of \S\ref{pk:walk} is total. Products of these
+systems are again edgewise connected by lifting paths of
+equal length, using reversals to equalize the lengths.
+
+Thus \eqref{pk:power} gives an ordinary comparison as in
+\eqref{sf:full}, initially without fullness of $W$, by
+Proposition~\ref{pk:height}. Its proof is unchanged with
+nowhere zero unary labels. Alternatively use just the
+pruning and cycle argument there. Minimize the sum of
+the sizes of the vertex sets of $W$ among these ordinary
+comparisons with nonzero sum. We allow all systems $W$
+in this minimum, including those with isolated states.
+
+At an edge $e$, the components with an edge of the
+support on either product are exactly the products with
+the individual components with an edge of the support of
+$W$ there. The comparison therefore induces a permutation
+of the latter list. Choose one component at each binary
+edge. At each vertex restrict the $W$ alphabet to the
+intersection of the incident choices. Summing over the
+tuples of choices recovers $p(W)$, since every contributing
+assignment specifies a unique tuple. Use a tuple having
+nonzero restricted sum. The comparison on these restrictions
+is an ordinary comparison with the same $A,B$, between
+the chosen tuple and its image under the permutations.
+Indeed at each incidence all multiplier letters occur
+over each allowed $W$ state. Along a cycle of length $s$
+this gives $A^{\otimes s}W'\simeq B^{\otimes s}W'$ on
+the chosen restriction. The multiplicative marks over
+$F$ on ordinary products reduce the powers back to one,
+as in \S\ref{pf:chapter}. Minimality shows that all
+letters at each vertex were retained. Thus $W$ is itself
+edgewise connected.
+
+\subsection{Routing the support classes}\label{sf:metric}
+
+At a vertex use the sum, over its binary incidences, of
+the row or column distances of Lemma~\ref{cs:slices},
+pulling them back to the letters. The zero-distance
+classes are precisely the support classes, so we have a
+finite metric on those classes. In a product the classes
+are pairs of classes, and their metric is the sum metric.
+This uses edgewise connectedness for finiteness.
+
+We recall a fact about finite metric spaces with sum
+distance on products. Decompose each into nontrivial
+indecomposable factors by successive splittings, with
+no factors for a singleton. Every isometry between such
+products permutes their factors and acts by an isometry
+on each factor. Here is a proof. Fix one base point and
+its image. A slice varying just one factor through the
+base point is convex in the sense of Lemma~\ref{cs:slices}.
+Its image is a rectangle in all the target coordinates,
+since all choices mixing the coordinates of any two points
+of the image are in their interval. Indecomposability
+forces the image into a slice varying just one target
+coordinate. Apply the same argument to the inverse on
+that whole target slice. Its preimage contains the source
+slice, so varies the original source coordinate only.
+Thus the image is the whole target slice. Parallel slices
+in the source have bijective nearest-point maps between
+them, whereas slices in different coordinate directions
+have constant nearest-point maps. Consequently each
+source direction goes to the same target direction at
+every base point. The assertion follows by varying one
+coordinate at a time.
+
+Use the given comparison at each vertex and the same
+decomposition for both occurrences of $W$. After identifying
+those occurrences, the factors travel in paths from $A$
+to $B$ and cycles internal to $W$. No cycle occurs. Indeed
+restrict at each vertex the coordinates in cycles to fixed
+values, leaving all other coordinates unrestricted. The
+comparison permutes these choices and again restricts to
+an ordinary product comparison. Some choice has nonzero
+restricted $p(W)$ by summing over the choices. Follow its
+cycle and reduce powers as before. Any nontrivial factor
+in a cycle would contradict minimality.
+
+Write $a_0,w$ for classes in $A,W$ at one vertex. On
+classes the comparison has the form
+\[
+                 (a_0,w)\longmapsto (b_0,w').
+\]
+Iterate, always using the same input class $a_0$, retaining
+the successive output classes in $B$, and using the new
+class $w'$ as the next input on $W$. Take $L$ larger
+than the number of $W$ factors at every vertex. After
+$L$ steps the class of $W$ is a fixed value $w(a_0)$
+independent of the initial $w$. Indeed each coordinate
+is supplied along its path from a coordinate of $a_0$.
+Every subsequent output class is $\sigma(a_0)$, where
+$\sigma$ is the bijection from the $A$ classes to the $B$
+classes given by the complete paths. The reverse comparison
+gives $\sigma^{-1}$ by the same argument.
+
+\subsection{Two comparisons on the classes}\label{sf:transient}
+
+Fix one initial class $w_v^*$ at each vertex for which
+the restriction $W^*$ has nonzero sum, possible by
+partitioning the sum over classes. Since the support of
+each matrix is constant on pairs of classes, $W^*$ is full.
+At an edge any supported pair of input classes of $A$,
+starting with the selected pair of $W$ classes, gives
+supported pairs at all steps of the iteration. This is
+because the product entries over such a pair are all
+nonzero. In particular $\sigma$ takes supported pairs to
+supported pairs. The reverse comparison starting with
+the very same $W^*$ shows it takes the supports onto
+one another.
+
+Make a graph with a vertex $(v,a_0)$ for each class of
+$A$ at each original vertex. At every binary edge make
+one edge for each pair of supported classes. Put the
+unary labels at each corresponding class. Let $X,Y$ be
+the full systems on this graph obtained by restricting
+$A$ to the indicated classes and $B$ to their images
+under $\sigma$. Let $R$ be the pullback of $W^*$, using
+the same letters and entries at every copy. Let $T$ be
+the system obtained from $W$ by using $w(a_0)$ at
+$(v,a_0)$, and $Y_j$ the restriction of $B$ to the $j$th
+output class at each such vertex in the iteration starting
+at $w_v^*$. All of these systems are full by the preceding
+paragraph.
+
+Restriction of the original comparison at each step gives
+\[
+       X^{\otimes L}R\simeq Y_1\cdots Y_L T,
+                \qquad X T\simeq Y T .
+\]
+The first is the successive comparison with the $L$ separate
+input alphabets. The second uses one further step starting
+in the stationary classes. By taking products we get
+\[
+        X^{\otimes(L+1)} R\simeq X^{\otimes L}Y R.
+\]
+Using the reverse iteration, indexed by the same graph
+via $\sigma$, gives
+\[
+        Y^{\otimes(L+1)} R\simeq Y^{\otimes L}X R.
+\]
+The intermediate restrictions in the two arguments need
+not agree. What matters is that both start with $R$.
+
+It follows that $X R\simeq Y R$. Indeed use the ordinary
+multiplicative marks over the field $F$ of
+Lemma~\ref{pk:marks}, with unrestricted finite tests on
+this graph. At any mark nonzero on $R$, if either value
+on $X,Y$ is nonzero the two are equal by the corresponding
+display. The marks therefore agree on $X R,Y R$ and
+separate by interpolation and injective counts. Combining
+the resulting bijections over the classes gives
+$A W^*\simeq B W^*$ since both sides are zero off
+corresponding pairs of supported classes. This proves
+the forward direction of Theorem~\ref{sf:main}.
+The converse holds because $W^*$ full with nonzero sum
+is allowed in \eqref{pk:power}, and its products with
+$A,B$ are connected.
+
+\subsection{Singleton support classes}\label{sf:thin}
+
+\begin{cor}\label{sf:explicit}
+If the support classes at each vertex of $a,b$ are
+singletons, the test in Theorem~\ref{sf:main} is
+equivalent to $AD\simeq BD$ with the explicit $D$ of
+\S\ref{pf:tester}, including the unary labels.
+\end{cor}
+\begin{proof}
+The classes in the powers are still singletons.
+Use the comparison of Theorem~\ref{sf:main}. With
+the classes identified on the two sides, there is one
+permutation $T_{v,i}$ of the letters of $W$ at vertex
+$v$ for each multiplier letter $i$. At $e=vu$ write
+$M_e$ for the matrix of $W$. For every supported pair
+$i,j$ of multiplier letters,
+\[
+ M_e(T_{v,i}x,T_{u,j}y)=\theta_e(i,j) M_e(x,y),
+\]
+where $\theta_e$ is the ratio of the entry of $A$ to
+the corresponding entry of $B$. The nonzero entries
+are permuted, so $\theta_e(i,j)\in\mu_m$. At a unary
+label the same identity has just its one argument.
+
+When $i,i_1$ share a neighbor $j$, the ratio of the
+rows of $M_e$ at $T_{v,i}x,T_{v,i_1}x$ is the constant
+$\theta_e(i,j)/\theta_e(i_1,j)$, independently of $x$,
+by varying $y$. Connectedness gives such a constant for
+every pair of multiplier letters, and similarly on
+columns. Relative to a fixed letter $i_v$ at each vertex,
+write these constants $r_{ve}(i)$ with $r_{ve}(i_v)=1$.
+The same definition applies directly at a unary label.
+It follows that
+\[
+ \theta_e(i,j)=k_e r_{ve}(i)r_{ue}(j),\qquad
+       M_e(T_{v,i_v}x,T_{u,i_u}y)=k_e M_e(x,y)
+\]
+for a constant $k_e\in\mu_m$. This works even when
+the pair $(i_v,i_u)$ is unsupported, since any supported
+pair gives the second identity by the row and column
+ratios.
+
+Apply all the reference permutations to the sum for $W$.
+Since $p(W)\ne0$ this gives $\prod_e k_e=1$. Changing
+just the choice at one vertex then gives
+$\prod_{e\ni v}r_{ve}(i)=1$ for every $i$. Split each
+$k_e$ into incidence constants with product one at
+each vertex by the spanning tree argument of
+Lemma~\ref{pf:realize}, prescribing the entire constant
+at a unary label. Multiplying by the $r_{ve}(i)$ now
+gives incidence vectors with product one at each vertex
+and paired product $\theta_e$ on the supported pairs.
+Translation by each such vector preserves the list of
+$D$ there by its multiplicity formula. These translations
+give $AD\simeq BD$ as required.
+\end{proof}

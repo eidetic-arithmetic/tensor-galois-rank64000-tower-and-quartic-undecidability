@@ -1,0 +1,5 @@
+5 x 8 x 8, length 2: Lie dimension 6, kernel 2, projection 4.
+5 x 10 x 13, length 1: Lie dimension 7, kernel 3, projection 4.
+5 x 12 x 12, length 1: Lie dimension 6, kernel 2, projection 4.
+Half-turn has degree 2 mod 4 and integral boundary 1, 216 diagonal identities.
+Relative norm readings: 5832 arrow equations in the two models.

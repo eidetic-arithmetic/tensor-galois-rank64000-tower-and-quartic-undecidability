@@ -1,0 +1,214 @@
+\section{Relative depth in a system of address words}
+\label{adp:section}
+
+Let $G$ be a free group, let $M\lhd G$, and let $E$ be
+any alphabet. Use the subgroups
+\[
+ \begin{aligned}
+ B_E(G)&=\ker(F(E)*G\longrightarrow G)
+                  = F(e_g:e\in E,\ g\in G),\qquad e_g=g e g^{-1},\\
+ N_E(G,M)&=\ker(F(E)*G\longrightarrow G/M).
+ \end{aligned}
+\]
+Thus positions are elements of $G$. Our depth $d$ measurement
+on $B_E(G)$ uses intersection with $\gamma_d N_E(G,M)$.
+It counts commutators with the moves in $M$ as well as
+commutators among the letters.
+
+For any nonempty set $S$ write $B_E(S)$ for the free group
+on $(e,s)\in E\times S$, using the notation $e_s$.
+For a finite list of alphabets $E_a$ allow subgroups
+\[
+                       A(S)\le\prod_a B_{E_a}(S)
+\]
+given for all such sets. Require stability under simultaneous
+substitutions by alternating odd lists, that is, for each
+$s\in S$ choose any $t_1,\ldots,t_{2l+1}\in T$ and substitute
+\begin{equation}\label{adp:odd}
+                e_s\longmapsto
+                 e_{t_1}e_{t_2}^{-1}\cdots e_{t_{2l+1}}
+\end{equation}
+at every alphabet and every letter, taking $A(S)$ into $A(T)$.
+The list can depend on $s$. In particular $A$ is a functor of
+sets by taking lists of length one. One can require the words
+to be loops in graphs on the alphabets of edges with their
+ends prescribed independently of $s$. The alternating rule
+respects these ends.
+
+Use the filtration
+\[
+ D(G,M;d)=A(G)\cap\prod_a\gamma_d N_{E_a}(G,M).
+\]
+The following gluing result will be proved in
+\S\ref{adg:section}.
+
+\begin{thm}\label{adp:glue}
+For any $r,d\ge1$ there is $b=b(r,d)$ with the
+following property. Let $M_1,\ldots,M_r$ be arbitrary
+normal subgroups of the free group $G$. If $u_i\in A(G)$
+satisfy
+\begin{equation}\label{adp:hyp}
+                  u_i u_j^{-1}\in D(G,M_iM_j;b)
+                                             \quad(i\ne j),
+\end{equation}
+there is a single $u\in A(G)$ with
+\[
+                  u u_i^{-1}\in D(G,M_i;d)
+                                               \quad(1\le i\le r).
+\]
+The bound is independent of the groups, alphabets and
+stability conditions.
+\end{thm}
+
+We will use the simultaneous simplicial construction of
+\newcommand{\adpCite}[2]{\href{https://github.com/Jason1649/Math/blob/e19f87949/research/tensor-galois/tensor-forms/Address-Cubes.tex\#L#1}{#2}}
+\adpCite{38}{\emph{Simultaneous gluing at free group addresses}}.
+Its Theorem~1.1 works for arbitrary functors of pointed sets,
+with a pair test keeping the \emph{individual} positions modulo
+a relative lower central subgroup. Our test only keeps their
+moments in word coefficients. It uses the additional stability
+\eqref{adp:odd}. The distinction matters already in the
+abelianization, as in
+\adpCite{465}{the example at the end of that paper}.
+
+\subsection{Two computations with one direction}
+
+Write $I_M$ for the kernel of $\Z[G]\to\Z[G/M]$.
+For $b\ge1$ the augmented module
+\[
+                             V_b=\Z[G]/I_M^b
+\]
+is free abelian. Indeed choose representatives $\tau$ of
+$M\backslash G$. The decomposition into right translates of
+$\Z[M]$ carries $I_M^b$ to the translates of the ordinary
+$b$th augmentation power of $\Z[M]$, by normality. For a free
+basis of $M$, the ordered products of fewer than $b$ basis
+differences $x-1$ give a basis of the truncated ring, by the
+Magnus expansion. Equivalently one can use the positive words
+of length less than $b$, by a unit triangular change.
+Use the translates of the latter words by the $\tau$ as a
+basis for $V_b$.
+
+\begin{lem}\label{adp:compress}
+There is an odd-list substitution at the positions of $G$
+whose linear action on $\Z[G]$ is the projection to this
+basis along $I_M^b$. It sends every $e_g$ to $e_g$ modulo
+$\gamma_b N_E(G,M)$, simultaneously for all $E$.
+\end{lem}
+\begin{proof}
+For $x_1,\ldots,x_b\in M$ and $h\in G$ use the cube
+\[
+               e_{x_1^{\epsilon_1}\cdots x_b^{\epsilon_b}h},
+                                   \qquad \epsilon_i\in\{0,1\}.
+\]
+All its vertices are in $N_E(G,M)$. Its top vertex can
+be replaced, modulo $\gamma_b N_E(G,M)$, by an alternating
+odd list of its proper vertices. In fact successively replace
+a function $v$ on the cube by
+$v(\epsilon)v(\epsilon|_{\epsilon_i=0})^{-1}$ for each bit.
+Its final value is trivial on all zero faces. In any Magnus
+coefficient of degree $j$ in the free group $N_E(G,M)$ the
+bit degree is at most $j$. This holds for the initial
+function, since its value is a conjugate of $e_h$ by the
+indicated product of $x_i^{\epsilon_i}$, and the bound
+persists under multiplication and inversion. Thus the final
+value is trivial through degree $b-1$. At the top corner its
+spelling is an even alternating list starting with the top
+vertex, which occurs only once. Solving for that vertex gives
+the claimed list. In the linear reading by positions, the
+error is $(x_1-1)\cdots(x_b-1)h$, since the operations then
+take ordinary differences.
+
+For $g=m\tau$, spell $m$ in basis letters of $M$ and their
+inverses. If an inverse $x^{-1}$ occurs, write
+$g=u x^{-1}v\tau$. Apply the cube with
+$x_i=u x u^{-1}$ for every $i$ and $h=g$. The all-zero
+vertex now has the position to replace. It too occurs once
+in the alternating difference, so can be replaced by an odd
+alternating list of the others. Each of their spellings
+$u x^{j-1}v\tau$ for $1\le j\le b$ uses fewer inverse letters.
+After eliminating inverse letters, shorten a positive word
+of length at least $b$ by the top-vertex rule on its first
+$b$ letters. These replacements compose as alternating odd
+lists and preserve the position vector modulo $I_M^b$.
+The final vector is supported on the indicated basis,
+proving the lemma.
+\end{proof}
+
+\begin{lem}\label{adp:detect}
+For $t,b\ge1$ consider
+$w\in \gamma_t B_E(G)\cap\gamma_{tb+1} N_E(G,M)$.
+The degree $t$ Magnus tensor of $w$ in $B_E(G)$ has zero
+image under the substitution of $V_b$ for $\Z[G]$ in all
+its positions.
+\end{lem}
+\begin{proof}
+On $B_E(G)$ use the Magnus expansion through degree $t$
+in the tensor ring on $\Z[E]\otimes V_b$. The group $M$
+acts by left translation on $V_b$, and this makes the
+expansion equivariant for conjugation by $M$ on $B_E(G)$.
+Since $N_E(G,M)=B_E(G)\rtimes M$, there is a linear action
+of this group on the truncated ring, by left multiplication
+by the expansion and by the translation action, respectively.
+
+Filter by giving a factor of $\Z[E]\otimes (I_M^j/I_M^b)$
+weight $1+j$ for $0\le j<b$, with $I_M^0=\Z[G]$, and using
+total weight. Every group element minus the identity operator
+raises weight by at least one. For a letter this follows
+by multiplication, and for $m\in M$ use
+$(m-1)I_M^j\subseteq I_M^{j+1}$ at each changed slot.
+The largest possible weight is $tb$. The $(tb+1)$st
+augmentation power therefore acts as zero. Apply $w-1$
+to the unit to obtain the conclusion.
+\end{proof}
+
+\subsection{Connectivity in the group ring}
+
+Here connectivity $k$ means vanishing through $\pi_k$,
+including trivial $\pi_0$. We use normalized chains for
+simplicial abelian groups.
+
+\begin{lem}\label{adp:aug}
+Let $P$ be a simplicial group, free in each degree, with
+a surjection to a constant group $Q$ inducing an isomorphism
+on components. With connected kernel $K$, the simplicial
+ideal
+\[
+                  \ker(\Z[P]\to\Z[Q])^b
+\]
+is $(b-1)$-connected, and the quotient is free abelian
+in every degree.
+\end{lem}
+\begin{proof}
+Use totally degenerate representatives of $Q$ in $P$,
+chosen in degree zero. As above the power decomposes
+additively as a direct sum of translates of $I^b$, for
+$I$ the ordinary augmentation ideal of $R=\Z[K]$.
+The quotient assertion follows from the basis calculation,
+as every $K_n$ is free.
+
+The ideal $I$ is connected since $K$ is connected.
+Multiplication gives
+\[
+                       I\otimes_R I^{b-1}\simeq I^b
+                                                   \quad(b\ge2).
+\]
+Indeed in each degree $I$ is free as right group ring
+module by the tree resolution of a free group. Thus
+tensoring the inclusion of $I^{b-1}$ into $R$ is injective.
+Use the two-sided bar construction with simplicial levels
+\[
+                I\otimes_{\Z} R^{\otimes_{\Z}p}
+                           \otimes_{\Z} I^{b-1}
+                                       \qquad(p\ge0).
+\]
+In the bar direction its augmentation to the displayed
+tensor product is a homology isomorphism degreewise,
+by freeness on the right and the ordinary bar resolution
+over the free abelian rings $R_n$. In the other direction
+each level has homology zero below degree $b$ by induction,
+the Eilenberg--Zilber theorem and the integral K\"unneth
+formula. All tensor factors are degreewise free abelian.
+The two filtrations of the normalized first-quadrant double
+complex give the assertion.
+\end{proof}

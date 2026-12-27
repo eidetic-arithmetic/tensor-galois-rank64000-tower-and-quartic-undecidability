@@ -1,0 +1,159 @@
+\section{Finite prime-power folds of color trees}\label{fm:section}
+
+A different shortening rule gives homomorphisms on loops,
+continuous for finite prime-power tests.  The range may be
+any prescribed finite rooted subtree.  In particular the rule
+works for the trees cut out by several radius bounds in
+Theorem~\ref{jm:main}.
+
+\subsection{Separating paths by finite groups}\label{fm:separate}
+
+Write $F=F(Y)$ with $Y$ finite and fix a prime $\ell$.
+For $S\subseteq Y$ use the coordinate subgroup $F(S)$.
+\begin{lem}\label{fm:product}
+If $w\notin F(S_1)\cdots F(S_k)$ there is an effective
+finite $\ell$-group quotient in which this nonmembership
+still holds.  One may use the image of $F$ under the
+Magnus substitution $y\mapsto 1+X_y$ over $\F_\ell$ at
+any sufficiently large finite truncation degree.
+\end{lem}
+\begin{proof}
+The reduced syllable string of $w$, forgetting the
+nonzero exponents, does not belong to the concatenation
+$S_1^*\cdots S_k^*$ of languages of finite strings.
+Otherwise consecutive blocks of syllables give the
+required factors.  Conversely reduction of a product
+can only delete letters or combine adjacent syllables,
+so preserves membership in this language.
+
+For a syllable $y^a$ the lowest positive degree in its
+Magnus series is $\ell^{v_\ell(a)}$, with nonzero
+coefficient.  Take these powers of the variables for
+all successive syllables.  The resulting monomial has
+nonzero coefficient since all the runs require a
+contribution from every syllable.  Its string is still
+outside the indicated language, which is closed under
+deletion.  Every product in the lemma has Magnus series
+supported in that language.  This gives the separation,
+and the group of units with constant term one in each
+truncation is a finite $\ell$-group.
+\end{proof}
+
+Let $T$ be any finite rooted subtree of the ordinary
+Cayley tree of $F$.  At a nonroot vertex $t$ write
+$z_t$ for the color of its incoming tree edge, ignoring
+direction, and put $H_t=F(Y\setminus\{z_t\})$.
+Working from the leaves upwards, put
+\[
+          C_t=\left(\{t\}\ \cup\
+               \bigcup_{v\text{ child of }t} C_v\right) H_t .
+\]
+Every member of $C_t$ has reduced word beginning with
+$t$.  Indeed right multiplication by a word avoiding
+$z_t$ cannot remove the last letter of this prefix.
+Consequently the sets for distinct siblings are
+disjoint and no vertex of $T$ outside the branch of $t$
+belongs to $C_t$.
+
+\begin{prop}\label{fm:tree}
+There is a finite $\ell$-group quotient $G$ of $F$
+and a map $r:G\to T$ fixing $T$ after passage to $G$,
+with
+\begin{equation}\label{fm:line}
+                        r(g z)=r(g) z^{k(g,z)}
+                    \quad(g\in G,\ z\in Y)
+\end{equation}
+for integers $k(g,z)$.  The map can be taken equivariant
+for any permutations of $Y$ preserving $T$.
+\end{prop}
+\begin{proof}
+Keep all the disjointness and nonmembership assertions
+just proved on passing to a single truncated quotient
+as in Lemma~\ref{fm:product}.  This is possible because
+each $C_t$ is a finite union of translates of products
+of coordinate subgroups.  Intersection of two translates
+would put the difference of their translating elements
+in a product, taking the factors of one product in
+reverse order.  This criterion works in either group.
+
+The images of the $C_t$ containing $g$ now specify a
+unique initial path in $T$.  Let $r(g)$ be its endpoint,
+using the root for the empty path.  This fixes each
+$t\in T$.  The step from $g$ to $g z$ preserves membership
+in the images of all $C_t$ with $z_t\ne z$, by the
+right factors $H_t$.  Hence the tree path between the
+two assigned vertices uses only $z$, proving
+\eqref{fm:line}.  Truncation at a common degree is
+equivariant, and so is the whole construction.
+\end{proof}
+
+\subsection{A retraction on loop groups}\label{fm:retract}
+
+Let $q:X\to Y$ be a surjective letter map and put $K_q=\ker F(q)$.
+Write $K_q(T)$ for the subgroup whose projected paths
+stay in $T$.  For a positive step with actual letter
+$x$ and color $z=q(x)$, at state $g\in G$ output
+$x^{k(g,z)}$ and advance to $g z$.  A negative step
+uses the inverse output on the reverse transition.
+Start at the identity.  Denote the operation by $C_T$,
+suppressing the prime and the truncation degree.
+\begin{thm}\label{fm:main}
+The restriction $C_T:K_q\to K_q(T)$ is a retraction
+by group homomorphisms.  It commutes with all arrows
+inducing bijections of the color sets and carrying the
+specified trees to each other, using a common truncation
+degree.  It preserves the kernel for every refinement
+of $q$, and all lower central subgroups of each such
+kernel.  Every finite $\ell$-group reading of its
+output on $K_q(T)$ is controlled by a finite
+$\ell$-group reading of $F(X)$.
+\end{thm}
+\begin{proof}
+The transitions respect cancellation.  At every step
+the projected output follows the path in $T$ between
+the two vertices in \eqref{fm:line}.  Loops restart
+at the initial state, and on paths in $T$ every
+traversal is unchanged.  Naturality follows from
+Proposition~\ref{fm:tree}.  For a finer reading, any
+reverse pair that cancels after reduction of the
+intervening segment has opposite transitions with
+inverse outputs in that reading, proving preservation
+of the kernel.  The subgroup assertions follow by
+the homomorphism property.
+
+For the last assertion, use the non-tree basis of the
+loop group over $T$.  Each transition records a fixed
+word in this basis by reading the non-tree traversals
+of its output.  Their product on a loop gives its
+output in the basis.  For a reading in a finite
+$\ell$-group $P$, this records the transition products
+from every initial state in the group $P^G\rtimes G$
+with $G$ acting by translations.  This group is again
+a finite $\ell$-group.
+\end{proof}
+
+A single common reading thus has the conclusion of
+Corollary~\ref{lm:closure} with any finite transported
+rooted trees containing all prescribed paths, provided
+the subgroup $H$ there is stable under these folds for
+each prime.  In particular one can impose exact equations
+as there, and also exact membership in any of the finer
+kernels or their lower central subgroups.  To see this,
+test first in finite $\ell$-group quotients of the
+bounded loop groups modulo the specified depths and
+apply Theorem~\ref{fm:main} to the ambient finite tests.
+The resulting tuples lie in the intersection of $H$
+with the product of the bounded loop groups.  For a
+finite nilpotent test, combine the results for its
+different primes by taking powers and multiplying in
+this subgroup.  For each Sylow factor use a power
+congruent to one modulo its exponent and zero modulo
+the others.  The resulting tuple has all the desired
+coordinates.  The same finitely generated nilpotent
+coset argument as in Corollary~\ref{lm:closure} finishes
+the proof.
+
+The construction depends on the prime.  It also depends
+on the specified subtree.  For a finer reading it preserves
+the kernel, but in general the fold made at the finer
+reading need not preserve the coarser congruences.

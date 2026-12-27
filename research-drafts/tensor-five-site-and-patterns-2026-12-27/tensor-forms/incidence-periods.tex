@@ -1,0 +1,236 @@
+\section{Row and column scalings inside a component}
+\label{ipe:chapter}
+
+The next restriction on permutations applies to all the
+tables of Theorem~\ref{cp:all}. It uses more than the
+inner products of pairs of rows. We take all the mixed
+moments of several rows at a time, including the rows of
+a sparse matrix. The resulting obstruction to separating
+the two factors of a product is a group of diagonal
+scalings of the multiplier itself.
+
+At a primary matrix $M$ use its participating rows and
+columns. On any one support component $l$ write $A,B$
+for these two sets of letters. Form the group
+\begin{equation}\label{ipe:group}
+ \begin{split}
+ R_l=\{\,r\in\mu_m^A:\ &r_aM(a,b)=d_b M(a,\pi b)
+                          \quad(a\in A,\ b\in B)\\
+              &\text{for some }d\in\mu_m^B,\
+                              \pi\in\operatorname{Sym}(B)\,\}.
+ \end{split}
+\end{equation}
+Use $R_l^{\rm t}$ for the analogous group with the
+two sides interchanged. These groups are computed on the
+original matrices, with all repetitions of the letters.
+Both contain all constants. For $a_0\in A$ use the
+characters $\rho_a:r\mapsto r_a/r_{a_0}$ of $R_l$.
+
+Start with normalized comparisons as in
+\S\ref{ir:chapter}. For a nonzero row $V(y,-)$ of a
+state matrix with support $D$, write $[V(y,-)]_D$ for
+its class in the group $\mu_m^D/\mu_m$, quotienting by
+the constants.
+
+\begin{thm}\label{ipe:restriction}
+One can choose the product bijections simultaneously
+so that the following holds at every primary incidence.
+Fix a participating state $x$ at the rows of $U$, a
+component $l$ of $M$, and use all the transitions
+\[
+                    (a,x)\longmapsto(b_a,y_a)
+                                  \qquad(a\in A).
+\]
+The rows $V(y_a,-)$ have one common nonempty support $D$.
+There is a homomorphism
+\[
+       \langle \rho_a : a\in A\rangle
+                         \longrightarrow \mu_m^D/\mu_m,
+       \qquad \rho_a\longmapsto
+         [V(y_a,-)]_D/[V(y_{a_0},-)]_D .
+\]
+The assertion holds also for columns and for inverse
+transitions. One can still impose all the splittings
+in \S\ref{ip:comparison}, including the fiber sizes at
+zero coefficients used in \S\ref{ti:shared}.
+\end{thm}
+
+In particular if the two groups consist of constants,
+at each end the new state position in \eqref{ir:positions}
+depends only on the multiplier component and the old
+state position. This conclusion allows arbitrary rank,
+sizes and zeros within the component. For instance,
+both groups are constant on any component whose support
+graph is a tree with all row neighborhoods distinct
+and all column neighborhoods distinct. In fact the
+permutation in \eqref{ipe:group} preserves the column
+neighborhoods, so fixes each column in this example.
+The same argument uses only distinct neighborhoods
+on the appropriate side, without the tree assumption.
+
+\subsection{Splitting functions of several rows}
+
+In the proof of Theorem~\ref{al:equivalence} one can
+include observations on any finite list of elements of
+sorts, allowing repetitions. We will use a list of
+$J$-fixed rows at a single end of an edge. The observation
+has a support condition and a label in a torsion free
+abelian group there. Require that on products the support
+is the product of the supports, the labels multiply,
+and the product bijections preserve this information.
+Use a relation with entry one on the support and zero
+elsewhere. Include it and its labels in the splitting
+along with the original relations. Indeed the test
+moments and their multiplication are unchanged in form
+when the arguments of one occurrence are any finite list
+of specified elements. Identifying two elements of a
+test still gives such a list, with both positions retained.
+The number of supported tuples is read by a test with
+one fresh element per argument, taking an orbit with
+the indicated stabilizer at each. This gives the same
+injective-count proof. Thus the new bijections preserve
+each individual multiplier label on supported products,
+and therefore also each corresponding state label.
+This applies to any finite family of such observations.
+
+For a matrix $P$ with entries in $F$ write $N_i$ for
+the set of neighbors of its row $i$. Use the first
+observation on two rows with a common neighbor, labeled
+by the positive number
+\[
+                         \frac{|N_i\cap N_j|^2}
+                                        {|N_i|\,|N_j|}.
+\]
+It is multiplicative and equals one precisely at equal
+neighbor sets. For the state pair $(x,x)$ it equals
+one. Thus whenever two multiplier rows have a common
+neighbor, the corresponding two output state rows have
+the same nonempty support. Chaining in $l$ gives $D$
+as in the theorem.
+
+Take a nonempty list $i=(i_1,\ldots,i_s)$ of rows
+and integers $n_j$ with $\sum_j n_j=0$. Use the ring
+$R=\C[\Lambda^s]$ of \S\ref{pr:chapter} and the phases
+$\epsilon(u)=u/|u|$ of nonzero entries. Put
+\[
+ S_n(P;i)=
+  \sum_{b\in\bigcap_j N_{i_j}}
+      \left(\prod_j\epsilon(P(i_j,b))^{n_j}\right)
+                        [(\overline{P(i_j,b)})_j].
+\]
+Use the support $S_n\ne0$ and the label
+\[
+          S_n/S_0\pmod{\mathbb T}
+                    \quad\text{in }\operatorname{Frac}(R)^\times/
+                                   \mathbb T ,
+             \qquad \mathbb T=\{z\in\C:|z|=1\}.
+\]
+On this support $S_0$ is nonzero. All $S_n$ multiply
+since the sums over columns factor. The ring is a
+domain and the quotient group torsion free as in
+Lemma~\ref{pr:lift}. The product bijection at the
+opposite end simply permutes the columns in the sum.
+Use lists up to the number of multiplier rows and
+one lift of each exponent vector modulo $m$ of sum
+zero modulo $m$, with integer sum zero. This is finite.
+Use also the transposed observations.
+
+\begin{proof}[Proof of Theorem~\ref{ipe:restriction}]
+Use the simultaneous splitting just described. Take
+any $w,w'\in D$ and put
+\[
+                  r_a=V(y_a,w)/V(y_a,w')\in\mu_m .
+\]
+We claim $r\in R_l$. For every nonempty subset
+$I\subseteq A$ take as list the rows in $I$, with
+state list constantly $x$. Whenever $S_n(M;I)\ne0$
+the input state label is one by balance. At the
+output this state label is therefore one as well.
+For the state matrices the monomials are all the
+identity of the group, and $S_0=|D|$ at the output.
+Equality in the triangle inequality shows that all
+summands over $D$ have the same phase. Thus
+\begin{equation}\label{ipe:ann}
+           \prod_{a\in I}r_a^{n_a}=1
+                            \qquad\text{if } S_n(M;I)\ne0 .
+\end{equation}
+
+For clarity, take the multiset of column vectors of
+$M$ restricted to $I$, using the columns supported
+everywhere on $I$, and identify vectors differing by
+a constant in $\mu_m$. This multiset is invariant under
+entrywise multiplication by $(r_a)_{a\in I}$. Indeed
+fix the tuple of entries modulo $\mu_m$ and choose
+lifts in $F^\times$. Dividing by these lifts leaves a
+multiset on $\mu_m^I/\mu_m$. Its Fourier coefficients
+are exactly the coefficients of the specified monomial
+in the $S_n$, up to the nonzero phase factors of the
+lifts. The indicated balanced exponents give all
+characters. Equation \eqref{ipe:ann} proves invariance
+by Fourier inversion.
+
+We obtain the same assertion for the submultiset of
+columns with support \emph{exactly} $I$ by descending
+induction on $|I|$. Subtract the restrictions of the
+already invariant multisets with each strictly larger
+support. Matching the resulting columns for every
+$I$ gives precisely the permutation and factors in
+\eqref{ipe:group}. This proves the claim.
+
+Any multiplicative relation among the $\rho_a$ now
+holds on every vector $r$ just obtained. This says
+that the corresponding product of the normalized
+rows $V(y_a,-)/V(y_{a_0},-)$ is constant on $D$,
+which proves the homomorphism assertion. The same
+splittings work in reverse and at the columns.
+\end{proof}
+
+\subsection{Comparisons on component pairs}\label{ipe:pairs}
+
+Keep the positions, representatives, $K$ and $W^\pm$
+of \S\ref{ir:edge} induced by the actual matrices as
+in \S\ref{ip:comparison}. At each such position the
+nonzero rows or columns are identified just up to
+a factor in $\mu_m$. Suppose both groups on a
+multiplier component $l$ and its image component $l'$
+consist of constants. Here we fix also a support
+component $D$ of $W^-$, writing $D'$ for the new
+state component. The product components are exactly
+the pairs of components, by equalizing walk lengths
+as in \S\ref{cs:metric}. Thus the two position maps
+identify the product on $(l,D)$ with that on $(l',D')$.
+
+\begin{lem}\label{ipe:separate}
+On this product each position map has the form
+\[
+               (r,u)\longmapsto(\sigma(r),\tau(u))
+\]
+with bijections between the corresponding sets of
+positions of the components. The two multiplier
+bijections identify $K_l$ with $K_{l'}$ up to row and
+column factors in $\mu_m$.
+\end{lem}
+
+\begin{proof}
+The new state position depends only on the old state
+position, by Theorem~\ref{ipe:restriction} and the
+definition of a position. The same holds in reverse.
+Thus at each end we have a state bijection $\tau$
+and, for each $u$, a multiplier bijection $\sigma_u$.
+If two row states $u,v$ have a common state neighbor
+$w$, vary the multiplier column $t$ throughout $l$,
+keeping this $w$. Apply \eqref{ir:pair} to the same
+$r$ over $u,v$. The resulting rows of the multiplier
+at $\sigma_u(r),\sigma_v(r)$ are proportional by a
+root. Indeed the output column positions run through
+all columns of $l'$ by their bijection at $w$, the
+factor at the column is the same in the two equations,
+and the nonzero state entries and row factors are
+roots. As different row positions of $K$ are never
+root multiples, these two positions agree. Chain in
+$D$ to remove $u$ and do the same at the columns.
+Finally fix a supported state pair in \eqref{ir:pair}.
+The state entries are roots, so that equation gives
+the claimed projective equivalence of the two
+multiplier components.
+\end{proof}

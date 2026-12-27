@@ -1,0 +1,344 @@
+\section{Removing finite graphs and deciding the one-letter tests}
+\label{rpa:section}
+
+We apply Theorem~\ref{rwo:decision} even when some
+arguments of an occurrence have arbitrary finite
+transition graphs. These graphs may interact with
+unbounded covers in the \emph{same} occurrence.
+We use two ways of removing vertices, with different
+lifting properties.
+
+\subsection{Projecting a path condition}\label{rpa:finite}
+
+\begin{lem}\label{rpa:surj}
+Suppose a map $V\to U$ of connected finite graphs
+takes edges to edges and is surjective on incidences
+at each vertex. For prescribed endpoints in $V$
+and a finite group reading, the possible projected
+paths are specified among paths in $U$ by finite
+group readings. This is effective and holds for
+both ordinary and profinite paths.
+\end{lem}
+\begin{proof}
+The image of the group of loops at the first
+vertex has finite index. Indeed every walk from
+its image lifts, by local surjectivity. For based
+loops downstairs, walks lifting to the same endpoint
+give the same coset of the image, by returning
+along one of the lifts. Adding a finite group
+reading upstairs still gives a subgroup of finite
+index in the product of the group downstairs with
+that finite group. Use any path between the given
+vertices to translate this subgroup to the set
+of possible pairs of values.
+
+All subgroups here have computable finite generating
+sets by a spanning tree upstairs. For clarity,
+membership in a generated finite-index subgroup
+of the product can be specified effectively by a
+finite permutation action. Enumerate such actions,
+with a point fixed by the generators, and a word
+representative for each point in its orbit. Search
+in parallel for expressions in the subgroup generators
+for all the corresponding Schreier generators of
+the stabilizer, testing equality in the product.
+The coset action gives a successful choice. This
+gives the required readings, also after translation
+and imposing any finite condition on the second
+coordinate. The finite-index subgroup is open in
+the profinite topology. The corresponding compact
+image of profinite loops is the closure of the
+ordinary image, giving exactly the same test.
+\end{proof}
+
+For a finite graph covering with prescribed starting
+point there is also uniqueness of path lifts,
+including profinite lifts. Indeed the ordinary loop
+group maps isomorphically to the subgroup corresponding
+to the covering. It has finite index, so inherits
+the full profinite topology by passing to cores of
+finite-index subgroups. Apply this also to translates
+for paths with prescribed endpoints.
+
+\begin{prop}\label{rpa:reduction}
+Use either the comparisons of \S\ref{ig:comparison}
+or those of \S\ref{idg:index}, with finite catalogues
+of two kinds of variable labels.
+\begin{enumerate}
+\item Allow arbitrary connected lifts of a prescribed
+finite pattern whose colour functions pass the
+second test of \S\ref{rwo:patterns} at all lengths.
+They need not distinguish the vertices.
+\item Keep a prescribed actual finite graph, with no
+test on its colour functions.
+\end{enumerate}
+Use the usual actions, transition labels and local
+conditions of the chosen comparison. Use all stars
+with any specified allowed lists of argument labels
+and roles, allowing repetitions and identifications
+within a variable label as usual. Then existence
+of a discrepancy is decidable.
+\end{prop}
+\begin{proof}
+Use the path diagram of \S\ref{ipa:diagram} or
+\S\ref{idg:paths} for the labels of the first kind.
+For the second kind use the given graphs directly.
+At such a label take a bijection of the negative and
+positive fixed states, with a character at each negative
+fixed state, and inverse conventions at the positive
+ones. In all star graphs keep the vertices at these
+arguments, including nonfixed vertices. Test at all
+fixed states of these labels and the usual $C$ of
+\S\ref{ipa:diagram} for the first kind. Require the
+same paths or loops, with specified endpoints also
+at the arguments of the second kind, but impose
+projections of paths only at arguments of the first
+kind.
+
+To justify the diagram, use regular covers on just
+the first kind. The pullbacks in \S\ref{ipa:regular}
+work unchanged with the identity at all other
+arguments. The universal test \eqref{ipa:univ}
+uses only finite sorts with arbitrary repetitions,
+identifications and the given charges. A vertex in
+a star graph lifts with a singleton fiber at an
+argument of the second kind. Thus the loop criterion
+for assigning a nonzero value in the proof of
+Theorem~\ref{ipa:main} requires trivial projections
+only to labels of the first kind. The displacement
+and perfect matching argument applies at those
+labels, keeping the actual bijections and characters
+at the others. In particular it is valid on any
+mixed tuple, since \eqref{ipa:univ} held for every
+tuple of lifts at the first kind with any fixed
+states at the others. As in that theorem compactness
+gives the indicated diagram and conversely its
+solution gives the universal test at all large
+levels.
+
+We now decide the diagram. At each graph $T$ of
+the first kind identify vertices on a side having
+the same one-step function on colours. The resulting
+graph $T_0$ is a pattern. The output $b$ on an
+input $a$ determines the next function given $a$,
+by the reverse value $b\mapsto a$ and the length-one
+test. The same holds in reverse. Thus $T\to T_0$
+is a graph covering, with no change of colours.
+Actions descend by conjugation, and $T_0$ satisfies
+both tests of \S\ref{rwo:patterns}. The transition
+labels need not descend. For a displacement project
+to $T_0$ and require that it lift to the prescribed
+endpoints, a finite reading by Lemma~\ref{rpa:surj}.
+By uniqueness of lifting, equalities and fixedness
+of the original paths can now be tested on $T_0$
+when the original endpoints agree.
+
+At an unmarked component $V$ of a weighted star
+graph project its vertices and edges to the tuple
+of $T_0$ at the arguments of the first kind. If
+there are no such arguments, all tests in this
+component are finite group readings alone.
+Otherwise let $U$ be the image retaining just the
+projected vertices and edge tuples. Let $P$ be
+the projection to these arguments of the colour
+tuples having a nonzero $A$ entry at some choice
+of indices. The graph $U$ is a simultaneous pattern
+of Lemma~\ref{rwo:joint} with $P^-=P^+=P$, and
+$V\to U$ is surjective on incidences at every
+vertex. Indeed at \emph{any} preimage of a vertex
+and any tuple of incident letters in $P$ one may
+complete the letters and choose indices giving a
+nonzero entry on that side. The transitions at the
+preimage are available at these letters. Since
+the vertex is unmarked the edge belongs to $V$,
+using the inverse index permutations when starting
+on the positive side. Its projected edge tuple is
+already specified by the projected vertex and
+letters. Conversely every projected edge has
+incident letters in $P$ at both ends.
+
+For a path or loop test at $V$ check membership
+of the prescribed endpoints in this component.
+By Lemma~\ref{rpa:surj} the existence of a lift of
+a path in $U$ to $V$ with these endpoints and scalar
+is given by finite group readings. Its projections
+to the original $T$ are then determined by their
+starting vertices and their images in $T_0$.
+This also treats the identity projections of loops.
+Thus it suffices to impose the path comparisons
+on the graphs $U,T_0$, with finite readings.
+After enumerating the discrete choices, use
+Theorem~\ref{rwo:decision}, inverting the crossings
+starting on the positive side. This proves the
+proposition.
+\end{proof}
+
+In particular the same decision applies to the
+diagram of \S\ref{tp:condition} on given finite
+patterns passing the second test of
+\S\ref{rwo:patterns}. There the multiplier
+support gives $P$. On each unmarked component
+one may first normalize the scalar by a spanning
+tree so that the remaining edge values are in
+$\mu_m$, correcting for the prescribed endpoints.
+
+\subsection{Making the composition tests automatic}
+\label{rpa:compose}
+
+Use the local comparison of \S\ref{ppj:local}.
+Take a coordinate $j$ available there, with full
+letter projection to all the colours of its
+transition graph. The letters for this argument
+in the following lemma are the colours themselves.
+
+\begin{lem}\label{rpa:all}
+The second test of \S\ref{rwo:patterns} holds at
+$j$ in either of the following cases.
+\begin{enumerate}
+\item The relation $P$ passes Lemma~\ref{ppat:finite}
+at $j$.
+\item Use the splittings of Lemma~\ref{ppj:all}.
+The test of \S\ref{ppj:finite} gives agreement at
+one letter implying equality at $j$ for every
+retained $\mathcal H$.
+\end{enumerate}
+In the second case use the test on the plain
+relation without any optional restrictions, or
+include restrictions preserved under composition
+which hold for the actual one-step functions.
+\end{lem}
+\begin{proof}
+For the first test take two composites of equal
+length in \eqref{rwo:family}. At each of the $n$
+steps separately, start at one supporting state
+tuple on the starting side of that step. Follow
+two walks of the same length to reach the two
+desired states at $j$, using that all colours
+occur there, as in Proposition~\ref{ppat:sharp}.
+Reversals allow the lengths to be equalized.
+The function taking this history and one further
+input to the last output is a polymorphism of $P$.
+Use a separate history block for each step. Feed
+the last variable successively through the $n$
+polymorphisms, with the corresponding history
+blocks as their other inputs. This is again a
+polymorphism. Its two sections obtained by the
+two choices of histories at all steps are exactly
+the two composites at $j$.
+
+For the second test take the sets of tuples of
+one-step functions arising from the two state
+relations, as in Lemma~\ref{ppj:all}. Compose these
+sets coordinatewise in the prescribed alternating
+order with all choices independent. The resulting
+set of tuples of functions still passes the extension
+test of \S\ref{ppj:finite}. Indeed factor both
+prescribed boundary values there into the successive
+values from each set, use the extension test separately
+at each step, and compose the resulting assignments
+at every element of the test. At every occurrence
+this gives a tuple in the composite set. Each
+tuple preserves $P$. Its projection set at $j$,
+as the tuples vary, is the whole family
+\eqref{rwo:family}. This proves agreement at every
+length.
+\end{proof}
+
+\begin{thm}\label{rpa:grouped}
+Under the hypotheses of Proposition~\ref{ig:bounded},
+cancellation against arbitrary concise tensors is
+decidable. The same holds with the extension of
+its second alternative by the finite test of
+\S\ref{ppj:finite} as in \S\ref{ppj:applications},
+and with the rigid internal matrices of
+Corollary~\ref{iin:rigidtest}.
+\end{thm}
+\begin{proof}
+At variables used in the second alternative take
+the patterns of Proposition~\ref{ppat:sharp},
+with the splittings of \S\ref{ppj:applications}
+where needed. Lemma~\ref{rpa:all} applies, so
+the patterns satisfy the test for the first kind
+in Proposition~\ref{rpa:reduction}. Indeed their
+sets of one-step functions are unchanged. At all
+other variables use the actual bounded graphs in
+the proof of Proposition~\ref{ig:bounded}. That
+replacement leaves the variables of the first
+kind unchanged. Thus these finite catalogues
+suffice for all discrepancies. They use only
+allowed comparisons, so Proposition~\ref{rpa:reduction}
+and Theorem~\ref{ig:main} prove the assertion.
+\end{proof}
+
+For instance the partial Latin square test of
+Proposition~\ref{ppj:code} gives the second
+alternative at all three arguments when the three
+pair projections are connected and the colour
+projections are full. The other stars must of
+course also pass their tests. Neither a group law
+on the square nor a bound on the number of letters
+is needed.
+
+\subsection{Nonunique permutations of indices}\label{rpa:indices}
+
+Use $G=1$, full projections, \eqref{iin:condition}
+and the preliminary tests of \S\ref{idg:chapter}.
+Use the following two marks at each star, with one
+argument per specification.
+\begin{enumerate}
+\item For a bound on the pattern including transition
+labels use the marks of \S\ref{idg:propagate}, with
+the initialization of \S\ref{ppj:applications}
+if desired. One may also use
+Lemma~\ref{lts:fixed}.
+\item For agreement of colour functions use either
+of the relations $P_N,P_A$ of \S\ref{idg:propagate}
+projected to the colours alone. Require full
+projection to the indicated colour set and apply
+one of the tests of Lemma~\ref{rpa:all}. One may
+also mark when the output colour is independent
+of the state, for example by the lattice test
+of \S\ref{lts:test} with $R\le L_d$ in place of
+$R\le O_d$.
+\end{enumerate}
+The second mark gives the first as well when
+each pair of colours determines at most one
+allowed transition label in \eqref{idg:iso}
+with the chosen factors. Indeed one-step colour
+functions then give the labelled pattern by
+the construction of Proposition~\ref{ppat:sharp}.
+
+\begin{thm}\label{rpa:indicesmain}
+Suppose that at every argument either both marks
+are obtained or both colour flattenings of
+Corollary~\ref{idg:finite} are connected on their
+participating vertices. Then cancellation is
+decidable.
+\end{thm}
+\begin{proof}
+Use the simultaneous splittings of
+\S\ref{ppj:applications}. In the expanded alphabet
+there one may forget both the tags and the indices
+for the tests on the colours. Indeed the induced
+comparison on colour and state preserves the two
+support products with the colours projected in
+this way, by existence of a supported choice of
+indices. Thus one may include the additional
+boundary observations there for Lemma~\ref{rpa:all}.
+Returning to the chosen root functions by the tag
+cover, and keeping connected components, preserves
+the pattern bounds and the agreement test on colours.
+
+At every variable obtaining both marks use the
+labelled pattern bound for the first kind of
+Proposition~\ref{rpa:reduction}. The agreement
+of composites holds on this pattern since it has
+the same families of colour functions as its lift.
+The argument of Corollary~\ref{idg:finite} gives
+a bound on actual graphs at the other variables,
+using connectedness at their arguments and keeping
+the first variables unchanged. This gives finite
+catalogues and proves the result by
+Proposition~\ref{rpa:reduction} and
+Theorem~\ref{idg:main}.
+\end{proof}

@@ -1,0 +1,132 @@
+\section{A rational bit invisible to real comparison}\label{sec:norm}
+A single rotation cannot interpret arithmetic through its real
+orbit tests. Over $\Q$ it can supply the parity of an unbounded
+valuation as well as an angle. We first compute the arithmetic
+obstruction.
+
+\subsection{A biquadratic character}
+Let $F=\Q(\sqrt{145})$ and $K=F(\sqrt5)=\Q(\sqrt{29},\sqrt5)$. All
+decomposition groups of the biquadratic extension are cyclic. At 2, 145 is
+a square since it is 1 modulo 8. At 5, 29 is a square since it is 4 modulo
+5. At 29, 5 is a square by reciprocity. The other finite places are
+unramified, and everything splits at infinity. In particular at every
+place nonsplit in $F$, the element 5 is a square over the unique
+completion of $F$ there.
+Locally the algebra $K$ is a product of quadratic or trivial
+extensions, so every rational square is a norm at every place.
+
+\begin{lem}\label{lem:character}
+For any nonzero rational $t$,
+\[
+ t^2\in N_{K/\Q}K^\times
+ \quad\Longleftrightarrow\quad
+ \chi(t):=\prod_{v\ \mathrm{split\ in}\ F}(t,5)_v=1.
+\]
+Here $(\ ,\,)_v$ denotes the Hilbert symbol over $\Q_v$.
+\end{lem}
+\begin{proof}
+We give both directions of the symbol argument used in
+\cite[Theorem 9.1]{Forms}. If $z=N_{K/F}(c)$ has norm $t^2$ to $\Q$, Hilbert 90
+gives $z=t u/\tau u$ with $\tau$ nontrivial on $F$. Put
+$\epsilon_w=(u,5)_w$ at places of $F$. Above a nonsplit place these signs
+are automatically $+1$. Over a split place $v$ with places $w,w'$, the
+condition $(z,5)_w=(z,5)_{w'}=1$ is exactly
+$\epsilon_w\epsilon_{w'}=(t,5)_v$, since the two completions are the base
+and the symbols have order at most two. Hilbert reciprocity over $F$
+proves necessity.
+
+For sufficiency, choose all $\epsilon_w=1$ except for one negative place
+over each split $v$ with $(t,5)_v=-1$. There are finitely many negatives,
+an even number by hypothesis. Give each negative place invariant $1/2$ and
+each other place invariant zero. Brauer--Hasse--Noether gives a class over
+$F$ with precisely these local invariants. Its restriction to $K$ is
+globally trivial because each negative place is nonsplit in $K/F$ (5 is
+nonsquare there), and restriction multiplies local invariants by local
+degrees. The relative Brauer group of the cyclic extension $K/F$ consists
+of the cyclic classes $(u,5)$, so choose $u\in F^\times$ realizing exactly
+those signs. Then $(tu/\tau u,5)$ vanishes everywhere over $F$, hence is
+globally trivial. The cyclic norm criterion gives $tu/\tau u=N_{K/F}c$ for
+some $c$. Taking norms to the ground gives $t^2$. See \cite{ClassField}
+for the class field theory used here.
+\end{proof}
+
+\subsection{A rotation on which the character counts factors of two}
+Use $j^2=-5$ and put
+\[
+ \eta=10+3j,\qquad N(\eta)=145,\qquad
+ \xi=\eta/\bar\eta=\frac{11+12j}{29},\qquad
+ \eta^n=X_n+jY_n.
+\]
+The eigenvalues $\xi,\bar\xi$ are nontorsion by their nonintegral rational trace $22/29$. Write
+\[
+ C_n+jD_n=\xi^n=\frac{X_{2n}+jY_{2n}}{145^n},\qquad
+ t_n=D_n/C_n=Y_{2n}/X_{2n}.
+\]
+The rational update is
+$\frac1{29}\begin{pmatrix}11&-60\\12&11\end{pmatrix}$, starting at
+$(11/29,12/29)$. For $n>0$ neither coordinate vanishes, since vanishing
+would make $\xi$ torsion.
+In this section time $n$ starts at $1$. It corresponds to index
+$n-1$ of a linear reading.
+
+\begin{thm}\label{thm:parity}
+For all $n\ge1$, writing $n=2^k m$ with $m$ odd,
+\[
+ v_2(t_n)=k+2,\qquad \chi(t_n)=(-1)^{k+1}.
+\]
+In particular $t_n^2$ is a global norm from $K$ precisely when
+$v_2(n)$ is odd.
+\end{thm}
+\begin{proof}
+First, $Y_m$ is odd, and $v_2(X_m)=1$. In the binomial expansions the
+terms with zero and one factor of 10 respectively give $3^m(-5)^{(m-1)/2}$
+and $10m3^{m-1}(-5)^{(m-1)/2}$, with the other terms having at least two
+more factors of 10. The identities
+\[
+ X_{2s}=X_s^2-5Y_s^2,\qquad Y_{2s}=2X_sY_s
+\]
+show that $X_{2m}$ is odd and $v_2(Y_{2m})=2$. Every subsequent doubling
+keeps the real part odd and adds one to the other valuation. This proves
+the first identity and gives $(t_n,5)_2=(-1)^{k+2}$, because
+$\Q_2(\sqrt5)$ is the unramified quadratic extension. The place 2 splits
+in $F$, so this term is included in $\chi$.
+
+At 5 the term with no factor of 10 in $Y_m$ has uniquely least valuation. Indeed
+\[
+ Y_m=3^m(-5)^{(m-1)/2}(1+5a),\qquad a\in\Z_5.
+\]
+Replacing two factors of $3j$ by two of 10 adds at least one power of 5.
+Thus $(Y_m,5)_5=(3,5)_5=-1$ since $(-5,5)_5=1$ and 3 is nonsquare modulo
+5. This place is nonsplit in $F$, so it enters only by reciprocity on
+$Y_m$.
+
+Use $(a/q)$ for the Legendre symbol. Take an odd prime $q\nmid145$ with $(5/q)=-1$. In the quadratic étale
+algebra $\mathbb F_q[j]$, the norm-one torus has cyclic group of order
+\[
+ q-(-5/q)=q+(-1/q)\equiv 2\pmod4.
+\]
+This includes the split case with $q-1$ elements. The reduction of $\xi$
+is a square in this group precisely when $(145/q)=1$. In fact a square
+root $c$ in the norm-one group makes $\eta/c$ fixed by conjugation because
+$\eta/\bar\eta=c^2=c/\bar c$. Its norm is 145, which is then a square.
+Conversely divide $\eta$ by a square root of 145 to obtain such a $c$.
+Since the group order is twice an odd number, squares are exactly the
+odd-order elements.
+
+We have $q\mid Y_s$ iff $\xi^s=1$ and $q\mid X_s$ iff $\xi^s=-1$ after
+reduction, since $\eta$ is invertible modulo $q$. In particular $q\nmid
+X_{2n}$. If $q$ splits in $F$, then $\xi$ has odd order, so $q\mid Y_{2n}$
+iff $q\mid Y_m$, and the valuations agree by repeated doubling since
+$q\nmid X_s$ whenever $q\mid Y_s$. Conversely any such $q\mid Y_m$ splits
+in $F$ because $m$ is odd. Consequently the product of the odd-place terms
+of $\chi(t_n)$ is precisely
+\[
+ \prod_{q\ \mathrm{odd},\ q\ne5}(Y_m,5)_q
+   =(Y_m,5)_2 (Y_m,5)_5=-1.
+\]
+Here 29 contributes trivially since 5 is a square there, 5 is nonsplit in
+$F$, every odd unramified inert prime contributes the parity of the
+valuation, and the real symbol is trivial. The last equality uses
+reciprocity and oddness of $Y_m$. Multiplying by the term at 2 proves the
+claim.
+\end{proof}

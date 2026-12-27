@@ -1,0 +1,90 @@
+\section{A site of size two}\label{sec:pencils}
+A \emph{simultaneous comparison} of two lists asks for one triple
+of invertible site maps carrying the first list to the second in
+order. Length one includes both the fixed target and the comparison
+of two moving samples. The maps at different sites remain independent.
+
+\begin{thm}[Matrix pencils, any fixed list length]\label{thm:pencils}
+Suppose a site has size at most two. For rational semisimple linear
+readings, every rational simultaneous comparison is effectively
+Presburger on the indices, including in the presence of fixed
+rational tensors. The same is true of regular rational readings on
+finitely generated progressions in semiabelian varieties over $\Q$.
+In particular adjoining any finite menu of these relations to
+addition gives a decidable first-order theory.
+\end{thm}
+\begin{proof}
+Use ordinary tensor coordinates, dualizing the appropriate maps for
+products. First work over $\overline{\Q}$. With one site of size two,
+project the transporter of the lists to $\mathrm{PGL}_2$ at that
+site. Its image $C$ is empty or a coset of a closed subgroup. Indeed
+a nonempty transporter is a translate of a stabilizer and the image
+of an algebraic group homomorphism is closed.
+
+Every geometric connected component of $C$ is the invertible part
+of a projective linear space in $\mathbb P(\mathrm{Mat}_2)$.
+To see this, conjugate the identity component of the group.
+A proper connected subgroup has dimension at most two, hence is
+solvable. Triangularize its connected inverse image in $\GL_2$.
+In dimension two in the projective group it is a Borel. In
+dimension one it is a torus or a unipotent group. Together
+with the trivial and full groups, these give the invertible loci
+in the spaces of upper triangular, diagonal, equal-diagonal
+upper triangular, scalar and arbitrary matrices, respectively.
+Conjugation and translation preserve linearity.
+
+A rational projective point of $C$ lifts to a rational comparison.
+Choose its rational matrix representative and absorb the choice
+of scalar in a second site. With the first map fixed the remaining
+equations are simultaneous left-right equivalence of matrices.
+After moving one map to the other side they take the form
+$P X_i=Y_i Q$ on the resulting slices. A rational linear solution
+space containing an invertible pair over $\overline{\Q}$ contains
+one over $\Q$, by density. The same argument treats a singleton
+site directly. Thus the required condition is exactly that some
+geometric component of $C$ be Galois invariant. A rational
+point singles out its component, and in the converse direction
+the associated rational linear space has rational invertible
+points.
+
+This is a finite choice uniformly in the lists. In the disjoint
+union of the Grassmannians of nonzero subspaces of $\mathrm{Mat}_2$
+take the $L$ with
+\[
+ \det|_L\not\equiv0,\qquad
+ \mathbb P(L)\cap\mathrm{PGL}_2\subseteq C,
+ \qquad L\text{ maximal with these properties}.
+\]
+These conditions are constructible over $\Q$ by elimination over
+algebraically closed fields, including the projection defining $C$.
+They select precisely the component spans. Indeed the displayed
+nonempty open of $\mathbb P(L)$ is irreducible so lies in a
+single component. A rational lift in this finite-fiber relation
+therefore decides the original comparison.
+
+Pull the relation back to the product of the input semiabelian
+varieties. Stratify it into finitely many locally closed pieces over
+$\Q$, each quasi-finite over that product. By
+\cite[Corollary 1.2]{Lifts} the indices admitting rational lifts
+are effectively finite Boolean combinations of affine sublattices.
+This is where the rational lift theorem, using the effective
+truncated Vojta inequality of OpenAI \cite{Vojta}, enters. In the singleton
+case simply pull back the constructible geometric condition and
+apply the same result to locally closed immersions.
+
+For an invertible rational semisimple update $M$, the algebra
+$\Q[M]$ is finite étale. Its group of units is a rationally
+defined torus, and $g\mapsto Lgv$ is regular. Separate the
+initial index if $M$ has a zero eigenvalue and use its invertible
+part thereafter. Multiple readings are accommodated by products
+and restriction to the natural numbers by Presburger inequalities.
+\end{proof}
+
+Two useful special cases cost less. For a connected geometric
+stabilizer the nonempty image $C$ is connected, so geometric
+comparison of rational lists already suffices in these formats.
+Over an algebraically closed comparison field in \emph{every}
+format, constructibility alone and the immersion case in the
+proof give the same Presburger conclusion. In particular, merely
+increasing the number of shared changes over an algebraically
+closed field cannot account for arithmetic along these readings.

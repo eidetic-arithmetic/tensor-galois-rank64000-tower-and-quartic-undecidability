@@ -1,0 +1,120 @@
+\section{Preserving finite readings when gluing on a support}
+\label{rt:section}
+
+Keep the notation and hypotheses of
+\S\ref{mr:section} on $V,U,p_i,N_i,b,c,t$, with
+$m\ge2$. We no longer distinguish one index.
+Take readings $q_1,\ldots,q_m$ adapted to a common
+free basis of $F(S)$ such that
+\begin{equation}\label{rt:joins}
+                    q_i\vee q_j=z_{ij}
+                                 \qquad(i\ne j)
+\end{equation}
+as kernels. Use
+\[
+       d=(m-1)(2c^2b+1),\qquad
+       D=a^{\circ(m-1)}(d+t-1)
+\]
+with $a$ as in Theorem~\ref{pftr:main}.
+
+\begin{thm}\label{rt:glue}
+For any finite group reading $\chi$ on the ambient
+actual words there exists a finite group reading
+$\omega$ on the ambient tagged words with the
+following property. Suppose $u_1,\ldots,u_m\in U$
+satisfy
+\[
+            u_i u_j^{-1}\in I_{z_{ij}}(D)J_t
+                         \quad(i\ne j)
+\]
+and all have the same $\omega$ value. Then there is
+an $h\in V_S$ such that
+\[
+              h(\pi u_i)^{-1}\in K_i,\qquad
+              \chi(h)=\chi(\pi u_i)
+                               \quad(1\le i\le m).
+\]
+For $m=3$ this applies to every triple of partitions.
+\end{thm}
+
+\begin{proof}
+The distribution and pair constructions of
+Theorem~\ref{pftr:main} work throughout with
+$I_q(n)J_t$ by the argument of
+Corollary~\ref{tsp:bounded}. For the pair
+construction one obtains a single function
+$A:U^m\to U$ choosing the common word at depth
+$d+t-1$. Here there is no choice depending on a
+membership test. Indeed in the induction of
+Corollary~\ref{dg:pair}, start with the previous
+common word $v$ and put $w=v u_m^{-1}$. At
+$\kappa=q_m$ use the successive replacements
+$w\mapsto wT(w)^{-1}$ in
+\S\ref{pftr:section}, for the other readings.
+The resulting $w'$ lies in
+$\bigcap_{j<m}(I_{q_j}(d+t-1)J_t)$ and is
+congruent to $w$ modulo $I_{q_m}(d+t-1)J_t$,
+provided the required pair conditions hold.
+Use $(w')^{-1}v$ for the new common word.
+These formulas define $A$ on all tuples and
+give $A(u,\ldots,u)=u$ since $T(1)=1$.
+By Proposition~\ref{pftr:continuous} every
+ambient finite reading of $A$ is controlled by
+ambient finite readings of the inputs.
+
+For each $i$ take the reading $\theta_i$ of
+Theorem~\ref{mr:main} for $q_i$, which satisfies
+\eqref{mr:kernel} by \eqref{rt:joins}. Combine
+them with $\chi\pi$ in a single reading, and
+choose $\omega$ to control both this reading and
+its value after $A$, taking the same product of
+input readings at every position. If the inputs
+agree in $\omega$, the output $u=A(u_1,\ldots,u_m)$
+has the same readings under every $\theta_i$
+and $\chi\pi$ as each input, by comparison with
+a constant tuple. Moreover $u_i u^{-1}$ belongs
+to $I_{q_i}(d+t-1)J_t$. It follows that
+\[
+             \pi(u_i u^{-1})=a_i b_i,\qquad
+             a_i\in K_i,\qquad
+             b_i\in W_i\cap\ker\chi .
+\]
+Use $h=(\prod_i b_i)\pi(u)$. Modulo $K_i$ only
+$b_i$ contributes to the correction, and the
+entire correction is trivial under $\chi$.
+For the last statement take the basis and
+readings of Lemma~\ref{tsp:basis} and
+\eqref{tsp:q}.
+\end{proof}
+
+\begin{cor}\label{rt:closure}
+Let $\mathcal D\subseteq U^m$ consist of tuples
+satisfying the pair conditions of
+Theorem~\ref{rt:glue}. If its ambient profinite
+closure contains $(x,\ldots,x)$, then for any
+finite list of ambient readings one can choose
+$(u_i)\in\mathcal D$ matching the requested
+readings of $x$, with a common $h$ as in the theorem
+matching any given finite list of ambient readings
+of $\pi(x)$.
+\end{cor}
+\begin{proof}
+Use the product of the readings on actual words
+for $\chi$. Include $\omega$ and $\chi\pi$ among
+the readings to retain on the tagged words and
+apply the theorem. The projection $\pi$ on the
+ambient groups is a product of letter maps and
+thus extends to their completions.
+\end{proof}
+
+A sufficient condition for \eqref{rt:joins} can
+be stated using only the joins. Suppose they
+are adapted to a common free basis. For each
+basis element make a graph on the $m$ indices,
+with an edge $ij$ when the element survives
+in $z_{ij}$. Suppose the vertices incident with
+edges form a clique in each such graph. For
+$q_i$ retain an element if and only if $i$ is
+incident with an edge in its graph. An element
+then survives in both $q_i,q_j$ precisely when
+it survives in $z_{ij}$, proving \eqref{rt:joins}.

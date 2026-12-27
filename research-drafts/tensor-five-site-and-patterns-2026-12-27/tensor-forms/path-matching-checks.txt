@@ -1,0 +1,10 @@
+rank-three signed C2 x C3 flows: 36 starts across twisted, pure and wrong-degree cases
+  two path matchings with the twist; all 3 loop weights occur, each with 2 level-3 arrows
+  removing the C2 twist or changing one pair degree prevents matching
+multiple term occurrences: 8 starts with matching pair degrees and C2 loop changes
+  adding a C3 coefficient twist defeats the matching although total unweighted arrow counts agree
+equivariant X and Y with different actions: 20 starts
+  the same premise permutation gives an obstruction on X,Y and a matching on the coefficient products
+four-site incidence: 32 starts on all six trivial-action auxiliary types of at most two edges
+  identity start cannot factor through the point quotient, but its class contains a constant target
+  subtracting quotient classes recovers direct injective counts with compatible triangle and full paths

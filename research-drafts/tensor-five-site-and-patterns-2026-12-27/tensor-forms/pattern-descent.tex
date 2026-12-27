@@ -1,0 +1,224 @@
+\section{Descent using pairs and finite-index directions}
+\label{pdes:section}
+
+We give a reduction involving only smaller local
+alphabets in the comparisons. The condition for
+applying it can be evaluated on the letters alone.
+
+Call the rank of an exact pattern diagram the
+largest number of classes at any occurrence,
+that is, the largest image size of an incident
+letter function from a variable. Use rank zero
+if there are no comparisons or prescriptions.
+At a variable $i$ retain among its distinct
+partitions those maximal for fineness. Denote
+this antichain by $M_i$. Draw a graph on $M_i$
+by joining $p,q$ when their join has at least
+two classes.
+
+\subsection{The test on alphabets}
+
+Rank zero passes. At positive rank, require
+these graphs to have maximum degree at most
+one. The singletons and pairs of their connected
+components will be the groups at the variable.
+Apply \S\ref{pblk:section} on letters to form
+the split comparisons and the alphabets $D$
+of the blocks. For each partition $p$ at $i$
+write $v_{i,p}$ for the projection from its
+block. In the following rules just use the
+letter map $D\to A_i/p$, where $A_i$ is the
+alphabet of $X_i$.
+
+\begin{enumerate}
+\item For every partition $q$ outside $M_i$,
+choose a $p\in M_i$ refining $q$. Compare
+$v_{i,q}$ with the image of $v_{i,p}$ under
+$A_i/p\to A_i/q$.
+\item For every pair $p,q$ in a group at $i$,
+compare the two images of $v_{i,p},v_{i,q}$
+in $A_i/(p\vee q)$.
+\end{enumerate}
+
+These are the new comparisons. A prescribed
+block or one with empty $D$ supplies just a
+constant in them, with no variable of its own.
+Ignore comparisons between constants for the
+test on alphabets. Keep all the other comparisons,
+including with constants. In the first rule
+$|A_i/q|<|A_i/p|$. In the second the join has
+fewer classes than each member by incomparability.
+Thus the new rank is strictly smaller. Require
+the new list to pass the same test. Any successful
+choices in the first rule suffice. This recursion
+on finite lists terminates whether or not it
+succeeds.
+
+\begin{thm}\label{pdes:main}
+For any exact pattern diagram passing the test,
+ordinary solutions are dense in the profinite
+solutions. Existence in either category is
+decidable, including arbitrary prescribed finite
+readings.
+\end{thm}
+
+The reduction will use different finite covers
+for different finite readings. They all give
+the same test on letters. In particular one can
+apply the lower rank assertion with additional
+finite readings introduced during the proof.
+
+\subsection{The grouped comparisons}
+
+At a fixed source $X_i$ give each group of
+$M_i$ its own copy of the original path $w_i$.
+For a maximal partition use this copy as witness
+for $v_{i,p}$. For every partition outside $M_i$
+use the copy from its chosen refinement as
+witness for that projection too. Impose the
+original comparisons with these choices. Call
+this the grouped diagram. Any profinite solution
+$x$ of the original system gives a solution of
+the grouped one by repeating coordinates.
+
+\begin{lem}\label{pdes:grouped}
+If the new list in the test on alphabets has
+the density conclusion for all patterns of
+that form, the grouped diagram has the density
+conclusion.
+\end{lem}
+\begin{proof}
+Fix a profinite solution of the grouped diagram
+and any finite readings of it to retain. On each
+copy of $X_i$ impose its readings by a connected
+finite cover with specified endpoints. Denote
+the covered copy by $X'$. Its two or one maximal
+projections use the corresponding patterns
+$Y'_p\to Y_p$ of \S\ref{pblk:section}, which
+are finite covers. We use the original blocks
+of the split comparisons on the $Y_p$.
+
+By Lemma~\ref{pblk:lift} take block paths mapping
+to the profinite projections of the given solution.
+Every component of the first rule in the test
+now has its actual path interpretation using
+the map $Y_p\to Y_q$. Equality there is exactly
+the required compatibility of the projection
+at $q$ with its chosen witness at $p$. It remains
+to ensure that the maximal projections of a group
+come from the same path of $X'$.
+
+For every maximal projection $v_{i,p}$ first
+require its lift to $Y'_p$ with the specified
+endpoints. This can be done on each block by
+taking one connected finite cover of the block
+pattern with endpoints prescribed. Indeed
+pull back every required cover along the block
+projection and take their fiber product, using
+the component of the tuple of initial lifts.
+Prescribe the final tuple over the given endpoint.
+These lifts are continuous on the path sets with
+the specified endpoints, by the finite-index
+description of covers. In the case of an already
+prescribed block simply use its actual lift.
+The given profinite solution ensures that the
+lifts in question exist. All these covering
+operations keep the block alphabets.
+
+For a singleton, the one lifted path is enough,
+since $X'\to Y'_p$ is onto on loop groups.
+For a pair, apply Theorem~\ref{pelim:pair} to the
+two projections of $X'$ to $Y_p,Y_q$. In addition
+to the lifts just imposed, it requires equality
+in the join pattern and a finite test on the
+lifted paths. The equality is precisely the
+second rule, with the actual pattern maps to
+the join, by Theorem~\ref{pker:finite}. The
+extra test gives only finite readings on the
+block paths. In particular it does not increase
+the rank. When a block path is prescribed, each
+of its images is the indicated ordinary path
+for the new prescription.
+
+This gives the new list with exactly its stated
+letter maps, finite conditions and possibly
+checks between ordinary constants. The latter
+hold at the given point. By the lower rank
+hypothesis choose ordinary paths solving the
+new comparisons and retaining the required tests.
+Use the singleton and pair conditions to obtain
+ordinary witnesses in all the $X'$. The first
+rule gives their other projections. All the
+split comparisons hold by construction of the
+blocks, so we have an ordinary grouped solution
+with every specified reading.
+\end{proof}
+
+\subsection{Combining the groups}
+
+\begin{proof}[Proof of Theorem~\ref{pdes:main}]
+Proceed by induction on rank, the case of no
+conditions being immediate. Any finite readings
+desired in the answer can be absorbed at the
+outset in the original $X_i$ by fixing their
+values at the given profinite solution and
+passing to finite covers. These do not change
+the test. Ignore variables without occurrences.
+
+By Lemma~\ref{pdes:grouped} the repeated point
+belongs to the ambient closure of the ordinary
+grouped solutions $S$. Choose one ordinary
+reference path at each $i$, using it for every
+copy, and divide on the right by it. The set
+$S$ in these loop coordinates is a coset of
+a subgroup of the product of the finitely
+generated free loop groups. In fact the two
+varying parts in a comparison are homomorphisms,
+and after translation by a solution they have
+to agree. This also applies to a prescription
+with the second homomorphism trivial.
+
+Write $L_i$ for the loop group at the start
+in $X_i$. For $p,q\in M_i$ in different groups,
+$K_p K_q$ has finite index in $L_i$ by
+Theorem~\ref{pker:finite}. Indeed the join has
+one class, so the connected join pattern has
+just one edge. At the repeated profinite point
+all the corresponding coordinates are equal.
+Apply Lemma~\ref{xr:direction} to $S$ with the
+two projections to $L_i$ for every such pair,
+using the finite-index normal subgroup $K_pK_q$
+and depth $b_{|M_i|}(1)$ of
+\cite[Theorem~13.4]{Cancellation}. This gives
+one ordinary grouped solution in which the
+differences between copies belong to all these
+lower central subgroups.
+
+For each $p\in M_i$ use the loop coordinate
+of its group as $a_p$. Within a group the
+$a_p$ are identical. Consequently every pair
+satisfies the hypotheses of the simultaneous
+gluing theorem just cited. It gives one loop
+whose projection at every $p$ is exactly that
+of $a_p$. Restore the reference path. All other
+projections follow by factorization through
+their chosen maximal refinements, so this
+is an ordinary solution of the original system.
+The initial covers give the prescribed readings,
+proving density.
+
+Finally enumerate ordinary paths, and in
+parallel test increasingly fine finite quotients.
+For example at each variable and target take
+the quotient of its loop group by the intersection
+of kernels of all maps to groups of order at
+most $n$. These levels respect all homomorphisms
+and are effective by finite tables, using
+reference paths for the endpoint changes.
+Include the prescribed finite readings from
+sufficiently large levels on. Failure at any
+level gives nonexistence. Success at every
+level gives a profinite solution by compactness,
+hence an ordinary one by density. One search
+therefore terminates.
+\end{proof}

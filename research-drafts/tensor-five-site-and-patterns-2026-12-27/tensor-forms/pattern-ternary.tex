@@ -1,0 +1,39 @@
+\section{Applications of the ternary case}
+\label{pter:section}
+
+\begin{cor}\label{pter:diagrams}
+In the diagrams of \latePC{incidence-paths}{76.1}
+and \latePC{index-paths}{79.3}, suppose each
+individual pattern has at most three local colors.
+The existence tests are decidable, and any solution
+can be matched by an ordinary solution in all
+specified finite readings. There is no restriction
+on the number of arguments at a star or on the
+number of index values.
+\end{cor}
+\begin{proof}
+Use the pattern maps of \S\ref{pelim:section},
+fixing the finite choices and reversing positive
+side requirements as in \S\ref{psmall:section}.
+Every projection at a simultaneous witness acts
+on its local labels $(p,j)$ by retaining just
+the color at one argument. Thus all occurrences
+use at most three colors. The action comparisons
+and scalar tests were accounted for there as
+well. Apply Theorem~\ref{plin:main}.
+\end{proof}
+
+In the recursive test of \S\ref{pdes:section}
+one may now accept every list of rank at most
+three immediately. For example, the diagrams
+of \latePC{template-paths}{53.2} are decidable
+also when the individual alphabets have at most
+four letters. Indeed each witness has at most
+two maximal partitions and the individual paths
+have just the identity reading, so the first
+step of that test applies. The remaining rank
+is at most three. This argument includes the
+same density conclusion. In all these applications
+the decision concerns the given finite diagrams.
+To deduce cancellation one needs a result
+ensuring that the patterns in use suffice.

@@ -1,0 +1,292 @@
+\section{Combining lifts with a prescribed projection}
+\label{plft:section}
+
+Here is the additional gluing argument needed when
+a ternary projection has more than one binary
+coarsening. Use $[K,{}_s J]$ for the iterated
+commutator with $s$ entries from $J$, starting
+with $K$ for $s=0$.
+
+\begin{lem}\label{plft:lemma}
+Let $L$ be free and $K\lhd L$ with $L/K$ free.
+Take $m\ge2$ normal subgroups $N_i\ge K$ with
+$N_i N_j$ of finite index in $L$ for all
+distinct $i,j$. Put
+\[
+            J=\bigcap_{i\ne j}N_i N_j,\qquad
+            s=2n(m-1) \qquad(n\ge1).
+\]
+Suppose $u_i\in L$ have a common image in $L/K$
+and
+\[
+                   u_i u_j^{-1}\in\gamma_{s+1}J
+                                            \quad(i\ne j).
+\]
+Then some $u\in L$ has that same image and
+$u u_i^{-1}\in\gamma_n N_i$ for every $i$.
+\end{lem}
+\begin{proof}
+The group $J$ contains $K$ and $J/K$ is free
+as a subgroup of $L/K$. Lift a basis to get a
+section with image $B$. Then
+\begin{equation}\label{plft:intersection}
+               K\cap\gamma_{s+1}J=[K,{}_s J].
+\end{equation}
+Indeed, writing $E_j=[K,{}_{j-1}J]$, the usual
+commutator identities give
+$[E_i,\gamma_j J]\subseteq E_{i+j}$. Induct
+on $j$, using the three subgroups lemma with
+$E_i,\gamma_{j-1}J,J$ and the inductive bounds
+on $[E_{i+1},\gamma_{j-1}J]$ and
+$[[E_i,\gamma_{j-1}J],J]$. Now
+$\gamma_j J=E_j\gamma_j B$ by induction, expanding
+the next commutator with $J=KB$ and using
+$[\gamma_j B,K]\subseteq E_{j+1}$. Intersecting
+with $K$ gives \eqref{plft:intersection}.
+
+For each $i$ we have
+\begin{equation}\label{plft:expand}
+ [K,{}_s J]\subseteq
+       (K\cap\gamma_n N_i)
+          \left(K\cap\bigcap_{j\ne i}\gamma_n N_j\right).
+\end{equation}
+Assign $2n$ entries from $J$ to each $j\ne i$
+and bound them by $N_i N_j$. Expand the iterated
+commutator using the product identities for
+normal subgroups. Every resulting factor lies
+in $K$. If at least $n$ entries from $N_i$
+occur it lies in $\gamma_n N_i$. Otherwise
+there are at least $n$ entries from every $N_j$
+with $j\ne i$. These counts use normality
+of all the lower central subgroups to ignore
+other entries. This proves \eqref{plft:expand}.
+
+Use $t=u_1$. By \eqref{plft:intersection}
+write $u_i t^{-1}=b_i c_i$ with $b_i,c_i$
+in the respective factors of
+\eqref{plft:expand}. Then
+$u=(\prod_i c_i)t$ works by normality.
+\end{proof}
+
+\subsection{First keep all the projections}
+
+Return to Theorem~\ref{plin:main}, with a fixed
+profinite solution $x$. Use the maximal antichains
+$M_i$ of \S\ref{pdes:section}. For every $n\ge1$
+we claim that the repeated point lies in the
+ambient closure of tuples of ordinary paths
+$u_{i,p}$, one per $p\in M_i$, with the following
+properties.
+\begin{enumerate}
+\item The original comparisons and prescriptions
+hold using these copies. For a nonmaximal
+occurrence use a fixed choice of a refining
+member of $M_i$.
+\item For distinct $p,q\in M_i$ with binary
+join $\lambda$, require
+\begin{equation}\label{plft:high}
+                       u_{i,p}u_{i,q}^{-1}
+                             \in\gamma_n K_\lambda .
+\end{equation}
+\end{enumerate}
+Here and below an occurrence with partition
+$p$ reads the indicated path under the original
+map at that occurrence.
+
+To prove the claim we can pass to arbitrary
+connected finite covers of the $X_i$ with
+endpoints prescribed by $x$, then prove existence
+in these covers. Indeed this retains any desired
+finite tests of all the copies simultaneously.
+The partitions are unchanged, and the kernel
+for $\lambda$ in the cover maps into the original
+kernel. Work from now on with the patterns and
+blocks for these covers.
+
+Consider \eqref{plin:stage}. The repeated
+solution with $a_{i,\lambda}=x_i$ and the
+block projections of $x$ at all $v_{B,d}$ is
+profinite, by Lemma~\ref{pblk:lift}. By
+Proposition~\ref{plin:stage-thm} it is in the
+ambient closure of its ordinary solution coset.
+We can require a single common path $v_B$ in
+place of all the $v_{B,d}$ and still have this
+closure assertion for the repeated point.
+To prove it, two distinct partitions $d,e$
+at one block have one-class join because each
+has at most two classes. Their kernels have
+finite-index product by Theorem~\ref{pker:finite},
+also when one kernel is the entire loop group.
+Each two-class kernel is realized by the binary
+map at one of its comparisons, and depends only
+on the partition. Include a finite-index test
+kernel as one further direction for this block,
+using a duplicate of the first path for this
+direction. All pairs have finite-index product.
+
+Choose a common reference path at each block.
+As in the proof of Theorem~\ref{pdes:main},
+apply Lemma~\ref{xr:direction} at all pairs with
+the products of their kernels, this time at
+depth $b_r(n)$ where $r$ is the number of
+directions at that block. The profinite
+coordinates agree exactly. Keep also the
+desired finite readings of all the variables.
+By \cite[Theorem~13.4]{Cancellation} there
+is a single ordinary $v_B$ congruent to the
+path for each $d$ modulo $\gamma_n K_d$ and
+retaining the extra finite reading. At a
+prescribed block use that path itself, and at
+a block with no such comparisons simply
+approximate its profinite value by any paths
+with the specified readings. The maps
+$r_{i,p}$ take $K_d$ into $K_h$, so all of
+\eqref{plin:stage} survives. This proves the
+closure assertion with one path per block.
+
+\subsection{Exact lifts and their finite tests}
+
+Add, for every ternary $p$ and every $\lambda$
+under it in the system, a separate path
+$u_{i,p,\lambda}$ in $X_i$ satisfying
+\begin{equation}\label{plft:copy}
+      \pi_p(u_{i,p,\lambda})=r_{i,p}(v_B),\qquad
+       u_{i,p,\lambda} a_{i,\lambda}^{-1}
+                                        \in\gamma_n K_\lambda .
+\end{equation}
+If a ternary $p$ has no such $\lambda$, add
+one lift with the first condition only. At
+a maximal binary $p$ use $a_{i,p}$ itself, which
+already has the prescribed projection. At a
+sole one-class partition any path works. The
+ordinary lifting in \eqref{plft:copy} follows
+from \eqref{plin:stage} since
+\[
+                   (\pi_p)_*(K_\lambda)=K_h .
+\]
+In fact $\pi_p$ is onto on loop groups and
+$h\pi_p=\pi_\lambda$, so the equality holds
+also on applying $\gamma_n$. Multiply
+$a_{i,\lambda}$ on the left by a lift of the
+required correction.
+
+We need the repeated point in the closure
+also after adding these lifts. For clarity,
+ordinary lifting alone with a chosen congruence
+would not specify the finite readings on the
+lifts. Instead take one further finite cover
+of each $X_i$ realizing all desired tests on
+its new lifts as well as on its paths
+$a_{i,\lambda}$. Repeat the preceding argument
+there, including the construction of its
+blocks, and lift ordinarily by the same
+surjectivity. The new image patterns cover
+the preceding ones. The new synchronized
+block maps to the old one on the same letters
+by coordinatewise projection. Indeed equality
+of the two images at each comparison holds
+at the old target as well. Thus projection
+back gives all of \eqref{plft:copy}, with
+the required tests in $X_i$. Tests on block
+paths can be kept too, by applying them after
+projection to the old block. For this, the
+new repeated point uses lifts of the same
+profinite $x$. Its projected block values
+coincide with the old ones, since a coordinate
+of a block determines its path by injectivity
+on the label pairs. This proves the asserted
+closure in the enlarged system.
+
+\subsection{One lift per maximal partition}
+
+At each fixed $i,p$ with two or more lifts
+in \eqref{plft:copy} use Lemma~\ref{plft:lemma}
+with
+\[
+            L=\pi_1(X_i),\qquad K=K_p,\qquad
+                        N_j=K_{\lambda_j},
+\]
+where the $\lambda_j$ are all the distinct
+binary coarsenings in use there, and loop groups
+are based at the initial state. The quotient
+by $K_p$ is free and $K_p\subseteq K_{\lambda_j}$.
+The product $K_{\lambda_j}K_{\lambda_k}$ for
+$j\ne k$ has finite index by their one-class
+join and Theorem~\ref{pker:finite}. All the
+$u_{i,p,\lambda_j}$ have the same $\pi_p$
+projection. To ensure the remaining hypothesis
+of Lemma~\ref{plft:lemma}, apply
+Lemma~\ref{xr:direction} on the ordinary
+solution coset just obtained, using its repeated
+profinite point and the finite-index groups $J$
+and depths $s+1$ of Lemma~\ref{plft:lemma}.
+As before divide on the right by the same
+reference path at one source. All conditions
+used so far give a coset, being comparisons
+of homomorphisms or their fibers after passing
+to the indicated quotients.
+
+Lemma~\ref{plft:lemma} now gives a single lift
+$u_{i,p}$ with unchanged projection, still
+satisfying the second condition of
+\eqref{plft:copy} for every $\lambda$ at $p$.
+For a single lift keep it. For a binary occurrence
+$\lambda$ below a ternary partition $p$, the
+new path projects at $\lambda$ exactly to the
+projection of $a_{i,\lambda}$, since its
+difference is in $K_\lambda$. Thus the correct
+value is obtained from any maximal refinement.
+For two maximal partitions with binary join
+$\lambda$, both lifts are congruent to that
+same $a_{i,\lambda}$ modulo $\gamma_n K_\lambda$,
+giving \eqref{plft:high}. One-class occurrences
+are automatic. Hence the two properties of
+the claim hold. Restoring the first covers
+gives the claimed closure.
+
+\subsection{The last gluing}
+
+\begin{proof}[Proof of Theorem~\ref{plin:main}]
+We distinguish the final use of finite covers
+from those for retaining readings in the claim.
+In each source fix a finite-index normal subgroup
+for the desired tests and take its intersection
+with the kernels of the detecting tests of
+Theorem~\ref{pker:finite} for every pair of
+maximal partitions with binary join. Use this
+as the loop subgroup of a connected cover,
+with endpoints determined by the given point.
+Write $L_i,K_p$ for the loop groups and kernels
+\emph{before} taking this cover. The kernel of
+the binary join on the cover maps into $K_p K_q$
+for the corresponding pair by the detecting test.
+
+Apply the claim on these covers with $n$ at
+least all $b_{|M_i|}(1)$, ignoring sources
+without occurrences. Project the resulting
+ordinary tuples back. We have the repeated
+profinite point in the closure of the ordinary
+coset with the original comparisons on copies,
+the fixed finite readings and
+\[
+                   u_{i,p}u_{i,q}^{-1}
+                          \in\gamma_n(K_p K_q)
+\]
+at all pairs with binary join. To retain the
+tests on the final answer one can use one
+more direction at each $i$, with the original
+finite-index test kernel, and a duplicate of
+one of its paths. In this case take $n$ from
+the outset at least all $b_{|M_i|+1}(1)$
+as well. All pairs not yet treated have
+finite-index product, by the one-class join
+or the test kernel. Impose the same high
+conditions for these pairs by
+Lemma~\ref{xr:direction}. Simultaneous gluing
+in each $L_i$ by \cite[Theorem~13.4]{Cancellation}
+now gives a path agreeing at every maximal
+partition and in the required tests. Thus
+all original comparisons hold. This proves
+density. The two enumerations of
+Theorem~\ref{pdes:main} prove decidability.
+\end{proof}

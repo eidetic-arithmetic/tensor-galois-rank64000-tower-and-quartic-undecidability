@@ -1,0 +1,291 @@
+\section{Finitely many word families at every relative depth}\label{tmw:section}
+
+Consider again the connected diagram of \S\ref{am:section}
+with readings $q_i:X_i\to Y_i$, kernels $L_i$, and
+subgroup $H$ of compatible tuples of loops.  Write
+\[
+                      H[d]=H/(H\cap\prod_i\gamma_d L_i).
+\]
+We give generators of $H[d]$ from finitely many families
+of actual compatible words with free parameters.  The
+parameters specify paths.  Their lengths are unrestricted.
+There is no section hypothesis.  The result allows
+return permutations.  Throughout this section $d\ge2$.
+
+\subsection{The families}\label{tmw:families}
+
+For $n\in\Z$ write $P_n$ for the group endomorphism on
+words taking every individual letter $x$ to $x^n$.
+Take a finite list of distinct edge orbits, called roles
+and indexed by $s$.  At one representative $e$ of a
+role choose a finite list of strict ancestors, called
+tags, indexed by $a\in A_s$.  Repetitions are allowed.
+Transport the choices as in \S\ref{am:operation}, writing
+$b(e,a)$ for the tagged ancestor at a lift $e$.
+For an alphabet $A$ put
+\[
+           \widetilde A=\{a[n]:a\in A,\ n\in\Z,\ n\ne0\}.
+\]
+We will interpret $a[0]$ as the identity.  The parameters
+for a family are
+\begin{equation}\label{tmw:parameters}
+                W_s\in F(\widetilde A_s),\qquad
+                k_s\in\Z .
+\end{equation}
+
+Fix one ordinary tuple $h\in H$.  At a traversal of
+an edge $e$ of role $s$ use the odd lists of
+\S\ref{am:operation}, denoting by $D_a$ the list at
+$b(e,a)$ and by $D$ the list on $e$ itself.
+Lift $W_s$ to a word $U$ using
+\[
+                           a[n]\longmapsto P_n(D_a).
+\]
+At an outward step with actual letter $x$ use the loop
+\begin{equation}\label{tmw:event}
+           U\, P_{k_s}\big(x^{\epsilon_e}D^{-\epsilon_e}\big)
+                    \,U^{-1}.
+\end{equation}
+At a return use the inverse for the actual letter of
+that step.  Multiply in traversal order and omit all
+unselected edges.  This defines a word family $z(W,k)$.
+
+For every parameter the resulting tuple belongs to
+$H$.  The central word in \eqref{tmw:event} is a loop,
+since $D$ is odd in the same color.  Immediate cancelling
+steps contribute inverse outputs if selected and leave
+all later lists unchanged.  In particular on a return
+followed by a cancelling outward step the lists on $e$
+agree after reduction.  This verifies compatibility
+including new cancellations under an arrow.
+
+\begin{thm}\label{tmw:main}
+There is a finite list of such families with
+\[
+              \#\{\text{roles}\}\le d-1,\qquad
+                           |A_s|\le |Y_i|+d-1
+\]
+whose values generate $H[d]$.  In generating the group
+it suffices to use all $k_s=1$ and all $W_s$ on the
+letters $a[1]$ alone.  The same finite list can be
+chosen so that every family within the stated bounds
+is a product of members of the list and their inverses
+of the same parameter type, pointwise modulo
+$\prod_i\gamma_d L_i$, even with the full parameters
+\eqref{tmw:parameters}.  Parameter types are specified
+in the proof.
+\end{thm}
+
+\subsection{Selecting the roles and tags}\label{tmw:selection}
+
+First use all edge orbits encountered by $h$.  Take all
+strict ancestors as tags.  In \eqref{tmw:event} set
+$k_s=1$ and take the path to $v_e$ itself as $W_s$,
+using each edge's own tag and its sign.  The result is
+exactly $h$.  Indeed after each prefix at a vertex $v$
+in the color tree let $Q(v)$ be the path to $v$ lifted
+by the current odd lists of the open excursions on that
+path, with the path signs.  The output for an actual
+signed step $w$ is
+\[
+                 Q(\text{before})\, w\, Q(\text{after})^{-1}.
+\]
+On moving out across $e$ the new lift appends
+$D^{\epsilon_e}$, and on returning it removes that
+factor.  This proves the identity by telescoping.
+
+Use a bit on each orbit to retain or omit all its outputs,
+keeping the registers unchanged.  In the Magnus expansion
+of the loop groups, each degree-$r$ coefficient has bit
+degree at most $r$.  Indeed each step gives a loop or
+the identity.  By Lemma~\ref{jm:interpolate}, with $R=1$,
+the original tuple is a product modulo the required depth
+of tuples using at most $d-1$ roles.
+
+Consider one such tuple.  At each representative choose
+one reference ancestor of each color occurring on its
+strict ancestor path.  Independently at each slot of
+that path, by transport, choose between the original
+tag and the reference tag of the same color.  There
+is one bit for each choice.  We claim that the new
+degree-$r$ coefficients again have bit degree at most
+$r$.  To check this, use one reference actual letter
+of each color as tree letter in the graph with parallel
+edges for $L_i$.  In any one output loop, the color
+positions before and after each slot are fixed under
+the choices.  Its list, being odd, uses just that
+directed edge with alternating traversals.  Thus in
+the non-tree generators the slot gives a word depending
+on one bit only.  This applies to the path and its
+inverse.  Its Magnus expansion has constant term one,
+so a contribution of total degree $r$ uses at most
+$r$ bits.  The claim follows also on multiplying the
+loops.  Apply Lemma~\ref{jm:interpolate} again.  At
+most $d-1$ nonreference tags need be used, besides
+one reference for each color at each role.  This
+proves generation with the stated bounds before
+reducing to a finite list of families.
+
+\subsection{Finite generation of the coefficient functions}\label{tmw:finite}
+
+The parameter type records the number and ordering of
+the roles, their finite sets of lifts at each vertex
+with their transport, their colors and signs, and the
+ordered lists of tag colors at these lifts.  Use a
+fixed numbering for the tags at each role.  There
+are finitely many types up to reindexing.  In fact
+the transport group at a vertex is finite, bounding
+all orbit sizes.  The positions in the tree and the
+input tuple $h$ are not part of the type.
+
+\begin{lem}\label{tmw:coefficients}
+For one type the functions $z(W,k)$ with values in
+$\prod_i L_i/\gamma_d L_i$ generate a finitely generated
+nilpotent group under pointwise multiplication.
+\end{lem}
+\begin{proof}
+Use the non-tree bases as above and their truncated
+Magnus expansions.  At a fixed vertex we show that all
+the resulting functions $z(W,k)-1$ lie in one finitely
+generated additive group of functions into the positive
+tensor degrees below $d$.  The target tensor modules
+themselves may have infinite rank.
+
+In an individual event the path of a slot $a[n]$ in
+the color tree is the segment of signed length $n$
+in its tag color.  Each actual letter of $D_a$ within
+this slot traverses the whole segment in one of the
+two directions.  Which direction it uses is determined
+by its sign, also taking account of inverse slots.
+The same description applies to each letter of the
+central list on its segment of signed length $k_s$
+in the terminal color, starting from the appropriate
+endpoint according to $\epsilon_e$.  In particular
+all the directed positions within the segments are
+known from the parameters, the type, the part of the
+event being used and the sign of the letter.  The
+initial position of any slot is computed using the
+preceding color segments of the parameter word.
+These descriptions include segments that turn back
+over earlier edges.  There is no need to reduce the
+projected path before recording the positions.
+
+For clarity, a term of positive degree $r<d$ is
+obtained by choosing $r$ non-tree traversals in order,
+allowing repetition on a negative traversal, with
+a minus for each selected negative factor.  This is
+the expansion of a basis letter as $1+X$ and its
+inverse as $1-X+X^2-\cdots$.  Record the following
+finite data.
+\begin{enumerate}
+\item Record which selections are in the same event,
+the role and lift of each used event, its direction,
+and the part used in it (initial path, central word
+or inverse path).
+\item In a path part, record the order and equalities
+of the used slots, with their tag names and signs of
+the occurrences in the parameter word.
+\item Within one used slot or central word, record
+the order and equalities of the actual letters in
+the underlying list before applying the powers, and
+their names and signs.  For the traversals of a
+single powered letter record also the order and
+equalities of the chosen unit steps.
+\end{enumerate}
+Use the actual order of the part being read, thus
+reversing the order when reading an inverse.  Through
+the fixed degree there are only finitely many records.
+The nonzero integer parameters $n$ on the used slots
+and the integers $k_s$ are not recorded.
+
+Each record gives a fixed tensor-valued function of
+the parameters.  Sum over the choices of the indicated
+slots in the parameter words and the unit steps within
+the corresponding segments, with their required
+orders and equalities.  Use the indicated actual
+letters at the directed positions thus determined,
+omitting a term if a tree letter is selected or a
+positive traversal would be repeated.  Use the signs
+of the selected traversals.  In particular a segment
+of length zero supplies no unit step.  The multiplicity
+of this function for a given family is the number
+of ways to choose the indicated events in the input
+and the indicated actual letters in their lists,
+with the recorded data.  This multiplicity is
+independent of the parameters. The list for a slot
+is specified by its tag name at the event.  Distinct
+uses of the same list in separate slots are independent
+choices of positions within that list.  Thus summing
+these finitely many functions with those multiplicities
+gives the full degree-$r$ answer.
+
+Take all vertices and degrees together.  Adjoin to
+the additive span of the resulting functions the
+products of fewer than $d$ of its generators.  The
+result is a finitely generated additive ring $J$
+without unit, with $J^d=0$, using truncated tensor
+multiplication.  Every subgroup of $1+J$ is finitely
+generated nilpotent, by the filtration by $1+J^a$
+with finitely generated abelian layers.  The truncated
+Magnus expansion is faithful on the free nilpotent
+quotient at each vertex.  This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tmw:main}]
+In each type choose a finite subset of the original
+families generating the group of Lemma~\ref{tmw:coefficients}.
+Such a subset exists by expressing a finite generating
+set in the original families.  Pointwise evaluation
+at any parameters now uses just this finite list.
+Use \S\ref{tmw:selection} for the generation claim.
+\end{proof}
+
+This proves existence of finitely many families but
+does not give a stopping rule for extracting such a
+list from an enumeration of the ordinary compatible
+tuples.
+
+\subsection{Why include the powers?}\label{tmw:powers}
+
+Suppose now that the colors are named consistently
+by $Y$ throughout the diagram.  Let $p:Y\to Z$
+be a common coarsening, and use the same letter
+$p$ also for $p q_i$ when the domain is $X_i$.
+Take any finite fold $r$ on $Z$ as in
+\S\ref{di:section}.  For a vertex $g$ and a color
+$c$ define the integer $k(g,c,n)$ by
+\[
+                       r(gc^n)=r(g)c^{k(g,c,n)} .
+\]
+Here one reads vertices in the finite group of the
+fold.  Extend the step rule to the parameter words
+as follows.  In a role give tag $a$ its $Z$-color
+$c$ and read $a[n]$ as $c^n$.  At a positive slot
+$a[n]$ starting at projected vertex $g$ write
+$a[k(g,c,n)]$, using the inverse rule on reverse
+slots.  After the whole parameter word, at $g$,
+change $k_s$ to $\epsilon_e\,k(g,p(y_e),\epsilon_e k_s)$.
+Denote the new
+parameters by $\theta_r(W,k)$.
+\begin{prop}\label{tmw:fold}
+For each of the families one has the exact equality
+\[
+                    C_r z(W,k)=z(\theta_r(W,k)),
+\]
+using $C_r$ on the actual words over the $Z$-tree.
+\end{prop}
+\begin{proof}
+At a slot every whole power of an actual letter in
+the odd list traverses the same segment in the
+$Z$-tree, with alternating directions.  Its output
+is that letter to the indicated new power or its
+inverse.  This proves the substitution on the slot,
+including its reversal.  The same calculation on
+the central even list gives the stated change of
+$k_s$ when $\epsilon_e=1$.  For $\epsilon_e=-1$
+the first power of the central list goes from $g$
+to $g p(y_e)^{-k_s}$, giving the additional sign
+in the terminal rule.  Each event
+is a loop so starts with the initial state, proving
+the equality on their product.
+\end{proof}

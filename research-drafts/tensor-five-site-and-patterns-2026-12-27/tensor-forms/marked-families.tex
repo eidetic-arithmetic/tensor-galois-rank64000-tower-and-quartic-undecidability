@@ -1,0 +1,227 @@
+\section{Keeping every color on a family of parameters}\label{mf:section}
+
+We include a way to combine the tags in different roles.
+The main point is that in a commutator every factor
+can supply tags to all the others, even without sections.
+We continue to assume consistently named colors.
+
+\subsection{An ordinary collection procedure}\label{mf:collection}
+
+Let $X$ be a disjoint union of alphabets of colors $Y$.
+For a bracketed string $\lambda$ on $Y$ write
+$T_\lambda(X)$ for the product of the indicated fibers,
+one factor per slot.  Denote by $\psi_\lambda$ the
+homomorphism from the free group on $T_\lambda(X)$
+given by the bracketed commutator.  Use the ordinary
+letter for a string of length one.
+
+\begin{lem}\label{mf:collect}
+For each $n\ge1$ there is a finite ordered list of
+such strings, depending only on $Y,n$, and natural
+functions on ordinary words $h\in F(X)$ producing
+ordinary words $z_\lambda(h)\in F(T_\lambda(X))$
+such that
+\[
+            h\equiv\prod_\lambda \psi_\lambda(z_\lambda(h))
+                           \pmod{\gamma_n F(X)} .
+\]
+Naturality holds under maps respecting the colors.
+Deleting whole colors deletes every output alphabet
+using a deleted color, and the other outputs are
+those of the word after deletion.  If $h$ has
+trivial reading on $Y$, every output word has
+exponent zero.
+\end{lem}
+\begin{proof}
+Keep summands indexed by bracketed strings of weights
+given by their lengths.  Each summand has as letters
+the tuples of the corresponding colors.  Begin with
+the single colors of weight one, omitting weights
+at least $n$.  At a step choose a summand of least
+weight, with ties settled formally.  Write $A$ for
+its letters, $B$ for all other letters, and output
+the projection to $F(A)$.  We describe the residual
+word explicitly.
+
+The new alphabet consists of
+\[
+                 (a_1,\ldots,a_j,b),\qquad
+                 a_i\in A,\quad b\in B,\quad j\ge0,
+\]
+of total weight less than $n$.  Use separate
+summands for each $j$ and old summand of $b$,
+with the iterated bracket
+$[a_1,[\ldots,[a_j,b]\ldots]]$.  In its free group
+let $T_a$ take a new generator $c$ to
+$(a,c)c$, dropping the first factor if it reaches
+weight $n$.  This is an automorphism, by solving
+for its inverse downwards from the greatest weight.
+In the semidirect product of the new free group
+by $F(A)$ acting by $T_a$, send $a\in A$ to the
+acting letter and $b\in B$ to its generator with
+$j=0$.  Write the image of the old word as the
+$F(A)$ part on the left followed by a word in the
+new generators.  The latter is the residual word.
+
+Evaluation in $F(X)/\gamma_n F(X)$ respects this
+semidirect product: conjugating an evaluated
+generator by the image of $a$ multiplies it on
+the left by exactly the indicated commutator.
+Terms of weight at least $n$ vanish.  Thus the
+step gives the required product formula.
+Only finitely many steps are needed since each
+new summand with $j>0$ has strictly larger weight
+than the removed one.
+
+The procedure sends the identity to identity words
+and commutes with letter maps.  It also commutes
+with deleting whole original colors: a tuple using
+a deleted slot maps to one, and this respects
+the action since $(a,c)$ then maps to one
+whenever $a$ or $c$ does.  Empty summands can
+be retained in the formal ordering.  Finally on
+the alphabet of colors itself each output alphabet
+is a singleton, so naturality gives the exponent
+assertion.
+\end{proof}
+
+\subsection{Extending a list of tags}\label{mf:extension}
+
+In a finite diagram with consistently named colors
+$R$ let each alphabet have the form
+\[
+                \coprod_{r\in R}\{r\}\times
+                   \prod_{a\in S_r} X_{i,a}.
+\]
+The $S_r$ are subsets of a finite set $U$, all
+$X_{i,a}$ are nonempty and finite, and the arrows
+act coordinatewise.  The reading is $r$.  Enlarge
+every $S_r$ to $U$ and let $\pi$ forget the extra
+coordinates on each letter.  Write $K_i$ for the
+original loop group over $R$.
+
+\begin{thm}\label{mf:extend}
+Suppose $h$ is a compatible tuple of ordinary loops
+which becomes trivial on deleting, for each $a\in U$,
+all colors $r$ with $a\in S_r$.  For every $d\ge1$
+there is a compatible ordinary loop tuple in the
+enlarged alphabets whose image by $\pi$ agrees with
+$h$ modulo $\prod_i\gamma_d K_i$.
+\end{thm}
+\begin{proof}
+First approximate in arbitrary finite nilpotent
+readings of the ambient free groups.  Use
+Lemma~\ref{mf:collect} with $n$ larger than their
+classes.  Every output with the union of its slot
+sets smaller than $U$ is trivial, by deleting the
+colors containing an omitted coordinate.  For a
+remaining string and each slot, fill in every
+missing coordinate from a fixed other slot having it.
+This lifts every bracket to the enlarged alphabets
+naturally for all arrows, keeping the original
+entries at each slot.  The tuple words are compatible
+and have exponent zero.  Since the bracket's reading
+on $R$ is fixed, evaluating one tuple word gives
+loops.  The resulting product gives the approximation.
+
+Use now the subgroup of compatible loops in the
+enlarged alphabets.  It is stable under the folds
+over $R$, and $\pi$ commutes with these folds.
+The single-reading closure argument of
+\S\ref{fm:retract} applied to the prescriptions
+$\pi(w_i)h_i^{-1}\in\gamma_d K_i$ gives the
+assertion.  More explicitly one can include the
+original alphabets as additional vertices with
+the exact arrows $\pi$ from the enlarged ones and
+prescribe the classes of $h$ on these additional
+vertices.  The preceding finite approximations
+pass all the tests.
+\end{proof}
+
+\subsection{Families supported on a fixed set}\label{mf:groups}
+
+Return to the diagram over $Y$ with subgroup $H$ of
+compatible loops.  For a nonempty $S\subseteq Y$ let
+$H_S\le H$ be the image of the compatible loops on
+\[
+              \coprod_{y\in S}\{y\}\times
+                         \prod_{a\in S}X_{i,a}
+\]
+under $(y,t)\mapsto t_y$.  These use only the letters
+of $S$.  A chosen preimage of a tuple in $H_S$
+will be called a tagged lift.
+
+\begin{cor}\label{mf:support}
+Modulo $\prod_i\gamma_d L_i$ the groups $H_S$ generate
+$H$, and
+\[
+                         [H_S,H_T]\subseteq H_{S\cup T}
+\]
+in that quotient.  More generally an iterated bracket
+of tagged tuples with supports $S_1,\ldots,S_c$
+has a tagged lift on their union to this depth.
+\end{cor}
+\begin{proof}
+For generation use the projections retaining the
+letters of a subset of $Y$.  These are commuting
+endomorphisms of $H$.  In increasing order of subset
+size, divide out from the residual tuple its projection
+to each subset $S$.  All projections to proper subsets
+of $S$ have already become trivial and stay so.
+Thus the factor used at $S$ becomes trivial on
+deleting any one of its colors.  Apply
+Theorem~\ref{mf:extend} with $R=U=S$, $S_y=\{y\}$.
+This gives generation.
+
+For a bracket take distinct formal colors $(j,y)$
+for the coordinates of its $j$th entry, with
+$y\in S_j$ and the full tag set $S_j$ at that
+color.  On the chosen tagged lifts the bracket
+is a compatible loop in this alphabet.  For any
+$a$ in the union, deleting all formal colors
+whose tag sets contain $a$ kills an entire entry
+and hence kills the bracket.  Apply
+Theorem~\ref{mf:extend} and then send $(j,y)$
+to $y$, retaining the full tuple of tags.
+These maps carry the corresponding loop groups
+into the desired ones.  This proves the assertions.
+\end{proof}
+
+Apply Theorem~\ref{tmw:main} to the tagged diagram
+for $S$, and then project the families to the
+original alphabets.  At every role append tags
+for all the missing colors of $S$.  For an added
+tag of color $a$, use the list $D$ on the selected
+edge itself with each tagged letter replaced by
+its $a$-entry.  It is an odd list, constant across
+each excursion.  This gives the same cancellation
+and folding rules as in \S\ref{tmw:families}.
+The result still has a tagged lift: when using
+an $a$-entry of a tuple $t$, use $(a,t)$ in
+the tagged alphabet.  We thus have a finite list
+of families generating $H_S$ to depth $d$, with
+$S_{\tau s}=S$ at every role of a family supported
+on $S$.  We may always take at least one role in
+a family by omitting trivial families.
+
+One further detail will be used below.  In any
+number of specified slots of the path parameters
+of a family supported on $S$, one can choose
+between tags of \emph{different} colors by a
+formal color at that slot, with alphabet of
+letters the full tuples on $S$.  Namely, the two
+possible odd lists at the event can be combined
+into one odd list of full tuples giving the desired
+lists in their respective coordinates.  Use the
+product of odd lists of \S\ref{wm:tags}, using
+the list from $D$ for all other coordinates.
+The construction at a given slot uses the same
+choice throughout the family evaluation, including
+the inverse slot.  It respects the backtrack check
+since the two lists being combined do.  Thus the
+formal word still gives a compatible tuple.  It
+is a loop on its formal colors: the modified slots
+are in the conjugating path and its inverse,
+and the central loop is unchanged.  Choosing the
+indicated coordinate of each formal color recovers
+the corresponding word on the original alphabet.

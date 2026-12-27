@@ -1,0 +1,2 @@
+Changing primary order: 228744 shallower, 152496 equal, 228744 deeper hits, 192 drops with trivial torsion.
+Word loops in bases 2, 3, 6, 10, 12: 552 congruence tests, 15667 residues with the low digits fixed.

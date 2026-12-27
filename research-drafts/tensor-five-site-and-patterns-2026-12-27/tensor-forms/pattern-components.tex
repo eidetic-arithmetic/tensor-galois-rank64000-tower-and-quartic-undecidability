@@ -1,0 +1,147 @@
+\section{A uniform bound from changes in independent coordinates}
+\label{pbound:section}
+
+We use the row distance of \latePC{connected-phases}{26.2}. Here the graphs can be
+infinite. The crucial bound is on the effect of
+an arbitrarily long walk on a single output factor.
+
+For a connected bipartite graph $D$ with positive
+bounded degrees let $N(r)$ be the set of neighbors
+of a row $r$, ignoring multiplicities. Give the
+rows the shortest path pseudometric from joining
+any two sharing a neighbor by an edge of length
+\[
+              -\log\frac{|N(r)\cap N(s)|}
+                                {\sqrt{|N(r)|\,|N(s)|}} .
+\]
+Zero distance is equality of neighborhoods. Indeed
+every nonzero edge length has a uniform positive
+lower bound by bounded degrees. The row distance
+on a product is the sum of the distances on the
+factors. Lengths add by multiplication of
+neighborhood sizes and intersection sizes, and
+one can move in a single coordinate at a time.
+
+\begin{lem}\label{pbound:rect}
+Suppose an isomorphism of products of finitely
+many such graphs has one output factor $D$ of
+degrees at most $\Delta$. Vary rows in some
+of the input factors, holding all other rows
+fixed, and suppose each varying factor has at
+most $b$ rows. At most $\Delta^2$ of those
+factors can affect the neighborhood class
+of the output row of $D$. The number of possible
+output rows in $D$ is at most
+$\Delta b^{\Delta^2}$.
+\end{lem}
+\begin{proof}
+Change two independent input coordinates and
+consider the rectangle of four choices. In
+the full row distance both diagonal distances
+are sums along either of the two routes between
+the opposite corners. The same equalities hold
+in the output factor $D$, because distances add
+over the output and the triangle inequalities
+in each factor have nonnegative slack. The
+equalities imply that opposite sides in $D$
+have equal lengths. Thus the distance in $D$
+from changing a given input coordinate between
+two specified rows is independent of the values
+of all other varying coordinates.
+
+In every coordinate that affects the neighborhood
+class choose a change of positive distance in
+$D$ between rows sharing a neighbor, possible
+by connectedness. Use all the first alternatives
+as a common starting tuple. Changing just one
+coordinate yields an output row sharing a neighbor
+with the starting row in $D$, since this holds
+in the whole product before applying the
+isomorphism. Distinct single changes have positive
+distance from one another, by the diagonal
+equality through the starting row. There are
+at most $\Delta^2$ rows sharing a neighbor with
+that row. This proves the first bound. Each
+neighborhood class has at most $\Delta$ rows,
+by the degree of any one common neighbor, giving
+the second bound.
+\end{proof}
+
+\begin{proof}[Completion of the proof of
+Theorem~\ref{pker:finite}]
+Write $B_u$ for the component at a vertex $u$
+of $\widetilde U$, and $M_c$ for the component
+of $M$ at $c\in C$. Take an arbitrary walk in
+$\widetilde U$ from $u$ to $v$. Do not cancel
+any steps. Write $c_i,c'_i$ for the labels of
+each step at its two ends in travel order. By
+\eqref{pker:bigprod} or its inverse the step
+gives an isomorphism from the current component
+times $M_{c_i}$ to the next component times
+$M_{c'_i}$. Composing, leaving the other factors
+alone, gives an isomorphism
+\[
+                    B_u\times\prod_i M_{c_i}
+                    \ \simeq\ B_v\times\prod_i M_{c'_i}.
+\]
+Fix a row $y$ of $B_u$, thus a vertex of
+$\widetilde Y$. Varying all the input letter
+rows gives in $B_v$ precisely the endpoints in
+$\widetilde Y$ of the lifts of this walk starting
+at $y$. Indeed the isomorphism on rows at each
+step is exactly the transition in $\widetilde Y$
+or its inverse with the chosen local label.
+By Lemma~\ref{pbound:rect}, at most
+$\Delta |P|^{\Delta^2}$ such endpoints occur,
+independently of the length of the walk.
+
+Any finite list of rows of $B_u$ occurs among
+the endpoints for a single walk. Choose paths
+in the connected graph $\widetilde Y$ from $y$
+to all the indicated vertices. Concatenate
+their projections in $\widetilde U$, each a
+closed walk at $u$. For any one designated
+path use the given lift on its segment. Every
+other segment lifts to a closed walk at the
+current vertex. Indeed a closed walk in the tree
+can be built by inserting reversals and the map
+is onto on every star. Thus the bound applies
+to the entire row set of $B_u$. In particular
+its stabilizer in $G$ is finite, since $G$ acts
+freely on the vertices of $\widetilde Y$.
+
+Finally a finite-by-free group here has a finite
+quotient injective on the finite kernel. Lift
+a basis of the free quotient. The subgroup it
+generates intersects the kernel trivially and
+has finite index. Take its normal core. To find
+such a quotient enumerate finite group readings
+of $L$ killing $K_pK_q$, with kernel $J$, and
+search in parallel for certificates of
+\[
+                          J\cap K_z\ \subseteq\ K_pK_q .
+\]
+The kernels $K_p,K_q$ have computable finite
+normal generating sets in $L$. For example lift
+a basis through $\bar p_*$ and take the differences
+of the source generators with the lifts of their
+images, using the section given by this basis.
+Likewise $J\cap K_z$ has a computable finite
+normal generating set in $J$. Both $J$ and
+$z_*(J)$ have finite index in their respective
+free groups and free bases can be obtained by
+spanning trees in the finite covers. For the
+image one can use the quotient of $L/J$ by the
+image of a finite normal generating set of
+$K_z$ and its conjugates. Search for expressions
+of the new generators as products of conjugates
+of generators of $K_p,K_q$ and their inverses.
+The quotient just shown to exist guarantees
+termination.
+\end{proof}
+
+In particular the pair kernel theorem survives
+imposition of any finite set of finite readings
+on paths by taking a finite cover. The join on
+local alphabets stays unchanged. The components
+and the finite kernel can change.

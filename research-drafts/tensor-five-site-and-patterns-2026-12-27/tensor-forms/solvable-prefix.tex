@@ -1,0 +1,242 @@
+\section{A bounded substitution retaining arbitrary finite tests}
+\label{sp:section}
+
+Given finitely many ambient finite-group readings,
+we construct a single natural operation at one
+color alphabet which preserves them on every
+input loop. In this construction a correction to
+the projected path is allowed at each step.
+The operation need not be a homomorphism.
+Theorem~\ref{ps:augmentation} is what permits
+its use with lower central congruences.
+
+\subsection{A finite group of states}\label{sp:state}
+
+Let $Y$ be finite and let $\mathcal C$ be a class
+of finite groups closed under subgroups, finite
+products and extensions, containing the finite
+$\ell$-groups for some prime $\ell$. Fix finitely
+many groups $D_j\in\mathcal C$ and a finite rooted
+subtree $T_0$ of the $Y$-tree. For each alphabet
+$s:X\to Y$ use the notation $K_s=\ker F(s)$.
+
+\begin{thm}\label{sp:operation}
+There are a finite rooted tree $T\supseteq T_0$
+and a natural operation
+\[
+                         A:K_s\longrightarrow K_s(T)
+\]
+over $Y$, with the following properties.
+\begin{enumerate}
+\item It fixes $K_s(T_0)$ and preserves every
+homomorphism $F(X)\to D_j$ on $K_s$.
+\item Every finite $\mathcal C$-test of $K_s(T)$
+after $A$ is controlled by an ambient finite
+$\mathcal C$-test of $F(X)$.
+\item Congruence of two inputs modulo
+$\gamma_d K_s$ implies congruence of their
+outputs modulo $\gamma_d K_s(T)$, for every $d$.
+The operation preserves the kernels and relative
+congruences of all finer readings on their loops.
+\end{enumerate}
+The same $A$ works for every finite $X$ over $Y$.
+\end{thm}
+
+\begin{proof}
+Choose one further finite $\ell$-group allowing
+a quotient of $F(Y)$ separating the finitely many
+vertices of $T_0$ and their images under all
+deletions of colors. This uses residual finite
+$\ell$-ness of a free group. Take $Q$ to be the
+image of $F(Y)$ under all homomorphisms to the
+listed groups and this further group together.
+Thus $Q\in\mathcal C$, every assignment to a
+listed group factors through $Q$, and deleting
+any colors induces an endomorphism of $Q$.
+These deletion retractions commute.
+
+For $g\in Q$ let
+\[
+     S(g)=\{y\in Y:g\notin Q_{\widehat y}\},
+     \qquad Q_{\widehat y}=\langle Y\setminus\{y\}\rangle\le Q .
+\]
+An element lying in $Q_{\widehat y}$ is fixed by
+deletion of $y$. Deleting all colors outside $S(g)$
+therefore fixes $g$, so it has a representative
+$w_g$ on $S(g)$. Use $w_1=1$. For images of vertices
+of $T_0$ use the vertices themselves as reduced
+representatives. They are allowed since the
+separation of their deletions detects each letter
+of their supports.
+
+\paragraph{Registers.}
+Start the input path at $1$ in $Q$. For each pair
+$(g,y)$ with $y\in S(g)$ use the indicator
+$e_{g,y}$ of the right-invariant set $g Q_{\widehat y}$.
+It is zero at $1$. Its value changes only at
+$y$-steps. Maintain a word register $B_{g,y}$,
+initially empty. At an input step with actual
+letter $x$ of color $y$, in either direction,
+append
+\[
+                 x^{\,e_{g,y}(\mathrm{after})-
+                         e_{g,y}(\mathrm{before})}.
+\]
+At state $g$ the register is an alternating odd
+list of letters over $y$, since the changes begin
+with $+1$ and end with $+1$. Reversing any step
+undoes all its changes. Keep every register
+throughout the path, including at states where
+its list is not used. Thus both endpoint data
+are available for a step and its inverse, even
+when the two supports are different.
+
+At a visit to $g$ lift $w_g$ by using $B_{g,y}$
+for each $y$, with inverse for a negative occurrence.
+Denote the resulting word by $U_g$. Its $Y$-reading
+is $w_g$. This notation uses the registers at the
+particular visit, so a later visit can give a
+different lift.
+
+\paragraph{The correction.}
+For a positive step $x:g\to h=gy$, let $C$ be a
+lift of
+\[
+                             w_g y w_h^{-1}
+\]
+using \emph{one and the same} odd list at every
+occurrence of any given color. For $y$ use $x$,
+and for any other occurring color $a$ use the
+register at $g$ if $a\in S(g)$ and otherwise
+the register at $h$. The lift exists by the support
+choice. Emit
+\[
+                             U_g x U_h^{-1} C^{-1}.
+\]
+At a negative step emit the inverse of the positive
+rule on the reversed step, using the registers
+at its two endpoints. Every output is a loop.
+Consecutive inverse steps with the same letter
+have inverse outputs and restore the registers.
+Thus the product is well defined. It is natural
+under letter maps over $Y$, including when a
+new backtrack appears.
+
+In every listed test $C$ has value one. Indeed the
+chosen lists at the step give an assignment of
+the colors into the test group, under which
+$w_g y w_h^{-1}$ is trivial by the definition
+of $Q$. Therefore in that test the emitted words
+telescope to the actual input on a loop: each tested
+emission equals the tested lift at its starting
+visit times the tested signed letter times the
+inverse tested lift at its ending visit. At both
+outer endpoints $U_1=1$. On a path in $T_0$ the correction is
+already trivial as a word: $w_g y w_h^{-1}=1$
+in $F(Y)$ for the positive step in question.
+This gives pointwise fixing on the specified tree.
+
+All the $Y$-paths in each emitted expression lie
+in a fixed finite tree. Indeed each register used
+as an odd list just traverses a single edge back
+and forth, and there are finitely many states,
+steps and representative words on $Y$. Include
+all visits, also in the inverses and before any
+reductions. This gives $T$.
+
+\paragraph{Continuity and depth.}
+For a homomorphism from $K_s(T)$ to a finite
+group $D\in\mathcal C$, use the non-tree edge
+basis with one tree letter per color. At every
+directed position of color $y$ in $T$ the
+assignment of actual letters to the test values
+of their edge generators, with the tree letter
+going to one, is a homomorphism on the free group
+of that fiber. Record the value of each register
+under every such assignment for its color.
+These data determine the test value of every
+emission, using the prescribed positions since
+each odd list stays on its edge. An inverse list
+uses the inverse value. For a negative step the
+two endpoint data are available by the same
+register update.
+
+The state in $Q$ and the register data evolve
+by translations controlled by the state, so the
+transition group lies in a wreath product of
+a finite product of copies of $D$ by $Q$.
+Accumulating the test output uses one more
+wreath product with copies of $D$ indexed by
+the finite states. All updates for inverse
+letters are inverse permutations. This gives
+an ambient finite $\mathcal C$-test and proves
+part 2.
+
+Finally apply Theorem~\ref{ps:augmentation}
+to $A$. For the depth in $K_s(T)$ use
+$K_s(T)\cap\gamma_d K_s=\gamma_d K_s(T)$,
+since the non-tree basis on $T$ is part of
+the whole basis. This proves the theorem.
+\end{proof}
+
+\subsection{Ambient solvable readings at one level}\label{sp:closure}
+
+Let $V$ be a subgroup of a finite product of
+loop groups over $Y$, stable under all natural
+operations on one loop over $Y$. Impose comparisons
+and prescriptions as in \eqref{im:tests} on any
+of the coordinates, over this same $Y$. Suppose
+the colors are consistently named. Let $\Pi$
+be a finite set of primes containing $\ell$,
+and take $\mathcal C$ to be the finite solvable
+groups on $\Pi$.
+
+\begin{cor}\label{sp:retain}
+Suppose a given point in the ambient
+$\mathcal C$-closure of $V$ satisfies the conditions
+with closures of the indicated lower central
+subgroups. Suppose also that at every prime outside
+$\Pi$ the conditions hold at some point of the
+ambient pro-prime closure of $V$ at that prime.
+Then the given point is in the ambient
+$\mathcal C$-closure of the ordinary solution set.
+\end{cor}
+\begin{proof}
+Take a finite list of ambient $\mathcal C$-tests
+to retain and apply Theorem~\ref{sp:operation}
+with their groups, fixing the paths of all prescribed
+words. At the given point the resulting tuple is
+in the $\mathcal C$-closure of
+$V_T=V\cap\prod_i K_i(T)$ in the bounded groups.
+It retains the given test values and satisfies
+the requirements there with closures of the bounded
+lower central subgroups. Indeed for a difference
+in the closure of $\gamma_d K_i$ approximate
+the second word by ordinary loops and the
+difference by words in $\gamma_d K_i$. Use their
+products to approximate the first word and apply
+parts 2 and 3 of the theorem. This argument uses
+congruence preservation, without assuming that
+the operation is a homomorphism. The maps of
+comparisons commute with the operation.
+
+The ordinary elements of $V_T$ with the specified
+ambient test values thus form a nonempty coset
+of the kernel of these tests in $V_T$. Use its
+image in the product of the required finitely
+generated nilpotent groups of bounded loops.
+For all primes of $\Pi$ the given approximation
+shows that the image meets the requirements
+in finite prime-power tests. For every other
+prime apply its fixed-tree fold to the given
+pro-prime solution there. This gives the same
+conclusion for $V_T$ without the additional
+test values. In any finite group test at that
+prime the kernel of the additional tests has
+the same image as $V_T$ by the coprime indices,
+so the coset itself still has that image.
+The nilpotent coset argument of
+Theorem~\ref{ch:main} gives the desired ordinary
+solution. Allowing all the additional tests proves
+the assertion.
+\end{proof}

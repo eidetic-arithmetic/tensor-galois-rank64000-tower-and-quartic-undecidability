@@ -1,0 +1,306 @@
+\section{Product comparisons on the alternative letters}\label{al:chapter}
+
+The alternative letters of \S\ref{mm:intro} also give an
+exact reduction of the comparison equations themselves. This
+works in characteristic zero and does not require the universal
+nonvanishing condition. It replaces arbitrary nonzero entries
+by roots of unity and supplies a distinguished section on all
+the new supports.
+
+Use the setting of \S\ref{pr:chapter}. At a supported pair of
+a table $M=m_{ij,J,\chi}$ take $t_M^*$ to consist of the entry
+modulo $\mu_m$ and any labels of Lemma~\ref{pr:criterion}
+preserved multiplicatively on products. We can always use
+\eqref{pr:label}. For a pair $(a,c)$ in the support put
+\begin{equation}\label{al:table}
+ N_{M,a,c}(b,d)=
+ \begin{cases}
+ M(b,d)/M(a,c) &
+       \text{if } M(b,d)\ne0,\quad t_M^*(b,d)=t_M^*(a,c),\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In particular $N_{M,a,c}(a,c)=1$. Unlike \eqref{mm:value}
+we use no residue map.
+
+\subsection{Splitting just the edges}
+
+Fix an orbit graph and its primary and auxiliary matrices
+as in \S\ref{cp:graph}. Include the auxiliary equations as
+additional edges. Call the structures of
+Lemma~\ref{sw:hom} $A,B^-,B^+$, so the required bijections
+say $A B^-\simeq A B^+$. On the \emph{same} vertices and
+alphabets replace each edge by a parallel family indexed by
+the occurring labels $t=t_M^*(a,c)$. For each $t$ choose one
+entry $u_t$ of that label and use the matrix
+\begin{equation}\label{al:split}
+ M_t(b,d)=
+ \begin{cases}
+ M(b,d)/u_t & M(b,d)\ne0,\quad t_M^*(b,d)=t,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Use the same state matrices $U_e,V_e$ at every copy of
+the given edge.
+
+\begin{thm}\label{al:equivalence}
+The original product comparison exists if and only if a
+product comparison exists after the splitting
+\eqref{al:split}. In particular the original bijections can
+be replaced simultaneously so that at every nonzero product
+entry the label on the multiplier itself is preserved. The
+matrix criterion of Theorem~\ref{cp:all} is unchanged if one
+uses the split equations, retaining the original supports
+required of the state matrices, the equalities between their
+copies and the original sums.
+\end{thm}
+
+\begin{proof}
+Use the moments $P_{D,\nu}$ of Lemma~\ref{sw:hom}. Recall
+that agreement for every test and exponent implies isomorphism
+without any nonvanishing hypothesis. Indeed Fourier inversion
+gives exact counts of maps with prescribed entries and
+inclusion-exclusion gives the injective counts. Tests with
+no occurrences give equal sizes, and tests with one occurrence
+between two free choices of points fixed by the edge subgroup
+give equal support sizes. For the latter use an orbit with
+that subgroup as stabilizer at either endpoint, transporting
+it back to the representative. Thus an injective map on the
+test selecting all supported entries of the first structure
+suffices. This also applies with extra labels by forgetting
+them after inversion.
+
+Take any test on the split graph. Forget the labels of its
+occurrences to obtain $D$, and use the old moments with the
+extra labels at each occurrence. A product comparison implies
+\[
+ P_{D,\nu}(A)
+      \big(P_{D,\nu}(B^-)-P_{D,\nu}(B^+)\big)=0 .
+\]
+The group algebra is a domain. If the first factor is nonzero,
+the state moments agree, in particular after forgetting the
+extra labels. These ordinary state moments are unchanged on
+the split test since the state matrices are replicated.
+
+If the first factor vanishes, take the coefficient indexed
+by the labels $t_l$ chosen in the split test, with the
+corresponding entries modulo roots. It is the ordinary
+moment of the split multiplier times
+$\prod_l u_{t_l}^{\nu_l}$. Indeed maps contributing to it are
+exactly the supported maps of the split test, and the split
+moment is a scalar since all nonzero entries are roots of
+unity. Thus this split multiplier moment vanishes. In either
+case the two split products have identical ordinary moments.
+This proves the forward implication. For the converse multiply
+each split equation by $u_t$ and sum over $t$.
+\end{proof}
+
+The splitting can be repeated, for instance using the
+projective labels for the new support components. This
+terminates whenever each nontrivial step divides some part
+of the finite list of supported positions. There is no need
+for labels on zero entries.
+
+\subsection{Restricting all state weights at once}
+
+Here is a consequence for the original matrix discrepancy
+when the support words have already been found. Projective
+isomorphisms in the statement below are ordinary row and
+column permutations with changes by $\mu_m$, as in
+\S\ref{pr:chapter}. They need not be equivariant.
+
+\begin{cor}\label{al:phase}
+Assume \eqref{sw:test} has a profinite solution with the full
+supports. Failure of cancellation is equivalent to a discrepancy
+of \S\ref{cp:graph} with all of the following restrictions.
+\begin{enumerate}
+\item The two sides have the same state sets with the same
+actions. Each auxiliary pair consists of two identical
+zero-one matrices.
+\item At each edge $U_e,V_e$ have the same support and their
+nonzero entries lie in $\mu_m$.
+\item On their participating rows and columns $U_e,V_e$ are
+projectively isomorphic. The projective automorphisms of
+each act transitively on the nonzero positions. In particular
+their support components are copies of one connected matrix
+up to projective isomorphism.
+\end{enumerate}
+The original product equations can simultaneously be split
+as in Theorem~\ref{al:equivalence} with labels
+\eqref{pr:label} and the entries modulo $\mu_m$.
+\end{cor}
+\begin{proof}
+Start with any discrepancy. Choose the split comparison.
+At a supported product entry the pointed label of the
+multiplier is now preserved individually. The pointed label
+of the state matrix must also be preserved, by multiplication
+of labels and Theorem~\ref{pr:monoid}. At each primary edge
+partition state entries by this latter label, considering both
+matrices together. Expand the discrepancy by these partitions,
+retaining a choice of one part at each edge with a nonzero
+difference of sums. Replace each matrix by zero outside its
+retained part. The same bijections preserve the split equations
+since at nonzero product entries the parts match. The original
+equations follow as well.
+
+All positions in one part have entries agreeing modulo $\mu_m$
+by the pointed isomorphisms. Divide both matrices by one such
+entry. Those same pointed isomorphisms between original
+components preserve the part, so they still give pointed
+isomorphisms on the resulting components. This holds within
+each side and across the sides. All active components thus
+have the same number of supported positions. The original
+equations for the new matrices imply equal support counts
+since $M$ is not identically zero. Hence the two sides have
+equal numbers of active components. Matching them and using
+a pointed isomorphism on each proves the third assertion,
+also giving automorphisms taking any nonzero position to any
+other. At the auxiliary equations replace all positive state
+entries by one. This preserves the equations since the two
+multiplier entries at a nonzero product agree modulo roots
+and are positive. The support requirements persist throughout.
+
+Finally take the indicator of the support of every multiplier
+and state matrix, including auxiliaries. These have a product
+comparison by the original equations. Lemma~\ref{sw:hom}
+and the given words yield equivariant bijections of the state
+sets identifying all these state indicators. Indeed the word
+evaluation in \S\ref{sw:align} works on the entire fixed sets
+of each edge subgroup, since the letters of its lift are fixed
+by that subgroup. Identify the state sets by the resulting
+bijections and transport the actual equations and matrices
+along them. The sums and every requirement are unchanged.
+\end{proof}
+
+\subsection{A sufficient test with separate copies}
+
+Here is a finite sufficient test whenever the remaining
+individual supports in \eqref{al:table} are connected. It
+is useful when the original supports are disconnected but
+the chosen labels distinguish their components. It tests
+cancellation on the alternative letters even if some of their
+moments vanish.
+
+Choose nonempty subrelations $S_r\subseteq R_r$ and use the
+following finite collection of vertex and edge specifications. A vertex has a type $i$, a group
+$H\le G$ and a chosen letter $a\in Y_i^H$. Its alphabet is
+$Y_i$ with origin $a$. At an edge between vertices of
+different types choose cosets $z,w$ and $J$ as before and
+any Fourier table $M$ at these types and subgroup. Require
+that the two transported origins $a_z,a_w$ form a pair in
+$S_r$, and use $N_{M,a_z,a_w}$ as the matrix at this edge.
+There is no flow condition. Allow arbitrary finite graphs
+with these specifications, including repeated vertices of
+the same specification and parallel edges. Consider the
+following condition:
+\begin{quote}
+For every such graph, isomorphism of two products with
+these alphabets and matrices implies isomorphism of the
+two state structures themselves.
+\end{quote}
+Here state structures have arbitrary finite vertex sets with
+the prescribed actions, arbitrary $F$-valued matrices at
+the edges and the transports of \S\ref{cp:graph}. There are
+no auxiliary equations, and isomorphisms always preserve
+sorts and individual edge matrices.
+
+\begin{thm}\label{al:finite}
+If this condition holds, a profinite solution on the
+$S_r$ implies cancellation against arbitrary concise tensors.
+With the full supports the word test is then exact. The
+displayed condition on all graphs is decidable by finite
+computations if each selected alternative table has connected
+support on its participating rows and columns.
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{al:equivalence} to a discrepancy. For
+a vertex $v$ of group $H$ and type $i$ make one copy for
+each $a\in Y_i$, with transport by $H$ on the copies. Thus
+use one vertex $(v,a)$ per orbit of $a$ with the stabilizer
+of $a$ in $H$, and transport to the other copies and cosets.
+Use the old alphabet and states with these restricted actions.
+Above each edge $e$ from $z$ to $w$ of group $J$ use one
+edge of group $J$ at the copies $(z,a),(w,c)$ for each
+$(a,c)\in S_r$. These are eligible cosets since both letters
+are fixed by $J$. Give it the table \eqref{al:table} and the
+original state matrices $U_e,V_e$. The new product comparison
+at each copy can be the split comparison of its original
+vertex. Indeed \eqref{al:table} is a nonzero scalar multiple
+of the corresponding \eqref{al:split}.
+
+The condition therefore gives a state isomorphism on the
+copies. This is precisely a family of bijections
+$\phi_{v,a}$ as in Lemma~\ref{sw:hom} satisfying
+\eqref{sw:compare} on the chosen subrelations. Use the words
+as in \S\ref{sw:align}. Necessity with full supports is
+Theorem~\ref{sw:main}.
+
+We detail the finite decision to clarify why independent
+choices of the states and matrices on the new graphs are
+permitted in this part. Failure of the condition is equivalent
+to a graph with the local product bijections and a discrepancy
+of the sums \eqref{cp:distinguish}, without any auxiliary or
+flow conditions. In one direction an isomorphism of the state
+structures would preserve the sums. In the other direction
+if two state structures are nonisomorphic, some finite test
+distinguishes their sums of products of entries. To see this,
+interpolate the indicator of each prescribed entry on the
+finite union of entry sets, including zero, at that edge.
+After expansion use repeated occurrences for positive powers
+and omit an occurrence for the constant term. These sums
+therefore determine the exact map counts used in the proof
+of Theorem~\ref{al:equivalence}. Tests may use free choices
+of images of all the orbits, with zeros allowed.
+
+Now make one vertex per orbit in a distinguishing test.
+An orbit at a vertex of group $H$ has a representative
+with stabilizer $T\le H$. Use group $T$ at the new vertex,
+the same origin, and the old alphabet, states and product
+bijection restricted as actions to $T$. An occurrence uses
+a translate of the chosen representative fixed by $J$, so
+it specifies eligible cosets at the new vertices and still
+uses the same transported origins. Use one edge per occurrence
+with its old matrices. The sums for this graph are exactly
+the two different sums for the test. The two state sets
+at each new vertex have equal numbers of $T$-fixed points
+by the product bijection and the fixed origin. This number
+is positive since a term contributes on at least one side.
+
+We can consequently apply the connected-support computation
+of \S\ref{cs:decision}, with the following specializations.
+At a vertex the origin is always the specified letter,
+which belongs to every incident projection after transport
+back. Include only requirements from the selected edges,
+their transports and the full alphabets. The restriction in
+\S\ref{cs:restrict} uses only the given equations for these
+components. In particular the step retaining a contributing
+tuple supplies complete components for all these requirements,
+because no auxiliary ones need to be imposed. The proof of
+Lemma~\ref{cs:factors} applies separately to each occurrence
+on them. All its one-variable ratios and all normalized mixed
+entries are in $\mu_m$. Thus the vertex records and requests
+of \S\ref{cs:decision} are finite with no free coordinates.
+Use the ordinary nonnegative rational degree equations
+\eqref{cp:Laurent} with no indeterminates and require the
+specified positive supports. Keep the projection, transport
+and active transition conditions and the checks of the mixed
+matrices at the primary edges only.
+
+By Lemma~\ref{cp:span} ordinary rational bases of the top
+solution spaces suffice for the sums. Compare the resulting
+finite weighted models exactly as in \S\ref{cp:finite},
+omitting the group values and edge characters enforcing
+\eqref{cp:flow}. Conversely the descending realization in
+\S\ref{cp:realize} and the primary equations in
+\S\ref{cs:decision} give product bijections and actual matrices
+from any discrepancy on these finite records. Their sums
+are scaled on each side by the same nonzero factor. They
+witness failure directly on the allowed graph, which permits
+independent choices at every vertex and edge. This proves
+the decision assertion.
+\end{proof}
+
+The sufficient condition allows independent state data on
+the copies. The equivalence in Theorem~\ref{al:equivalence}
+keeps a single product bijection at each original vertex and
+a single pair of state matrices at each original edge.

@@ -1,0 +1,366 @@
+\subsection{Writing tables without a definable set of labels}
+\label{sec:sieve-arithmetic}
+
+For some global comparisons the coding condition follows
+from density alone. We first remove a definability requirement
+from a sufficient condition for coding. Say a word $W\subseteq\N$
+can reproduce a set $C\subseteq\N$ with arbitrary deletions if
+for every $L$ and every $A\subseteq C\cap[0,L]$ there is $t\ge0$
+with
+\[
+                \{x\in[0,L]: t+x\in W\}=A .
+\]
+This requires the other positions of the interval to be blank
+as well, including those outside $C$.
+
+\begin{lem}\label{lem:deletion}
+If $W$ can reproduce $C$ with arbitrary deletions and $B_s(C)$
+is syndetic for some $s$, then $(\N,+,W)$ defines multiplication.
+In particular positive upper Banach density of $C$ suffices.
+\end{lem}
+\begin{proof}
+By \S\ref{sec:support} some $R_h(C)$ contains $g\Z$ with $g>0$.
+Use the finite table construction there with offsets
+$0,\ldots,g-1$. For any given $x,y$ write the finite list
+of rows $(i,ix)$ for $0\le i\le y$ as a single finite subset
+of $C$. Reproduce it exactly in a translated interval, long
+enough to contain the whole code. The decoder can use the
+predicate $u\le L$ and $t+u\in W$ for the code.
+
+The formula asks for $t,L$ for which the decoded rows on
+$[0,y]$ form a function, start at zero, increase by $x$ at
+each step and end at the claimed product. Every witness
+is sound by induction, even if it was obtained from a different
+set of positions altogether. Thus no definition of $C$ is
+needed.
+\end{proof}
+
+\subsection{Divisibility with a valuation correction}
+\label{sec:rank-sieve}
+Fix a finite set $S$ of primes and a finite list of inputs
+$m_i(n)=A_i n+B_i$ for integers $A_i>0,B_i$, with all prime
+factors of $A_i$ in $S$. Use $n\ge0$ and ignore the finite
+prefix with any $m_i(n)\le0$. A rule chooses one such input
+$m$ and excludes an integer if
+\begin{equation}\label{eq:rank-rule}
+                      r\mid m,\qquad v_q(m)\in J ,
+\end{equation}
+where $r>0$, $q$ is a prime not dividing $r$, every prime
+of $rq$ is outside $S$, and $\varnothing\ne J\subseteq\N$.
+A plain rule just excludes $r\mid m$, with no $q$.
+Take a finite or countable family of rules. Require
+\begin{equation}\label{eq:rank-sum}
+                \sum_{\text{rules with a prime }q}\frac1{rq}
+                           <\infty .
+\end{equation}
+There is no summability hypothesis on the plain rules
+or on the $1/r$. Call a family fresh if for every finite
+list of primes there is a rule whose entire modulus support
+avoids the list.
+
+\begin{thm}[An arithmetic sieve]\label{thm:rank-sieve}
+Let $W$ consist of the integers surviving a fresh family.
+If $W$ has positive upper Banach density, then $(\N,+,W)$
+defines multiplication. In fact its upper Banach density
+equals its upper natural density and equals the probability
+of survival with independent Haar coordinates for $n$ at
+the primes outside $S$.
+
+The same statements hold for a finite union of such survival
+sets, each family fresh. For any Boolean combination taking
+value zero when all families fail, positive Dirichlet density
+suffices for multiplication.
+\end{thm}
+
+For example any set of positive integers closed under taking
+divisors, of positive upper Banach density and containing
+no infinite arithmetic progression, defines multiplication
+over addition. Use the excluded integers as plain moduli.
+If finitely many primes met them all, the numbers one modulo
+their product would all survive. For squares of primes as
+moduli this gives the squarefree predicate. The proof below
+does not require the moduli to be pairwise coprime. For the
+related heredity results on sets of multiples see
+Keller~\cite[Theorem 1 and Corollaries 1--3]{Keller}.
+We include the probability argument to handle the valuation
+correction and several linear inputs.
+
+\begin{proof}
+Write $\mu$ for Haar probability on
+$G=\prod_{p\notin S}\Z_p$. Coordinate zeros can be ignored
+in measure statements. Let $V\subset G$ be survival and
+$\delta=\mu(V)$. Each finite list of conditions can be
+approximated from outside by periodic conditions to arbitrary
+accuracy, discarding tests at valuations at least $k$ for
+large $k$. Their proportions are their Haar probabilities
+by the Chinese remainder theorem. Hence
+the upper Banach density is at most $\delta$ by decreasing
+finite approximations, also for finite unions.
+
+\smallskip\noindent
+\textbf{Recovering the measure from integers.}
+For $s>1$ put probability $j^{-s}/\zeta(s)$ on positive
+integers $j$. A periodic condition has limiting probability
+its proportion as $s\downarrow1$, by summation by parts.
+First treat only the rules on a single input $m=A n+B$,
+applying them to $j$ in place of $m$.
+For an intersection of plain survival rules the limiting
+probability is exactly its Haar probability. Indeed unique
+factorization gives independent valuations with tails
+$p^{-ks}$ at depth $k$, stochastically smaller than the
+Haar tails $p^{-k}$. Couple by independent uniform random
+variables at all primes. Decreasing any valuations preserves
+survival. This proves the lower bound, and finite lists give
+the upper bound. The same argument shows approximation in
+probability by finite lists, since the finite survival sets
+contain the original one and their Haar measures decrease
+to its measure.
+
+For the tail of the rules with a prime, replace $J$ by
+the constant answer at valuation zero. Thus each such rule
+is dropped or becomes plain. The probability of changing
+any answer is bounded by the tail of \eqref{eq:rank-sum},
+both for Haar and the integer weights, since a change requires
+$r q\mid j$. Approximate the remaining finitely many valuation
+tests by periodic ones. We have proved simultaneous approximation
+in measure by finitely many periodic conditions for the
+survival sets on this input. All approximations
+here use only primes outside $S$.
+
+We can restrict to $j\equiv B\bmod A$ since this has positive
+limiting probability $1/A$ and each approximation is independent
+of it in the limit. Returning to $j=A n+B$ gives the same
+limiting probability $\delta$ for $W$ with weights
+$n^{-s}/\zeta(s)$ on $n\ge1$ in the single-input case.
+In fact replacing $(A n+B)^{-s}$
+by $(A n)^{-s}$ costs a bounded sum as $s\downarrow1$ after
+omitting finitely many terms. This carries the approximation
+errors along as well. Use this argument on each input and a
+finite union bound for errors. All Boolean combinations have
+Dirichlet density, meaning this weighted limit, equal to
+their Haar probability with the \emph{same} argument $n$.
+By partial summation the limit is at most the upper natural
+density, giving both asserted density equalities for unions
+of survival sets.
+
+Moreover for every fixed finite window the pattern of $W$
+under these weights converges in distribution to the word
+\begin{equation}\label{eq:haar-window}
+                         x\longmapsto 1_V(z+x)
+                       \qquad(z\sim\mu).
+\end{equation}
+Indeed finite periodic approximations have this joint limit
+by the Chinese remainder theorem. Each fixed shift costs
+the same limiting approximation error since the weights
+are asymptotically translation invariant. Take a finite
+union bound. We will only need the consequence that every
+pattern of positive probability occurs arbitrarily far out.
+
+\smallskip\noindent
+\textbf{Erasing one position at a time.}
+Choose a positive stride $D$ strictly larger than every
+$|B_i/A_i-B_j/A_j|$. Thus roots belonging to two different
+positions $x,y$ on this grid satisfy
+\[
+                   D x+B_i/A_i\ne D y+B_j/A_j .
+\]
+Partition the argument into classes
+modulo $D$ and use one on which the conditional Haar
+probability of $V$ is positive. Equivalently choose a
+residue $c$ with $\mu\{z:c+D z\in V\}>0$.
+When $D$ is a unit on $G$ take $c=0$.
+Use the definable word $W(c+D n)$ and write $w=c+D z$.
+The joint limit just proved holds for this word with
+samples $w+D x$. Indeed restricting the original integer
+weights to a progression and reindexing gives the
+conditional distribution by the same summable error bound.
+
+Choose $w$ for which the set $C$ of ones of this new
+word on Haar points has positive upper natural density
+and every one of its initial words has positive probability.
+Such points exist by the reverse Fatou inequality for the
+bounded empirical averages, of expectation $\mu\{z:c+D z\in V\}>0$,
+and deletion of the countably many null words.
+
+Fix a window $[0,L]$ and the ones we want to keep.
+The event of their joint occurrence has positive measure.
+Fix on a positive-measure part the truth of each family
+at these positions. For a failed family protect one
+witnessing rule with its primes, again shrinking to
+positive measure by countability. This allows even the
+stated Boolean combinations.
+By \eqref{eq:rank-sum}, outside a null set, only finitely
+many of the events
+\[
+                         r q\mid m_i(w+D x)
+\]
+occur at these positions, over all rules with a prime in
+all families. Indeed restricting to the chosen residue
+costs at most a factor $D$ in the probability bound.
+Thus on a positive-measure subset we may
+confine all such events to one finite list of rules. Protect
+all primes on that list, all primes of $D$, those in $S$
+and all numerator primes of the nonzero differences
+$D(x-y)+B_i/A_i-B_j/A_j$ for distinct window positions.
+Also protect primes up to $1+(L+1)$ times the number of inputs.
+
+For every other position $y$ of the window choose one fresh
+rule in each family. Use disjoint new prime sets each time.
+At its primes change $w$ so that $r\mid m_j(w+D y)$ on
+the chosen input $j$ and, when needed, $v_q(m_j(w+D y))$
+has one chosen value in $J$. These conditions have positive
+measure. Make that input zero modulo
+every prime of $r$. At a correction prime $q$ with chosen
+valuation zero also keep every $m_i(w+D x)$ a unit for
+each wanted $x$. The size bound on $q$ leaves an available
+residue.
+
+Every wanted input is now a unit at all changed primes
+by the protected differences. Consequently a plain
+exclusion cannot be introduced. In a rule still having
+$r\mid m_i(w+D x)$ the divisibility already held before the
+change. If its correction prime was changed, its valuation
+was already zero, by protection of all the actual $rq$ hits.
+Thus all previously successful families at $x$ still succeed.
+Previously failed families stay failed by the protected
+witnesses. Each unwanted position fails in every family.
+
+These changes leave a set of positive measure. For instance
+condition on all unchanged coordinates and use the new
+cylinders on the finitely many changed coordinates wherever
+the old event had positive conditional measure. This proves
+that the desired exact word has positive probability. By
+the joint limit it occurs in the chosen progression of $W$ and
+Lemma~\ref{lem:deletion} applies.
+\end{proof}
+
+\subsection{A density alternative for circle comparisons}
+\label{sec:circle-density}
+
+Return to \eqref{eq:brauer-menu}, using one circle with
+generator $\alpha$ of infinite order \emph{per test}. Different
+tests can use different circles. Assume only
+\eqref{eq:divisor-condition} on each circle. The integers
+$d,b$ may differ for every zero and pole. Both quaternion
+entries may vary. We work on one progression at a time
+if a preliminary subdivision is needed.
+
+\begin{thm}\label{thm:circle-density}
+Take a finite union of finite intersections of these tests.
+If the set of disagreements with the computable periodic
+answer of Theorem~\ref{thm:periodic-table} has positive
+upper Banach density, the single given bit defines multiplication
+over addition. Its theory with addition is many-one equivalent
+to true arithmetic. In particular any example in this class
+that fails to define multiplication agrees with a periodic
+sequence outside a set of density zero uniformly on all long
+intervals. For any Boolean combination, positive Dirichlet
+density of disagreements suffices, and the Dirichlet
+density exists in all cases.
+\end{thm}
+\begin{proof}
+On each of the final progressions substitute all the constant
+answers. Each remaining class has infinite range on every
+further progression. In the union and intersection case a
+piece with table value yes is already constant by monotonicity.
+In the Boolean case complement the bit on the piece if
+necessary so it takes value zero on the all-failure vector.
+We analyze the set of disagreements.
+
+Take a finite $S$ including all primes in the stride, the
+prime factors of all $d$, the bad primes of
+\S\ref{sec:transfer-choice} and all primes below them, including
+two, three and every prime at most the number of inputs
+across all tests. Write $m=dn-b$ separately for each divisor.
+First discard $v_p(m)\ge K$ for any input $m$ and $p\in S$,
+a set of arbitrarily small upper Banach density as $K$ grows.
+On the remainder a finite subdivision of stride supported in
+$S$ fixes the valuations of all $m$ at $S$ and all the local
+symbols there, apart from a finite prefix.
+
+Indeed for a unit phase at $p$ its powers are continuous
+in $n$ on the product of the $S$-adic integers. The orders
+on reduction divide $p-1$ or $p+1$ at unramified places,
+and in a ramified quadratic field the residue units have
+order $p-1$. Subsequent kernels are $p$-groups. These orders
+use only primes of $S$. On the retained compact domain no
+power can meet a divisor, since then $\alpha^m=1$ locally
+and the unbounded $p$-parts of the orders force $m_p=0$
+in $\Z_p$. These parts are unbounded because the phase is
+nontorsion. Thus finite congruences fix the symbols.
+For nonunit phases use the parity and tail argument in
+\S\ref{sec:transfer}. Set any test already failing at $S$
+to false. Refine once more to fix $n$ modulo $p^{v_p(m)}$
+for all inputs and $p\in S$.
+
+At $q\notin S$ write $o_q=\ord_q(\alpha)$ in the residue
+torus for the test under consideration, and $r_q$ for
+its part outside $S$. A specified geometric divisor
+$\beta$ is hit on reduction precisely when its $S$-parts
+match and $r_q\mid m$. In detail, a hit must be Frobenius
+fixed by good reduction. Consider only such points in
+the cyclic residue torus. Away from $S$ the $d$th power
+is invertible, giving the stated divisibility criterion.
+For $p\in S$ a hit requires $v_p(o_q)\le v_p(m)$, and
+if this holds the match depends only on $n$ modulo
+$p^{v_p(m)}$. Thus for each divisor the $S$-part test is
+fixed. Different divisors of this test cannot be hit at
+the same index and prime since they have distinct reductions.
+
+With no hit, all slots are units and the local class is
+zero. At a hit the tame residue is constant on the divisor,
+which is a point. If nonsquare on reduction, the only
+obstruction is oddness of
+\[
+               v_q(\alpha^{o_q}-1)+v_q(m)
+\]
+by the same lifting calculation as in
+\S\ref{sec:transfer-isolate}. Thus each test still under
+consideration gives one family of rules \eqref{eq:rank-rule},
+after writing each $m=A_i n'+B_i$ in the progression
+index $n'$. Reciprocity makes the real place automatic
+under success at all finite places.
+
+For any actual rule $o_q/r_q$ divides the fixed $S$-part
+of the corresponding $m$. Also $o_q\gg\log q$, since a
+nonzero integral numerator of the norm of $\alpha^j-1$
+has absolute value at most exponential in $j$, and at
+$j=o_q$ it is divisible by $q$. Thus \eqref{eq:rank-sum}
+follows from convergence of $\sum_q 1/(q\log q)$ over
+primes, by the elementary Chebyshev bound. There are only
+boundedly many rules per prime.
+
+Finally, each such family must be fresh. Otherwise some
+finite list of outside primes meets all its rules. Choose $n'$ modulo these
+primes so all the inputs are units there, possible by the
+size bound on the primes and the Chinese remainder theorem.
+Apart from the finitely many rules whose correction primes
+themselves belong to the list, none can now give a failure.
+Those exceptional rules may still fire. All local invariants
+are now supported on a fixed finite set of places, so the
+Brauer classes have finite range on a further progression
+by the invariant theorem, a contradiction.
+
+We have expressed the disagreements on the retained pieces
+in the language of Theorem~\ref{thm:rank-sieve}, using
+concatenation of rule lists for intersections of survival
+sets. The all-failure value remains zero. Thus the Dirichlet
+density exists on these pieces, and therefore globally by
+the arbitrarily small bound for the discarded set. Positive
+density of the stated kind gives one such piece of positive
+density. Apply the theorem there. The progression restriction
+and change of index are available by addition. The answers
+are recursive by exact rational iteration and Hilbert symbols,
+giving the other reduction.
+\end{proof}
+
+This applies to the quadratic norm test $U$ of
+\S\ref{sec:global-566} alone, with torsion divisors. Positive
+density of successes on a piece where the table predicts
+failure would suffice. The odd inputs alone give no such
+information. In the mixed example even the \emph{upper
+Banach density} of the successes is zero. The forbidden
+odd inert primes have divergent reciprocal sum, and each
+finite sublist bounds this density by the product of its
+unit proportions. The prime-density criterion of
+\S\ref{sec:prime-density} addresses that thinner regime.

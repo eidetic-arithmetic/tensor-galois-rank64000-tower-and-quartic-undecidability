@@ -1,0 +1,266 @@
+\section{Independent comparisons and sparse matched blocks}\label{sb:chapter}
+
+We retain $G=1$, a connected graph with at least one
+binary edge and the possible unary labels. The two
+multipliers in an independent comparison can have
+different connected support graphs at the same edge.
+All the constructions in this section allow arbitrary
+nonzero entries in $F$.
+
+\begin{prop}\label{sb:independent}
+For an edgewise connected $a$, the deletion test
+\eqref{pk:erase} is finite. For edgewise connected $a,b$
+neither of which was deleted, the comparison
+\eqref{pk:move} is finite, also with any finite list
+of extra requirements
+\[
+                  \xi p(X)+\eta p(Y)\ne0,
+                     \qquad \xi,\eta\in F
+\]
+on the witnesses $a X=b Y$. In both assertions it
+suffices to use ordinary products with edgewise connected
+witnesses. For graphs with finitely many possible vertex
+alphabets, binary and unary tables and coefficient pairs,
+the decision data consist of local checks and nonvanishings
+of linear combinations of finite models as in
+\S\ref{ob:models}.
+\end{prop}
+
+\subsection{Restriction and the two different supports}\label{sb:two}
+
+By Proposition~\ref{pk:height} one can start with
+ordinary products on comparison systems. For a comparison
+of two nondeleted terms with nonzero sums, all witnesses
+give the same ratio by cross multiplication. Thus any
+additional nonvanishings hold for every such witness
+if they hold for one.
+
+At each vertex choose one connected component of the
+bipartite transition graph of the comparison and restrict
+to those states. Here the transitions use every letter
+of the first alphabet at every left state and every
+letter of the second at every right state. Consequently
+the restricted products are still isomorphic, and the
+two sums split over tuples of choices.
+
+If at least one restricted sum is nonzero, all binary
+matrices on both sides are nonzero. Furthermore their
+supports are connected on all the states. To see this at
+one edge, the comparison on supports is an isomorphism
+\begin{equation}\label{sb:product}
+                S^-\times E^-\simeq S^+\times E^+,
+\end{equation}
+where $S^-,S^+$ are the multiplier supports and $E^-,E^+$
+the restricted state supports. The product with any
+component with an edge of $E^-$ is a component with an
+edge on the left since $S^-$ is connected. It maps onto
+the product with such a component on the right. At each
+end of this edge these two sets of states are closed
+under all transitions in both directions, since the
+multipliers use all their letters. By connectedness of
+the chosen transition components they must exhaust the
+states. Thus both restricted systems are edgewise
+connected and have signed sections.
+
+For deletion use a tuple with unequal sums. For
+\eqref{pk:move} some tuple has both sums nonzero. Otherwise
+one tuple gives $a X_1=b Y_1$ with $p(X_1)\ne0=p(Y_1)$
+and another gives $a X_2=b Y_2$ with $p(X_2)=0\ne p(Y_2)$.
+Then $a X_1 Y_2=a X_2 Y_1$ deletes $a$, a contradiction.
+This argument also applies starting with an ordinary
+comparison with disconnected state systems. In particular
+the restriction cannot change the ratio when both terms
+are nondeleted. Indeed each tuple having just one nonzero
+sum would give a deletion by pairing it with a tuple
+having a nonzero sum on the other side. The tuples with
+both sums nonzero have the common ratio. These observations
+allow the use of arbitrary ordinary products in the
+converse as well. If one term was deleted and the other
+was not, there could be no ordinary comparison with both
+total sums nonzero. For example if $a$ was deleted,
+multiply a tuple comparison with nonzero $p(Y)$ by a
+deletion pair for $a$ to delete $b$.
+
+Here are the changes to the connected-support analysis.
+At a binary edge write $A^-,B^-$ for the two alphabets
+of $S^-$ and $A^+,B^+$ for those of $S^+$. Write
+$M^-,M^+$ for the two multiplier matrices and
+$D_1=\max(|A^-|,|B^-|,|A^+|,|B^+|)$. Use
+\[
+              M^-(a,c)U(x,w)=M^+(b,d)V(y,t)
+\]
+in place of \eqref{cs:edge}. Lemma~\ref{cs:slices}
+gives surjections from the row classes of $A^-$ to
+the right state row classes and from those of $A^+$
+to the left state row classes. Indeed the isometry
+in its proof follows from \eqref{sb:product}, the
+parallel source slices now have first factor the
+classes of $A^-$ and their images are rectangles
+with first coordinate in the classes of $A^+$. The
+nearest-point argument and the convexity of the fibers
+use no identification of the two alphabets. The same
+holds at the other endpoint.
+
+In Lemma~\ref{cs:path} a two-step move starting on the
+left uses common neighbors in $S^-$, and a move starting
+on the right uses $S^+$. The independent choices of an
+incoming transition at a fixed endpoint follow from
+the same bijection of pairs of classes. Thus the bound
+is $6rD_1^2$, with the reduced prefix bound three
+unchanged. The record of \S\ref{cs:local} uses the
+corresponding alphabet at each step. Replaying a walk
+gives \eqref{cs:ratio} with products of ratios of
+entries of $M^-,M^+$, since both letters at every
+step are read off the same records as before. It follows
+that Lemma~\ref{cs:factors} gives \eqref{cs:unary}
+and \eqref{cs:mixed} with the following finite bounds
+and equations:
+\begin{itemize}
+\item Use products of at most $1+12D_1^2$ ratios from
+the union of the two lists of nonzero entries.
+\item At every pair of transitions impose
+\[
+          M^-(a,c)L^-(h_x,h_w)
+                    =M^+(b,d)pq L^+(h_y,h_t).
+\]
+\end{itemize}
+In particular the supported pairs of records form a
+connected graph under the simultaneous transitions, so
+one nonzero mixed entry, normalized to one, determines
+all the others.
+
+\subsection{Finite tests for the independent comparisons}\label{sb:finite}
+
+\begin{proof}[Conclusion of Proposition~\ref{sb:independent}]
+At a vertex use a single three-step record per state
+for each comparison, with the finite supports and the
+requests in \S\ref{cs:decision}. There is only one
+alphabet on each side, no auxiliary equation, and no
+inactive incidence. A unary label uses the one-variable
+request with value the input multiplier entry divided
+by the output entry, as in \S\ref{ob:models}. Normalize
+one-variable functions to one at an arbitrary common
+left anchor for this vertex and comparison. Equal requests
+can share a single coordinate by connectedness. For every
+binary edge choose the supports of the two mixed matrices
+on the records, check the zero statuses on all pairs of
+transitions and propagate from one nonzero entry by
+\S\ref{sb:two}. These are finite checks. For multiplicities
+use \eqref{cp:Laurent} with the respective input and
+output alphabets in the first and second lines and with
+every request active.
+
+As in \S\ref{ob:models} test feasibility and choose
+a signed Laurent generator per vertex separately for
+each requested nonvanishing, including the two individual
+sums in \eqref{pk:move} or the difference in
+\eqref{pk:erase}. A monomial shift scales both sums by
+the same nonzero factor on all their contributing terms.
+Thus Lemma~\ref{cp:span} and a rational convex combination
+as in \S\ref{ob:models} apply to the whole list of
+nonvanishings. The resulting tests use finite models
+with the generator coefficients as vertex weights and
+\eqref{cs:mixed} and the unary functions for the
+incidence data.
+
+Conversely positive solutions with these nonvanishings
+give actual bijections by clearing denominators, distributing
+the transitions once for each letter, and matching the
+two marginals. The finite equations guarantee the ordinary
+product comparisons and the desired nonvanishings.
+The realized transition graphs need not be connected,
+nor do the formal records have to describe their actual
+walks. The restriction in \S\ref{sb:two} gives the
+asserted witnesses. This proves the proposition.
+\end{proof}
+
+\subsection{A uniform reduction over all graphs}\label{sb:uniform}
+
+Take the five-site rational setting of Theorem~\ref{ab:main}.
+Use the same partitions, full rank-one exceptions and partial
+bijections, with the following change. For each matched pair
+of parts allow an arbitrary matrix with connected support
+on \emph{all} letters in the two parts. Entries outside the
+matched pairs of parts are still zero. We call these the
+connected blocks. We record the precise uniformity needed
+from a common system result.
+
+\begin{prop}\label{sb:uniformprop}
+Suppose for each pair $a,b$ of distinct assignments of
+parts on the graph of \S\ref{ob:unary}, using connected
+blocks, the following implication holds when neither
+term was deleted. If \eqref{pk:power} holds, then
+\begin{equation}\label{sb:bounded}
+              a^{\otimes m}D V\simeq b^{\otimes m}D V
+\end{equation}
+for a full $V$ with $p(V)\ne0$, with bounded alphabet
+sizes and entries from a finite subset of $F^\times$.
+Here the bound and the set must be computable from
+the given multiplier independently of the graph.
+Then cancellation against all concise tensors is
+decidable by finite computations. In particular this
+holds if every connected block has pairwise distinct
+row neighborhoods and pairwise distinct column
+neighborhoods.
+\end{prop}
+
+\begin{proof}
+Use Lemma~\ref{ob:graph}, which only uses the rank-one
+condition on the full exceptions. The case of an isolated
+vertex is unchanged. In \S\ref{ob:assign}, any component
+meeting one letter in a part used by a matching also
+contains the entire corresponding block at that edge,
+by connectedness. In a component with a signed section
+every occurring part is therefore included in full,
+since each letter is incident with an edge in this
+component. Projecting the signed section to part weights,
+matched weights are equal and an unmatched weight is
+zero. All the occurring part weights are equal, by
+connectedness of the component. As they sum to one at
+each vertex, there is exactly one part at each vertex.
+Conversely each assignment following all matchings gives
+an edgewise connected component and has a signed section
+by the path argument of \S\ref{sf:chapter}. An actual
+supported assignment of letters need not exist.
+
+Thus the same bounded list of assignments, exhaustion
+test and packet choices apply. Replace \eqref{ob:common}
+by \eqref{sb:bounded}. It is necessary for the actual
+packets by hypothesis. It suffices for \eqref{pk:power}
+since $D V$ is full with nonzero sum and its products
+with the edgewise connected systems are connected.
+For the deletions and the independent comparisons with
+\eqref{ob:inequalities} use Proposition~\ref{sb:independent}.
+The packet argument in \S\ref{ob:assign} works also
+when using the ordinary product comparisons supplied by
+those model tests. In particular \S\ref{sb:two} rules
+out a comparison joining a deleted to a nondeleted term
+and preserves ratios on the nondeleted terms.
+
+As in Theorem~\ref{ab:main} include the chosen $V$ tables
+in the labels and multiply by the additional model for
+$p(V)$ for each comparison. For \eqref{sb:bounded} use
+the local test in \S\ref{ob:commonlocal} on
+$a^{\otimes m}V,b^{\otimes m}V$. To see it applies here,
+proportionality by an element of $\mu_m$ requires equal
+supports including the zeros. All rows and columns are
+nonzero, so their ratios on the support are unique.
+The classes after multiplying by $D$ are still exactly
+the original classes times the entire alphabet of $D$.
+At a binary edge require agreement of supports on the
+chosen class representatives and check the incidence
+equation on supported pairs. The necessity of constant
+incidence shifts within a class uses a single matched
+opposite letter, which can always be chosen in the
+support. The converse still uses \eqref{ob:small} to
+match the lists, and all zeros are already preserved.
+This proves locality, including for vertices of arbitrarily
+large degree. Lemma~\ref{ob:connected} completes the
+decision.
+
+Under the final neighborhood hypothesis the support
+classes in each assignment are singletons since every
+vertex has a binary incidence. Corollary~\ref{sf:explicit}
+gives \eqref{sb:bounded} with $V$ the one-letter unit
+system.
+\end{proof}

@@ -1,0 +1,563 @@
+\section{Different readings with independent changes of indices}
+\label{fmg:section}
+
+We allow a change of indices at every argument of a
+star even when several different nonconstant readings
+occur together. The test uses the effect of changing
+the labels on one colour at a time. In the proof,
+these changes can depend on the entire state of a
+regular cover. Only their aggregate at a variable
+will be retained, using its profile from
+\S\ref{pwl:section}.
+
+\subsection{Two finite tests}\label{fmg:tests}
+
+Use the setting of \S\ref{lts:section}, with $G=1$,
+full projections and \eqref{iin:condition}. Group
+the nonconstant arguments at a star by equality of
+$L_d$. Each group $g$ has a common colour set $C_g$
+as in \eqref{ltw:equal}, with identified names for
+all its arguments. The single-colour arguments are
+called singletons and kept separately. Call a star
+mixed if it has at least two groups. Use only aligned
+tuples within each group. Write $p=(p_g)_g$ for the
+resulting input colours, inserting singleton colours
+automatically, and put
+\[
+                  P_A=\{p:A_j(p)\ne0
+                                      \text{ for some } j\}.
+\]
+As before we assume $P_A\ne\varnothing$ after the
+preliminary tests.
+
+\paragraph{Determination of colours.}
+Require on each mixed star that at every nonconstant
+argument the output colour is determined by the
+input colour, independently of the state. Use the
+following finite ways to certify this and the stronger
+conclusion that the full label is determined as in
+Lemma~\ref{lts:fixed}.
+\begin{itemize}
+\item In the test of \S\ref{lts:test}, use $R\le L_d$
+for the colour and $R\le O_d$ for the full label.
+One may also use uniqueness of the target colour
+or of the label in the allowed list
+\eqref{idg:iso}, with the chosen root functions.
+\item Use the full label to mark both $O_d$ and $L_d$,
+the colour alone to mark $L_d$. Close the marks on
+the positive-count relation $P$ of \S\ref{lts:test}
+under functional determination. That is, mark
+$O_d$ or $L_d$ if its value on $P$ is determined
+by the jointly marked values. Include the positions
+of the singleton arguments as marked.
+\end{itemize}
+For the second rule, a supported tuple maps to one
+in $P$ and any input state at a given argument can
+be used with any completion in $P$ by full projection
+of the $Q$ support. Thus the indicated output value
+is independent of this state on fixing any one such
+completion. For the output colour one may fix the
+input index as well since it has no effect on the
+colour. For $O_d$ use Lemma~\ref{idg:faithful}.
+These arguments justify both rules by
+Lemma~\ref{lts:fixed} and its proof.
+
+\paragraph{Independent changes.}
+Fix the singleton labels and at every group a
+permutation $f_g$ of the common colours. For any
+selection of the nonconstant arguments including
+those with determined full labels, prescribe their
+labels at each colour, realizing $f_g$ with the
+indicated names. Use the chosen representatives of
+\eqref{idg:iso} there. Elsewhere allow both root
+functions to vary as at the start of
+\S\ref{fcd:section}. A cell $(g,c)$, $c\in C_g$,
+uses one list $\theta_{g,c}$ of the transition labels
+of all arguments of $g$ at this colour, realizing
+$c\mapsto f_g(c)$. This includes the prescriptions.
+
+List the simultaneous choices $\theta$ at all
+cells for which, for every $p$ and all indices $j$,
+\begin{equation}\label{fmg:local}
+ \begin{aligned}
+               N_j(p)&=N_{j'}(f p),\\
+         A_j(p)\prod_d k_d(j_d)^{\nu_d}
+                     &= A_{j'}(f p)\,\gamma_\theta(p).
+ \end{aligned}
+\end{equation}
+Use the transported indices $j'$ and the corresponding
+end factors at all arguments, including singletons.
+In the second line require both sides zero off $P_A$,
+and use one scalar $\gamma_\theta(p)\in\mu_m$
+per $p\in P_A$, independent of $j$. This scalar is
+then determined. In particular $f$ preserves $P_A$.
+Ignore empty lists of simultaneous choices.
+
+For each such nonempty list require the following.
+\begin{enumerate}
+\item It is the product of its projections to the
+cells $(g,c)$.
+\item Fix a baseline simultaneous choice with scalar
+$\gamma(p)$. Changing just cell $(g,c)$ to any
+admitted value multiplies $\gamma(p)$ for $p_g=c$
+by a root $d_{g,c}(\theta_{g,c})$ independent of
+$p\in P_A$ with this $p_g$. If there is no such
+$p$, allow this root to be arbitrary.
+\end{enumerate}
+Then for all choices
+\begin{equation}\label{fmg:factor}
+              \gamma_\theta(p)=
+             \gamma(p)\prod_g d_{g,p_g}(\theta_{g,p_g})
+                              \qquad (p\in P_A).
+\end{equation}
+Indeed from the output of the baseline to that of a
+single change the relative index change with root
+functions acts only in that group, preserves the
+output colours and acts by the indicated ratio in
+the weighted equation. The relative changes in
+different groups commute, giving \eqref{fmg:factor}.
+The same calculation shows that replacing a list
+at one cell by the composition of itself, the inverse
+of a second and itself again is allowed. If the
+ratios for the two were $d,d'$, the new ratio is
+$d^2/d'$. This composition keeps the prescribed
+labels. The ratio can also be so chosen at a cell
+with no $p$ in $P_A$.
+
+\begin{thm}\label{fmg:main}
+Under the hypotheses above, if both finite tests
+pass on all mixed stars, cancellation against arbitrary
+concise tensors is decidable.
+\end{thm}
+
+There are no tests at stars with just one group.
+Indeed the independent change conditions there hold
+automatically since a colour in that group specifies
+the entire colour tuple. Theorem~\ref{fmg:main}
+includes Theorem~\ref{fcd:main}. In the latter all
+labels at mixed stars are prescribed.
+
+For instance, consider the local test on a mixed
+star with two nonconstant arguments and no others,
+on letters $(a,b,t)$ ranging over a product of
+three sets of size at least two. Let the first
+argument have colour $a$ and position $(a,b,t)$,
+and the second colour $b$ and position $(a,b)$.
+The join of the two colour partitions is indiscrete.
+The join of the position partitions is the second
+one, so the second full label is determined and
+then so is the first colour. The lattice need not
+determine the first full label. Indeed in the
+sublattice of the two coordinates, all pairs with
+discrete first entry have second entry refining
+the partition by $a$, as is seen by closure under
+meet and join. The only remaining independent change
+test concerns the ratios from varying the first
+label at fixed $a$. For example it passes whenever
+such variations preserve the weighted equations
+up to a factor common to all $b$, including factor
+one. Higher rank within a colour is allowed.
+
+\subsection{One transition system for each component}\label{fmg:collapse}
+
+Take a discrepancy of \S\ref{idg:index} with normalized
+state weights. At each singleton variable use its only
+state and keep its label. We can merge the singleton
+variables of the same label, remembering the total
+charge per label. Join nonconstant variables within
+each group of each occurrence. Use the bipartite
+incidence graph whose two kinds of vertices are these
+variables $v$ and the individual groups $i$ of the
+occurrences. Each $i$ thus belongs to one component,
+even if several groups from one occurrence belong to
+that component.
+
+For clarity we verify the version of \S\ref{ltw:cover}
+needed here. At $i$ project the support of $Q$ at its
+occurrence to the arguments in this group. On any tuple
+in the projection and any common colour, the transitions
+in this group give a common output colour and a tuple
+in the opposite projection. Indeed complete to a tuple
+in the support of $Q$ and independently complete the
+colour to one with positive $N_j$ for some indices.
+Use the count equation of \eqref{idg:equations}, and
+apply the same argument backwards. The projections
+to each individual variable are full as in
+\S\ref{ltw:propagate}.
+
+In each component choose the common names $C$, tree,
+links $g_{iv}$ and group $\Pi$ as in \S\ref{ltw:cover}.
+We have $C^\Pi\ne\varnothing$ from the preliminary
+test as in \S\ref{fcd:attached}. Use the projected
+supports just obtained in \eqref{ltw:tuples}. This
+gives the equivariant transition on $C\times Z^\pm$
+of \eqref{ltw:transition} and the equivariant lists
+of labels $\theta_{v,h}$ on its transitions.
+At an occurrence $e$ with several groups pull back
+$B_e$ to the product of their $Z^\pm$ by taking
+\[
+                        x_{v,g_{iv}}\qquad(v\text{ in }i)
+\]
+from the state of group $i$. Use independent arguments
+in this pullback also when components repeat. Do the
+same at one-group occurrences. The sums over one
+fixed state per component, with these pulled-back
+factors and the remaining singleton factors, are the
+original sums by the tree and link argument for
+\eqref{ltw:sum}. Indeed in a contributing assignment
+the projected supports hold in every group, and
+fixed tuples recover exactly one state per original
+variable.
+
+A component meeting any mixed occurrence has a
+permutation $f:C\to C$ commuting with $\Pi$, with
+transition output colour $f(c)$ on every input $c$.
+The first test gives this determinism where the
+component meets a mixed occurrence and it propagates
+to all the other groups by the assertion on projected
+supports. In the common names the permutations agree
+on the tree and commute with all remaining links.
+At any variable whose full label was determined,
+keep its prescribed labels in all its uses.
+Call the components meeting mixed occurrences the
+first kind. Components of the second kind use only
+one-group occurrences and singleton partners.
+
+\subsection{Variable types and slots}\label{fmg:types}
+
+We specify the lists of \S\ref{pwl:data}. Take
+$A$ there to be the product of copies of $\Z/n_0$
+over the singleton labels. Give each occurrence
+the vector of the charges at its singleton arguments,
+using its chosen labels.
+
+For a relation type take any star with at least one
+group and all the data fixed in the independent
+change test giving a nonempty list. Thus the type
+records the singleton labels, colour permutations
+and all prescriptions. Use one argument per group
+$g$, with alphabet $C_g$, and take support $P_A$
+and scalar $\gamma$ from the baseline choice.
+At a one-group star use the same conventions.
+
+For variable types use the following data modelled
+on a component of the first kind.
+\begin{enumerate}
+\item Use a connected incidence graph with roles
+$v$ of specified nonconstant types and slots $i$.
+Each slot specifies one group $g$ of one relation
+type and uses one role per argument in this group.
+Require at least one slot at a mixed star. Use
+the common names, tree, links, $\Pi$ with a fixed
+colour, and $f$ commuting with $\Pi$ as in
+\S\ref{fmg:collapse}. The naming at the slot is
+its map $q_i:C_g\to C$ in \S\ref{pwl:data}.
+Require agreement of the colour permutations
+and of the prescriptions in these names. In
+particular prescription status is constant at
+a role. Require zero total charge at each role
+by \eqref{idg:charge}, using each slot once.
+\item At each $c\in C$ give a list of labels
+$\theta_{v,h}$ at all $(v,h)$ taking $hc$ to
+$hf(c)$, and a vector $d_c$ with coordinates
+$(i,h)$ in $\mu_m$. Use $K,\lambda$ of
+\S\ref{fcd:lists} with $i$ in place of $a$.
+At each $(i,h)$ require the labels of its
+$(v,g_{iv}h)$ to belong to the admitted cell list
+for this slot at $hc$, using the slot's naming.
+The vector entry is the ratio for this choice
+from \eqref{fmg:factor}. Require these lists
+of labels and ratios to be equivariant over
+$c\in C$ by the same second-index action as
+in \S\ref{fcd:lists}.
+\item Choose $J\subseteq C^\Pi$. For each
+$c\in C^\Pi\setminus J$ include two further
+$\Pi$-invariant lists at $c$, satisfying the
+same requirements, with vectors $d_ch_c$ and
+$d_ch_c^{-1}$ where $h_c\in K^\Pi$ and
+$\lambda(h_c)\ne1$. Use $k(c)=\lambda(d_c)$
+on $J$.
+\end{enumerate}
+All these requirements are finite on a given graph.
+Impose also the computable bound obtained as follows.
+As in \S\ref{fcd:finite} identify roles with identical
+records of specification, naming, prescriptions and
+labels on all the retained lists. Now record each
+slot by its relation type and argument, the naming,
+roles, links, and the slot's coordinates in all the
+ratio vectors. Both record ranges are bounded, first
+for roles and then for slots. Take at most one role
+per role record and at most $n_0$ slots per slot
+record.
+
+To apply this bound to a given component, keep the
+multiplicity of each occurring slot record by its
+representative in $\{1,\ldots,n_0\}$. The argument
+in \S\ref{fcd:finite} preserves the tree and link
+conditions, the charges of the roles and the products
+of ratios for each retained list. The actual uses of
+a repeated slot record can be distributed among its
+retained copies so that each copy occurs once modulo
+$n_0$. No occurrence itself has to be deleted.
+In particular this operation places no bound on
+the number of different partners of such a slot.
+
+\subsection{Contributions without a mixed occurrence}\label{fmg:atoms}
+
+A star with no groups gives a pair of scalars
+with its charge. List all such contributions by
+the normalized equations \eqref{idg:equations}.
+A component of the second kind gives a separate pair
+of sums \eqref{ltw:sum}, as all its other arguments
+are singletons. Include their total charge at
+singleton arguments. These pairs too can be taken
+from a computable finite list.
+
+Indeed \S\ref{ltw:tags} gives a uniform bound on
+the simultaneous sets $Z^\pm$, retaining a difference
+with the rest of the system fixed. Keep the actual
+equivariant transition, all its equivariant labels
+and the unary entries $W_i$ of \S\ref{ltw:cover},
+which are roots or zero. Now identify roles with
+identical records as above, using their labels at
+every transition and second index instead of the
+retained lists. In an occurrence record use the
+star, the singleton labels, naming, roles, links
+and the two tables of $W_i$. These records have
+computably bounded ranges. Reduce their multiplicities
+to positive representatives modulo $n_0$. The
+products in \eqref{ltw:sum} are unchanged even at
+zeros. The individual equations and connectivity
+requirements are preserved, and charges at merged
+roles and singleton labels add as required. Thus
+enumerate the bounded data of \S\ref{ltw:cover}
+with these bounds and zero charges at the roles.
+Their reconstruction there verifies every listed
+pair. In using the bounded replacement, one treats
+the components successively, retaining a discrepancy,
+as in the proof of Theorem~\ref{ltw:main}.
+
+\subsection{Producing the unary functions}\label{fmg:forward}
+
+We prove that any original discrepancy gives one in
+the lists just defined at all sufficiently high levels.
+Keep the components of the second kind and the
+singleton-only stars as in \S\ref{fmg:atoms}. At each
+component of the first kind partition the sums by
+the connected components of its fixed transition
+graph, keeping a part with a difference. Choose a
+negative fixed base in each selected component and
+read the regular covers from there, pulling back the
+arrays in \S\ref{fmg:collapse}. This retains a
+difference at all sufficiently high common levels
+by \S\ref{ipa:regular}. We use the same notation for
+the arrays and transition labels on these covers,
+passing to still higher levels as needed.
+
+Fix a contributing assignment on one side of this
+comparison. At each occurrence read all transitions
+from that state tuple, inverting at the specified
+output colours if starting from the positive side.
+This gives an admitted simultaneous choice in
+\eqref{fmg:local}. We give the details since zeros in
+the projections of $P_A$ are permitted.
+
+In fact at \emph{any} tuple where the pulled-back
+$B_e^-$ is nonzero, its input states give label
+choices for every cell. On the set of aligned
+colours and indices together they induce a permutation,
+since the colour maps are the specified permutations
+and each index change is bijective. On a positive
+$N_j$ the corresponding $Q^-$ is one, so the
+count equation implies positivity and equality
+of the output count. On a nonzero $A_j$ we obtain
+a nonzero output coefficient, with the scalar in
+\eqref{fmg:local} independent of $j$ and belonging
+to $\mu_m$ by \eqref{idg:equations}. Indeed it is
+the ratio of the output and input $B$ entries.
+The permutation takes each of these finite supports
+onto itself. This proves all the required equations,
+including the zeros. At a tuple where $B_e^+$ is
+nonzero, apply the reverse argument. In particular
+the static data of each occurrence give a relation
+type in our lists, and $f$ on the colour tuples
+preserves $P_A$.
+
+At each variable of the first kind we also obtain
+the lists required for its type. Use the contributing
+fixed state above and the transitions from it on
+all colours, again using inverses at $f(c)$ when
+starting from a positive state. Take all second
+indices. At $(i,h)$ the cell prescription holds
+by the preceding paragraph since this state is
+fixed and the transitions at $hc$ are being used.
+Take the corresponding ratios, with one at any
+unused cell. This gives equivariant lists.
+
+Use for $J$ the fixed colours at which all invariant
+admissible lists for this variable give the same
+$\lambda(d_c)$. At a colour outside $J$ in $C^\Pi$
+choose a second list with different product and
+use the composition after \eqref{fmg:factor} for
+the third. At $c\in J$ every slot has a tuple of
+$P_A$ projecting there, since otherwise the unused
+ratio could be varied at that slot simultaneously
+in every second index. Here we use $m\ge2$.
+One can reduce the roles and slots as in
+\S\ref{fmg:types}, retaining $J$ and its products.
+In the next calculation use all the original slot
+uses before this reduction.
+
+For each use $i$ at an occurrence $e$, let $S_i^\pm$
+be the projection of the support of the pulled-back
+$B_e^\pm$ to its argument $i$, on the full cover.
+On a step $x\mapsto xc$ where $c$ occurs in the
+projection of $P_A$ there, membership in $S_i$
+is preserved in both directions. Indeed complete
+the state and the colour separately and use the
+weighted equation, with preservation of $P_A$.
+At any negative $x\in S_i^-$ the labels of this
+step at second index $1$ form an admissible cell
+list, by extending the state to a supported tuple.
+Use the corresponding ratio of \eqref{fmg:factor}
+as $d_i(x,c)$, with value one in an unused cell
+or outside $S_i^-$. This depends just on the state
+and colour at the indicated use. For $p\in P_A$
+and independent state arguments the pulled-back
+equations become
+\begin{equation}\label{fmg:pull}
+ B_e^+\big((x_i q_i(p_g))_i\big)=
+         \gamma(p)B_e^-\big((x_i)_i\big)
+                           \prod_i d_i(x_i,q_i(p_g)),
+\end{equation}
+where $g$ at $i$ is its group. This holds also
+on the zeros by the reverse equation.
+
+At each use $i$ integrate these ratios separately
+on a higher regular cover to obtain $U_i$ with
+values in $\mu_m$ and
+\[
+                     U_i^+(xc)=d_i(x,c)U_i^-(x).
+\]
+Indeed read the old finite state and a root register
+from the base, multiplying by the ratio on each step
+and undoing this on reversal. Each step is a bijection
+between the two finite sides with the register, so
+this reading factors through a finite level. All
+functions and arrays can be pulled back from the
+same original level. Uniformity of the fixed-state
+counts holds for these pullbacks from the original
+comparison by \S\ref{ipa:regular}.
+
+Divide the pulled-back arrays in \eqref{fmg:pull}
+by the product of the corresponding $U_i$ at their
+arguments. This gives \eqref{pwl:step}. At a variable
+take the unary function on its fixed states given by
+\[
+                   w(x)=\prod_i U_i(x)
+             \quad\text{on }\bigcap_i S_i,\qquad
+                   w(x)=0\quad\text{elsewhere},
+\]
+using the pulled-back sets on the appropriate side.
+The two sums are unchanged. At $c\in J$ the membership
+condition is preserved. Where it holds, the actual
+labels at this fixed state and colour give an invariant
+list at all the original slots, with the indicated
+ratios. Indeed each slot separately admits a supporting
+extension of this state, and the actual labels at a
+role are the same in all its uses. The colour and
+state being fixed, the data are constant across
+second indices. Thus the product of the ratios is
+$\lambda(d_c)$ by the choice of $J$. This proves
+the required unary equation. The slot reduction
+preserved this product and gave the required
+multiplicities. This completes the forward implication.
+
+\subsection{Recovering the label choices}\label{fmg:backward}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{fmg:main}]
+Suppose the comparison of \S\ref{pwl:data} with
+these lists gives a discrepancy. Preserve it on
+higher regular covers. To do this, first retain
+fixed transition components giving a difference and
+read from a negative fixed base in each, as in
+\S\ref{ipa:regular}. In particular we do not assume
+that every fixed state at the given finite level
+persists to the inverse limit.
+
+Apply Lemma~\ref{fco:span} separately at every
+variable, using the $K,\lambda,d_c,h_c$ of its
+type. At some sufficiently high common level every
+pulled-back unary function on the fixed states is
+a linear combination of the indicated $\lambda(W)$.
+By multilinearity choose one such $W$ at each
+variable preserving a difference. These equivariant
+functions on all states satisfy \eqref{fco:steps},
+with invariant choices of exponents.
+
+At each variable reconstruct one variable of
+\S\ref{idg:index} per role, using the same full
+regular cover with colour change $f$ for all of
+them. At a transition $x\mapsto xc$ take the
+retained list having ratio vector $W(xc)W(x)^{-1}$
+as specified by the choices of exponents. Thus the
+lists transform equivariantly. Use the label at
+second index $1$ at each actual role. Give the
+individual slots the functions
+\[
+                         U_i(x)=W(x)_{i,1}
+\]
+on the corresponding side. All their occurrences
+use these same functions.
+
+Reconstruct each occurrence of \S\ref{pwl:data}
+as its original star, using the prescribed singleton
+labels. Within its group specified at slot $i$, use
+the variables of the indicated roles. Take $Q$ to
+require, independently in each such group, that
+the states have the form
+\begin{equation}\label{fmg:repeat}
+                       z_v=g_{iv} x_i
+                              \qquad(v\text{ in }i)
+\end{equation}
+for one state $x_i$ of the cover. This state is
+unique since the group is nonempty. Take $B$ to
+be the array of the comparison evaluated on these
+$x_i$, multiplied by $\prod_i U_i(x_i)$, and take
+it zero elsewhere. Here and in the product use
+one argument per group, even when variables repeat.
+
+On aligned colours with \eqref{fmg:repeat} the new
+states have the same form, with the step at each $x_i$
+given by the colour there. This follows from equivariance
+and reverses. On these tuples the labels at the roles
+are those from the lists at $(v,g_{iv})$ for the
+indicated steps. The choices from the different groups
+form an admitted tuple by the product condition in
+\S\ref{fmg:tests}. Thus \eqref{fmg:local} proves the
+count equation. The ratio of the $U_i$ across a step
+at $i$ is precisely the cell ratio in \eqref{fmg:factor}
+where this is used. Hence \eqref{pwl:step} gives the
+weighted equation and the quotient requirement in
+\eqref{idg:equations}. Off these aligned products
+only zero terms occur on both sides.
+
+In a contributing assignment the tree of each
+variable type in use forces all its roles to have
+the same state. All links occur, so the state is
+fixed by $\Pi$. Conversely each such state realizes
+all the repetitions. Its product of $U_i$ factors
+is exactly $\lambda(W)$ since each slot occurs once
+modulo $n_0$. This multiplicity rule likewise gives
+zero charge at every role. Use the scalar pairs as
+in \S\ref{fmg:atoms}, merging singleton variables
+of the same label throughout. They are balanced
+by the charge in $A$. We have recovered the two
+sums, and restoring the root representatives and
+restricting to connected components gives an
+original discrepancy.
+
+Thus failure is equivalent to existence of discrepancies
+at arbitrarily high levels for the indicated lists.
+Theorem~\ref{pwl:main} proves the decision assertion.
+\end{proof}

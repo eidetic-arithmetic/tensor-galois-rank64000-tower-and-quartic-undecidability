@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E62}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,
+ pdftitle={The tensor origin of arithmetic},pdfauthor={Jason Gray and Nick Etz with assistance from OpenAI Astra and OpenAI Luna}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}
+\fancyhead[R]{\small The tensor origin of arithmetic}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathbb N}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\T}{\mathbb T}
+\newcommand{\Gm}{\mathbb G_m}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Stab}{\operatorname{Stab}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ar}{(\N,+,\cdot)}
+\newcommand{\repo}[2]{\href{https://github.com/Jason1649/Math/blob/e10642ac6bb3ccfbd8494f7877f6de72995e8450/research/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{The tensor origin of arithmetic\\[5pt]
+\large What can one comparison recover?}
+\author{Jason Gray and Nick Etz\\[3pt]\small Assisted by OpenAI Astra and OpenAI Luna}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\input{overview}
+
+\section{Which minimum?}\label{sec:scope}
+Set $\N=\{0,1,\ldots\}$. We use first-order logic.
+An interpretation may pass to a definable subset of a fixed
+finite Cartesian power and then to a definable quotient.
+A definition on the original indices is stronger.
+Positive definitions below use no parameters unless stated.
+With addition, $0$, the least positive element $1$, the order
+and each fixed numeral are definable.
+
+A linear reading is
+\[
+                    T_n=L M^n v,\qquad n\in\N
+\]
+with rational $d$-dimensional state, matrix $M$, vector $v$ and
+linear map $L$ into a tensor space. We count all registers, including
+constants. Bounded means that the entries of $T_n$ are bounded in
+the usual absolute value. In the \emph{unit spectrum} model $M$
+is semisimple with all complex eigenvalues of modulus one, as in
+\cite{Interpreter}. We say so explicitly when we allow other
+bounded readings. Comparison fields extend $\Q$. A degree test asks whether
+\emph{some} field of that degree works. At three sites the comparison
+$X\simeq_K Y$ uses independent invertible changes over $K$.
+For products these satisfy $Y(Pu,Qv)=R X(u,v)$.
+A tensor is concise if all three flattenings have full rank.
+Our primary bit is $A(n)\iff T_n\simeq_{\Q}T$ for fixed $T$.
+
+\begin{thm}[Register and format minima]\label{thm:summary}
+\leavevmode
+\begin{enumerate}
+\item Among bounded rational linear readings the simultaneous
+minimum for the fixed rational bit with addition is format
+$(2,2,2)$ and $d=2$. With connected stabilizer the
+simultaneous minima are $(3,3,3)$ and $d=2$ by
+Theorem~\ref{thm:cyclic}. Both examples use a Jordan block.
+\item In the unit spectrum model $d=2$ is again optimal for rational
+comparison. Theorem~\ref{thm:global-566} attains this in
+$(5,6,6)$ with the real answer constant. In $(11,11,11)$
+Theorem~\ref{thm:two} gives a decidable and a full arithmetic
+case on the same machine.
+\item For a comparison agreeing over $\Q$ and $\R$, $d=4$ suffices
+in the unit spectrum model with format
+$(5,5,5)$, even retaining unital products, a single geometric
+orbit and a connected stabilizer. The rational bit agrees with
+the real bit and with each fixed odd degree test. The maximum side five
+is optimal for this agreement by Corollary~\ref{cor:matching}.
+\item For any fixed finite list of unary semialgebraic tests of the
+state in the unit spectrum model, $d<4$ precludes even an
+interpretation of $\ar$, with parameters. This includes real
+orbit tests in every format.
+\end{enumerate}
+In each construction of this theorem multiplication of the original indices is
+definable and the first-order theory is many-one equivalent to
+true arithmetic.
+\end{thm}
+All statements are about the existence of a reading at a given
+cost. At every cost one can also ignore information.
+For example, a constant nonzero tensor supplies no new predicate.
+The real lower bound in part 4 requires a semialgebraic observation.
+Rational orbit membership in general has no such hypothesis.
+
+\input{scope}
+\input{bounded}
+\input{cyclic}
+\input{field-norms}
+\input{prime-density}
+\input{orders}
+\input{rotations}
+\input{rectangles}
+\input{windows}
+\input{decision}
+\input{norm-character}
+\input{tower}
+\input{descent}
+\input{six}
+\input{hasse-rectangle}
+\input{quartic-hasse}
+\input{real-small}
+\input{finite-example}
+\input{progressions}
+\input{binary}
+\input{pencils}
+\input{one-site}
+\input{projected-forms}
+\input{quartic-images}
+\input{quartic-readings}
+\input{shared}
+\input{scalar-readings}
+\input{four-site}
+\input{mixed}
+\input{global-566}
+\input{digit-extensions}
+\input{digit-probes}
+\input{automatic-arity}
+\input{local}
+\input{transfer}
+\input{universal-norm}
+\input{automatic-holes}
+\input{support-arithmetic}
+\input{fixed-support}
+\input{sieve-arithmetic}
+\input{swap-samples}
+\input{permutation-norm}
+\input{permutation-groups}
+\input{linear-swap}
+\input{exchange-lower}
+\input{exchange-455}
+\input{five-weights}
+\input{exchange-555}
+\input{exchange-rectangles}
+\input{concise-446}
+\input{concise-448}
+\input{swap-three}
+\input{arity}
+\input{intrinsic}
+\input{dual}
+\input{matrix-orbits}
+
+\begin{thebibliography}{99}
+\bibitem{Interpreter} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Interpreter.tex}
+{One tensor comparison interprets integer arithmetic},
+Theorem 1.1 and \S\S 2--4.
+\bibitem{Families} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/91c97871a50883400680d65343cd38354479ad13/research/tensor-galois/tensor-forms/Tensor-Families.tex}
+{Which comparisons can vary on an algebraic group?}, Theorem 1.1.
+\bibitem{Realization} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Realization.tex}
+{One multiplication for an affine group}, \S\S 2--3.
+\bibitem{Exact} Tensor Galois,
+\href{https://github.com/Jason1649/Math/blob/55b3b697f9ca23beaf36703d4a23888376ef3a58/research/tensor-galois/tensor-forms/Tensor-Exact.tex}
+{Exact stabilizers on three sites}, Theorem 1.2.
+\bibitem{Pieri} W.~Fulton and J.~Harris,
+\emph{Representation Theory: A First Course},
+Graduate Texts in Mathematics 129, Springer, 1991,
+Lecture 6, Schur functors and the Pieri formula.
+\bibitem{Kronecker} F.~R.~Gantmacher,
+\emph{The Theory of Matrices}, vol.~II, Chelsea, 1959,
+Chapter XII, singular pencils of matrices.
+\bibitem{Norms} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Norms.tex}{A norm equation in a single tensor},
+Theorem 1.1.
+\bibitem{Orbits} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Orbits.tex}{All degrees of a tensor orbit},
+Theorem 1.1.
+\bibitem{Presburger} M.~Presburger, \emph{Über die Vollständigkeit
+eines gewissen Systems der Arithmetik ganzer Zahlen, in welchem
+die Addition als einzige Operation hervortritt}, Comptes rendus
+du I Congrès des Mathématiciens des Pays Slaves, Warsaw, 1929,
+92--101, 395.
+\bibitem{GT} B.~Green and T.~Tao,
+\href{https://arxiv.org/abs/math/0606088}{Linear equations
+in primes}, Annals of Mathematics 171 (2010), 1753--1850,
+Lemma 1.6 and Corollaries 1.7 and 1.9.
+\bibitem{GTprimes} B.~Green and T.~Tao,
+\href{https://arxiv.org/abs/math/0404188}{The primes contain
+arbitrarily long arithmetic progressions}, Annals of
+Mathematics 167 (2008), 481--547, Theorem 1.2 and \S11.
+\bibitem{GTZ} B.~Green, T.~Tao and T.~Ziegler,
+\href{https://arxiv.org/abs/1009.3998}{An inverse theorem
+for the Gowers $U^{s+1}[N]$-norm}, Theorem 1.3.
+\bibitem{Mobius} B.~Green and T.~Tao,
+\href{https://arxiv.org/abs/0807.1736}{The M\"obius function
+is strongly orthogonal to nilsequences}, Annals of Mathematics
+175 (2012), 541--566.
+\bibitem{FKS} B.~Fein, W.~M.~Kantor and M.~Schacher,
+\href{https://pages.uoregon.edu/kantor/PAPERS/BrauerGroups.pdf}
+{Relative Brauer groups II}, J. reine angew. Math. 328
+(1981), 39--57, Theorem 1.
+\bibitem{FreiTinkova} C.~Frei and M.~Tinkov\'a,
+\href{https://arxiv.org/abs/2408.17441v3}
+{Linear constellations in primes with arithmetic restrictions},
+Corollary 1.6, with an appendix by C.~Frei, J.~K\"onig and
+M.~Tinkov\'a.
+\bibitem{Lech} C.~Lech, \emph{A note on recurring series}, Arkiv för Matematik 2 (1953), 417--421.
+\bibitem{MacedoNewton} A.~Macedo and R.~Newton,
+\href{https://arxiv.org/abs/1906.03730}{Explicit methods for the
+Hasse norm principle and applications to $A_n$ and $S_n$
+extensions}, Corollary 1.10 in the preprint.
+\bibitem{Forms} Tensor Galois,
+\repo{tensor-galois/tensor-forms/Tensor-Forms.tex}{Forms of shared tensors},
+\S9, the marked local--global example.
+\bibitem{ClassField} J.~S. Milne, \emph{Class Field Theory},
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes},
+local and global reciprocity, cyclic algebras and the Brauer group.
+\bibitem{CSA} P.~Gille and T.~Szamuely,
+\emph{Central Simple Algebras and Galois Cohomology},
+second edition, Cambridge University Press, 2017, Chapters 2, 4 and 6.
+\bibitem{Lifts} Exponential Orbits,
+\repo{exponential-orbits/semiabelian-fibers.tex}
+{All rational branches above a finitely generated group},
+Theorem 1.1 and Corollary 1.2.
+\bibitem{Robinson} J.~Robinson, \emph{Definability and decision
+problems in arithmetic}, Journal of Symbolic Logic 14 (1949), 98--114.
+\bibitem{Tables} Tensor Galois,
+\repo{tensor-galois/forced-operations/observation-tables.tex}
+{Tables with unknown coefficients}, uniform directions lemma in
+\repo{tensor-galois/forced-operations/Semiabelian-Readings.tex}
+{Semiabelian readings}, \S2.
+\bibitem{Vojta} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026,
+Theorem A.
+\bibitem{Furstenberg} H.~Furstenberg, \emph{Disjointness in
+ergodic theory, minimal sets, and a problem in Diophantine
+approximation}, Math. Systems Theory 1 (1967), 1--49.
+\bibitem{Sturmian} P.~Hieronymi et al.,
+\href{https://arxiv.org/abs/2102.08207}{Decidability for Sturmian words},
+arXiv:2102.08207, 2024 version.
+\bibitem{BBGS} J.~Bell, A.~Block Gorman and C.~Schulz,
+\href{https://arxiv.org/abs/2508.04851}{A dichotomy for
+$k$-automatic expansions of Presburger arithmetic},
+Canadian Journal of Mathematics (2026).
+\bibitem{Sublinear} C.~Schulz,
+\href{https://arxiv.org/abs/2610.26409}{Sublinear
+Michaux--Villemaire over $(\N,+,k^\N)$}, arXiv:2610.26409
+(2026).
+\bibitem{MV} C.~Michaux and R.~Villemaire,
+\href{https://doi.org/10.1016/0168-0072(95)00022-4}{Presburger
+arithmetic and recognizability of sets of natural numbers by
+automata, new proofs of Cobham's and Semenov's theorems},
+Annals of Pure and Applied Logic 77 (1996), 251--277.
+\bibitem{Bes} A.~B\`es,
+\href{https://doi.org/10.2307/2275643}{Undecidable extensions
+of B\"uchi arithmetic and Cobham--Semenov theorem},
+Journal of Symbolic Logic 62 (1997), 1280--1296.
+\bibitem{StrongCobham} P.~Hieronymi and C.~Schulz,
+\href{https://arxiv.org/abs/2110.11858}{A strong version of
+Cobham's theorem}, arXiv:2110.11858.
+\bibitem{Buchi} J.~R. Büchi, \emph{On a decision method in
+restricted second order arithmetic}, Logic, Methodology
+and Philosophy of Science, Stanford University Press (1962),
+1--11.
+\bibitem{McNaughton} R.~McNaughton, \emph{Testing and generating
+infinite sequences by a finite automaton}, Information and
+Control 9 (1966), 521--530.
+\bibitem{Groups} J.~S. Milne, \emph{Algebraic Groups},
+Cambridge Studies in Advanced Mathematics 170, Cambridge
+University Press (2017), the classification of reductive
+groups and forms by descent.
+\bibitem{Duality} J.~S. Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}
+{Arithmetic Duality Theorems}, second edition, I,
+the discussion following Corollary 4.21.
+\bibitem{Macintyre} A.~Macintyre, \emph{On definable subsets
+of $p$-adic fields}, Journal of Symbolic Logic 41 (1976), 605--610.
+\bibitem{Keller} G.~Keller,
+\href{https://arxiv.org/abs/1704.04079}{Generalized heredity in
+$\mathcal B$-free systems}, arXiv:1704.04079v3 (2019).
+\bibitem{Schulz} C.~Schulz,
+\href{https://doi.org/10.1017/jsl.2023.71}{Undefinability of
+multiplication in Presburger arithmetic with sets of powers},
+Journal of Symbolic Logic 90 (2025), 872--886.
+\bibitem{ESS} J.-H.~Evertse, H.~P.~Schlickewei and W.~M.~Schmidt,
+\href{https://arxiv.org/abs/math/0409604}{Linear equations in
+variables which lie in a multiplicative group},
+Annals of Mathematics 155 (2002), 807--836.
+\end{thebibliography}
+\end{document}

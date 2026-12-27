@@ -1,0 +1,520 @@
+\section{Two readings with at most two colors at every restricted join}
+\label{bc:section}
+
+Use the original comparison problem \eqref{im:tests}
+at two partitions $p,r$ of $Y$ with consistently
+named colors, and the ordinary exact group $H$.
+Put
+\[
+     P=p(Y),\qquad R=r(Y),\qquad
+     \lambda_S=p|_S\vee r|_S\quad
+                         (\varnothing\ne S\subseteq Y).
+\]
+For a prime $\ell$ use the class $\mathcal S_\ell$
+of finite solvable groups on the primes of $2\ell$.
+Use the tests on the ordinary group $H$, as in
+\S\ref{rc:section}.
+
+\begin{thm}\label{bc:main}
+Suppose every $\lambda_S$ has at most two colors.
+Then solutions in all the indicated finite tests,
+at every prime, give one ordinary solution in $H$.
+Equivalently, the hypothesis says that the bipartite
+graph on $P,R$ with edges $(p(y),r(y))$ has no
+matching of size three. In particular one reading
+may have two colors and the other arbitrarily many.
+The ordinary solution can match any finite list of
+$\ell$-group readings of given solutions in the
+ambient $\mathcal S_\ell$-closures of $H$, at any
+finite list of primes.
+\end{thm}
+
+A matching selects a subset with at least as many
+components as edges of the matching. Conversely one
+edge from each component of a restricted graph gives
+a matching. This proves the equivalence. The use of
+the extra prime is for permutations between different
+two-color comparisons. Even with consistent names
+on $Y$, the names induced on two common quotient
+colors may differ by interchange.
+
+\subsection{Finite tests after bounding a comparison}
+\label{bc:fold}
+
+We spell out the folding argument used below.
+Take finitely many groups $V_a$ of tuples of loops,
+each stable under natural operations over its own
+finite alphabet $Y_a$ of colors. At variable $a$
+choose a map $p_a$ onto one or two colors. Use a
+finite list of generating families at original
+depth $d\ge2$ for $V_a$, with parameter group $B_a$
+and evaluation $\Phi_a$, as in
+Corollary~\ref{ps:homogeneous}. Use the enlarged
+admissible tests of \S\ref{ph:transport} on these
+parameters for the classes $\mathcal S_\ell$, and
+the original prime-power tests of \S\ref{pf:readings}.
+
+Consider comparisons of two endpoint values
+\begin{equation}\label{bc:tests}
+                 f_a(\Phi_a(u_a))t_a
+                              = f_b(\Phi_b(u_b))t_b
+                         \qquad\text{in }Q.
+\end{equation}
+Here each comparison has its own quotient group
+$Q$, maps and fixed right factors. In our use
+the maps are coordinate projections followed by
+a quotient and each fixed factor comes from an
+ordinary tuple. Require the following properties.
+\begin{enumerate}
+\item Each comparison is designated as binary or
+constant. A binary comparison uses variables with
+two-color maps, and its kernel at each endpoint
+has finite degree in $V_a$ at $p_a$. A constant
+comparison uses any variables, with the kernel
+of finite degree at the constant reading. All
+kernels contain the depth-$d$ original congruence
+on the respective tuple groups.
+\item At the binary comparisons one may fold the
+two-color variables by one common equivariant fold
+on two colors, identifying names in either order.
+The induced folded values are obtained by applying
+the same homomorphism at both endpoints of a
+comparison, also on the given factors. At the
+constant comparisons this holds for a common
+one-color fold on all variables. The latter folds
+also preserve the binary comparisons. In all cases
+use folds fixing the appropriate paths of the fixed
+factors, given by finite rooted trees. Here and
+below applying the fold at an endpoint means
+using the indicated reading at that endpoint.
+\end{enumerate}
+These conditions hold, for instance, for the
+observations in \S\ref{bs:local}, by naturality
+of the congruences and Lemma~\ref{bs:pull}.
+For binary comparisons the restrictions of
+the two maps to the support agree after renaming.
+For constant comparisons one just uses the
+constant reading on the support. A fold at a
+coarser reading also acts by a natural operation
+on the finer loops.
+
+Consider all images of one comparison under these
+folds of its designated kind whose ranges lie in
+a fixed tree. They generate a finitely generated
+nilpotent group, including the two fixed factors
+if these are fixed by any fold in the collection
+and belong to the common nilpotent target. We use
+nilpotent targets throughout. Indeed apply
+Corollary~\ref{cm:finite} at each endpoint, since
+the original depth bounds the class of the image.
+Every finite $\ell$-group test of this bounded
+group, after the fold at $\ell$, is controlled by
+enlarged tests on the parameters for a fold through
+an $\mathcal S_\ell$-group, and by prime-power tests
+for a fold through an $\ell$-group. To see this
+last point use Proposition~\ref{cm:weight}: at
+the endpoint the map on parameters factors
+through $B_a/D_q(n)$ for some $n$ and the current
+reading $q$. The bounded images therefore factor
+through \eqref{ph:finite}. Its finite $\ell$-group
+tests on the bounded parameters are controlled by
+prime-power tests, and precomposition by the fold
+has the stated continuity by \S\ref{ph:transport}.
+This argument works also on a subgroup of the
+bounded target, by restricting each test to the
+images at the endpoints when the subgroup contains
+them.
+
+\begin{lem}\label{bc:simultaneous}
+Suppose at each prime given elements in the
+enlarged closures of the $B_a$ meet each
+comparison after every common fold of its
+designated kind fixing the fixed factors' paths,
+in all finite $\ell$-group readings of the bounded
+target. Here use equivariant folds through
+$\mathcal S_\ell$-groups in the binary case and
+folds through $\ell$-groups in the constant case.
+Then one can solve the comparisons in the
+ordinary $B_a$, also matching any finite list of
+additional prime-power tests of the given parameters.
+\end{lem}
+\begin{proof}
+First impose the binary comparisons. At the finitely
+many primes with requested readings, use
+\S\ref{ph:transport} to take a single equivariant
+two-color fold through an $\mathcal S_\ell$-group
+preserving all requested readings at that prime
+and fixing the required paths. The interpolation
+uses the two-element permutation group and allows
+the different identifications with its alphabet
+at the variables. The calculation of digit moments
+works on all the variables jointly by taking the
+product of the finite test groups. Leave variables
+with constant map unchanged. Take a common finite
+invariant tree containing the resulting ranges and
+all required paths. At all other primes use the
+equivariant fixed-tree retraction through an
+$\ell$-group.
+
+Use the subgroup of the product of the $B_a$
+generated by all the resulting folded images.
+In the product of the bounded nilpotent targets
+and the requested extra finite groups, its image
+meets the diagonal and point conditions in all
+finite $\ell$-group tests at each prime, by
+applying that prime's folds to approximations
+to the given elements. The preceding continuity
+check applies. The nilpotent coset argument of
+Theorem~\ref{ch:main} gives an ordinary intersection.
+In particular the ordinary binary solution set
+is a nonempty coset, with the given elements
+in its \emph{prime-power} closures, by allowing
+arbitrary extra tests.
+
+Impose now the constant comparisons. Choose the
+one-color folds in the same way, using $\ell$-groups,
+fixing also the paths needed to preserve all
+binary comparisons. Intersect the binary solution
+coset with the subgroup generated by these folded
+images. The intersection is nonempty because the
+folds preserve the binary comparisons. Approximate
+the given elements in the binary solution coset
+using the prime-power closures just proved and
+apply the folds at the respective primes. This
+gives all finite tests of the new diagonal and
+point conditions on the intersection, now using
+the prime-power continuity. The same nilpotent
+coset argument proves the assertion.
+\end{proof}
+
+\begin{cor}\label{bc:list}
+The conclusion of Theorem~\ref{bc:main} holds for
+any finite list of readings each having at most
+two colors.
+\end{cor}
+\begin{proof}
+Take $V=H$ and $W$ of \S\ref{sm:subsets}. Take
+$d\ge2$ at least all the depths in the requirements
+and larger than the classes of the requested finite
+groups. Use Proposition~\ref{bs:glue} with
+$N_i=H\cap\prod_j\gamma_d K_{j p_i}$. Put the
+individual conditions at $p_i$ on $w_{i,Y}$.
+These and the support comparisons are comparisons
+as in \eqref{bc:tests}, allowing a prescribed
+point as the second endpoint. For individual
+conditions use the corresponding loop-group
+quotient, which is nilpotent. The degree bound
+for a comparison map follows by the same fixed
+path calculation as in \S\ref{sm:degree}, because
+the map preserves the reading. Pull back to the
+selected coordinate by Lemma~\ref{bs:pull}.
+
+At every prime lift the given ambient solution
+to the enlarged parameters of $W$: approximate
+by elements of $H$, lift each to $W$ and then
+to the parameters modulo the original depth $d$,
+and take a limit point. All requirements hold
+after evaluation at the $Y$ coordinate in the
+ambient completions. Use this same parameter
+element at every variable. After any of the
+specified common folds all support comparisons
+hold by the equality of the lifts on the support,
+using equivariance on the two-color comparisons.
+The actual individual conditions hold in the
+bounded targets by the continuity of the folds
+on the respective kernels, as in
+Lemma~\ref{rc:bounds}. Finite tests of the bounded
+loop groups after the fold are controlled by the
+ambient tests of the appropriate class. Apply
+Lemma~\ref{bc:simultaneous}, matching also the
+requested finite readings at the full coordinate.
+Proposition~\ref{bs:glue} gives one ordinary tuple,
+which retains these readings by the depth choice.
+\end{proof}
+
+\subsection{Two lifts of an ambient solution}\label{bc:individual}
+
+We return to Theorem~\ref{bc:main}. Choose
+$d\ge2$ as in the preceding proof. Take $V=H$
+and the group $W$ and comparisons $M_S$ from
+Theorem~\ref{cm:two}. Denote the full coordinate
+of $w\in W$ by $w_Y$. Use one parameter group
+$B$ for $W$ over $Y$ to depth $d$, with evaluation
+$\Phi$. By the lifting in the preceding proof
+take elements $v^{(\ell)}$ in the enlarged closures
+of $B$ such that
+\[
+                    x^{(\ell)}=\Phi(v^{(\ell)})
+\]
+in the ambient completions has full coordinate
+satisfying the original conditions and matching
+the requested readings. This is the first lift.
+
+For the side $p$, let $S_p\subseteq W$ consist
+of those $w$ with $w_Y$ satisfying the conditions
+at $p$. It is a nonempty coset, and $x^{(\ell)}$
+belongs to its closure in the ambient
+$\mathcal S_\ell$-tests by Corollary~\ref{sp:retain}.
+Indeed $W$ is stable under natural operations over
+$Y$ and hence under natural operations over $P$
+on these loops. The latter restrict to operations
+on the original loops by Theorem~\ref{ps:augmentation}.
+The points for the remaining primes are obtained
+by projection of the corresponding $x^{(\ell')}$.
+
+Choose $t_p\in S_p$ and write $S_p=U_p t_p$.
+The subgroup $U_p$ is defined inside $W$ by the
+homogeneous conditions at $p$ on the full coordinate,
+so it is stable under natural operations over $P$
+by Corollary~\ref{ps:homogeneous}. Use this time
+\S\ref{sm:subsets} on $U_p$ over $P$. Denote its
+group of subset-indexed words by $W^p$ and its
+surjection onto $U_p$ by $e_p:W^p\to U_p$, taking
+the coordinate at $P$. Use finite families for
+$W^p$ to depth $d$ over $P$, with parameter group
+$B^p$ and evaluation $\Phi^p$. Take a second lift
+$v_p^{(\ell)}$ in the enlarged closure of $B^p$
+so that
+\begin{equation}\label{bc:second}
+             y_p^{(\ell)}
+               =e_p(\Phi^p(v_p^{(\ell)}))\,t_p
+             \quad\text{agrees with }x^{(\ell)}
+             \text{ modulo }
+                      \prod_i\overline{\gamma_d K_{ip}} .
+\end{equation}
+Products here run over all word coordinates,
+including the subset indices in $W$. The bars
+are in the ambient $\mathcal S_\ell$-completions.
+To obtain the lift approximate $x^{(\ell)}t_p^{-1}$
+by elements of $U_p$, take ordinary preimages in
+$W^p$ and lift to $B^p$ modulo the indicated depth,
+then take a limit point. Use the same construction
+on the side $r$.
+
+An ambient congruence in \eqref{bc:second} is not
+by itself a statement concerning all admissible
+tests of overlapping parameter groups. We next
+explain how to use it after one bounded fold.
+
+\subsection{Comparing the two lifts after a fold}\label{bc:bridge}
+
+Fix $S$ and choose any surjection
+$\rho:P\to Z$ onto the colors of $\lambda_S$
+inducing $\lambda_S$ on $S$ after $p$. It exists
+by extending by constancy on $p$-classes and
+using arbitrary already present values on the
+remaining classes. Write
+\[
+            f:W\longrightarrow Q=W_{\le S}/M_S
+\]
+for the projection and quotient. For folds at
+$\rho$ on the $P$ side, or at $\rho p$ on the
+original side, the restriction under $f$ uses
+only the same fold on $Z$. Both $f$ and $f e_p$
+have kernels of finite degree at $\rho p$ and
+$\rho$, respectively. For $f$ use
+Theorem~\ref{sm:join} and Lemma~\ref{bs:pull}
+on the selected coordinates. For $f e_p$ use the
+same lemma with base $P$ and finer colors $Y$ on
+the selected coordinates. They are loops on $Y$
+supported on $S$, because the output of $e_p$
+belongs to $W$. The kernels contain depth $d$
+on the respective original loop groups, by part
+3 of Theorem~\ref{sm:join}.
+
+\begin{lem}\label{bc:bridge-lemma}
+Let $C$ be any fold at $Z$ through a finite
+$\mathcal S_\ell$-group fixing the corresponding
+paths of $t_p$. Then
+\[
+                         f C(x^{(\ell)})
+                             = f C(y_p^{(\ell)})
+\]
+in the pro-$\ell$ completion of the subgroup of
+$Q$ generated by the images from a common finite
+$Z$-tree containing the range of $C$ and the
+paths of the fixed factor. The values on the two
+sides are computed on their respective parameter
+lifts, as in \S\ref{bc:fold}.
+\end{lem}
+\begin{proof}
+Take a finite $\ell$-group reading of this
+bounded image. Let $R_0$ be the $\ell$-group
+retraction to the specified $Z$-tree. Thus
+$R_0 C=C$. After $R_0$ the requested reading is
+controlled by prime-power tests on each parameter
+group, by the check in \S\ref{bc:fold}. On the
+second group treat $t_p$ separately as a fixed
+right factor.
+
+Insert a fold $E$ at the intermediate alphabet
+$P$, using a finite $\ell$-group, between $C$
+and $R_0$. It can be chosen to fix the $P$-paths
+of $t_p$ and to preserve the specified readings:
+\[
+        f R_0 E C(x^{(\ell)}),\quad
+        f R_0 E C(y_p^{(\ell)})
+\]
+give respectively the same values in the test as
+before the insertion. Indeed apply the digit
+interpolation of Lemma~\ref{pf:tests} to the two
+sets of parameter inputs already transformed by
+$C$, retaining the controlling tests for $R_0$.
+The first uses the color map $p$ and the second
+the base $P$ itself. The same fold works by the
+joint calculation in the product of the test
+groups. These inputs are defined in the enlarged
+closures by \S\ref{ph:transport}, and one can
+project them to the prime-power closures for
+this interpolation. The three operations commute
+with coordinate selection and fix the right factor.
+
+Now $E C$ takes values in bounded $P$-loop
+groups, say with bound $T'$. The two transformed
+tuples agree in the pro-$\ell$ completions of
+the products of
+\[
+                          K_{ip}(T')/\gamma_d K_{ip}(T').
+\]
+Indeed $C$ preserves the finer $P$-kernels and
+their depths. The homomorphism $E$ on these
+kernels carries the lower central subgroups to
+the bounded lower central subgroups. The finite
+output tests after the composition are controlled
+by ambient $\mathcal S_\ell$-tests, by the path
+calculation of \S\ref{rc:retract}. This proves
+the assertion by \eqref{bc:second}, using the
+same deterministic state rule on the two lifts.
+
+On the subgroup of $W$ satisfying this $P$-bound,
+the map $f R_0$ factors through the image in
+the displayed product, since $R_0$ preserves
+the $P$-depth and $M_S$ contains its restriction
+to $S$. Every finite $\ell$-group test on this
+image is controlled by a finite $\ell$-group
+test of the product. In fact the product is
+finitely generated nilpotent. Its subgroups have
+the full induced profinite topology by the
+separability argument in \S\ref{nm:cosets}.
+From a controlling finite quotient retain just
+its $\ell$-Sylow projection: the subgroup image
+is itself the product of its Sylow projections,
+and a test into an $\ell$-group kills all others.
+Consequently the two values after insertion agree
+in the requested reading. This proves the lemma.
+\end{proof}
+
+\subsection{Assembly}\label{bc:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{bc:main}]
+Use the two lifts above, choosing ambient points
+from the hypotheses by compactness where necessary.
+Use $S$ to index all nonempty subsets of $Y$.
+For each $S$ choose the maps
+\[
+                 \rho_{p,S}:P\to Z_S,\qquad
+                 \rho_{r,S}:R\to Z_S
+\]
+to its common $\lambda_S$ alphabet as in
+\S\ref{bc:bridge}. These maps each have at most
+two colors.
+
+For every $S$ take an independent variable
+$w_{p,S}\in W^p$ and $w_{r,S}\in W^r$, with
+the corresponding maps just chosen. Impose
+the comparison
+\begin{equation}\label{bc:cross}
+          f_S(e_p(w_{p,S})t_p)
+                        = f_S(e_r(w_{r,S})t_r),
+                \qquad f_S:W\to W_{\le S}/M_S .
+\end{equation}
+Within the $p$ side impose the support comparisons
+of Proposition~\ref{bs:glue} over $P$ on the
+variables $w_{p,S}$ for the list $\rho_{p,S}$.
+The normal subgroups in $U_p$ used for this
+are
+\[
+               N_{p,S}= U_p\cap\ker f_S
+                             \cap\prod_i\gamma_d F(X_i).
+\]
+Use the analogous comparisons within the $r$ side.
+These subgroups have finite degree at their maps:
+for $\ker f_S$ use the argument of \S\ref{bc:bridge}
+with $U_p$ in place of $W^p$ and no $e_p$.
+For the absolute depth, varying a formal letter
+changes one factor of the word in the actual free
+group, so the usual Magnus calculation gives
+degree at most $d-1$. Intersections keep the
+larger bound. Both conditions contain the required
+depth $d$ in the $P$-loop groups. The absolute
+depth is included to retain the final finite
+readings.
+
+Apply Lemma~\ref{bc:simultaneous} with the
+parameter groups $B^p,B^r$ for their respective
+copies. The checks for the within-side comparisons
+are in \S\ref{bc:fold}. For \eqref{bc:cross}
+use the kernel and continuity checks of
+\S\ref{bc:bridge}. At each $S$ the two restrictions
+of the folds on the selected coordinates use the
+common $\lambda_S$ alphabet. In particular the
+constant folds preserve the earlier two-color
+comparisons, since the congruences are preserved
+by natural operations on those loops.
+Include the paths of the fixed factors for all
+needed readings when fixing trees.
+
+For the input at each prime take the same
+$v_p^{(\ell)}$ for all copies on the $p$ side,
+and likewise on the $r$ side. In every within-side
+comparison the lifts have identical readings
+after the designated common fold. This holds
+already for ordinary identical inputs: on the
+support in the comparison the two-color readings
+agree up to permutation when the comparison is
+binary, and the one-color readings always agree
+when it is constant. For \eqref{bc:cross} apply
+Lemma~\ref{bc:bridge-lemma} on the two sides.
+The resulting values can both be computed using
+the single first lift $v^{(\ell)}$. Its two
+folds have the same image under $f_S$ on ordinary
+inputs, since their readings coincide on $S$
+and each retained coordinate is supported there.
+Continuity on the bounded targets gives the
+required equality at the prime.
+
+Thus we obtain ordinary variables satisfying all
+comparisons. Retain also the requested finite
+readings on the full coordinate of
+$e_p(w_{p,S})t_p$ for one chosen $S$, by matching
+the additional prime-power tests on that copy.
+These are the requested readings of the original
+point by \eqref{bc:second} and the depth choice.
+
+Proposition~\ref{bs:glue} gives $a_p\in U_p$
+agreeing with each $e_p(w_{p,S})$ modulo $N_{p,S}$
+and likewise $a_r$ on the other side. Therefore
+$u=a_p t_p$, $v=a_r t_r$ satisfy \eqref{cm:system}
+by \eqref{bc:cross}. They meet the individual
+conditions by the definition of their cosets.
+Theorem~\ref{cm:two} gives an ordinary simultaneous
+solution in $H$. Its agreement with $u_Y$ modulo
+depth $d$ at $p$, and the absolute depth kept
+within that side, preserve all the requested
+finite readings.
+\end{proof}
+
+\begin{cor}\label{bc:four}
+For every pair of readings on at most four
+consistently named colors the conclusion of
+Theorem~\ref{bc:main} holds.
+\end{cor}
+\begin{proof}
+If either reading has at most two classes apply
+the theorem. Otherwise apart from the identity
+each reading merges just one pair. Equal or
+disjoint mergers are covered by
+Corollary~\ref{im:two}, and two pairs meeting
+in one color by Corollary~\ref{bm:single}.
+The identity case is a chain.
+\end{proof}

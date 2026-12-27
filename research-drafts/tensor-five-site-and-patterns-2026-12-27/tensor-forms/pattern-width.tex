@@ -1,0 +1,197 @@
+\section{Reducing the largest readings}
+\label{pcw:section}
+
+Here is a recursive test on finite sets and functions.
+State spaces, endpoints and finite group readings need not
+be used for the test. A prescribed path counts as a
+prescription, independently of its value.
+
+\begin{enumerate}
+\item If $r\le3$, accept. Otherwise call a variable ready
+if all its occurrences have size below $r$, or one occurrence
+of size $r$ refines every occurrence at that variable.
+\item At a variable that is not ready, use a cut of
+\S\ref{pcs:section}. For a joint cut require $|A/h|<r$,
+where $A$ is its alphabet. If either group consists of
+just $p$, also require $|A/h|<|A/p|$ for that group.
+Repeat until every variable is ready.
+\item Use the following reduction on the resulting list,
+and require the new list to pass the test again.
+\end{enumerate}
+In step 2 any successful choices suffice. There are
+only finitely many choices to try. Indeed follow a branch
+through the copies descending from a single variable.
+The number of maximal partitions cannot increase. If
+both groups have size at least two, this number decreases
+on both children, even counting a new partition from
+\eqref{pcs:h}. For an independent cut it always decreases.
+With a singleton in a joint cut the child at that singleton
+is ready. On the other child, if the number stays the
+same the sum of the sizes of maximal partitions decreases,
+by the strict inequality at the removed singleton.
+This proves termination of step 2.
+
+\subsection{The reduction when all variables are ready}
+
+Use the split comparisons of \cite[\S63]{Marginals},
+assigning one symbol $v_{i,p}$ to each occurrence partition
+$p$ at each variable $i$, on alphabet $A_i/p$. Each
+comparison on these symbols uses injections on letters.
+For a connected block $B$ of comparisons between symbols,
+let $D_B$ be the set of tuples of letters satisfying all
+its comparisons. The maps from $D_B$ to its individual
+alphabets are injective by connectedness. Use a single
+block variable with this alphabet, writing $v_{i,p}$ for
+its projection. A block carrying a prescription or having
+empty alphabet supplies just constants. Now use these
+rules.
+\begin{itemize}
+\item For a variable $i$ with all occurrences smaller
+than $r$, keep $i$ and compare each $v_{i,p}$ with the
+projection from $i$ to $A_i/p$.
+\item For a variable $i$ with a largest refining occurrence
+$p$ of size $r$, remove $i$. For every other distinct
+partition $q$ there compare $v_{i,q}$ with the image
+of $v_{i,p}$ under $A_i/p\to A_i/q$.
+\end{itemize}
+Ignore comparisons between constants in this test and use
+a prescription if one side is constant. This completes
+step 3. Its rank is strictly less than $r$. Indeed in
+the second rule $q$ has fewer classes than $p$, and
+all new occurrence functions at a block take values in
+the stated smaller alphabets, regardless of the size
+of $D_B$.
+
+\begin{thm}\label{pcw:main}
+In every exact pattern diagram passing the test,
+ordinary solutions are dense in the profinite solutions.
+Existence with any finite readings is decidable.
+\end{thm}
+\begin{proof}
+Use induction on rank and, within a rank, the finite
+sequence of cuts. For $r\le3$ use
+\cite[Theorem~66.1]{Marginals}. Lemma~\ref{pcs:cut}
+applies at every cut since the test on letters is
+unchanged by finite covers. It remains to justify
+the reduction at ready variables.
+
+At a profinite solution retain all required finite
+readings by passing to source covers with prescribed
+endpoints. Realize a partition $p$ at $i$ by the image
+pattern $Y_{i,p}$ of \cite[\S63]{Marginals} on this
+covered source. The maps from $X_i$ to $Y_{i,p}$ are
+onto on loop groups. Maps for coarser partitions factor
+through them. Form the block patterns of
+\cite[Lemma~63.2]{Marginals}. A block uses tuples of
+states satisfying the comparisons, the alphabet $D_B$
+above, and the component of the initial tuple. The
+lemma gives paths on the blocks meeting the required
+endpoints and projecting to the given profinite
+symbols. A block with a prescribed projection has
+a unique ordinary value, by injectivity and
+\cite[Lemma~63.1]{Marginals}. Indeed the path in the
+target has an ordinary word on pairs of endpoint
+labels. Its lift through the letter injection is the
+unique word on the smaller set of pairs, by retraction
+of free groups. Empty alphabets require constant paths.
+
+Use the actual maps of patterns in the two rules.
+All comparisons of constants hold since they hold
+in the profinite solutions and free groups are
+residually finite. By induction there are ordinary
+paths solving the smaller diagram. For a removed
+variable take any ordinary lift of the projection at
+$p$ with the specified endpoints. Such a lift exists
+by surjectivity on loop groups after division by
+a reference path. Its projections at all $q$ are
+the required ones. The retained variables have the
+required projections by the first rule. Hence the
+block paths guarantee all the original equations,
+and the covers give all the required readings.
+
+For decision run the two searches of
+\cite[Theorem~64.1]{Marginals}. Enumerate ordinary paths
+with the endpoints and prescribed tests. In parallel,
+test the equations on the loop groups modulo the
+intersections of the kernels of all homomorphisms to
+groups of order at most $n$, for increasing $n$.
+These quotients respect the maps and eventually include
+all the required finite tests. Compactness and the
+density just proved ensure termination.
+\end{proof}
+
+\begin{cor}\label{pcw:four}
+Suppose every occurrence has size at most four. At each
+variable allow any order on its maximal partitions
+$p_1,\ldots,p_m$ such that
+\[
+             p_t\vee\Big(\bigwedge_{s<t}p_s\Big)
+                 \quad\text{is strictly coarser than }p_t
+                 \qquad (2\le t\le m)
+\]
+and is coarser than or equal to one of the preceding
+partitions. Then the diagram has the conclusions of
+Theorem~\ref{pcw:main}. One may first divide the
+maximal partitions into groups having only one-class
+joins across groups and use separate orders in the groups.
+\end{cor}
+\begin{proof}
+Make the indicated independent cuts. In each remaining
+group separate the last partition by a joint cut.
+The new partition is smaller than four and is dominated
+by one of the earlier partitions. If there is only one
+earlier partition their join is strictly coarser than
+it too, by incomparability. Continue in reverse order
+until ready, then apply the rank-three case.
+\end{proof}
+
+
+\subsection{Shared pairs around a triangle}
+
+Take letters
+\[
+            (a,b,c,u,v,w),\qquad
+            a,b,c\in\{0,1\},\quad a+b+c\le1,
+\]
+where $u,v,w$ vary independently over finite sets of
+sizes at least two. Use the three maximal readings
+\[
+                  (a,b,u),\qquad (b,c,v),\qquad (c,a,w).
+\]
+Their pairwise joins read $b,c,a$ respectively around the
+triangle. Indeed the two variables remaining at each
+fixed value of the shared bit have connected incidence
+graph, and the private coordinates are free. The join
+of the first reading with the tuple of the other two
+reads $(a,b)$, since that pair is shared and the two
+sides vary independently once it is fixed. Likewise
+for the other choices of first reading. Thus no ordering
+identifies this last join with a single pairwise one.
+
+Suppose these are the only distinct partitions at such
+a variable. Separate the first reading by a joint cut,
+leaving the three-letter $(a,b)$ on the other side.
+Then separate the second reading leaving $(b,c)$, and
+the third leaving $(c,a)$. At the last step the other
+side has the two readings $(a,b),(b,c)$, which jointly
+determine $(c,a)$ and forget $w$. All three new readings
+have size three. For any list of such variables, together
+with variables already using at most three letters per
+occurrence or having a single occurrence partition, the
+same cuts isolate all large readings. They can be done
+at the current highest rank on variables having that
+rank, or in advance by Lemma~\ref{pcs:cut}. After these
+cuts every variable with a large reading has one
+refining all others, and every other partition at
+that variable has size at most three. Use the second
+rule of step 3 at every such variable at once. The
+proof works unchanged and leaves rank at most three.
+The private alphabet sizes have no upper bound.
+
+For a tensor matching, one may apply the test to the
+diagrams of Theorem~\ref{cst:main} even if $c$ is large.
+As there, the extra readings at the triples used to
+approximate a solution do not change the letter maps
+on the surviving branches. The conclusion concerns
+each specified premise, including its arithmetic test
+on the combined paths.

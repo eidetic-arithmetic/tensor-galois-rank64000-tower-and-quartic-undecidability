@@ -1,0 +1,179 @@
+\section{A bounded operation over any one system of colors}
+\label{pcol:section}
+
+The folds on the line can be generalized to
+arbitrary projected patterns. The resulting
+operation uses registers and can cost depth
+when applied to congruences. It preserves exact
+comparisons. The problem of imposing several
+incomparable systems of colors will be separate.
+
+Take finitely many based patterns $T$, with the
+base specifying the initial state for paths.
+Give each a coloring of its local alphabet by
+a common finite nonempty set $Y$. Require the
+coloring to be realized by a pattern map, with
+the participating part used as usual. We use
+the canonical image pattern of
+\S\ref{pblk:section} for this partition,
+\[
+                            c:T\longrightarrow V ,
+\]
+naming the alphabet of $V$ by its colors in $Y$.
+Some colors can be absent. Take finitely many
+based pattern maps $f:T\to T'$ carrying colors
+by permutations of $Y$ that can vary with the
+map. Then $f$ induces a map $V\to V'$ injective
+on local letters, by factorization.
+
+Put $B=Y\times Y$. Write $q$ for the reading
+of a path as a word of $F(B)$, using ordered
+pairs of colors in negative-to-positive order
+and the sign of traversal. This is precisely
+the pair reading after $c$. By
+\S\ref{pblk:section} it determines the projected
+path from the given start. Lift $T$ to the
+pullback of the based universal cover of $V$.
+A state there is a pair $(u,w)$, with $u$
+a state of $T$ and $w$ the word of a path in
+$V$ from the base to $c(u)$. We use bounded
+subgraphs, with the pair word of bounded reduced
+length. Always take the component of the lifted
+base state. For a based pattern map $h$ write
+$K_h$ for its kernel on loops. Use lifted
+endpoints to read the lower central subgroups
+of such a kernel.
+
+\begin{thm}\label{pcol:fold}
+Fix finite group readings and finitely many
+ordinary paths to keep. There are operations
+$R_T$ on paths from the specified bases with
+the following properties.
+\begin{enumerate}
+\item They commute with the given maps, including
+their changes of colors. They preserve endpoints
+in $T$, retain the readings and fix the indicated
+paths.
+\item Their outputs lift into bounded subgraphs,
+and depend continuously on the inputs in the
+full profinite topologies, including the readings
+in these subgraphs. The projected output word
+depends only on a finite group reading of the
+input pair word for each object.
+\item For any of the given maps $h:T\to T'$
+and also for $h=c$,
+\begin{equation}\label{pcol:estimate}
+        u v^{-1}\in \gamma_{|B|(d-1)+1}K_h
+         \quad\Longrightarrow\quad
+        R_T(u)R_T(v)^{-1}\in\gamma_d K_h
+                     \qquad(d\ge1).
+\end{equation}
+Here $u,v$ have the same endpoints. For $h=c$
+the conclusion holds in the bounded loop group.
+The assertions hold also with closures on
+completion.
+\end{enumerate}
+\end{thm}
+
+For the proof include all the $V$ themselves
+with their identity colorings and the maps $c$.
+We can work with arrows preserving the names of
+colors and an action of $\Gamma=\operatorname{Sym}(Y)$.
+Indeed take copies with colorings $\sigma c$,
+for all $\sigma\in\Gamma$. If an arrow originally
+carries the colors by $\rho$, use it from the
+copy relabeled by $\sigma\rho$ to that relabeled
+by $\sigma$. The action of $\Gamma$ translates
+the names of these copies. Equivariance for
+this action and naturality for the new arrows
+give the required assertion for the original
+ones. Enlarge the lists of finite tests and
+fixed paths correspondingly.
+
+\subsection{One loop for every assignment of actual edges}
+
+Here is the finite construction for which the
+first quotient of $F(B)$ will be chosen. At
+each object take a connected regular finite
+cover of $T$ recording its tests. Consider any
+nonempty subset $S\subseteq B$ and a distinguished
+member $b\in S$. An assignment at an object is
+one actual oriented edge of $T$ over each member
+of $S$, where \emph{over} refers to its pair of
+colors. Write $e$ for the edge over $b$.
+Use any finite selection of these assignments,
+each at its own object, and arrows between
+them given by our diagram maps taking the chosen
+edges to the chosen edges. Also allow arrows
+induced by changes of names in $\Gamma$ fixing
+$S$ pointwise. We will use connected components
+of such lists. The same assignment at an object
+is used at most once in a list.
+
+Make a graph $P$ of tuples of projected states,
+one in the corresponding $V$ per assignment,
+of common side and respecting all arrows. Use
+as edges tuples of projected transitions respecting
+all arrows and having one common pair of colors
+in $S$. Use the component of the tuple of
+projections of the positive ends of the $e$.
+The reading of its paths as words on $B$ is
+injective from a fixed start, by the star
+condition on each $V$. In particular the loop
+group of $P$ embeds in $F(B)$.
+
+Above $P$ make a graph $U$ with tuples of states
+and edges from the test covers, projecting to
+the given tuples of $P$. Require compatibility
+with the arrows in the actual $T$, before the
+test covers. No map of test covers is needed.
+Start at any tuple of lifts of the positive
+ends of the $e$, and take its component.
+
+\begin{lem}\label{pcol:assign}
+The map $U\to P$ is onto at every star. Its
+image on based loops has finite index in the
+based loop group of $P$. There is a common
+finite quotient $Q_0$ of $F(B)$ such that for
+every construction above, a loop of $P$ trivial
+in $Q_0$ lifts as a path class to a loop of $U$.
+\end{lem}
+\begin{proof}
+At a state of $U$ take any incident edge of $P$
+with pair $z\in S$. At each assignment use the
+actual incident letter at the corresponding
+end of its chosen edge over $z$. The transition
+with this letter at the current state projects
+to the desired transition since the incident
+color determines the edge in $V$. The chosen
+letters respect the arrows. Consequently so do
+the actual transitions, by uniqueness at each
+star. They lift to the test covers from the given
+states. This proves the first assertion.
+
+Lift a representative of each loop step by
+step from the starting tuple. Two such lifts
+ending at the same state have quotient in
+the image on loops. The graph above is finite,
+giving the finite index. Finally this image
+is a finitely generated subgroup of $F(B)$,
+separable there by Marshall Hall's theorem.
+Separate it from representatives of the other
+finitely many cosets in the based loop group
+of $P$. The kernel of the resulting finite
+test on $F(B)$ has intersection with that
+loop group contained in the image. There are
+only finitely many lists, graphs and base
+choices just described, so one quotient works
+for all of them.
+\end{proof}
+
+In particular the lifting assertion concerns
+equality after reducing paths. The actual loops
+obtained can have extra steps that cancel under
+projection. On each assignment they give loops
+at the positive end of the designated edge $e$,
+compatible with every arrow and trivial in the
+finite tests. The last assertion uses regular
+test covers, since returning at one lift makes
+the loop act trivially on the whole fiber.

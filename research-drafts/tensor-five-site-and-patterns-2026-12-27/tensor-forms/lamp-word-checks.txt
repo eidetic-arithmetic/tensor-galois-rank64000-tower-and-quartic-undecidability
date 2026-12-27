@@ -1,0 +1,11 @@
+Lamp ideal: 36 actual cosets, 7350 scalar inputs exhaust the individual orbits, 30 bisections
+  target equation excludes 6 source-only inputs; omitting tau rejects 26 valid source tests
+  lamp quotient retains precisely 3 of 9 character idempotents
+Noncommuting S3 motions: 72 actual diagonal/lamp moves preserve the normalized coset
+Three-copy fold: exhausts 729 class-two coordinates and folds an explicit nontrivial triple commutator
+Markers over S3: 36 separating tensor brackets, 96 bilinear/p-power replays, diagonal/relator ranks 30, 34 and 35
+Marker product: 256 xy* checks; 180 reject ordinary xy, and all detect the relator before quotienting
+Elementary graph-of-map reading: all 36 pairs agree exactly with inner conjugation
+Chart ideal with S3 motion: 72 arrows become a six-object pair groupoid; 13327 bisections lifted
+  corrupting one local label kills the full orbit; the good chart's tag test matches actual fixed points
+Elementary obstruction model: all 36 left/right motions commute and five nonidentity motions move the lamp

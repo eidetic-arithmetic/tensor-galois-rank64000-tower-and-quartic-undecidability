@@ -1,0 +1,469 @@
+\section{Antichains and the second relative layer}\label{am:section}
+
+Use the connected diagram of \S\ref{wm:transport}, allowing
+permutations on every return.  Write $H$ for its compatible
+ordinary tuples in the groups $L_i$.  For $r\ge1$ consider
+\[
+     \mathcal H_r=\im\left(
+            H\cap\prod_i\gamma_r L_i
+                 \longrightarrow
+                \bigoplus_i\gamma_r L_i/\gamma_{r+1} L_i\right).
+\]
+We will decompose this subgroup using antichains in the
+color trees.  In degree two there is a finer decomposition
+and a reduction to finitely many coefficient lattices.
+Comparable edges in this layer give a path derivative.
+
+\subsection{Pruning the trees}\label{am:pruning}
+
+For a directed edge $e=(g,y)$ in the Cayley tree write
+$y_e=y$, let $\epsilon_e$ be $1$ if it points away from
+the root and $-1$ otherwise, and let $v_e$ be its nearer
+endpoint.  The strict ancestors of $e$ are the edges
+of the path from $1$ to $v_e$, using either direction of
+traversal.  Write $b\prec e$ for this relation.  Two
+distinct edges are incomparable if neither is a strict
+ancestor of the other.  At each vertex $i$ of the diagram put
+\[
+ D_{i,y}=\ker(\Z[X_{i,y}]\to\Z),\qquad
+ M_i=\bigoplus_e D_{i,y_e}=L_i^{\rm ab}.
+\]
+The edge inclusions into $M_i$ will be denoted by $\iota_e$.
+The associated graded Lie ring of $L_i$ is the free Lie
+ring on $M_i$, by the free group theorem of Magnus and
+Witt.  In particular its grading by multiplicities of
+the individual edges is intrinsic, using the direct sum
+description of $M_i$.
+
+At any one vertex the transport orbits of edges are
+the orbits under the finite group of return permutations.
+The rooted tree of edges, with a formal root below the
+initial edges, descends to a rooted tree of orbits.
+Indeed each noninitial orbit has a unique parent orbit.
+
+\begin{prop}\label{am:antichains}
+The image $\mathcal H_r$ splits as a direct sum according
+to the antichain of maximal edge orbits occurring in a
+Lie monomial.  Each such antichain has size at most $r$.
+Its summand can be identified using only the finite
+subtrees consisting of these orbits and their ancestors,
+by taking the indicated projection on the image of the
+exact tuples in the loop groups of those subtrees.
+\end{prop}
+\begin{proof}
+For a family of rooted subtrees preserved by transport
+delete all traversals of edges outside them.  This sends
+loops to loops since an excursion into a discarded branch
+returns to its point of departure.  It is a homomorphism
+and commutes with all arrows, including after reduction.
+On $M_i$ it is the projection keeping the indicated
+edges.  For an antichain take the subtrees in the statement,
+then use inclusion and exclusion over deletions of subsets
+of the maximal orbits.  On the Lie rings this retains
+exactly the terms with the specified maximal orbits.
+The projections therefore preserve $\mathcal H_r$.
+Each element has finite support and the subtree groups
+are included in the original groups, proving the assertions.
+\end{proof}
+
+\subsection{Two types of degree-two coordinates}\label{am:coordinates}
+
+We identify $\gamma_2 L_i/\gamma_3 L_i$ with
+$\bigwedge^2 M_i$, taking $[u,v]=uvu^{-1}v^{-1}$ to
+$\bar u\wedge\bar v$.  For two distinct edges write
+$\xi_{b,e}\in D_{i,y_b}\otimes D_{i,y_e}$ for their
+coordinate of $\xi\in\bigwedge^2 M_i$, with $b$ first.
+Thus $\xi_{e,b}$ is the negative of its transpose.
+For a set $R$ of edges let $\xi_{R,R}$ be the projection
+to the exterior square on its direct sum.
+We suppress $i$ in these coordinates.
+
+For each transport orbit $\Omega$ collect the following
+coordinates, using its set $\Omega_i$ at every vertex.
+\begin{equation}\label{am:star}
+           \xi_{\Omega_i,\Omega_i},\qquad
+             \xi_{b,e}\quad(e\in\Omega_i,\ b\prec e).
+\end{equation}
+For every unordered pair of distinct orbits $\Psi,\Omega$
+collect a second type of coordinates, in one chosen order,
+\begin{equation}\label{am:pair}
+           \xi_{b,e}\quad (b\in\Psi_i,\ e\in\Omega_i,\
+                                     b,e\text{ incomparable}).
+\end{equation}
+These lists partition all the coordinates, including
+when two different lifts of the same orbit occur in one
+term.
+
+\begin{thm}\label{am:decomposition}
+The image $\mathcal H_2$ is the direct sum of its
+projections to the individual lists \eqref{am:star} and
+\eqref{am:pair}.  The first lists admit the path
+substitution \eqref{am:derivative} below and the second
+admit independent substitutions on the two edges.
+\end{thm}
+
+\subsection{The substitution}\label{am:operation}
+
+Select a finite union of edge orbits.  At every selected
+edge $e$ choose a word
+\[
+                  U_e=z_1^{\eta_1}\cdots z_k^{\eta_k}
+\]
+in the colors of the strict ancestors, where
+$\eta_j=\pm1$.  It may have backtracks.  For each slot
+choose a strict ancestor $b_j\prec e$ with label $z_j$,
+independently even in repeated colors.  Also choose a
+sign $\delta_e$.  Make these choices by transport from
+representatives, which is possible since the stabilizer
+of an edge fixes its geodesic and label pointwise.  Set
+\[
+ \begin{split}
+ e'&=\big(U_e y_e^{(\delta_e-1)/2},y_e\big),\\
+ c_j&=\big(z_1^{\eta_1}\cdots z_{j-1}^{\eta_{j-1}}
+                                      z_j^{(\eta_j-1)/2},z_j\big),\\
+ B_e&=\epsilon_e\delta_e\,\iota_{e'}:D_{i,y_e}\to M_i .
+ \end{split}
+\]
+The edge $c_j$ is the directed edge used in slot $j$,
+irrespective of direction.  The output positions may
+coincide.  For maps to $M_i$ write
+$(A\wedge B)(v\otimes w)=A(v)\wedge B(w)$.
+
+Read an ordinary input loop at each vertex.  On a selected
+edge $e$, use the alternating odd lists of
+\S\ref{wm:tags} for the indicated ancestors at this
+traversal.  Substitute these lists in the slots of $U_e$,
+with the given signs, to obtain a word $P$.  In addition
+form the alternating odd list $D$ of the actual letters
+crossing $e$ up through the outward step of the current
+excursion over $e$, starting with a positive sign.
+In particular on an outward step include that step,
+and on a return omit the current step.  At an outward
+step with actual letter $x$ output
+\begin{equation}\label{am:event}
+                    P\, x^{\delta_e}D^{-\delta_e} P^{-1}.
+\end{equation}
+On a return use the inverse of the displayed rule for
+its actual letter.  Multiply in the original order,
+ignoring all unselected steps.  Call the result $T$.
+
+Every factor is a loop.  The output commutes with the
+arrows.  Indeed an immediate backtrack with equal letters
+either leaves the lists unchanged after cancellation or
+contributes two inverse outputs with the same lists.
+For a return immediately followed by a cancelling outward
+step, the extra two letters in $D$ for the latter step
+cancel.  This also checks backtracks created by an arrow.
+
+\begin{lem}\label{am:single}
+For one selected orbit $\Omega$, if the input belongs
+to $H\cap\prod_i\gamma_2 L_i$ with class $\xi$, then
+the output belongs to this subgroup with class at $i$
+\begin{equation}\label{am:derivative}
+ \left(\bigwedge^2 B\right)\xi_{\Omega_i,\Omega_i}
+     +\sum_{e\in\Omega_i}\sum_{j=1}^{|U_e|_{\rm slots}}
+          \eta_j\epsilon_{b_j}
+                   (\iota_{c_j}\wedge B_e)\xi_{b_j,e}.
+\end{equation}
+Here $B$ is the sum of the maps $B_e$ on the indicated
+summands and the sum uses the displayed slots before
+reduction.
+\end{lem}
+\begin{proof}
+Choose one reference letter $a_y$ in each color at
+the vertex under consideration.  In a crossing of edge
+$b$ with actual letter $x$ and directed sign $s$
+record $s(x-a_{y_b})\in D_{i,y_b}$.  Write $m_b$ for
+the sum of these records at $b$ along a prefix.  On the
+whole loop each sum is zero by the hypothesis on the input.
+For $b\ne e$ one has
+\begin{equation}\label{am:prefix}
+               \xi_{b,e}=\sum_{\text{steps at }e}
+                                   m_b\otimes s(x-a_{y_e}),
+\end{equation}
+using the prefix just before the step.  This follows
+from the degree-two Magnus expansion on the non-tree
+edge basis with the chosen references.  A single step
+cannot contribute a quadratic term on two distinct edges.
+
+The edges in one orbit are at the same depth.  A pair
+of outward and return crossings at $e$ therefore has
+no intervening selected step.  The two steps use the
+same $P,D$.  For actual letters $x,z$ their combined
+output is
+\[
+                      P x^{\delta_e} z^{-\delta_e} P^{-1}.
+\]
+This gives total first degree zero.  First replace $P$
+by the fixed lift $P_0$ of $U_e$ using the reference
+letters.  With this replacement the operation on loops
+is a homomorphism, since it respects concatenation and
+cancellation.  On abelianization it is $B$ on the
+selected edges and zero elsewhere, giving the first
+term in \eqref{am:derivative}.
+
+The loop $P P_0^{-1}$ has first degree
+\[
+                  \sum_j\eta_j\epsilon_{b_j}\,\iota_{c_j}m_{b_j}.
+\]
+Indeed the signed deviation of an odd ancestor list is
+$\epsilon_{b_j}m_{b_j}$, and the entire list uses the
+one edge in the target with alternating directions.
+Changing back to $P$ adds the commutator of this loop
+with the fixed pair output.  It contributes in the
+central second layer the wedge of their first degrees.
+Each $m_{b_j}$ is constant between the two crossings
+at $e$.  Summing by \eqref{am:prefix} gives exactly the
+remaining terms.
+\end{proof}
+
+\begin{lem}\label{am:double}
+Choose two distinct orbits $\Psi,\Omega$ and use the
+same choices on their separate and joint selections.
+For input as in Lemma~\ref{am:single}, the word
+\[
+                  T_{\Psi\cup\Omega}
+                          (T_\Omega T_\Psi)^{-1}
+\]
+belongs to $H\cap\prod_i\gamma_2 L_i$ with class
+\begin{equation}\label{am:independent}
+             \sum_{\substack{b\in\Psi_i,\ e\in\Omega_i\\
+                              b,e\ {\rm incomparable}}}
+                             (B_b\wedge B_e)\xi_{b,e}.
+\end{equation}
+\end{lem}
+\begin{proof}
+The first degree of each output vanishes.
+Modulo $\gamma_3 L_i$, rearranging the joint outputs
+to put those of $\Omega$ first gives the sum of the
+wedges of the individual first degrees for a step at
+$b\in\Psi_i$ followed later by a step at $e\in\Omega_i$.
+
+Consider the accumulated first degrees of the outputs
+at $b$.  When the input is on the root side of $b$
+their sum is $B_b m_b$, by the completed pairs in the
+preceding proof.  While an excursion at $b$ is open,
+their sum is zero.  Indeed at the outward step the
+signed deviation of $D$ is the deviation of the
+current letter plus $\epsilon_b m_b$ from the already
+completed pairs.  The output \eqref{am:event} at
+that step therefore subtracts their entire accumulated
+first degree.  This is the reason for using the odd
+list on the selected edge itself.
+
+If $b\prec e$, the sum is thus zero at every step on
+$e$.  For $e\prec b$ reverse the order of the calculation,
+which gives the same answer because the two total first
+degrees are zero.  For incomparable edges the accumulated
+sum is $B_b m_b$ and is constant within each pair at $e$.
+Combining the two contributions in that pair and applying
+\eqref{am:prefix} gives \eqref{am:independent}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{am:decomposition}]
+Set $U_e$ equal to the path to $v_e$, with its own
+edges as the tags, and $\delta_e=\epsilon_e$.  Then
+$e'=e$, $c_j=b_j$ and $\eta_j\epsilon_{b_j}=1$.
+Lemma~\ref{am:single} gives the projection to
+\eqref{am:star} and Lemma~\ref{am:double} the projection
+to \eqref{am:pair}.  The unrestricted choices in the two
+lemmas give the asserted substitutions.
+\end{proof}
+
+\subsection{Finitely many coefficient lattices}\label{am:finite}
+
+\begin{thm}\label{am:models}
+There is a finite, effectively selectable list of the
+coordinate projections \eqref{am:star} and \eqref{am:pair}
+whose images on $\mathcal H_2$ generate all of
+$\mathcal H_2$ under the substitutions of
+Theorem~\ref{am:decomposition} and addition.  Each image
+is a lattice in a finite-rank free abelian group and can
+be defined with the loop groups of finite subtrees.
+\end{thm}
+\begin{proof}
+Choose a base vertex and use the finite group of
+return permutations there.  All choices described at
+the base are transported to the diagram.  A representative
+$e$ of an orbit has data
+\[
+                  (y_e,\epsilon_e,S_e),\qquad
+                S_e=\supp(v_e).
+\]
+The stabilizer is the pointwise stabilizer of
+$S_e\cup\{y_e\}$.  Thus changing the path without
+changing these data gives a canonical identification
+of the two orbits from the two representatives.
+
+For \eqref{am:star}, use as model path the colors
+of $S_e$ once each in some fixed order, with all signs
+$\epsilon_e$.  Also use the paths obtained by repeating
+one color once more, in adjacent slots.  These are
+valid paths to nearer endpoints, since the final
+outward step also has sign $\epsilon_e$.
+
+For an arbitrary list \eqref{am:star} select one
+reference ancestor of each color.  Use
+\eqref{am:derivative} to transfer it to the first
+model, with these references as tags and with
+$\delta_e=\epsilon_e$.  The resulting coordinates
+at the model record the whole exterior square on the
+orbit and the tensors $\epsilon_b\xi_{b,e}$ for the
+chosen ancestors, with the known signs of the new slots.
+All the edges used are the indicated model edges and
+their actual ancestors.  Transfer back by the original
+path using the model reference for each occurrence
+of that color.  This restores the exterior square and
+fills every ancestor slot with its reference tensor,
+using the sign of the slot.
+
+For any other ancestor $b$ of a repeated color use
+the second model with that color repeated.  Use $b$
+at the extra slot and the references elsewhere.  Apply
+the same substitution again with the reference also
+in the extra slot, and subtract.  The difference is
+supported just on the extra slot at each lift of the
+model edge, and records exactly the difference of the
+signed tensors.  Transfer back, using that extra slot
+only at $b$.  This repairs the indicated coordinate
+without changing the others.  All these assertions
+apply simultaneously to every translate of the
+representative.  Thus the first type of list is generated
+as claimed.
+
+For \eqref{am:pair} keep the data of the two representatives
+and the relation of incomparability between every pair
+of their translates.  There are finitely many such
+records.  For each realizable record choose any one
+pair of representatives in distinct orbits.  These
+choices are effective.  For example, read the two
+reduced paths including their final outward steps in
+parallel, padding the shorter path at the end.  A
+finite automaton checks reduction, signs, colors used
+before the final steps and whether one path is a
+prefix of the other for each pair of translates.
+It also checks equality of translates to exclude equal
+orbits.  Testing reachability of an accept state and
+choosing a path to one supplies the required list.
+Formula~\eqref{am:independent} transfers the full
+coordinate array to the model and back since the
+positions remain incomparable exactly as recorded.
+Use the original signs and any choices of ancestors
+of the required colors.
+
+Finally all coordinates of any model are preserved
+on restricting to the finite rooted subtrees spanned
+by its edge orbits.  Use the pruning of
+Proposition~\ref{am:antichains}.  This proves the last
+assertion.
+\end{proof}
+
+This finite list concerns the number of coefficient
+problems.  As in the first layer it does not supply
+a stopping rule for finding bases of the image lattices
+of exact tuples.
+
+\subsection{The extra positions under a merger}\label{am:fox}
+
+Here is the resulting linear description.  In a model
+of type \eqref{am:star} name the strict ancestors of
+a representative by a new alphabet $A$, giving different
+names even to two occurrences of the same color.
+Any choice of slots and tags is a word on $A$.
+For one translate of the representative and one
+coarsening of the target colors, let $p:A\to Z$ send
+each name to its resulting color.  For $w\in F(A)$ put
+\[
+  \partial^p_a w
+        = \sum_{\text{traversals of }a}
+             \eta\,[p(\text{prefix at the directed start})]
+                       \quad\in\Z[F(Z)] .
+\]
+For a negative step the indicated prefix includes the
+step.  This is the left Fox derivative followed by the
+color map.  Write $z$ for the coarsened final color.
+
+In \eqref{am:derivative} the contribution of the ancestor
+named $a$ uses the signed positions
+\begin{equation}\label{am:fox-pair}
+               \partial_a^p w\ \otimes\
+                    [p(w)z^{(\delta_e-1)/2}].
+\end{equation}
+This follows directly from the two directed starts in
+the substitution formula.  In particular even if the
+path cancels under the merger, take the derivative with
+respect to the \emph{name} before merging.  No assumption
+about the resulting edges being comparable is needed.
+The exterior square on the orbit uses the terminal
+positions alone, with the same $w$ on both translates.
+Formula~\eqref{am:independent} uses two independently
+chosen words.
+
+Consequently, given bases of the model lattices, the
+simultaneous second-layer prescription problem is exactly
+a system of linear equations on finitely supported signed
+measures.  Use one measure on $F(A)$ per generator of a
+first-type model and choice of final sign.  Use a measure
+on the product of the two free groups of names for a
+second-type model and choices of signs.  Evaluate the
+displayed formulas with the corresponding coefficient
+vectors and sum.  This description uses the coarsening
+on the full second layer, because the map on its Lie
+coordinates is induced by the map on the first layer.
+Allowing signed measures is justified by additivity in
+the second layer and Theorems~\ref{am:decomposition}
+and~\ref{am:models}.
+
+There is a finite procedure when the individual derivative
+data of a measure are prescribed.  The following statement
+separates that case from prescriptions on sums of the
+terms above.
+
+\begin{prop}\label{am:jets}
+For a map $p:A\to Z$ sending letters to letters, the linear map on $\Z[F(A)]$
+defined on group elements by
+\[
+       w\longmapsto\left([p(w)],
+          \big(\partial^p_a w\otimes[p(w)]\big)_{a\in A}\right)
+\]
+has kernel $I_p^2$.  For finitely many maps on finite
+alphabets with all these data prescribed by finite signed
+measures, simultaneous realization is decidable with
+construction.
+\end{prop}
+\begin{proof}
+Group the input by endpoints $g=p(w)$ and choose a lift
+$w_g$ for each endpoint.  The input at $g$ is an element
+of $\Z[K]w_g$, where $K=\ker F(p)$.  Its first component
+records the sum of coefficients $n_g$.  Its derivative
+data give the signed edge chain of the linear combination
+of paths to $g$ in the graph on $F(pA)$ with an edge
+$(v,a)$ from $v$ to $vp(a)$.  Subtract $n_g$ times the
+chain of $w_g$.  The remaining cycle is exactly the
+abelianization of the combination of loops $w w_g^{-1}$
+with those coefficients.  Indeed this is the same
+parallel-edge graph as in \S\ref{wm:tags}.  Thus vanishing
+of both components means membership in $I(K)^2 w_g$ at
+each endpoint, with $I(K)$ the augmentation ideal of
+$\Z[K]$.  Summing over the endpoints gives $I_p^2$.
+
+Conversely for each endpoint of the prescribed finite
+data check membership in $F(pA)$ for the vertices and
+check that the chain has boundary $n_g([g]-[1])$.
+After the indicated subtraction one can realize the
+remaining finite cycle by a sum of based loops, using
+a spanning tree or the parallel-edge generators.
+For each such loop $u$ add the corresponding multiple
+of $(u-1)w_g$ to $n_g w_g$.  This realizes the data
+for this map.  The remaining simultaneous requirements
+are congruences modulo the $I_p^2$ with the representatives
+just constructed.  By Theorem~\ref{wm:main} they are
+graded in the same integral coordinates.  It suffices
+to keep the degrees through the largest degree of all
+representatives and solve the finite integer systems.
+\end{proof}
+
+The proposition uses all the displayed data for each map.
+In \eqref{am:fox-pair} one can instead encounter only a
+combination of the derivatives.  The next section gives
+a change of basis for such combinations.

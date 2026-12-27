@@ -1,0 +1,377 @@
+\section{Moving colours at several readings}\label{mcc:section}
+
+We apply \S\ref{ftg:section} to remove the requirement
+that a colour determine its output. Even the transitions
+in a single synchronized component need not preserve
+a permutation of its colours. We allow simultaneous
+changes at any number of different readings. In this
+section we use full projection of the \emph{weighted}
+support $P_A$ at each of them.
+
+\subsection{A row comparison}\label{mcc:test}
+
+Use the hypotheses of \S\ref{lts:section} and the
+notation of \S\ref{fmg:tests}. Suppose that at each
+star with nonconstant arguments the set $P_A$ projects
+onto every $C_g$. Use any of the determination tests
+in \S\ref{fmg:tests} for colours or full labels.
+We do not require that they succeed everywhere.
+Call a group colour marked when it is determined at
+some argument in the group. For that group the same
+determination follows at all its arguments, by
+alignment on the support of $Q$ and full projection
+there. Use marked full labels just at the arguments
+where these have been determined. Allow arbitrary
+root functions at the other nonconstant arguments
+as in \S\ref{fcd:section}.
+
+For a group $g$ on $C_g$ form the following groupoid
+$\mathcal H_g$. An arrow $h:c\to b$ gives a list of
+allowed transition labels in this group from colour
+$c$ to colour $b$. If the colour is marked, require
+$c=b$. At each argument with marked full label
+require the identity, with root functions one.
+For the following test keep every other group and
+all singletons unchanged, using the identity there.
+For every tuple of colours $p$ with $p_g=c$ and
+every index list $j$, require
+\begin{equation}\label{mcc:row}
+ \begin{aligned}
+            N_j(p)&=N_{j'}(p'),\\
+ A_j(p)\prod_{d\text{ in }g} k_d(j_d)^{\nu_d}
+                   &= A_{j'}(p')\,\epsilon_g(h)
+ \end{aligned}
+\end{equation}
+where $p'_g=b$ and all exterior entries are unchanged.
+The same $\epsilon_g(h)\in\mu_m$ must work throughout.
+This is a groupoid by composition of the labels, and
+$\epsilon_g$ is a well-defined multiplicative reading
+by the projection assumption. Its classes preserve
+membership in $P_A$ in that argument.
+
+\paragraph{The finite test on a mixed star.}
+Fix all singleton labels. For every marked colour
+fix its output permutation and for every marked full
+label fix the labels at all its colours, with the
+chosen representatives. Use all possible prescriptions.
+At each cell $(g,c)$ take a list $\theta_{g,c}$ of
+allowed labels with common target colour $b_g(c)$,
+respecting the prescriptions. Here $b_g$ need not be
+a permutation for unmarked colours. Call the simultaneous
+choice a section if for all $p$ and transported indices
+it satisfies
+\begin{equation}\label{mcc:sectionrule}
+ \begin{aligned}
+      N_j(p)&=N_{j'}(b p) &&\text{if }N_j(p)>0,\\
+      A_j(p)\prod_d k_d(j_d)^{\nu_d}
+            &=A_{j'}(b p)\,\gamma_\theta(p)
+                                    &&\text{if }A_j(p)\ne0
+ \end{aligned}
+\end{equation}
+with one $\gamma_\theta(p)\in\mu_m$ per $p\in P_A$.
+The product includes the singleton arguments.
+For any two sections with the fixed prescriptions
+require, at every cell,
+\begin{equation}\label{mcc:relative}
+             \theta'_{g,c}\theta_{g,c}^{-1}\in\mathcal H_g
+\end{equation}
+with composition from right to left.
+
+\begin{thm}\label{mcc:main}
+With the stated hypotheses and the finite test
+\eqref{mcc:relative} on all mixed stars, cancellation
+against arbitrary concise tensors is decidable.
+\end{thm}
+
+At a one-group star use the same terminology but
+require \eqref{mcc:sectionrule} also on zeros, with
+zeros carried to zeros. Then \eqref{mcc:relative}
+is automatic. Indeed the common colour specifies
+all nonsingleton inputs in the test for this cell,
+and the singleton labels cancel on composing. Also,
+when all colours are marked on a mixed star, the test
+in \S\ref{fmg:tests} implies \eqref{mcc:relative}.
+In this case every section uses permutations and
+so preserves zeros as well. To compare two cell
+lists change only that cell, possible by the product
+test there. The scalar change is constant across the
+remaining inputs by the ratio test. Taking the
+relative label gives \eqref{mcc:row}, since the
+remaining outputs range over all exterior choices.
+
+\subsection{A crossing family at one group}\label{mcc:cross}
+
+For a relation type take a star with groups, the
+indicated prescriptions and a section $\phi$ for
+which every colour map $f_g$ is a permutation.
+Discard prescriptions without such a section.
+This section preserves zeros too by the permutation
+of the finite set of colours with indices. Use
+$P_A$ as support. In each $\mathcal H_g$-class fix
+a representative, writing $c_0$ for the representative
+of $c$. Use as scalar
+\[
+                    \gamma(p)=\gamma_\phi((p_{g,0})_g)
+                                      \qquad(p\in P_A)
+\]
+where $p_{g,0}$ is the representative of $p_g$.
+
+Double the objects of $\mathcal H_g$ as in
+\S\ref{ftg:data}. Allow a crossing $a:c^-\to b^+$
+if
+\[
+                         a\phi_{g,c}^{-1}\in\mathcal H_g,
+\]
+using inverses for crossings in the reverse direction.
+This makes a groupoid with the indicated same-side
+arrows. Indeed for $h:c\to c'$ in $\mathcal H_g$
+one has
+\begin{equation}\label{mcc:conjugate}
+                \phi_{g,c'}h\phi_{g,c}^{-1}\in\mathcal H_g.
+\end{equation}
+Replace the cell of $\phi$ at $c$ by $\phi_{g,c'}h$.
+This still gives a section, by \eqref{mcc:row}
+followed by \eqref{mcc:sectionrule}. The prescriptions
+are respected by the restrictions imposed on $h$,
+and the zero conditions in the one-group case hold
+too. Now apply \eqref{mcc:relative}. Conjugation
+therefore preserves the groupoid, and is onto by
+injectivity and finiteness. In particular the colour
+permutation induces a permutation of the classes.
+
+Give each crossing the scalar
+\begin{equation}\label{mcc:ratio}
+      d_g(a)=
+       \epsilon_g\big(a h_c\phi_{g,c_0}^{-1}\big)
+                       \epsilon_g(h_c)^{-1},
+           \qquad h_c:c_0\to c\text{ in }\mathcal H_g .
+\end{equation}
+It is independent of $h_c$. For a loop in
+\eqref{mcc:conjugate}, the reading $\epsilon_g$
+is unchanged. Indeed evaluate the two compositions
+at any supported colour and index tuple with this
+group colour. The scalar of the section $\phi$
+in the two evaluations is the same since the loop
+leaves all colours fixed. Cancel it and use the
+nonzero entries. This proves the independence in
+\eqref{mcc:ratio}. The crossing reading extends
+$\epsilon_g$ multiplicatively, using inverses on
+reverse arrows. Postcomposition by a same-side
+arrow multiplies it by that reading directly, and
+for precomposition one can choose $h_c$ by going
+back via the precomposing arrow.
+
+For arbitrary independent crossings $a_g$ at the
+groups and the prescribed singleton labels, we now
+have
+\begin{equation}\label{mcc:local}
+ \begin{aligned}
+    N_j(p)&=N_{j'}(p'),\\
+    A_j(p)\prod_d k_d(j_d)^{\nu_d}
+                   &=A_{j'}(p')\,\gamma(p)\prod_g d_g(a_g)
+                                            &&(p\in P_A).
+ \end{aligned}
+\end{equation}
+Off $P_A$ both weighted entries vanish. Indeed change
+to the representatives by the inverses of the $h_c$,
+apply $\phi$ and then the arrows in the numerators
+of \eqref{mcc:ratio}. Each change in just one group
+obeys \eqref{mcc:row} with all the other arguments
+unchanged.
+
+\subsection{From a discrepancy to these relations}\label{mcc:actual}
+
+Take a normalized discrepancy of \S\ref{idg:index}.
+Use the grouping and simultaneous state construction
+of \S\ref{fmg:collapse} through the recovery of the
+sums. That part uses no determination of the outputs.
+Keep all components now, including those meeting
+only one-group occurrences. The stars entirely on
+singletons are kept as scalar pairs. For each variable
+of simultaneous states take a connected component
+of its transition graph preserving a difference,
+by partitioning the sums. It is $\Pi$-stable and
+has fixed states on both sides.
+
+Every group argument of a pulled-back $B$ projects
+onto its entire sets of states. Starting at a
+contributing tuple, at that argument use any input
+colour. Complete the colours and indices with
+nonzero $A_j$, possible by full projection. The
+weighted equation forces participation at the
+opposite state, and one can also go in reverse.
+Use connectedness. At a marked colour the prescribed
+permutation is valid in its group on all these states.
+Indeed it is valid at the marked argument and alignment
+forces the other outputs at each step of the group.
+The marked full labels likewise use the prescribed
+choices.
+
+At any tuple in the support of the pulled-back $B^-$,
+read all forward transitions at those states. They
+give a section. The positive-entry assertions in
+\eqref{mcc:sectionrule} follow from the supported
+equations exactly as in \S\ref{fmg:forward}. For
+a one-group occurrence, at each input colour
+some weighted entry is nonzero. Its target state
+therefore has nonzero $B^+$ and positive indicator.
+The two equations then apply also to all zero
+entries at this colour, as required for the
+one-group section.
+
+We claim that for these prescriptions a section
+with colour permutations exists. At each group
+take the graph on the colours on either side
+with edges the actual possible transitions,
+recording their label lists. Counting all states
+gives a regular bipartite multigraph since the
+transition is a bijection on colour and state
+and the two state sets have equal size. Select
+a perfect matching. Every chosen edge with its
+list belongs at that cell to some section, since
+all states participate. Starting with any one
+section, replace each cell by the chosen list.
+Every replacement is postcomposition with an
+arrow of $\mathcal H_g$ by \eqref{mcc:relative}
+and hence respects the section equations. This
+gives the claimed section. Use this or any other
+such $\phi$ in the relation type. By
+\eqref{mcc:relative} every actual transition at
+a group is then an allowed crossing. This holds
+also in all the translated copies of the group
+by equivariance.
+
+\subsection{The groupoid of a component}\label{mcc:system}
+
+Use an incidence graph of roles $v$ and slots $i$,
+with the naming, tree, links and prescription rules
+of \S\ref{fmg:types}, now using the relation types
+of \S\ref{mcc:cross}. No mixed slot or common
+permutation $f$ is required. Prescriptions need
+only hold where made. Each slot $i$ represents
+one group $g$ of its relation type and uses one
+role per original argument in this group. In
+particular its naming $q_i:C_g\to C$ and each
+link $g_{iv}$ are bijections as before. Use
+$\Pi$ generated by the links, requiring a fixed
+colour, and require zero charge at the roles.
+
+Define the groupoid of \S\ref{ftg:data} on the
+two copies of $C$ as follows. An arrow from
+$c$ to $b$ with indicated sides gives one list
+of index labels $\theta_{v,h}$ for all roles
+and $h\in\Pi$, realizing $hc\mapsto hb$.
+At every slot $i$ and $h\in\Pi$ require that
+its labels
+\[
+                         (\theta_{v,g_{iv}h})_v
+\]
+form an arrow of the same sides in the doubled
+groupoid of \S\ref{mcc:cross}, using the colours
+$q_i^{-1}(hc),q_i^{-1}(hb)$. Its reading at
+$(i,h)$ is the reading of that arrow. Use the
+action on second indices from \S\ref{ltw:cover}.
+These rules define a $\Pi$-groupoid and equivariant
+reading by coordinatewise composition.
+
+In particular two colours in a common component of
+$\mathcal H$ at this variable map at every slot to
+one class of $\mathcal H_g$. Thus the supports and
+scalars on the actual arguments meet the hypotheses
+of \S\ref{ftg:data}. At an actual component in
+\S\ref{mcc:actual} the simultaneous transitions
+supply just such crossing lists. The pulled-back
+arrays satisfy \eqref{ftg:equations} by
+\eqref{mcc:local}.
+
+Conversely such transitions and arrays reconstruct
+a comparison, even when a slot is used a positive
+number of times congruent to one modulo $n_0$.
+For such repetitions use the reading of that slot
+at every use. Give each role the simultaneous
+transition in its names and the labels at second
+index $1$. Use the repetitions \eqref{fmg:repeat}
+within each group of an occurrence for its $Q$
+condition and use its given array there, zero
+elsewhere. The input and output are aligned with
+these repetitions simultaneously, in both directions,
+by equivariance. Use \eqref{mcc:local} to obtain
+the count and weighted equations from
+\eqref{ftg:equations}, with the quotient requirement.
+Outside these aligned products all required terms
+are zero. The tree and all links occur, so the sums
+are exactly those on one fixed state per component.
+The multiplicities retain the role charges. Merge
+singletons and return the root functions to the
+chosen representatives as before.
+
+\subsection{A bound using representatives of arrows}\label{mcc:bound}
+
+The number of coordinates in the group $K$ for
+\S\ref{ftg:data} can be arbitrarily large. However
+the entire test of \S\ref{ftg:test}, including
+$J,k$, uses only the following information. For
+every subgroup $T\le\Pi$, ordered pair of colours
+fixed by $T$, indicated sides and value in $\mu_m$,
+record whether there is a $T$-fixed arrow with
+those ends and that value of $\lambda\eta$.
+This is a bounded list. Although $\lambda$ need
+not be invariant, we use a scalar reading in
+\eqref{ftg:sum} only on fixed arrows of the full
+group.
+
+From a given component select one actual arrow for
+each positive answer. Record at each role its
+specification, naming and all the labels there
+of the selected arrows at all second indices.
+Identify roles with identical records. Then record
+each slot as in \S\ref{fmg:types}, using the
+relation type, argument, naming, roles and links.
+Keep each slot record in its positive multiplicity
+modulo $n_0$, distributing the actual uses among
+these retained slots as before. The same tree and
+charge verification applies. This gives a computable
+bound as the label lists of the selected arrows
+have bounded lengths at each role.
+
+All the selected arrows descend to the new roles
+with the required fixedness. Conversely any arrow
+on the smaller data lifts by repeating the labels
+on the original roles, since identical slot records
+imposed identical requirements. The value of
+$\lambda\eta$ in both operations is unchanged as
+$m\mid n_0$. Thus all recorded answers are
+preserved in both directions. The same reasoning
+shows that if retained slots are used with any
+positive multiplicities congruent to one modulo
+$n_0$, the variable test on \emph{all individual
+uses}, as required by \S\ref{ftg:data}, gives
+exactly the same answers, $J$ and $k$.
+
+\begin{proof}[Proof of Theorem~\ref{mcc:main}]
+Use as variable types of \S\ref{pwl:data} all the
+bounded component data just described passing
+\S\ref{ftg:test}, with the resulting $J,k$.
+Use the relations of \S\ref{mcc:cross}. As in
+\S\ref{fmg:types} put the singleton charges in
+the product of the copies of $\Z/n_0$ indexed
+by singleton labels. Use the scalar pairs for
+the singleton-only stars with their charges.
+
+An original discrepancy gives one of the form
+\S\ref{ftg:data} by \S\S\ref{mcc:actual}--\ref{mcc:system}.
+Apply Theorem~\ref{ftg:main} and retain the
+same regular-cover comparisons with the bounded
+types by \S\ref{mcc:bound}. In particular the
+relation arguments, their namings and the scalar
+products at the variables are preserved.
+Conversely expand every slot into its actual uses,
+keeping the same roles. By \S\ref{mcc:bound} the
+tests and unary data are unchanged. Apply the
+reverse construction of Theorem~\ref{ftg:main},
+which works from any one level, and then the
+reconstruction of \S\ref{mcc:system}. These give
+a discrepancy in \S\ref{idg:index}. Thus
+Theorem~\ref{pwl:main} decides exactly the required
+question.
+\end{proof}

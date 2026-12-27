@@ -1,0 +1,126 @@
+\section{A test on the distinct joins}
+\label{pjts:section}
+
+Here is a consequence for exact diagrams with
+arbitrary alphabet sizes. Use all the distinct
+occurrence partitions at a source, writing
+$\mathcal P_i$ for their set. Form the blocks
+of \S\ref{pblk:section}. Let $\mathcal D_i$
+be the distinct joins of two different members
+of $\mathcal P_i$ with at least two classes.
+For each $p\in\mathcal P_i$ refining
+$\lambda\in\mathcal D_i$ there is a reading
+of its block alphabet by the composite
+\begin{equation}\label{pjts:reading}
+                D\longrightarrow A_i/p
+                         \longrightarrow A_i/\lambda .
+\end{equation}
+The first arrow is the block projection.
+Use the following two finite tests.
+\begin{enumerate}
+\item At a fixed $i,p$, any two distinct
+$\lambda,\mu\in\mathcal D_i$ coarser than
+or equal to $p$ have one-class join.
+\item At each nonempty block alphabet, any
+two distinct partitions induced by
+\eqref{pjts:reading} have one-class join.
+\end{enumerate}
+
+\begin{thm}\label{pjts:main}
+Every exact pattern diagram passing these tests
+has full density and decidability with arbitrary
+finite readings. In particular this holds
+whenever all joins of distinct occurrence
+partitions at each source have at most two
+classes, regardless of the number and sizes
+of the original partitions.
+\end{thm}
+\begin{proof}
+Repeat the intermediate construction of
+\S\ref{plin:section} with $\mathcal P_i$
+in place of the ternary list and
+$\mathcal D_i$ in place of the binary list.
+Use all the comparisons
+\[
+               \pi_p(a_{i,\lambda})r_{i,p}(v_{B,d})^{-1}
+                             \in\gamma_n K_h,\qquad
+                         h:Y_p\longrightarrow Y_\lambda ,
+\]
+for $p$ refining $\lambda$, including equality
+of the partitions. The variable $v_{B,d}$ is
+a copy of the block for each distinct partition
+$d$ in \eqref{pjts:reading}, using constants
+as before at prescribed and empty blocks.
+Every join pattern exists by
+Theorem~\ref{pker:finite}.
+
+This is a single stage of
+Theorem~\ref{pstg:main}, with no initial comparisons.
+Indeed color $X_i$ at its copy $a_{i,\lambda}$
+by $\lambda$, color each target by $h$ and
+each block copy by $d$. The maps induce injections
+on the used colors by construction. Give all
+these palettes injective names in one color
+set of sufficiently large size and extend the
+injections to permutations. The original
+profinite solution gives an exact point of
+these comparisons by repetition, using the
+block paths of Lemma~\ref{pblk:lift}. Thus
+this point is in the closure of their ordinary
+solutions at every required depth $n$.
+
+For clarity we specify the remaining gluing,
+which uses exactly the two tests above.
+First combine the copies of each block modulo
+$\gamma_n K_d$ by the argument under
+\emph{First keep all the projections}
+in \S\ref{plft:section}. The second test gives
+finite-index products for those distinct
+directions by Theorem~\ref{pker:finite}.
+Consequently Lemma~\ref{xr:direction} applies
+at the repeated point before simultaneous
+gluing, also with the extra finite test
+direction. This retains closure at the repeated
+point with one path per block.
+
+Next take separate lifts $u_{i,p,\lambda}$
+as in \eqref{plft:copy} for \emph{every}
+$p$ refining $\lambda$. For a $p$ without
+such a $\lambda$ take one unconstrained lift
+of its block projection. The surjectivity
+used there holds for every refinement and
+the same proof with further finite covers
+retains the closure assertion. The tests on
+partitions are unchanged by those covers.
+Combine the lifts at one $p$ using
+Lemma~\ref{plft:lemma} with $K=K_p$ and
+$N_j=K_{\lambda_j}$. The first test gives
+the finite-index products required in that
+lemma. As before Lemma~\ref{xr:direction}
+supplies its remaining depth requirement.
+
+We have obtained one copy for each $p$, giving
+the correct block projection and agreeing
+modulo $\gamma_n K_\lambda$ on every pair
+with join $\lambda$ of at least two classes.
+The repeated point belongs to the closure,
+by using covers for any desired readings at
+the outset. The last gluing of
+\S\ref{plft:section} now applies with
+$\mathcal P_i$ in place of $M_i$. Namely use
+the covers detecting the finite kernels of
+the joins, then impose the remaining finite-index
+pair conditions and glue at depth one. This
+gives density and hence decidability as in
+Theorem~\ref{pdes:main}.
+\end{proof}
+
+If every pair of distinct occurrence partitions
+has join of size at most two, so does every
+reading in \eqref{pjts:reading}. Two distinct
+partitions of size at most two always have
+one-class join. This explains the last assertion,
+which in particular gives another proof of
+Theorem~\ref{plin:main}. That theorem also
+admits the direct proof by whole turns on a
+line with no loss of relative depth.

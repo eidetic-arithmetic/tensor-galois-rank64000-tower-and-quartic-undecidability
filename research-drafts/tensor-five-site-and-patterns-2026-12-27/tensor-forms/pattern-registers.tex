@@ -1,0 +1,238 @@
+\section{Representatives that are paths and registers of edges}
+\label{preg:section}
+
+We construct the operations of
+Theorem~\ref{pcol:fold} and prove the first
+two assertions. The finite readings, covers
+and assignment graphs are those of
+\S\ref{pcol:section}.
+
+\subsection{Choosing representatives}
+
+Enlarge $Q_0$ of Lemma~\ref{pcol:assign} so that
+relabeling by $\Gamma$ descends to it. For every
+$V$ use a finite cover recording $Q_0$ on the
+pair word of a path from the base, including
+the endpoint in $V$. This is the component of
+the ordinary graph of states $(v,g)$ with
+$v$ in $V$ and $g\in Q_0$, updating $g$ by
+the pair of the edge or its inverse. On this
+cover take the permutations interchanging the
+ends of all edges of a given pair, as in
+Lemma~\ref{pblk:lift}. Take a finite quotient
+$Q_1$ of $F(B)$ recording all these permutation
+tests as well as $Q_0$. Enlarge $Q_1$ so that
+$\Gamma$ and deletions of any subset of $B$
+descend to it. Also separate in $Q_1$ all
+reduced pair words of length at most $l$, where
+$l$ bounds the lengths of the chosen paths
+to keep. Indeed free groups are residually
+finite, and closing finite lists of tests
+under permutations and deletions still uses
+a finite list.
+
+For $a\in Q_1$ write
+\[
+             S(a)=\{z\in B:
+              a\notin\langle B\setminus\{z\}\rangle\}.
+\]
+It has a representative on $S(a)$ by commuting
+deletions. Use the further equivariant quotient
+$Q\to Q_1$ of Lemma~\ref{sr:flow}. Thus for
+$g\in Q$ with image $a$, the stabilizer of $g$
+fixes $S(a)$ pointwise. Choose equivariantly
+a word on $S(a)$ representing $a$, indexed by
+$g$. For $a$ represented by a word of length
+at most $l$ use that reduced word. It is allowed
+since deletions of its letters are detected
+by separation at length $l$.
+
+Say $g$ is reached at an object if some path in
+that $T$ from its base has pair reading $g$ in
+$Q$. At each such $g$ run its chosen word in
+the interchange permutations on the cover of
+$V$ for $Q_0$, starting at the lifted base.
+Omit stationary steps and record the pairs
+of the actual steps with the signs of their
+travel, then reduce. Denote the resulting
+word by $r_{T,g}$. It uses only $S(a)$, is an
+actual projected path and gives the same
+endpoint in $V$ and the same reading in $Q_0$
+as any input reaching $g$. Indeed the chosen
+word gives the same interchange permutations
+as such an input, and on path words they
+record these data. We have $r_{T,1}=1$. For
+each prefix of a chosen path to keep,
+$r_{T,g}$ is precisely its reduced pair word.
+
+The representatives agree along each arrow
+where $g$ is reached at its source. To see
+this, both colors of every pair in $S(a)$
+occur at that source, since every representative
+of $a$ uses the pair. The induced arrow on
+projected patterns is injective on letters.
+Thus on a pair in $S(a)$, interchanging ends
+at the source and the target makes both move
+or neither move at corresponding states. Indeed
+at a state on one side the incident color
+specifies the edge, and testing its other color
+gives the same result under the injection.
+The signs of the actual steps agree. This proves
+the assertion, which also holds with relabeling
+under $\Gamma$.
+
+\subsection{The correction at one step}
+
+Take a positive step with pair $b$, from state
+$g$ in $Q$ to $h=gb$, and denote the images
+in $Q_1$ by $a,a'$. Put
+\[
+                   S=S(a)\cup S(a')\cup\{b\}.
+\]
+At every object use the assignments on $S$ for
+which the actual edge $e$ over $b$ can be taken
+after a path reaching $g$ at its negative end.
+The other actual edges in the assignment are
+arbitrary over their respective pairs. Take all
+arrows of assignments coming from the diagram
+and from the stabilizer of $(g,b)$ in $\Gamma$.
+This stabilizer fixes $S$ pointwise by the
+choice of $Q$. The assignment lists are closed
+under the arrows from an object since a path
+witnessing reachability maps to such a path.
+
+In any connected component of assignments
+the projected word
+\begin{equation}\label{preg:correct}
+                     (r_{T,g}\, b)^{-1}r_{T,h}
+\end{equation}
+reads a loop of the graph $P$ of
+\S\ref{pcol:section} based at the projected
+positive ends of the $e$. Indeed the two paths
+from the bases agree in endpoint, and along
+the arrows they agree at every step of each
+path, including the projected states. Their
+labels are in $S$. Their $Q_0$ readings agree.
+Lemma~\ref{pcol:assign} now supplies one loop
+of $U$ projecting to this loop class. In the
+actual patterns we have obtained, for each
+assignment, a loop
+\[
+                   L_T(e;(x_z)_{z\in S\setminus\{b\}})
+\]
+at the positive end of $e$, where $x_z$ is
+the assigned edge over $z$. The loops project
+to \eqref{preg:correct}, commute with the
+arrows of assignments and are trivial in the
+finite tests. Use the empty loop when the
+correction is trivial. Make the choices for
+one representative of each orbit of $(g,b)$
+and transport. The stabilizer arrows make
+this well defined. Order the members of
+$S\setminus\{b\}$ at each such step type in
+the same equivariant fashion.
+
+\subsection{Using the registers}
+
+As in \S\ref{sp:state}, for every $a\in Q_1$
+and $z\in S(a)$ use the indicator of
+$a\langle B\setminus\{z\}\rangle$ on $Q_1$.
+The indicator vanishes at the identity and
+changes only at steps of pair $z$. Keep a
+register initially empty for this $(a,z)$.
+At such a step append the actual oriented edge,
+with exponent the change of the indicator,
+omitting exponent zero. This uses the name
+of the edge in its positive orientation even
+for a reversed traversal. At a visit to $a$
+the register is an alternating odd list,
+beginning and ending positive. Reversing a
+step undoes the updates after free reduction.
+
+For the positive step just considered, take
+for each $z\in S\setminus\{b\}$ the register
+at $(a,z)$ if $z\in S(a)$, otherwise the one
+at $(a',z)$. These are all odd lists, since
+they do not change across the current step.
+Substitute the lists into $L_T$ by successive
+alternating products in the specified order.
+Explicitly, at the first coordinate run over
+the entries of its list and concatenate the
+values already formed on the remaining lists,
+taking the inverse of the whole inner value
+at a negative entry. At the last coordinate
+this is the alternating product of the actual
+loops. Empty sets of coordinates require just
+the given loop. Denote the result by $\mathcal L$.
+The rule is insensitive to free reductions in
+any register. It is a loop with the same projected
+word \eqref{preg:correct}, by oddness at each
+coordinate. Its finite tests are still trivial.
+
+Emit $e\mathcal L$ on the positive step and
+the inverse of the corresponding positive
+output on a reversed step, using the data at
+the two ends. A reversed step has all the
+required positive-step data, since its reverse
+can be taken after the path to its end.
+Consecutive reversals have inverse emissions
+and restore the registers. Thus the construction
+is well defined on paths. The assignment
+compatibilities give naturality under the
+diagram maps, including if new backtracks
+appear under a map. The construction also
+commutes with relabeling.
+
+At every visit the projected output word so
+far is $r_{T,g}$, by \eqref{preg:correct}.
+Every actual step is retained up to loops
+trivial in all the prescribed tests. On a
+chosen path to keep all the step corrections
+are empty. These facts prove part 1 of
+Theorem~\ref{pcol:fold}.
+
+\subsection{Bounds and continuity}
+
+Each individual $L_T$ is one of finitely many
+paths. In an alternating product the projected
+position between the individual terms is one
+of the two positions of the step correction.
+This holds recursively, also for inverses.
+The intermediate positions within these paths
+therefore stay in a fixed bounded range. This
+bounds all the outputs in the pullback graph.
+
+For a finite test on a bounded output graph
+use a group label on each edge, with inverse
+on reversal, by taking a spanning tree and
+reading the remaining edges as generators.
+Inside $\mathcal L$, each inner value starts
+and ends at known lifted vertices, independently
+of the choices in the lists. Its inverse acting
+from the final vertex has the inverse test
+value. Consequently the nested alternating
+products can be read in a finite group from
+the registers. For each register keep its
+value under every assignment of its actual
+edge names to this group. Starting with the
+innermost list gives the group values for
+every choice of the earlier entries. These
+are assignments for reading the preceding
+list, and so on. This also computes the
+inverse step outputs.
+
+The path state in $Q$ and all finite register
+data evolve by permutations with inverse
+updates on reversals. Adjoining the running
+test value by multiplication at each step
+has the same property. Equivalently these
+finite data define an action of the path
+groupoid on finite fibers at the states of
+$T$. Unreachable data can be omitted, as
+the updates on reachable data over the ends
+of an edge are mutually inverse. Thus each
+finite reading of the bounded output is
+controlled by a finite group reading of
+the input. Together with the projected
+representatives this proves part 2 of
+Theorem~\ref{pcol:fold}.

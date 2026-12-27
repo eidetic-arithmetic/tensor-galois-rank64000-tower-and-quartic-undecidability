@@ -1,0 +1,761 @@
+\section{The complete ternary decision}\label{tall:chapter}
+
+\begin{thm}\label{tall:main}
+Over a number field on five sites with one full
+letter and at most three letters on each facet,
+cancellation against all concise tensors is
+decidable. There are no further conditions on
+the actions, conditional lists or classes.
+\end{thm}
+
+It remains to allow disconnected trivial character
+tables in Corollary~\ref{tds:connected}. Two
+issues arise when one such table contains a
+smaller support. A matching on two letters might
+need to use the actual return permutation of a
+full matching. Also an added edge can carry a
+requirement on a whole sequence of permutations.
+We will refine its specification using only
+a bounded interval of that sequence.
+
+\subsection{The cover and the selected projections}\label{tall:cover}
+
+Apply the preliminary tests of \S\ref{cp:lists},
+the necessary origin test of \S\ref{pc:chapter}
+and the normalizations and kernel restrictions
+of Corollary~\ref{tds:connected}. Use the
+families of \S\ref{mc:graph} with their order
+of support implications. In this order an upper
+member has letter support containing the smaller
+one. We must realize the corresponding inclusion
+of state supports on both sides of the comparison.
+It suffices to do this separately in each family,
+before summing the transported auxiliary choices
+as in \S\ref{cs:decision}.
+
+Use every full matching, including auxiliary
+ones, in \S\ref{mc:graph}. Pull back the matrices
+of all other members by the coordinate projections,
+also retaining for a full matching the unary factor
+of \eqref{mc:unary}. Full matchings have nowhere
+zero unary factors, one for an auxiliary, so
+the auxiliary diagonal coefficient must be
+preserved on the occurring letter pairs. Any
+member above a full matching in the same family
+has state support containing all its matched
+pairs by \eqref{mc:arrays}. Preserve this
+condition in the constructions below. The
+evaluations use the fixed states of the return
+groups as in \S\ref{mc:entries}.
+
+Use the full connected transition components,
+activation and folds of \S\S\ref{tpr:parts}
+and \ref{tds:two}, counting the singletons
+forced by all auxiliaries as well. In detail,
+a surjection from a ternary alphabet onto a
+pair, two opposite stars, or a singleton with
+a connected two by two block forces preservation
+of the distinguished letter at any ternary end
+with full projection. This follows from the
+split labels and the full transition component
+at that end. At a binary end of a surjection
+both letters are preserved on the selected
+projection. As in \S\ref{tds:two} declare a
+whole binary alphabet active if its transition
+is rigid. Count all images of the distinguished
+letters under the return groups. At a conflict
+use the reference convention of \S\ref{tpr:parts}.
+The selection of components at proper projections
+includes all members, as in the proof of
+Corollary~\ref{tds:connected}. In particular
+on either side of an incidence, the smaller
+selected restrictions lie in the larger ones.
+On the occurrence of any projection in an
+auxiliary, the primary requires membership
+there already, by this inclusion. Every member
+on its selected restrictions has a nonzero entry
+at a contributing tuple and every state there
+has a partner, by completeness and propagation.
+
+Retain the connected auxiliaries with all
+their ordinary labels or full-product state
+supports as in Corollary~\ref{tds:connected}.
+All subsequent conditions concern disconnected
+members. We first describe a convention for
+matching members, then treat supports with
+two unequal rectangular blocks of star form,
+and finally the singleton with connected block.
+These exhaust the disconnected possibilities.
+
+\subsection{Matching members in a family}\label{tall:match}
+
+Above a full matching in the support order
+on tables only that same matching, a singleton
+with a connected block, or a connected table
+is possible. Below a full matching only a
+matching on a smaller set or the whole matching
+is possible. In particular there can be a
+primary matching on a pair below a full matching
+on three letters. The following convention
+also accommodates incomparable subgroups.
+
+Within one family call a matching on a proper
+pair \emph{aligned} if it is the restriction
+of some full ternary matching in that family.
+Apply this to all matching members of the same
+support whenever it applies to one. The full
+extension on three letters, when it exists, is
+unique. Write $\gamma$ for its permutation
+in the coordinates of the matching component,
+$A$ for the first pair, and $\gamma A$ for
+the second. The selected components on those
+pairs are carried to each other by $\gamma$,
+since their anchor in the cover is a fixed
+state. For an aligned member with state matrices
+$U^\pm$ read
+\[
+                         h^\pm(x)=U^\pm(x,\gamma x)
+\]
+on the selected sets at $A$. Here and below
+the pulled-back notation on two arguments is
+used even when the contracted vertex is the
+same. This unary is nowhere zero. Indeed it
+is nonzero at the retained fixed state on
+one side, and on the two-letter component
+\eqref{mc:ratio} holds by equivariance with
+$c(a)=M(a,\gamma a)$. Use connectedness in
+both directions. This argument does not require
+comparability to the full matching in the
+support order.
+
+For reconstruction use just the matched pairs
+$(x,\gamma x)$ on the two selected sets, with
+the unary factors there. In the rigid case the
+factor is constant on the original connected
+component and we can discard its common nonzero
+value. Keep preservation of both letters on the
+restriction, using the same prescribed label
+pairs as in \S\ref{tds:weights} even when no
+additional unary powers occur. Otherwise keep its bounded
+label and ratio on the binary comparison as in
+\S\ref{tds:synchronize}, without adding a new
+matching link. This is a projection of type
+\eqref{tpr:branch} or at an inactive vertex,
+since a pair through the active distinguished
+letter is rigid. On a fixed assignment the
+two states of the aligned entry must be the
+same and the value is its retained unary, as
+required. The full matching enforcing this
+identification is present even when auxiliary.
+For a family of a full matching, contributions
+are supported on its matched states by the
+inclusion for the primary. The same convention for an auxiliary
+uses ones and the coefficient equality. In
+either case the matching equation holds on
+the indicated sets by the proof of \eqref{mc:diag},
+and completeness permits extending by zero.
+
+We specify how to retain this transport at
+all proper pairs. At inactive vertices it is
+already part of the embedding argument of
+\S\ref{tds:embed}. At a nonconflict with
+\eqref{tpr:branch} the return group is trivial,
+since both the distinguished letter and the
+different origin are fixed. At a conflict
+the proper pairs through the origin are
+realized on the cyclic subgroups of their
+generators. An interchange carries these
+subgroups to one another. At a nonconflict
+with a return involution and proper pairs
+$\{s,a\}$ require the memberships for the
+two translated pairs to be interchanged.
+At the original selection this holds since
+the anchor is fixed. The group acts by
+interchanging the remaining letters and
+commutes with the distinguished identification.
+Keep the requirement in independent comparisons,
+where it is preserved on products, inverses,
+identity comparisons and the orbit counts.
+The individual scalar and group labels on
+the two sets remain independent. When shrinking
+sets in the expansion of \S\ref{tds:parameters},
+shrink them together using one transition and
+its translate. Indeed at a fixed source state
+the two transitions are translates, and the
+same is true at a fixed target state by inversion.
+The two products of scalar weights agree on
+such a pair of transitions by the normalized
+rules there. This is the same common-scalar
+expansion on the two fixed-state sums.
+If one required pair was included just by
+translation, use its translated membership
+without adding any factors. Thus transport
+of the selected sets used in reading an
+aligned matching holds also in this case.
+
+For a nonaligned matching on a proper pair
+use \S\ref{tds:two}. Rigidity on either side
+propagates to the other. In the rigid case
+use the full product of the selected sets
+at every auxiliary with this matching support.
+Its equation holds by letter preservation.
+A rigid primary can use the eigenvalue separation
+and the subsequent additions. In the nonrigid
+case include every matching, also auxiliary,
+in the simultaneous comparison of
+\S\ref{tds:synchronize}. Its auxiliary factor
+on the arrays is one and requires preservation
+of the diagonal coefficient by \eqref{mc:ratio}
+on the occurring transitions. This gives the
+matched pairs of array states as its support.
+For these matching links the summation may
+be restricted to arrays because the primary
+nonvanishings already imply their original
+nonvanishings. Conversely the matching support
+is imposed on contributing assignments by
+that primary or by the inclusion in its
+auxiliary. Indeed any smaller nonempty
+primary than a matching on a pair is a
+singleton pair of origins. It prescribes the
+matched origin transition in the arrays,
+exactly the case of \S\ref{tds:prescribe}.
+For an aligned matching such a singleton
+pair uses fixed states at one contracted
+vertex, automatically matched by $\gamma$.
+
+This checks why the auxiliary matchings in
+the cover and the arrays really enforce those
+state identifications. In each case the smaller
+primary is the same matching, a restriction
+to a matched pair of subsets in the cover, or
+a prescribed origin pair. Its reconstructed
+support imposes the required equalities directly.
+
+The inclusion between two matching members
+now holds. If both have the same support
+they have used the same convention. Below a
+larger matching a proper pair is aligned,
+and the singleton case uses the fixed
+prescription. For an inclusion into a connected
+member use the original tests on the retained
+labels as in Corollary~\ref{tds:connected}.
+For an aligned matching this includes the
+translated labels on the required pairs.
+At an inactive vertex the labels over $A$
+and $\gamma A$ are retained at corresponding
+states by transport, and their original
+pairs have the indicated inclusion since
+the aligned entry was nowhere zero there.
+At an active vertex any relevant proper
+pair through $s$ or full projection gives
+full state support for the connected member.
+If the active end instead has \eqref{tpr:branch}
+as the larger restriction, keep the ordinary
+labels and the test on the corresponding
+diagonal as above.
+
+\subsection{Stars and surjections}\label{tall:stars}
+
+At each positive auxiliary of star form,
+including a surjection with a proper projection,
+use the full product of its selected sets.
+Indeed its two parts are preserved and
+the individual factor ratios are positive
+members of $\mu_m$ by \S\ref{bi:local} on
+these two restrictions. Thus all the required
+table coefficients are preserved. Its smaller
+members have state supports inside the product
+by nesting of the selected sets. A connected
+successor has full state support on its own
+restrictions, since one ternary end is active
+and full. A larger star causes no further
+condition. The only further disconnected
+possibility is that a surjection on three
+by two lies in a singleton with a connected
+two by two block. The singleton of this
+latter table is the singleton pair of the
+surjection, and the restricted pair at the
+other vertex contains that distinguished
+letter. We treat this below.
+
+Keep the full star procedures and the separated
+primary surjections as before. In particular
+the unary rules of \S\ref{tds:parameters}
+are required only for primary entries. There
+is no root parameter from an auxiliary.
+
+\subsection{The singleton with a connected block}\label{tall:corner}
+
+Consider a positive auxiliary with this
+support. It has full projections at both
+ends. If the block has three entries both
+letters are preserved at either end by
+splitting the degrees, and use all-one
+state supports. For a full block use $N$
+for its positive coefficient table there.
+When the primary itself is a singleton
+with a connected block, the singleton
+must be the same. Use \S\ref{tau:pre},
+including \eqref{tau:label} in the comparison
+rules when the two multipliers have the
+same full block. The argument there applies
+also to the special comparison steps and to
+pullbacks on matching arrays. Indeed it is a
+test on the actual binary state support and
+the two letter pairs, on independent transitions.
+It persists under composition, on the aligned
+sector summands, and on shrinking primary
+supports. Thus all such auxiliaries can use
+the primary state support in the full-block
+case. A connected successor again has full
+state support.
+
+For all other cases we use the following
+consequence of \S\ref{tpn:aux}. If the table
+is preserved on every pair of occurring
+transitions use all ones. Otherwise the two
+ends are nonconflicts, the two rows and two
+columns of $N$ are distinct, and on the
+remaining letters the maps are permutations
+at every state. Both permutations vary,
+and at every pair in the original auxiliary
+state support they agree after numbering the
+two letters on either side. To see this, use
+\eqref{tpn:two} and the existence of partners
+at every state. If a row or column pair were
+equal it would impose a condition on just one
+letter map. With the two rows and the two
+columns distinct, the only possible pairs of
+permutations are two identities or two swaps.
+A constant choice at either end forces constancy
+at the other. This proves the assertions.
+
+In this varying case there is at each end a
+cyclic position on the common state set, invariant
+under the return group, increasing by one at
+each remaining transition, such that the
+permutation used is determined by the position.
+Use the quotient by sharing a state partner
+from \S\ref{tpn:aux}. Take the joint position
+if several such requirements occur at a vertex.
+There is one cycle since the full transition
+graph is connected and the distinguished
+transition is the identity. In particular
+there cannot be any selected pair $\{s,a\}$
+at such a vertex. Indeed the $a$ permutation
+on its selected nonempty set $Z_a$ visits every
+position. At all these visits the remaining
+permutation fixes $a$, hence is the identity,
+contradicting variation. On any selected
+set \eqref{tpr:branch}, the position is constant
+on each side with a unit increase from the
+first to the second, by connectedness of
+that binary comparison. Form these positions
+before the extra coordinate lifts and use
+their pullbacks throughout.
+
+Here is the resulting full list of possibilities
+for the primary at this varying auxiliary.
+\begin{enumerate}
+\item It can be a full matching, with the
+auxiliary singleton one of its pairs. The
+matching is contracted and we have exactly
+the rule of \S\ref{tau:hidden}. Require the
+allowed permutation at every sector and use
+the common-sector support after transport by
+the matching permutation. The return actions
+preserve sectors.
+\item It can be the singleton pair. Both
+vertices have prescriptions of increment zero.
+\item It can have support on the remaining
+two by two block. At either end its projection
+is then either the full remaining pair or
+one remaining letter. In the first case there
+is the restriction \eqref{tpr:branch}, in
+the second an origin prescription. Both ends
+therefore have a prescription of increment
+one. The support on the block may include
+a matching, either aligned, separated or
+taken in the arrays.
+\end{enumerate}
+Indeed if the primary uses the singleton
+and part of the block, and has a two-letter
+projection on either side, it would give a
+forbidden $\{s,a\}$. If it uses the singleton
+and projects onto the whole remaining pair at
+both ends, its remaining support is connected
+or a full matching of the two letters.
+The connected-block primary was already
+treated. This also proves that the surjection
+in \S\ref{tall:stars} can only be in the
+all-one case.
+
+For the last two cases join the endpoints
+as in \S\ref{tpn:aux}. At each step require
+agreement of the permutations. These choices
+are possible at the original simultaneous
+positions. The two prescribed negative sets
+are each at a single position of the respective
+cycle, and some pair in their product belongs
+to the auxiliary support. The sequences of
+permutations agree starting there and at all
+subsequent times, by closing that supported
+pair under every combination of successors.
+Likewise at the positive sets by inversion.
+For a larger matching component this argument
+also works with the matched states from
+\S\ref{tall:match}. As in \S\ref{tpn:aux}
+an added link has no scalar factor in the sum.
+Its two endpoints have the same increment,
+so the prescribed times in each reading agree
+along it. In the reconstruction use the
+auxiliary state support of pairs in the
+same sector. This contains the \emph{whole}
+product of the two prescribed sets on each
+side. This last assertion follows from the
+one-step construction of \S\ref{tpr:step},
+which places an entire selected binary
+restriction on its one prescribed step.
+It holds in particular if a smaller matching
+uses the separated factors on all its state
+pairs.
+
+We check compatibility of these choices. In
+any one family two comparable singleton
+auxiliaries with connected blocks have the same
+singleton. If one of their blocks has three
+entries then all letters are preserved. For
+full blocks of the same support, use the
+same state support at all of them, imposing
+all their coefficient conditions. Thus if one
+requires a common sector use this same test
+also at the ones with universal preservation.
+The sector requirement is valid there since
+the two blocks are on identical letters. It
+contains any required smaller origin pair,
+the smaller matching pairs or their full
+selected products as above. A smaller
+surjection is in the universal case already
+proved. A smaller full matching uses the
+transported diagonal in the same sector.
+Any larger connected member has full state
+support. This verifies all implications in
+a family.
+
+\subsection{Combining the position requirements}\label{tall:positions}
+
+We specify the order of the proof to handle
+all auxiliary conditions simultaneously. Record
+the positions of \S\ref{tall:corner} before
+the additions of separated edges. Form the
+components $D$ using the chosen primary edges
+and the additional links of that subsection
+for the original families. For now keep this
+graph unchanged. The separate issue of new
+families will be addressed below.
+
+The sums read the components and the special
+binary restrictions as in
+\S\S\ref{tpr:step} and \ref{tds:synchronize}.
+At a link of \S\ref{tall:corner} the prescribed
+times coincide on each side. Thus the arguments
+of \S\ref{tpn:times} and \S\ref{tcy:times}
+still use one simultaneous time for all of
+$D$. In fact different times give zero along
+a chosen primary edge by the sector restriction.
+Along a link the two times are already equal
+in any term, because the link joins prescriptions
+with the same increment. This applies also when
+the prescribed sets have many states or are
+read from a common array. At the original
+choice of the indices include the extra positions
+of \S\ref{tall:corner}, taking the long period
+$L$ divisible by all of their periods. They
+are absent from the external coefficients,
+so the visible positions other than the long
+tests still have periods dividing $P=2m$.
+The original one-step sets of \eqref{tpr:branch}
+have the prescribed positions on both sides,
+as just shown. Thus the expansion on one
+reading or the pairing of the two readings
+uses exactly the same increments.
+
+Use the independent comparison rules and
+bounded spans of \S\ref{tpr:compare}, with
+the additions of \S\ref{tds:parameters} and
+the active auxiliary conditions already
+indicated. At a vertex with a varying permutation
+use the permutation type also when all pairs
+were allowed in \eqref{tc:any}. As in
+\S\ref{tau:steps}, use the corresponding
+individual ratios for its input letters.
+The step may choose any permutation allowed
+at that visible position, respecting the conditions
+of \S\ref{tall:corner} jointly. This includes
+agreements at the original additional links
+and preservation of each table from a contracted
+full matching. Such choices in a sector are
+sufficient for all the common-sector auxiliaries.
+The joint restrictions are on actual steps.
+For the prefix subgroup one uses the group
+of independent types, with the prescribed
+permutation recorded, as in \S\ref{tau:steps}.
+There is no extra comparison factor from a
+link. At a chosen primary admitting
+\eqref{tau:label} keep that equation in all
+independent comparisons. These rules are
+closed under products and inverses, as proved
+in \S\ref{tau:pre}. The same symmetric membership
+convention on translated sets in
+\S\ref{tall:match} is used at every type.
+Hence the exponent bound $2m$, the prefix
+arguments and the identity-type comparisons
+remain available.
+
+Here are the applications of the period
+calculations.
+\begin{enumerate}
+\item Without a moving copy or a prescribed
+time use \S\S\ref{tau:steps}--\ref{tau:end}.
+The type options at a visible index need
+not be unique. Their images under the common
+ratio character are exactly the alternatives
+allowed in Lemma~\ref{tau:span}.
+\item With a free common time in
+\S\ref{tcy:free} also allow these permutation
+choices among the step types. There is no
+additional link in this case since such a
+link would supply an anchor. All visible
+data repeat after $P$ steps. The proof of
+Lemma~\ref{tcy:span} uses just the independence
+of choices at different indices, membership
+in the prefix subgroup, and the fact that
+each separate step is used on exactly one
+parity of the doubled word. All three still
+hold. If the choices have distinct common
+ratios at one index, their parameter dependence
+is through the same monomial part there, as
+required in that lemma.
+\item With a determined time use the original
+short interval and its repetitions as in
+\S\ref{tcy:pinned} and \S\ref{tpn:step}.
+This includes all extra links. At a special
+binary comparison the original permutation
+is required there, and the ordinary prefix
+comparisons do not carry the special restriction.
+A prescribed origin transition within that
+binary comparison uses its actual letter
+pair. The simultaneous bounded choices with
+all the ordinary labels are those of
+\S\ref{tds:synchronize} and the weighted
+choices of \S\ref{tds:weights}. The projected
+auxiliary labels are among those ordinary
+labels, with the tests described above.
+In particular all nonzero terms on a marked
+side have exactly the positions used for the
+short interval.
+\end{enumerate}
+For the last item one may choose any interval
+of $P$ consecutive steps containing the needed
+steps in and out of the anchor. Repeating from
+the required start, including a rotation of
+that interval, closes the product on a length
+divisible by $P\cdot 2m$. Each individual
+original step is in the prefix subgroup, so
+the rotation poses no condition. The proof
+with a prescribed first or last prefix is
+unchanged.
+
+\subsection{Adding comparisons without changing the time choices}\label{tall:add}
+
+We finish by verifying a uniform bound on
+the specifications of additions in the order
+argument. Use the refinements of
+\S\ref{tds:trivial} for connected auxiliaries.
+For an auxiliary of star form or a rigid
+matching on the same two projections use the
+full product of its two selected sets. Its
+conditions were checked in
+\S\S\ref{tall:match} and \ref{tall:stars}.
+There is no full matching above a separated
+primary. Indeed the only separated primary
+that could lie in a full matching is a matching
+on a proper pair. If such a full matching is
+in its family then the pair is aligned and
+does not use the eigenvalue separation.
+For a connected auxiliary needing a smaller
+star or matching product the tests of
+Corollary~\ref{tds:connected} apply. Include
+in all specifications the actual occurring
+letter pairs also on the two whole alphabets,
+with their original identifications. This
+retains any universal coefficient conditions
+of a singleton auxiliary being used on all
+state pairs. There are only boundedly many
+choices of these specifications.
+
+There remains one possible additional condition
+at a separated primary. By \S\ref{tall:corner}
+it is a rigid matching on the two remaining
+pairs of two active ternary nonconflicts, with
+a varying auxiliary requiring the permutations
+to agree at every sector. In particular both
+ends have \eqref{tpr:branch}, with increment
+one, and both corresponding components have a
+prescribed time. Number that time zero on the
+negative side and one on the positive side,
+even when using only one reading. The actual
+permutation sequence at either end is well
+defined relative to that origin, independently
+of every index choice, because the restriction
+\eqref{tpr:branch} is at a single position in
+the original cycle. It is also independent of
+the varying auxiliary used to see this fact.
+Indeed take any state on the prescribed negative
+restriction and follow any remaining letter
+successors, or predecessors in reverse. At
+each time the output permutation is determined
+by the position of any one of these cycles.
+Thus all choices give the same sequence.
+
+Record in the specification at both ends the
+permutations at the $P$ times
+\begin{equation}\label{tall:window}
+                         -1,0,1,\ldots,P-2
+\end{equation}
+relative to that origin, and which auxiliaries
+use this rule. These lists agree across the
+original incidence when the two letters are
+numbered at each end, by the successor property
+of \S\ref{tall:corner}. They can be recorded
+before all the additions. At each component
+containing such an end use precisely
+\eqref{tall:window} as its interval in the last
+case of \S\ref{tall:positions}. All its prescriptions
+of increment one have the same origin. On the
+chosen side the anchor is at zero or one,
+and $P\ge4$, so the interval includes both
+the preceding and the outgoing step of that
+anchor. In particular it retains all the
+increments needed at long copies with a
+single-position test. This choice is compatible
+with the case of mixed indicators, since the
+one side retained there puts all prescriptions
+in the same sector on that side.
+
+Use the complete bipartite additions now,
+for each refined specification. On these
+new edges in the initial calculation the
+parameters are one and the factors on these
+rigid comparisons are constant one on the
+selected sets. The evaluations already require
+these memberships. We need no original
+auxiliary matrices on new edges for this
+calculation. Keep the old components $D$,
+the original step restrictions and all original
+time choices. The new auxiliary requirements
+can be supplied after the short-word construction,
+as we now check. In particular no claim about
+agreement of the original unbounded sequences
+at the two ends of a new edge is needed.
+
+Take one common sector length at the components
+with the prescription \eqref{tall:window},
+divisible by $P\cdot 2m$ and the common
+bounded order of the new roots. This is
+possible for arbitrarily many such components,
+since those are the only required multiples
+for the anchored prefix construction. Use
+the same multiple also for other components
+that must share a long period, enlarged by
+the bounded multiples there. At either end of
+an added matching the new permutation sequence
+is exactly the repetition of its recorded
+interval. Hence the two sequences agree with
+the indicated alignment. Define the auxiliary
+state support by equality of the two sector
+indices measured from the respective negative
+origins. This is a comparison of indices at
+two vertices, even when their components
+were constructed independently. At a remaining
+step the indices advance together and the
+two permutations preserve the auxiliary block.
+The distinguished transitions are identities.
+The resulting support on both sides includes
+the full product of the two prescribed binary
+restrictions, since both are at index zero on
+the negative side and index one on the positive
+side. Use that same support also for the
+comparable singleton auxiliaries with the
+same multiplier support. All connected
+successors here are at full active vertices
+and have the full state supports. This
+verifies all the extra requirements, without
+an identification of times in the original
+sums or a new factor in any of those sums.
+
+\subsection{Conclusion}\label{tall:end}
+
+The number of specifications is still bounded
+by the input. For each specification the two
+lists of endpoint products of its parameters
+can therefore be prescribed subject just to
+the total-product equality as in \S\ref{bi:add}.
+The root computations of
+\S\S\ref{tds:orders} and \ref{tcy:roots}
+are unchanged. In particular all the position
+comparisons used there have either the ordinary
+bounded period or one of the bounded constructions
+after the order calculation. The linear counts
+\eqref{tds:linear} use the additional ordinary
+labels and the same weighted lifts. Since the
+auxiliary conditions involve only those ordinary
+labels, the indicated memberships, sector
+positions and letter pairs, those lifts require
+no additional equations.
+
+Reconstruct as in \S\S\ref{tcy:join} and
+\ref{tds:embed}, using the matching and
+auxiliary choices just verified. In particular
+the group-label shifts on primary connected
+tables affect no needed support inclusion,
+as in Corollary~\ref{tds:connected}. A
+connected primary inside a disconnected
+auxiliary lies either at a singleton or on
+a remaining block. In the latter case the
+auxiliary supports contain the full product
+of its selected sets, or the member is a
+surjection or a matching with the corresponding
+proper prescriptions. For a connected primary
+inside a matching the primary is a singleton.
+All equations use only the original subgroup
+fixed sets, with the kernel reductions reversed
+by letting the vertex groups act through
+their images. As in \S\ref{tau:end} return
+to the cyclotomic coefficient field with
+the retained supports as upper bounds, and
+sum the translated auxiliary families,
+setting the auxiliaries at the trivial subgroup
+equal to one. This preserves the required
+support implications. The additions and
+folds respected the original orbit flow.
+
+The only arrays indexed by unbounded parts
+of the graph used simultaneous label bounds
+on connected components, with a single common
+prescription where required. The sizes of the
+orbit count generators and of the completions
+are therefore bounded as in \S\ref{pc:embed}.
+The products of bounded state sets in the
+prefix construction at any one vertex use
+a bounded number of factors once the sector
+lengths are bounded. Those bounds use the finite
+orders from the grouped equations and the
+exponent bound, independently of the number
+of vertices. All the finite choices in these
+bounds can be exhausted from the input. Thus
+every discrepancy has a replacement with the
+uniform effective state bound of
+Corollary~\ref{cp:universal}. That corollary
+decides existence on graphs of arbitrary size,
+proving Theorem~\ref{tall:main}.

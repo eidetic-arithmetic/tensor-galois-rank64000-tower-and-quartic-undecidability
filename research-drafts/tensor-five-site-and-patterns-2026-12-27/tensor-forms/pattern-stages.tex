@@ -1,0 +1,112 @@
+\section{Relative comparisons over common colors}
+\label{pstg:section}
+
+A relative comparison of pattern paths is
+\begin{equation}\label{pstg:eq}
+             f(w_i)g(w_j)^{-1}\in\gamma_d K_h
+\end{equation}
+for based pattern maps $f,g$ into a target $T$
+and another pattern map $h$ out of $T$. Use
+matching endpoints. As before the second path
+can be prescribed. Use ambient closures for
+the profinite conditions. An exact point of a
+list means that the compared paths agree before
+taking any of the quotients by lower central
+subgroups.
+
+\begin{thm}\label{pstg:main}
+Allow some exact comparisons at the outset
+and let $S_0$ be their ordinary solution set.
+Divide the relative comparisons
+\eqref{pstg:eq} into finitely many stages.
+At each stage require colorings as in
+\S\ref{pcol:section} on all patterns of the
+variables and targets in use so far, including
+the initial exact comparisons. Require the
+following properties.
+\begin{enumerate}
+\item All comparison maps $f,g$ used so far
+carry colors by permutations of the common set.
+\item At a new target the coloring is the
+partition of $h$. At each earlier relative
+target it is a coarsening of that partition.
+\end{enumerate}
+Every profinite exact point of the list in
+$\overline{S_0}$ belongs to the ambient closure
+of the ordinary solutions in $S_0$ at any
+prescribed depths $d$. For a single stage
+with color set $Y$ one can replace exactness
+at the relative comparisons by profinite
+agreement at depths $|Y|^2(d-1)+1$.
+\end{thm}
+\begin{proof}
+Induct on the stages. At a new stage with color
+set $Y$, take the earlier relative depths to
+be $|Y|^2(d-1)+1$ for their individual required
+depths $d$. Thus the point is in the ambient
+closure of the ordinary solution set $S'$ with
+the initial exact comparisons and these stronger
+earlier conditions. Include in the diagram for
+Theorem~\ref{pcol:fold} the maps $f,g$ in use
+and for each earlier relative target its map
+to the image pattern for $h$. The latter has
+the same kernel as $h$ and carries the current
+colors by the factorization in
+\S\ref{pblk:section}. A pattern used for
+different comparisons can be copied as needed.
+Use prescribed paths as fixed paths and include
+all the finite readings to retain at the sources.
+
+Apply the theorem to ordinary approximants from
+$S'$. The outputs preserve all the old conditions
+at the required depths, by naturality and
+\eqref{pcol:estimate}. They lift to bounded
+graphs. Each output has a prescribed endpoint
+in its original graph. Its lifted endpoint
+stabilizes at the one given by the operations
+on the profinite point, by continuity and
+finiteness. The lifted endpoints on the two
+sides of each new comparison agree since the
+two inputs at the point agree exactly there.
+In the one-stage version with deeper profinite
+agreement this follows also by part 3 of
+Theorem~\ref{pcol:fold}. At a new target the
+canonical projection for the coloring has
+the same kernel as $h$, and a bounded lifted
+loop reads a member of $K_h$.
+
+Consider the coset of ordinary source tuples
+in the bounded graphs with those endpoints,
+the desired finite readings and the old conditions
+at their required depths, projecting to the
+original graphs for those conditions. It is
+a coset using reference paths, since all the
+conditions are comparisons of homomorphisms
+after translation by one solution. It is
+nonempty by the approximants. Enlarge the
+target bounds to contain the images of the
+bounded source graphs. Indeed a comparison map
+lifts to the pullbacks by the injection on the
+color names, using pair words. Each new condition
+can now be imposed in the target bounded loop
+group modulo its $d$th lower central subgroup,
+which is finitely generated nilpotent. As in
+Theorem~\ref{oa:stages} the new conditions ask
+for the image of the coset to meet a coset of
+a product of diagonals and point conditions.
+All finite tests of this intersection succeed.
+In fact the bounded outputs converge there
+to the corresponding outputs at the profinite
+point, which satisfy the conditions by naturality
+and exactness, or by the deeper input hypothesis
+in the one-stage case. The nilpotent coset
+criterion gives an ordinary tuple with all the
+requirements. Projection back gives the stated
+assertion.
+\end{proof}
+
+This result requires either an exact point at
+the new comparisons or sufficient depth there.
+It does not assert that every solution at
+finite relative depth has ordinary approximants
+at that same depth.

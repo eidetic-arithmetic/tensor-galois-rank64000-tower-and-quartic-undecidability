@@ -1,0 +1,140 @@
+\subsection{Which projected forms lift?}\label{sec:projected-forms}
+We now drop all size, support and connectedness assumptions.
+For a fixed tensor, and any one of its three sites, we can
+recover the entire set of forms in its genus from the group
+on that site. The genus consists of rational forms isomorphic
+to the given tensor over every completion. There is a
+separate index condition for classes outside the genus.
+
+\begin{thm}[Projection of forms]\label{thm:projected-forms}
+Let $H$ be the full simultaneous stabilizer of any list,
+or the inverse image of any closed subgroup of its projection
+$P$ on one site, using $P$ to denote the resulting image.
+In particular one can take identity components. Work over
+a field $k$ of characteristic zero.
+\begin{enumerate}
+\item Over every extension $D/k$ there is an injection
+\[
+                         H^1(D,H)\longrightarrow H^1(D,P).
+\]
+For a given projected class the image condition is a
+finite set of Brauer index divisibilities over finite
+separable extensions of $D$, specified below.
+\item Over a number field a projected class lifts globally
+if and only if it lifts at every place. Projection gives
+a bijection
+\[
+                   \mathrm{Sha}^1(H)\ \simeq\ \mathrm{Sha}^1(P).
+\]
+More generally it is a bijection between the fibers of
+localization over any given global class and its image.
+\end{enumerate}
+These assertions hold for tensors of arbitrary order on
+projecting to \emph{all but two} sites. Each of the retained
+sites may have its own change of basis.
+\end{thm}
+
+\begin{proof}
+Once the retained changes are identities, the other two
+changes act on a list of matrices, one for each slice of
+each tensor. Use the algebra $\mathcal A$ of intertwining
+pairs in Lemma~\ref{lem:projection}. We have an exact
+sequence
+\[
+             1\longrightarrow\mathcal A^\times
+                 \longrightarrow H\longrightarrow P
+                 \longrightarrow1 .
+\]
+In particular the connected kernel implies that the inverse
+image of $P^\circ$ is $H^\circ$ for the full groups.
+Conjugation on pairs acts by algebra automorphisms since
+the span of the slices is preserved. Hence twisting the
+sequence by a cocycle of $H$ leaves the kernel a unit group
+of an algebra. The proof of Lemma~\ref{lem:projection} then
+applies to every fiber, proving injectivity.
+
+Write $\mathcal J$ for the radical of $\mathcal A$. Dividing
+out $1+\mathcal J$ preserves first cohomology. Indeed the
+successive quotients for its powers filtration are vector
+groups and all their descended actions have zero first and
+second cohomology, by additive Galois descent. In particular
+at each step the obstruction to lifting a cocycle and the
+ambiguity of a lift vanish. Write $H'$ for this quotient,
+with kernel $U$ over $P$. Fix split identifications over
+$\overline D$,
+\[
+         (\mathcal A/\mathcal J)_{\overline D}
+                      =\prod_{i\in I} M_{d_i}(\overline D),
+          \qquad U_{\overline D}=\prod_{i\in I}\GL_{d_i}.
+\]
+
+Take any projected cocycle and choose cochain lifts
+$h_\sigma$ to $H'$ over the algebraic closure. All cochains
+can be chosen continuous, using finite Galois data.
+On the split algebra consider $\rho_\sigma$ given by Galois
+action followed by conjugation by $h_\sigma$. The permutations
+of $I$ form a genuine Galois action, since the defects
+\[
+               z_{\sigma,\tau}=h_\sigma\,\sigma(h_\tau)
+                                               h_{\sigma\tau}^{-1}
+\]
+belong to $U$, which acts by inner automorphisms. In
+particular the degrees $d_i$ are constant on each orbit.
+Let $\sigma_*$ denote the semilinear action that just
+permutes these factors and acts on their entries in the
+chosen bases. By Skolem--Noether we may multiply each lift
+on the left by an element of $U$ to make
+$\rho_\sigma=\sigma_*$ exactly. The resulting defects are
+now central and give a two-cocycle with that permutation
+action.
+
+For each orbit $w$ use the field $D_w$ fixed by the
+stabilizer of a representative. By Shapiro the defect gives
+classes
+\[
+        \beta_w\in\operatorname{Br}(D_w).
+\]
+The required condition is
+\begin{equation}\label{eq:projected-index}
+                            \operatorname{ind}(\beta_w)\mid d_w
+                            \qquad\text{for every }w .
+\end{equation}
+Indeed replacing the lifts by $b_\sigma h_\sigma$ produces
+a cocycle exactly when
+\[
+                  b_\sigma\,\sigma_* b_\tau\,b_{\sigma\tau}^{-1}
+                            =z_{\sigma,\tau}^{-1}.
+\]
+Projectively this is the problem of finding on each orbit
+a degree $d_w$ central simple algebra of class $-\beta_w$,
+by the connecting map for projective linear groups
+\cite{CSA}. This is equivalent to \eqref{eq:projected-index}.
+One lifts the projective matrices using Shapiro and adjusts
+by a central cochain so that the equality holds for the
+actual defects, as in the proof of the classification in
+\cite{Forms}. This proves the test independently of choices.
+The factors and fields here are those for the \emph{twisted}
+permutation action. Even at the trivial projected cocycle
+the initial algebra may have nonsplit simple factors.
+
+Over a completion use the same cochains restricted to a
+decomposition group. The orbits over $w$ correspond to
+the places of $D_w$ there, with the localized Brauer classes.
+Over a number field the index is the least common multiple
+of all local indices \cite{ClassField}. This proves the
+lifting assertion. If a projected class is locally equal
+to the image of a given class, it therefore lifts globally,
+and its lift is locally equal to that given class by local
+injectivity. This proves both fiber assertions.
+\end{proof}
+
+For the full stabilizer the ambient group is a product of
+general linear groups, so its Hilbert 90 identifies the
+source with forms of the list. Thus the bijection compares
+the actual genera, including all component obstructions.
+Combined with Theorem~\ref{thm:one-site}, it determines the
+possible localization kernels at any prescribed site of
+dimension $n\ge3$ exactly. They are those of all closed
+subgroups of $\GL_n$ containing the scalars. For each such
+subgroup there is even a realization without any restriction
+on the lifted classes.

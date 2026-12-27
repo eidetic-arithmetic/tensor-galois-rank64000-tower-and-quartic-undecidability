@@ -1,0 +1,463 @@
+\section{The automatic boundary in every arity}
+\label{sec:automatic-arity}
+
+A comparison of samples has several indices. If its table
+is automatic, can it hide information that is unavailable
+on every unary set definable from the table? For $k\ge2$
+write
+\[
+          \mathcal P_k=(\N,+,k^\N),\qquad
+          \mathcal D_k=(\N,+,V_k).
+\]
+Here $k^\N$ names the powers as a set. In $\mathcal D_k$
+we can read every digit. We use standard closure and
+effectivity of automatic relations, including the equivalence
+with definability in $\mathcal D_k$ \cite[\S2.3]{BBGS}.
+A set of tuples is \emph{sparse} if through maximum coordinate
+$X$ it has $O((1+\log X)^e)$ elements for some fixed $e$.
+
+\begin{thm}[Automatic relations]\label{thm:automatic-arity}
+Let $R\subseteq\N^m$ be $k$-automatic, with $m$ arbitrary.
+\begin{enumerate}
+\item If every unary set definable in $(\N,+,k^\N,R)$ is
+definable in $\mathcal P_k$, then $R$ is definable in
+$\mathcal P_k$.
+\item From an automaton one can decide whether $R$ is
+definable in $\mathcal P_k$.
+\item Over addition $R$ is interdefinable with exactly one
+of no further predicate, the powers $k^\N$, or the valuation
+function $V_k$. The three cases are effective.
+\end{enumerate}
+\end{thm}
+
+This answers Question 5.4 and the decision question following
+it in Bell, Block Gorman and Schulz \cite[\S5]{BBGS}.
+Their Theorem 1.1 gives the unary dichotomy.
+Schulz~\cite[Theorem 5.4]{Sublinear} proves the implication
+in part 1 for sublinear growth even in arbitrary expansions
+with the same unary sets. We use automaticity and allow all
+growth rates. The argument uses periodic functions on lines
+obtained by repeating digit blocks, a simultaneous choice
+of directions for several automaton states, and inversion
+of finite differences modulo two.
+
+\subsection{Two facts about the powers structure}
+\label{sec:powers-counting}
+
+\begin{lem}\label{lem:sparse-change}
+For a unary set definable in $\mathcal P_k$, some positive
+shift changes membership on only a sparse set.
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:bounded-E} with $E=k^\N$.
+Take a common period of the congruences. A change requires
+a linear inequality to change on some choices of the
+restricted variables. This puts the argument in one of
+finitely many sets
+\[
+                  a x=c_0+\sum_{i=1}^s c_i k^{n_i},
+                         \qquad a\ne0
+\]
+with fixed coefficients. Sort the exponents and separate
+consecutive groups at gaps greater than a constant $B$
+with $k^B>2\sum |c_i|$. Discard groups summing to zero.
+In the highest remaining group with smallest exponent $e$
+the absolute value is at least $k^e$, while all lower
+groups together contribute less than $k^e/2$. For $x\le X$
+this leaves only $O(1+\log X)$ choices for each remaining
+exponent, since the width of a group is bounded.
+\end{proof}
+
+We will recover an answer by taking a parity. We first
+justify this operation in the powers structure.
+
+\begin{lem}\label{lem:powers-counting}
+In $\mathcal P_k$ one can count modulo any fixed positive
+integer over finite definable fibers, in any fixed arity.
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{lem:bounded-E} again, so bound variables
+range only over the powers. With ordinary parameters $y$
+fixed, every atomic test on those powers reduces to tests
+in the order of the exponents with fixed gaps, fixed residues
+and finitely many named positions definable from $y$.
+Here a position is named by the corresponding power.
+For congruences use eventual periodicity of powers modulo
+a constant. For inequalities compare
+\[
+                    \sum_i c_i k^{e_i}\quad\text{with }L(y)
+\]
+for integral affine $L$. Group terms as in
+Lemma~\ref{lem:sparse-change}. There are finitely many
+orders and within-group offsets. After cancellations the
+highest group has fixed sign and dominates, and the absolute
+value of the sum lies between two fixed positive multiples
+of its highest power. Test the sign of the target and handle
+zero separately. For a nontrivial comparison the highest
+exponent is therefore either on a decisive side of the
+position $\lfloor\log_k|L(y)|\rfloor$ or within a fixed
+distance of it. The corresponding largest power at most
+$|L(y)|$ is definable. In the latter case substitute the
+finitely many choices, subtract the leading group and repeat
+with the residual target. This terminates, giving the
+asserted finite list of positions and parameter tests.
+
+On the order of positions with fixed residues, even after
+quantification the answer depends only on the order of
+the named and free positions, their residues and their
+successive gaps up to a fixed cutoff, including the gap
+from zero. To see this, insert one quantified point in a
+gap. In a sufficiently large gap it can either be at
+bounded distance from one end or at any prescribed residue
+far from both ends. In short gaps enumerate the choices.
+The final unbounded interval works the same way.
+
+We can count tuples of positions in a finite fiber modulo
+$M$ by these order and gap data. Include a bounding position,
+for example the least bound when necessary. Run along the
+positions from zero through the bound and any higher parameter
+positions, marking each variable once and reading the fixed
+markers for the parameters. A finite automaton checks the
+gap data. The vector of numbers of runs modulo $M$ is
+updated by fixed matrices after summing over the possible
+variable markers in each column. Each tuple is counted
+exactly once by using a deterministic checker. Between
+prescribed markers we raise a fixed matrix to the gap
+length, with residue tracking included in the states.
+These powers are eventually periodic over the finite ring.
+The result is therefore expressible by fixed gaps and
+residues of the parameter positions, hence in $\mathcal P_k$.
+Indeed the exponent modulo $d>1$ is determined by the power
+modulo $k^d-1$.
+
+To count an ordinary variable $x$ over a finite fiber,
+take a definable bound $N$ and restrict to $[0,N]$.
+Fix a common period for the congruences in the
+bounded-quantifier formula. On each residue of $x$ the
+answer is constant between consecutive cuts where some
+linear inequality changes on some assignment of the power
+variables. Reindex that residue by consecutive integers and
+include the first index and the one past the last as cuts.
+Each internal cut is given by
+\[
+                a t=L(y)+\sum_i c_i k^{e_i}+j
+\]
+for a fixed nonzero $a$ and one of finitely many integer
+errors $j$. Use all such integer cuts in range. Give each
+cut one representation by taking the first type and the
+least exponent tuple in lexicographic order, which is
+definable. The two end cuts may have their own types.
+For each left cut test the original predicate there and
+find the length to the next cut modulo $M$. All these tests
+are definable. Count the representing tuples for each
+positive-answer length residue by the position argument
+above, and sum the finitely many weighted residues.
+For several ordinary variables impose a common bound,
+count one variable at a time and combine the counts of
+fibers with each possible residue.
+\end{proof}
+
+\subsection{Taking differences and recovering the table}
+
+Extend $f=1_R$ by zero to $\Z^m$ and work over $\mathbf F_2$.
+Write $\tau_v f(x)=f(x-v)$. Sparsity on $\Z^m$ refers to
+boxes of bounded maximum absolute coordinate.
+
+\begin{lem}\label{lem:diff-recover}
+If for finitely many nonzero integer vectors $v_i$ the function
+\[
+                     D=\prod_i(1-\tau_{v_i}) f
+\]
+has sparse support, then $R$ is definable in $\mathcal P_k$.
+\end{lem}
+\begin{proof}
+Choose a positive integral linear form $w$ nonzero on every
+$v_i$, and reverse signs to get $w(v_i)>0$. This only translates
+the support of $D$. All terms defining $D$ are translates of
+$f$, so its support is bounded below in each coordinate.
+A fixed translate into $\N^m$ is automatic and sparse.
+By Schulz~\cite[Theorem 3.3]{Sublinear} it is definable from
+addition and powers. Now
+\[
+             f(x)=\sum_{n\in\N^r} D\left(x-\sum_{i=1}^r n_i v_i\right)
+                            \pmod 2 .
+\]
+Each sum has finite support since $w$ is bounded below on
+the support of every partial difference. The formula follows
+by telescoping in one direction at a time. Apply
+Lemma~\ref{lem:powers-counting} to the tuples giving a one.
+This also covers the empty product.
+\end{proof}
+
+\subsection{A line through a repeated digit block}
+\label{sec:repeated-block}
+
+Use a complete deterministic automaton for $R$ on simultaneous
+base-$k$ digits read most significant first, accepting with
+arbitrary leading zero padding. Write $[W]$ for the vector
+represented by a word $W$. Fix a reachable state $q$, a word
+$P$ reaching it and two different return words $U,V$ at $q$
+of equal length $d$. Put
+\[
+           v=[V]-[U],\qquad I=\{i:v_i\ne0\}.
+\]
+We require $0<[U]_i<k^d-1$ for each $i\in I$. We can always
+arrange this by replacing $U,V$ with $UV,VU$ before defining
+$d,v$. The new difference is a nonzero multiple of the old
+one with the same support.
+
+For $\lambda=k^\ell$ and $z\in[0,\lambda)^m\cap\Z^m$ consider
+the function on the entire integer line given by
+\[
+        g_{\lambda,z}(t)=
+        \lim_{n\to\infty} f\big([PU^n]\lambda+z+t v\big).
+\]
+It stabilizes. For fixed $t$ a sufficiently long final string
+of $U$'s absorbs all carries and borrows in $I$ by strict
+interiority, and other coordinates are unchanged. The state
+just before that string is always $q$.
+The family is uniformly definable with $R$ and powers. Indeed
+\[
+        [PU^n]\lambda=[P]Z+[U](Z-\lambda)/(k^d-1),
+                          \qquad Z=k^{\ell+nd}.
+\]
+Quantify over all sufficiently large powers $Z$ with the same
+exponent residue as $\lambda$ modulo $d$, a fixed congruence
+test as above. The two signs of $t$ use two copies of $\N$.
+In particular the family on the nonnegative ray is jointly
+automatic.
+
+\begin{lem}\label{lem:uniform-lines}
+Under the unary hypothesis of Theorem~\ref{thm:automatic-arity},
+these functions have a common positive period $T$.
+Consequently, for \emph{every} prefix $P'$ reaching $q$,
+\[
+          f([P']\lambda+z)=f([P']\lambda+z+T v)
+\]
+whenever both suffixes belong to $[0,\lambda)^m$.
+\end{lem}
+\begin{proof}
+Fix a fiber and take a positive shift $s$ with sparse change
+set on the nonnegative ray, using Lemma~\ref{lem:sparse-change}.
+If $g(t)\ne g(t+s)$ anywhere on $\Z$, choose enough low
+blocks to absorb both shifts. In any higher positions $j$,
+numbering the lowest $U$ by zero, replace $U$ by $V$.
+These are still returns to $q$. Thus the same change occurs at
+\[
+                   t+\lambda\sum_{j\in J} k^{dj}
+\]
+for every finite set $J$ of sufficiently high positions.
+The identity follows by putting these replacements in an
+arbitrarily long prefix in the limiting formula. Among $h$
+consecutive available positions this gives $2^h-1$ distinct
+nonnegative changes below $O(k^{dh})$, a contradiction.
+So $s$ is a period on $\Z$.
+
+For uniformity take $a$ large enough in each fiber to fit all
+parameters in $a$ digits. The functions
+\[
+                 t\longmapsto g_{\lambda,z}(k^a t+r),
+                 \qquad 0\le r<k^a,\quad t\ge0
+\]
+belong to a fixed finite list. In the automaton the high digits
+of $t$ are read against zero parameter digits, and the remaining
+suffix specifies only a subset of accepting states for that
+prefix. All functions occurring are periodic. Taking a common
+period $L$ of that finite list, each original least period
+divides $L k^a$, since a period on the positive ray of a
+periodic function is a period everywhere.
+
+The set of least periods is definable in the expansion, hence
+automatic. If unbounded, by pumping canonical representations
+it contains all terms of
+\[
+                  A k^{en}+B,\qquad n\ge0,
+                 \quad A,B\in\Q,\quad A>0,\quad e>0 .
+\]
+Here we can keep the initial nonzero digit fixed. If $B\ne0$,
+the valuations at primes dividing $k$ are eventually constant.
+The part coprime to $k$ divides $L$, an impossibility.
+Thus we have periods $d_0 k^{en}$ with $d_0=A$ integral,
+a definable sequence of values using the powers predicate.
+For each such $d$ choose a fiber of least period $d$.
+The condition that $d_0 x$ preserve that fiber under translation
+is exactly $k^{en}\mid x$, including $x=0$.
+This defines $V_{k^e}$, and then $V_k$. Indeed for $x>0$ with
+$V_{k^e}(x)=y$, test $V_{k^e}(k^{e-j}x)\ge k^e y$ for
+$1\le j<e$ to determine the remaining exponent.
+
+This contradicts the unary hypothesis. The parity of the
+exponent of $V_k(x)$ for $x>0$ is now definable. For any
+positive shift $s$, writing $k^b=V_k(s)$, parity changes
+at every $x$ with $V_k(x)=k^{b+1}$, a set of positive density.
+Apply Lemma~\ref{lem:sparse-change}. Hence least periods are
+bounded, giving the common $T$. For the suffix assertion
+evaluate at $0,T$. With no carry out of the suffix the two
+values depend on the prefix only through $q$.
+\end{proof}
+
+
+\subsection{One direction for several states}
+\label{sec:joint-directions}
+
+There are finitely many pairs $(Q',I)$ of nonempty subsets
+of reachable states and nonempty subsets of coordinates.
+Call a pair feasible if at each $q\in Q'$ there are two
+return words $U_q,V_q$, all of one common length, such that
+\begin{itemize}
+\item in $I$ the $U_q$ have identical digit strings across
+states, as do the $V_q$, and the two strings differ in each
+coordinate of $I$,
+\item outside $I$ the strings of $U_q,V_q$ agree at each
+$q$, with no condition across states.
+\end{itemize}
+This is finite graph reachability using parallel transitions
+and one difference flag per coordinate in $I$. For each
+feasible pair fix \emph{one} choice, using the concatenation
+trick to ensure strict interiority. Thus $[V_q]-[U_q]$ is
+one vector $v$ supported exactly on $I$. Suppose the period
+conclusion of Lemma~\ref{lem:uniform-lines} holds for all
+these choices. Take a common multiple $T$ for the states of
+each such family, giving one shift $b_{Q',I}=T v$. The
+suffix assertion holds for this multiple since intermediate
+suffixes lie on the segment between the endpoints.
+
+\begin{lem}\label{lem:joint-directions}
+With these shifts the product
+\[
+                   D=\prod_{(Q',I)}(1-\tau_{b_{Q',I}}) f
+\]
+over feasible pairs has sparse support.
+\end{lem}
+\begin{proof}
+Otherwise take a fixed vector $C$ translating the support
+into $\N^m$. In the automatic language of its canonical
+representations there are words $P,S$ and two different
+equal-length blocks $A,B$ with
+\[
+                  D([P W S]-C)=1
+                    \qquad\text{for every }W\in\{A,B\}^* .
+\]
+Indeed in a trimmed deterministic automaton some strongly
+connected component must branch internally. Otherwise every
+path is a bounded succession of simple cycles and connecting
+paths, giving polynomial growth in digit length. From two
+different first letters on returns take repetitions to
+equalize the lengths. Replace $A,B$ by $AB,BA$ so that $A$
+is strictly interior on the nonempty set $I$ of coordinates
+where they differ.
+
+Write the terms of $D(x)$ with multiplicity as $f(x+w)$ for
+finitely many fixed shifts $w$. Insert a long fixed tail
+$A^h S$ after the variable word $W$. For \emph{every} term
+we describe
+\[
+                       [P W A^h S]+w-C.
+\]
+In the coordinates of $I$ the tail absorbs all shifts for
+large $h$. The same holds for constant coordinates of the
+two blocks with strictly interior value. In a remaining
+coordinate the block is always all zeros or always all
+$k-1$'s. Adding the fixed offset to the tail now either
+stays within it or sends a borrow through all zeros or a
+carry through all $k-1$'s. These alternatives are fixed
+for sufficiently large $h$. In the latter two cases the
+variable blocks become constant strings of $k-1$'s or of
+zeros there, respectively, and the prefix coordinate changes
+by $-1$ or $1$. This description is independent of $W$,
+including its length. A negative prefix coordinate kills
+that term for every $W$. All other terms are read with
+a fixed adjusted prefix (pad as needed), a word in two
+blocks $A_w,B_w$ specified by $W$, and a fixed adjusted
+tail. On $I$ these blocks are the original $A,B$, and
+outside $I$ they coincide for each $w$.
+
+There is at least one surviving term. Run the product of
+the original automata for the surviving terms, starting
+after their prefixes and using the two letters that apply
+the corresponding blocks. Reach a bottom strongly connected
+component by a word $W_0$ and stop at a tuple of states
+there. Two returns starting with different letters exist,
+and can be repeated to equal length. Their digit strings
+witness feasibility for $(Q',I)$, where $Q'$ consists of
+the states in this tuple. For a repeated state take any one
+of its occurrences. In particular the shift $b=b_{Q',I}$
+chosen \emph{before} finding this component works at every
+state of the tuple. Its defining words may be entirely
+different from the two returns just found.
+
+Take $W=W_0 A^j$ with $j$ sufficiently large. In every
+surviving term the suffix following the tuple has room in
+$I$ for the fixed shift $-b$, because its leading $j$ blocks
+are strictly interior there. Outside $I$ the shift is zero.
+By the suffix assertion, subtracting $b$ preserves each such
+term. A killed term stays zero since its negative coordinate
+is outside $I$. Pairing terms without the chosen factor's
+shift with the corresponding terms with that shift gives
+$D([P W A^h S]-C)=0$, the required contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:automatic-arity}]
+Under the unary hypothesis, Lemmas~\ref{lem:uniform-lines},
+\ref{lem:joint-directions} and \ref{lem:diff-recover} give
+part 1. For part 2 make the finite choices above and ask
+for each selected family whether there is a common positive
+period for all its line functions. This is a first-order
+sentence in an automatic structure. Each test is necessary
+by Lemma~\ref{lem:uniform-lines}, and together they suffice
+by the last two lemmas.
+
+For part 3, if $R$ is not Presburger, Michaux and
+Villemaire~\cite{MV} give a unary set definable
+over addition with $R$ that is not ultimately periodic.
+It is automatic, so by B\`es~\cite[Fact 2.17]{BBGS} it defines
+the powers over addition. If $R$ is not definable from
+powers, part 1 now gives a unary automatic set outside that
+structure. It defines $V_k$ by \cite[Theorem 1.1]{BBGS}.
+The converse definitions are automatic. Powers are not
+ultimately periodic, and the exponent parity argument shows
+that $V_k$ is strictly stronger. For an effective Presburger
+test, search simultaneously for a Presburger definition of
+$R$ and for a unary formula over addition with $R$ whose
+set is not ultimately periodic. Equivalence and ultimate
+periodicity are first-order tests in the automatic structure.
+One search must succeed.
+\end{proof}
+
+
+\subsection{Several automatic comparisons in different bases}
+
+\begin{cor}\label{cor:mixed-bases}
+Over addition take finitely many automatic relations, given
+by automata in possibly different integer bases and with
+arbitrary arities. Discard the Presburger relations. Count
+the multiplicative dependence classes of the remaining bases.
+\begin{enumerate}
+\item At most one class gives a decidable theory.
+\item At least two classes, with every remaining relation
+definable from the powers of its own base, give an undecidable
+theory admitting no interpretation of $\ar$, even with
+parameters.
+\item In every other case multiplication of the original
+indices is definable without parameters.
+\end{enumerate}
+The alternative is effective. In particular interpretation
+and definition of arithmetic coincide in this class.
+\end{cor}
+\begin{proof}
+Dependent bases have a common power, and grouping digits
+preserves automaticity. In different classes two retained
+relations give undecidability by Hieronymi and
+Schulz~\cite[Theorem 1.1]{StrongCobham}. Each gives its
+powers by Theorem~\ref{thm:automatic-arity}. If they all
+reduce to powers, the union of supports of these unary
+predicates uses only a fixed finite prime set, so apply
+Corollary~\ref{cor:prime-times}. Otherwise we have $V_k$
+and $\ell^\N$ for independent bases, giving multiplication
+by B\`es~\cite{Bes}, as recalled in \cite[\S5]{BBGS}.
+\end{proof}
+
+An undecidable combination of automatic comparisons can
+therefore fall strictly below interpretation. The relevant
+test for each table is the common-period test above.
+No growth condition on its fibers is needed.

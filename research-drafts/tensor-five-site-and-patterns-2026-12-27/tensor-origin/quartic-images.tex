@@ -1,0 +1,459 @@
+\subsection{All the classes visible at a quartic projection}
+\label{sec:quartic-images}
+Return to Theorem~\ref{thm:quartic-hasse}. We determine
+the entire image in the quartic norm quotient. In particular
+the distinction between a scalar squared, a quadratic norm
+and an arbitrary scalar in that quotient is intrinsic.
+
+\begin{thm}[The grade and the image]\label{thm:quartic-image}
+Let the projected Levi at a five-dimensional site be
+$T=\Gm\times R^1_{K/k}\Gm$ in the representation of
+Theorem~\ref{thm:quartic-hasse}, with group $V_4$ or $A_4$
+for the normal closure. Local cyclicity is unnecessary here.
+Use the identity component $H$. Write the semisimple quotient
+of the intertwining algebra as a product of simple algebras
+$A_w$ of degrees $d_w$ over fields $k_w$. There is a
+character
+\[
+       \eta_w:\operatorname{Gal}(\bar k/k_w)\longrightarrow
+                      \tfrac12\Z/\Z
+\]
+given by the translation of grades divided by four, as
+specified below. Over the number field $k$ the image of
+$H^1(k,H)$ in $k^\times/N_{K/k}K^\times$ consists precisely
+of the $t$ such that, for every odd $d_w$ with $\eta_w\ne0$,
+\begin{equation}\label{eq:grade-norm}
+           t\in N_{E_w/k_w}E_w^\times,\qquad
+              E_w/k_w\text{ quadratic cut out by }\eta_w .
+\end{equation}
+Over any extension $D/k$, use instead the test
+\begin{equation}\label{eq:grade-index}
+     \operatorname{ind}\big([A_w]+(\eta_w,t)\big)\mid d_w
+\end{equation}
+on every factor of $D\otimes_k k_w$, for every $w$, with
+the indicated data extended to that factor. Here $(\eta,t)$
+is the cyclic algebra, zero for the trivial character.
+\end{thm}
+
+\begin{proof}
+\textbf{The central extension.}
+Pass to the reductive quotient $R$ of $H$. Its kernel over
+$T$ is
+\[
+                      U=\prod_w R_{k_w/k}\GL_1(A_w).
+\]
+Indeed the unipotent radical of $H$ maps onto that of the
+projection. Its intersection
+with the kernel is the unipotent radical of the unit group.
+One inclusion follows by normality and the other by the
+characteristic radical of the algebra. The intersection
+is connected since it is unipotent in characteristic zero.
+In particular this description also covers a nonreductive
+site image. Since $T$ is a torus, the derived group of $R$
+lies in $U$. Thus $R=U Z(R)^\circ$. It follows that $Z(U)$
+is central in $R$ and
+\[
+            1\longrightarrow Z(U)\longrightarrow Z(R)
+                      \longrightarrow T\longrightarrow1
+\]
+is exact. The center $Z(R)$ is connected by connectedness of
+both ends. Write $\partial$ for its connecting map.
+
+For a $T$-cocycle use central cochain lifts to $Z(R)$.
+Their defects represent $\partial$. They can be cancelled
+by cochains in $U$ precisely when each opposite defect
+is obtained from the projective group of $A_w$. By the
+same index argument as in Theorem~\ref{thm:projected-forms},
+this asks for a degree $d_w$ algebra of class
+$[A_w]-\partial_w$. Indeed composing with the original
+projective descent of $A_w$ adds its class to the defect
+of the twisted cochain. We will show $\partial_w=(\eta_w,t)$
+of order dividing two.
+
+\smallskip\noindent
+\textbf{Which translation to use.}
+Take the common maximal torus $S$ of a rational Levi of $H$,
+identifying it with a maximal torus of $R$. The kernel
+over $T$ is a maximal torus in $U$. Its coordinate scalings
+on the components of the graph in \S\ref{sec:quartic-graph}
+are the diagonal coordinates of the split general linear
+factors of $U$. To see the identification, view the
+intertwiners as the endomorphisms of the system of slices.
+The component projectors on $B,C$ are orthogonal idempotents
+summing to one in that algebra. Their images modulo its
+radical are nonzero. They are primitive there since the
+rank of the kernel is exactly their number, the sum of
+the matrix degrees. Thus one geometric simple factor
+corresponds to a block of $d_w$ components.
+
+The Weyl group permutes those components as the full symmetric
+group within each block and acts trivially at the first
+site. For a Galois element preserving a block, correct by
+such a permutation to fix a chosen component of it. Use
+the resulting shift \eqref{eq:grade-shift}. There is no
+ambiguity. An element fixing the component and all four
+colors can only translate its positions, hence fixes them
+since the induced action is finite. Moving to another
+component in the block gives the same shift by conjugacy.
+Equivalently the stabilizer of the block in Galois times
+the Weyl group acts on the chosen component through its
+image on the four letters after these corrections.
+Thus the shift factors through a subgroup of $V_4$ or
+$A_4$. Its image in $\Z/4$ has order at most two. Dividing
+by four gives $\eta_w$ for a representative of the orbit
+of blocks. An inessential component gives zero. In that
+case the grade lifts to an integer grading by propagating
+along paths, since every signed count on a cycle is zero.
+A finite action cannot translate this grading nontrivially.
+
+\smallskip\noindent
+\textbf{Computing the defect.}
+Restrict a $B$-vertex weight of the chosen component to
+$Z(R)$, obtaining $\lambda$. On $Z(U)$ it is the coordinate
+of the block. Thus for $\sigma$ over $k_w$,
+\[
+                   c_\sigma=\sigma\lambda-\lambda
+                            \in X^*(T)=\Z\oplus J .
+\]
+The fixed $\Z$ component vanishes since a continuous
+homomorphism to $\Z$ is zero. The component in $J$ is the
+difference of the two positions in the graph after the
+Weyl correction, as this correction is invisible on $Z(R)$.
+Consequently $\deg c_\sigma/4=\eta_w(\sigma)$ modulo one.
+
+Choose a lift $\widetilde c_\sigma\in\Z^4$. Then
+\[
+ \widetilde c_\sigma+\sigma\widetilde c_\tau
+             -\widetilde c_{\sigma\tau}=m_{\sigma,\tau}\mathbf1 ,
+\]
+where $m$ represents the integral boundary of $\eta_w$,
+by summing the coordinates and dividing by four.
+Represent $t$ by the norm-one cocycle $x_\sigma=\sigma b/b$
+for a geometric tuple $b$ of product $t$. The scalar coordinate
+of the cocycle may be taken trivial. Evaluating a central lift
+defect by $\lambda$ gives, up to a coboundary,
+$\langle c_\sigma,\sigma x_\tau\rangle^{-1}$ since
+$\lambda=\sigma\lambda-c_\sigma$. This is the $w$-coordinate
+of the defect by Shapiro. The coboundary of
+$\langle\widetilde c_\sigma,\sigma b\rangle$ is
+\[
+             t^{m_{\sigma,\tau}}\,
+                       \langle c_\sigma,\sigma x_\tau\rangle^{-1}.
+\]
+Hence the class is the negative of the cyclic class
+$(\eta_w,t)$, equal to that class since it is two-torsion.
+This computation commutes with base change and with splitting
+orbit fields into factors. It proves \eqref{eq:grade-index}.
+
+Over a number field index equals exponent. The original
+algebra class has exponent dividing $d_w$. For even $d_w$
+adding a two-torsion class preserves this divisibility.
+For odd $d_w$ the added class must vanish, which is exactly
+\eqref{eq:grade-norm}.
+\end{proof}
+
+\begin{cor}[How much room does an arbitrary norm class need?]
+\label{cor:quartic-full}
+For $V_4$ the least format with the indicated five-site
+projection and \emph{all} classes of $k^\times/N_{K/k}K^\times$
+in the image is $(5,11,11)$. For $A_4$ it is $(5,15,15)$.
+At $(5,6,6)$ the image, over every extension, is exactly
+\begin{equation}\label{eq:quartic-566}
+                   N_{E/k}E^\times/N_{K/k}K^\times
+\end{equation}
+for the quadratic subfield $E$ fixed by the involution
+pairing the four colors in \S\ref{sec:quartic-sizes}.
+\end{cor}
+
+\begin{proof}
+Both upper bounds are \eqref{eq:quartic-pencil}, and the
+alternating lower bound is already proved. At $(5,6,6)$
+there is one component, hence one degree-one block over $k$.
+The nonzero grade shift has the stated kernel. This proves
+\eqref{eq:quartic-566} by \eqref{eq:grade-index}.
+
+For the remaining lower bound suppose one other side has
+size at most ten. Choose an essential component and its block,
+of degree $d$ and orbit size $l$. The $ld$ components in
+this orbit of blocks are all essential. Thus $4ld\le10$.
+If $l=1$, the Weyl correction gives the full $V_4$ on the
+chosen component. This needs at least six vertices per side,
+so $d=1$ and the shift is nonzero since zero shift needs
+eleven. If $l=2$, then $d=1$ and each component has at most
+five vertices on the bounded side. The image on the four
+letters has index at most two in $V_4$. It must have order
+two since $V_4$ needs six vertices. A zero shift would again
+allow an invariant lattice origin. Then both odd grades would
+need at least two matches each and both even grades at least
+one each, impossible.
+
+In either case the block imposes a genuine quadratic norm
+condition. Indeed in a common Galois splitting field choose
+an element fixing the block and acting nontrivially on its
+quadratic extension. By Chebotarev some unramified prime of
+$k$ has a degree-one place in the block field at which the
+quadratic extension is inert. A scalar with valuation one at
+that prime fails \eqref{eq:grade-norm}. This proves the
+claim.
+\end{proof}
+
+The proof also describes every possible image below eleven.
+There is just one orbit of essential components. Two such
+orbits would require at least twelve vertices per side.
+When $l=1$ the image is \eqref{eq:quartic-566}. When $l=2$
+the block field is a quadratic subfield $E$ of $K$ and the
+image is
+\[
+                 (k^\times\cap N_{K/E}K^\times)/N_{K/k}K^\times .
+\]
+Indeed the subgroup of the absolute Galois group fixing the
+block has index two and image of index two on the colors.
+It is the full preimage of this latter subgroup. The
+nontrivial shift there cuts out $K/E$. No inessential block
+imposes any further condition.
+
+\subsection{The second restriction and the cost of connectedness}
+\label{sec:quartic-second}
+Fix a biquadratic field $K/k$ and a quadratic subfield
+$E=K^{\langle\sigma\rangle}$, where $\sigma$ is a double
+transposition of the four embeddings. Keep the five-site
+projection $T$ above.
+
+\begin{thm}\label{thm:quartic-second}
+For the image
+\begin{equation}\label{eq:quartic-second}
+               (k^\times\cap N_{K/E}K^\times)/N_{K/k}K^\times
+\end{equation}
+and a connected full stabilizer, the least list format is
+$(5,8,8)$, attained by a pair. For a single tensor the
+minimal sorted formats are
+\[
+                           (5,10,13),\qquad (5,12,12).
+\]
+In \eqref{eq:quartic-second} one first intersects inside
+$E^\times$. This differs from taking ordinary norms of
+elements of $E$ as in \eqref{eq:quartic-566}.
+\end{thm}
+
+\begin{proof}
+One can distinguish the images by valuations at unramified
+primes. The numerator in \eqref{eq:quartic-second} requires
+even valuation at primes with Frobenius $\sigma$, which
+split in $E$ and are inert above it. For each other nontrivial
+Frobenius $\tau$ it allows odd valuation. Indeed it contains
+all norms from $K^{\langle\tau\rangle}/k$, and such primes
+split in that quadratic field. Prescribe valuations at the
+two places by weak approximation. In contrast any quadratic
+norm restriction from a subfield over $k$ requires even
+valuation at two nontrivial Frobenius elements. These
+observations are unchanged modulo $N_{K/k}K^\times$.
+
+Suppose the smaller auxiliary site $B$ has dimension less
+than twelve. As in Corollary~\ref{cor:quartic-full}, an
+orbit of essential components has $ld\le2$. If $l=1$,
+there is just one component in it, needing at least six
+vertices. A nonzero shift gives the excluded quadratic norm
+restriction. A zero shift requires eleven and leaves no
+room for any other essential component, thus giving the
+full image. Consequently there are exactly two conjugate
+essential components with $l=2,d=1$, with nontrivial shift,
+and the color subgroup fixing each is $\langle\sigma\rangle$.
+This already proves the lower bound for lists.
+
+Each of the two components has $B$-dimension at most five,
+and it is even since $\sigma$ interchanges grades at distance
+two with the multiplicities preserved. Thus it is four.
+There is one line in each grade, matched to a $C$-vertex
+of that grade. In a given grade the matched $C$-vertex
+has its zero arrow and exactly one arrow from the preceding
+$B$-vertex. The latter exists by flow and the source and
+target determine the color. Any unmatched $C$-vertex has
+just one arrow into it. The four nonzero arrows to matched
+vertices use all four colors, since their steps sum to zero.
+
+\smallskip\noindent
+\textbf{Why one tensor needs more space.}
+The permutation $\sigma$ of the colors, with color zero
+fixed, lifts geometrically on the two essential components
+of any single tensor in this range. Use a Galois element
+inducing it to give the permutations of vertices, keeping
+the coefficients in the geometric tensor fixed. On a
+matched $C$-space the two incoming vectors span by
+conciseness. If independent they can be sent to the
+prescribed vectors for any choice of the input scalings.
+If dependent the space is a line, and the ratio of the two
+coefficients determines the ratio of the two input scalings
+under the permutation. These relations run around one
+four-cycle. If they form a whole cycle they are consistent
+because the permutation just rotates the list of coefficient
+ratios by two positions. Otherwise they are conditions on
+paths. Single-arrow vertices add no constraint.
+
+At most three input dimensions remain outside these two
+components. If there is a Galois orbit of at least two
+remaining components, each has just one input dimension.
+All its output spaces are lines with one arrow, and the
+same color permutation lifts, now allowing permutation of
+the components. Consider a remaining component fixed by
+Galois. It has an invariant lattice origin by inessentiality.
+With at most three input labels their positions can only
+be the origin and an orbit of two. A size-two orbit lies
+on one line of vectors with two equal pairs of coordinates,
+since it is fixed by a double transposition. No nonzero
+difference on this line is $e_i$ or $e_i-e_j$ for distinct
+$i,j$. Two distinct input labels therefore cannot share
+an output neighbor, so there is only one input label.
+
+If this input sees any nonzero color, it sees all four,
+with distinct output labels. Thus a remaining input budget
+of one never suffices to prevent the lift. With an output
+budget of at most four the only case needing discussion has
+four linear forms on a common input of dimension two or
+three, with no color-zero arrow. In dimension two the four
+projective points admit the indicated double transposition.
+For four distinct points this follows from invariance of
+the cross ratio, and with repetitions from the preserved
+equality pattern and triple transitivity. In dimension three
+the forms span and have just one dependence. The support of
+this dependence is preserved, so individual scalings make
+the permutation respect it, giving the input change on the
+span of the forms by duality. A component seeing only zero
+puts no restriction on the permutation.
+
+Thus if $\dim B<10$ or if $\dim B<12$ and $\dim C<13$,
+the permutation lifts on the whole tensor. It cannot belong
+to the identity component. It normalizes the projected torus
+and induces a nontrivial permutation of its weights, whereas
+a connected group with torus Levi has trivial Weyl group.
+This proves the single-tensor bounds.
+
+\smallskip\noindent
+\textbf{Two oriented cycles.}
+Choose a four-cycle $\rho$ on the colors with square
+$\sigma$. Its two orientations $\rho,\rho^{-1}$ are
+interchanged by both elements of $V_4$ outside
+$\langle\sigma\rangle$, acting by conjugation. On both
+auxiliary sites take eight lines $v_{\nu,i}$ indexed by
+the orientation and a color, with this Galois action.
+Use
+\[
+          X(x)=x_0 I+\sum_i x_i M_i,\qquad
+          M_i v_{\nu,j}=
+          \begin{cases}v_{\nu,\nu i}&j=i,\\0&j\ne i.\end{cases}
+\]
+These data descend. With the first coordinates indexed by
+$0$ and the four embeddings, let $L$ be diagonal with
+entry zero and the four conjugates of a primitive element
+of $K$. For the pair $X(x),X(Lx)$ independence of the
+slices forces the first change to commute with $L$.
+Normalize its leading scalar to one, leaving a similarity
+and scalings $h_i$ of the four colors.
+
+A product along one oriented cycle of length four is precisely
+the projector onto the starting line in that orientation.
+The other orientation cannot follow its second step. Thus
+$\prod h_i=1$ and the similarity is diagonal. Conversely
+this product condition lets us propagate the diagonal
+scalings along both cycles with one free scalar each.
+This gives a connected torus for the full stabilizer, and the
+two components have grade shift two under $\sigma$. Theorem
+\ref{thm:quartic-image} gives \eqref{eq:quartic-second}.
+
+\smallskip\noindent
+\textbf{One tensor with a two-dimensional extra input.}
+Keep $X$ alone and append to it, on the same first site,
+a second rectangular block $Y(x)$ with two inputs and five
+outputs. Its five rows are
+\[
+             x_0(0,1),\qquad x_i(1,t_i)\quad(1\le i\le4),
+\]
+where the $t_i$ are conjugates of an element of $K$ with
+distinct conjugates and nonzero second and third centered
+power sums. Such elements exist over $k$ by density on the
+affine four-space, since the four coordinates are independent
+over the normal closure. No nonidentity projectivity fixing
+the first point permutes the other four. Indeed it would
+act affinely on the $t_i$, fix their mean, and have both
+square and cube of its slope equal to one.
+
+The locus of less than full column rank has unique
+hypersurface component
+\[
+                          x_0^4-\prod x_i=0.
+\]
+Indeed the two cycles have this determinant each, and the
+extra block loses rank only on coordinate axes. The singular
+locus of that hypersurface spans $x_0=0$, since it contains
+the four corresponding axes and the derivative in $x_0$
+vanishes only there. As before one recovers the permutation
+and scaling of the colors, with no translations.
+
+For the five maps between the auxiliary sites, apply
+Krull--Schmidt for finite-dimensional representations of
+the quiver with two vertices and five parallel arrows.
+Each cycle is indecomposable by the projector argument
+with the identity slice. The extra block is indecomposable
+too. Its endomorphisms have diagonal output since each arrow
+hits a specified line, and the input dual preserves the five
+lines, hence is scalar, forcing the same scalar on the output.
+Under a monomial change at the first site these dimensions
+and indecomposabilities persist. Thus the summand of dimensions
+$(2,5)$ must compare to itself. The five projective points
+now force the identity permutation. The cycles then force
+the product-one condition, and all such scalings work
+on the extra block as well by scaling its rows.
+
+The projected stabilizer is therefore exactly $T$. The
+kernel is connected by Lemma~\ref{lem:projection}, so the
+full stabilizer is connected. Its two essential components
+are the old cycles and the extra component is inessential.
+Indeed the three independent block scalars together with
+the lifted first torus give a maximal torus, since the three
+indecomposable summands are pairwise nonisomorphic. The
+two orientations are distinguished by which ordered words
+give nonzero products after normalization on the identity
+slice. Thus the unit algebra modulo radical has three simple
+degree-one factors geometrically, by the endomorphism form
+of Krull--Schmidt. Equivalently any further torus commuting
+with these scalars in the kernel is scalar on each summand
+by their endomorphism calculation. The image is again
+\eqref{eq:quartic-second}.
+
+\smallskip\noindent
+\textbf{One tensor on two twelve-spaces.}
+Choose another double transposition $\tau\ne\sigma$. On
+each of two blocks use the six labels of
+\S\ref{sec:hasse-rectangle}, now pairing the four colors
+by $\tau$. Let Galois permute the two blocks by its action
+on the embeddings of $E$. The leading slice is the identity
+and the four others are block diagonal as in that section.
+Choose the eight coefficients $q_{r,i}$ equivariantly,
+where $r$ denotes a block. Require the eight ordered ratios
+$q_{r,\tau i}/q_{r,i}$ to be distinct, all coefficients
+and pair sums nonzero, and the two determinant constants
+$c_r$ (products of the two pair sums) distinct even up to
+sign. These are nonempty open conditions in eight independent
+geometric coordinates, so a rational choice exists.
+
+The determinant is
+\[
+                x_0^4 \prod_r \left(x_0^4-c_r\prod_i x_i\right).
+\]
+This again leaves a common similarity after normalization,
+a permutation and four scalings. Their product must preserve
+the set of constants by multiplication, hence is one.
+The two six-spaces are irreducible modules for the four
+matrices by the matrix units in \S\ref{sec:hasse-rectangle}.
+They are nonisomorphic, even after the indicated changes
+on one side, by their distinct determinant constants.
+Thus each compares to itself. The ordered ratios eliminate
+the permutation. The diagonal scalings in that section
+show that the entire product-one torus lifts, with one free
+scalar in each block, and the full stabilizer is a connected
+torus. The action of $\sigma$ within a block exchanges the
+two $\tau$-pairs and therefore the two singleton grades.
+The shift is two, giving \eqref{eq:quartic-second} once more.
+All the displayed tensors or lists are jointly concise by
+the identity blocks and independence and spanning in the
+additional block.
+\end{proof}

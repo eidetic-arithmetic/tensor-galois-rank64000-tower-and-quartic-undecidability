@@ -1,0 +1,245 @@
+\section{All depths and arbitrary return permutations}\label{rc:section}
+
+We now remove the trivial-return hypothesis from
+Theorem~\ref{ch:main}. The finite input tests change.
+At a prime $\ell$ we allow finite solvable groups with
+no prime divisors other than $\ell$ and the primes of
+the return permutations. When there are no returns
+this gives exactly the prime-power tests of that theorem.
+
+Use the diagram, levels and exact subgroup $H$ in
+\S\ref{jm:bound}. At each level, in each connected
+component of the diagram, identify its alphabets of
+colors by a spanning tree. The remaining transports
+generate a finite permutation group. Write $h$ for
+the product of the orders of all these groups over
+all levels and components. Write $\mathcal S_\ell$
+for the class of finite solvable groups with orders
+supported on the primes of $\ell h$. It is closed
+under subgroups, finite products and extensions.
+A test uses finite quotients of the ambient $F(X_i)$
+in this class, and asks for an element of the
+\emph{ordinary} $H$ satisfying \eqref{jm:req} in
+these quotients with the images of the indicated
+lower central subgroups. Equivalently one may test
+all the words involved, including arrow images, in
+any finite list of such readings at once.
+
+\begin{thm}\label{rc:main}
+The conditions \eqref{jm:req} have an ordinary
+solution in $H$ if and only if the tests succeed
+for every $\ell$ and all finite readings in
+$\mathcal S_\ell$. In particular a solution in the
+full profinite closure of $H$, using the closures
+of the lower central subgroups, suffices.
+
+More precisely, choose for each $\ell$ any solution
+$w^{(\ell)}$ in the $\mathcal S_\ell$-closure of $H$
+in the ambient free groups. The ordinary solution
+can be required to match any finite list of
+$\ell$-group readings of $w^{(\ell)}$, at any
+finite list of primes simultaneously.
+\end{thm}
+
+Compactness gives the indicated solutions from the
+tests. The exact equations defining $H$ are retained
+in the test subgroup, just as in
+Theorem~\ref{ch:main}. The theorem makes no assumption
+that the closure of that subgroup can be obtained by
+imposing its equations in completed groups.
+
+\subsection{Keeping a bound at a preceding level}
+\label{rc:retract}
+
+Use the notation $K_{ij}(T)$ for the subgroup of
+$K_{ij}$ whose color paths stay in the finite rooted
+subtree $T$ at level $j$. A family of trees is
+transported if every arrow takes the tree of the
+source to the tree of the target. At one level
+we use only such families, including all translates
+under the return permutations when necessary.
+
+Suppose levels $1,\ldots,j-1$ already have finite
+transported bounds $T_1,\ldots,T_{j-1}$, suppressing
+the index $i$. Require that every path in $T_s$
+from the root projects into $T_{s-1}$ for $1<s<j$.
+Here and below a projected path includes all its
+visits, even those erased by a subsequent reduction.
+If $j>1$ use the retraction $R_\ell$ at level $j-1$
+of Proposition~\ref{fm:tree} and Theorem~\ref{fm:main}
+onto $T_{j-1}$, with a common truncation and equivariance
+for the returns. Use the identity if $j=1$.
+This fixes every word with the preceding bounds.
+It preserves the finer kernels, and controls finite
+$\ell$-group readings of the bounded preceding loop
+group by ambient finite $\ell$-group readings.
+The latter fact uses just the retraction onto a
+\emph{specified} tree, so requires no other primes.
+
+Now at level $j$ take any equivariant fold $C$ using
+states in a finite quotient in $\mathcal S_\ell$,
+as in Theorem~\ref{ef:main}. Use the composite
+\[
+                             R_\ell C .
+\]
+On $K_{ij}$ this is a homomorphism. It preserves all
+the finer kernels and their lower central series.
+It commutes with the arrows, and fixes any prescribed
+word at levels $k\ge j$ if the preceding bounds
+contain its earlier paths and $C$ fixes its path
+at level $j$.
+
+
+\begin{lem}\label{rc:bounds}
+The images of $K_{ij}$ under $R_\ell C$ have finite
+transported bounds at level $j$ projecting into the
+preceding ones. For any such bound containing these
+output paths, every finite $\mathcal S_\ell$-reading
+of the bounded loop group after the composite is
+controlled by a finite ambient $\mathcal S_\ell$-reading.
+Here one may take the bounds to include also the paths
+before free reduction of the output.
+\end{lem}
+\begin{proof}
+The level-$j$ path after $C$ stays in a finite tree.
+The next operation $R_\ell$ has a well-defined action
+on paths with letters at level $j$, since the preceding
+color is determined there. It respects cancellation,
+so the endpoint at every visit depends only on the
+current vertex of the finite tree. For each directed
+edge of that tree include the full output segment of
+$R_\ell$ between the corresponding endpoints. Together
+these give a finite connected subtree. Its preceding
+projection stays in $T_{j-1}$ by the definition of
+the retraction, including throughout each segment.
+Use transported trees, enlarging by the finite groups
+of returns.
+
+For continuity, at each transition of $C$ its state
+determines the initial level-$j$ vertex of the folded
+segment. The path after the retraction, with actual
+letters, can thus be recorded in the non-tree
+generators of the bounded loop group, as in
+Theorem~\ref{fm:main}. A reverse transition uses the
+inverse list in reverse order. A finite output test
+with group $P$ is consequently controlled by a
+wreath product $P^Q\rtimes Q$, where $Q$ is the finite
+state group of $C$. This is in $\mathcal S_\ell$.
+\end{proof}
+
+\subsection{The induction in the opposite order}
+
+\begin{proof}[Proof of Theorem~\ref{rc:main}]
+We \emph{bound} the levels from coarser to finer,
+and \emph{solve} their congruences on returning from
+the induction, from finer to coarser.
+
+At stage $j$ take transported bounds through $j-1$
+as above, containing all projected paths of prescriptions
+at levels $k\ge j$. Replace $H$ by its intersection
+$H_{<j}$ with the subgroups of words satisfying those
+bounds. The assertion to prove at this stage uses just
+the conditions at levels $k\ge j$, with input solutions
+$w^{(\ell)}$ in the ambient $\mathcal S_\ell$-closures
+of $H_{<j}$. We still allow any finite list of extra
+ambient $\ell$-group readings to match. At $j=1$
+this gives the desired statement.
+
+For $j=m+1$ there are no further conditions. Each
+specified prime's readings can be matched by an
+ordinary element of the subgroup by the closure
+hypothesis. Multiply powers of these elements with
+exponents one modulo the exponent at their own
+prime and zero modulo the exponents at the others.
+This realizes the readings simultaneously.
+
+
+Suppose now $j\le m$. For each prime with extra
+readings, first consider the desired readings
+\emph{after} $R_\ell$. These are controlled on
+$K_{i,j-1}$ by ambient $\ell$-group readings, using
+the fixed-tree retraction, or by the readings
+themselves if $j=1$. Apply Theorem~\ref{ef:main}
+at level $j$ to preserve the controlling readings
+of $w^{(\ell)}$ and fix all the prescribed paths
+there for levels $k\ge j$. This gives a fold $C_\ell$.
+The composite $R_\ell C_\ell$ has the requested
+extra readings, because $R_\ell$ itself fixes the
+ordinary subgroup $H_{<j}$ and therefore its given
+limit. This argument uses the controlling readings
+on the whole preceding kernel, since $C_\ell$ alone
+might leave its bounded subgroup.
+
+Choose a common finite transported tree bound $T_j$
+containing all these output paths by
+Lemma~\ref{rc:bounds} and also the projected paths
+of the prescriptions at levels $k\ge j$. It still
+projects into the preceding bounds. For every
+remaining prime choose $C_\ell$ to be the equivariant
+retraction onto $T_j$ of Proposition~\ref{fm:tree}.
+In that case $R_\ell$ has no further effect.
+Thus at every prime the composite sends $H_{<j}$
+into $H_{<j+1}$. Apply it continuously to
+$w^{(\ell)}$ to obtain $v^{(\ell)}$.
+
+These tuples belong to the ambient $\mathcal S_\ell$-closures
+of $H_{<j+1}$ and satisfy the conditions for all
+finer levels in these completions. Indeed the maps
+are continuous on the closure of the current kernel,
+preserve every finer lower central subgroup, commute
+with the arrows and fix the prescribed words. At
+level $j$ itself the conditions hold even in the
+$\mathcal S_\ell$-completions of the bounded groups
+\[
+                            L_i=K_{ij}(T_j),
+\]
+with $\gamma_d L_i$ in place of $\gamma_d K_{ij}$.
+This follows by applying the continuous homomorphism
+of Lemma~\ref{rc:bounds} directly to each difference.
+In interpreting the tuple in these bounded groups
+there is no ambiguity. Every finite $\mathcal S_\ell$
+test of $L_i$ is controlled on $L_i$ by an ambient
+test in the same class, by using the fixed-tree
+retraction onto $T_j$ and the wreath product argument.
+In particular a finite $\ell$-group test there is
+controlled by an ambient \emph{$\ell$-group} test.
+
+
+Apply the induction hypothesis at $j+1$. We get a
+nonempty coset $S$ in $H_{<j+1}$ consisting of
+ordinary solutions of the finer conditions and the
+specified extra readings. The coset description
+follows by taking preimages of diagonal subgroups
+and prescribed values in group quotients. At every
+prime $\ell$, the image of $S$ in $\prod_i L_i$ has
+$v^{(\ell)}$ in its pro-$\ell$ closure. Indeed we
+can include any finite $\ell$-group tests on the
+$L_i$ by the ambient control just proved, without
+changing the previously required readings.
+
+It remains to impose the level-$j$ conditions on
+$S$. Use the product of the finitely generated
+nilpotent groups $L_i/\gamma_d L_i$ required by
+the conditions, with two copies in a comparison,
+mapping the first argument by its arrow. These
+maps on the bounded groups exist by transport of
+the trees. The image of $S$ and the required coset
+meet in every finite $\ell$-group quotient for
+every prime by the preceding paragraph. They hence
+meet in every finite quotient, by Sylow decomposition
+as in Theorem~\ref{ch:main}. The nilpotent coset
+criterion of \cite[Theorem~3.1]{Cancellation} supplies
+an ordinary intersection. Using an element of $S$
+above it imposes level $j$ in the bounded groups
+and therefore also in the original ones. This
+finishes the induction. Necessity follows by taking
+the ordinary solution in each test.
+\end{proof}
+
+The use of arbitrary upper levels in this proof is
+important. Even if a finite solvable test involves a
+second prime, at the next stage one only needs to
+preserve \emph{prime-power} evaluations of a bounded
+loop group. The retraction after the new fold and
+the nilpotent coset argument are what permit this
+change.

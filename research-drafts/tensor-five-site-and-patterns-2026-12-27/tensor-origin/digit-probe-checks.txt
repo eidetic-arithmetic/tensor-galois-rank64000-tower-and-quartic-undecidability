@@ -1,0 +1,3 @@
+Binary partial automata with 1-3 states: 1449 contain a closed subsystem, 2732 admit a killing word, maximum shortest length 6.
+One cut: 34730 intermediate residue identities in three prime bases.
+Loop perturbations: 108 finite orbits, 440652 residues in the initial cylinders.

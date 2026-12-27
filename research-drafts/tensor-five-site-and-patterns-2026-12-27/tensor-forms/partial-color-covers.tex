@@ -1,0 +1,257 @@
+\section{Missing projections in the weighted comparisons}
+\label{pct:section}
+
+We extend the groupoid calculation to partial
+projections. A transition need only see the rows at
+those arguments where its colour is used. These sets
+of rows can be different for every colour. We prove
+the abstract assertion first and then give the finite
+test on the indexed comparisons.
+
+\subsection{The rows used by each colour}\label{pct:rows}
+
+Use \S\ref{ftg:data}, allowing the nonempty supports
+$P_e$ to have arbitrary projections. Call a component
+$D$ of $\mathcal H$ present at place $i$ if its
+colours are in the projection at that place of its
+occurrence support. As before the support and scalar
+depend only on classes. Impose two more conditions.
+\begin{enumerate}
+\item The two colours of any crossing in $\mathcal T$
+are present at exactly the same places.
+\item At $c\in C^\Pi$ missing at any place, the
+reading $\lambda\eta$ on loops at $c$ in
+$\mathcal H^\Pi$ is nontrivial.
+\end{enumerate}
+
+\begin{thm}\label{pct:main}
+With these conditions the conclusion of
+Theorem~\ref{ftg:main} holds. In particular one
+uses exactly the tests of \S\ref{ftg:test}.
+\end{thm}
+
+The first test, equality of the two sizes in each
+fixed component, is necessary as in \S\ref{ftg:forward}.
+We assume it from now on. For a component $D$ of
+$\mathcal H$ write $D'$ for its match in $\mathcal T$.
+For ordinary covers with neutral steps on $C$ use
+$D'=D$ where taking state classes below.
+
+With the tag factors removed from the equations,
+as in \S\ref{ftg:rows}, keep the sets $Q^\pm$ of
+classes using all rows. In addition take coarser
+sets $Q_D^\pm$ by testing the rows at place $i$
+on translates by $h$ only if $hD$ is present at
+$i$. Thus $g\in\Pi$ transports these classes to
+the classes for $gD$. A step on an input colour
+in $D$ induces a well-defined bijection
+\begin{equation}\label{pct:rho}
+                \rho_D:Q_D^-\longrightarrow Q_{D'}^+ .
+\end{equation}
+Indeed at every tested row extend the corresponding
+class to the support just as in \S\ref{ftg:rows}.
+In reverse, the tested list is exactly the matching
+one by the first condition above. This proves the
+assertion, with the same compatibility under $\Pi$.
+In the array equations at a supported $p$ one can
+replace individual output states by any members of
+these output classes, since the rows at the places
+involved are among the tested ones.
+
+Fix $c\in D$ and $T\le\Pi_c$. For a class $z\in Q_D^-$
+fixed by $T$ write $X_z^-$ for its states, and use
+the analogous notation for positive states. We have
+\begin{equation}\label{pct:equal}
+                   |(X_z^-)^T|
+                         =|(X_{\rho_D(z)}^+)^T|.
+\end{equation}
+For an ordinary cover use the step at $c$ itself.
+For the labelled transitions of \S\ref{ftg:data}
+use the component of $c$ in $\mathcal H^T$ and its
+match in $\mathcal T^T$. The fixed transitions
+biject the products of the two indicated fixed
+state sets with these two sets of colours, which
+have equal positive size.
+
+\begin{proof}[Proof of Theorem~\ref{pct:main}]
+For the forward implication adjoin the tags and
+remove the factors in the array equations as in
+\S\ref{ftg:forward}. Keep these enlarged state sets,
+and use $w^\pm(q)$ for the summed weights on the
+fixed states in the \emph{all-row} classes $q$.
+In calculating \eqref{ftg:transport} only components
+of $\mathcal H^\Pi$ with trivial loop reading are
+used. For any $c$ in one of them the class $D=[c]$
+is present at all places by the second condition
+above. The same holds for all its translates since
+$c$ is fixed, and for $D'$ by the first condition.
+Thus $Q_D^-=Q^-$ and $Q_{D'}^+=Q^+$. This gives
+\eqref{ftg:transport} for the summed weights by
+exactly the sum on fixed transitions used there.
+The remaining tests of \S\ref{ftg:test} follow as
+before.
+
+Choose a new step at $c$ on the enlarged state sets,
+now an ordinary cover step, lifting \eqref{pct:rho}
+and equivariant under $\Pi_c$. This is possible by
+\eqref{pct:equal}. At a representative $z$ of a
+$\Pi_c$-orbit of classes the fibers have equal
+marks for all subgroups of its stabilizer, so
+are isomorphic as sets with that action. This follows
+by subtracting orbit counts in decreasing stabilizer
+size. Transport the chosen bijections, and choose
+one such step per orbit of colours and transport to
+all colours. The arrays with tag factors removed
+still satisfy the equations, by the row assertion
+following \eqref{pct:rho}.
+
+At a fixed state of class $q$ for all rows, put
+the weight $w^\pm(q)$ divided by the number of
+fixed states in that class. This preserves the
+sums because the arrays factor through the all-row
+classes. For $c\in J$ the new steps induce the
+bijections of the all-row classes and match their
+fixed states bijectively. Hence the divided weights
+satisfy the unary equations required there. Pass
+to regular covers as in \S\ref{ftg:forward}.
+
+Conversely start on ordinary covers and again
+keep the actual state sets. Use
+\eqref{ftg:marks} over each actual state $x$ and
+tag $u$, with the actual unary weight at $x$.
+In the matching at a subgroup $T$, for a component
+of $\mathcal H^T$ contained in $D$ use the classes
+$z$ of $Q_D^-$ and their matches under \eqref{pct:rho},
+where now $D'=D$ for the state calculation. Thus we
+are free to match the individual states in these
+classes along with the colours and tags. The
+constant parts of the counts agree by
+\eqref{pct:equal} and the matched sizes of the
+classes of colour and tag as in \S\ref{ftg:reverse}.
+The trace terms at $T=\Pi$ again vanish in the sum
+if the loop reading is nontrivial. Otherwise we
+have all-row classes, and \eqref{ftg:transport}
+holds for the weights summed in those classes,
+by summing the unary equations when both $L$
+values are nonzero. Thus the trace counts also
+match.
+
+For clarity, these state tests on the matching
+are consistent when descending through stabilizers.
+For $T'\le T$ the component of $c$ in $\mathcal H^T$
+maps into the component in $\mathcal H^{T'}$, and
+both lie in the very same $D$ of $\mathcal H$.
+Consequently the state matching requirement at a
+pair already used is unchanged. The normalizer
+argument of \S\ref{ftg:reverse} gives the equivariant
+bijection with the required arrows. The array
+equations hold by the freedom to replace output
+states within the indicated classes. Summing the
+tags recovers the unary weights on the original
+fixed states as before.
+\end{proof}
+
+\subsection{A test on the original stars}\label{pct:stars}
+
+Use the setting of \S\ref{mcc:test}, dropping its
+full projection assumption on $P_A$. As usual test
+an empty $P_A$ separately. At each star with at least
+one group, define $\mathcal H_g$ by \eqref{mcc:row}
+with the same restrictions on the marked colours
+and labels. For an arrow at an unused colour, meaning
+one outside the projection of $P_A$, there is no
+restriction on $\epsilon_g$ from that equation. For
+now keep just the labels, requiring existence of
+the indicated scalar.
+
+Use all prescriptions of \S\ref{mcc:test}. Use the
+following lists of possibilities at $(g,c)$.
+\begin{itemize}
+\item If $P_A$ projects onto $C_g$, use the lists
+at this cell of all sections in \eqref{mcc:sectionrule}.
+For a one-group star in this case require the zero
+conditions of \S\ref{mcc:test} as well.
+\item Otherwise take at this cell all choices that
+occur in a simultaneous choice satisfying just the
+first line of \eqref{mcc:sectionrule}, on positive
+counts. Include all the prescriptions as before.
+\end{itemize}
+Require for any two members of the list at each cell
+that their relative label belong to $\mathcal H_g$
+as in \eqref{mcc:relative}. One may discard a set
+of prescriptions at which no simultaneous choice
+satisfies both lines of \eqref{mcc:sectionrule}.
+
+\begin{thm}\label{pct:stars-thm}
+Under these finite tests cancellation is decidable.
+\end{thm}
+\begin{proof}
+Repeat \S\ref{mcc:actual}. On a contributing tuple
+the choices made by the actual transitions give
+both lines of \eqref{mcc:sectionrule}. The argument
+for propagation in the projection of $B$ at a
+group needs only full projection of $P_A$ at
+that one group. Thus the first list applies at
+such places. Elsewhere every group state of the
+simultaneous construction uses a tuple in the
+projection of the support of $Q$, by the definition
+of \eqref{ltw:tuples}. Extending to this support
+on the original variables gives the positive count
+equations for all colours. For the other groups
+in such an extension use the transitions at the
+extending states. They give aligned colours since
+every group colour extends to some positive count.
+They respect all marks by the same determination
+argument on $Q$.
+
+We can therefore use the perfect matchings of
+\S\ref{mcc:actual} again. Each chosen cell comes
+from its indicated list, and differs from the
+corresponding cell at the contributing tuple by
+a postcomposition in $\mathcal H_g$. The resulting
+section has permutations and satisfies the full
+equations. This proves existence of a baseline
+section $\phi$, and all actual transitions give
+allowed crossings as in \S\ref{mcc:cross}.
+Formula \eqref{mcc:conjugate} still holds by
+the same cell replacement, since choices satisfying
+both lines belong to the lists at every group.
+Both $\mathcal H_g$ and the crossings preserve
+presence in the projection of $P_A$, the latter
+by the permutation of $P_A$ under $\phi$.
+
+For the doubled groupoid now include the scalar
+reading as part of the arrow. At a used colour
+it is determined by \eqref{mcc:row} and
+\eqref{mcc:ratio}. At an unused colour include
+every value in $\mu_m$, with composition multiplying
+these values. Thus \eqref{mcc:local} holds where
+required, and \S\ref{mcc:system} applies with
+these readings. In the groupoid at a variable,
+the extra scalars at unused cells are independent
+for every slot and second index. Use one on actual
+transitions there. In particular at a fixed colour
+missing at a slot, take the identity labels at
+all roles and use a nonidentity scalar there at
+every second index, one elsewhere. This gives
+a fixed loop read nontrivially by $\lambda\eta$.
+Hence both hypotheses of Theorem~\ref{pct:main}
+hold.
+
+Use that theorem in place of Theorem~\ref{ftg:main}
+in the proof of Theorem~\ref{mcc:main}. In bounding
+the data by representatives of arrows, include in
+each slot record the scalar readings at every second
+index for all selected arrows. When repeating a
+slot, the free scalars can be chosen independently
+in the copies. This gives the same recorded answers
+for the tests of \S\ref{ftg:test}. Indeed every
+choice before repetition gives one afterwards by
+repeating its scalars. In the other direction use
+the product of the scalars on the copies at each
+free entry, preserving fixedness and the reading
+$\lambda\eta$. At a forced entry the same product
+is already the prescribed value by the slot
+multiplicity. This proves the required bound and
+the decision assertion.
+\end{proof}

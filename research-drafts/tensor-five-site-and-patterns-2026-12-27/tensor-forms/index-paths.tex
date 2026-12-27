@@ -1,0 +1,450 @@
+\section{Paths with nonunique bijections of the indices}
+\label{idg:chapter}
+
+Assume $G=1$, full projections and \eqref{iin:condition}.
+We now give a path reduction allowing both nonunique
+projective automorphisms and disconnected flattenings.
+We give the comparison without any further hypotheses,
+and then a finite sufficient condition for using bounded
+patterns in it. In this version we use separate arguments
+for different specifications even if their readings give
+the same partition. This puts all the changes of indices
+into finite data on individual transitions.
+
+\subsection{Allowed transitions}\label{idg:index}
+
+Use the notation in \eqref{iin:entry}. At a component
+$c$ and each end, record at every index the number of
+letters having this index. Write $C_d$ for the support
+components at a specification $d$. For any $c,c'\in C_d$
+take the pairs of bijections $\sigma,\tau$ of row and
+column indices at $c$ to those at $c'$ preserving their
+recorded counts and satisfying
+\begin{equation}\label{idg:iso}
+             K_c(r,s)=k(r)l(s)K_{c'}(\sigma r,\tau s)
+\end{equation}
+for some $k,l$ with values in $\mu_m$. For each such
+pair choose one solution $k,l$. All other solutions
+are obtained by multiplying these two functions by
+reciprocal constants, since the support is connected.
+
+\begin{lem}\label{idg:faithful}
+For given $c,c'$ either one of $\sigma,\tau$
+determines the other.
+\end{lem}
+\begin{proof}
+By taking an inverse and composing, consider a
+projective automorphism with identity row permutation.
+The column permutation preserving the counts lifts
+to a permutation of the original columns within this
+component, by matching the letters of the individual
+indices. Their factors in \eqref{iin:entry} are roots.
+Consequently \eqref{idg:iso} on the whole component
+gives a scaling in \eqref{ipe:group}, using the
+reciprocal of $k$ pulled back to the letters. By
+\eqref{iin:condition} this scaling is constant. The
+paired columns of $K_c$ are then root multiples and
+so their indices coincide. The transposed argument
+gives the other direction.
+\end{proof}
+
+Take variables each of a specified type $d$. At each
+variable take a connected transition bijection
+\begin{equation}\label{idg:graph}
+                    C_d\times X^-\longrightarrow C_d\times X^+
+\end{equation}
+on nonempty finite sets. Label every transition from
+color $c$ to $c'$ by an allowed pair in \eqref{idg:iso},
+including its chosen root functions. Use the inverse
+bijections and reciprocal factors read at the
+corresponding indices in the reverse direction.
+
+Use arbitrary lists of stars of \S\ref{trw:data}, each
+now with one argument per specification $d$ present.
+At that argument use a variable of type $d$. Require
+at each variable
+\begin{equation}\label{idg:charge}
+           \sum \partial_d=0\ \text{ in }\Z/n_0,\qquad
+          \partial_d=\nu_d\text{ at the first end},
+               \qquad\partial_d=-\nu_d\text{ at the second}.
+\end{equation}
+
+In $N_j(p)$ and $A_j(p)$ of \S\ref{iin:chapter} use
+one color $c_d$ and one index $j_d$ at each argument.
+In particular inconsistent colors at equivalent
+readings give zero. For independent transitions $T_d$
+at the arguments, use the indicated changes of the
+indices at the appropriate ends, writing $k_d(T_d,j_d)$
+for the chosen factor $k$ or $l$. At each star use
+state arrays $Q^\pm,B^\pm$ as in \S\ref{ig:comparison},
+with
+\begin{equation}\label{idg:equations}
+ \begin{aligned}
+ N_j(p)Q^-(\mathbf z)&=N_{j'}(p')Q^+(\mathbf y),\\
+ A_j(p)B^-(\mathbf z)\prod_d k_d(T_d,j_d)^{\nu_d}
+                       &=A_{j'}(p')B^+(\mathbf y).
+ \end{aligned}
+\end{equation}
+Require again equality of the $A$ entries modulo
+roots at nonzero products. A discrepancy means
+unequal sums of products of the state arrays $B$,
+using one state per variable on each side.
+
+\begin{thm}\label{idg:main}
+Failure of cancellation is equivalent to such a
+discrepancy. Furthermore, for any prescribed finite
+collection of patterns for \eqref{idg:graph}, absence
+of discrepancies lifting these patterns is equivalent
+to a finite diagram of ordinary profinite paths. A
+lift must preserve the transition labels.
+\end{thm}
+
+\subsection{Synchronizing one specification at a time}
+
+\begin{proof}[Proof of the comparison assertion]
+Start as in \S\ref{iin:change}. Include the splitting
+by the counts at each individual position. These are
+again fiber sizes, now for a single incidence as in
+\S\ref{ig:lift}. Thus the index bijections preserve
+the counts required in \eqref{idg:iso}.
+
+Use one group of incidences per specification at a
+vertex, and a separate graph of groups for each $d$.
+The argument of \S\ref{iin:change} applies with this
+grouping. More explicitly, on a group take the projection
+of the state tuples $Q_v^\pm$ there. Each of its states,
+together with any one multiplier color, extends to
+the corresponding realized tuples in the comparison.
+The transitions of the incident pairs $(c,t)$ give
+one common output color and a tuple in the opposite
+projection. The change of indices at this end is
+also common to all the copies of $d$, by taking
+extensions using each index in turn. This gives
+bijections on colors and group states, by the
+reverse argument.
+
+In a connected component of the graph of one
+specification, use tuples of these group states
+agreeing on each shared $t_e$. Give all groups the
+same color in $C_d$, since all edge identifications
+are now identities in this naming. The simultaneous
+transition gives one output color by connectedness.
+It also gives one pair of index bijections throughout
+the component. Indeed they agree at a common endpoint
+and on each edge the bijection at one end determines
+that at the other by Lemma~\ref{idg:faithful}. This
+gives \eqref{idg:graph} with transition labels, initially
+possibly disconnected, using one variable for the
+component. Pull back the star arrays as in
+\S\ref{ti:sync}. Using one common state of this
+variable recovers precisely the original sharing of
+the edge states. Counting the multiplicities at each
+end gives \eqref{idg:charge}.
+
+After the modification absorbing $W^\pm$, the actual
+factors in \eqref{iin:pair} on a transition $T$ at
+edge $e$ are the chosen $k,l$ times some $\eta_e(T)$
+and its reciprocal. Use a cover with a tag $u_e\in\mu_m$
+per edge, updated to $\eta_e(T)^{-1}u_e$. Multiply
+the pulled back $B$ at an argument by the product of
+its outgoing tags and inverse incoming tags. This
+cancels all the extra factors in \eqref{iin:vertex}
+exactly as in \S\ref{ig:lift}. The factors left are
+the powers in \eqref{idg:equations}, since $m$ divides
+$n_0$. The two sums are multiplied by the same positive
+constant since the tags cancel on shared assignments.
+Keep one connected component of each transition graph
+retaining a difference.
+
+Conversely adjoin at each variable one single-argument
+star at each end with residue zero and $B=Q=1$. This
+uses just the index counts preserved in \eqref{idg:iso}.
+At that variable use all links between its two lists
+of occurrences, with positive multiplicities realizing
+the residues by \eqref{idg:charge} and the spanning
+tree calculation of \S\ref{ig:realize}. All original
+stars thus have the prescribed multiplicities and
+the flow holds. In Proposition~\ref{ir:characterize}
+use identical state matchings along these links.
+Use \eqref{idg:graph} with the prescribed index
+bijections and factors at the positions. On matched
+colors and states \eqref{idg:iso} gives \eqref{ir:pair},
+and unmatched pairs remain unmatched. At a vertex
+use $Q,B$ on the state arrays repeating within each
+specification, with zeros elsewhere. Combined color
+and state repetitions and consistency of indices
+within one specification are preserved in both
+directions. Distinct specifications use independent
+arguments, so all remaining conditions are exactly
+\eqref{idg:equations}, including the zeros at
+incompatible colors. As before, a contributing
+assignment and the count equations ensure positive
+totals on both sides. The matching conditions give
+one shared state per variable, realizing the
+discrepancy.
+\end{proof}
+
+\subsection{The diagram for given patterns}\label{idg:paths}
+
+\begin{proof}[Proof of the path assertion of Theorem~\ref{idg:main}]
+Use the diagram of \S\ref{ipa:diagram} with trivial
+actions, variable group $\Z/n_0$ from
+\eqref{idg:charge}, the patterns of
+\eqref{idg:graph} with their labels, and one argument
+per specification. Thus the fixed component $C$ of
+\S\ref{ipa:chapter} is the whole pattern. In the
+ordinary and weighted rules replace the output
+index list by the transported $j'$. In the weighted
+rule the scalar is
+\[
+       \frac{A_j(p)}{A_{j'}(p')}
+                          \prod_d k_d(T_d,j_d)^{\nu_d}.
+\]
+The marking conditions are unchanged apart from the
+output indices. This is a finite path diagram. On any
+cover carry the labels from its pattern. Both the
+forced zeros and the linear equations for $B$ are
+then exactly the propagations of these two rules,
+by \eqref{idg:equations}. The regular cover
+reduction applies since the patterns are connected.
+The tests used for \eqref{ipa:univ} allow precisely
+the arbitrary repetitions and identifications of
+variables of the same pattern here, with the
+contributions \eqref{idg:charge}. Hence the same
+bijection and displacement argument proves the
+path assertion.
+\end{proof}
+
+\subsection{Propagating bounded patterns}\label{idg:propagate}
+
+Here is a finite test which can control several arguments
+together or use arguments already controlled to get new
+ones. For a star take the following two relations on
+letters $(c_d,j_d)$ at the arguments, using the index
+sets at the specified ends.
+\begin{itemize}
+\item For $P_N$ take all $(p,j)$ with $N_j(p)>0$,
+labeled by $N_j(p)$.
+\item For $P_A$ take all $(p,j)$ with $A_j(p)\ne0$,
+labeled by $(N_j(p),\overline{A_j(p)})$.
+\end{itemize}
+Assume these relations are nonempty, since otherwise
+cancellation fails. In either relation $P$ use its
+participating alphabet $E_d$ at each argument. Write
+$E_{d,c}$ for its indices of color $c$. We use the
+following condition to make an argument eligible
+for the test on $P$.
+\begin{itemize}
+\item Every $c\in C_d$ occurs in $E_d$. For any
+$c,c'$ an allowed pair in \eqref{idg:iso} taking
+$E_{d,c}$ onto $E_{d,c'}$ at this end is determined
+by its restriction to $E_{d,c}$.
+\end{itemize}
+For $P_N$ every argument is eligible by
+Lemma~\ref{idg:faithful}.
+
+For $b\ge1$ consider polymorphisms of $P$ as in
+\S\ref{ppat:chapter} with the following further
+requirements.
+\begin{enumerate}
+\item The label of the output tuple equals that of
+the last input tuple.
+\item In each section obtained by fixing the first
+$b-1$ arguments of a coordinate function, the
+letters of any one color in the participating
+alphabet are sent onto those of one color by the
+restriction of an allowed pair at that end.
+\end{enumerate}
+Take any two lists of $b-1$ tuples of $P$. They
+give two sections at every coordinate, by using
+the entries of the corresponding lists there.
+
+Start with no arguments marked at the star.
+At any step choose $P$ and a nonempty set $J$
+of unmarked eligible arguments. Test the following
+implication for the two sets of sections, for all
+the specified polymorphisms and lists.
+\begin{enumerate}
+\item Suppose the two sections agree everywhere
+at each already marked argument. At each $d\in J$
+suppose they agree on all letters of at least
+one color there.
+\item Then the sections agree everywhere at all
+$d\in J$.
+\end{enumerate}
+On success mark all of $J$. To test the implication
+it suffices to use $b\le 1+|P|^2$, by identifying
+positions with the same pair of tuples in the two
+lists. This retains the last input, the label rule
+and the allowed restrictions. Try all sequences
+of these steps if necessary.
+
+\begin{prop}\label{idg:mark}
+For each marked argument of a star in a discrepancy,
+the variable used there lifts a pattern with all
+its transition labels of computably bounded size.
+\end{prop}
+\begin{proof}
+At a state of \eqref{idg:graph}, its behavior is
+the list, for every finite sequence of input colors
+in the directions of travel, of all output colors
+and transition labels along the resulting walk.
+Record the side as well. If the number of behaviors
+is bounded, they give the vertices of a bounded
+pattern. Indeed the current behavior and the
+chosen input determine the output and the next
+behavior by continuation. In the opposite direction
+that next behavior and the output determine the
+current behavior and the input, by reversal. Thus
+this is a bijection, lifting by bijections of the
+corresponding fibers. Conversely the pattern vertex
+in any lift determines the behavior.
+
+Use induction on the marking steps. For $P_N$ take
+the supporting state tuples of $Q$, and for $P_A$
+those of $B$. On either side these sets are nonempty
+by a contributing assignment and \eqref{idg:equations}.
+With the expanded letters $(c_d,j_d)$ the simultaneous
+transition takes the product of $P$ and the chosen
+state relation onto the analogous product on the
+other side, preserving the label of the multiplier
+tuple. At any participating state of one argument,
+every participating input letter gives a participating
+output there and a new participating state, by
+completing inputs independently to supported tuples.
+The inverse works too. On letters of one color the
+index bijection therefore takes the participating
+subset onto the participating subset at its output
+color, since the new state is independent of the
+index.
+
+From a fixed supported state tuple follow any list
+of tuples of $P$ as successive inputs. The last output
+as a function of all inputs is one of the specified
+polymorphisms. In fact it is computed separately at
+each coordinate, it has the last input label, and
+the preceding observation gives the section rule.
+At each argument of $J$ this construction can follow
+any prescribed walk in its color transition graph
+by eligibility. Thus it reaches every state there,
+since that graph is connected.
+
+At a tuple reached this way record the side, the
+behaviors at the already marked coordinates, and
+at each $d\in J$ the current one-step function on
+$E_d$ in the direction of travel. There are boundedly
+many such records by induction. Consider two reached
+tuples with the same record. Make their histories
+the same length by inserting reversals at the common
+start, using any tuple of $P$ and then its output
+in reverse. Give the two tuples the same next input
+from $P$. At coordinates in $J$ the output colors
+and full transition labels agree by eligibility.
+The next one-step functions at each such coordinate
+therefore agree on the entire output color there,
+since the inverse transitions agree on that fiber.
+At the previously marked coordinates the next
+behaviors agree by continuation. Apply the tested
+implication to the two extended histories with one
+further input left free. It shows that the next
+records agree in full.
+
+Iterate this argument. Every sequence of colors
+at any $d\in J$ is realized by some common sequence
+of input tuples, by eligibility. Hence the record
+determines the behavior at that argument. All states
+of that argument are reached, proving the bound
+and the proposition.
+\end{proof}
+
+For instance let $V$ be the group of pairs of bits,
+and let $q$ merge the two pairs with first bit zero,
+leaving the other two pairs separate. On the relation
+\[
+             (x,y,x+y,q(x))\qquad (x,y\in V)
+\]
+with singleton index fibers and constant labels,
+the first three arguments are marked using the Latin
+square test. The last can then be marked because it is
+determined by the first. The separate test of
+Lemma~\ref{ppat:finite} can fail at this last coordinate.
+Indeed apply to the first three coordinates the additive
+map $f(u,v)=(v_1,u_1)$ of two inputs and use the induced
+operation on the $q$-classes at the last. The resulting
+two sections at the last argument for $u_1=0,1$ agree
+on the merged class but differ elsewhere. This example
+concerns the local tests on a relation.
+
+\begin{cor}\label{idg:finite}
+At each star run the marking procedure. Suppose every
+remaining unmarked argument has connected flattenings
+on the participating colors for both supports, now
+using separate arguments per specification. In other
+words, project each of $P_N,P_A$ to the colors only,
+and use the indicated color against the complementary
+color tuple. Then cancellation is equivalent to a
+single finite diagram of ordinary profinite paths.
+\end{cor}
+\begin{proof}
+Use all labeled patterns in Theorem~\ref{idg:main}
+up to the following computable bounds. A variable
+at any marked argument has the bound of
+Proposition~\ref{idg:mark}. Drop isolated variables,
+which have equal state counts. For all other variables
+use the proof of Theorem~\ref{iin:main} at the
+arguments of just these variables. Equations
+\eqref{idg:equations} have the form
+\eqref{iin:vertex}, with one index per argument
+and row factor the indicated power of $k_d$.
+Lemmas~\ref{iin:classes} and \ref{iin:deterministic}
+use the two flattening hypotheses only at the
+argument being bounded. Select the components
+$C_g$ just there as in \S\ref{iin:one}, leaving
+the other variables unchanged.
+
+Here even the exact $B$ rows at the designated
+arguments have a simultaneous bound. In fact in
+the proof of Lemma~\ref{iin:classes} a bounded
+number of different $r_J$ together with the
+finite local record determines the full row at
+each argument separately. To evolve these exact
+rows simultaneously one may use the following
+refinement of Corollary~\ref{iin:uniform}.
+At a variable name the boundedly many projective
+$B$ rows at each argument and choose one representative
+per class on each side. Write $\lambda_g(z)$ for
+the row factor relative to the representative on
+$C_g$. For a transition there,
+$\lambda_g(y)/\lambda_g(z)$ depends only on the
+two projective classes, the input and output
+colors and the transition label of \eqref{idg:graph}.
+Indeed compare two transitions with this data,
+using the same supported input index list and
+the same complementary state and color transitions
+in \eqref{idg:equations}. The two input rows and
+two output rows use identical respective
+representatives. The factors $k_d^{\nu_d}$ agree
+by the transition label and the fixed residue for
+this argument, so division gives the assertion.
+There are only boundedly many such tables across
+the arguments of one variable, since \eqref{idg:graph}
+uses one common label at each transition. The
+projective class functions already have the
+simultaneous bound of Corollary~\ref{iin:uniform}.
+On each of the boundedly many selected connected
+components the table, the class function and one
+initial value determine $\lambda_g$ throughout.
+Hence the simultaneous state label can retain
+all the different functions $\lambda_g$ themselves.
+
+Now use the orbit count argument with trivial
+actions, copying the finite label of each transition.
+Dependence of the exact $Q,B$ arrays on the bounded
+state labels ensures \eqref{idg:equations} is preserved.
+The state sums are multilinear in the counts at
+the replaced variables. This gives a bounded
+replacement retaining a discrepancy, keeping one
+connected component as usual. Such a variable is
+a lift of itself. The path assertion now follows
+from Theorem~\ref{idg:main}.
+\end{proof}

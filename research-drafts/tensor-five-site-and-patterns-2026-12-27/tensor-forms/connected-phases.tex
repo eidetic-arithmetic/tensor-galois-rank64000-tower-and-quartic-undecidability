@@ -1,0 +1,589 @@
+\section{Connected Fourier supports}\label{cs:connected}
+
+View the nonzero entries of a table as the edges of a bipartite
+graph, using only rows and columns incident to an edge.  We call
+this its support graph.
+
+\begin{thm}\label{cs:main}
+Over a number field take five sites and a singleton full digit,
+with arbitrary Galois facet alphabets and arbitrary conditional
+lists on the triples.  Apply the preliminary tests of
+\S\ref{cp:lists}.  If the support graph of every remaining
+$m_{ij,H,\chi}$ is connected, cancellation against all concise
+tensors is decidable by finite computations on the multiplier.
+The nonzero entries are unrestricted.
+\end{thm}
+
+This includes Theorem~\ref{cp:main}.  A connected support can
+have missing entries even with all rows and columns present.
+The matrix products $(MM^*)^n M$ can still miss all the same
+entries.  For example the rows of
+\[
+ \begin{pmatrix}
+  0& 1& 1& 1\\
+ -1& 0& 1&-1\\
+ -1&-1& 0& 1\\
+ -1& 1&-1& 0
+ \end{pmatrix}
+\]
+are orthogonal.  Twice this matrix is a Fourier table for
+two rational letters per context.  For a Brauer class of
+order two and its nontrivial character, take two zero colors
+at a plus sign, two copies of the class at a minus sign,
+and one of each at a zero.  We use the support alone to control paths in
+a product of two transition graphs.  The actual entries are
+then used on the steps of these paths.
+
+\subsection{Restriction to the participating letters}\label{cs:restrict}
+
+Use Theorem~\ref{cp:all} and the matrix discrepancy of
+\S\ref{cp:graph}.  For each table $M$ write $A,B$ for the two
+projections of its support.  If at some facet the intersection
+of all the corresponding projections is empty, cancellation
+fails by exactly the word argument in \S\ref{cp:restrict}, which
+uses only these projections.  Otherwise choose rational origins
+in those intersections as there.
+
+Use the same requirements $(I,A)$ and their transports as in
+\S\ref{cp:restrict}, taking the appropriate projection of
+each support, including those of the auxiliary tables.  Include
+the full alphabet requirements.  The inclusions of projections
+at smaller subgroups used there still hold.  At a requirement
+use the $I$-fixed graph with both transition letters in $A$.
+
+Suppose a discrepancy is given.  Consider one instance of
+\eqref{cp:matrix}.  If $U(x,x')\ne0$, for each $a\in A$ there
+is a $c\in B$ with $M(a,c)\ne0$.  Thus the transition out of
+$x$ at $a$ has output letter in $A$ and ends at a state in a
+nonzero row of $V$.  The same reasoning applies in reverse and
+to columns.  Consequently the sets of states occurring in
+nonzero rows on the two sides are unions of complete components
+in the sense of \S\ref{cp:restrict}, and likewise for columns.
+
+As in Lemma~\ref{cp:rect}, partition the choices of states
+fixed by the whole vertex group by all their components at
+the requirements, using both sides together.  Retain a part
+of the sums with nonzero difference, and choose a tuple in
+this part contributing a nonzero product on one of the sides.
+Its components are complete for all the requirements, by the
+preceding argument and the auxiliary support conditions.
+Use at each vertex the transition with the origin out of the
+chosen state as anchor, fixed by the vertex group.  For every
+requirement take the component of that anchor.  Again they are
+nested for smaller subgroups and larger letter sets and are
+carried to one another by transport.
+
+At a subgroup use the full alphabet component as the ambient
+graph for counting records.  Restrict each matrix pair to the
+two chosen components for its projections, extending by zero
+on the rest of the ambient graphs.  Equation \eqref{cp:matrix}
+still holds by completeness in both directions.  The restricted
+sums on the top ambient graphs retain just the chosen part
+up to terms with zero product.  Indeed a nonzero product
+requires membership in all the chosen components for the
+edge incidences, hence also for their transports on fixed
+choices and for their larger auxiliary components.  The
+auxiliary support implications persist by nesting.  Every
+required matrix pair on its two components has some nonzero
+entry by the contributing tuple.  There may still be zeros
+inside these components.
+
+\subsection{The product of two support graphs}\label{cs:metric}
+
+We work with one such pair, writing the two connected transition
+graphs as
+\begin{equation}\label{cs:transitions}
+ \sigma:A\times X^-\longrightarrow A\times X^+,\qquad
+ \tau:B\times W^-\longrightarrow B\times W^+ .
+\end{equation}
+Both maps are bijections.  Denote transitions by
+$(a,x)\mapsto(b,y)$ and $(c,w)\mapsto(d,t)$.  Put
+$S=\supp M\subseteq A\times B$, $E^-=\supp U$,
+$E^+=\supp V$.  Forgetting the weights in
+\begin{equation}\label{cs:edge}
+                   M(a,c)U(x,w)=M(b,d)V(y,t)
+\end{equation}
+gives an isomorphism $S\times E^-\to S\times E^+$ by
+$\sigma,\tau$, with products taken on the respective sides
+of the bipartitions.
+
+Both $E^-$ and $E^+$ are connected and use all their states.
+Indeed the product of two connected bipartite graphs in this
+sense is connected, by equalizing path lengths with immediate
+reversals.  A nonempty component of $E^-$ therefore gives a
+component of the product and is carried with $S$ onto the
+product with a component of $E^+$.  At the rows the two sets
+of states of these components are closed under every transition
+of the first graph in both directions, since the rows of $S$
+are all of $A$.  Connectedness in \eqref{cs:transitions} forces these
+sets to be all of $X^-,X^+$.  Likewise for the columns.  A
+nonzero entry on either side guarantees nonempty components
+on both sides by \eqref{cs:edge}.
+
+Identify two rows of a support graph if they have the same
+neighbor set, and similarly two columns.  Write bars for the
+resulting sets of classes and $[a]$ for the class of $a$.
+The isomorphism induces bijections
+\[
+ \bar\sigma:\bar A\times\bar X^-\longrightarrow
+                          \bar A\times\bar X^+,\qquad
+ \bar\tau:\bar B\times\bar W^-\longrightarrow
+                          \bar B\times\bar W^+ .
+\]
+Indeed a nonempty product of neighbor sets determines each
+factor.
+
+\begin{lem}[Class of a transition endpoint]\label{cs:slices}
+There are surjections
+\[
+             v:\bar A\to\bar X^+,\qquad u:\bar A\to\bar X^-
+\]
+such that for every transition $\sigma(a,x)=(b,y)$,
+\[
+                          [y]=v([a]),\qquad [x]=u([b]).
+\]
+In each fiber of either surjection the row classes are connected
+by steps between classes with a common neighbor in $S$.
+The same assertions hold on the column side for $\tau$.
+\end{lem}
+\begin{proof}
+For rows of any of the connected support graphs, write $N_i$
+for the actual neighbor set of row class $i$, retaining all
+columns before identification.  Give the pair $i,j$ length
+\[
+         -\log\frac{|N_i\cap N_j|}{\sqrt{|N_i|\,|N_j|}},
+\]
+with infinite length for disjoint sets.  On distinct classes
+these lengths are positive.  Their shortest path metric is
+finite by connectedness.  On a product the lengths add and
+the metric is the sum of the two metrics.  In fact projecting
+a path gives the lower bound and changing one coordinate at a
+time gives the upper bound.  Thus $\bar\sigma$ is an isometry
+of finite metric products with sum distance.
+
+A subset containing every $z$ with $d(x,z)+d(z,y)=d(x,y)$
+for $x,y$ in the subset will be called convex.  In a product
+with sum distance each coordinate slice is convex, and any
+nonempty convex set is a rectangle, the product of its two
+projections, because exchanging one coordinate of two points
+gives a point of their interval.  In particular the image of
+$\bar A\times\{i\}$ for $i\in\bar X^-$ is a rectangle
+$P_i\times Q_i$.  Compare it with $P_j\times Q_j$.  In the
+source the nearest point on the second slice to $(a_0,i)$
+is uniquely $(a_0,j)$, at distance independent of $a_0$.
+In the image minimizing distance to $P_j\times Q_j$ amounts
+to minimizing the two coordinate distances separately, each
+uniquely.  Write this nearest point map as
+$(p,q)\mapsto(f(p),g(q))$.  Both maps are bijective since
+the nearest point map in the opposite direction is its inverse.
+Moreover
+\[
+                  d(p,f(p))+d(q,g(q))=d(i,j)
+                         \quad(p\in P_i,\ q\in Q_i).
+\]
+Each summand is constant.  If $Q_i$ and $Q_j$ meet, the second
+summand vanishes somewhere, hence everywhere.  Thus those
+sets coincide and $g$ is the identity.  The sets $Q_i$ are
+therefore equal or disjoint.  Classes of left states sharing
+a right transition endpoint give intersecting sets.  By
+connectedness of the transition graph all $Q_i$ coincide,
+and the nearest point maps show that the second coordinate
+of $\bar\sigma(a_0,i)$ is independent of $i$.  This gives
+$v$, and the inverse isometry gives $u$.
+
+The preimage of $\bar A\times\{j'\}$ is
+$v^{-1}(j')\times\bar X^-$.  It is convex, so the fiber of
+$v$ is convex in the metric of $\bar A$.  A shortest path
+in the defining lengths between any two of its classes stays
+inside it, giving the stated common-neighbor steps.  The proof
+for $u$ and for columns is identical.
+\end{proof}
+
+In particular there are at most $|A|$ classes on each side of
+the first transition graph, and at most $|B|$ on each side of
+the second.  Here is a consequence used below.  At any particular
+$y\in X^+$ we may prescribe the class $i\in\bar X^-$ of the
+source of an incoming transition and independently any input
+class $a_0$ with $v(a_0)=[y]$.  In fact
+$\bar\sigma(a_0,i)=(b_0,[y])$ for some $b_0$, so one may use
+any actual output letter of that class at $y$ and apply the
+inverse bijection.  The analogous choices work at either side
+of either graph.
+
+\subsection{Moving one state while returning the other}\label{cs:lift}
+
+Use the graph with vertices the supported pairs on the left
+and on the right, and transitions precisely the pairs of
+transitions in \eqref{cs:edge} where the common value is
+nonzero.  Call this the graph of simultaneous transitions.
+Write $D=\max(|A|,|B|)$.  We measure a path by the number of
+steps, before deleting immediate reversals.
+
+\begin{lem}\label{cs:path}
+Suppose $(x,w),(x_1,w)\in E^-$.  Given any path of length
+$2r$ from $x$ to $x_1$ in the first transition graph, there
+is a path in the graph of simultaneous transitions between
+these two supported pairs of length at most $6rD^2$.  Its
+first projection agrees with the given path after free
+reduction.  Its second projection reduces to the empty path,
+and every prefix of this second projection reduces to a path
+of length at most three.  One can interchange the two graphs
+or start on the right.
+\end{lem}
+\begin{proof}
+We first give a two-step construction.  Suppose $x,x_1$ have
+specified transitions to the same $y$, and their classes are
+both adjacent to $[w]$ in $E^-$.  If the two input letters
+share a neighbor $c$ in $S$, accompany the prescribed walk
+through $y$ by the transition at $w$ with input $c$ and its
+reverse.  Both steps are simultaneous by \eqref{cs:edge}.
+
+In general the two input classes belong to $v^{-1}([y])$.
+Join them inside that fiber by the chain in Lemma~\ref{cs:slices},
+of at most $D$ steps, using one step also for equal classes.
+For every intermediate class choose an incoming transition
+to this same $y$ with that input class and source class $[x]$,
+possible by the independent choices just proved.  Use the
+prescribed transitions at the two ends.  Each two consecutive
+transitions give a walk through $y$ of the preceding kind,
+since all letters of a class have the same neighbors.  Concatenate
+these walks.  Intermediate transitions cancel in the first
+projection, and the second projection consists of excursions
+of one step and its reverse at $w$.  The cost is at most $2D$
+steps.  This construction applies equally to the second graph
+while the first makes one-step excursions.
+
+Now fix one transition out of $w$ to a state $t_0$.  For each
+class $j\in\bar W^-$ choose a state $w_j$ with a specified
+transition to $t_0$, taking the given one for $j=[w]$.
+Such choices exist by Lemma~\ref{cs:slices} and the independent
+choices.  At a current first state $z$, whenever $j,j'$ are
+both adjacent to $[z]$, we can switch from $w_j$ to $w_{j'}$
+through $t_0$ by the two-step construction in the second
+graph, at cost at most $2D$.  The first projection reduces
+to the identity at $z$.
+
+Split the given path into $r$ consecutive walks through a
+right state, say $z\to y\leftarrow z'$.  In the row classes
+of $E^-$ connect $[z]$ to $[z']$ by at most $D$ steps sharing
+a column class at each step, using one step in the equal case.
+This uses connectedness of $E^-$ and the bound on the number
+of row classes.  Insert at the same $y$ incoming transitions
+from these intermediate row classes, retaining the prescribed
+ones at the two ends.  For each consecutive pair, first switch
+the second state to the representative of a shared column
+class and then use the two-step construction in the first
+graph.  The switch is allowed since the previous and next
+column classes are both adjacent to the current row class.
+At the end switch back to $w$, possible since $(x_1,w)$ is
+supported.  For $r>0$ there are at most $rD$ moves and
+$rD+1$ switches, each costing at most $2D$ steps.  For $r=0$
+take the empty path.
+
+In the first projection all inserted reversals cancel.  In
+the second, successive switches reduce to the prescribed walk
+from $w$ through $t_0$ to the current representative.  Within
+a switch the intermediate steps at $t_0$ return by the same
+transitions.  Between switches there are only one-step excursions
+from the representative.  Thus the reduced prefix length is
+at most three, and the final return cancels the entire path.
+Reversing the roles or the arrows gives the other assertions.
+\end{proof}
+
+In particular the graph of simultaneous transitions is connected.
+Two edges of the support graph $E^-$ sharing one endpoint are
+joined by the lemma, using connectedness of the other transition
+graph.  All edges of $E^-$ are linked by such steps.  Each
+supported right pair has an incoming simultaneous transition
+by choosing output letters from $S$.
+
+\subsection{Three steps of local information}\label{cs:local}
+
+At a state $x$ of the first graph in \eqref{cs:transitions}
+record its side and the input and output letters of the walks of
+length at most three out of $x$, indexed by their successive
+choices of letters in the direction of travel.  For a reverse
+step that choice is the output letter.  Write $h_x$ for this
+record.  It takes only finitely many values depending on $A$.
+Make the same definition for all states on both graphs.  These
+records include no names of the states visited.  For this
+instance of the equations $h_x$ determines the support row class
+of $x$, by applying Lemma~\ref{cs:slices} to any one incident
+transition.  The same holds for each of the other three kinds
+of states.
+
+Suppose $h_w=h_{\tilde w}$.  For any $x,x_1$ with both
+$(x,w),(x_1,w)$ supported we have
+\begin{equation}\label{cs:ratio}
+          \frac{U(x_1,w)}{U(x,w)}
+               =\frac{U(x_1,\tilde w)}{U(x,\tilde w)} .
+\end{equation}
+Indeed apply Lemma~\ref{cs:path} and replay the second projection
+at $\tilde w$.  Every step has the same two letters as before.
+For precision, keep the reduced prefix of this projection.
+If the next step reverses the last one, its letter in the
+direction of travel forces the reversal by bijectivity.  Otherwise
+the new length is at most three, so the record determines
+the step's letters.  This proves the assertion by induction
+and the replay ends at $\tilde w$.  Starting with a supported
+pair, each step remains simultaneous by \eqref{cs:edge}, since
+the letters and hence the nonzero coefficient in the direction
+of travel agree.  The ratio along the path is the product of
+the same ratios of nonzero entries of $M$ for both starts.
+This proves \eqref{cs:ratio}, also with rows and columns
+exchanged or with $V$ in place of $U$.
+
+\begin{lem}\label{cs:factors}
+Let $\Omega_M$ consist of products of at most $1+12D^2$ ratios
+of nonzero entries of $M$, including the empty product.
+On each of the graphs in \eqref{cs:transitions} there are nonzero
+one-variable functions $r^-,r^+$ and $s^-,s^+$, respectively,
+whose ratios on transitions are given by finite tables
+\begin{align}
+  r^+(y)/r^-(x)&=p(h_x,h_y,a,b)\in\Omega_M,\nonumber\\
+  s^+(t)/s^-(w)&=q(h_w,h_t,c,d)\in\Omega_M. \label{cs:unary}
+\end{align}
+The two matrices have the form
+\begin{align}
+ U(x,w)&=r^-(x)s^-(w)L^-(h_x,h_w),\nonumber\\
+ V(y,t)&=r^+(y)s^+(t)L^+(h_y,h_t).        \label{cs:mixed}
+\end{align}
+One can normalize each pair of one-variable functions to be
+one at a specified state on the left.  Once the supports of
+$L^-,L^+$ and the two tables $p,q$ are given, the mixed entries
+are determined up to one common nonzero scalar by the transitions
+on the records.  In the auxiliary equations all nonzero factors
+can be taken positive rational.
+\end{lem}
+\begin{proof}
+Fix a transition $w_0\to t_0$.  Choose one state of every left
+column class incident to $t_0$ and one of every right column
+class incident to $w_0$, as permitted by the independent choices
+after Lemma~\ref{cs:slices}.  For every left row class $i$
+choose one of these left representatives $w(i)$ in a neighboring
+column class, and similarly $t(j)$ for every right row class
+$j$.  Initially take
+\[
+                  r^-(x)=U(x,w([x])),\qquad
+                  r^+(y)=V(y,t([y])) .
+\]
+For a transition $(a,x)\mapsto(b,y)$ choose $c$ with
+$M(a,c)\ne0$, depending only on $a$.  Take the transition
+at $w([x])$ with input $c$, say to $t$ with output $d$.
+By \eqref{cs:edge} the ratio of the row factors is
+\[
+              \frac{M(a,c)}{M(b,d)}
+                         \frac{V(y,t([y]))}{V(y,t)} .
+\]
+In the second graph $t$ is joined to $t([y])$ by a walk
+of length four through $w([x]),t_0,w_0$.  Both ends are
+supported with $y$.  Lemma~\ref{cs:path} makes this last
+ratio a product of at most $12D^2$ ratios.  Also it is
+unchanged for any other transition with the same two records
+and letters.  Indeed the classes $[x],[y]$ and the resulting
+$t$ are unchanged, and \eqref{cs:ratio} on the right with
+rows and columns exchanged applies.  This proves the existence
+of $p$ in \eqref{cs:unary}.  Interchange the two graphs to
+obtain $s^-,s^+$ and $q$.
+
+On dividing $U$ by $r^-(x)$ the resulting row depends only on
+$h_x$.  To see this for two states with the same $h_x$, their
+supports and their chosen reference column coincide, and
+\eqref{cs:ratio} with rows and columns exchanged applies to
+the ratio with that reference column.  Likewise after dividing
+by $s^-(w)$ the columns depend only on $h_w$.  Both divisions
+together give the first expression of \eqref{cs:mixed}, and
+the other follows in the same way.  Rescale the two $r$'s
+together, and similarly the $s$'s, absorbing the constants in
+$L^\pm$, to obtain the indicated normalizations.
+
+Substitute in \eqref{cs:edge}.  With the arguments of $p,q$
+as in \eqref{cs:unary} we get
+\begin{equation}\label{cs:finite}
+        M(a,c)L^-(h_x,h_w)
+           = M(b,d)pq L^+(h_y,h_t) .
+\end{equation}
+The graph of simultaneous transitions projects onto a connected
+graph on the supported pairs of records.  Thus one nonzero
+value determines all others by this equation.  All constructions
+use ratios and products of positive rationals when the original
+nonzero entries are positive rational.
+\end{proof}
+
+\subsection{Finite choices and the decision}\label{cs:decision}
+
+We detail the changes in \S\S\ref{cp:record}--\ref{cp:realize}
+to allow both kinds of zeros, outside the projections of a
+support and within their product.  We still choose the finite
+families of requirements at the vertices, including the full
+alphabets.  For each edge specification include the requirements
+from the table at the two endpoints and from the trivial tables
+at every smaller or equal subgroup.  Use all their transports.
+As before an edge specification is forbidden if the vertex
+data lack any required choices.
+
+At a requirement $(I,A)$ use the component bit of
+\S\ref{cp:record}.  On states with bit one use also the
+three-step record for this requirement, with the indicated
+alphabet $A$.  Thus an actual state at $J$ carries these data
+for all $I\le J$, using the graphs at $I$.  On passage to
+smaller groups retain just the data for the remaining requirements.
+Use a blank record when the bit is zero.  Require transport
+under the vertex group and invariance of the fixed records
+under $J$ as before.  In particular for a requirement at a
+conjugate subgroup one relabels the entire record by the
+transport of the letters.  In the finite choices these records
+can simply be formal tables of the indicated finite sizes.
+The converse uses only their entries as labels.
+
+For a one-variable request at $(I,A)$ use a possible table $p$
+as in \eqref{cs:unary}, with value one at unused arguments,
+and again distinguish auxiliary requests.  There are finitely
+many choices by the bound $\Omega_M$ and the finitely many
+possible alphabets and tables.  An identically one function
+needs no request coordinate.  Choose the finite transition supports
+as in \S\ref{cp:record}, carrying the bits and these records.
+Impose \eqref{cp:active} unchanged.  On active transitions
+use \eqref{cs:unary} in place of the old one-variable ratio,
+both for torsion and free coordinates.  In particular for a
+fixed transition of finite parts the arguments of $p$ are known.
+There is no equation on its values when inactive.  Use the
+same Laurent system \eqref{cp:Laurent}, with the shift on each
+active request given by the free coordinates of this new value.
+Use the nesting and normalizer conditions there.  The earlier
+conditions on a single incident label and its projected graph
+are replaced by the following checks at the edges.
+
+For an edge orbit take its representative and use the two
+requirements of its table $M$.  Choose a request at each
+endpoint and the two supports of $L^\pm$ on the occurring
+pairs of records with both bits one.  Extend by zero elsewhere.
+Require a nonempty support on each side.  For every pair of
+active transitions in the finite supports at the edge subgroup
+check that the two sides of \eqref{cs:finite} have the same
+zero status.  Use the equations with both sides nonzero as the
+edges on the two sets of supported pairs of records.  Require
+this graph connected, propagate the mixed entries from one
+chosen value one, and check all the equations.  This requires
+only cyclotomic field arithmetic.  Make these choices also for
+the auxiliary equations at each $I\le J$ of this edge, using
+only positive rational nonzero entries.  At $1$ use the constant
+auxiliary matrices of ones, which need no choices.
+
+For the edge and these auxiliary matrices check the two support
+implications of \S\ref{cp:graph} on all pairs of finite parts
+at the larger of the indicated subgroups, projecting records
+to the smaller subgroup.  Here a matrix entry is nonzero exactly
+when the two bits are one and the corresponding pair of records
+is in the chosen support.  The auxiliary choices can be made
+separately for each edge specification, even when another edge
+will require a matrix on the same pair and subgroup.  We explain
+their combination below.
+
+For necessity, the components of \S\ref{cs:restrict} supply
+these records with the required projections.  Apply
+Lemma~\ref{cs:factors} on each pair of components separately.
+For any one-variable table at a vertex normalize the function
+at the left endpoint of the chosen anchor.  Its values are
+then in the group generated by the table entries, and are
+unique by connectedness of that component.  Thus repeated
+requests with the same table have the same values.  These
+values and their transports can be used as the request
+coordinates at all the subgroups, using one outside the
+indicated component.  Normalizing one nonzero mixed value to
+one rescales both matrices by a common scalar and preserves
+the discrepancy.  For auxiliary equations this scalar is
+positive.  The support implications hold after restriction
+as shown in \S\ref{cs:restrict}.  Actual multiplicities give
+the Laurent solutions and the sums on the top records are
+the two distinct sums up to common scaling.
+
+Conversely use \eqref{cs:mixed} for the edge factors on the
+records, with zeros as prescribed.  As in \S\ref{cp:finite},
+positivity on the chosen supports is decidable and for the
+discrepancy we need just finitely many signed generators at
+each vertex.  In Lemma~\ref{cp:span} a common monomial shift
+still scales both sums by the same nonzero number.  Indeed
+each nonzero factor uses the same one-variable coordinate
+at an endpoint on either side, and the added records do not
+change under shifts.  The finite choices of requests and mixed
+supports for the primary and auxiliary equations are part
+of the edge label.  Thus comparison of finite models with
+the same filter for \eqref{cp:flow} decides whether a discrepancy
+exists in the finite choices.
+
+Given such a discrepancy, take nonnegative solutions and
+realize the state and transition sets with their records by
+the descending construction of \S\ref{cp:realize}.  It uses
+only the projected supports, the active shifts and the degree
+equations.  On the actual states define the matrices by
+\eqref{cs:mixed}.  Equation \eqref{cp:matrix} holds on all
+active pairs by \eqref{cs:finite}.  If one endpoint is inactive
+then on each side either its bit vanishes or its letter lies
+outside the corresponding projection of the support, by
+\eqref{cp:active}.  Both sides of \eqref{cp:matrix} are then
+zero.  This reasoning uses no assertion that the formal records
+describe the actual walks after realization.
+
+Transport the primary matrices around each geometric edge orbit.
+Its stabilizer fixes all their indices.  To get a single
+equivariant auxiliary family, include every translate by $G$
+of each representative's entire family of auxiliary choices.
+At each geometric pair and subgroup sum the resulting auxiliary
+matrices there, with empty sum zero, and set the matrices at
+$1$ to ones.  Their equations are linear.  Positive supports
+take unions, so both support implications follow from those
+checked for the individual families.  Indeed a positive
+contribution at one subgroup has a positive contribution in
+the same transported family at every smaller subgroup.
+This gives all the data of \S\ref{cp:graph}.  The top
+multiplicities have only been scaled by common positive factors,
+so \eqref{cp:distinguish} still holds.  Theorem~\ref{cp:all}
+now gives failure of cancellation, proving
+Theorem~\ref{cs:main}.
+
+\subsection{Why one state does not suffice}\label{cs:two}
+
+Here is a finite size separation for Corollary~\ref{cp:universal}.
+Use three binary facets with rational letters and two singleton
+facets. All triple lists are singletons. Take one nonzero Brauer
+class of order two over the number field. On each of the three
+edges of the binary triangle use that class precisely when
+both bits are one, so the nontrivial character reads
+\[
+                           M(a,c)=(-1)^{ac}.
+\]
+On all other edges the colors are zero. Take common admissible
+pair sizes. At size one a pair of letter permutations on any
+edge can admit a nonzero scalar comparison only with scalar
+ratio one. For the triangle this follows because the table
+has three entries $1$ and one entry $-1$. Thus the identity
+matchings with zero shifts work simultaneously for all size-one
+permutations, also for characters restricting trivially.
+
+At size two use at all three vertices the permutation
+\[
+                   (a,x)\longmapsto(a+1,x+a)
+\]
+in $\Z/2$. Extend the nontrivial character on the two colors
+to the vertex group. Orient the triangle cyclically for the
+purpose of sending this character around it. Negate the
+character wherever the prescribed orientation reverses a
+cycle edge. This gives \eqref{cp:flow}, even when the
+extension has order greater than two. Use
+\[
+              U(x,w)=(-1)^{x+w},\qquad V(y,t)=-(-1)^{y+t}.
+\]
+The exponents in \eqref{cp:matrix} agree since
+$(a+1)(c+1)+1+(x+a)+(w+c)=ac+x+w$ modulo two. The auxiliary
+matrices of ones work. Each of the eight products on the
+left is $1$ and each on the right is $-1$. Thus the two
+levels give different answers.
+
+The program \texttt{conditional\_tests.py} enumerates the split
+test modulo renaming and compares the corresponding models.
+For orbit data it takes supplied character pullbacks, fixed
+sets and auxiliary constraints. The replay
+\texttt{check\_conditional\_tests.py} includes this triangle,
+explicit graph evaluation, comparison with the quadratic test,
+and an independent nullspace computation with missing entries.

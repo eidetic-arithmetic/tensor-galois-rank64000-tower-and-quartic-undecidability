@@ -1,0 +1,231 @@
+\section{Folding a line by inserting whole turns}
+\label{pturn:section}
+
+Consider finitely many patterns $c:T\to V$ on
+binary bases as in \S\ref{plin:section}, with both
+colors used, and a connected diagram of maps
+between them. A map is a pattern map between
+the $T$ over a covering between the $V$, taking
+start to start. The covering carries the two
+colors by a permutation. The rooted line
+identifications transport by signs and by these
+permutations, possibly with returns.
+
+Choose a common period $P$, divisible by all
+the cycle lengths. Suppose that along $P$
+successive steps in one direction the number
+of occurrences of each color at departures
+equals its number at arrivals. It suffices to
+verify this at one object and in one direction,
+since the counts are periodic, and reversing
+interchanges the roles. In our application
+some $T$ in the component has three letters.
+This implies the condition. Indeed put $m_b$
+for the number of local letters over color $b$
+and $s_j$ for the number of states over the
+vertex at $j$. For a step from $j$ to $j+1$
+with labels $b,b'$ the transition gives a
+bijection, hence
+\[
+                        m_b s_j=m_{b'}s_{j+1}.
+\]
+Multiplying over the period proves the assertion
+since the multiplicities are two and one.
+
+Mark a nonempty periodic set of unoriented edges
+of the line as cuts, compatible under all the
+identifications, of period dividing $P$. Require
+the following at every cut and object.
+\begin{enumerate}
+\item Either the two labels of the cut in the
+binary base are different,
+\item or the other color, not on the cut, has a
+single letter above it in $T$.
+\end{enumerate}
+Thus at every lift of the cut in $\widetilde T$
+we have one available actual letter of each color.
+In the first case take the two labels of the lift.
+In the second take one specified end for the color
+on the cut, and the unique letter for the other.
+After choosing a direction of the cut we always
+use its departure end for the specified end.
+
+\begin{lem}\label{pturn:fold}
+Fix a finite central interval of the lines and
+any finite readings of the paths. There is a
+positive integer $N$ divisible by $P$ with
+the following property. In common line coordinates
+prescribe a finite list of input displacements
+$\alpha\in\widehat{\Z}$ and associated ordinary
+integers $a(\alpha)$, with
+\[
+             a(\alpha)\equiv\alpha\pmod N,\qquad
+             a(\alpha)=\alpha\quad(\alpha\in\Z).
+\]
+Require consistency under the line identifications,
+including sign changes. Take at most one
+nonintegral input up to sign. There are operations
+on paths from level zero in all the $T$ with
+the following properties.
+\begin{enumerate}
+\item The operations commute with the indicated
+maps. They keep the endpoints in $T$, retain
+the finite readings and fix paths whose lifts
+stay in the prescribed interval.
+\item The outputs lift into a bounded interval.
+There the output paths depend continuously on
+the inputs in the full profinite topologies.
+In particular the operations extend from
+profinite paths to profinite paths in finite
+subgraphs of the $\widetilde T$. At the
+specified displacements the output coordinate
+is $a(\alpha)$.
+\item If two paths with the same endpoints differ
+by an element of $\gamma_n K_c$, their lifted
+outputs differ by an element of the $n$th
+lower central subgroup of the bounded loop
+group. This holds at every depth, also with
+closures on completion.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+\emph{Whole turns.}
+Use for each $T$ a connected finite cover recording
+the prescribed readings. Consider $P$ consecutive
+steps of the line from any given level and in
+either direction. At the start in this finite
+cover, supply one register per step holding an
+actual letter of its departure color. Reading
+these letters in order, following the unique
+transitions, produces one output letter of the
+arrival color at each step and the final state
+of the cover. This is a bijection on the data,
+by reading backwards. The final state lies over
+the same base vertex as the initial one. Return
+the output letters to input registers in order
+within each color, possible by the count hypothesis.
+We obtain a permutation of a finite set of states
+and registers.
+
+Choose $N$ to be $P$ times a common multiple of
+the orders of all these permutations, at all
+starting residues and both directions. Include
+also the objects themselves without test covers.
+Consequently we have paths of displacement
+$N$ or $-N$ starting at any state with the
+two available letters as data. Fill the initial
+registers by repeating the letter of each color,
+run the permutation $N/P$ times and use the
+actual transitions traversed. The state returns
+even in every test cover, from every lift.
+These paths are natural under our diagram maps.
+The rule uses only transitions and the ordering
+of slots of equal color. The covers used to choose
+$N$ need no maps between them.
+
+\emph{The levels.}
+Identify the lines along a spanning tree of the
+diagram. Any further identifications are the
+identity or reflection about zero. A return
+acting trivially on the line also fixes both
+color names, by the two incident labels at
+zero. We construct a periodic function
+$r:\Z\to\Z$ with bounded image, consistent
+with the returns, such that
+\[
+ \begin{gathered}
+       r(j)\equiv j\pmod N,\qquad
+       r(j+1)=r(j)+1\quad\text{away from cuts},\\
+       r(j)=j\quad\text{on the prescribed interval},
+                 \qquad r(\alpha)=a(\alpha).
+ \end{gathered}
+\]
+The last values use the extension by periodicity.
+In the reflection case include the reflected
+prescriptions, and take the central interval
+symmetric. Enlarge it to contain all the ordinary
+input displacements specified.
+
+Take a sufficiently divisible period $H$ multiple
+of $2N$. Removing the cuts divides the line into
+intervals of length at most $P$. Work on these
+intervals modulo $H$, with $r(j)-j$ constant
+on each lift. Give the intervals meeting the
+central region their original values, then
+extend periodically. Each specified nonintegral
+input residue can be treated on its own interval,
+away from that region and from the other such
+residues. Indeed exclude coincidences modulo
+$H$ with the enlarged central region and between
+distinct nonintegral inputs at differences of
+size at most $P$. The latter exclusion
+is possible even for the pair $\alpha,-\alpha$,
+since $2\alpha\in\Z$ in $\widehat{\Z}$ would imply
+$\alpha\in\Z$.
+Only finitely many nonzero profinite differences
+have to be detected, so one $H$ suffices.
+
+On an interval with a prescribed input residue
+choose the unique translation giving the desired
+value on a representative, then extend periodically.
+The congruence modulo $N$ ensures the offset
+is a multiple of $N$. On any remaining interval
+use any such translation, transporting on pairs
+of intervals interchanged by reflection if
+necessary. A short interval fixed by reflection
+modulo $H$ is centered at $0$ or $H/2$ modulo
+$H$. Take that center to zero, possible since
+$H/2$ is divisible by $N$. This gives the
+asserted function. To choose a direction on
+each cut, work modulo $H$, transporting the
+choice under reflection when required. No
+edge is fixed by reflection modulo the even
+period $H$.
+
+\emph{The paths.}
+Send $(u,j)$ to $(u,r(j))$. A step between
+consecutive levels away from cuts goes to the
+same edge at the new levels. At a cut use its
+chosen direction, say from $j$ to $k$. Traverse
+the same edge from $r(j)$ and then correct the
+displacement by
+\[
+                          r(k)-r(j)-(k-j).
+\]
+This is a multiple of $N$. Use the whole turns
+constructed above in the required direction from
+the new state after the step, taking the two
+available letters from the cut edge. Each turn
+returns to the same state and the final level
+is $r(k)$. On the reverse edge use exactly the
+inverse path. This rule respects cancellation.
+The available letters transport by the diagram
+maps, including the single letter when a color
+is absent from the cut. Thus the rules commute
+with the maps. All additional turns act trivially
+on the finite readings. A path confined to the
+central interval has no correction at any step.
+
+The rules define maps of path groupoids on the
+line pullbacks. Their images use only a bounded
+interval, by periodicity and the finite lengths
+of the replacement paths. The maps factor through
+the finite graphs obtained by taking levels
+modulo $H$. Thus on paths from level zero with
+a specified final residue they are continuous
+into the completed bounded graphs. Here the
+lift into a finite cover with specified endpoints
+is continuous, and a finite replacement of
+edges by paths induces homomorphisms at the
+loop groups. This proves the continuity assertion.
+
+Finally the map on the line pullback sends the
+loop group $K_c$ by a homomorphism into the
+bounded loop group. Two paths differing by an
+element of $\gamma_n K_c$ end at the same level,
+and their lifted outputs have the required
+difference. On completion, approximate the second
+input and the discrepancy separately and take
+their product for the first input. Continuity
+then gives the last assertion.
+\end{proof}

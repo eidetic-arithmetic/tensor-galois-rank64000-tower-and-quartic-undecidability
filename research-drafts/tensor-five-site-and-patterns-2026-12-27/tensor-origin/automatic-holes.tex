@@ -1,0 +1,263 @@
+\subsection{A periodic answer on a subprogression of every progression}
+\label{sec:automatic-holes}
+
+Keep the hypotheses of Theorem~\ref{thm:universal-norm}, with
+a finite vector of tests. We give a stronger conclusion than
+constancy on \emph{some} subprogression. A single periodic table
+works on a subprogression of \emph{every} progression. There
+is also control of the modulus of that subprogression.
+
+\begin{thm}\label{thm:periodic-table}
+After a computable finite subdivision into progressions each
+class in \eqref{eq:brauer-menu} satisfies one of two alternatives.
+\begin{enumerate}
+\item It is constant on all defined samples.
+\item On every further progression it has infinite range.
+For a positive lower density of primes there is a subprogression
+of this further progression throughout which that prime
+witnesses nonvanishing at every sufficiently late sample.
+\end{enumerate}
+In the second alternative enter \emph{failure} in the table.
+In the first enter the actual constant answer. In any given
+progression the whole table is exact on a subprogression,
+apart from undefined samples. We can force the second
+alternative entries to fail there at distinct arbitrarily
+large primes.
+
+For any Boolean combination of the tests, including fixed
+affine calls and Presburger conditions, this gives a unique
+periodic sequence agreeing with the answer on a subprogression
+of every progression up to finite changes. Its exceptional
+set has nowhere dense closure in the profinite integers.
+\end{thm}
+
+\begin{proof}
+Work after the preliminary torsion subdivision, with index $n$.
+Take $F,S$ as in \S\ref{sec:transfer-choice}, simultaneously for
+all the bits, without a distinguished prime. For every adapted
+coordinate $\alpha$ take $H\ge2$ large enough that the image
+over $F$ in \S\ref{sec:transfer-order} contains the full
+level-$H$ congruence subgroup at all primes of $S$ together.
+Set
+\[
+       B_p=H+\max_D v_p(d),\qquad M=\prod_{p\in S}p^{B_p},
+\]
+using zero for an empty maximum. Fix a residue modulo $M$.
+
+\smallskip\noindent
+\textbf{Keeping a prescribed point at the exceptional primes.}
+Suppose a bit has one failure at a prime $q\notin S$ on this
+residue. Select the divisor $D$ as in \S\ref{sec:transfer-choice},
+with $\beta^d=\alpha^b$. For \emph{any} tuple
+\[
+      x\in\prod_{p\in S}\Z_p,\qquad x\equiv n\pmod M,\qquad
+                              d x_p\ne b\quad(p\in S),
+\]
+and any finite list of primes outside $S$ we can force a new
+failure by congruences at $S$ satisfied by $x$ itself, together
+with congruences away from both $S$ and the list. The new prime
+can be taken from a positive lower density set. The exclusion
+of the finitely many centers here will matter below.
+
+To see this, at $p\in S$ let $p^h$ be the primary order of
+$\alpha$ at the old prime. When $h\le B_p$ keep the old data.
+Otherwise $h\le v_p(dn-b)$, so $c=b/d\in\Z_p$ and
+$k=v_p(n-c)>H$. Here $k$ is finite, since an exact equality
+of the indices with a hit forces $\alpha^n=\beta$ in
+characteristic zero by good reduction of the $d$th roots of
+unity, contrary to a defined sample. Put $k'=v_p(x_p-c)>H$.
+Write $c=b_1/d_1$ in lowest terms and let $p^u$ be the order
+of the $p$-part of $\beta^{d_1}\alpha^{-b_1}$.
+Let $A=v_p(q-\chi)$ and $a=A-h$, the exact divisibility
+exponent of $\alpha$ in the primary group.
+
+If $u=0$, replace $A$ by $a+H$, keeping the translation on
+roots of $\alpha$ unchanged. This is possible by changing only
+the cyclotomic coordinate over $F$, since both exponents are
+at least $H$. The new primary order is $p^H$. The $d_1$th
+power of the desired equality holds on this part because
+$x_p\equiv c\bmod p^H$, which suffices since $p\nmid d_1$.
+
+If $u>0$, we have $h=k+u$. Write $q-\chi=p^{k+a+u}B$
+with $B$ a unit at $p$. Use the new cyclotomic value
+\[
+      \chi+p^{k'+a+u}B',\qquad
+             B'\equiv B\,\frac{(x_p-c)/p^{k'}}{(n-c)/p^k}
+                                                  \pmod{p^u}.
+\]
+Again keep the action on roots of $\alpha$ by right
+multiplication with a pure cyclotomic change. The calculation
+of \S\ref{sec:transfer-order} at root level $a+u$ gives the
+desired primary equality for $x_p$. In particular the same
+calculation allows $k'<k$, because \emph{both} depths exceed
+the openness level. In each case choose the final cyclotomic
+value different from both signs. All the choices are simultaneous
+and need only finite precision.
+
+Now use \S\ref{sec:transfer-isolate} with $x$ for the index
+at $S$ and the given list for avoidance. This keeps the
+original parity and action on $F$. Chebotarev gives the
+positive lower density assertion, and the final adjustment
+modulo the new prime squared costs no prescribed digit at $S$.
+This proves the claim.
+
+\smallskip\noindent
+\textbf{Constant classes and computation.}
+For a prescribed further progression take a tuple in it at
+$S$ avoiding all the finitely many centers. Include its other
+modulus primes in the avoidance list. Each successive failure
+can use the same tuple, adding all previously used outside
+primes to the list. In particular the range on the further
+progression must be infinite for each of these classes, since
+finitely many Brauer classes have finite ramification support.
+
+If there was no failure outside $S$, the range on the residue
+is finite. By Theorem~\ref{thm:universal-norm} it is periodic
+there. To ensure constancy we refine by these periods. This
+refinement preserves the conclusion for the infinite-range
+classes, including the choice of $x$. We can include the new
+modulus primes outside $S$ in the avoidance list.
+
+All steps for choosing the original finite data use finite
+number field calculations. In particular an openness level
+can be found by finite search. Check that over $F$ the image
+trivial at level $H$ surjects onto the product of the
+level-$H$ congruence groups modulo level $H+1$. This is a
+test on a finite normal extension. It suffices because raising
+to $p$ induces the identity in the two additive coordinates
+from level $j$ to $j+1$ at $p$, for $j\ge2$, modulo the
+next level. For simultaneous lifting first isolate each prime
+by limits of powers as in \S\ref{sec:transfer-order}.
+Induction and closedness give the full kernel. Openness
+guarantees termination. For each bit on each residue search
+in parallel for a failure outside $S$ and a finite-range
+certificate as in Theorem~\ref{thm:universal-norm}, enumerating
+the possible constant classes as well. Exactly one search
+succeeds, and the latter gives the refinement and its answers.
+
+Apply this to all the fixed calls, splitting off the eventually
+periodic conditions. A second periodic table differing anywhere
+would differ throughout some progression, on which a further
+progression realizes the first table and yet another must
+realize the second. This proves uniqueness. The subprogressions
+of agreement can be chosen to omit any given finite set. In
+each basic open set in the profinite integers there is therefore
+a basic open subset disjoint from the exceptions.
+\end{proof}
+
+\subsection{What an automaton can accept among the exceptions}
+\label{sec:sparse-automatic}
+
+Now allow an automaton to pick \emph{any subset} of the
+exceptional set. Nowhere density alone would allow many
+digit choices, for instance all strings omitting one digit
+in base three. The control at the primes in $S$ gives a
+stronger restriction.
+
+\begin{thm}\label{thm:sparse-automatic}
+Let $E$ be the set of disagreements with the periodic
+sequence of Theorem~\ref{thm:periodic-table}. For every
+base $l\ge2$, each $l$-automatic subset of $E$ has at most
+$O((1+\log X)^r)$ members through $X$, for some fixed $r$.
+Its canonical digit strings lie in a finite union of languages
+\[
+                    w_0 u_1^* w_1\cdots u_r^* w_r
+\]
+with fixed words. In particular if the answer itself is
+automatic it differs from a periodic sequence by such a
+sparse automatic set.
+\end{thm}
+\begin{proof}
+Intersect with one progression of the final subdivision at
+a time. Use the index $n$ after the preliminary torsion
+subdivision, so that we still have a fixed congruence on
+$n$. Automatic sets pull back under fixed affine maps by
+the finite addition automaton. The count transfers back by
+the same linear substitution. The word assertion follows
+from the count by the automaton argument below in the original
+index.
+
+Trim a deterministic automaton on canonical expansions to
+the paths from start to acceptance. If in every strongly
+connected component each vertex has at most one outgoing
+edge inside the component, such a component is a cycle or a
+singleton. Enumerating paths between components and the
+entry and exit points gives the displayed finite union and
+the count by counting cycle repetitions.
+
+Otherwise we have two loops at one vertex beginning with
+different digits. Repeating them to equal length gives words
+$U,V$ of length $d$ with different values. There are fixed
+words $P,W$ such that all strings
+\[
+                    P\{U,V\}^*W
+\]
+are accepted. Put $L=l^d$ and
+$C=l^{|W|}([V]-[U])\ne0$, where brackets give digit values.
+Among strings with $k$ loops, choices of the positions of
+$V$ from the right give exactly the integers
+\[
+                  [P U^k W]+ C\sum_{j\in J} L^j,
+                       \qquad J\subseteq\{0,\ldots,k-1\}.
+\]
+We describe their possible simultaneous residues.
+
+At the primes dividing $l$ choose an infinite sequence of
+lower loops from the right, giving a limiting integer in
+each $\Z_p$. We can avoid any finitely many individual
+values in each coordinate. Indeed two different sequences
+give different limits at every such prime, since the first
+different term in the sum has strictly smaller valuation
+than every subsequent difference. At the other primes put
+$C_0$ equal to the largest positive divisor of $|C|$ prime
+to $l$. Restrict $k$ to one infinite class on which
+$[P U^k W]$ is constant modulo $C_0$. Such a class exists
+because appending $U$ permutes residues modulo $C_0$.
+At primes away from $l$, prescribe \emph{any} residues
+consistent with this one congruence.
+
+Every finite precision of these prescriptions occurs at
+arbitrarily large accepted integers. Fix enough lower loops
+to take care of the primes of $l$. For a prescribed modulus
+$D$ prime to $l$ the remaining positions in one class
+modulo the order of $L$ modulo $D$ contribute the same
+multiple of $C$ by a unit. Taking $k$ sufficiently large
+leaves at least $D$ such positions. Their subset sums
+therefore give every multiple of $\gcd(C,D)$ modulo $D$.
+
+In particular choose the coordinates at $S$ away from
+every center of Theorem~\ref{thm:periodic-table}, respecting
+the one congruence at $C_0$. They necessarily respect the
+final subdivision since all these words are accepted on
+the chosen progression. Include all primes of $l C_0$
+and of the subdivision outside $S$ in the avoidance list.
+The proof of that theorem now forces all the infinite-range
+bits to fail by congruences compatible with the chosen
+coordinates at $S$ and otherwise using fresh primes. The
+preceding residue calculation gives arbitrarily large
+accepted integers on which the periodic table is exact.
+This is impossible. The same two loops would give exponential
+growth in word length, so the count alone also excludes
+branching components before reindexing.
+\end{proof}
+
+For example the mixed bit has periodic answer zero, by the
+avoidance of odd inert primes. Its exceptions include
+$4^a5^b$ for all $a,b\ge0$. In any base the powers of at
+least one of $4,5$ have dense fractional logarithms. These
+cannot be contained in a language of the displayed form.
+Indeed normalized leading mantissas of unbounded words in
+such a language have only countably many possible limits.
+Pass to a subsequence on which each exponent is fixed or
+tends to infinity. The first unbounded repetition already
+determines the limit together with the fixed prefix.
+This gives another obstruction to automaticity without any
+estimate on the total number of successful primes.
+
+More generally, for any bit in this class invariant under
+simultaneous scaling of its index by a fixed power of $l$,
+exceptional sets exceeding all polylogarithmic bounds, or
+having uncountably many limiting leading mantissas in base
+$l$, suffice for multiplication over $(\N,+,V_l)$ by
+Theorem~\ref{thm:digit-extension}. The sparsity conclusion
+alone does not decide automaticity in the remaining case.

@@ -1,0 +1,7 @@
+C2 through C9: eight independent cycle lattices and 648 target-pair memberships
+  for C2, a generator and identity agree in the joined pattern but fail the finite reading
+S3 kernel: 19 basis loops generate the six-point diagonal, with noncommuting lifts
+C3 ⋊ Z with inversion: six-element detecting quotient and a nontrivial conjugation check
+  imposing common parity gives two folded states per side and a two-sheet join
+Positive-end relabelling: two folded projections and the join retain the correct shared-color swap
+General path obstruction: 160 edges, shared section and x² relator, 15 local joint histograms

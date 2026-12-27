@@ -1,0 +1,127 @@
+\section{The least side for a Hasse failure}\label{sec:six}
+
+How large a tensor is needed to conceal a rational failure from
+\emph{all} completions? We give a sharp answer for connected
+stabilizers. The lower bound was proved for lists in
+Theorem~\ref{thm:hasse}. No recurrence assumption entered it.
+
+\begin{thm}\label{thm:six}
+Over any number field, two three-site tensors with connected
+stabilizer and all dimensions at most five are equivalent if
+they are equivalent over every completion. In side six over
+$\Q$ there is a homogeneous two-register reading by unital
+products in a single geometric orbit with connected stabilizer
+for which every local comparison succeeds, while the rational
+comparison reads oddness of $v_2(n)$ at time $n\ge1$.
+\end{thm}
+
+\subsection{A six-dimensional product}
+
+Put $d_1=5,d_2=29,d_3=145$, let $E_r=\Q(\sqrt{d_r})$ and use
+the biquadratic field $K$ of \S\ref{sec:norm}. Write $N_r$
+for the norm from $E_r$. For any $t\in\Q^\times$,
+\begin{equation}\label{eq:multinorm}
+ t^2\in N_{K/\Q}K^\times
+   \iff t\in\prod_{r=1}^3 N_r E_r^\times .
+\end{equation}
+Indeed one direction follows by taking norms of the three
+embedded factors. For the other, if $N_{K/\Q}w=t^2$,
+Hilbert 90 gives $N_{K/E_3}w=tv/\bar v$ for $v\in E_3^\times$.
+Write $w/v=x+y\sqrt{d_3}$ with $x,y\in E_1$. Its relative norm
+to $E_3$ is rational, giving $x\bar y+\bar x y=0$. If $x\ne0$
+then $y/x\in\Q\sqrt{d_1}$, so $w/v\in E_1^\times E_2^\times$.
+This also holds if $x=0$ since $\sqrt{d_3}=\sqrt{d_1}\sqrt{d_2}$.
+Taking relative norms gives \eqref{eq:multinorm}.
+
+Use the sites $E_r\oplus K$, with geometric labels
+\[
+    (x_i,X_{jk}),\qquad (y_j,Y_{ik}),\qquad (z_k,Z_{ij}),
+             \qquad i,j,k\in\{1,-1\}.
+\]
+Each sign indexes the embeddings of its quadratic field, so
+any two signs index the embeddings of $K$.
+On these labels the tensor $M_t$ has coefficients
+\[
+\begin{array}{c|c}
+ (X_{jk},y_j,z_k),\ (x_i,Y_{ik},z_k) & 1\\
+ (x_i,y_j,Z_{ij}) & t\\
+ (X_{jk},Y_{i,-k},Z_{-i,-j}) &
+       \lambda_{ijk}=1+i\sqrt5+j\sqrt{29}+k\sqrt{145}.
+\end{array}
+\]
+All other entries are zero. These coefficients descend by
+equivariance. Every vertex occurs and any two labels from an
+edge determine its third, proving conciseness.
+
+We prove that the full geometric stabilizer is the connected
+five-dimensional diagonal torus described below. In the Lie
+algebra, look at the off-support entry $(x_i,Y_{ik},Z_{ij})$.
+It cannot receive a contribution by changing the first label
+of an all-capital triple, whose other two first indices are
+opposite. Thus the coefficients mapping $y_j$ to $Y_{ik}$
+and $z_k$ to $Z_{ij}$, with the former multiplied by $t$,
+sum to zero. Writing the three coefficients as $a,b,c$ in site order,
+the three off-support equations are
+\[
+                 tb+c=ta+c=a+b=0.
+\]
+Thus all three entries vanish. A change in
+the opposite direction on an all-capital triple now contributes
+alone, so it too vanishes.
+
+The first three types of triples force the endomorphism on
+each capital block to be the negative sum of the transpose
+actions on its two lowercase indices. In the all-capital terms,
+create an equal pair of signs from an opposite one, leaving
+the other pairs opposite. The coefficient is a lowercase
+off-diagonal entry times the sum of two neighboring $\lambda$'s.
+This sum is nonzero by independence of the four field basis
+elements. Thus every infinitesimal stabilizer is diagonal.
+
+For a diagonal stabilizer, each capital scalar is the inverse
+product of the two corresponding lowercase scalars. On the
+all-capital triples the resulting multiplier is the inverse
+product of all six lowercase scalars. Requiring product one
+therefore gives the entire identity component. Its six weights
+at each site are distinct. Any comparison normalizes this same
+torus, hence is monomial. Support degrees four and three
+distinguish the lowercase and capital labels. The first three
+types of triples then force the permutations to come from
+three independent sign flips. The last type forces the list
+of $\lambda$'s to agree up to one common factor after these
+flips. Its sum is eight, forcing factor one. Pairwise
+distinctness kills all flips.
+
+It follows that all $M_t$ are geometrically equivalent. In a
+comparison of $M_t$ to $M_1$ the lowercase scalars must have
+product $t^{-1}$, as the $Z$-block scalars now include an
+extra factor $t^{-1}$. Over $\Q$ the lowercase scalars come in
+three conjugate pairs, giving exactly \eqref{eq:multinorm}.
+At every completion one of the three quadratic algebras
+splits, so this product of norms is unrestricted there.
+
+Finally view $M_t$ as a bilinear map $A\times B\to C$ by
+dualizing sites as necessary. There are rational vectors
+$a\in A,b\in B$, supported on their capital blocks, with
+$f=M_t(a,-)$ and $g=M_t(-,b)$ invertible and independent of $t$.
+Indeed in split coordinates take the capital matrix supported
+on the diagonal with nonzero diagonal entries. The resulting
+slice is a weighted permutation on both blocks. This proves
+nonvanishing of the determinant polynomials, hence rational
+existence. For explicit choices take the rational capital
+vectors with embedding values $X_{jk}=1+jk\sqrt5$ and
+$Y_{ik}=1+ik\sqrt{29}$. In the split ordering with $+$ before $-$ and lowercase
+before capital, their two slice determinants are respectively
+$58,91$ modulo $109$ at the roots $21,47$ of $5,29$.
+Put
+\[
+       P_t(s,s')=M_t(g^{-1}s,f^{-1}s') .
+\]
+This product on $C$ has fixed two-sided unit $M_t(a,b)$ and
+entries affine in $t$. Take $C_nP_{D_n/C_n}$ and compare to
+$P_1$. Theorem~\ref{thm:parity} proves the positive assertion
+of Theorem~\ref{thm:six}.  The same bit is read by any fixed
+odd degree. Indeed taking norms down from a successful field of
+odd degree $d$ puts $t^d$ in the same product of norm groups,
+which contains every square. Every even degree works by taking
+an extension of $E_1$.

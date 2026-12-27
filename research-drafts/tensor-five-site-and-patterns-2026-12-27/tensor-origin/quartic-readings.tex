@@ -1,0 +1,111 @@
+\subsection{The fixed-target boundary for a nontrivial Hasse kernel}
+\label{sec:quartic-readings}
+For a tuple with values in a number field, a linear reading
+means one rational linear reading for each coordinate in
+a fixed basis.
+
+\begin{cor}\label{cor:quartic-reading}
+Suppose a fixed rational target, possibly a list, has a
+site of dimension five and the identity component of its
+stabilizer has nontrivial localization kernel. Use semisimple
+unit spectrum. Up to splitting into progressions and finite
+changes, the global bit is a finite disjunction of
+\[
+                          t(n)\in N_{K/\Q}K^\times
+\]
+for one fixed locally cyclic biquadratic or alternating
+quartic field, with nonvanishing scalar linear readings
+$t(n)$. Here locally cyclic refers to the normal closure.
+For a connected target on a geometric orbit one test
+suffices, and the same test works over all completions.
+Constant answers are allowed.
+
+For the biquadratic case, when another dimension is below
+eleven the reading can be taken in one of two forms, fixed
+throughout all branches, for a fixed quadratic subfield $E$.
+\begin{enumerate}
+\item $t(n)=N_{E/\Q}u(n)$ for an $E$-valued reading,
+as is necessary at $(5,6,6)$.
+\item $t(n)=N_{K/E}z(n)$ for a $K$-valued reading with
+the displayed norm rational at every sample.
+\end{enumerate}
+Conversely any finite menu of the unrestricted tests with
+fixed $K$ can be read on separate progressions with one
+connected target in the formats of Corollary~\ref{cor:quartic-full}.
+For the two restricted forms one can use the respective
+minimal formats of \eqref{eq:quartic-566} and
+Theorem~\ref{thm:quartic-second}, including the pair
+and each of the two single-tensor formats. All converse
+constructions preserve the individual local tests on the
+corresponding progressions. Neither direction requires
+increasing the multiplicative rank of the spectrum.
+\end{cor}
+
+\begin{proof}
+Use the component sections on reindexed tori from
+\S\ref{sec:progressions}. With a connected stabilizer the
+geometric transporter itself gives the torsor and no finite
+component cover is needed. Apply the projection and
+Theorem~\ref{thm:quartic-image} over the function field
+on each branch. Below eleven the single essential block
+orbit has degree-one simple factors, so its restriction
+applies over this field too. Vanishing of its cyclic
+algebra gives the required norm representative over the
+function field. In the second case this is an element of
+the quartic algebra with relative norm equal to the given
+base scalar. Spread out the identities and torsor
+isomorphisms as in Theorem~\ref{thm:compress}. Clear a
+common base denominator by its fourth power on $t$, or
+by its square on $u,z$. This preserves the class over
+every extension. The resulting regular functions give
+linear readings by the same torus argument.
+
+Use \eqref{eq:quartic-pencil} for the unrestricted converse.
+In the first restricted case take the six-space pencil with
+the first arrows multiplied by the two entries of $u$,
+as in \eqref{eq:outer-norm}. The proof there uses only
+the two independent quadratic generators and works for
+every biquadratic $K$ with the specified subfield.
+
+In the second case, for the two oriented cycles of
+\S\ref{sec:quartic-second}, the pairs $(\nu,i)$ form two
+regular four-element Galois orbits. On one orbit multiply
+the arrows by the embedding coordinates $z_i$, leaving
+the other orbit alone. In either orientation the product
+of the four coefficients is $N_{K/E}z=t$, since the
+two chosen colors in that orientation differ by $\sigma$.
+Thus diagonal propagation against the old target requires
+exactly $\prod h_i=t$. For the pair use the same modification
+in both tensors. For the extra rectangular block keep the
+five rows unchanged. In either construction, for given
+$h_i$ of the prescribed product the choices of diagonal
+intertwiners on the two cycles form a torsor under the two
+permuted scalars, soluble by Hilbert 90. The rest of the
+proof forcing the identity permutation still applies,
+since both determinants have the same new coefficient $t$.
+
+On the two twelve-spaces the block and the $\tau$-pair
+together index the four embeddings of $K$, since their
+stabilizers on colors are distinct order-two subgroups.
+Multiply the first arrows of that pair in that block by
+the corresponding coordinate of $z$. The product of the
+two multipliers in either block is $t$. The ordered ratios
+are unchanged and the determinant constants have both
+been multiplied by $t$. The same similarity calculation
+therefore gives $\prod h_i=t$, with the two scalar choices
+descending as before. These constructions work over every
+extension. Interleave a finite menu as in
+Theorem~\ref{thm:compress}.
+\end{proof}
+
+In particular for one connected comparison with \emph{all}
+samples locally equivalent to the fixed target in $(5,6,6)$,
+the arithmetic question is exactly the following scalar
+problem. Can one fixed locally cyclic biquadratic field and
+one fixed quadratic subfield give a finite menu of type~1
+with every displayed scalar locally a quartic norm everywhere,
+whose global answers with addition define multiplication?
+A positive answer gives a single comparison by interleaving.
+A negative answer excludes the whole format, since with
+trivial localization kernel every global answer would be
+affirmative.

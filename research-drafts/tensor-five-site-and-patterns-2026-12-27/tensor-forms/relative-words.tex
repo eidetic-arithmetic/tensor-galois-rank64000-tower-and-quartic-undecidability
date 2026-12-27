@@ -1,0 +1,444 @@
+\section{Approximating words over a common reading}\label{rw:chapter}
+
+We prove a lifting result with a single common alphabet of colors.
+This alphabet can be arbitrarily large.  The point is to approximate
+a profinite solution in a finite nilpotent group while satisfying
+the equations to a prescribed relative depth \emph{over the whole
+free group on the colors}.  We will use it also when different
+comparisons have different common readings.
+
+Take a finite connected diagram of nonempty alphabets $X_i$ and
+letter maps.  For each $i$ let $q_i:X_i\to Y$ be a map to the same
+finite alphabet, with $q_j f=q_i$ for each arrow $f:X_i\to X_j$.
+Surjectivity is unnecessary.  Write
+\[
+                  N_i=\ker(E(X_i)\to E(Y)).
+\]
+For $d\ge1$ call ordinary odd words $v_i$ compatible to depth $d$
+over $Y$ if
+\begin{equation}\label{rw:relative}
+         f(v_i)v_j^{-1}\in\gamma_d N_j\qquad(f:i\to j).
+\end{equation}
+In particular their projected words on $Y$ agree exactly.  To
+specify a finite nilpotent reading at a variable, fix an origin
+letter $o_i\in X_i$ and a homomorphism $\rho_i:E(X_i)\to B_i$ to
+a finite nilpotent group.  Read $v_i$ as $\rho_i(v_i o_i^{-1})$.
+
+\begin{thm}\label{rw:common}
+Suppose $\widehat w_i\in\widehat O(X_i)$ are compatible profinite
+words.  For every $d\ge1$ and every choice of finite nilpotent
+readings there are ordinary words $v_i$ compatible to depth $d$
+over $Y$, with exactly the same finite readings as the
+$\widehat w_i$.
+\end{thm}
+
+We will use the coset argument of Theorem~\ref{nw:test} in the
+following form.  In a finite diagram of homomorphisms between
+finitely generated nilpotent groups, comparisons of specified
+images, also with fixed translates, are simultaneously solvable
+if they are solvable in the profinite completions.  Indeed use
+two copies of the target of every comparison and intersect the
+coset of simultaneous readings with the product of the diagonals.
+For a finite target one can likewise prescribe the exact value
+of a reading.  A solution in the pro-$p$ completions for every
+prime $p$ suffices, since finite nilpotent groups are the products
+of their Sylow subgroups.
+
+\subsection{Words of total exponent zero}\label{rw:cyclic}
+
+Write $F(T)$ for the full free group on $T$, $K(T)$ for the
+kernel of the exponent sum $F(T)\to\Z$, and use the inverse limit
+of the finite nilpotent quotients as the pronilpotent completion.
+The next argument converts compatible words in this completion
+to ordinary words with agreement modulo $\gamma_d K(T)$.
+
+\begin{lem}\label{rw:mask}
+Let $T_i$ be a finite diagram of finite sets, possibly empty.
+Suppose $z_i$ are compatible elements of the pronilpotent
+completions of $F(T_i)$ with total exponent zero in
+$\widehat{\Z}$.  Fix $d\ge1$ and homomorphisms
+$\eta_i:F(T_i)\to B_i$ to finite nilpotent groups.
+There exist ordinary words $a_i\in K(T_i)$ with
+\[
+       \eta_i(a_i)=\eta_i(z_i),\qquad
+       f(a_i)a_j^{-1}\in\gamma_d K(T_j)\quad(f:i\to j).
+\]
+\end{lem}
+\begin{proof}
+The tuples of ordinary words satisfying just the exponent and
+comparison conditions form a subgroup.  Its image in
+$B=\prod_i B_i$ is therefore the product of its Sylow projections.
+It suffices to prove the assertion when $B$ is a finite $p$-group,
+using the pro-$p$ images of the $z_i$.
+
+Let $m=p^b$, and put $k=m/p$.  We will choose $b$ large.
+Write $K_m(T)$ for the kernel of exponent sum modulo $m$.
+Its pro-$p$ completion is the corresponding subgroup in the pro-$p$
+completion of $F(T)$.  Indeed $K_m(T)$ is normal of $p$-power index.
+Intersecting the finitely many conjugates of any normal subgroup
+of $p$-power index in it gives a normal subgroup of $p$-power
+index in $F(T)$.  Thus we can read all $z_i$ in the pro-$p$
+completions of the $K_m(T_i)$, still compatibly.
+
+For a vector $\epsilon\in\{0,1\}^m$ use the following homomorphism
+\[
+               s_\epsilon:K_m(T)\longrightarrow F(T).
+\]
+Follow the exponent sum modulo $m$ starting at zero.  On a positive
+letter $x$ crossing from $j$ to $j+1$ output $x^{1-p\epsilon_j}$,
+and on a negative letter crossing the same edge backwards output
+its inverse.  The reverse traversal cancels, concatenation of
+loops gives multiplication, and the construction respects every
+letter map.  If $\sum_j\epsilon_j=k$, the image lies in $K(T)$.
+Indeed a loop has the same net number of traversals on each edge
+of the oriented cycle and $\sum_j(1-p\epsilon_j)=0$.
+
+For such an $\epsilon$ the tuple
+\[
+                 b(\epsilon)
+                  =\big(\eta_i(s_\epsilon(z_i))\big)_i\in B
+\]
+belongs to the subgroup of attainable readings in the first
+paragraph.  To see this, seek $u_i\in K_m(T_i)$ whose comparisons
+hold modulo $\gamma_d K_m(T_j)$ and whose $\eta_i s_\epsilon$
+readings equal the indicated entries.  The $K_m(T_i)$ are
+finitely generated free groups.  Passing to the product of their
+class-$(d-1)$ quotients and the finite reading groups, use the
+coset argument above.  The pro-$p$ solution is given by the $z_i$,
+and at every other prime the identity suffices.  For the ordinary
+solution obtained, $a_i=s_\epsilon(u_i)$ works by the image
+containment and naturality of $s_\epsilon$.
+
+It remains to get $\epsilon=0$.  Use the group algebra
+$\mathbb F_p[B]$ with basis $[b]$ for $b\in B$.  Its augmentation
+ideal is nilpotent.  For example, divide out successively by a
+central element $c$ of order $p$ and use $([c]-1)^p=0$ for the
+kernel generator.  Fix $D$ such that the $(D+1)$st power of
+this ideal vanishes.  For \emph{all} $\epsilon$, the basis vector
+$[b(\epsilon)]$ is a multilinear polynomial of degree at most $D$
+in the bits.  Indeed approximate each $z_i$ by one ordinary
+element of $K_m(T_i)$ giving the same readings for all finitely
+many $\epsilon$.  For each traversal the output in the group
+algebra is $1$ plus an affine function of a single bit with
+values in the augmentation ideal.  Multiply these factors, and
+use $\epsilon_j^2=\epsilon_j$.
+
+Choose $b$ so $k>D$.  Sum $[b(\epsilon)]$ over the vectors of
+weight $k$ supported in a fixed set of $k+D$ positions.  The
+constant monomial is counted $\binom{k+D}D=1\bmod p$ times.
+A nonconstant monomial supported there on $r\le D$ positions
+is counted $\binom{k+D-r}D=0\bmod p$ times.  These congruences
+follow from $(1+x)^k=1+x^k$ over $\mathbb F_p$.  Hence the sum
+equals $[b(0)]$.  Every summand is a basis vector in the
+attainable subgroup, so $b(0)$ also belongs to it.  Since $s_0$
+is the inclusion this proves the lemma.
+\end{proof}
+
+\subsection{Separating the colors integrally}\label{rw:blocks}
+
+We record the free group decomposition needed to use
+Lemma~\ref{rw:mask}.  For each colored alphabet $q:X\to Y$ use
+a list of bracketed strings $\lambda$ of colors.  The length is
+$|\lambda|$, and
+\[
+       T_\lambda(X)=
+          \prod_{\text{positions }j\text{ of }\lambda}
+                          q^{-1}(\lambda_j).
+\]
+A tuple gives a bracketed commutator of its letters, using the
+bracketing of $\lambda$, hence a homomorphism
+$\psi_\lambda:F(T_\lambda(X))\to F(X)$.
+The list will depend just on $Y$, with finitely many strings
+of each length.
+
+\begin{lem}\label{rw:split}
+One can choose the ordered list so that in the pronilpotent
+completion every element has a unique expansion
+\[
+                    \prod_\lambda \psi_\lambda(z_\lambda),
+\]
+in the indicated order, where $z_\lambda$ belongs to the
+pronilpotent completion of $F(T_\lambda(X))$.  The factors are
+natural under all letter maps preserving the colors.  If the
+element maps to the identity on $Y$, every $z_\lambda$ has
+total exponent zero.
+\end{lem}
+\begin{proof}
+Here are the details of the integral Lie algebra calculation.
+Write $L(V)$ for the free Lie algebra on a free abelian group $V$.
+Use the elimination identity
+\[
+ L(A\oplus B)=L(A)\ \oplus\
+      L\bigg(\bigoplus_{r\ge0}A^{\otimes r}\otimes B\bigg)
+\]
+of abelian groups.  The generators of the second summand map to
+$[a_1,[a_2,\ldots,[a_r,b]\ldots]]$.  To verify this, let $A$ act
+on the second summand by derivations prefixing a tensor on its
+generators.  Extend to an action of $L(A)$ and form the semidirect
+product.  The map from $L(A\oplus B)$ to this product is onto
+since the displayed brackets give all the new generators.  The
+inverse sends those generators to the displayed brackets, respecting
+the action by construction.
+
+Start with one summand of $\Z[X]$ for each color, of weight one.
+At each step take a summand of least weight as $A$ and all the
+others as $B$.  Output $A$ with its bracketing and continue with
+the summands of $\bigoplus_{r\ge0} A^{\otimes r}\otimes B$, keeping
+each old summand of $B$ separate and adding weights in tensors.
+Choose all ties formally on colors, even for empty fibers.  Through
+any fixed weight this process is finite, since new summands with
+$r>0$ have strictly greater weight than the removed one.  It gives
+a direct sum decomposition of $L(\Z[X])$ by the Lie algebras on
+$\Z[T_\lambda(X)]$, with degrees multiplied by $|\lambda|$.
+
+For completeness, in a free group the degree-$n$ quotient of the
+lower central series is the degree-$n$ part of this integral
+free Lie algebra.  Commutators give a surjection from the latter,
+and the degree-$n$ term of the Magnus expansion $x\mapsto 1+X_x$
+composes with it to the inclusion into the tensor algebra, by
+the Poincar\'e--Birkhoff--Witt theorem.  On passing to the profinite
+completions of the free nilpotent quotients the central layers
+are the same free abelian groups tensored with $\widehat{\Z}$.
+Indeed the closure of the last central layer is the kernel on
+passing down one class, and its full topology is induced since
+every subgroup of finite index in the layer is closed by the
+nilpotent subgroup argument in Theorem~\ref{nw:test}.
+
+Now work through class $n$ in these completions.  A string of
+weight $r\le n$ uses the factor group through class
+$\lfloor n/r\rfloor$, since its generators map into $\gamma_r$.
+Induct on $n$.  The possible changes of all factors fixing the
+previous class are central in the target and give precisely the
+degree-$n$ direct sum just proved.  Thus one lifts the expansion
+uniquely from the preceding class, starting with the trivial
+class.  Taking the inverse limit proves the expansion, as each
+finite nilpotent quotient has finite class.  Naturality follows
+from the same bracketing and uniqueness.  On $Y$ with its identity
+color map each tuple set has one letter.  Projection to this
+alphabet therefore records the exponent of each factor, proving
+the last assertion.
+\end{proof}
+
+\subsection{Lifting a single common reading}\label{rw:lift}
+
+\begin{proof}[Proof of Theorem~\ref{rw:common}]
+All the projected $\widehat w_i$ have the same value
+$\widehat u\in\widehat O(Y)$.  Call $y\in Y$ available if the
+diagram restricted to the fibers $q_i^{-1}(y)$ admits compatible
+profinite odd words.  We first show that $\widehat u$ lies on
+the available colors.
+
+If $\widehat u$ is outside the closure of $F(Y\setminus\{y\})$
+in $\widehat{F(Y)}$, take a finite quotient distinguishing it
+from that subgroup.  On the directed Cayley graph the signed
+path chain of $\widehat u$ modulo two must have nonzero coefficient
+on some edge labeled $y$.  Otherwise the boundary would put the
+endpoint in the component of the identity using just the other
+colors, as in Lemma~\ref{cw:fixed}.  On each $X_i$ follow this
+finite graph by the color map and retain just the letters crossing
+that particular edge, in either direction.  They give compatible
+profinite words on $q_i^{-1}(y)$ of odd exponent modulo two.
+Indeed the operation respects free cancellation.  It is continuous
+in the completions since in any finite output group one can
+record the output from every possible starting vertex and the
+permutation of the vertices, a finite wreath product.
+
+These retained words need not alternate.  Pass to the free product
+of copies of the group of order two, one for each letter.  Its
+even subgroup is canonically the even alternating group, by
+$xx'^{-1}\mapsto xx'$.  For example with a chosen origin $b$ the
+free product is the semidirect product of the free group on
+$xb$ for $x\ne b$ with the involution $b$ inverting each of those
+generators.  The even subgroup has index two and its full profinite
+topology is induced.  Thus an odd element in this completion gives
+a profinite odd alternating word naturally under all letter maps.
+This proves availability of $y$.  Intersect the resulting free
+factors for the unavailable colors, as in Lemma~\ref{cw:fixed}.
+The available set is nonempty and contains the support of
+$\widehat u$.
+
+For each available $y$ choose compatible profinite odd words
+$\widehat b_i^y$ in its fibers.  Substitute these for the colors
+in $\widehat u$, obtaining a compatible tuple $\widehat c_i$.
+The elements
+\[
+             z_i=\widehat w_i\widehat c_i^{-1}
+                      \in\widehat E(X_i)
+\]
+are compatible and project to the identity in $\widehat{F(Y)}$.
+
+First replace each $\widehat b_i^y$ by ordinary fiber words $b_i^y$
+satisfying the comparisons modulo $\gamma_d$ of the even fiber
+groups and retaining their finite readings in $B_i$.  This is the
+nilpotent coset argument above, applied separately in each color.
+The fiber groups lie in $N_i$.  Thus substituting the $b_i^y$
+in any ordinary odd word on the available set gives words
+compatible to depth $d$ over $Y$.  Choose that word sufficiently
+close to $\widehat u$ to recover the finite readings of all
+$\widehat c_i$.  Denote the resulting ordinary words by $c_i$.
+Here and below, evaluation of an alternating product with odd words
+as letters uses just their readings at the same origin.
+
+Choose one available color $y_0$, and set $b_i=b_i^{y_0}$.  The
+homomorphisms
+\[
+               r_i:F(X_i)\longrightarrow E(X_i),\qquad
+                              x\longmapsto x b_i^{-1}
+\]
+fix $E(X_i)$ pointwise.  They commute with the diagram maps
+modulo $\gamma_d N_j$ on an arrow to $j$, since the chosen
+origins agree to that depth.  On colors they induce the same
+substitution $y\mapsto y y_0^{-1}$ at every vertex.
+
+Apply Lemma~\ref{rw:split} to the pronilpotent images of the
+$z_i$ in the full free groups.  For each $\lambda$ its tuple
+words are compatible under the diagram maps and have exponent
+zero.  Keep the finitely many strings through the maximum
+nilpotency class of the $B_i$.  For each, use Lemma~\ref{rw:mask}
+with finite homomorphisms $\rho_i r_i\psi_\lambda$.  This gives
+ordinary tuple words of total exponent zero with the required
+finite images.  Evaluate them by $r_i\psi_\lambda$.  At a fixed
+vertex every tuple letter has the same image on colors, so the
+exponent kernel maps into $N_i$.  Consequently the error
+$\gamma_d K(T_\lambda(X_j))$ allowed by Lemma~\ref{rw:mask}
+maps into $\gamma_d N_j$.  The possible change of origin along
+an arrow is already in this same subgroup.
+
+The product of these evaluated words in the expansion order
+therefore gives an ordinary even tuple compatible to depth $d$,
+with exactly the finite readings $\rho_i(z_i)$.  Multiplication
+on the right by $c_i$ proves the theorem.
+\end{proof}
+
+\section{A terminating test for overlapping rows}\label{rw:rows}
+
+Here is an application of Theorems~\ref{cu:simultaneous} and
+\ref{rw:common}.  There is no bound on the number of letters or
+the number of positions in a row.  In particular the test works
+when each two-position projection graph has \emph{at most two}
+components, with no additional hypotheses in that case.
+
+Use the presentation in \S\ref{nw:presentation} with nonempty
+$Y_i^*$.  Regard the row words $w_a$ on $R_a$ and the variable
+words $v_i$ on $Y_i^*$ as the unknowns.  At position $l$ of row
+$a$ we have the equation
+\begin{equation}\label{rw:occ}
+                    f_l(w_a)=g_l(v_i)
+                     \qquad\text{on }Y_{a,l},
+\end{equation}
+where $f_l$ is projection and $g_l$ inclusion.  Suppress the row
+index when unambiguous.  For every $m\ne l$ record the map
+$h:Y_{a,l}\to Z_{lm}$ to the components of the two-position
+graph in \S\ref{cu:row}, omitting one-element targets.  Thus
+each record has a target $Z$ and two induced readings $h f_l$,
+$h g_l$ at the unknowns in \eqref{rw:occ}.
+
+At each unknown collect all the nonconstant partitions induced by
+its readings.  When two records give the same nonconstant
+partition at that unknown, identify their colors as read there.
+More precisely identify the values of the two reading maps on
+each letter, leaving colors outside their images alone.  Use
+the equivalence relation generated by all these identifications
+on the disjoint union of the records' targets.  A connected
+component of records uses all identifications linking them.
+
+\begin{thm}\label{rw:test}
+Suppose the following conditions hold.
+\begin{enumerate}
+\item At each unknown any two distinct collected partitions have
+      indiscrete common coarsening, meaning that the equivalence
+      relation generated by their two relations has one class.
+\item No two distinct colors of one record have been identified.
+\end{enumerate}
+Then existence of compatible profinite odd words is equivalent to
+existence of compatible ordinary odd words and is decidable.
+If all $|Z_{lm}|\le2$, there is a decision procedure whether or
+not the second condition holds.
+\end{thm}
+
+For example, the first condition allows different large quotient
+alphabets at one unknown whenever each pair of the corresponding
+readings has connected bipartite graph.  The comparison on a
+single such quotient can still be a full free group comparison.
+
+\begin{proof}
+Suppose a compatible profinite tuple is given.  In one connected
+component of records let $Y$ be the quotient of their color sets
+by the identifications.  Each record's colors embed into $Y$ by
+condition 2.  Use a copy of an unknown for each of its distinct
+nonconstant partitions in the component.  Each occurrence of a
+constant map can use its own copy.  The two arrows of every record
+in \eqref{rw:occ} go from the corresponding copies to a fresh
+copy of $Y_{a,l}$.  All these maps are over $Y$ by construction.
+The given profinite words and their common readings on the
+$Y_{a,l}$ give a compatible profinite tuple for this diagram.
+One can take connected components separately.
+
+Choose $d\ge1$ at least $2^{r_a-2}$ for every row of arity
+$r_a\ge2$.  Choose $D$ at least $b_{s+1}(d)$ of
+Theorem~\ref{cu:simultaneous} at every unknown with $s$ distinct
+nonconstant partitions.  Use the absolute quotients $E/\gamma_D E$
+on all alphabets.  For each component of records take the image
+in these quotients of all ordinary tuples satisfying
+\eqref{rw:relative} at depth $d$ on its diagram, keeping the
+readings at the copies of the unknowns.  This image is a coset
+of a subgroup in a finitely generated nilpotent group, since
+\eqref{rw:relative} imposes equalities in group quotients on
+odd words.  It is nonempty by Theorem~\ref{rw:common}.  The
+same theorem for all finite quotients puts the absolute readings
+of the original profinite words in the closure of this coset.
+
+We can therefore choose a single ordinary representative at each
+unknown so that its absolute readings lie simultaneously in
+all the specified images, with the repetitions prescribed by
+the copies, and all equations \eqref{rw:occ} hold in the absolute
+quotients.  Indeed use the coset intersection argument in
+Theorem~\ref{nw:test} on the product of all the images and the
+pairs of absolute equation targets, imposing repeated readings
+by one simultaneous homomorphism per unknown.  The original
+profinite words supply the point in the closures.  Choose
+ordinary tuples giving the selected component images.
+
+Fix an unknown.  Its chosen representatives in all nonconstant
+partitions and its single absolute representative agree modulo
+$\gamma_D E$.  The kernels $K_i$ for the partitions have
+$K_iK_j=E$ for distinct partitions by condition 1.  Add the
+kernel $E$ for the absolute representative.  By
+Theorem~\ref{cu:simultaneous} one word agrees with all these
+representatives modulo the respective $\gamma_d K_i$, and
+with the absolute representative modulo $\gamma_d E$.  The
+latter also suffices for every constant occurrence.  Do this
+independently at each unknown.
+
+Now at each position the discrepancy in \eqref{rw:occ} lies in
+$\gamma_d\ker(E(Y_{a,l})\to E(Z_{lm}))$ for every $m\ne l$,
+by the recorded equations and the fact that the color sets
+embed.  For a one-element $Z_{lm}$ this follows from absolute
+agreement.  Thus the discrepancies belong to the groups $B_l$
+in \S\ref{cu:row}.  That result allows correction of every
+row word to give the required projections exactly.  A row with
+one position lifts by surjectivity.  This proves existence
+of ordinary words.  The reverse implication is immediate.
+Interleaving enumeration of ordinary solutions and finite
+quotients witnessing failure now gives a terminating procedure.
+
+Finally if every $|Z_{lm}|\le2$, condition 1 always holds.
+Each identification between two records uses a nonconstant
+binary partition and therefore a bijection.  Failure of
+condition 2 gives a chain returning to a binary alphabet with
+its letters interchanged.  In a profinite solution the projected
+odd words agree along the chain.  The two signed counts at that
+alphabet would be equal with sum one modulo two, an impossibility.
+So in this case failure of condition 2 gives a negative answer
+directly.
+\end{proof}
+
+In the zero-class tensor application Theorem~\ref{cw:main} and
+\S\ref{nw:presentation} give the corresponding terminating
+cancellation test.  For arbitrary larger quotient alphabets
+two distinct partitions at an unknown can themselves have a
+nontrivial common coarsening.  The final simultaneous lifting
+step would then require relative agreement over that coarsening.
+The approximation in Theorem~\ref{rw:common} guarantees absolute
+finite nilpotent readings and does not assert this additional
+agreement.

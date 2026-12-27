@@ -1,0 +1,136 @@
+\section{Changing factors on the fixed paths of a regular cover}
+\label{fco:section}
+
+We give a linear span calculation on regular covers.
+It allows independent variation of transition labels
+along the paths, while preserving a prescribed label
+on each exposed argument of an occurrence graph.
+This will remove the uniqueness test in
+Theorem~\ref{ltw:main}.
+
+Let $C$ be a finite set, acted on by a finite group
+$\Pi$, with $C^\Pi\ne\varnothing$. Give the two-vertex
+graph with one edge for each $c\in C$ the indicated
+action. All edges point from negative to positive.
+Write $Z_n^\pm$ for the two sets of states in the
+regular cover based on the negative side, at level $n$
+of \S\ref{tp:chapter}. Write $Z$ for the inverse limit
+of these unions with its two sides. The step on $c$ from
+a negative state $x$ gives the positive state $xc$ by
+right concatenation. Use continuous functions with values
+in discrete sets. In particular each function on $Z$
+then factors through some level.
+
+Let $K$ be a finite abelian group with $\Pi$-action,
+and $\lambda:K\to\mu_m$ a homomorphism. Choose an
+equivariant list $d_c\in K$. In $C^\Pi$ specify a
+subset $J$. For each $c\in C^\Pi\setminus J$ choose
+$h_c\in K^\Pi$ with $\lambda(h_c)\ne1$.
+
+\begin{lem}\label{fco:span}
+On $Z^\Pi$, the space of continuous $F$-valued
+functions $w$ satisfying
+\begin{equation}\label{fco:condition}
+     w(xc)=\lambda(d_c)w(x)\qquad(c\in J,\ x\text{ negative})
+\end{equation}
+is spanned over $F$ by restrictions of $\lambda(W)$
+for continuous equivariant functions $W:Z\to K$
+satisfying, on \emph{all} negative states $x$,
+\begin{equation}\label{fco:steps}
+   W(xc)W(x)^{-1}\in
+    \begin{cases}
+      d_c\{1,h_c,h_c^{-1}\}& c\in C^\Pi\setminus J,\\
+      \{d_c\}&\text{otherwise}.
+    \end{cases}
+\end{equation}
+The choice of exponent of $h_c$ can be made by
+a continuous $\Pi$-invariant function of $x$.
+\end{lem}
+\begin{proof}
+Start with $W_0$ on paths from the base given by
+multiplying the $d_c$ and using inverses on reverse
+edges. This is well defined and continuous since the
+reading uses a finite group. It is equivariant, with
+ratios $d_c$.
+
+For $S\subseteq C$ say that two states in $Z$ are
+equivalent for $S$ if joined by a profinite path on $S$,
+meaning the limit of paths using only $S$. The difference
+of the two paths from the base must then be such a path.
+This equivalence is the intersection of the pullbacks of
+ordinary component equivalences for $S$ at finite levels.
+Indeed any finite collection of levels can be tested at
+one larger level, and compactness of the closed sets
+of paths gives the assertion. Thus inequivalent points
+are separated by clopen saturated sets, already at some
+finite level.
+
+The intersection of the equivalences for $S_1,S_2$
+is the equivalence for $S_1\cap S_2$. To see this record
+paths in the free profinite group on $C$, injectively
+for given endpoints as in \S\ref{ipa:regular}.
+A word in both closed subgroups on $S_1,S_2$ is in
+that on their intersection, by the retraction killing
+letters outside $S_1$. If the intersection is nonempty,
+replace every letter outside it by one in it. This fixes
+the word and shows it is the limit of paths on the
+intersection with the required endpoints. For empty
+intersection the identity word has equal endpoints by
+parity and represents just the trivial path.
+Moreover on $Z^\Pi$ the restriction of the equivalence
+for $S$ is that for $S\cap C^\Pi$. This follows by
+intersection since any two fixed states are joined by
+a profinite path on $C^\Pi$, by \S\ref{ipa:regular}.
+
+Take $c\in C^\Pi\setminus J$ and on $Z^\Pi$ any clopen
+set saturated for $C^\Pi\setminus\{c\}$. It extends to
+a $\Pi$-invariant clopen set $U_c$ of $Z$ saturated for
+$C\setminus\{c\}$. Indeed the given set and its relative
+complement are compact and pairwise inequivalent across
+them for this larger alphabet. The finite component
+tests above separate the two compact sets at a common
+finite level. Take the union of the components meeting
+the first image, invariant since $c$ is fixed.
+
+Now use
+\[
+            W(z)=W_0(z)\prod_{c\in C^\Pi\setminus J}
+                          h_c^{\mathbf 1_{U_c}(z)} .
+\]
+Only the factor belonging to $c$ can change along an
+edge of colour $c$, giving exactly the allowed choices
+in \eqref{fco:steps}. After dividing by $\lambda(W_0)$,
+the span of the resulting restrictions contains every
+product of the indicated clopen indicators. Indeed
+one may use the empty set at any colour and
+$\lambda(h_c)-1\ne0$. Several indicators for the same
+colour can be multiplied by taking intersections.
+
+These products span every continuous function constant
+on the equivalence classes for $J$ in $Z^\Pi$.
+The clopen sets in question separate any two different
+classes, by the intersection assertion and finite
+component tests. Every clopen union of classes and
+its complement are therefore distinguished by finitely
+many of these sets, by compactness. Their Boolean
+combinations give the desired indicators. This includes
+the case $J=C^\Pi$, with just one class. Finally
+$w/\lambda(W_0)$ is constant on each class by
+\eqref{fco:condition} and continuity. The reverse
+inclusion is immediate from \eqref{fco:steps}.
+\end{proof}
+
+\paragraph{Finite levels.}
+A function satisfying \eqref{fco:condition} on the fixed
+states of a finite level pulls back to such a function
+on $Z^\Pi$. Any resulting finite linear expansion from
+Lemma~\ref{fco:span} holds on \emph{all} fixed states
+at each sufficiently high level, with the $W$ and the
+choices in \eqref{fco:steps} on the whole cover.
+Indeed the latter data on $Z$ factor through finite
+levels and all their equations there hold by surjectivity.
+The fixed states at any higher level need not lift to
+fixed points of $Z$. But their images at any prescribed
+lower level stabilize to the image of $Z^\Pi$, by
+compactness. Apply this at a level recording all
+functions in the expansion.

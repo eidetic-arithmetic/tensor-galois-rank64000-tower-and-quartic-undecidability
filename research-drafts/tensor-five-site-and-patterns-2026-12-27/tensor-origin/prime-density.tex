@@ -1,0 +1,151 @@
+\subsection{Positive upper density among primes suffices}
+\label{sec:prime-density}
+We can drop the Frobenius class altogether if the number of
+witnesses may increase. We need no uniformity of the successful
+primes in progressions or short intervals.
+
+\begin{thm}[Extraction from a positive proportion]\label{thm:prime-density}
+Let $p$ be prime, $2\le m\mid h$, and $D\subseteq\N_{>0}$
+with $m\mid v_p(x)$ on $D$. Suppose that for some $\delta>0$,
+for each $j\ge0$ there are arbitrarily large $X$ such that
+\[
+  |\{l\le X:l\ne p\text{ prime},\ p^{hj}l\in D\}|
+                           \ \ge\ \delta X/\log X .
+\]
+Then $m\mid v_p(n)$ on positive inputs has an existential
+definition from addition and $D$. In particular the order
+of the $p$-adic valuations is definable.
+\end{thm}
+
+For $D=P$ in \eqref{eq:mixed-reading} it suffices that
+a positive upper proportion of the primes succeed, since
+$P(4n)\iff P(n)$. Under this hypothesis \emph{the single
+global bit defines multiplication}, by Theorem~\ref{thm:mixed}.
+The density hypothesis for that orbit is open. The theorem
+also gives a proof of Theorem~\ref{thm:all-field-norms}
+using ordinary Chebotarev for the supply of principal
+primes without a simultaneous Frobenius condition.
+
+\begin{proof}
+Join $x,y\in D$ if both
+\[
+                \frac{px+y}{p+1},\qquad
+                \frac{x+py}{p+1}
+\]
+belong to $D$. These are existential tests, including
+integrality. This graph has loops. Its edges force
+\emph{equality} of the two valuations. Indeed if
+$v_p(x)<v_p(y)$, their difference is at least two in
+absolute value, and the first average has valuation
+$v_p(x)+1$, impossible. The other average handles the
+reverse inequality. Write $x\sim y$ for a walk of length
+two in this graph.
+
+\smallskip\noindent
+\textbf{How many points are linked?}
+Fix $j$, take $X$ as above and let $A$ consist of the
+indicated primes before scaling. Use $k=p+2$ and
+$L=\log X$. Join endpoints of nonconstant $k$-term
+arithmetic progressions in $A$. These edges give edges in
+$D$ on multiplying by $p^{hj}$, since the two weighted
+averages occur at positions $1,p$ counting from zero.
+
+There are $\gg X^2/L^k$ such progressions by the relative
+Szemer\'edi theorem in the primes in its counting form
+\cite[Theorem 1.2 and \S11]{GTprimes}. Here and below
+constants may depend on $p,\delta$ only. To recall the
+quantitative point, one may use a sufficiently large
+\emph{fixed} primorial $W$ for the given length and density
+as in the concluding remarks of that proof. A reduced class
+$b\bmod W$ with at least the average density after omitting
+the primes dividing $W$ replaces the class one. The relative
+lower bound on the weighted count survives with a constant
+depending on the density and length, and removing the $k$
+logarithmic weights costs $O(L^k)$.
+
+Write $r(u,v)$ for the number of two-edge walks from $u$
+to $v$ in this progression graph. Cauchy--Schwarz on the
+degrees, using $|A|\ll X/L$, gives
+\[
+                 \sum_{u,v}r(u,v)\gg X^3/L^{2k-1}.
+\]
+On the other hand
+\[
+                 \sum_{u,v}r(u,v)^2\ll X^4/L^{4k-4}.
+\]
+Indeed take the four variables $u,v,z,z'$ for the endpoints
+and the two intermediate vertices. The four edges
+$uz,zv,uz',z'v$ require the four vertices and the $4(k-2)$
+interior points to be primes. The resulting $4k-4$ linear
+forms have pairwise nonproportional linear parts. An interior
+point has precisely its two incident variables in its
+support, and the coefficient ratios distinguish positions
+on the same edge. Restricting to the finite-index lattice
+where all points are integral and using a basis preserves
+this property. The upper bound follows from the linear
+forms theorem \cite[Corollary 1.7]{GT}, \cite{GTZ,Mobius}
+on a box of size $O(X)$. Equivalently one can use the
+ordinary upper-bound sieve. Coincident vertices are allowed
+in the upper bound.
+
+Another Cauchy--Schwarz gives $\gg X^2/L^2$ ordered pairs
+with $r(u,v)>0$. Thus some $a\in A$ has a set $B\subseteq A$
+of size $\gg X/L$ with $p^{hj}a\sim p^{hj}b$ for all $b\in B$.
+The additive energy of $B$ is $O(X^3/L^4)$ by the same
+upper bound on the four forms $u,v,w,u+v-w$. Hence
+$|B+B|\gg X$ by Cauchy--Schwarz. In particular
+\[
+                  S=B+B-B-B,\qquad |S|\gg X.
+\]
+
+\smallskip\noindent
+\textbf{From density to a bounded number of terms.}
+Put $g=\gcd S$, $M=\max S$. Then $M\asymp X$ and $g$
+is bounded, since $S\subseteq[-2X,2X]$. For any fixed $C$,
+every multiple of $g$ of absolute value at most $CX$ is a
+sum of boundedly many elements of $S$. Indeed modulo $M$
+the image of $S$ has size at least $|S|/3$ and generates
+the multiples of $g$. In the Cayley graph of that subgroup
+a shortest path has disjoint closed unit balls around every
+third vertex. Each ball has size at least $|S|/3$ since
+$0\in S=-S$, so the diameter is bounded. After lifting,
+adjust by boundedly many copies of $\pm M\in S$.
+
+\smallskip\noindent
+\textbf{The formula.}
+Use a finite choice of positive $c,d$ prime to $p$ and
+$0\le i<h$ divisible by $m$. Ask for $x\in D$ with
+\begin{equation}\label{eq:dense-test}
+            c p^i n=d x+p\sum_{\nu=1}^t
+               (y_{\nu,1}+y_{\nu,2}-y_{\nu,3}-y_{\nu,4}),
+          \qquad x\sim y_{\nu,r}\quad\text{for every }\nu,r .
+\end{equation}
+All negative terms can be moved across. The right side has
+valuation $v_p(x)$, proving necessity.
+
+For sufficiency let $n=p^s n_0$, $p\nmid n_0$, $m\mid s$.
+Choose $i$ so $s+i=hj$ and take $X$ arbitrarily large for
+this $j$. Write $g=p^b d$ with $p\nmid d$. Choose
+$1\le c_0\le p^{b+1}$ with $c_0 n_0\equiv a\bmod p^{b+1}$
+and put $c=d c_0$. Thus $c,d$ are units at $p$ and
+uniformly bounded. Now
+\[
+                     (c n_0-d a)/p
+\]
+is a multiple of $g$ of size $O(X)$ once $X>n_0$.
+Express it by the bounded sum just proved and multiply
+through by $p^{hj}$, taking $x=p^{hj}a$. This gives
+\eqref{eq:dense-test}. The bound on $t$ is independent
+of $j,n,X$ and zero summands can pad to a fixed length.
+Finally recover the order as in Theorem~\ref{thm:cyclic}.
+\end{proof}
+
+In particular the last two steps work without primes.
+It suffices for each $j$ to have arbitrarily large $X$
+with a unit $a$ at $p$ in $[1,X]$ and $B\subseteq[1,X]$
+such that $p^{hj}a\sim p^{hj}b$ for $b\in B$ and
+$|rB-rB|\ge\epsilon X$ for some fixed $r,\epsilon>0$,
+using sums of $r$ terms in place of two in
+\eqref{eq:dense-test}. Any fixed bounded length of walks
+will do. The potentially unknown sizes of all the other
+valuation levels do not enter this criterion.

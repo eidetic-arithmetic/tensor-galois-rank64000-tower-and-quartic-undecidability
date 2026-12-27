@@ -1,0 +1,209 @@
+\section{Pair kernels of a transition pattern}
+\label{pker:section}
+
+A \emph{pattern} on an alphabet $A$ is a connected
+bipartite multigraph $X$ specified by a transition
+bijection
+\[
+                     A\times X^-\longrightarrow A\times X^+,
+\]
+as in \latePC{template-paths}{53}. The alphabets and
+state sets are finite and nonempty. At each vertex
+the incident edges are labeled bijectively by $A$.
+The labels at opposite ends of an edge can differ.
+A \emph{pattern map} $p:X\to Y$ consists of a
+side-preserving graph map and a single function
+on alphabets, also called $p$, giving the action
+on all incident labels. A connected finite cover
+of $X$ is again a pattern, with the same alphabet.
+For a fixed base state $o$ write
+\[
+           L=\pi_1(X,o),\qquad
+           K_p=\ker\big(L\longrightarrow\pi_1(Y,p(o))\big).
+\]
+This kernel only depends on the partition of $A$
+given by $p$. Indeed the first test for cancelling
+any adjacent pair of projected steps asks just
+whether their two labels at the common state agree
+under $p$. After such a deletion the remaining
+sequence of projected edges need no longer lift
+as a walk with those specific edges of $X$, but
+the same test still works. They meet in $Y$ and
+the label of each at that vertex is still the image
+of its original label.
+
+\begin{thm}\label{pker:finite}
+Let $p:X\to Y$, $q:X\to Z$ be pattern maps. There
+is an effective pattern map $z:X\to U$ such that
+\begin{enumerate}
+\item the partition on $A$ given by $z$ is the
+join of those given by $p,q$, and $z_*$ is onto
+$\pi_1(U,z(o))$,
+\item $K_z/(K_pK_q)$ is finite.
+\end{enumerate}
+In particular $L/(K_pK_q)$ is finite-by-free.
+One can compute a finite quotient of $L$, killing
+$K_pK_q$, that detects the entire finite kernel.
+\end{thm}
+
+Here the single substitution at all vertices is
+essential. The construction of
+Theorem~\ref{pobs:realize} does not require the
+same joint distribution of labels at all states.
+We prove the theorem in this section and the next.
+
+\subsection{The images of the maps}
+
+Use the participating part of $Y$, meaning the
+image graph, with alphabet $P=p(A)$. At each of
+its vertices every label of $P$ occurs and gives
+an edge in this graph, by lifting from any preimage
+vertex. This is itself a pattern. Work similarly
+in $Z$, with alphabet $Q=q(A)$.
+
+There is a factorization
+\[
+                      X\xrightarrow{\bar p}\bar Y
+                       \longrightarrow Y
+\]
+with the second map a finite cover of the
+participating part followed by inclusion, and
+$\bar p$ onto on loop groups. To construct it
+identify two states of $X$ when there is a path
+between them projecting to a null path in $Y$.
+This relates states of the same side with the
+same image. At related states take any two edges
+with the same projected label there. Their other
+ends are again related, by one reverse step,
+the connecting path and the other step. The
+least equivalence closed under these rules gives
+all the identifications. In fact for a null
+projected walk, the first edge pairs off with
+a reversed image edge after an intervening null
+walk, followed by another null walk. Induction
+on length applies. Thus the finite equivalence
+is computable.
+
+The classes are the states of $\bar Y$. There is
+a well-defined transition from each class with
+each incident label of $P$ by the rule just
+proved, and the output label is determined by
+the edge in $Y$. The same construction in reverse
+inverts this transition. Thus $\bar Y$ has the
+claimed covering property. Every loop in $\bar Y$
+lifts step by step from any preimage state of $X$
+and can be closed there by a path null in $Y$,
+therefore null in $\bar Y$. This proves the
+assertion. Write $\bar q,\bar Z$ for the other
+factorization.
+
+\subsection{Components and products}
+
+For bipartite graphs with specified row and column
+sides, use the product with rows, columns and
+edges separately multiplied. In the absence of
+isolated vertices the connected components are
+the products of connected components. Indeed
+paths in the factors have the same parity between
+the prescribed sides and can be padded to the
+same length by reversals.
+
+Make a bipartite graph $M$ with rows $P$, columns
+$Q$ and edges $A$, incident by $p,q$. Write $C$
+for its component set. For $\epsilon\in\{-,+\}$
+make a graph $B_\epsilon$ with rows $\bar Y^\epsilon$,
+columns $\bar Z^\epsilon$ and edges $X^\epsilon$,
+incident by $\bar p,\bar q$. These graphs have no
+isolated vertices. Write $I^\epsilon$ for the set
+of components of $B_\epsilon$. The three transition
+bijections for $\bar Y,\bar Z,X$ give a graph
+isomorphism
+\begin{equation}\label{pker:prod}
+                     M\times B_-\ \simeq\ M\times B_+ .
+\end{equation}
+Indeed the transition on the edges gives precisely
+the prescribed transitions on the rows and columns.
+
+On components we obtain
+$C\times I^-\simeq C\times I^+$. This gives $U$,
+with maps to it from $\bar Y,\bar Z$ by components,
+agreeing on $X$. Write $z$ for this common composite.
+All three maps to $U$ are onto on states and stars,
+so $U$ is connected. Two elements of $A$ represent
+the same member of $C$ exactly when one can pass
+between them using shared rows or columns. This
+gives the join of the partitions. Any two states
+of $X$ with the same image in $U$ can be joined
+by a path null in $U$. Indeed for two edges of
+$B_\epsilon$ sharing a row use the path null
+in $Y$ from the construction of $\bar Y$, and
+likewise for a column. Chain these paths along
+the component. Thus $z_*$ is onto by the same
+lifting and closing argument as before.
+
+\subsection{A covering construction}
+
+Put $G=L/(K_pK_q)$. Both loop groups of $\bar Y$
+and $\bar Z$ map onto $G$ by the above surjectivity
+and the definition of the kernels. All three
+maps onto $G$ give connected regular covers
+\[
+                \widetilde X,\qquad\widetilde Y,\qquad
+                \widetilde Z
+\]
+of $X,\bar Y,\bar Z$ respectively, with group $G$.
+These may be infinite. Concretely, vertices over
+a state are represented by paths to it from the
+base, identified if their quotient loop goes to
+$1$ in $G$. Thus the induced maps
+$\widetilde X\to\widetilde Y,\widetilde Z$ are
+$G$-equivariant and bijective from the fiber
+over a state to the fiber over its image.
+Use these maps for the new incidence graphs
+$\widetilde B_\epsilon$. They cover $B_\epsilon$
+by the fiber bijections. Hence the degrees are
+bounded by $\Delta=|X^-|+|X^+|$. The group $G$
+is transitive on the components over any fixed
+component, by lifting a path to a fixed row
+and using transitivity on its fiber.
+
+As in \eqref{pker:prod} the transitions give
+\begin{equation}\label{pker:bigprod}
+             M\times\widetilde B_-\ \simeq\
+             M\times\widetilde B_+ .
+\end{equation}
+The component construction now gives a connected
+cover $\widetilde U\to U$, since the local alphabet
+is still $C$. It also gives a map
+$\widetilde X\to\widetilde U$ onto on loop groups.
+To justify the closing step here, suppose two
+states have the same image in $\widetilde Y$.
+Take any path between them in $\widetilde X$.
+Its projection to $\bar Y$ is a loop trivial in
+$G$. By surjectivity of $\bar p_*$ at the starting
+state, there is a loop in $X$ projecting to its
+inverse. This correction lifts closed in
+$\widetilde X$ because its image in $G$ is
+trivial. Prepending it gives a path with null
+projection to $\widetilde Y$. The argument at
+$\widetilde Z$ is identical. Chaining in one
+component of $\widetilde B_\epsilon$ again gives
+the closing step.
+
+Loops in $\widetilde X$ project into $K_pK_q$,
+hence give null loops in $U$. Since
+$\widetilde U\to U$ is a cover, the surjectivity
+just proved shows that $\widetilde U$ is a tree.
+It follows that the kernel of
+\[
+                           G\longrightarrow \pi_1(U,z(o))
+\]
+is the stabilizer of the component $u$ of
+$\widetilde B_\epsilon$ corresponding to the
+chosen lift of $z(o)$. In fact a loop in $X$
+lifts in $\widetilde X$ from the chosen base
+to its translate by the loop's class in $G$.
+In the tree the corresponding two ends agree
+exactly for a null projected loop in $U$.
+It remains to bound the size of a component of
+$\widetilde B_\epsilon$.

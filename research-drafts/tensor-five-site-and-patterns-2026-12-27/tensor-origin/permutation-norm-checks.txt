@@ -1,0 +1,4 @@
+The two slice quadrics and the antidiagonal reversal identity agree.
+Three-cube Cayley swaps: 765 ordered basis pairs.
+Four-cube shear swaps: both arrows on 992 ordered basis pairs.
+At 13, -1 is a square and 5 is not.

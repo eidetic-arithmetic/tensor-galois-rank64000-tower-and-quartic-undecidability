@@ -1,0 +1,667 @@
+\section{Separating connected components by signed sections}\label{pk:chapter}
+
+We give a reduction of the shared-state problem in
+\S\ref{al:chapter}. It works on an arbitrary orbit graph,
+with arbitrary primary and auxiliary supports. Even a
+product of two connected systems can split into many
+components. The first result identifies one component by
+linear algebra over the integers and discards all the rest.
+In particular the relevant product becomes a monoid operation
+on connected systems.
+
+\subsection{The distinguished component in a product}
+
+A diagram here has finite sets at the vertices of a finite
+nonempty connected graph, with one map on each directed
+edge. We allow loops, parallel maps, empty sets and maps
+that are neither injective nor surjective. A component is a
+connected component of the graph on the elements, joining
+each element to each of its images. It gives a subdiagram.
+Call the diagram connected if this graph on elements is
+nonempty and connected. Products are pointwise.
+
+A \emph{signed section} is an integer weight vector on
+every set, of total one, pushed to the corresponding vector
+by every map. A rational section allows rational weights, still of total one.
+For example an actual compatible tuple gives a signed
+section by point masses. Existence of a signed section is
+decidable by integer linear algebra.
+
+\begin{thm}\label{pk:component}
+If $A,B$ are connected diagrams with signed sections, exactly
+one component of $A\times B$ has a signed section. No other
+component even has a rational section. On that one component
+the restriction of the product of any two signed sections
+has degree one.
+\end{thm}
+
+Here the degree is the total on any set. Restrictions to
+components commute with the maps on vectors since the two
+ends of every arrow belong to the same component.
+
+\begin{lem}\label{pk:positive}
+Let $C$ be connected with a rational section $\lambda$.
+Suppose $R$ is a union of components of $C\times C$
+containing the diagonal. Then at any set $C_s$ the sum
+\[
+           \sum_{x,y\in C_s}\lambda_s(x)\lambda_s(y)
+                                \mathbf 1_R(x,y)
+\]
+is strictly positive.
+\end{lem}
+\begin{proof}
+Use the directed zero-one matrix $H_s$ of $R$ on this set,
+with vertex weights $\lambda_s$. At a root $x\in C_s$ take
+any finite directed graph with one distinguished vertex,
+allowing loops. Sum the products of matrix entries over all
+maps sending that vertex to $x$, weighting the images of
+all other vertices once each by $\lambda_s$. The answer is
+independent of $s,x$. In fact for an arrow $f:C_s\to C_t$
+we have
+\[
+             H_s(u,v)=H_t(fu,fv).
+\]
+Push forward all the free choices by $f$. This identifies
+the rooted sums at $x$ and $fx$, and connectedness gives
+the assertion.
+
+At one fixed $s$ delete zero weights and merge vertices with
+identical rows and columns, adding their weights. Repeat
+to stability. These operations preserve the displayed sum,
+the diagonal entries one, and the equality of the rooted
+sums at the remaining vertices. For a merged root use any
+of its representatives, with no weight for the root itself.
+
+In the resulting matrix prescribe entries on every ordered
+pair of a test set with as many vertices as remain. Rooted
+counts with these exact prescriptions agree, by expanding
+$1-H$ for a required zero. Use as prescription the entire
+resulting matrix, rooted at one of its vertices. Every map
+realizing it must be a permutation since identified vertices
+would have both identical rows and identical columns.
+At the chosen root the count is nonzero. Each contributing
+permutation gives the product of all weights divided by
+the weight of the root, and the identity contributes.
+Thus the unweighted matrix has a transitive automorphism
+group. The number of permutations taking the chosen root
+to any given vertex is constant, so equality of the rooted
+counts forces all remaining weights to be equal. Their
+sum is one. They are therefore positive, and the diagonal
+gives strict positivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pk:component}]
+For a component $C$ write $d_C$ for the degree of the product
+of two sections restricted to $C$. This is independent of
+the two sections, even allowing rational ones. Indeed for
+a section $\alpha$ on $A$ the value
+\[
+              \sum_{a\in A_s}\alpha_s(a)\mathbf 1_C(a,b)
+\]
+is unchanged on following any arrow out of $b$ in $B$,
+by pushing forward $\alpha$. Thus it is constant over $B$
+and integration against any section there gives that same
+value. Interchange the factors for the other assertion.
+
+If $C$ admits a rational section $\lambda$, project it to
+both factors, writing $p:C\to A$, $q:C\to B$ for the maps.
+Then $d_C$ is the sum of Lemma~\ref{pk:positive} for
+\[
+             (x,y)\in R\quad\Longleftrightarrow\quad
+                                  (p(x),q(y))\in C .
+\]
+This is a union of components and contains the diagonal,
+so $d_C>0$. Conversely any nonzero $d_C$ gives a rational
+section by restriction and division. The $d_C$ are integers
+by using the signed sections in the hypothesis, and they sum
+to one. This proves all assertions.
+\end{proof}
+
+More generally suppose both connected diagrams admit rational
+sections. Write $d(A),d(B)$ for the least positive degrees
+of compatible integer vectors. The number of components
+admitting rational sections in their product is at most
+$\gcd(d(A),d(B))$. Indeed the constant obtained by summing
+over $A_s$ in the proof has denominator dividing $d(A)$,
+and likewise for $B$. The positive $d_C$ still sum to one.
+
+In particular no choice of endpoints or of spanning walks
+is needed to compute the distinguished component. The
+assertion applies also to products of several connected
+diagrams with signed sections. Components with no signed
+section cannot acquire one in a further product, by
+projection.
+
+\subsection{The monoid for one orbit graph}\label{pk:monoid}
+
+Fix an orbit graph of \S\ref{cp:graph} satisfying
+\eqref{cp:flow}. We may assume its graph on orbit vertices
+is connected with at least one primary edge. Indeed the two
+sums factor over such components and the flow condition
+restricts by testing on each component. Isolated vertices
+have equal fixed counts by the fixed origin in the multiplier.
+A distinction on a smaller graph is already a witness in
+Theorem~\ref{cp:all}.
+
+Use systems $X$ consisting of finite vertex sets with the
+specified actions, primary matrices over $F=\Q(\zeta_m)$
+and auxiliary matrices over the nonnegative rationals.
+Impose the transport and support conditions of
+\S\ref{cp:graph}. We allow empty sets in the algebra of
+systems. Keep only the auxiliary matrices at nontrivial
+subgroups $I$ below a primary geometric edge stabilizer,
+at the corresponding pair of geometric vertices. This list
+is closed under transport. Missing auxiliary matrices at
+nontrivial subgroups can always be set to zero, and the
+ones at $1$ are implicitly all ones. An isomorphism preserves
+all actions, sorts and matrices. The multiplier $A$ uses
+the given alphabets and Fourier tables, with the trivial
+character tables for the auxiliary matrices. At $1$ omit
+the constant positive multiplier in the auxiliary equation,
+so all these conventions apply to $A$ as well.
+
+The underlying diagram has the following sets and arrows.
+\begin{itemize}
+\item Use the set at each representative vertex, with its
+group action as loops.
+\item For each primary edge representative and each retained
+auxiliary matrix use the set of supported pairs, with the two
+projections back to the representative vertex sets. Use
+chosen coset representatives for this transport.
+\end{itemize}
+No extra equations on sections are imposed between different
+matrices. Changing the coset representatives has no effect
+on components or signed sections, by the vertex loops. The
+components are systems in their own right. Indeed each vertex
+subset is stable under its group. A supported pair stays in
+its component under all changes of representatives. Any
+required positive auxiliary occurrence with those endpoints
+is in the same component. This also proves that the original
+system is the disjoint union of its components, using zero
+cross entries at all retained matrices. The omitted matrices
+at $1$ always use the convention above.
+
+Write $p(X)$ for the sum on this system in
+\eqref{cp:distinguish}, using just the primary edges.
+It is additive under disjoint unions by connectedness
+of the primary graph, and multiplicative under products.
+A contributing assignment gives a section of the underlying
+diagram. Indeed it consists of fixed letters and supported
+pairs at all primary edges, and the support implications
+supply all the retained auxiliary pairs. In particular
+$p(X)=0$ if $X$ has no signed section.
+
+Form the rational algebra $\mathcal R$ on the connected
+isomorphism classes with disjoint union as addition of
+systems and product as multiplication. Thus differences of
+systems are allowed, and a product of basis elements expands
+into the components of the actual product. The sum $p$
+extends to an $F$-valued character. Let $\mathcal M$ consist
+of the connected classes having a signed section. Write
+$a\circ b$ for the distinguished component of their product.
+Theorem~\ref{pk:component} makes this a commutative monoid
+with unit the one-point system having all entries one.
+Associativity follows by applying the theorem to a triple
+product. Discarding components without signed sections gives
+a surjection
+\[
+             \mathcal R\longrightarrow\Q[\mathcal M]
+\]
+of algebras preserving $p$. Indeed diagrams multiply pointwise
+and a signed section on any component of a product projects
+to one on each factor.
+
+\begin{lem}\label{pk:delete}
+For a system $C$ without signed section there is a difference
+$w$ of two systems such that $[C]w=0$ in $\mathcal R$ and
+$p(w)\ne0$.
+\end{lem}
+\begin{proof}
+By Smith normal form the equations for a signed section
+already fail modulo some $n\ge2$. It suffices to impose the
+primary pair equations and the vertex loops. Indeed a
+solution there extends to each retained auxiliary support
+by choosing one primary edge above it, transporting the
+weights on its supported pairs and including those pairs
+in the auxiliary support. The endpoint vectors agree by
+their invariance under the vertex groups. The auxiliary
+sets in the underlying diagram have just their projection
+arrows.
+
+For any finite set $T$ use vectors in $(\Z/n)^T$ of total
+zero on the left and one on the right. Take these as state
+sets at the vertices for the corresponding vertex sets of
+$C$, with the induced actions. Use
+\[
+                   (a,x)\longmapsto (a,x+\delta_a)
+\]
+for the product bijection, with $\delta_a$ the unit vector.
+At each primary or retained auxiliary matrix use the
+indicator of the image under the two projections of the
+vectors on its support having the specified total. Work
+on the fixed sets of the indicated subgroup. Every vector
+so projected is fixed there since all pairs in the support
+are fixed there. The indicators respect transport, and the
+support inclusions persist by extending a vector by zero.
+At $1$ use all ones. On each supported pair of $C$ addition
+of its unit vector identifies the two images by translation.
+On an unsupported pair the product entries are zero. This
+gives the required isomorphism of products. The zero vectors
+contribute on the left and a contribution on the right would
+solve the equations modulo $n$. This proves the claim,
+including for empty supports.
+\end{proof}
+
+\begin{prop}\label{pk:algebra}
+Let $f$ be the image of $[A]$ in $\Q[\mathcal M]$.
+There is a discrepancy on this graph if and only if
+\[
+        fw=0,\qquad p(w)\ne0\qquad
+                            \text{for some } w\in\Q[\mathcal M].
+\]
+\end{prop}
+\begin{proof}
+In $\mathcal R$ the analogous assertion is immediate.
+Clear denominators and take the positive and negative
+disjoint unions. Equality of component multiplicities means
+an actual isomorphism of products. Add a copy of the unit
+on both sides if necessary to supply fixed states at all
+vertices. This does not change the difference of sums.
+The forward implication now follows by projection. For
+the converse lift $w$ arbitrarily. The product of the lift
+by $[A]$ involves finitely many classes without signed
+sections. Multiply the lift by the product of the differences
+in Lemma~\ref{pk:delete} for those classes. This kills the
+product and retains nonzero $p$.
+\end{proof}
+
+\subsection{A packet calculation at the prescribed sum}
+
+For $x\in\mathcal M$ call $x$ live if $p(x)\ne0$.
+In this subsection juxtaposition of elements of $\mathcal M$
+means $\circ$. All the powers in $\mathcal M$ thus use the
+distinguished component. The following procedure involves
+only individual connected comparisons and has no unknown
+packet multiplicities. The sizes of the connected comparison
+systems remain unrestricted.
+
+Write $f=\sum_{i=1}^r[a_i]$, retaining repetitions. Perform
+the following operations.
+\begin{enumerate}
+\item Delete $a_i$ if there exist $x,y\in\mathcal M$ with
+\begin{equation}\label{pk:erase}
+                  a_i x=a_i y,\qquad p(x)\ne p(y).
+\end{equation}
+\item On the remaining indices use the equivalence
+\begin{equation}\label{pk:move}
+          i\sim j\quad\Longleftrightarrow\quad
+          a_i x=a_j y\quad\text{for some live }x,y .
+\end{equation}
+Within each class form packets by requiring also
+\begin{equation}\label{pk:power}
+       a_i^m z=a_j^m z\quad\text{for some live }z .
+\end{equation}
+Both relations are transitive by multiplying witnesses.
+\item In a packet choose a leader $l$. For $i$ in that
+packet take $a_i x_i=a_l y_i$ as in \eqref{pk:move}. Put
+\begin{equation}\label{pk:ratio}
+                          \omega_i=p(y_i)/p(x_i).
+\end{equation}
+This ratio is independent of choices, by cross multiplication
+and the fact that $a_l$ was not deleted. It is one at the leader.
+\end{enumerate}
+
+\begin{thm}\label{pk:test}
+The $\omega_i$ belong to $\mu_m$. There is a discrepancy on
+the given graph if and only if in every remaining packet $P$
+one has
+\[
+                          \sum_{i\in P}\omega_i=0.
+\]
+This includes the empty list. If there are $d$ deletions and
+$b$ packets, a successful test gives a witness $w$ of
+Proposition~\ref{pk:algebra} with integer coefficients of
+total absolute value at most
+\[
+                       \varphi(m)\,2^d m^{r-d-b}.
+\]
+\end{thm}
+
+Here a packet may consist of components on which the given
+sum $p$ vanishes individually. This is why ratios in
+\eqref{pk:ratio} are read on the comparison systems. The
+proof uses a variant of the vanishing-packet argument in \S3 of \emph{The kernels of tensor comparisons}, with
+the nonzero evaluation prescribed
+in advance.
+
+\begin{lem}\label{pk:marks}
+There are multiplicative functions $\mathcal M\to F$ which
+separate its elements.
+\end{lem}
+\begin{proof}
+Use connected tests with signed section on their underlying
+diagram. Such a test has vertex sets with the indicated actions
+and lists of occurrences at each matrix, using the required
+fixed endpoints. Occurrences may repeat, so the set for that
+matrix in the diagram is the indexed list with its two maps.
+Use any nonnegative integer exponent at every occurrence.
+Sum products of the indicated powers over maps sending
+all occurrences to supported entries. This gives an element
+of $F$. A map to a product lands in a single component by
+connectedness of the test, and that component has a signed
+section by pushforward. Thus these functions multiply for
+$\circ$.
+
+To see separation, take as a test the underlying diagram
+of either system with one occurrence at every supported
+entry. Prescribe its actual entries by interpolation on
+the finite sets of possible values in the two systems.
+Counts for injective maps follow by inclusion-exclusion
+on vertex sets. Retain all occurrences on every quotient
+and close the identifications under the actions. The
+quotient still has a signed section by pushforward and
+is connected. Thus agreement of the functions gives
+injective maps in both directions preserving the specified
+entries. They must be bijections, with equal support sizes
+at each matrix, and hence preserve zeros as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pk:test}]
+First fix \eqref{pk:ratio} and a witness $z_i$ in
+\eqref{pk:power} with $j=l$. Then
+\begin{equation}\label{pk:swap}
+                   a_l x_i^m z_i=a_l y_i^m z_i .
+\end{equation}
+Indeed raising $a_i x_i=a_l y_i$ to the $m$th power
+and using the witness gives the equality with $a_l^m$
+in place of $a_l$. Apply Lemma~\ref{pk:marks}. For a
+function nonzero at $a_l$ divide by its value to power
+$m-1$, and for the others both sides in \eqref{pk:swap}
+are zero. Since $a_l$ was not deleted and $z_i$ is live,
+we obtain $\omega_i^m=1$.
+
+For sufficiency take a factor $[x]-[y]$ as in
+\eqref{pk:erase} for every deletion. For each nonleader
+take the factor over $F$
+\[
+          [x_i z_i]\sum_{j=0}^{m-1}
+                  \omega_i^j[x_i^j y_i^{m-1-j}] .
+\]
+This has nonzero evaluation
+$m\,p(x_i z_i)p(y_i)^{m-1}$ and is killed by
+$[a_i]-\omega_i[a_l]$. Indeed use $a_i x_i=a_l y_i$,
+telescope the sum and apply \eqref{pk:swap}. The product
+of the factors is therefore killed by $f$ if the stated
+sums vanish. It gives a witness over $F$. To obtain integer
+coefficients take the coefficientwise trace after multiplying
+the product by some power of $\zeta_m$. Some power retains
+a nonzero evaluation. Otherwise the trace pairing, extended
+linearly in the evaluating field, would give zero on every
+rational coordinate of the original product in a field basis,
+contradicting its nonzero evaluation. The coefficients being
+traced are sums of signed roots, so the number of expanded
+terms gives the asserted bound.
+
+For necessity let $fw=0$ with $p(w)\ne0$. By multiplying
+$w$ by the deletion factors we can omit all deleted terms.
+Preorder the remaining list by
+\[
+                 i\preceq j \quad\Longleftrightarrow\quad
+     a_i x=a_j y\quad\text{for some live }x
+                             \text{ and arbitrary }y .
+\]
+This is transitive. Mutual comparability is \eqref{pk:move}.
+In fact composing comparisons in opposite directions gives
+$a_i xx'=a_i yy'$ with $x,x'$ live. Since $a_i$ was not
+deleted, $y,y'$ must be live as well.
+
+Choose a maximal class $L$ and let $w_+$ keep only terms
+of $w$ on live elements. For $i\in L$ and $x$ live,
+an equality $a_i x=a_j y$ in the expansion forces $j\in L$
+by maximality and $y$ live by the same composition argument.
+Consequently
+\[
+                      \left(\sum_{i\in L}[a_i]\right)w_+=0 .
+\]
+Also $p(w_+)=p(w)\ne0$. Removing this class leaves a sum
+killed by $w w_+$, still with nonzero evaluation of the
+annihilator. Induction reduces the problem to a single
+class with an annihilator $\sum_x c_x[x]$ supported on live
+elements.
+
+Choose a common base $a_0$ in the class and write
+$a_i u_i=a_0 v_i$ with $u_i,v_i$ live. Put
+$r_i=p(v_i)/p(u_i)$. Within a packet $r_i/r_l=\omega_i$
+by multiplication of comparisons. Choose a live element $Z$
+divisible by all $u_i,v_i$, by all $x$ in the annihilator
+and by witnesses \eqref{pk:power} for all pairs within
+packets, simply by multiplying these elements.
+
+For each pair $i,j$ in different packets choose by
+Lemma~\ref{pk:marks} a function $h$ separating $a_i^m Z$
+and $a_j^m Z$. Such a function is nonzero at $Z$, hence at
+each of the chosen factors. It is then nonzero at every $a_i$
+by the comparisons to $a_0$. Record the values of this
+finite family of functions modulo $\mu_m$ as a vector $t$.
+On the $a_i$ these vectors distinguish exactly the packets.
+Indeed for members of the same packet the $m$th powers
+agree at every chosen function, by its nonvanishing at the
+witness. For different packets one of the $m$th powers differs.
+
+Each equality $a_i x=a_j y$ in the product with the
+annihilator gives both
+\[
+        t(a_i)t(x)=t(a_j)t(y),\qquad
+                      r_i p(x)=r_j p(y).
+\]
+For the second equation multiply by $u_i u_j$ and use that
+$a_0$ was not deleted. Thus in the group algebra over $F$
+of the finite product of copies of $F^\times/\mu_m$ we have
+\[
+ \left(\sum_i r_i[t(a_i)]\right)
+                 \left(\sum_x c_x p(x)[t(x)]\right)=0 .
+\]
+The second factor is nonzero by augmentation and the ring
+is a domain. Therefore the sums of $r_i$ on each packet
+vanish. This proves necessity.
+\end{proof}
+
+\subsection{Consequences and finite separations}
+
+For $r$ retained components before the packet test, at most
+$2r+1$ connected auxiliary systems suffice in its successful
+comparisons. Use two for each deletion and each nonleader,
+and one common live $z$ for all powers by multiplying the
+witnesses. The proof of Proposition~\ref{pk:algebra} lifts
+the resulting witness by integer linear algebra on finite
+diagrams. In particular the number of arbitrary auxiliary
+components in a discrepancy is no longer a parameter.
+
+There is an independent simplification for several prescribed
+multipliers on this same graph with the same evaluation $p$.
+A single pair of state systems with unequal sums can serve
+for all of them if and only if it can serve for each
+separately, where the product comparisons may be different.
+Indeed take the product of the differences in $\mathcal R$.
+Its evaluation is nonzero and it is killed by every multiplier.
+Realize its signs by disjoint unions as in
+Proposition~\ref{pk:algebra}. Here the graph is connected.
+For example two differences give the two actual systems
+\[
+   (U_1 U_2)\sqcup(V_1 V_2),\qquad
+   (U_1 V_2)\sqcup(V_1 U_2).
+\]
+
+\begin{cor}\label{pk:separate}
+Elements of a single packet are isomorphic after recording
+each supported entry only modulo $\mu_m$. In particular the
+auxiliary entries agree exactly under those isomorphisms.
+If every $p(a_i)$ is nonzero, no deletions are possible,
+\eqref{pk:move} is automatic, and the only comparisons needed
+are \eqref{pk:power} between such isomorphic records. In
+this case $\omega_i=p(a_i)/p(a_l)$.
+\end{cor}
+\begin{proof}
+For each connected test with signed section in
+Lemma~\ref{pk:marks} use the sum of monomials recording the
+entries modulo $\mu_m$ separately. This is multiplicative
+for the same reason and takes values in a Laurent domain
+on any finitely generated subgroup. At a live $z$ it is
+nonzero. Indeed a contributing assignment to $z$ supplies
+a map of every test by sending each vertex set constantly
+to its assigned letter. All coefficients are nonnegative.
+Cancel this factor in \eqref{pk:power}. The two remaining
+polynomials have equal $m$th powers and nonnegative
+coefficients, hence agree. The injective counts as in
+Lemma~\ref{pk:marks} now give the claimed isomorphism.
+For live $a_i$ use multiplicativity of $p$ and take
+$x_i=a_l$, $y_i=a_i$ in \eqref{pk:move}.
+\end{proof}
+
+This leaves the size of a connected auxiliary system in
+\eqref{pk:erase}--\eqref{pk:power} unrestricted. The
+reduction on each graph does not give a bound on the orbit
+graphs either.
+
+\subsection{A bound on the depth of walks}\label{pk:walk}
+
+There is a further restriction on the connected comparison
+systems when the multiplier in a comparison projects
+surjectively at every edge. We state it with $G=1$.
+Here the diagram of a system $X$ can be drawn as a graph
+over the orbit graph. Its vertices are the states at the
+different sorts, with an edge above $e$ for each supported
+pair at $e$. Connectedness is unchanged by this convention.
+Call $X$ surjective if every state at a vertex has a
+neighbor above every incident edge.
+
+For a nonnegative integer $h$ give the states at one vertex
+the equivalence relation $R_h(X)$ generated by walks whose
+projections freely reduce to the empty walk with each
+reduced prefix of length at most $h$. Reversals use the
+same edge, distinguishing parallel edges. The bound concerns
+the length of a reduced \emph{projected} prefix. At zero
+the relation is equality. At $h+1$ take the equivalence
+generated by pairs having neighbors above a common incident
+edge equivalent under $R_h(X)$ at the other end. This follows
+by cutting a freely trivial walk at each return of its
+reduced prefix to length zero.
+
+For surjective $X,Y$ we have
+\begin{equation}\label{pk:walkproduct}
+              R_h(XY)=R_h(X)\times R_h(Y)
+\end{equation}
+on the full product. Projection gives one inclusion. To
+change just one factor, follow the given walk there and
+lift its projected walk at the other state, using reversals
+on the matched pairs of steps. Surjectivity permits every
+opening step. This proves the other inclusion.
+
+For a surjective $X\in\mathcal M$ these relations eventually
+become total at every vertex. In fact at stabilization every
+edge induces a bijection of the sets of classes. Existence
+uses surjectivity, and uniqueness in both directions uses
+the recurrence. The graph on classes is connected as an
+image of the original one. A signed section pushes to
+integer weights on the classes constant along each edge of
+this graph. Thus there is only one class at each vertex
+since the weights sum to one. Write $h(X)$ for the first
+level with this property. It can be found by the recurrence
+in at most the total number of states. In particular a
+product of such systems is connected by
+\eqref{pk:walkproduct} and connectedness of the base graph,
+so $\circ$ is the ordinary product on them.
+
+\begin{prop}\label{pk:height}
+With $G=1$, take surjective $a,b\in\mathcal M$ and put
+$h=\max(h(a),h(b))$. In each of the following comparisons,
+if witnesses exist they can be chosen surjective with
+$R_h$ total at each vertex:
+\begin{enumerate}
+\item the deletion \eqref{pk:erase} for $a$,
+\item the comparison \eqref{pk:move} of $a$ with $b$ when
+neither was deleted,
+\item the power test \eqref{pk:power} of $a$ with $b$.
+\end{enumerate}
+Consequently the comparisons on these witnesses can all
+use the full products. The assertion about a common bound
+concerns each comparison separately.
+\end{prop}
+
+\begin{proof}
+First remove from any comparison system the states missing
+a neighbor at an incident edge and repeat to stability.
+Write $X'$ for the resulting system. This pruning preserves
+every supported assignment and hence $p$. With a surjective
+factor $a$, pruning $aX$ gives exactly $aX'$, by the same
+assertion at each round. Also pruning commutes with
+decomposition into components.
+
+If $X\in\mathcal M$, the connected components of $X'$
+with signed sections give precisely the components with
+signed sections after pruning $a\circ X$, each multiplied
+by $a$. Indeed in the full product every such component
+of $X'$ gives one connected product as just proved. A
+component without signed section cannot give one with
+a signed section by projection. And every component with
+signed section after pruning the full product is in its
+distinguished component before pruning, by inclusion.
+All assertions hold for $b$ in place of $a$ too.
+
+It follows that in \eqref{pk:erase} the pruned comparison
+matches components with signed section, with the factor $a$
+on each. Some matched pair has unequal $p$ since components
+without a section contribute zero. In \eqref{pk:move} the
+comparisons after pruning are $aX_j=bY_j$ with the sums
+of $p(X_j)$ and of $p(Y_j)$ both nonzero. Some pair has
+both evaluations nonzero. Otherwise choose one pair with
+$p(X_j)\ne0$ and another with $p(Y_k)\ne0$. Then
+$aX_jY_k=aX_kY_j$ would give a deletion of $a$.
+In \eqref{pk:power} the pruned comparison permutes the
+components with signed section of the pruned common
+system. Follow a cycle of length $s$ through a component
+$Z$ with $p(Z)\ne0$. Composition, retaining the unused
+factors, gives $a^{ms}Z=b^{ms}Z$. This implies
+$a^m Z=b^m Z$ by Lemma~\ref{pk:marks}. At any mark nonzero
+on $Z$, the two values are both zero or their ratio belongs
+to $\mu_m$. This proves surjectivity can be required in
+all three assertions.
+
+Choose such witnesses minimizing the total number of
+states. By \eqref{pk:walkproduct} their comparison induces
+bijections at each vertex between classes of $R_h$ of
+the two witnesses. Indeed the multiplier relations are total
+at that level, also on their powers. Restrict each witness
+to one class per vertex and the other witness to the
+corresponding classes. This is a full product comparison
+with the same multipliers, since the selected sets of product
+states match. Summing over the tuples of classes recovers
+$p$ on each side.
+
+For a deletion choose a tuple with unequal restricted sums.
+For \eqref{pk:move} choose a tuple with both restricted sums
+nonzero. Such a tuple must again exist. Otherwise the cross
+multiplication just used would give a deletion comparison
+on full products with unequal sums. Even with possibly
+disconnected witnesses this deletes $a$ by
+Proposition~\ref{pk:algebra} and Theorem~\ref{pk:test} for
+a single term, or directly by comparing the pruned components.
+For the power comparison take a tuple with nonzero sum and
+follow its cycle under the permutation of tuples. The same
+power argument gives the comparison with exponent $m$ on
+the restricted system. Here use the separating moments on
+\emph{full} products, as in Lemma~\ref{pk:marks} omitting
+the connectedness and signed-section requirements on the
+tests.
+
+In all three cases prune the restricted systems and select
+components with signed sections by the first part of the
+proof. That part applies directly to a full product
+comparison even if the restricted systems are disconnected.
+If any vertex had more than one class this would strictly
+decrease the chosen minimum. This proves the proposition.
+\end{proof}
+
+The bound on projected walks need not bound the number of
+states. Even at height one a connected support can
+have arbitrarily many distinct rows.

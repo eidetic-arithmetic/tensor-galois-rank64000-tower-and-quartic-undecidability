@@ -1,0 +1,14 @@
+Fourier orthogonality: 2472 prescribed-tag marginals over mu_2 and mu_6
+Nested chain: six upper fibers and two middle fibers agree with direct sums
+  a positive full count can have zero Fourier coefficient; the second elimination cancels one fiber
+  retaining labels prevents false cancellation in the other fiber; OR of repeated occurrences yields 8 false positives
+trivial action: {0: 228} record counts by subgroup; 48 signed trace terms
+  direct forward subgroup sums recover every indicator and check 297 labelled product equations
+C2 action: {0: 8208, 1: 36} record counts by subgroup; 16 signed trace terms
+  treating free slots as independent overcounts 56 side-record counts at the nontrivial subgroup
+  4122 scaled record orbits have matching fixed and free fiber multiplicities
+  direct forward subgroup sums recover every indicator and check 5022 labelled product equations
+  the reconstructed fixed state sums are 16 and 0, preserving an actual discrepancy
+S3 marks: all 6 subgroups, 4 conjugacy classes, common denominator 6
+S3 change of names: 12-node role transport graph forces exactly one common fixed assignment
+  36 projected transports; reversing gamma and rho fails in 18

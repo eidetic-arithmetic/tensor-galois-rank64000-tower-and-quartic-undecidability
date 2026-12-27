@@ -1,0 +1,286 @@
+\subsection{A test by probes arbitrarily high in the digits}
+\label{sec:digit-probes}
+
+We give a criterion for \emph{arbitrary} expansions of
+$(\N,+,V_b)$. It separates interpretation from multiplication
+on the original indices. No effectiveness or scaling assumption
+is required.
+
+For a definable relation $R(x,h)$ write $x\sim_R y$ if
+\[
+  \exists k\quad\forall h\in b^k\N^s\qquad
+                       R(x,h)\longleftrightarrow R(y,h),
+\]
+where $s$ is the length of the tuple $h$. This is a definable
+equivalence relation, since the cutoff can be given by a
+position $b^k$ and every nonzero input must have $V_b$ at
+least that large. Call $h$ a probe. Write $P=b^\N$ for
+the digit positions.
+
+\begin{thm}[High probes]\label{thm:digit-probes}
+In an arbitrary expansion of $(\N,+,V_b)$ the following
+criteria hold.
+\begin{enumerate}
+\item Arithmetic is interpretable exactly when for some
+definable $R$ there are infinitely many $\sim_R$ classes.
+One can use just $x\in P$ and a single input $h\in P$
+for necessity.
+\item Multiplication on the original indices is definable
+exactly when for some $R$ the restriction of $\sim_R$ to
+$P$ is equality. Again a single input $h\in P$ suffices
+for necessity.
+\end{enumerate}
+In the positive directions one may use arbitrary tuples of
+natural numbers for the probes, and in part 1 also for the
+labels. A finite coloring may replace the bit by comparing
+its values.
+\end{thm}
+
+\begin{proof}
+Order tuples of any fixed length by maximum coordinate
+and break ties lexicographically. In part 1 take the
+least member of every class. In part 2 take the positions
+themselves. Call the resulting ordered set $Y$. Any two
+distinct members are distinguished by probes above every
+cutoff. If a zero tuple distinguishes by itself we can also
+record its answer once for each label, using no data digits.
+Equivalently append an unused nonzero coordinate to each
+probe, which we may always place sufficiently high.
+
+To store one label among a bounded initial segment of $Y$,
+choose one probe against each competing label, using
+successively higher disjoint intervals of positions. Record
+the digits in place on $s$ tracks, the answers on finitely
+many more tracks and the delimiters on separate tracks, as
+in Lemma~\ref{lem:padding}. The tuple in any marked interval
+is defined by its indicated digits there and zeros elsewhere.
+Only the candidate giving all the stored answers is admitted.
+We can use one arbitrary probe if there is no competitor.
+This writes any finite list of labels, hence arithmetic in
+the order on $Y$ by finite computations. On $P$ this gives
+multiplication on all numbers by the digit matching argument
+of Theorem~\ref{thm:digit-extension}.
+
+For necessity in part 1, from an interpretation take a
+definable set $W$ of unique representatives with its internal
+arithmetic. Such representatives exist by the same least
+tuple order. The largest digit position occupied by any
+coordinate gives a definable map of the nonzero tuples in
+$W$ onto an infinite subset $U$ of $P$. Choose one preimage
+per member of $U$. The internal arithmetic codes arbitrary
+finite lists of elements of $W$, so it also codes finite
+lists of elements of $U$ via these preimages. In particular
+$U$ has arithmetic \emph{in its external increasing order}.
+One can require a list of preimages to follow the actual
+successor on $U$, starting at its least member, and read
+the index of its last term in the internal arithmetic.
+This defines the order isomorphism from $U$ to the internal
+copy of $\N$.
+
+Use for $R(x,h)$ the assertion that $x,h\in U$ and that the
+rank of $h$ in $U$ codes a finite subset containing the
+rank of $x$, by binary digits. Two different ranks are
+separated by arbitrarily large such codes. The corresponding
+$h$ are positions arbitrarily high in the digits. This gives
+infinitely many classes. With actual multiplication take
+$U=P$ directly and the same argument gives part 2.
+\end{proof}
+
+\begin{cor}\label{cor:bounded-cuts}
+Expand $(\N,+,V_b)$ by finitely many relations $Q_i$.
+At a cut $k$ take for each $Q_i$ all the functions
+\[
+             v\longmapsto Q_i(u+b^k v),
+                   \qquad 0\le u_j<b^k
+\]
+in its arity. If their numbers are bounded along a
+\emph{common unbounded subsequence} of cuts, the expansion
+cannot interpret arithmetic, even with parameters.
+\end{cor}
+\begin{proof}
+On that subsequence every atomic relation, split between
+lower and upper digits, is a union of boundedly many
+rectangles. This holds for addition and $V_b$ by automaticity,
+and terms can be flattened. The same is true of every
+formula. Complements use the finitely many side atoms and
+existential projection acts separately on the two sides
+since the digit split is bijective. For any $R$ as in the
+theorem, low labels and high probes therefore give only
+boundedly many rows. Any finite list of inequivalent labels
+would give that many distinct rows at every sufficiently
+high cut. This proves the corollary.
+\end{proof}
+
+For example automata with arbitrary advice on the positions
+have the required bound, since at each cut their states
+suffice. The corollary also allows unboundedly many rows at
+intervening cuts. It makes no decidability assertion about
+the possible advice.
+
+\subsection{One coprime multiplier with nonuniform automata}
+\label{sec:nonuniform}
+
+Let $p$ be prime and $f$ a finite coloring of the positive
+integers. Suppose $f(a n)=\sigma(f(n))$ for \emph{one}
+integer $a>1$ prime to $p$ and one permutation $\sigma$.
+We strengthen the periodicity test of the companion note
+\emph{A period test on odd inputs for an everywhere locally
+soluble character}. In particular there is no requirement
+that the same automaton work at different digit positions.
+
+\begin{thm}\label{thm:one-level}
+Let $C(k)$ be the number of distinct sequences
+\[
+                     F_{k,r}(t)=f(p^k t+r),\qquad
+              0<r<p^k,\quad p\nmid r,\qquad t\ge0 .
+\]
+Either $f$ is periodic on the integers prime to $p$, from
+the start, or $C(k)\gg\sqrt{k}$ for all sufficiently large
+$k$. Thus boundedness even along one unbounded sequence of
+levels is equivalent to periodicity on those inputs.
+
+More precisely replace $a$ by a power fixing colors and
+congruent to one modulo $p$, modulo four for $p=2$.
+Write $h=v_p(a-1)$. If for even one $k\ge h$ we have
+\begin{equation}\label{eq:second-base-cut}
+                         a^{C(k)^2}\le p^{k-h},
+\end{equation}
+then the restriction of $f$ to the units, with another
+color on all other inputs, is $a$-automatic. If this
+restriction is not ultimately periodic, then
+$C(j)\gg p^j$ for all sufficiently large $j$ and $f$
+defines multiplication over $(\N,+,V_p)$.
+\end{thm}
+
+\begin{proof}
+Powers of the new $a$ generate all residues congruent
+to one modulo $p^h$ in every $p$-power quotient. Indeed
+$v_p(a^{p^i}-1)=h+i$ by binomial expansion.
+
+\smallskip\noindent
+\textbf{Only one level in the first base.}
+Fix one unit class $u$ modulo $p^h$. Use the set $\mathcal F$
+of the $F_{k,r}$ on this class, of cardinality $c\le C(k)$.
+Read a digit $d$ of base $a$ by sending a sequence $F$
+to $t\mapsto F(a t+d)$ if this lies in $\mathcal F$, and
+otherwise to a dead state. The dead state stays dead.
+
+Every word of length $c^2$ has some starting state in
+$\mathcal F$ from which the path stays alive. Write the
+word as the digits of $b$ from the low end. Choose
+$r\equiv u\bmod p^h$, $0<r<p^k$, with
+$r+p^k b\equiv0\bmod a^{c^2}$. The $p^{k-h}$ consecutive
+choices in this progression cover the full quotient by
+\eqref{eq:second-base-cut}. After the first $j$ digits,
+writing $b_j=b\bmod a^j$, the new state from $F_{k,r}$
+is
+\[
+                        F_{k,(r+p^k b_j)/a^j}
+\]
+by the multiplier identity. The subscript is integral,
+strictly between $0$ and $p^k$, and still in the class of $u$.
+
+Some state therefore stays alive on \emph{all} words.
+Otherwise from any one live state a shortest path to death
+has length at most $c$. Starting with the full set of
+possible states, append such a path from one surviving state
+at a time. Each step of this procedure decreases the size
+of the image among live states by at least one, and a word
+of length at most $c^2$ kills them all. This is impossible
+even after padding the word.
+
+Let the surviving state be $F_{k,s}$. Every $r$ in the
+class can be reached from $s$ in this automaton. Choose
+$j$ with $a^j r\equiv s\bmod p^k$. Then
+$0\le (a^j r-s)/p^k<a^j$ and these $j$ digits take the
+state to $F_{k,r}$. Consequently the whole class consists
+of $a$-automatic sequences, by the finite kernel criterion
+or by taking the value at zero as output. Interleave over
+all classes and residues modulo $p^k$. Fixed affine
+substitution and progression restriction are automatic by
+the finite addition automaton. This proves the assertion
+at one level.
+
+\smallskip\noindent
+\textbf{The other base supplies high probes.}
+Here is an elementary quantitative fact. For any non-ultimately
+periodic $a$-automatic coloring $g$, where $p\nmid a$, there
+is a fixed $K$ and a residue modulo $p^K$ such that every
+two distinct nonnegative integers $x,y$ in the residue
+satisfy
+\begin{equation}\label{eq:high-period}
+  \text{for every }k,\quad
+       g(x+p^k t)\ne g(y+p^k t)\quad\text{for some }t\ge0 .
+\end{equation}
+To prove this, first take any finite family of regular
+languages of canonical base-$a$ expansions. For every
+sufficiently long accepted word, its value $n$ can be
+varied among arbitrarily large accepted integers attaining
+\emph{every} residue modulo $p^k$ above $n\bmod p^K$,
+for all $k\ge K$, with one $K$ for the family.
+
+Indeed in a bounded initial segment find a loop, reading
+from the most significant digit. Write the word $U V W$,
+with $|V|=d>0$ and $|U V|$ bounded. Repeating $V$ another
+$j$ times changes the value by
+\[
+          a^{|W|}\left([U V]+\frac{[V]}{a^d-1}\right)
+                                  (a^{dj}-1).
+\]
+The bracketed coefficient is nonzero since the first digit
+is nonzero. There are finitely many possible coefficients
+before the factor $a^{|W|}$, a unit at $p$. Powers of $a^d$
+contain a full neighborhood of one in the finite quotients
+by the same lifting calculation, using a fixed power first.
+This proves the assertion, allowing the bounded denominator
+in the precision.
+
+For a positive gap $D$, take $a^m>D$ and write
+$z=a^m u+r$, $0\le r<a^m$. For fixed $r$ the condition
+$g(z)\ne g(z+D)$ on $u$ uses one of a \emph{fixed finite}
+family of regular languages independent of $D,m,r$. Indeed
+both sides use members of the finite $a$-kernel on arguments
+$u$ and $u$ or $u+1$. Apply the preceding fact, with $K$
+large enough also to be positive. Choose a residue modulo
+$p^K$ where $g$ is not ultimately periodic on that progression.
+For $x<y$ there with $D=y-x$, arbitrarily large $z$ in
+the residue have $g(z)\ne g(z+D)$. Otherwise $D$ would be
+an eventual period there. Take one with $u$ long enough.
+Keeping $r$ fixed, vary $u$ to reach $z\equiv x\bmod p^k$
+arbitrarily far out, since $a^m$ is a unit at $p$. This
+gives \eqref{eq:high-period}.
+
+Apply this to the automatically colored unit restriction.
+The chosen residue consists of units. It supplies
+$p^{j-K}$ distinct sequences at every $j\ge K$ by
+\eqref{eq:high-period}, and infinitely many labels spaced
+by the fixed stride $p^K$ distinguished by arbitrarily high
+probes. Use $x=x_0+p^K i$ as the label corresponding to
+$i$ in the proof of Theorem~\ref{thm:digit-probes}. This
+gives multiplication directly on the original indices.
+For the known qualitative implication from a nonperiodic
+automatic set in an independent base see also
+\cite[\S1]{BBGS}, using the result of B\`es. The estimate
+here concerns the original color itself.
+
+Finally, ultimate periodicity on the units implies periodicity
+there by multiplying any two congruent units by the same
+large power of $a$. Such a period gives bounded $C(k)$.
+In the nonperiodic case, either the second-base test succeeds
+once, giving the exponential bound, or
+$C(k)^2>(k-h)\log p/\log a$ for all $k\ge h$.
+\end{proof}
+
+For an automaton reading from the low end, with transition
+rules allowed to depend on the digit position, the states at
+the cut bound $C(k)$. The same holds with a fixed number
+of bits of arbitrary position advice in weak monadic formulas
+by the rectangle proof of Corollary~\ref{cor:bounded-cuts}.
+Thus even these devices cannot produce nonperiodic answers
+on the units under the one-multiplier hypothesis.
+
+For the tripling example of the companion note this excludes
+all such devices on odd inputs unless one of its two binary
+tables holds on a progression of multiples. It does not
+prove that those tables fail, or that unbounded $C(k)$ alone
+allows the same labels to be distinguished arbitrarily high.

@@ -1,0 +1,552 @@
+\section{Connected exchange in the smallest format}\label{sec:exchange-lower}
+The two components in the four-register example serve a necessary
+purpose. We prove the lower bound for arbitrary readings, even
+without assuming the samples lie in one orbit.
+
+\begin{thm}\label{thm:exchange-connected}
+For rational linear readings in format $(4,4,5)$ with unit
+spectrum and connected geometric stabilizers at the individual
+samples, assume rational and real exchange agree on sampled
+pairs. The least number of registers for the swap alone to
+interpret arithmetic is five. At five one can define both
+index operations without parameters.
+\end{thm}
+
+\subsection{Pairs with a real obstruction}
+The upper bound is \S\ref{sec:connected-445}. Suppose four
+registers suffice. By the one-angle proof of
+Theorem~\ref{thm:binary}, we have two independent angles.
+After linear coordinates on the complexified state space
+$D$ write
+\[
+ \mathcal A=\{x=(p,q)\in\C^2\oplus\C^2:
+                    p\cdot p=q\cdot q=1\},\qquad X=T_x.
+\]
+The coordinates can be taken real on the real states.
+Samples are dense on every progression, and $T_{-x}=-T_x$.
+We call a set of sampled pairs dense below if their state
+pairs are Zariski dense in $\mathcal A^2$.
+
+Both exchange answers must hold on nonempty real open sets.
+Otherwise the real semialgebraic test is constant off a proper
+algebraic locus and the last paragraph of the proof of
+Lemma~\ref{lem:generic-rank} excludes arithmetic. There is a
+dense set of pairs $X=T_x$, $Y=T_y$ with no real swap but with
+a rationally defined geometric component of the swap transporter
+soluble at every finite place. Call these the obstructed pairs.
+
+Indeed start at a sampled success outside any prescribed proper
+closed set and take the integer ray through a sampled failure
+higher in both indices, using the two open sets. Every subprogression
+meets both sets, and on a tail the ray misses the given closed
+set as in Lemma~\ref{lem:generic-rank}. Apply the component
+subdivision and good-prime branch removals in
+\S\ref{sec:progressions} without using the finite-place criterion.
+At the remaining finitely many primes freeze the answers on a
+subprogression tail. Since there are still successes, some
+surviving branch works at every finite place throughout that
+tail. Take a real failure there.
+
+Each obstructed pair is jointly concise, by restricting to
+joint supports and applying Theorem~\ref{thm:finiteplaces}
+if a dimension drops. Indeed changes of supports extend to
+the original spaces with connected fibers of choices, with
+points over every field of definition once the support maps
+are given. Moreover geometric exchange holds on a dense open
+of $\mathcal A^2$, by constructibility. Fixing a first argument
+with dense open fiber puts a dense open of $\mathcal A$ into
+one geometric orbit. It has connected stabilizer by choosing
+a sample. We can restrict to this open and its negative
+throughout, since negating a tensor preserves its orbit.
+
+\subsection{The four weights at a site}
+Let $H$ be the connected simultaneous stabilizer of an
+obstructed pair. The chosen component is an $H$-torsor with
+a nonneutral real class. Pass to a rational Levi. Choose one
+real maximal torus containing a representative of the real
+class. For existence, real conjugation takes a cocycle to its
+inverse and does the same on its commuting semisimple and
+unipotent parts $s,u$. A coboundary using $u^{1/2}$ removes
+$u$. The identity component of the centralizer of $s$ is
+defined over $\R$, has full rank and contains $s$ since some
+geometric maximal torus contains $s$. Its central element $s$
+lies in every maximal torus of that component. Take one over
+$\R$. Write $\Gamma$ for the common action including the Weyl
+group as in \S\ref{sec:descent}, and $\tau\in\Gamma$ for the
+action of real conjugation on this torus.
+
+\begin{lem}\label{lem:realweights}
+On each four-site the projected cocharacter lattice and action
+are, up to relabeling,
+\[
+        M=\{x\in\Z^4:x_1+x_2=x_3+x_4\},\qquad
+                         \tau=(12)(34),
+\]
+and the image of $\Gamma$ contains an odd permutation.
+\end{lem}
+\begin{proof}
+The projected class is still nonneutral over $\R$ by
+Lemma~\ref{lem:projection}. So none of the listed sufficient
+projections of Theorem~\ref{thm:scalar} can occur, by reciprocity.
+This leaves four distinct weights of rank three. Moreover
+$\ker(1+\tau)/(\tau-1)M$ must be nonzero since this is
+$H^1$ over $\R$ of the projected torus, by the exponential
+sequence with conjugation on its period lattice.
+
+For $\tau=(12)$ the negative difference $e_1-e_2$ lies in $M$
+by saturation, and all first pair differences must be even.
+A translate of the pair meeting it in one letter contradicts
+this by the translated difference. A disjoint translate gives
+$e_3-e_4\in M$ and then
+$(\mathbf1+e_1-e_2+e_3-e_4)/2\in M$, also impossible.
+Thus the image preserves the pair. Since order at most two
+was already excluded, it contains both individual swaps,
+giving the same contradiction using the second difference.
+
+For $\tau=(12)(34)$, if the negative space is a line of
+primitive generator $(u,-u,v,-v)$, the fixed space has
+dimension two, so $(u,0,v,0)\in M$ by saturation. This makes
+the generator a difference. Thus the entire negative plane
+occurs, with just the constants fixed, giving the displayed
+lattice. If every permutation were even, the image preserving
+the pair system would lie in the regular four-group, already
+excluded together with its subgroups.
+\end{proof}
+
+\subsection{The joint support}
+Use input and output conventions, so an output weight is a sum
+of input weights. Subtract the means on the inputs and the sum
+of these means on the output. The inputs now have weights
+$\pm a,\pm b$ and $\pm c,\pm d$, independent within each
+pair of directions, with $\tau=-1$ on their span. The output
+has odd dimension and therefore a fixed weight, necessarily
+zero. Some weights on the inputs are opposite. Relabel so
+$c=a$.
+
+In fact $d=\pm b$. Otherwise the common pair $\pm a$ is
+preserved and the action is by signs on $a,b,d$. On both
+inputs it contains the two individual flips by
+Lemma~\ref{lem:realweights}. Thus the character of $a$ differs
+from those of $b,d$. Among the input sums only zero can
+repeat, by separating that character and using $d\ne\pm b$.
+The cocharacter equations \eqref{eq:edges} would allow arbitrary
+first-input values. Just arrange the two opposite second-input
+values at $a$ to give the same sum, and solve for every
+output value. This contradicts the first-input relation.
+
+Use the same labels $\pm a,\pm b$ on both inputs. Noncentral
+sums are doubles and diagonals $\pm a\pm b$. A diagonal must
+occur. Otherwise all central equations are solved by choosing
+the second list opposite to the first at opposite labels,
+leaving the first free. The diagonals form one orbit of size
+four because the square action contains the central reversal
+and an odd permutation. Thus all four occur, and the output
+has exactly five weight lines. Both ordered decompositions of
+each diagonal occur. Otherwise just one occurs on each, by
+transitivity, again leaving the first input free. Both pairs
+also participate at zero. Otherwise taking identical value lists
+at the two inputs solves the diagonal equalities and all the
+central equalities on one pair. By real conjugation both signs
+in each central pair occur.
+
+Thus the joint support consists of the twelve positions
+\[
+ (a,-a),\ (-a,a),\ (b,-b),\ (-b,b),\qquad
+              (i,j),(j,i)\quad(i=\pm a,\ j=\pm b),
+\]
+the output being specified by the sum. The torus has rank four.
+The two value lists differ by a common scalar in additive
+notation, and the sole remaining relation equates opposite sums.
+
+\subsection{The joint Levi is a torus}
+A reflection fixing all first-input labels fixes the two
+centered directions and both site means, hence the entire torus.
+Thus each root acts on the first input. The possible roots
+in its endomorphisms are the long ones $\pm2a,\pm2b$ and
+the short ones $\pm a\pm b$. An odd permutation interchanges
+the two short pairs. If just the short roots occur, their
+reflections give type $A_1\times A_1$. The output weights,
+after centering, are the four roots and zero, impossible with
+just one zero. Indeed each factor needs its three-dimensional
+string, and no weight is nonzero on both factors.
+
+With both short pairs and any long root, reflection gives all
+roots. The first projected Levi is $\operatorname{GSp}_4$.
+Indeed the four weights give the standard representation of
+the derived group of type $C_2$, with its unique invariant
+alternating line. That line descends over $\R$, and dimension
+and the scalar torus give the full similitude group. This group
+has trivial real $H^1$ by the similitude sequence and the
+classification of alternating forms.
+
+With long roots alone the two planes are real since $\tau$
+preserves each pair. For two long pairs the projected Levi
+is the group $\det g=\det k$ on the two real planes.
+For just one it is $\det g=N_{\C/\R}k$ on one real plane
+and the remaining conjugate lines. Indeed the weight spans
+are invariant, the determinant characters agree on the torus,
+and dimensions give the stated groups. In either case $H^1$
+is trivial by Hilbert 90 and surjectivity of determinant.
+All these cases contradict nonneutrality in the first projection.
+Therefore $H$ has torus Levi.
+
+The rationally defined swap component acts by a single
+automorphism on the torus $H/R_u(H)$, since inner
+automorphisms of $H$ are trivial there. It commutes with
+Galois. Adjusting a geometric swap within the component by
+the unipotent radical, take one normalizing our chosen torus.
+It acts by a permutation $w$ of the square commuting with
+$\Gamma$. The action on either input determines the other
+and the output, since site scalars are fixed and the weights
+have the indicated relations.
+
+The faithful common action $\Gamma$ is the independent flips,
+the cyclic quarter turns or the full dihedral group. In each
+case its centralizer in the square group lies inside $\Gamma$.
+Since the support of each individual tensor is $\Gamma$-stable
+by rationality and common conjugation, $w\in\Gamma$ cannot
+change the support. Thus each tensor has all twelve entries
+nonzero. In particular each is concise, and the common torus
+is maximal in both individual stabilizers by \eqref{eq:edges}.
+
+\subsection{Individual symmetries}
+In the weight bases, for either tensor, renaming signs as
+indices on the two planes, the central and cross outputs are
+\[
+ \sum_{i=\pm} A_i x_i x'_{-i}+\sum_{j=\pm} B_j y_j y'_{-j},
+        \qquad x_i y'_j+\gamma_{ij}x'_i y_j \quad(i,j=\pm),
+\]
+after rescaling the cross outputs. All shown coefficients
+are nonzero.
+
+The individual stabilizer is reductive. To verify this, its
+weight-zero Lie algebra consists of diagonal maps and equals
+the torus Lie algebra. A nonzero weight must act on an input
+by conciseness. For weight $a-b$ write its input variations
+\[
+       \dot x_+=u y_+,\quad \dot y_-=v x_-,\qquad
+       \dot x'_+=u'y'_+,\quad\dot y'_-=v'x'_- .
+\]
+The variation of the $+,-$ cross component must be a multiple
+$e$ of the central form. Hence
+\[
+       u=eB_+,\quad v'=eA_+,\qquad
+       \gamma_{+-}u'=eB_-,\quad\gamma_{+-}v=e A_- .
+\]
+A nonzero such variation has both first-site entries nonzero.
+All the short directions work by relabeling.
+
+For weight $2a$ the two coefficients $u,u'$ from $x_-$ to
+$x_+$ and from $x'_-$ to $x'_+$ satisfy $A_+u+A_-u'=0$
+by the missing $x_-x'_-$ term, so both are nonzero. The
+other long directions are identical. In each case the bracket
+of the first-site variation with its real conjugate is a
+nonzero diagonal matrix. In the short case conjugation
+exchanges the two signs on each plane, so both reverse
+entries are present. Such a bracket is impossible in the
+Lie algebra of a real unipotent radical, which is torus-stable.
+This proves reductivity.
+
+The roots of each individual stabilizer are $\Gamma$-stable
+because the Galois corrections stabilize both tensors. As
+before there cannot be just the two short pairs. With no
+roots or with one long pair, the individual group preserves
+labelled lines on both inputs and the central output line,
+by connectedness. With no roots use all input lines. With one
+long pair use the two opposite lines on the unrooted plane.
+The central output line is distinctively the weight at the
+sum of the two input means and is preserved, since the other
+weights do not differ from it by a long root.
+
+These unordered collections agree on the two tensors of
+each obstructed pair. In the one-root case $\Gamma$ preserves
+the rooted pair, hence so does $w\in\Gamma$, which carries
+one individual group to the other. In either case transport
+the markings of one model tensor along its orbit. They are
+well defined and regular by connectedness and descent.
+Equality of unordered collections on a dense set of pairs
+forces constancy. Irreducibility gives constancy of each
+label separately.
+
+Taking the nonzero product of two opposite marked lines now
+gives a nonzero homogeneous linear coefficient whose square
+agrees across a dense set of swapped pairs. It would have to
+be constant up to sign on the irreducible state torus,
+impossible by the simultaneous antipode.
+
+In all remaining cases both long root pairs occur. The two
+standard $\mathrm{SL}_2$ factors act on the two planes of both
+inputs. By the invariant determinants and the unique cross
+intertwiners, in suitable identifications the central form is
+a sum of two nonzero alternating pairings, and the cross
+output is $x\otimes y'+c x'\otimes y$, $c\ne0$.
+Indeed the cross weights form the four-dimensional tensor
+product of the two standard modules, occurring twice in the
+input tensor product. Scale one plane on the second input to
+make the cross coefficient $-1$. This is the wedge map on a
+four-space followed by quotient of its exterior square by
+a nonsingular bivector line, a sum of nonzero multiples of
+the two plane volumes.
+
+\subsection{The quotient of the wedge map}
+Write the two fixed input spaces as $V_1,V_2$ and the output
+as $W$. Each tensor $X$ in this orbit has a projectively unique
+invertible map $B_X:V_1\to V_2$ with
+\[
+             X(v,B_X v)=0\quad(v\in V_1).
+\]
+Indeed in the wedge model no nonzero decomposable bivector is
+in the kernel. A map satisfying the equations therefore preserves
+every line and is scalar. Set
+\[
+       C_X(v\wedge v')=X(v,B_X v'),\qquad
+                \langle N_X\rangle=\ker C_X.
+\]
+View $N_X$ as an invertible skew map $V_1^*\to V_1$.
+Solving linear equations, take rational representatives on
+a dense open by fixed real linear normalizations. In particular
+$B_{-X}=B_X$, $N_{-X}=N_X$, $C_{-X}=-C_X$.
+At an obstructed pair the two alignments $B$ match corresponding
+input labels by equivariance. The weights match up to translation,
+which has to match their means. Each kernel line lies in the
+plane of the two volumes, with both coefficients nonzero.
+
+For a swap $(P,Q,R)$ normalizing the chosen torus we have
+\begin{align*}
+ Q B_X&=a B_Y P,&Q B_Y&=b B_X P,\\
+ R C_X&=a C_Y\Lambda^2 P,& R C_Y&=b C_X\Lambda^2 P .
+\end{align*}
+These follow by applying the two arrows to the alignment.
+With $\lambda=b/a$ and $D_{XY}=B_X^{-1}B_Y$ this gives
+\[
+           P D_{XY} P^{-1}=\lambda D_{XY}^{-1},
+\]
+and $\Lambda^2 P$ exchanges the kernel lines. Here
+$D_{XY}$ is diagonal on the input weight lines.
+
+There are just finitely many permutation types, so we may
+take a dense set of obstructed pairs of one type. Identities
+on such a set involving only the separately normalized data
+of the two arguments extend as rational identities. Conditions
+requiring auxiliary geometric frames and nonzero coefficients
+are constructible by elimination, hence hold on a dense open
+if dense. In particular a rational identity in both arguments
+can be tested at $Y=X$ or $Y=-X$ whenever its denominators
+are regular and nonzero there.
+
+\paragraph{The permutation preserves the planes.}
+A diagonal transformation on the plane of the two volumes
+exchanges the kernel lines. Their ratios in these two coordinates
+must be equal or opposite. In the latter case $N_X\wedge N_Y=0$,
+excluded on a dense set since $N_X\wedge N_X\ne0$.
+The kernel line is therefore constant by pairwise equality.
+
+If the within-plane permutations have the same sign, a real
+swap exists. In fact the two planes are real and $P$ has equal
+determinants on them by the common kernel line. Choose real
+plane maps giving the same permutations of the conjugate
+labels with both determinants $+1$ or both $-1$ as appropriate.
+They differ from $P$ by a diagonal map with equal determinants,
+exactly in the first projection of the common torus. This gives
+a geometric swap with real first input. Fix it and solve the
+linear equations on the second input and output. They have a
+real invertible solution by density, a contradiction.
+
+Thus one plane has both labels fixed by $w$, giving an eigenvalue
+$d$ of $D_{XY}$ satisfying $d^2=\lambda$. On the common
+five-dimensional quotient write $S=C_X^{-1}C_Y$. The induced
+$\Lambda^2 P$ conjugates $S$ to $\lambda S^{-1}$ by the two
+arrow equations. It preserves the line of the plane volumes
+modulo kernel, on which $S$ has an eigenvalue $s$ satisfying
+$s^2=\lambda$. Thus $D_{XY}$ and $S$ have a common eigenvalue
+up to sign. The two resultant conditions are closed on our
+chart. Opposite eigenvalues are excluded generically by $Y=X$,
+equal ones by $Y=-X$. This disposes of the plane-preserving case.
+
+\paragraph{The permutation exchanges the planes.}
+The centralizer description forces $w$ to be a quarter turn.
+Its square reverses both pairs. Therefore $D_{XY}$ is scalar
+on each real plane $U,V$, with values $d_U,d_V$ satisfying
+$d_U d_V=\lambda$.
+
+In real bases of the volumes let $C_X$ take their coefficients
+to $p_X,q_X$ on the common central output line, and similarly
+for $C_Y$. Then
+\begin{equation}\label{eq:volume}
+                         p_Y q_Y=\lambda p_X q_X .
+\end{equation}
+Indeed if $P:U\to V$ has determinant $u$, the output scalar
+$\rho$ satisfies $\rho p_X=a u q_Y$ and $\rho p_Y=b u q_X$.
+The four other bivector lines lie in $U\wedge V$. There $C_Y$
+agrees with $C_X$ up to four individual factors. On each two
+$w$-successive lines their product is $\lambda$ by the same
+equations. The permutation is a four-cycle on cross labels,
+so these factors alternate $z,\lambda/z,z,\lambda/z$ and
+opposite labels have equal factors.
+
+\paragraph{Fixed planes are impossible.}
+Suppose the pair of planes on the first input is fixed for a
+dense collection of such pairs, using real planes. Their images
+on the second input are fixed as well since $B_X^{-1} B_Y$
+is scalar on both planes. Likewise the central output line,
+the common image of the same-plane products, is fixed by
+pairwise equality. On each plane the restrictions of $B_X$
+are projectively fixed, so the corresponding products into
+that line are scalar multiples of fixed forms.
+
+Write these two scalar coefficients as $f_X,g_X$, real
+nonzero homogeneous linear readings by evaluation on fixed
+vectors. Since the swap exchanges the two blocks, restriction
+to one block gives
+$\rho f_X=c g_Y,\ \rho f_Y=c g_X$
+with the same nonzero scalars in both directions. Therefore
+$f_X g_X=f_Y g_Y$, forcing a nonzero constant product on the
+state torus. But a real odd linear form must vanish somewhere
+on its connected real points.
+
+\paragraph{Varying planes.}
+If both kernel line and alignment are constant, $D_{XY}=I$
+and the common quotient again gives a central eigenvalue with
+square one, excluded by the two resultant tests. If the kernel
+line alone is constant, each $D_{XY}$ is self-adjoint for the
+symplectic form $N_X^{-1}$, being scalar on the two orthogonal
+planes. Identify the inputs by a generic base alignment.
+The resulting $B_X$ are self-adjoint and so are their pairwise
+quotients. Hence they commute. A generic nonscalar one gives
+two distinct eigenspaces, and every self-adjoint operator on a
+symplectic plane is scalar. The planes would be fixed.
+If instead the kernel lines vary in a pencil, the two
+eigenspaces of $N_Y N_X^{-1}$ for a generic pair give the
+same fixed planes for the entire pencil, again impossible.
+In these reductions choose a real obstructed pair with the
+given distinct eigenvalues. The fixed spaces are then real.
+
+Suppose the $N_X$ span at least three dimensions. We claim
+that either $B_X$ or $B_X N_X$ is projectively constant.
+For distinct kernel lines the two block scalars give
+\[
+                 B_X^{-1}B_Y\in\Span(I,N_X N_Y^{-1}).
+\]
+Indeed the ratio of the two bivectors acts by distinct scalars
+on the two planes. Fix a generic base $0$ with $B_0=I$ under
+an identification of the inputs. Write
+$B_X=a_X I+b_X N_0 N_X^{-1}$. Then $B_X N_X$ is skew.
+For generic $X,Y$ the matrix $N_0 N_X^{-1}N_Y$ is not skew.
+Otherwise transposition shows that $N_0 N_X^{-1}$ and
+$N_Y N_X^{-1}$ commute. The latter would then be scalar on
+the two eigenspaces of the former by symplectic self-adjointness,
+giving $N_Y\in\Span(N_X,N_0)$. Now
+\[
+                  B_YN_Y\in\Span(B_XN_Y,B_XN_X).
+\]
+If $b_X$ is generically nonzero, the first generator is not skew
+and the second and the left side are. Thus $B_YN_Y$ is
+proportional to $B_XN_X$. Otherwise $B_X$ is projectively
+constant, proving the claim.
+
+If $B_X N_X$ is projectively constant, normalize it to a
+single map by scaling $N_X$. In the volume bases write
+$N_X=(n_X,m_X)$, so $p_X n_X+q_X m_X=0$, and similarly
+for $Y$. Thus $d_U=n_X/n_Y$, $d_V=m_X/m_Y$ and by
+\eqref{eq:volume}
+\[
+               \frac{p_Y}{p_X d_U}=\frac{q_Y}{q_X d_V}=\pm1 .
+\]
+Take the output functional annihilating the other four
+weight lines. The corresponding two slices on the fixed inputs
+are equal up to sign, since
+$Y(v,B_X v')=C_Y(v\wedge D_{XY}^{-1}v')$ and the two ratios
+are exactly the multipliers on the two planes. Thus either
+$X-Y$ or $X+Y$ has deficient output rank. These two closed
+conditions are excluded generically at $Y=-X$ and $Y=X$
+respectively.
+
+\subsection{A linear family of alternating maps}
+The remaining case has constant $B_X$ and $\lambda=1$.
+Now $C_x=C_X$ is linear in the state $x$ and maps
+$\Lambda^2 V_1$ onto $W$ on the open. Let $J$ be the inverse
+matrix of the nonsingular symmetric wedge pairing on the
+six-space, after choosing a volume form. We have
+\[
+                       C_x J C_y^t=C_y J C_x^t .
+\]
+Indeed the two plane volumes contribute only a single central
+row and column. The other four lines are paired with their
+opposites by the wedge pairing and the two change factors on
+opposite lines agree. This bilinear identity holds for all
+states since $\mathcal A$ spans $D$.
+
+Fix a generic real first state $x$ occurring in an obstructed
+pair with distinct kernel lines. More precisely choose it in
+the open where the constructible pair conditions above hold for
+a dense set of $y$. This is possible by density of the obstructed
+pairs. Choose complex orthonormal coordinates for the wedge
+pairing, last coordinate along $N_X$, and compatible output
+coordinates, giving
+\[
+                   C_x=[I_5\ \ 0],\qquad C_y=[S_y\ \ u_y].
+\]
+Then $S_y^t=S_y$ and
+\begin{equation}\label{eq:exchange-comm}
+                  [S_y,S_z]=u_z u_y^t-u_y u_z^t .
+\end{equation}
+For generic $y\in\mathcal A$ the vector $u_y$ is nonzero
+on the central output line since $N_X$ lies in the plane of
+the two volumes. The central eigenvalue of $S_y=C_y J C_x^t$
+is
+\[
+          \rho_y=\frac{p_Y q_X+q_Y p_X}{2p_X q_X},
+        \qquad S_y u_y=\rho_y u_y,\qquad
+                      u_y^t u_y=1-\rho_y^2.
+\]
+To see both formulas, the two plane volumes pair only with
+one another, and their plane is orthogonal to the cross
+four-space. On the central line the mixed pairing divided by
+the $X,X$ pairing gives the displayed ratio. The $Y,Y$ pairing
+divided by the $X,X$ pairing gives $p_Y q_Y/(p_X q_X)=1$
+by \eqref{eq:volume}, and $C_y J C_y^t=S_y^2+u_yu_y^t$.
+At our real obstructed pair with distinct kernels the ratios
+$p_Y/p_X,q_Y/q_X$ are distinct real reciprocals, hence
+$|\rho_y|>1$.
+
+Write $L=p\cdot p,M=q\cdot q$ and $F=L-M$ on the state
+space. The cubic $S_y u_y\wedge u_y$ vanishes on the cone
+$F=0$ by homogeneity. It is unchanged on replacing $y$ by
+$y+t x$, since $u_x=0$ and $S_x=I$. For every $y$ with
+$F(x,y)\ne0$ some such translate lies on the cone, using the
+polar pairing. Thus the cubic vanishes on all of $D$.
+It follows that $S_yu_y=\rho(y)u_y$ for a linear form $\rho$.
+Indeed two independent components of $u$ are coprime, so
+a denominator of the rational proportionality factor is
+impossible. In rank one write $u_y=l(y)w$ and use
+$S_y w\in\langle w\rangle$. Translation by $x$ gives
+$\rho(x)=1$.
+
+The quadratic identity on $\mathcal A$ gives on $D$
+\[
+       u_y^t u_y+\rho(y)^2=Q(y),\qquad Q=aL+(1-a)M
+\]
+for some scalar $a$, since the difference from $L$ vanishes
+on the irreducible quadric cone. Polarization at $x$ gives
+$\rho(y)=Q(x,y)$. If $Q$ were degenerate it would be $L$ or
+$M$, inconsistent with $|\rho(y)|>1$ at the real pair above.
+Here the linear $\rho$ agrees with that eigenvalue since $u_y$
+is nonzero there. Thus the Gram form $Q-Q(x,\cdot)^2$
+of $u$ has rank three. As $u_x=0$, its image $U_0$ is a
+nonsingular three-space in the five-space.
+
+Put $H_y=S_y-\rho(y)I$. Polarizing $H_y u_y=0$ yields
+$H_y u_z=-H_z u_y$. The trilinear expression
+$\langle H_yu_z,u_w\rangle$ is alternating in its first
+two entries and symmetric in its last two, hence zero.
+Consequently $(u_y,u_z)\mapsto H_yu_z$ is a well-defined
+alternating map into $U_0^\perp$. By \eqref{eq:exchange-comm}
+its squared norm is
+\[
+  u_y^t[H_y,H_z]u_z=(u_y^t u_z)^2-(u_y^t u_y)(u_z^t u_z).
+\]
+Every bivector in dimension three is decomposable. The induced
+linear map on $\Lambda^2 U_0$ therefore realizes the negative
+of its nonsingular exterior-square form in the two-space
+$U_0^\perp$, impossible by rank. This proves
+Theorem~\ref{thm:exchange-connected}.

@@ -1,0 +1,9 @@
+Five-site factor swap: three disconnected fixed pair graphs with three components each
+  central ternary cuts give three different binary joins and defeat the older maximum-degree-one test
+  actual fixed facet paths of lengths (7, 5, 7, 5, 1) and ten simultaneous triple lifts
+  omitting components admits a false pair; omitting the finite return admits another despite unchanged folds
+Binary turns across unequal labels: common period 144 retains S3 readings on three patterns
+  384 naturality checks, 16 corrected edges, 32 failures for asymmetric rounding
+  a long path from level zero retains its finite reading, and reversing it cancels the entire folded path
+  independent finite-window Magnus readings detect sharp gamma_2 and gamma_3 differences of nonloops
+Two unrelated binary cuts: a sharp gamma_5 discrepancy glues at gamma_2 with the ternary projection fixed

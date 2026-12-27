@@ -1,0 +1,297 @@
+\section{Equivariant laminar rectangles}\label{el:section}
+
+Take $\ell\in\mathcal P$. Our functions now have values
+in $\F_\ell$. For an orbit $O\subseteq Y$ write
+\[
+            X_O=\left(\coprod_{a\in O}G/H_a\right)/\Gamma .
+\]
+Its base point is the orbit of the identity cosets.
+A \emph{packet} for $O$ consists of a finite transitive
+$\Gamma$-set $I$, equivariant colors $a_i\in O$ and
+nonempty equivariant cuts $U_i$ of these colors,
+pairwise disjoint. Its indicator on $X_O$ is
+\begin{equation}\label{el:packet}
+          U(a,g)=\sum_{i:a_i=a}1_{U_i}(g).
+\end{equation}
+Several different members can have the same color.
+Packets are compatible if the combined collection of
+their cuts is laminar, counting \emph{all} translates.
+
+\begin{thm}\label{el:main}
+Take any list $O_1,\ldots,O_d$, with repetitions allowed.
+Every continuous function on $\prod_i X_{O_i}$ vanishing
+when any coordinate is the base point is a linear
+combination of products of packet indicators, one per
+slot, with the packets in each product compatible.
+The expansion is effective for functions given through
+finite quotients, using even just the primes of $\ell
+|\Gamma|$ if the input factors through the corresponding
+solvable completion.
+\end{thm}
+
+The proof has two steps. We correct two slots by
+replacements with boundaries on the old boundaries.
+We then give an operation on the inclusion tree of
+the new cuts which corrects all external slots at once.
+
+\subsection{Correcting two packets}\label{el:pair}
+
+\begin{lem}\label{el:two}
+Let two packets $U,V$, marked by $I,J$, have disjoint
+color orbits. The function $U\otimes V$ is a linear
+combination of $U'\otimes V'$ for compatible packets.
+Each new member $W$ has a designated old member $P_W$
+of its own slot, equivariantly, with the same color and
+\[
+                       \partial W\subseteq\partial P_W .
+\]
+\end{lem}
+\begin{proof}
+Write $u_i=1_{U_i}$, $v_j=1_{V_j}$. Keep the marks
+separate for the calculation. A replacement in the
+first slot gives a family of functions of $(i,g)$,
+adding its indicators over new members designated to
+$i$. We will prove the tensor identity on $(i,g),(j,h)$
+before summing over marks of given colors.
+
+Split the product on the same argument by
+Lemma~\ref{os:integral},
+\[
+                   u_i v_j=x_{ij}+y_{ij},
+       \qquad \partial x_{ij}\subseteq\partial U_i,\quad
+              \partial y_{ij}\subseteq\partial V_j .
+\]
+Use changes along the first color for $x_{ij}$ and
+the second for $y_{ij}$, with both functions zero at
+the root. The families are equivariant for simultaneous
+transport of both marks. Put
+\[
+                  B_j=V_j\cup\bigcup_i\{y_{ij}\ne0\}.
+\]
+Its boundary is contained in $\partial V_j$. It
+contains the support of every $x_{ij}$ at this $j$.
+
+By Corollary~\ref{ec:gradient} and
+Proposition~\ref{ec:partition} partition the $B_j$
+equivariantly into clopen unions of components.
+Take one orbit $\mathcal M$ of marked pieces. It
+is a packet, with member $M$ designated to $j(M)$.
+Set
+\[
+  F_i(g)=\sum_{M\in\mathcal M} x_{i,j(M)}(g)1_M(g),
+       \qquad
+  D_j(h)=\sum_{M\in\mathcal M:\, j(M)=j}1_M(h).
+\]
+Here and in these sums $M$ denotes the underlying cut
+of a marked piece. For a summand of $F_i$ the boundary
+is contained in $\partial U_i$. Indeed if $x_{i,j(M)}$
+is constant and nonzero across an edge, both endpoints
+are in $B_{j(M)}$ and hence have the same membership
+in $M$.
+
+
+For each nonzero level of these summands apply
+Proposition~\ref{ec:partition} with marks $(i,M)$.
+Its fixed point hypothesis holds. A permutation moving
+$i$ rules out fixed points on the level by the boundary
+condition and the fixed subgroup argument of
+Corollary~\ref{ec:gradient}. A permutation moving $M$
+does so by the disjointness in $\mathcal M$. The
+resulting packets in the first slot are compatible with
+$\mathcal M$, since each of their members is contained
+in one $M$ and misses all the others. Thus
+$(F_i(g)D_j(h))_{i,j}$ has the desired expansion.
+Summing these expressions over $\mathcal M$ gives
+exactly $x_{ij}(g)$ at $h=g$, since within each
+$\mathcal M$ only one member can contain $g$.
+
+Interchanging the slots does the same for $y_{ij}$.
+Subtract all these tensor expressions from
+$u_i(g)v_j(h)$. The remainder $R_{ij}(g,h)$ vanishes
+for $h=g$, for every $i,j$. It is a sum of separated
+products in which the first factors, as functions
+of $(i,g)$, are invariant under transport and change
+only across $\partial U_i$ at fixed $i$. The analogous
+assertion holds at $j$. Partition each argument by
+the joint values of these factors, ignoring the
+all-zero type. Each part at mark $i$ has boundary
+in $\partial U_i$ and satisfies the fixed point
+test, and likewise at $j$. Apply
+Proposition~\ref{ec:partition} once more to get packets
+of these types. On any pair of types with nonzero
+coefficient in $R$ the two underlying sets are
+disjoint for every choice of marks, by the diagonal
+vanishing. Their packets are therefore compatible.
+This proves the marked identity and the lemma.
+\end{proof}
+
+\subsection{Splitting the external cuts on the inclusion tree}
+\label{el:tree}
+
+Here the sets of new cuts need only be laminar.
+We treat the two slots of Lemma~\ref{el:two} as
+distinguished and the remaining slots as external.
+Fix a single term of the two-slot expansion. Let
+$\mathcal T$ be the tree of inclusions of the
+distinguished new cuts, with a formal root above
+them all. Write $W_s$ for the cut at a node $s$
+and $P_s$ for its designated old cut. Use $W_0=G$
+at the root. All the nonroot cuts are distinct,
+since a nonempty cut cannot have two different
+colors and each packet has disjoint members.
+
+For an old external cut $C$ keep the root and just
+the nodes $s$ where $P_s$ does not cross $C$.
+These nodes with their induced inclusion tree form
+$\mathcal T_C$. Write
+\[
+                  c_0=0,\qquad c_s=1_{P_s\subseteq C}
+                                  \quad(s\ne0).
+\]
+On any edge where $1_{W_s}$ changes and $1_C$ stays
+constant, the latter value is $c_s$ whenever $s$ is
+kept. Indeed $1_{P_s}$ changes there. Its two endpoints
+give the assertion in each of the three cases of
+noncrossing, including equality.
+
+For $s\in\mathcal T_C$ form a cut $C_s$ contained in
+$W_s$. At $g\in W_s$ let its indicator be one precisely
+when $c_s$ differs from the following bit $b$.
+\begin{itemize}
+\item If $g$ belongs to a child $u$ of $s$ in
+$\mathcal T_C$, use $b=c_u$.
+\item Otherwise use $b=1_C(g)$.
+\end{itemize}
+At the root this rule excludes $1$ as required.
+For example a child with different bit is included
+in full. We have an identity of integer functions
+\begin{equation}\label{el:tel}
+             1_C=\sum_{s\in\mathcal T_C}(-1)^{c_s}1_{C_s}.
+\end{equation}
+Indeed the summands on the path of $g$ are just
+successive differences of bits, starting with zero
+and ending in $1_C(g)$.
+
+\begin{lem}\label{el:external}
+The new cuts satisfy the following three properties.
+\begin{enumerate}
+\item $\partial C_s\subseteq\partial C$.
+\item Each $C_s$ is compatible with every $W_u$ for
+$u\in\mathcal T_C$.
+\item For any two noncrossing external cuts $C,D$ all
+their new cuts $C_s,D_t$ are noncrossing.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Across an edge of constant $1_C$ compare the two
+membership paths in $\mathcal T_C$. All nodes after
+the common initial path have changed membership,
+so their bits equal that constant. Thus all differences
+after the common path vanish and the difference at
+its last node is unchanged. This proves the first
+assertion. The second follows from constancy on each
+child subtree.
+
+For the third assertion exclude one pattern
+$\rho=(\rho_1,\rho_2)$ from the values of
+$(1_C,1_D)$. Use $(1,1)$ for disjoint sets, $(1,0)$
+for $C\subseteq D$ and $(0,1)$ for $D\subseteq C$.
+At a node $u$ present in both trees the pair
+$(c_u,d_u)$ also excludes $\rho$, by the inclusion
+test defining the bits. At a node present only in
+$\mathcal T_C$ we have $c_u\ne\rho_1$. Indeed
+$P_u$ crosses $D$, so it meets $D$ and is not
+contained in $D$. If $C$ is disjoint from or inside
+$D$, then $P_u$ is not contained in $C$. If $D$
+is inside $C$, then $P_u$ meets $C$ and cannot
+contain $C$, so is contained in $C$. This proves
+the claim. The same rule holds with the roles reversed.
+
+Incomparable $s,t$ give disjoint sets. Suppose $s$
+is at or below $t$ in $\mathcal T$. If some node of
+$\mathcal T_D$ strictly below $t$ lies on the path
+to $s$, including $s$, then $1_{D_t}$ is constant
+on $W_s$. Otherwise $s=t$ or $s$ is present only
+in $\mathcal T_C$. In particular $(c_s,d_t)\ne\rho$.
+
+At any point of $W_s$ consider the two bits $b$
+used in defining $C_s,D_t$, before comparison with
+$c_s,d_t$. This pair cannot equal $\rho$. If neither
+tree uses a child this is the original exclusion.
+If both use the same child this is the rule at a
+common node. Otherwise take the first child encountered
+in either tree on continuing down the membership path.
+That child is present in just one tree, so its bit
+excludes the forbidden value in its own coordinate.
+Thus on $W_s$ the two new indicators exclude the
+pattern obtained by changing the first bit of $\rho$
+if $c_s=1$ and the second if $d_t=1$. This pattern
+is not $(0,0)$. It is excluded outside $W_s$ as well.
+If $s=t$, both indicators there vanish. If $s$ is
+strictly below $t$, its bit $c_s$ differs from
+$\rho_1$, so the forbidden new pattern starts with one.
+This proves compatibility. The case with $t$ below
+$s$ is symmetric.
+\end{proof}
+
+\subsection{Completing the expansion}
+
+\begin{proof}[Proof of Theorem~\ref{el:main}]
+First assume distinct slots use disjoint orbits of
+colors. Start with an expansion into products of
+continuous functions on the $X_{O_i}$ vanishing
+at their base points. This exists by finite clopen
+partitions. At each nonzero level of a single
+function use Proposition~\ref{ec:partition} on its
+preimages with marks $a\in O_i$. A fixed point of
+a permutation moving $a$ lies in $H_a$, by
+Corollary~\ref{os:stabilizer}, so the hypothesis
+holds. This gives an expansion by packets in each slot.
+
+Take any two incompatible slots in a product. Use
+Lemma~\ref{el:two}. In each term replace every
+external cut by \eqref{el:tel}. These replacements
+commute with $\Gamma$. For a given external slot
+group the resulting pieces, marked by their old
+member and tree node, into orbits. By
+Lemma~\ref{el:external} the pieces within an orbit
+are pairwise noncrossing. Hence translates either
+coincide or are disjoint, since strict inclusion is
+impossible for a permutation of finite order. Drop
+empty pieces, combine equal ones using their common
+sign and multiplicity, and obtain packets with the
+original colors by the boundary assertion. Equal
+nonempty cuts have the same color, so this gives
+exactly the expansion of \eqref{el:packet}. Each
+previously compatible pair of slots remains compatible
+by the last two assertions of Lemma~\ref{el:external}.
+The chosen pair is now compatible too. Repeating at
+most $\binom d2$ times on any branch finishes this case.
+
+For arbitrary slots make $d$ disjoint copies of $Y$,
+permuted within each copy by $\Gamma$. Lift the
+function in each slot by the projection from this
+new free completion onto the corresponding copy,
+deleting all other letters. These projections take
+the relevant coordinate subgroups into the required
+coordinate subgroups. Apply the case just proved.
+Pull back all cuts by the same equivariant homomorphism
+\[
+                a\longmapsto a^{(1)}a^{(2)}\cdots a^{(d)}
+\]
+using the letters in the successive copies. Each
+projection composed with this map is the identity.
+The pullbacks are of the original colors since changing
+any other letter does not change membership. Disjointness
+and inclusions persist under pullback. This proves
+the full statement.
+
+For effectivity one may enumerate the finite quotients,
+the packets and the linear coefficients and check the
+resulting equalities at a common finite level. Invariant
+quotients are cofinal by intersecting finitely many
+translates of a kernel. All the arguments apply with
+$\mathcal P$ reduced as in the statement. This also
+gives the expansion on any larger completion by pullback.
+\end{proof}

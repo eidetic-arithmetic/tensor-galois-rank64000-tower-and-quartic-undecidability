@@ -1,0 +1,311 @@
+\section{A word test with prescribed multiplicities at each variable}
+\label{pwl:section}
+
+We give a way to impose a multiplicity profile on a
+regular-cover variable. This will allow index changes
+at several different readings of one star. An
+individual variable can carry one unary weight which
+depends on its \emph{whole} profile. In particular the
+profiles need not be closed under addition.
+
+\subsection{The data and comparisons}\label{pwl:data}
+
+Use $m,n_0,F$ as before and a finite abelian group $A$
+of exponent dividing $n_0$. Take the following finite
+lists.
+\begin{itemize}
+\item A relation type $\sigma$ has a nonempty ordered
+list of arguments $j$, each with a finite alphabet
+$C_{\sigma j}$. Specify a nonempty support
+$P_\sigma\subseteq\prod_j C_{\sigma j}$,
+a scalar $\gamma_\sigma:P_\sigma\to\mu_m$ and a
+charge $a_\sigma\in A$.
+\item A variable type $r$ has a finite alphabet $C_r$
+and an action of $\Pi_r\le\operatorname{Sym}(C_r)$
+with $C_r^{\Pi_r}\ne\varnothing$. Specify
+$J_r\subseteq C_r^{\Pi_r}$ and $k_r:J_r\to\mu_m$.
+Give $r$ a finite nonempty list of slots $i$.
+Each slot specifies a pair $(\sigma,j)$ and a
+bijection $q_i:C_{\sigma j}\to C_r$. Slots with
+identical specifications can be kept distinct.
+\item An optional list of pairs $(b^-,b^+)$ of
+scalars in $F$ with charges in $A$ is also allowed.
+\end{itemize}
+
+Take arbitrary finite systems of variables of these
+types. At each occurrence of a relation $\sigma$
+use at every $j$ a variable with a slot specifying
+$(\sigma,j)$, indicating this slot. Allow repetitions,
+including at different arguments of one occurrence.
+At every variable require each of its slots to occur
+a positive number of times congruent to one modulo
+$n_0$. Include arbitrary copies of the scalar pairs.
+Require zero total charge from the relation occurrences
+and the scalar pairs.
+
+Use the regular covers $Z_n^\pm$ of \S\ref{fco:section}
+on the alphabets $C_r$ at a common level $n$, with their
+actions. Use one pair of unary functions $w_v$ on the
+fixed states per variable $v$ of type $r$, satisfying
+\[
+                        w_v^+(xc)=k_r(c)w_v^-(x)
+                                     \qquad(c\in J_r).
+\]
+At an occurrence $e$ of type $\sigma$ use an array
+pair $B_e$ on the \emph{full} sets of states, satisfying
+\begin{equation}\label{pwl:step}
+   B_e^+\big((x_j q_{i_j}(p_j))_j\big)
+               =\gamma_\sigma(p) B_e^-\big((x_j)_j\big)
+                              \qquad(p\in P_\sigma).
+\end{equation}
+The $i_j$ are the slots used at this occurrence.
+Each array pair is independent and has values in $F$.
+In the equations use independent states at all arguments.
+For each side sum the products of all functions and
+arrays over one fixed state per variable, using
+the same state at every use of that variable.
+Multiply by the product of the chosen scalar entries
+on that side. A difference of sums is a discrepancy.
+
+\begin{thm}\label{pwl:main}
+Existence of a discrepancy at arbitrarily high levels
+is decidable by ordinary comparisons of words with
+finite readings. The number of variables and occurrences,
+the incidence pattern and all functions can vary with
+the level.
+\end{thm}
+
+One can also prescribe a positive multiplicity in
+any residue class for a slot by making as many slots
+of multiplicity one modulo $n_0$ as its least positive
+representative. Indeed the total can be distributed
+among these copies as required. Charges on variable
+types could be included by assigning each to one
+of its slots, and allowing the relation charge to
+include the sum of the charges of the slots used.
+
+\subsection{The paths for a fixed system}\label{pwl:paths}
+
+Use two-vertex graphs throughout, naming each by
+its edge alphabet. The direction from negative to
+positive uses the prescribed scalar on a letter and
+the reverse uses its inverse. Projection of words
+at a variable or an occurrence will always be to
+the ambient alphabet $C_r$ of the variable. Work
+first with ordinary paths, comparing their projections
+at level $n$.
+
+Omit any relation type having a profinite loop on
+$P_\sigma$ which projects to the identity at every
+argument and has nontrivial scalar. Such a loop gives
+the obstruction already at each finite level by
+density, based on either side since $P_\sigma$ is
+nonempty. It forces the arrays to be zero everywhere.
+Omit types requiring missing slots as necessary.
+Conversely at every retained relation type, for all
+sufficiently large $n$, every loop with level-trivial
+projections has scalar one. Otherwise compactness
+would give the excluded loop. This test does not
+depend on the choice of slots for that type since
+their maps are bijections. Thus one can prescribe
+an initial value independently on each orbit of
+state tuples under \eqref{pwl:step} and propagate it.
+In particular there is an everywhere nonzero pair
+with values in $\mu_m$. The same conclusions apply
+to the unary functions on the fixed states, since
+the scalar reading on $J_r$ extends to $C_r$.
+
+Scalar pairs zero on both sides can be omitted.
+A pair zero on just one side, or with ratio outside
+$\mu_{n_0}$, gives a discrepancy by using $n_0$ copies
+alone. Otherwise keep only multiplicities modulo $n_0$
+and put $b$ equal to the total product on the negative
+side divided by that on the positive side.
+
+A simultaneous path between two indicated sides uses
+a path on $J_r$ at each variable of type $r$ and
+one on $P_\sigma$ at each occurrence of type $\sigma$,
+always between those sides. Require the projections
+to $C_r$ from the variable path and the occurrence
+path to agree at level $n$ for every argument. Use
+the product of all the path scalars, including those
+on the variable paths.
+
+\begin{lem}\label{pwl:criterion}
+At sufficiently large levels, for a fixed system of
+variables, occurrences and scalar pairs as above,
+there is no discrepancy for any arrays if and only
+if at least one of the following holds.
+\begin{enumerate}
+\item On each side there is a simultaneous loop with
+scalar different from one.
+\item There is a simultaneous path from negative to
+positive with scalar $b$.
+\end{enumerate}
+The threshold on the levels depends only on the input
+lists.
+\end{lem}
+\begin{proof}
+Act on the fixed states by right concatenation at
+every variable, which gives bijections because all
+steps in $J_r$ are fixed. The product of array and
+function values changes by the simultaneous scalar,
+since occurrence equations are available on all states.
+Thus a nontrivial scalar on a loop kills the sum on
+that side, and a crossing with scalar $b$ gives equality
+after including the scalar pairs.
+
+Conversely suppose that one side has no loop of
+nontrivial scalar. Choose a tuple of fixed states
+there, one per variable. At each variable and
+occurrence use the orbit of the indicated state
+or tuple under the respective paths. Assign value
+one initially, propagate to that orbit, and put zero
+elsewhere. This is possible by the preliminary loop
+tests. A contributing tuple on either side is
+precisely an image of the initial tuple by a
+simultaneous path. Indeed matching endpoints on
+the regular cover gives equality of projected
+paths at the level, even when arguments are repeated.
+On the initial side the products are therefore
+all one, and there is at least one. Without a
+crossing the other sum is zero. With a crossing
+use its transport on all tuples. Equality requires
+the indicated scalar, inverting the crossing if
+the initial side was positive.
+\end{proof}
+
+\subsection{Including all compatible arguments}\label{pwl:saturate}
+
+Fix the subset of variable types used. A signature
+$t$ consists of $\sigma$ and a choice of type and
+slot from this subset at each argument. Include
+all signatures respecting the slot specifications.
+Every slot of every selected type must occur in
+some signature. We can suppose that for every
+signature \emph{all} choices of actual variables
+of the indicated types occur. Indeed add $n_0$
+copies at every such choice, repeating the same
+everywhere nonzero root array of \eqref{pwl:step}.
+This preserves both sums, all slot conditions and
+the total charge. Thus it suffices to test systems
+with this property.
+
+Retain the numbers of variables of each type $r$
+and of occurrences of each signature $t$ by their
+positive representatives $N_r,M_t$ modulo $n_0$
+in $\{1,\ldots,n_0\}$. Check the total charge using
+these representatives, together with the scalar pairs.
+Check
+\begin{equation}\label{pwl:counts}
+               \sum_{t\ \mathrm{using}\ (r,i)} M_t
+                              \equiv N_r\pmod{n_0}
+                      \qquad(r,\ i\text{ a slot of }r).
+\end{equation}
+These tests suffice for realization. Use exactly
+$N_r$ variables of each type. Increase the counts
+$M_t$ by sufficiently many multiples of $n_0$.
+At each $(r,i)$ distribute its occurrences among
+the variables of type $r$, first one each, then
+multiples of $n_0$, possible by \eqref{pwl:counts}.
+The distributions are independent at different
+argument places. Now include all choices of variables
+as above.
+
+\subsection{Testing one type at a time}\label{pwl:compress}
+
+On each side separately first test the following
+loops for each selected type $r$. Take an even path
+at that side on $J_r$. At every slot $i$ specifying
+$(\sigma,j)$ take a loop on $P_\sigma$ with the
+same projection to $C_r$ at $j$ via $q_i$ and with
+identity projection at every other argument. Use
+the product of the scalar on the variable path
+and the scalars of these slot loops, one per slot.
+
+If some such product is nontrivial, there is a
+simultaneous loop with nontrivial scalar at this
+side in every realization of the counts. Use the
+variable loop at just one variable of this type,
+and the slot loops every time it occurs. Within
+one occurrence concatenate the loops for its
+different arguments using this variable. The other
+projections are trivial and the product of scalars
+is the prescribed one since every slot is used
+once modulo $n_0$.
+
+Suppose instead all these products are one on a
+given side. For paths starting on that side with
+either specified final side, use just one variable
+path per type $r$ and one occurrence path per
+signature $t$. Use the same projection requirements
+and raise the respective scalars to $N_r,M_t$ in
+the total product.
+
+\begin{lem}\label{pwl:reduced}
+In this case the attainable scalars are exactly
+those of the simultaneous paths in the system with
+all compatible choices included.
+\end{lem}
+\begin{proof}
+A reduced choice gives a simultaneous one by repetition.
+In the other direction start with any simultaneous
+paths. Above a given occurrence, two paths with the
+same projections have the same scalar, by the
+preliminary loop test on $P_\sigma$. Choose one
+representative variable per type. At a variable of
+this type we can replace its path by that at the
+representative. Indeed any tuple of variable choices
+at a signature, with substitutions even at just
+one of several repeated arguments, is available.
+Thus paths for the substitutions already exist,
+and one can make any sequence of replacements
+using the original choices as a list of paths.
+
+To compare the scalars in a single variable
+replacement, go from the old variable path back
+by the inverse of the new one. Make the substitution
+in the occurrence paths one argument at a time.
+Each old occurrence path followed by the inverse
+of its substitute has the indicated variable loop
+as projection at that argument, and identity
+elsewhere. Its scalar depends only on this loop
+and the slot, by the preliminary loop test. Here
+we use that projection to the other alphabets by
+any of the slot bijections tests the same identity.
+Consequently the ratio of total scalars is precisely
+the product tested above, since the slot multiplicities
+are one modulo $n_0$. This ratio is one. After all
+replacements the scalar at any occurrence depends
+only on its signature. Taking the reduced multiplicities
+therefore preserves the entire scalar.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pwl:main}]
+For each of the finitely many choices of counts,
+test the first alternative of Lemma~\ref{pwl:criterion}
+on each side by the single-type loops and, if all
+are trivial there in scalar, Lemma~\ref{pwl:reduced}.
+If both sides give a nontrivial loop this suffices.
+Otherwise start on a side without such a loop and
+use Lemma~\ref{pwl:reduced} again for the crossing
+test, with scalar $b^{-1}$ if starting on the positive
+side.
+
+All these tests have a fixed finite number of paths.
+Their outcomes stabilize as $n$ increases, to the
+outcomes of the corresponding profinite tests.
+Indeed the possible scalar values for prescribed
+sides decrease inside finite sets. Compactness gives
+the profinite choices for a persistent value, and
+density tests any profinite choice at the individual
+levels. This argument applies also to the preliminary
+tests and to the tests for a nonidentity scalar.
+All projections are maps of letters, including the
+inclusions of $J_r$ in $C_r$. Empty alphabets leave
+only the identity paths. Thus the tests are decidable
+by \cite[Corollary~1.2]{WC}. The realization of the
+counts and the addition of compatible choices show
+that this finite calculation decides the question
+over all systems.
+\end{proof}

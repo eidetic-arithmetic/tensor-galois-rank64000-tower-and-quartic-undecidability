@@ -1,0 +1,357 @@
+\section{Paths from agreement of composite functions}
+\label{rwo:section}
+
+We give a decision theorem for diagrams with many
+vertices in their patterns. It applies to patterns
+obtained by the one-letter tests of
+\S\S\ref{ppat:chapter} and \ref{ppj:finite}.
+Two features matter here. The tests hold for
+\emph{compositions} with independent states. Also,
+to make a choice of coordinates simultaneously in
+several graphs it will suffice to make compatible
+choices of odd words. There need be no compatible
+choice of letters.
+
+\subsection{The patterns}\label{rwo:patterns}
+
+In this section a pattern is a nonempty finite
+transition bijection
+\[
+             C^-\times X^-\longrightarrow C^+\times X^+ .
+\]
+Use its bipartite graph as in \S\ref{tp:chapter}.
+In particular there is exactly one incidence of
+each letter of $C^\epsilon$ at each vertex of
+$X^\epsilon$. Denote by $f_x$ the map on letters
+at $x$ in the direction starting there. For each
+side $\epsilon$ and each $n\ge1$ form the family
+\begin{equation}\label{rwo:family}
+       \mathcal F_{\epsilon,n}
+           =\{f_{x_n}\cdots f_{x_1}\},
+\end{equation}
+where $x_1$ is on side $\epsilon$ and the vertices
+alternate sides. There is \emph{no} adjacency
+requirement. Use the following hypotheses.
+\begin{enumerate}
+\item On each side the functions $f_x$ distinguish
+the vertices.
+\item In each family \eqref{rwo:family}, any two
+functions agreeing at one letter agree everywhere.
+\end{enumerate}
+This is a finite test. To obtain the two next
+families compose on the right with all one-step
+functions of the appropriate side. Stop when the pair
+of families repeats.
+
+\begin{lem}\label{rwo:tower}
+There is a quotient pattern on letters $D^\pm$ in
+which every map on letters at a vertex is bijective.
+Over each quotient edge there is exactly one edge
+between each pair of vertices above its endpoints.
+The construction commutes with isomorphisms.
+For all sufficiently large $n$ every function in
+\eqref{rwo:family} factors through $D^\epsilon$.
+\end{lem}
+\begin{proof}
+Initially identify letters on each side if all
+one-step functions there agree on them. Each $f_x$
+induces a map $\bar f_x$ on classes. In the new
+families of composites the agreement test still
+holds. Indeed if two composites agree at a class,
+postcompose their original maps with each one-step
+function at the output side. The resulting maps
+agree at a letter, hence agree everywhere. This is
+exactly agreement in the new classes.
+
+Identify vertices with the same map $\bar f_x$.
+The result is a pattern. At a negative vertex class
+$F$ and input class $d$ the output class $e$ is
+determined. The positive vertex class $G$ must
+send $e$ to $d$, so is determined by the new
+agreement test. Existence follows from any original
+transition, and reversal gives the inverse.
+For this edge and any $x\in F,y\in G$, the value of
+$f_x$ on $d$ is a single letter $b\in e$ and the
+value of $f_y$ on $e$ is a single letter $a\in d$.
+The transition at $x$ on $a$ has output $b$ and
+must end at $y$, since the reverse function is
+specified at $b$. This also proves uniqueness.
+
+Iterate the construction. The partition of the
+original letters at stage $n$ is equality of images
+under all functions in \eqref{rwo:family}, by
+induction using one initial step. These partitions
+increase. The edge property in the statement
+is preserved in a composite of two such quotients,
+by taking the unique intermediate edge between
+the two intermediate vertices. When neither
+partition changes the construction stops, with
+the one-step functions still separating vertices.
+
+Work now on this last pattern. For any first
+function $f_x$ at side $\epsilon$ the map
+\[
+       \mathcal F_{-\epsilon,n}\longrightarrow
+           \mathcal F_{\epsilon,n+1},\qquad
+                       t\longmapsto t f_x
+\]
+is injective by the agreement test at any value
+of $f_x$. For fixed ending side the sizes are
+nondecreasing and bounded, so the map is surjective
+for all sufficiently large $n$. Two letters
+identified by $f_x$ would therefore be identified
+by every composite of length $n+1$. All such
+partitions on this pattern are discrete. Thus
+each $f_x$ is injective and the two directions
+give bijectivity.
+\end{proof}
+
+We need a simultaneous version. Take finitely many
+such patterns $T_i$, allowing repetitions. Use
+a graph $U$ with vertices tuples of their vertices
+on the same side, and edges tuples of their edges.
+Use nonempty alphabets
+\[
+                 P^\pm\subseteq\prod_i C_i^\pm .
+\]
+Suppose at each included vertex on either side
+exactly those tuples of incident edges with letter
+tuple in $P^\pm$ there are included. Thus $U$ is
+itself a pattern with letter sets $P^\pm$. We can
+use a single component. The projections of the
+$P^\pm$ need not be full.
+
+\begin{lem}\label{rwo:joint}
+Project $U$ to the image in the product of the
+quotients of Lemma~\ref{rwo:tower}, using for letters
+the images of $P^\pm$. This gives a quotient pattern
+with the same conclusions about edges and functions.
+Distinct vertices of $U$ on the same side have
+different values of their one-step functions at
+every letter.
+\end{lem}
+\begin{proof}
+The last assertion holds in a coordinate where
+the vertices differ. Perform the steps of
+Lemma~\ref{rwo:tower} simultaneously, continuing
+by identities as necessary. At each step the
+projected input letter and vertex determine the
+projected transition in each coordinate. Every
+projected input letter occurs at every projected
+vertex of its side and this works in both directions.
+Thus the image is again a pattern of the indicated
+kind. For a projected edge with letter classes
+$d,e$ choose any two vertices $x,y$ above its
+endpoints. As before, all letters above $d$ give
+the same output $b$ at $x$, above $e$, and all
+above $e$ give the same output $a$ at $y$, above
+$d$. Both tuples of letters belong to the required
+sets by the pattern condition at $x,y$. So the
+unique edge between these vertices over this
+projected edge is present. At the last stage the
+injections on letters in each coordinate give
+injections on the two sets of letters in the
+opposite directions. The factorization for long
+composites follows coordinatewise.
+\end{proof}
+
+\subsection{A path comparison}\label{rwo:comparison}
+
+Use a finite list of the individual and simultaneous
+patterns just described. A map can be a projection
+from a simultaneous pattern to one of its factors
+or an isomorphism of individual patterns, respecting
+sides and given by maps on the vertices and letters.
+We may take copies and use any list of these maps.
+At each pattern specify a starting and an ending
+vertex, negative and positive respectively, respected
+by every map. Choose one path between these vertices
+at every pattern and require that every indicated
+map takes the chosen path to the chosen path.
+Allow arbitrary finite group readings of paths,
+assigning group elements to oriented edges and their
+inverses to reversals. We allow any finite restrictions
+on the joint values. As usual paths are in travel
+order and immediate reversals cancel.
+
+\begin{thm}\label{rwo:decision}
+Existence of these paths in the profinite groupoids
+is decidable by ordinary comparisons of alternating
+words with finite group readings. Ordinary solutions
+are dense in the profinite solutions. This holds
+also for a simultaneous pattern with a loop at a
+specified vertex required to project to identity
+paths at its factors, with finite group readings
+as before.
+\end{thm}
+
+Here and below a map from a simultaneous pattern
+to several copies of the same individual pattern
+can use a different projection to each copy.
+Requirements of fixedness under actions on a
+pattern are allowed, by taking maps to itself.
+
+\subsection{Coordinates from an odd word}\label{rwo:choices}
+
+For any graph $U$ in the list write $\bar U$ for
+its final quotient and $D^\pm$ for the quotient
+alphabets. This notation includes the individual
+patterns. The quotient is a covering of the
+two-vertex graph with alphabet $D^-$, using the
+negative letter of each edge at \emph{both} ends.
+Indeed each positive vertex has a bijection on
+letters. The maps of the diagram respect this
+reading, by Lemmas~\ref{rwo:tower} and \ref{rwo:joint}.
+
+First ask for one ordinary odd alternating word
+$u_U$ on $D^-$ for each $U$, compatible under all
+the maps after free reduction. This is necessary
+even for profinite solvability. A profinite path
+solution gives profinite words by the covering
+readings, and \cite[Corollary~1.2]{WC} gives
+ordinary words. The test is decidable by the same
+result. On success find words by enumeration.
+For the separate loop problem, take fresh copies
+of the factors with one map per projection. One
+letter at the simultaneous pattern and its projections
+suffice as the $u_U$.
+
+Write $x_0,y_0$ for the specified negative and
+positive vertices. For the loop problem use its
+vertex on the indicated side, any neighbor on the
+other side and their projections at the factors.
+For $F\in\bar U^-$ and $G\in\bar U^+$ let $X_F,Y_G$
+be their vertex fibers. Use $C^\pm$ for the original
+alphabets of $U$ and $C^\pm_d$ for the fiber of
+a letter. At $a\in C^-_d$ there is a bijection
+\begin{equation}\label{rwo:evaluation}
+             X_F\longrightarrow C^+_{f_F(d)},
+                       \qquad x\longmapsto f_x(a).
+\end{equation}
+It is injective by one-step agreement and separation,
+or Lemma~\ref{rwo:joint}. For cardinalities take
+the edge at $F,d$ with other end $G$ and count the
+edges above it at any $y\in Y_G$. They are counted
+both by $X_F$ and by the letters at $y$ above
+$f_F(d)$. There is a reverse version starting at
+any positive vertex class.
+
+Choose sections $s^\pm:D^\pm\to C^\pm$ simultaneously
+under all maps. Indeed on $C^-$ use
+$(f_{y_0} f_{x_0})^N$ with $N$ sufficiently large
+and divisible by the permutation orders induced on
+all $D^-$. This factors through $D^-$ and induces
+its identity. Use $(f_{x_0} f_{y_0})^N$ on $C^+$
+in the same way. These constructions commute with
+the maps because the reference vertices are respected.
+
+Put $F_0=\bar x_0$, $G_0=\bar y_0$,
+$R^-=X_{F_0}$ and $R^+=Y_{G_0}$. Each $d\in D^-$
+gives bijections
+\[
+                   X_F\to R^-,\qquad Y_G\to R^+ .
+\]
+In fact with $e=f_{F_0}(d)$ use \eqref{rwo:evaluation}
+at $a=s^-(f_F^{-1}(e))$, followed by the inverse
+of the corresponding bijection for $F_0$ to the
+same $C^+_e$. For $Y_G$ use the reverse evaluation
+at $s^+(f_G^{-1}(d))$, and the inverse for $G_0$.
+All these bijections commute with the maps of the
+diagram for corresponding letters. This follows
+from the formulas, since commuting squares with
+horizontal bijections also commute with the horizontal
+arrows reversed.
+
+At each fiber compose its bijections along $u_U$,
+using their inverses at the inverse letters. The
+result still maps to $R^-$ or $R^+$ since the
+word is odd. These identifications commute with
+every map of the diagram. In passing to the image
+word, successive mutually inverse steps cancel
+also in the composite of bijections. They are
+identities on the reference fibers. We have thus
+named every vertex by a quotient vertex and a
+coordinate in $R^\epsilon$, and every edge by a
+quotient edge and its two endpoint coordinates.
+All maps act separately on these data. In particular
+the two reference coordinates $r^-=x_0,r^+=y_0$
+are respected.
+
+\subsection{Recovering the paths}\label{rwo:retraction}
+
+\begin{proof}[Proof of Theorem~\ref{rwo:decision}]
+Use the alphabet $D^-\times R^-\times R^+$ at
+$U$, recording the quotient edge letter and the
+two endpoint coordinates of a step. This gives
+a reading by alternating words along actual paths,
+compatible with projections and the isomorphisms.
+We describe a return from arbitrary alternating
+words to paths, with only a finite group test on
+the endpoint.
+
+For each vertex $(F,t)$ on side $\epsilon$ fix
+a path $b_{F,t}$ from there to $(F,r^\epsilon)$
+as follows. Starting on the negative side follow
+$u_U$ on the quotient cover. Use coordinate $t$
+at every negative vertex, and $r^+$ at every
+positive vertex. Return along the reverse quotient
+path using the reference coordinates on both sides.
+Starting on the positive side use $u_U^{-1}$ on
+the outward walk, with $t$ on the positive side
+and $r^-$ on the negative side, and again return
+with the reference coordinates. The maps of the
+diagram respect these paths. In particular
+cancellations on projecting the outward word
+are genuine path cancellations, since its two
+coordinates are fixed throughout that walk.
+
+Read an arbitrary alternating word on the new
+alphabet by the cover on its first letter coordinate.
+For each forward step $(d,t,t')$ with quotient
+edge from $F$ to $G$ use the path
+\[
+    b_{F,t}^{-1},\qquad
+       (F,t)\longrightarrow(G,t')\text{ over this edge},
+                  \qquad b_{G,t'} .
+\]
+It runs between reference coordinates. Use the
+inverse route for a reverse step. At the very
+beginning take the path $b$ from the specified
+starting vertex and at the end the inverse $b$
+for the required terminal vertex, checking first
+that its quotient vertex has been reached. The
+result respects cancellation of words and commutes
+with every indicated map. On the reading of an
+actual path it returns that path, since intermediate
+paths $b$ and their inverses cancel. An empty word
+at coincident endpoints gives the identity.
+
+Checking the quotient endpoint and reading any
+finite group value on the resulting path are
+finite group tests on the word. Indeed each letter
+pairs the two sides of the quotient cover by a
+bijection. Interchange the paired vertices and
+update a finite group register by the value of the
+displayed route or its inverse according to the
+direction. This is a permutation, and one can
+include the initial and terminal corrections in
+the test. Thus the return to paths is continuous
+on profinite words with the indicated endpoints.
+Here finite readings detect the topology of the
+path spaces by choosing spanning trees and reading
+finite quotients on the other edges. Conversely
+reading a path as a word is continuous by the
+definition of finite group readings. The return
+is consequently a retraction also for profinite
+paths.
+
+It remains to compare words by the letter maps of
+the diagram subject to the indicated finite tests.
+Use \cite[Corollary~1.2]{WC}. For the loop problem
+use even words with prescribed identity projections,
+orienting the alphabets from the starting side,
+and check return to the starting quotient vertex.
+The same construction applies in that orientation.
+Taking ordinary solutions matching any additional
+finite readings gives the density assertion.
+\end{proof}

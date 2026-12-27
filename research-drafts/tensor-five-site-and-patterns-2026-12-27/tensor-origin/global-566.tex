@@ -1,0 +1,230 @@
+\section{Arithmetic in the first format with a Hasse failure}
+\label{sec:global-566}
+One tensor can use the same norm to ask two different
+questions on successive indices. The first reads an unbounded
+valuation even though every completion gives the affirmative
+answer. The second supplies missing residue classes for
+Lemma~\ref{lem:padding}.
+
+\begin{thm}\label{thm:global-566}
+A fixed rational comparison with addition defines
+multiplication in format $(5,6,6)$ on a two-register
+unit spectrum reading, with concise samples in one geometric
+orbit and connected stabilizer. Real comparison always
+succeeds. On the odd times every local comparison succeeds,
+and on the even times the rational answer agrees with
+solubility at all completions.
+
+In particular the minimum connected format allowing
+arithmetic and at least one failure of the Hasse principle
+on the same reading is exactly $(5,6,6)$, with two registers
+simultaneously optimal.
+\end{thm}
+
+\subsection{Using a quadratic form without another register}
+In Theorem~\ref{thm:hasseformat} replace $29$ throughout by
+$61$. Write
+\[
+ E=\Q(\sqrt5),\quad H=\Q(\sqrt{61}),\quad K=EH,\quad
+ F=\Q(\sqrt{305}),\qquad \varphi=(1+\sqrt5)/2 .
+\]
+The proof of Lemma~\ref{lem:character} still applies.
+Indeed $305\equiv1\bmod 8$, $61\equiv1\bmod 5$ and $5$ is
+a square modulo $61$. In particular rational squares are
+everywhere local norms.
+
+Allow the two multipliers $t_\epsilon$ on the first
+arrows of $X_t$ to be the embeddings of $t\in E^\times$.
+The test against $X_1$ is now
+\begin{equation}\label{eq:outer-norm}
+                     N_{E/\Q} t\in N_{K/\Q}K^\times .
+\end{equation}
+Indeed the determinant calculation replaces $t^2$ by
+$t_+t_-$. The ordered product ratios are unchanged since
+$i,\bar i$ have the same first sign. For given $h_i$ of
+product $t_+t_-$ take
+\[
+ \frac{D_{u_{-\epsilon}}}{D_{u_\epsilon}}
+       =\frac{h_i h_{\bar i}}{t_\epsilon},\qquad
+ D_{v_i}=h_iD_{u_\epsilon}/t_\epsilon.
+\]
+The same full matrix algebra and rational line argument works
+over every extension.
+
+Let $c,d$ be the two rational registers and $L,M$ nonzero
+rational linear readings at the sample. For any binary
+quadratic $Q(c,d)$ over $E$, take a two by two matrix $Z$
+over $E$ of linear forms with determinant $Q$. For
+$Q=ac^2+bcd+ed^2$ use
+\[
+              Z=\begin{pmatrix}c&-ed\\ d&ac+bd\end{pmatrix}.
+\]
+Regard $Z$ and $\operatorname{adj}Z$ as endomorphisms of $K$
+over $E$ in the basis $1,\sqrt{61}$. In the geometric basis of
+the $v$-space this still gives two conjugate two-dimensional
+blocks. Write the sample with leading slice
+$\operatorname{diag}(L I_2,M I_4)$ and other slices
+\[
+       (Z v_i)u_\epsilon^*+
+                   q_i u_{-\epsilon}(v_{\bar i}^*\operatorname{adj} Z).
+\]
+Stars denote dual basis vectors and $q_i=1+\epsilon\sqrt5+
+\delta\sqrt{61}$. These expressions descend and are homogeneous
+linear in the registers. Divide on the left by the leading
+slice and conjugate by $\operatorname{diag}(I_2,Z^{-1})$ on
+the left and its inverse on the right. The first arrows now
+have coefficient $1/M$ and the second $q_i Q_\epsilon/L$.
+Rescale each slice by $L/Q_\epsilon$. For $Q\ne0$ the result
+is $X_t$ with $t=L/(M Q)$. Thus the desired norm test is
+obtained in the original five slices.
+
+\subsection{The two parts of the bit}
+Take positive times $n$ at index $n-1$. Use
+\[
+ j^2=-5,\quad \eta=15+4j,\quad
+ \xi=\eta/\bar\eta=(29+24j)/61,\qquad
+ c_n+j d_n=\xi^n .
+\]
+This is a rational rotation of nonintegral trace. Neither
+coordinate vanishes at any positive time. Set
+\[
+ \begin{split}
+ c=c_n,\quad d=d_n,\quad L=2d_{n+1},\quad M=c_{n+1},\\
+ Q_n=4c_n^2-\varphi^2(c_n^2+5d_n^2),\qquad
+ A(n)=N_{E/\Q}Q_n=4c_{2n}^2+2c_{2n}-1 .
+ \end{split}
+\]
+Here $Q_n=2c_{2n}-(\varphi-1)$ is nonzero. With
+$z=\xi^{2n}$ we have $A(n)=z^{-2}\Phi_5(z)$.
+
+The rational bit is exactly
+\begin{equation}\label{eq:two-branches}
+          v_2(n+1)\ \text{even}\qquad\land\qquad
+                       A(n)\in N_{H/\Q}H^\times .
+\end{equation}
+To see the first factor, put $\eta^s=X_s+jY_s$. As in
+Theorem~\ref{thm:parity} we obtain
+\[
+           \chi(2d_s/c_s)=(-1)^{v_2(s)},\qquad
+           \chi(u)=\prod_{v\ {\rm split\ in}\ F}(u,5)_v .
+\]
+Here are the changes in the computation. For odd $m$,
+$X_m$ is odd and $v_2(Y_m)=2$ by the binomial expansion.
+The real part stays odd on doubling and the other valuation
+increases by one. Thus for $s=2^k m$ the factor at two on
+$2Y_{2s}/X_{2s}$ is $(-1)^{k+4}$. At odd primes inert in
+$E$ the norm-one group still has order twice an odd number,
+and $\xi$ is a square there exactly when $305$ is. The odd
+factors in $\chi$ therefore give the product of $(Y_m,5)_q$
+over odd $q\ne5$. This is one by reciprocity, since at two
+the valuation is even and at five
+$Y_m=4^m(-5)^{(m-1)/2}(1+5a)$ with $a\in\Z_5$.
+
+For the second factor we have the stronger equivalence
+\begin{equation}\label{eq:relative-phi}
+     A(n)\in N_{H/\Q}H^\times
+     \quad\Longleftrightarrow\quad
+     Q_n\in N_{K/E}K^\times .
+\end{equation}
+Only necessity needs proof. At places over $5$ or infinity
+the extension splits. At $61$, $61^n c_n$ is a unit
+by the recurrence for $2c_n$ after clearing denominators,
+and $61^{2n}Q_n$ reduces to a nonzero square. At two
+$Q_n$ is a unit. At any other prime $q$, the two conjugates
+of $Q_n$ are integral and differ by a unit. Thus a prime
+of $E$ where $Q_n$ vanishes lies over a split prime of
+$\Q$ in $E$, and its valuation equals $v_q(A(n))$.
+At primes inert in $H$ this is even by assumption.
+The quadratic norm criterion over $E$ gives the claim.
+If \eqref{eq:outer-norm} holds then $A(n)$ is a norm from
+$H$ by the tower law and the square numerator. Conversely,
+under \eqref{eq:relative-phi} remove $A(n)$ from the test
+and apply the character formula. This proves
+\eqref{eq:two-branches}. The same argument shows local
+solubility everywhere is exactly the second factor.
+
+\subsection{Why the extra test vanishes at odd times}
+Write $U(n)$ for the norm condition on $A(n)$. By the
+proof of \eqref{eq:relative-phi} we need only check evenness
+of valuations at odd $q\ne 5,61$ split in $E$ and inert in
+$H$. At such a prime the group containing the reduction of
+$\xi$ has order $q-(-1/q)$, divisible by four. Since $305$
+is a nonsquare, $\xi$ is a nonsquare there and its order is
+divisible by four. For odd $n$ the order of $\xi^{2n}$ is
+therefore even, whereas $q\mid A(n)$ would make it five.
+This proves $U(n)$ for every odd $n$.
+
+There are also even hits. In fact
+\[
+                    A(2)/A(1)
+       =4c_2^2-2c_2-1=601\cdot29881/61^4 .
+\]
+Both numerator primes split in $H$, so $U(2)$ holds.
+Moreover $U(61n)\iff U(n)$. For any prime under consideration,
+if $z^{61}$ has order five, $z$ has order five or $305$.
+The latter would give $q\equiv\pm1\bmod 61$, contrary
+to inertia. In the former case the valuation of
+$\Phi_5(z)$ does not change on raising $z$ to the power
+$61$, by factoring $z^{305}-1$ at $z^5=1$.
+Thus the valuations tested are identical.
+
+Let $B(n)$ be the actual comparison. Then $B(2m-1)$ gives
+oddness of $v_2(m)$ for $m>0$, hence the valuation order
+by \S\ref{sec:tower}. The definable set
+\[
+       D=\{m>0:m\equiv1\bmod5,\ B(2m)\}
+         =\{m>0:m\equiv1\bmod5,\ U(2m)\}
+\]
+contains one and is closed under multiplication by $61$.
+
+\subsection{Missing classes outside every finite list}
+Given any finite set of primes, we can choose a prime $q$
+outside the list, split in $E$ and inert in $H$, with
+\[
+   q\equiv 5\bmod8,\qquad v_5(q-1)=1,\qquad
+   q\not\equiv1\bmod l
+      \quad\text{for all odd }l\ne5\text{ on the list},
+\]
+such that $\xi$ is not a fifth power in the split norm-one
+group at $q$. Indeed impose also $q\equiv1\bmod5$ and a
+nonsquare class modulo $61$. All the congruences are
+compatible and give identity on $J=\Q(j,\mu_5)=\Q(\mu_{20})$.
+The extension $J(\xi^{1/5})/J$ has degree five by a valuation
+over $61$ of absolute value one on $\xi$. It is Galois over
+$\Q$ since conjugation of $j$ inverts $\xi$. An automorphism
+fixing $j$ and squaring the fifth roots of unity acts
+nontrivially on this group of order five by conjugation.
+Consequently the extension intersects the abelian cyclotomic
+field specifying the congruences just in $J$. Choose any
+nonidentity restriction over $J$ on the fifth root.
+Chebotarev gives the required primes.
+
+Now $\ord_q(\xi)=20r$, with $r$ prime to $2,5,q$ and to
+every listed prime. This follows from the nonsquare and
+non-fifth-power tests and the prescribed valuations of
+$q-1$. At $m=r$ the element $\xi^{4m}$ has order five, so
+$e=v_q(A(2r))>0$. Whenever $m=r u$ with $5\nmid u$,
+\[
+                         v_q(A(2m))=e+v_q(u).
+\]
+Indeed the denominator in $(z^5-1)/(z-1)$ is a unit for
+$z=\xi^{4m}$, and lifting the numerator gives this formula.
+Choose $u\equiv1\bmod q^2$ for odd $e$, or
+$u\equiv q\bmod q^2$ for even $e$. This specifies a class
+of $m$ modulo $rq^2$ which $D$ misses. Any candidate in
+$D$ is already prime to five.
+
+Lemma~\ref{lem:padding} now gives actual multiplication.
+The bit is recursive by \eqref{eq:two-branches}, so the
+theory is many-one equivalent to true arithmetic. At time
+one we already have a failure of the Hasse principle.
+The lower bounds follow from Theorem~\ref{thm:hasse} and
+the one-register obstruction. This proves
+Theorem~\ref{thm:global-566}.
+\hfill$\square$
+
+The construction distinguishes using one global bit from
+demanding success at every completion on every sample. In
+the latter problem the second half of this coding is lost.
+It also leaves open the global bit of \eqref{eq:mixed-reading}
+in the three-cube.

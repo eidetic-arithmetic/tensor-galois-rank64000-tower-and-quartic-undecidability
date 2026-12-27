@@ -1,0 +1,437 @@
+\section{Connected supports on proper projections}\label{tpr:chapter}
+
+\begin{thm}\label{tpr:main}
+On five sites over a number field take a single
+full letter and rational facet letters, at most
+three at each facet. Suppose all trivial character
+tables are nonzero constants. At each Fourier
+table allow arbitrary support with full geometric
+projections, or any support connected on its
+participating letters, with arbitrary projections.
+Then cancellation against all concise tensors
+is decidable.
+\end{thm}
+
+We prove the theorem in this section and the next.
+There are two ways for a two-letter projection to
+meet the distinguished transition of an active
+ternary vertex. If it contains that letter the
+remaining step of the projection is a permutation
+on a subset of states. If it misses it, a single
+prescribed transition in \S\ref{tpn:chapter}
+must be replaced by a whole prescribed comparison
+on the two letters. At conflicts we may have to
+average along a cyclic subgroup of the free group.
+Those averages will be treated by a separate
+argument.
+
+\subsection{The three restrictions of an active vertex}\label{tpr:parts}
+
+Take the reductions of \S\S\ref{tc:full}
+and \ref{tpn:marks}, using the origin test on
+all projections and full matchings. Contract all
+full matchings, including the binary ones. Use
+fixed states and restore trivial vertex actions
+at the end as in Corollary~\ref{sx:extra}, retaining
+the return groups of the contractions. There are
+no auxiliary conditions beyond the constant
+all-one matrices. Use the full-projection stars
+and singleton edges to declare vertices active
+and count conflicts, including the translates
+of their distinguished letters under the return
+groups. The other tables in the theorem are
+connected. Choose connected components of the
+full transition graphs retaining the discrepancy.
+Every active vertex has its reference transition
+preserving states as before.
+
+At an active nonconflict vertex use $s$ for the
+distinguished letter, and at a conflict with any
+proper projection use $s=o$, the origin, as
+reference. All projections there contain $o$.
+At a conflict without a proper projection use
+the old reference. For each connected table use
+one complete connected component at each of its
+projections as in \S\ref{cs:restrict}, with the
+same component at repeated occurrences of one
+projection on a vertex. Here is the selection
+argument in these coordinates. Partition assignments
+on the two sides together by their components
+on each projection, retaining a part with a
+difference. In a nonzero product the states used
+at the projections each occur in a nonzero row
+or column, so all the selected components are
+complete by the product equations. Restrict each
+such matrix to the two indicated components,
+extending by zero. Completeness in both directions
+preserves the equations. As in \S\ref{cs:restrict}
+one may use the same components at all translates
+by using a contributing fixed state as anchor.
+The individual matrix entries need no invariance
+under the return groups. At a full projection
+the component is the whole current transition
+graph.
+
+At a proper singleton keep the prescription
+\eqref{tpn:mark}. A connected table with such an
+end gives on the other projection just the unary
+rule \eqref{tpn:unary}, now on its selected
+complete component, or a common scalar if both
+projections are singletons. Use the following
+description of the two-letter proper projections
+at active vertices.
+\begin{enumerate}
+\item At $\{s,a\}$ the selected negative and
+positive sets coincide, say with $Z_a$. On
+this set the remaining letter $a$ is preserved
+and its transition is a permutation, transitive
+there by connectedness. This includes every
+proper pair at a conflict.
+\item At the pair omitting $s$ the selected
+transition is a comparison
+\begin{equation}\label{tpr:branch}
+      (Y\setminus\{s\})\times T^-\longrightarrow
+      (Y\setminus\{s\})\times T^+
+\end{equation}
+on one component of the remaining transition.
+Here $Y$ denotes the whole alphabet. This occurs
+only at a nonconflict. The two sets need not
+coincide in the reference identification.
+\end{enumerate}
+In particular a proper singleton at $s$ cannot
+coexist with \eqref{tpr:branch}. If a singleton
+at a remaining letter occurs with
+\eqref{tpr:branch}, its prescribed transition
+belongs to that component. At inactive vertices
+keep the original description by complete
+components, including any singleton prescriptions.
+
+For later clarity the folds of conflicts can be
+made before the component selection for the
+proper projections. Fold as in \S\ref{trn:contract},
+requiring also the same collection of proper
+projections in the coordinates of the shared
+original type, and the same reference if there
+is one of those projections. The reference and
+projections can be compared since the origins
+agree at that type. Only boundedly many choices
+are added to the fold test. Pull back the entries
+on the product transitions preserving every
+letter and restrict again to a full connected
+component. Then make the component selection
+above, including any prescriptions. This order
+retains both the uniform bound on the number of
+conflicts and the common component at each of
+their proper projections.
+
+\subsection{Entries at the selected components}\label{tpr:rows}
+
+Treat the full-projection stars by \S\ref{ts:stars},
+and keep the unary factors of matching contractions.
+Consider every other connected table, including
+a full table that has not been treated separately.
+At an active end with full projection or a projection
+$\{s,a\}$ the state matrix has full support on
+the selected components, by the distinguished
+transition and Lemma~\ref{cs:slices}. The rules
+of \S\S\ref{tc:group}--\ref{tc:read} therefore
+apply at such an end. At a full projection use
+the same group labels or positions and scalars
+as there. At $\{s,a\}$ use the group construction
+of \S\ref{tc:group} on the selected cycle, with
+the identity permutation of its two letters.
+The group takes all incidences on that projection
+together and has order dividing $m$, since its
+only possibly nontrivial increment is at $a$.
+A unary rule \eqref{tpn:unary} on this projection
+has equal values at both transitions and thus
+gives a constant on the selected cycle. Restore
+the support condition on that cycle. When we
+use a group label on a cycle, it is required
+only on its selected set.
+
+At each remaining end, namely a projection
+\eqref{tpr:branch} or an inactive vertex, keep
+the row or column label on the selected component
+itself as in \S\ref{pc:rows}. The labels are
+individually bounded and carried by partial
+bijections on transition letter pairs there.
+They include a unary value for any rule
+\eqref{tpn:unary} on such a component. At a
+table with two of these remaining ends read
+the actual entries from their two labels. At
+all the other tables use \S\ref{tc:read}, using
+the selected projection as the entire alphabet
+there. Its argument applies unchanged on the
+components since the transitions at the two
+projections are independent and closed. Off
+the products of selected state sets put zero.
+These entries give valid equations on all
+transitions whenever completeness holds in
+both directions, by the argument of
+\S\ref{pc:reconstruct}.
+
+Make the star additions after this selection.
+Use full lifts over the old cycles, components
+and ordinary labels, except at a prescribed
+singleton where just the one prescribed lift
+is needed as in \S\ref{tpn:marks}. A selected
+set may now be a union of complete components.
+At a conflict no new coordinates are needed.
+All nonsingleton memberships and labels can be
+read by pullback even on the prescribed lift.
+The transition of a prescribed singleton has
+equal letters. At a nonconflict vertex with
+a projection \eqref{tpr:branch}, the original
+individual labels on it are still bounded under
+this pullback.
+
+In each sum impose all the selected memberships,
+since otherwise the term vanishes. Use the
+expansion \eqref{tc:characters} also on the
+groups for $\{s,a\}$, retaining the character
+weight on each selected set. More precisely,
+the two external coefficients in that expansion
+can now depend on all the remaining row and
+column labels of the preceding paragraph, and
+can be expanded before summation over any of
+these labels. Every simultaneous choice of
+the group arguments can be evaluated by the
+respective representatives, independently at
+the different projections. Equations at one
+table concern only its own projection at each
+end. Thus simultaneous shifts of the labels,
+independent for different groups, are valid
+by \S\ref{tc:read}, also when the different
+memberships overlap. This proves the converse
+by the same Fourier coefficient argument. The
+scalar corrections at positions are kept at
+their vertices as in \S\ref{tc:fourier}.
+
+\subsection{Comparison rules on the interior}\label{tpr:compare}
+
+Split the conflicts as in \S\ref{ex:split},
+using only the chosen edges with a singleton
+and a connected complementary block in forming
+the components $D$. Work with the independent
+comparison types of \S\ref{tc:compare}. We
+explain first the rules valid at all steps, on
+the remaining alphabets of the interiors.
+
+For every $\{s,a\}$ keep a membership set $Z_a$
+in each system, with its group label there.
+Require the transition to carry
+\[
+                     \{a\}\times Z_{a,X}
+                 \quad\text{onto}\quad
+                     \{a\}\times Z_{a,Y}.
+\]
+On this restricted transition prescribe the
+multiplying element of its cyclic group. At
+an actual step use the increment of that group.
+Include these factors in the type group by
+ordinary group multiplication. Require membership
+in every such set in the sum, with its character
+weight. These rules compose on fresh systems
+using the product of corresponding sets and
+labels. In fact a transition from the product
+subset at $a$ passes $a$ through each comparison
+in turn, and the inverse assertion follows in
+reverse order. Identity comparisons preserve the
+sets. The exponent bound $2m$ still holds.
+
+The label count proof for independent comparisons
+still applies to the new rules. Include the
+membership bits and the cyclic labels where
+present, and their translates for the return
+action. There are at most two such projections
+per vertex with one cyclic label of order at
+most $m$ per projection. Thus these data together
+are bounded even though a label is propagated
+only at its own restricted transition. They
+give all required conditions on the labeled
+transitions, and all multiplicative weights in
+the sums. The one-state comparisons at identity
+type can use all memberships with label one.
+
+For a component $D$ with no prescribed singleton
+and no \eqref{tpr:branch} at its interiors, the
+ordinary comparison and sector arguments now
+apply, including the bounded spans, the product
+construction and the calculations of the common
+ratios. This follows from the preceding rules.
+In particular at the end the subsets $Z_a$ are
+unions of the respective sets in the sectors.
+The prescribed transfers and the identity at
+$s$ give exactly the completeness at $\{s,a\}$
+in the common system. Work with the boundary
+indices as in \S\ref{ex:sector}, with the additional
+periods specified below.
+
+\subsection{The part of a comparison used only once}\label{tpr:step}
+
+Count \eqref{tpr:branch} as a prescription of
+increment one in \S\ref{tpn:times}. Both of
+its endpoints are membership sets rather than
+single states. We detail the changes needed
+in that section and \S\ref{tpn:step}. The
+coefficient read at either end now sums over
+the indicated set. All the visible positions at
+that vertex, if present, are constant on each
+side of this set before and after the star lifts.
+Indeed they increase by one on every remaining
+transition and the original restricted comparison
+is connected as a bipartite graph. Thus its
+position on one side determines the other by
+increment one. On any additional set $Z_a$
+keep its independent membership test in the
+sum, without requiring it of every state of
+$T^\pm$.
+
+Whenever the two readings of a component are
+paired by a step, use the following special
+comparison. At \eqref{tpr:branch} keep the two
+marked sets in the source and target and require
+exactly the restricted bijection displayed there.
+If present, keep the prescription at the origin
+as well. Retain all the original bounded labels
+on the two sets and require the original labeled
+transition pairs there. At a vertex with just a
+singleton use the rules of \S\ref{tpn:step}.
+When keeping just one side of a mixed component
+use the same special step out of the negative
+side or into the positive side as appropriate.
+The actual comparisons with their target
+rescalings on star and boundary factors give all
+these conditions. There is no restriction at
+another step involving $T^\pm$.
+
+For the ordinary prefix comparisons choose one
+fixed state at every vertex with either kind
+of prescription in the evaluation of the source
+sum. Use no sets $T^\pm$ or singleton conditions
+in their comparison rules, and retain the rules
+of \S\ref{tpr:compare}. At a selected time with
+a nonzero term such choices giving a nonzero
+interior sum are possible. To see this, fix the
+states at all prescribed vertices, expanding the
+term by these choices. For these fixed states
+all extra row and column labels at
+\eqref{tpr:branch} are fixed. All their external
+coefficients are outside the interior sums.
+Consequently a nonzero contraction requires a
+nonzero interior sum at some choices. This
+proves the nonzero source assertion also when
+some of the sets $T^\pm$ have many states.
+All original prefix products from that anchor
+therefore belong to the subgroup of
+\S\ref{tpn:step}. One can use bounded comparisons
+with a specified fixed source state at each
+of these vertices for all ordinary factors in
+the product construction.
+
+Here are the precise bounded data for the special
+comparison. For a sum over a set $T^\pm$ keep
+a separate coordinate for every tuple of its
+additional row and column labels, doing this
+jointly over all such vertices of $D$. Include
+the ordinary factor on that side in the coordinate
+sum, and evaluate a singleton prescription if
+also present. The two vectors of coordinate
+sums after the rescaling in \eqref{tpn:pair}
+belong to the span of such pairs from bounded
+special comparisons. We do not need a bound
+on the dimension of this vector space.
+Indeed partition into connected components of
+the full remaining comparison at each interior
+vertex as in Lemma~\ref{sx:bounded}. A component
+with a nonzero contribution uses a fixed state
+at a vertex with return action and is invariant.
+At each vertex with \eqref{tpr:branch} keep
+also its membership bit. That restriction is
+complete on the entire remaining alphabet, so
+each retained component is either inside it
+or disjoint from it, and only the former are
+used for these sums. The additional labels on
+it obey partial bijections on the letter pairs.
+Their simultaneous cardinality is uniformly
+bounded by \S\ref{pc:records}. Include their
+translates if needed. In fact at such an active
+vertex the origin differs from the distinguished
+letter, so the return group fixes two letters
+and is trivial. The membership bits and labels
+for $\{s,a\}$ are bounded separately as before.
+The ordinary choices of integral generators
+now work simultaneously for the vector sums
+by multilinearity, retaining actual labeled
+transitions. For a prescribed singleton retain
+the fixed transition or state as in
+\S\ref{tpn:step}. This proves the span assertion
+also with the new coordinate sums. With only
+one reading needed we use its one vector instead.
+
+To realize the special comparison use the
+first or last prefix as in \S\ref{tpn:step}.
+At the vertex of \eqref{tpr:branch} take the
+product of the two respective sets of that
+comparison with just the single prescribed
+states in all the spectator factors, the same
+spectator states on both sides. In fact the
+special step acts as the identity in all those
+factors. This gives the required complete
+bijection for both letters and the additional
+labels can simply be read from the special
+factor. It also gives the required singleton
+transition if applicable. The sets $Z_a$ are
+still products of their own sets in all factors,
+as at ordinary steps. Thus each vector sum
+is multiplied by the same nonzero spectator
+factor. This proves \eqref{tpn:result} with
+these vectors in place of the two scalar sums.
+For clarity, when using only the positive
+reading of a mixed component, one can rescale
+the special comparison at its source instead
+of its target. Up to a common nonzero scalar
+this gives its required vector directly. The
+formula for equal indicators zero needs no
+change, since there is then no
+\eqref{tpr:branch}.
+
+After the construction all entries with two
+ends carrying additional row or column labels
+are valid, since their transition pairs come
+from the original ones at each end. This is
+true also for an edge between different special
+steps. Its two transitions are tested
+independently. At a proper projection, once
+an input pair of letter and state is in the
+specified restriction its transition stays in
+the indicated restriction on the other side,
+and conversely. At an end with a group or
+position label use \S\ref{tpr:rows}.
+
+\subsection{Inactive vertices}\label{tpr:inactive}
+
+The inactive vertices can be compressed at the
+end. Use the complete component and ordinary
+label tests of \S\ref{pc:rows}. Keep the bit
+of each chosen component on a projection,
+and all the incident labels on that component,
+including those facing \eqref{tpr:branch} and
+the external coefficients. Their simultaneous
+number is bounded. Indeed for each projection
+there is one originally selected connected
+component and the propagation of \S\ref{pc:records}
+applies on it. There are only boundedly many
+projections. Include the translates under
+the return group and use the ordinary orbit
+counts, checking completeness at each projection
+on transition labels. The labeled comparisons
+on a singleton are retained by keeping the
+specified fixed transition as in \S\ref{tpn:end}.
+The entries on components are read as in
+\S\ref{tpr:rows}, with zero extensions. The
+remaining sums are multilinear in counts at
+the unprescribed vertices and use only the
+chosen labels at the prescribed ones. This
+gives the same uniform bound argument there.

@@ -1,0 +1,210 @@
+\section{Recovering the operations on a set of unnamed samples}
+\label{sec:binary}
+We remove \emph{all} index operations, including order. In the
+first model of this section a relation of arity $r$ takes $r$
+states of the same fixed orbit as inputs to a fixed multilinear
+reading, and compares the resulting array to one fixed tensor.
+The logical domain consists of the indices with equality and
+the resulting relation alone, including its diagonal values. A binary reading is one tensor
+comparison at a pair of times. It is different from just asking
+if the two states belong to the same orbit.
+
+\begin{thm}[A directed graph on the original indices]\label{thm:binary}
+One binary comparison in this model defines both operations on
+$\N$ without parameters. Four rational registers with unit
+spectrum suffice, using a rational comparison of unital products
+of format $(5,5,5)$ in one geometric orbit with connected
+stabilizer. A real comparison works too. With a real test alone
+one may instead use $(2,2,2)$. Among fixed finite lists of
+unary and binary semialgebraic tests in the unit spectrum model
+the four-register bound is sharp.
+\end{thm}
+
+\subsection{The relation}
+For the two rotations of \S\ref{sec:rotations} put
+\[
+ \begin{split}
+ c_i+\mathrm i s_i&=\xi_1^i,\qquad
+ d_i+\mathrm i t_i=\xi_2^i,\qquad
+ x_i=s_i/c_i,\qquad y_i=t_i/d_i,\\
+ Q_i&=c_i d_i,\qquad X_i=s_i d_i,\qquad Y_i=c_i t_i .
+ \end{split}
+\]
+Start at $i=0$. The four coordinates
+$(c_i d_i,s_i d_i,c_i t_i,s_i t_i)$ follow the tensor product
+of the two planar rotation matrices. Thus the \emph{products}
+in this display are linear readings in four registers.
+Both cosines are nonzero by nontorsion. The points $(x_i,y_i)$
+are dense in $\R^2$ by joint density, and each projection
+is injective. Both values lie in $4\Z_{(2)}$, the rationals with
+odd denominator and numerator divisible by four, by reduction
+of the Gaussian numerators modulo four.
+
+Take the comparison of $P_{u,w}$ with $P_{1,1}$, where
+\[
+       u=Q_i Q_j,\qquad
+       w=X_i X_j+Y_i Q_j-Q_i Y_j-Q_i Q_j .
+\]
+This is bilinear in the two states. The ratio
+$w/u=x_i x_j+y_i-y_j-1$ is nonzero by reduction modulo two.
+By \eqref{eq:bit} we see just the directed graph
+\begin{equation}\label{eq:graph}
+             R(i,j)\quad\Longleftrightarrow\quad
+                         y_j<x_i x_j+y_i-1 .
+\end{equation}
+All entries stay bounded and the geometric and unit assertions
+follow from the construction of $P$. For a real comparison the
+same sign is obtained from $D_{u,w}$ of \S\ref{sec:bounded},
+with disconnected stabilizer.
+
+\subsection{Finding the two orders}
+Write $N_i$ for the out-neighborhood of $i$, the points below
+the line of slope $x_i$ and intercept $y_i-1$.
+Zero is the unique vertex with no mutual neighbor.
+Indeed $x_0=0$ excludes one. For $x_i\ne0$ the open region
+$x_i x>1+|y-y_i|$ is nonempty and contains a sample.
+
+For three distinct vertices, $x_i$ lies between $x_j,x_k$ exactly
+when
+\[
+                 N_i\subseteq N_j\cup N_k\quad\text{or}\quad
+                 N_j\cap N_k\subseteq N_i .
+\]
+The line of intermediate slope lies below the upper envelope
+of the other two if it passes weakly below their intersection,
+and above the lower envelope otherwise. An extreme slope
+is strictly largest on one tail and strictly smallest on the
+other, so open sets witness failure of both inclusions.
+Density proves the equivalence. Orient the resulting betweenness
+by choosing any distinct ordered pair as increasing. This recovers
+the order of $x$ or of $-x$ on the whole domain. For example
+the two anchors cut the order into three intervals, and inside
+each interval one compares by betweenness with an outside anchor.
+The simultaneous replacement $x_i\mapsto -x_i$ leaves the graph
+unchanged, so use the chosen orientation throughout.
+
+For $i\ne j$, $y_i<y_j$ exactly when arbitrarily close to
+$x=0$ there is an index $k$ with $\neg R(i,k)$ and $R(j,k)$.
+Indeed the two lines are strictly ordered near zero in the
+order of their intercepts. Closeness here quantifies over
+every open $x$-interval with sample endpoints containing
+the identified zero. This defines the second order.
+
+\subsection{Recovering index addition}
+For indices $i,j,l,k$ the following cut is definable:
+\begin{equation}\label{eq:crosscut}
+                 x_i x_j>1+y_k-y_l .
+\end{equation}
+Take open rectangles about $(x_i,y_l)$ and $(x_j,y_k)$ with
+sample endpoints on each axis, requiring that $R$ hold for
+\emph{all} sample pairs in the two rectangles. Strict positivity
+allows such rectangles by continuity. A strict failure persists
+on open subsets. In case of equality decreasing the first
+ordinate gives strict failure arbitrarily close to the centers.
+Joint density proves the test. In particular the centers themselves
+need not be samples.
+
+Here are details for using these cuts, to avoid an implicit
+quantifier over the line. Products $x_i x_j$ are dense in $\R$
+by fixing one nonzero factor. Thus strict order on the quantities
+$1+y_k-y_l$ is definable by separation, using a product strictly
+above the smaller and at most the larger. The test
+$y_i+y_j>y_k$ follows by comparing $1+y_k-y_j$ with $1+y_i-y_0$.
+We have $y_l>1$ by \eqref{eq:crosscut} with product zero and
+$k=0$. No $y_l$ equals one. Consequently
+\[
+ x_i x_j>y_k
+ \quad\Longleftrightarrow\quad
+ \exists l\quad y_l<1,\quad x_i x_j>1+y_k-y_l
+\]
+by approximation from below. We also know $x_j>1$ by $x_j>0$
+and $x_j^2>1$, again from \eqref{eq:crosscut}. No $x_j$
+equals one in either orientation. For positive $x_i$, ask for
+$0<x_j<1$ with $x_i x_j>y_k$ to test $x_i>y_k$.
+For negative $x_i$ use $x_j>1$ instead. For zero use $y_0=0$.
+
+These tests give strict upper and lower cuts against the dense
+$y$-samples for $x_i$, $1$, a sum $y_i+y_j$, and a product
+$x_i x_j$. Indeed to test that a value is strictly below $y_k$,
+ask for a smaller $y_l<y_k$ which that value does not exceed.
+This extends to every fixed expression in sums, differences
+and products. To spell out the induction, for a sum use two
+lower approximations by $y$-samples. To negate a value use
+an upper approximation $y_s$ and the test $y_s+y_k<0$.
+To multiply, take two open intervals with $x$-sample endpoints
+bracketing the two values. Require all four corner products
+to exceed $y_k$. Strictness and continuity give necessity
+for sufficiently small intervals, and bilinear interpolation
+gives sufficiency. Bracketing against an $x$-sample is definable
+by separating with a $y$-sample. Equalities are the simultaneous
+failure of the two strict comparisons.
+
+In particular the equation
+\[
+               x_i+x_j=x_k(1-x_i x_j)
+\]
+is definable. The tangent addition formula, nonvanishing of the
+cosines and injectivity say precisely $i+j=k$. Reversing $x$
+does not change this equation. Both orders on the dense
+samples are now available together with the ordinary order
+defined by addition. Theorem~\ref{thm:lists} (after applying the increasing
+homeomorphism $s\mapsto 1/2+\pi^{-1}\arctan s$ to each coordinate) recovers multiplication.
+Every choice of the two orienting vertices gives the very same
+operations, so these vertices may be existentially quantified.
+Conversely the graph is recursive by exact rational arithmetic.
+
+\subsection{The lower bound for binary readings}
+Finitely many unary predicates on an infinite set give a pure
+finite coloring, with decidable theory for each fixed coloring.
+A single ordinary independent comparison of two given objects
+is only an equivalence relation. Such a relation cannot interpret
+arithmetic, even with parameters. For instance, in a fixed finite
+rounds game, the behavior of as yet unused classes is determined
+by their sizes and counts truncated at the number of rounds.
+Over a finite parameter set, bounded-length tuples therefore
+have only polynomially many types at any fixed quantifier rank.
+Interpreted arithmetic would allow a fixed formula to code every
+subset of arbitrarily many distinct representatives, giving
+exponentially many traces.
+
+\begin{lem}\label{lem:monotone}
+On a linearly ordered set, a structure given by unary predicates
+and binary relations monotone in each argument, with directions
+chosen separately, cannot interpret arithmetic.
+\end{lem}
+\begin{proof}
+Allow all such predicates. Formulas reduce to Boolean combinations
+of them. Indeed replace equality by two weak inequalities, push
+negations to the atoms and eliminate one variable $z$ from a
+conjunction. After collecting the unary conditions into one
+set $U$, the other conditions on $z$ are initial or final
+segments. A finite family of initial segments is nested, and
+likewise for final segments. Thus existence in $U$ amounts to
+meeting $U$ for each initial--final pair, including the whole
+order as a dummy member on both sides. Each such test is
+monotone in its two remaining arguments by inclusion, or unary
+if they coincide. This proves the reduction.
+
+For any fixed formula on tuples and any $m$ sample tuples,
+each atomic test involving a sample coordinate and a parameter
+coordinate has at most $m+1$ traces as parameters vary.
+Atoms involving only parameters or only samples contribute
+at most two. The total is polynomial in $m$, excluding the
+finite-subset coding of arithmetic, also on a quotient.
+\end{proof}
+
+In dimension at most three the states on each parity are affine
+images of one circle as in Corollary~\ref{cor:three}.
+Order the samples by the circle parameter in a rational
+coordinate chart, breaking ties arbitrarily and placing copies of the omitted
+point last. Treat the omitted
+point and the parities by unary colors. The same angle parameter
+serves both parities. Semialgebraic cell decomposition and
+one-variable monotonicity express each binary test on the
+chart as a Boolean combination of unary conditions and comparisons
+of the second argument with a monotone function of the first
+on an interval. Extend each such function by constant extremes
+outside its interval, allowing infinite endpoint values. These
+comparisons pull back to monotone binary relations even when the
+parameter has repetitions. Lemma~\ref{lem:monotone} proves the
+lower bound and completes Theorem~\ref{thm:binary}.

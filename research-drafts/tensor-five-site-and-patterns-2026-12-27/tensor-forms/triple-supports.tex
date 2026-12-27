@@ -1,0 +1,206 @@
+\section{Gluing any three readings on one support}
+\label{tsp:section}
+
+Here $V$ over $Y$ and $U=V[E_S]$ are as in
+\S\ref{pt:section}. Take three normal subgroups
+$N_i$ of $V$, $1\le i\le3$, of degree at most
+$b\ge1$ at partitions $p_i$ of $Y$. Assume
+$V/\bigcap_i N_i$ is nilpotent of class at most
+$c\ge1$. On our fixed nonempty support $S$ put
+\[
+            r_i=p_i|_S,\qquad z_{ij}=r_i\vee r_j,\qquad
+            d=2(2c^2 b+1),\qquad D=a(a(d)).
+\]
+The function $a$ is the one of
+Theorem~\ref{pftr:main}.
+
+\begin{thm}\label{tsp:main}
+For any $u_1,u_2,u_3\in U$, if
+\[
+                   u_i u_j^{-1}\in I_{z_{ij}}(D)
+                                      \qquad(i\ne j),
+\]
+then there exists $h\in V_S$ with
+\[
+                       h(\pi_S^*u_i)^{-1}\in N_i
+                                      \qquad(1\le i\le3).
+\]
+All three comparisons use the ordinary letter
+partitions $z_{ij}$. Their congruences are preserved
+by all natural operations over those partitions
+and have degree at most $D-1$ there.
+\end{thm}
+
+Thus the gluing test is on independently lifted
+tagged words. In particular one can take identical
+lifts when starting from a common word in $V_S$.
+No claim that arbitrary lifts of the same word
+satisfy the comparisons is needed.
+
+\subsection{A common basis at the three joins}
+
+\begin{lem}\label{tsp:basis}
+For three partitions $r_i$ of a finite set $S$,
+the three partitions $z_{ij}$ are adapted to a
+common free basis of $F(S)$, even if the $r_i$
+themselves are not.
+\end{lem}
+\begin{proof}
+In each component of the join of all three
+partitions, draw a spanning tree using pairs
+identified by one of the $r_i$. Start with a
+basis consisting of a root letter and each
+child letter times the inverse of its parent,
+over all these trees. Each edge difference
+vanishes in at least two of the three readings
+$z_{ij}$, since an edge belonging to $r_i$
+vanishes in both joins involving $i$.
+
+Keep the roots unchanged. For a given $z_{ij}$
+look at the edges with nontrivial image there.
+Within each original component they give a
+connected graph on its $z_{ij}$-classes, by
+projecting the whole tree. Keep a spanning tree
+of this graph. The images of its edge differences,
+with the root, give a free basis in that component:
+one recovers the vertex letters along the paths
+from the root, allowing either orientation of an
+edge difference. For each remaining edge with
+nontrivial image, multiply its basis element by
+the inverse of a word in the kept differences
+with that same image. Such a word is given by
+the tree path between its endpoints. This is an
+invertible basis change and kills the image there.
+The other two readings already killed all these
+differences. The three procedures therefore work
+independently. The final basis has the asserted
+property.
+\end{proof}
+
+Use this basis $B$. Define $q_i$ on $F(S)$ by
+deleting exactly those basis elements killed by
+both $z_{ij}$ with $j\ne i$. In particular
+\begin{equation}\label{tsp:q}
+          \ker q_i\subseteq\bigcap_{j\ne i}\ker z_{ij},
+                  \qquad q_i\vee q_j=z_{ij}
+\end{equation}
+where the equality concerns kernels. For the
+second assertion, any nonroot basis element
+survives at most one of the three $z$ readings,
+so survives both $q_i,q_j$ exactly when it
+survives $z_{ij}$. The roots survive throughout.
+The $q_i$ are auxiliary free group readings
+and need not be partitions of $S$.
+
+\subsection{Paths in two batches}
+
+Write $K_i=N_i\cap V_S$. The subgroups $K_i$
+are normal in $V_S$.
+\begin{lem}\label{tsp:batch}
+If a group reading $q$ on $F(S)$ satisfies
+$\ker q\subseteq\bigcap_{j\ne i}\ker z_{ij}$,
+then
+\[
+                 \pi_S^* I_q(d)\subseteq
+                         K_i\cdot\bigcap_{j\ne i}K_j .
+\]
+\end{lem}
+\begin{proof}
+Work with the original basis $S$. Consider a
+choice defining a generator of $I_q(d)$, and
+split the bits into two batches indexed by the
+two $j\ne i$, with at least $2c^2b+1$ in each.
+For a bit of batch $j$, at any formal color using
+this bit the two paths agree under $z_{ij}$.
+Connect the paths by a finite sequence of assignments,
+each change preserving the reading $r_i$ or
+$r_j$. In fact the difference of the untagged
+words lies in the product of the two kernels
+on $F(S)$, so one intermediate word suffices.
+Use one available tag position for the letters
+of the intermediate word. Paths can use the same
+tag position many times. When several formal
+colors use the same bit, change them one at a
+time. Each edge on the resulting path of joint
+assignments has its indicated type $i$ or $j$.
+
+Use the product of these paths, evaluating the
+same formal input throughout and then applying
+$\pi_S^*$. All values belong to $V_S$. On any
+product of edges or singletons, fix the assignments
+outside one type $k$. The variations of that
+type have trivial normalized factors above $b$
+modulo $K_k$ by Lemma~\ref{pt:degree}, part 3.
+Apply Lemma~\ref{bs:batch} in
+$V_S/\bigcap_k K_k$, taking $i$ as type zero.
+The class bound holds by the assumption on $V$.
+The full normalized factor on the original corners
+vanishes modulo $K_i\cdot\bigcap_{j\ne i}K_j$.
+Since the input was trivial on all zero faces,
+this is exactly the required membership for its
+opposite corner. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tsp:main}]
+The $q_i$ use a common free basis and have pair
+joins $z_{ij}$ by \eqref{tsp:q}. Apply
+Theorem~\ref{pftr:main} to obtain $u\in U$ agreeing
+with every $u_i$ modulo $I_{q_i}(d)$. Write
+$v=\pi_S^*u$ and $v_i=\pi_S^*u_i$. By
+Lemma~\ref{tsp:batch} one can write
+\[
+                v_i v^{-1}=a_i b_i,\qquad
+                  a_i\in K_i,\quad b_i\in\bigcap_{j\ne i}K_j .
+\]
+Then $(b_1 b_2 b_3)v$ gives the desired $h$.
+The assertions on the comparison congruences
+follow from Lemma~\ref{pt:degree}, part 2.
+\end{proof}
+
+\subsection{Allowing errors at the original depth}
+\label{tsp:depth}
+
+Use $L(Z)$ of \S\ref{dg:section} and write
+$J_t=U\cap\prod_Z\gamma_t L(Z)$,
+where the product is indexed by the tagged alphabets
+of the tuple.
+
+\begin{cor}\label{tsp:bounded}
+If $N_i$ contains $V\cap\prod_j\gamma_t L_j$
+for each $i$, with $L_j$ the original loop groups
+over $Y$, the comparisons in Theorem~\ref{tsp:main}
+can be weakened to
+\[
+                    u_i u_j^{-1}\in I_{z_{ij}}(D) J_t.
+\]
+They still have the degree and preservation properties
+of that theorem. On any fixed finite tree at $z_{ij}$
+the comparison quotient has finitely generated nilpotent
+image.
+\end{cor}
+\begin{proof}
+The steps of Theorem~\ref{pftr:main} work modulo
+$J_t$. Indeed in any of the bases $B$ the operation
+$T$ preserves congruence modulo $J_t$ by
+Theorem~\ref{ps:augmentation}. Its formula in that
+basis is natural for independent tag maps at each
+basis color, and the change of basis identifies
+the original loop groups. On varying tagged alphabets
+the operation preserves $U$ as already checked.
+The projection $\pi$ in the proof also preserves
+$J_t$. Hence one may replace $I_q(n)$ throughout
+the distribution and pair gluing statements by
+$I_q(n)J_t$. In the transfer step this uses only
+that an element of $I_z(a(d))J_t$ is congruent to
+one of $I_z(a(d))$ modulo $J_t$.
+
+The map $\pi_S^*$ takes $J_t$ into every $N_i$,
+so the last correction in Theorem~\ref{tsp:main}
+still works. Congruence modulo $J_t$ is preserved
+by natural operations at each $z_{ij}$ by
+Theorem~\ref{ps:augmentation} in the original
+basis. This gives preservation for the product,
+and passing to a larger subgroup keeps the degree
+bound. Apply Corollary~\ref{cm:finite} to $U$ over
+$S$, with that product as the normal subgroup.
+\end{proof}

@@ -1,0 +1,229 @@
+\section{Simultaneous gluing at relative depth}
+\label{adg:section}
+
+We prove Theorem~\ref{adp:glue}. Write
+\[
+          A_t(S)=A(S)\cap\prod_a\gamma_t B_{E_a}(S),
+           \qquad A^{[d]}(S)=A(S)/A_d(S).
+\]
+When using these groups on a simplicial group $P$, apply
+all the definitions degreewise. For $K\lhd P$ write $D_b$
+for the image of $D(P,K;b)$ in $A^{[d]}(P)$. This is a
+simplicial normal subgroup.
+
+\subsection{Linear maps on the associated graded}
+
+The quotient $A_t(S)/A_{t+1}(S)$ embeds by the degree $t$
+Magnus coefficients into
+\begin{equation}\label{adg:tensor}
+               \prod_a(\Z[E_a]\otimes\Z[S])^{\otimes t}.
+\end{equation}
+It defines a functor $L_t$ of augmented free abelian groups
+having a basis of elements of augmentation one. In fact
+every augmentation-preserving map $\Z[S]\to\Z[T]$ is induced
+by odd lists as in \eqref{adp:odd}, by listing the positive
+and negative entries with multiplicities in alternation.
+The action on \eqref{adg:tensor} is just the indicated
+linear action in each factor and restricts to the
+subgroup by the hypothesis on $A$. Thus different choices
+of basis of augmentation one give the same subgroup after
+the basis changes. Such a basis exists for any free abelian
+group with augmentation onto $\Z$, by splitting off one
+element of augmentation one.
+
+\begin{lem}\label{adg:graded}
+Use $P,K$ as in Lemma~\ref{adp:aug}, $b\ge1$ and
+$V_b=\Z[P]/I_K^b$, where $I_K=\ker(\Z[P]\to\Z[P/K])$.
+Then
+\[
+        U_t(b)=\ker\big(L_t(\Z[P])\longrightarrow L_t(V_b)\big)
+\]
+is $(b-1)$-connected. At each simplicial degree
+every element of $U_t(b)$ comes from an element of
+$A_t(P)\cap D(P,K;b)$.
+\end{lem}
+\begin{proof}
+For the connectivity assertion, the quotient map on
+modules is a simplicial surjection with $(b-1)$-connected
+kernel by Lemma~\ref{adp:aug}. We recall the linear version
+of the section and homotopy argument of
+\adpCite{208}{the connectivity lemma for pointed operations}.
+Put $k=b-1$. Split off the constant $\Z$ by the identity
+element at each level of $P$ and its image in $V_b$.
+On the remaining modules there is a linear simplicial
+section through dimension $k+1$, and a simplicial homotopy
+over the quotient through dimension $k$ from the composite
+of projection and section to the identity. To construct the
+section, prescribe it on degeneracies and lift the boundary
+of each new basis element of the normalized summand.
+The latter is free by the normalized splitting for
+simplicial abelian groups. A lift of a simplex with given
+boundary exists through dimension $k+1$ since the kernel is
+$k$-connected. Equivalently, subtract an arbitrary lift
+and fill a boundary in the kernel. For the homotopy, lift
+the prisms relative to their ends and the prescribed sides
+by the same procedure. Concretely the domain of the
+homotopy is the levelwise tensor of the source with the
+free simplicial module on $\Delta^1$, restricting the source
+to its $k$-skeleton. It is obtained, relative to the ends,
+by adjoining the simplices of the prisms on the normalized
+generators in dimensions at most $k+1$. This follows by
+triangulating each $\Delta^j\times\Delta^1$ relative to
+its boundary, or by using the degenerate copies of the
+normalized bases. The prescribed image in the quotient
+is constant in the homotopy coordinate.
+
+Restore the constant summand by the identity. We now have
+augmentation-preserving maps, one homotopy operator on a
+level for each simplex of $\Delta^1$ at that level. Applying
+$L_t$ retains all the section and homotopy identities. The
+operators are over the quotient, so on the kernel they
+contract its $k$-skeleton to zero, proving the first assertion.
+
+For the last assertion lift an element of $U_t(b)$ to
+$w\in A_t(P)$ in the given degree. Apply the substitution
+of Lemma~\ref{adp:compress} to $w$, calling the result $w'$.
+The linear action factors through $V_b$, so $w'$ has zero
+degree $t$ image and lies in $A_{t+1}(P)$. The difference
+$w(w')^{-1}$ is in $D(P,K;b)$ by the same lemma and gives
+the required representative.
+\end{proof}
+
+\begin{lem}\label{adg:fill}
+For $d\ge2$ and $k\ge0$ put
+\[
+              b_d=k+1,\qquad b_t=t b_{t+1}+1
+                                          \quad(t=d-1,\ldots,1).
+\]
+Every simplicial sphere in $D_{b_1}$ of dimension at most
+$k$ contracts in $D_{k+1}$. In dimension zero any two points
+in $D_{b_1}$ can be joined there.
+\end{lem}
+\begin{proof}
+Use the Moore description of homotopy groups of simplicial
+groups. Start with a Moore cycle in $D_{b_1}$ of dimension
+$j\le k$ and work successively at $t=1,\ldots,d-1$.
+At step $t$ the cycle lies in $D_{b_t}$ and in the image of
+$A_t(P)$. Any lift witnessing membership in $D_{b_t}$ lies
+in $A_t(P)$, since the quotient only killed $A_d(P)$.
+By Lemma~\ref{adp:detect} the degree $t$ cycle lies in
+$U_t(b_{t+1})$. Here the test is on the whole tensor
+\eqref{adg:tensor}, so it also tests the indicated
+$L_t$-value.
+
+By Lemma~\ref{adg:graded} this cycle is a Moore boundary
+in $U_t(b_{t+1})$. Lift a filling simplex to
+$A_t(P)\cap D(P,K;b_{t+1})$ by the last part of that lemma.
+Normalize this lift to have faces $d_i=1$ for $i>0$ by
+successively replacing it by
+\[
+                       v\big(s_{i-1}d_i v\big)^{-1}
+                                 \qquad(i=j+1,\ldots,1).
+\]
+The simplicial identities preserve each previously corrected
+face and the degree $t$ image is unchanged. Divide the
+cycle by the resulting $d_0$ boundary in $A^{[d]}(P)$.
+This leaves a cycle in $D_{b_{t+1}}$ with zero degree $t$
+value, as needed for the next step. At the end the cycle
+is trivial. All boundaries used were in $D_{k+1}$.
+This proves vanishing on the homotopy groups at the identity
+and the assertion on components. Translation in the realized
+groups gives the same filling conclusion for unbased spheres.
+\end{proof}
+
+\subsection{The simultaneous cube}
+
+For clarity we specify how to use this version with loss
+of depth. Take $m$ directions with normal subgroups
+$M_\alpha\lhd G$ and sets of normal generators $R_\alpha$.
+Use the $m$-fold simplicial group $P$ of
+\adpCite{233}{the address cube}. In multidegree
+$(n_\alpha)$ freely extend $G$ by a generator
+$y_{\alpha,a,\sigma}$ for $a\in R_\alpha$ and each
+monotone surjection $\sigma:[n_\alpha]\to[1]$.
+Operators precompose $\sigma$, interpreting the constant
+zero map as $1$ and the constant one map as $a$.
+For a subset $T$ use the diagonal simplicial group $P[T]$
+in the directions of $T$ with all other degrees zero.
+Its component group is
+$G/\prod_{\alpha\in T}M_\alpha$, by the relations from the
+two faces in degree one. Thus the kernel $K_T$ of the
+projection onto this constant group is connected, and
+$P[T]$ is free in each degree. The maps in the cube carry
+the kernels into one another.
+
+Use $X=A^{[d]}(P)$. The simultaneous shifting lemma
+\adpCite{130}{for the punctured cube} applies to this
+$m$-fold simplicial group. We recall its two conclusions,
+also valid on any subcube starting at the origin.
+Each component of the homotopy limit of $X[T]$ on the
+nonempty subsets comes from an element of
+$X[\varnothing]=A^{[d]}(G)$. The kernel on components is
+\begin{equation}\label{adg:boundary}
+          \left(\prod_\alpha d^\alpha_0\right)
+                \left(\bigcap_\alpha\ker d^\alpha_1
+                                   \ \text{in } X_{\mathbf1}\right).
+\end{equation}
+Here $d^\alpha_1$ deletes the extra generators of direction
+$\alpha$ and $d^\alpha_0$ evaluates them in $G$.
+
+On a subcube with $d$ copies of one normal subgroup $M$,
+the kernel \eqref{adg:boundary} lies in the image of
+$D(G,M;d)$. Indeed lift a witness at $\mathbf1$ from
+$A^{[d]}$ to $A$ and normalize it to be trivial on all
+deletions, successively dividing it by its image under
+each deletion followed by inclusion. These commuting
+retractions preserve earlier identities and do not change
+the class in the quotient. Write $H$ for the free extension
+of $G$ by the $d$ families of generators at $\mathbf1$.
+At each alphabet $E$ the lifted word belongs to
+\[
+                       \ker(F(E)*H\to G/M).
+\]
+This group is free on a basis of $M$ together with all the
+conjugates by fixed coset representatives in $G$ of the
+letters of $E$ and of the extra families. This follows
+from the Schreier construction using a transversal in
+$G$. Deletion of a family deletes exactly its conjugates
+from the basis. Each nonconstant Magnus monomial with
+nonzero coefficient must therefore use every family.
+The word lies in the $d$th lower central subgroup.
+Evaluation takes this subgroup into $\gamma_d N_E(G,M)$,
+proving the claim.
+
+\begin{proof}[Proof of Theorem~\ref{adp:glue}]
+We may assume $r,d\ge2$, since $r=1$ needs no comparison
+and $D(G,M;1)=A(G)$. Use $d$ copies of each $M_i$,
+giving $m=rd$ directions. Call $i$ the type of each of
+its copies. In the notation above use the subgroups
+$D_b(T)$ formed at $(P[T],K_T)$ inside $X[T]$.
+They form a subdiagram at each fixed depth.
+
+Take $k=m-2$. For any desired output depth $c\ge k+1$
+Lemma~\ref{adg:fill} with $k$ replaced by $c-1$ gives
+an input depth $B(c)\ge c$ for filling through dimension
+$k$. Put $c_m=k+1$ and $c_{l-1}=B(c_l)$ for
+$l=m,\ldots,2$. Take $b=c_1$ in \eqref{adp:hyp}.
+At each nonempty $T$ all the vertices $u_i$ of types
+occurring in $T$ belong to one coset of $D_b(T)$.
+Indeed at degree zero the normal subgroup is the product
+of the directions in $T$.
+
+To make a point of the punctured homotopy limit, map the
+simplex on every one-type $T$ constantly to its vertex
+$u_i$. For mixed $T$ of size $l$, proceed in increasing
+size. Its boundary lies in the translate of $|D_{c_{l-1}}(T)|$
+at any one of its vertices, by the preceding coset assertion
+and the maps of the cube. The dimension of the boundary
+is $l-2\le k$. Thus it fills in the translate of
+$|D_{c_l}(T)|$ by the choice of $B(c_l)$. The simplex
+maps are compatible on faces by construction.
+
+Use the shifting lemma to take a representative
+$\bar u\in A^{[d]}(G)$ of this component. On the punctured
+subcube of any one type $i$ the system constructed was
+constant at the image of $u_i$. By \eqref{adg:boundary}
+and its depth calculation, $\bar u$ agrees with $u_i$
+modulo the image of $D(G,M_i;d)$. Lifting to $A(G)$
+proves the theorem, since $A_d(G)\subseteq D(G,M_i;d)$.
+\end{proof}

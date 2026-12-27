@@ -1,0 +1,636 @@
+\section{Elimination with actions and changes of names}
+\label{pge:chapter}
+
+We extend Theorem~\ref{pfl:main} to actions. In
+particular a chain of readings need not admit
+consistent names on its edges. The permutations
+are allowed to act on the whole chain. The
+multiplicities in the reverse construction will
+use fixed point counts at all subgroups.
+
+\subsection{The systems and the choice of maps}
+\label{pge:systems}
+
+Use the systems of \S\ref{pfl:systems}. For each named
+alphabet $Y$ choose an ambient finite group
+$\Gamma_Y\le\operatorname{Sym}(Y)$. A variable type
+on $Y$ now specifies also a subgroup $H_i\le\Gamma_Y$.
+Use finite nonempty $H_i$-sets of states and equivariant
+transitions, preserving the prescribed unary label.
+Compute the sums only at states fixed by the entire
+group of each variable. At all relations still use
+the product comparisons on all states and letters.
+In particular no invariance of a relation under the
+individual actions is imposed. Require every variable
+to have an allowed nonempty profile, as before. We
+need no connectedness and do not require fixed states
+on both sides. When $Y^{H_i}$ is nonempty, the two
+fixed counts are equal, by taking fixed points in the
+transition bijection. Thus in this case a contributing
+assignment on either side implies existence of fixed
+states on both.
+
+Use upper and lower types as in \S\ref{pfl:operation}
+with the same determination hypothesis at the least
+support. A lower place $l$ of a relation $\sigma$
+at an upper type $i$ gives a surjection $q_{\sigma,l}$
+from $Y_i$ onto its lower alphabet $Y$. Require
+\begin{equation}\label{pge:transport}
+   q_{\sigma,l}(gc)=\rho_{\sigma,l}(g)q_{\sigma,l}(c)
+       \quad (g\in H_i),\qquad
+              \rho_{\sigma,l}:H_i\longrightarrow\Gamma_Y.
+\end{equation}
+The maps on the groups are necessarily homomorphisms,
+unique by surjectivity. This is the extra condition
+for this operation.
+
+\subsection{The new types and profiles}\label{pge:types}
+
+A new variable type on $Y$ has a subgroup
+$\Pi\le\Gamma_Y$ and a nonempty set of roles
+$r=(t,b)$ with $t$ an old lower type on $Y$ and
+$b\in\Gamma_Y$, requiring
+\[
+                   H_r=b^{-1}H_t b\le\Pi.
+\]
+Use unary label $(h_t(bc))_{r=(t,b)}$ and group $\Pi$.
+At an unchanged lower relation choose new types and
+one role at each place of the required old type,
+and use $bc$ for the old letter at that place.
+
+As in \S\ref{ppe:operation}, make replacements for
+allowed upper profiles, with the following choices
+of namings and roles. All choices are finite.
+\begin{enumerate}
+\item In an upper profile combine lower places whenever
+their maps to the same $Y$ differ by postcomposition
+with an element of $\Gamma_Y$. Take one new place per
+such class. Choose as its map $q$ any representative
+of the class and write $\rho_q$ for its homomorphism
+in \eqref{pge:transport}. Choose a new variable type
+there with $\rho_q(H_i)\subseteq\Pi$.
+\item At each actual lower place of old type $t$
+represented at $q$, choose a role $r=(t,b)$ of
+the new type there, requiring
+\begin{equation}\label{pge:gamma}
+             q_{\sigma,l}=b\gamma_l q,\qquad \gamma_l\in\Pi .
+\end{equation}
+Here $\gamma_l$ is for this occurrence and is
+uniquely determined. Allow different choices at
+different copies of $\sigma$. Record presence and
+multiplicity modulo $n_0$ for each $\sigma$ refined
+by the tuple of roles at its lower places, requiring
+the indicated totals in the old upper profile.
+This is how the instruction on actual places is
+performed by finite enumeration.
+\end{enumerate}
+Use one replacement relation type per such set of
+choices. Denote the resulting tuple of maps by
+$p(c)=(q(c))_q$.
+
+At a new variable require that every role occurs
+and that expansion to the old profiles, one per
+role, gives allowed profiles. Use the refined
+presences and residues just specified, so at a
+role each actual old lower place is counted with
+its own old relation type and place. In place of
+the connectedness condition on roles use
+connectedness of the following graph on $(r,\eta)$
+for all roles at this variable and all $\eta\in\Pi$.
+\begin{itemize}
+\item Join $(r,\eta)$ to $(r,h\eta)$ for $h\in H_r$.
+\item For each present replacement place $q$ at this
+variable and each $\eta\in\Pi$, make a clique on
+the vertices
+\[
+          (r_l,\gamma_l\rho_q(g)\eta)
+\]
+for all the listed lower places there with their
+roles and all $g\in H_i$ of the corresponding upper
+type.
+\end{itemize}
+These are additive profile conditions, using unions
+for the graph and the occurrence requirements.
+
+\subsection{The arrays of a replacement}\label{pge:arrays}
+
+Fix an upper profile with the choices just made
+and put $H=H_i$. In the disjoint union of indices
+of \S\ref{pfl:operation} now use also one copy at
+each $\xi\in H$. Thus $\mathcal D$ has elements
+$(\xi,\sigma,d)$, with the order in each copy of
+the index set of $\sigma$. Use the same collection
+$\mathcal I$ of downward closed subsets containing
+all least indices. Let $H$ act by
+\[
+          (\xi,\sigma,d)\in gR
+                \quad\Longleftrightarrow\quad
+                            (\xi g,\sigma,d)\in R .
+\]
+Use the action $\rho(g)$ on the product of the
+new places by $\rho_q(g)$ at $q$. This acts on
+letters and on states. In particular
+$p(gc)=\rho(g)p(c)$.
+
+For an upper letter $c$ use $D(c)\in\mathcal I$
+given by presence of $(\sigma,d)$ at $\xi c$ in
+the copy at $\xi$. For $R\subseteq D(c)$ let
+$j_R(c)$ list all $h_i(\xi c)$ and all
+$b_{\sigma,d}(\xi c)$ for the entries of $R$.
+Then $D(gc)=gD(c)$, and the labels at the translated
+letter are obtained by the corresponding reindexing.
+
+Use one index at each
+\[
+                    (T,R),\qquad T\le H,\quad
+                                R\in\mathcal I^T ,
+\]
+ordered by inclusion of both entries. At this index
+use the support of the nonzero vector of counts
+\begin{equation}\label{pge:counts}
+    N_{T,R,j}(p)=\#\{c\in Y_i^T:
+          p(c)=p,\ R\subseteq D(c),\ j_R(c)=j\}
+\end{equation}
+with that vector as label. Use a new greatest
+index above these with array
+\begin{equation}\label{pge:weight}
+    A_j(p)=\sum_{\substack{c\in Y_i^H,\,p(c)=p\\
+                   D(c)=\mathcal D,\ j_{\mathcal D}(c)=j}}
+                  \prod_{\sigma} a_\sigma(c)^{\nu_\sigma}
+\end{equation}
+using the old total residues at the upper variable.
+Use the nonzero support, label and root of this
+vector as in \eqref{pfl:arrays}. These supports are
+nested as required. The least support is the full
+image of $p(c)$.
+
+\begin{thm}\label{pge:main}
+The operation of \S\S\ref{pge:systems}--\ref{pge:arrays}
+preserves existence of a discrepancy in both directions.
+\end{thm}
+
+\subsection{The simultaneous states at lower variables}
+\label{pge:lower}
+
+\begin{proof}[Forward implication of Theorem~\ref{pge:main}]
+Start with a discrepancy. Make a graph with a vertex
+for each old lower variable $v$. At an upper variable
+$u$ add an auxiliary vertex for each class of maps
+used at $u$. Use a temporary representative $\bar q$
+there and join this auxiliary vertex to each $v$ at
+a corresponding old lower place by an edge labeled
+by the element $d_l\in\Gamma_Y$ with
+$q_{\sigma,l}=d_l\bar q$. Use the edge in this
+direction, and the inverse label on reversal. Use
+loops labeled by all elements of $H_t$ at an old
+variable of type $t$, and by all elements of
+$\rho_{\bar q}(H_i)$ at an auxiliary vertex.
+
+In each component identify colors along a spanning
+tree with one common $Y$. Thus at every vertex of
+this graph the old naming is obtained from the
+common one by an element of $\Gamma_Y$, say $b_v$
+at an old variable and $b_0$ at an auxiliary vertex.
+Use $q=b_0^{-1}\bar q$ at that auxiliary vertex.
+The remaining edge labels in the common naming
+are $\gamma_l=b_v^{-1}d_l b_0$, the identity on
+the tree edges. The loop groups in the common
+naming are precisely $H_r$ and $\rho_q(H_i)$.
+Use as $\Pi$ the subgroup generated by all these
+labels, and as roles the occurring $(t,b_v)$.
+This gives the choices of \S\ref{pge:types}.
+The graph there is connected. Indeed the original
+graph in the common naming on vertices paired with
+$\eta\in\Pi$, moving the second index by left
+multiplication by the edge label, is connected
+by the tree and the generators. Eliminating each
+auxiliary vertex with its loops gives exactly
+the indicated clique links on old variables paired
+with indices. Projecting the old variables to their
+roles preserves connectedness. The expanded profile
+condition follows by addition as in \S\ref{ppe:sum}.
+
+At the new variable for this component take arrays
+of old lower states
+\[
+      z=(z_{v,\eta})_{v,\ \eta\in\Pi},\qquad
+      z_{v,h\eta}=b_v h b_v^{-1}z_{v,\eta}
+                               \quad(h\in H_r).
+\]
+Here $v$ ranges over old variables, with action
+$(\alpha z)_{v,\eta}=z_{v,\eta\alpha}$ on the arrays.
+We impose the following additional restrictions.
+
+At an upper variable $u$ of type $i$ use temporary
+independent lower state arguments at each of its
+actual lower places and every $\xi\in H_i$. Require
+that some upper state $x$ gives supported least
+indicators at all the occurrences using at copy
+$\xi$ the state $\xi x$ and the indicated lower
+arguments there. Project this requirement to the
+list of places represented at any one $q$, using
+all the $\xi$ at once. Impose that projection on
+the array $z$ for this new variable, for each
+$\eta\in\Pi$, using the entries
+\begin{equation}\label{pge:read}
+                    z_{v,\gamma_l\rho_q(\xi)\eta}
+\end{equation}
+at the indicated old places. Do this for every
+$q$ incident here. The restrictions are invariant
+under the action.
+
+At common input letter $d\in Y$ apply the old
+transitions at the entries $z_{v,\eta}$ using
+input $b_v\eta d$. At any one of the projections
+just imposed, lift $\eta d$ to $q(c)$ for some
+upper letter $c$ and use the witnesses of the
+projected state condition. At copy $\xi$ the old
+lower input letters are exactly
+\[
+                 b_v\gamma_l\rho_q(\xi)\eta d
+                           =q_{\sigma,l}(\xi c).
+\]
+The upper outputs come from the transition at
+$(c,x)$ by applying $\xi$. Thus the clique links
+give agreement of all output letters after
+undoing the indicated changes of names. The new
+state arguments still satisfy the projected
+condition, using the new upper state and the
+other lower outputs as witnesses. The loop links
+at each old variable give the same agreement and
+preserve the displayed state identities by old
+equivariance. Connectedness on the actual variables
+paired with $\eta$ therefore gives one output
+letter $d'$ in the common naming. The new state
+is an allowed array. The reverse construction is
+inverse, and right translation of the indices makes
+this an equivariant transition. The unary labels
+are preserved at the entries with $\eta=1$.
+
+At fixed assignments the arrays use one state per
+old variable, fixed by its own group, since they
+are constant in $\eta$. Every contributing old
+assignment gives such arrays, including the
+projected restrictions since the old upper states
+are fixed. Thus the sets of states are nonempty on
+one side and hence on both by the transitions.
+Pull the unchanged lower arrays back by reading
+$z_{v,1}$ at the corresponding places, preserving
+all their comparisons.
+
+At a replacement use independent new state arguments
+$\mathbf z=(z_q)_q$. At copy $\xi$ of an old lower
+place read \eqref{pge:read} on $z_q$ with $\eta=1$.
+For an upper state $x$ form the set $S(x,\mathbf z)$
+of indices as in the forward proof of
+Theorem~\ref{pfl:main}, now testing at copy $\xi$
+the state $\xi x$ against these lower states.
+Again require every actual copy of the old type
+$\sigma$ for its indicator to be present. Count
+only $x$ with all least indices present. Define
+$n_{T,R}(\mathbf z)$ to be zero unless
+$\rho(T)$ fixes $\mathbf z$. Otherwise it is the
+number of these $x$ fixed by $T$ and satisfying
+$R\subseteq S(x,\mathbf z)$. Define $B(\mathbf z)$
+to be zero unless $\rho(H_i)$ fixes $\mathbf z$.
+On fixed tuples sum the product of the old state
+coefficients at $\xi=1$ over $x$ fixed by $H_i$.
+These arrays have the required nested supports,
+since on the two fixed arguments all translated
+copies of the state conditions are identical.
+
+The product equations for $N_{T,R,j}n_{T,R}$
+follow by counting choices of $c,x$ just as in
+\S\ref{pfl:operation}. Indeed at the indicated
+fixed points the upper transition preserves
+fixedness in both directions. The lower arguments
+at all copies are exactly the ones in the old
+comparisons at $(\xi c,\xi x)$ by
+\eqref{pge:gamma} and \eqref{pge:read}. Thus
+membership of the intersection in every prescribed
+index, and all the corresponding labels, are
+preserved. For the weighted equation use $T=H_i$
+and the full set of indices and multiply the old
+equations at $\xi=1$. This gives the equations for
+$A_j B$, with the powers in \eqref{pge:weight}.
+On fixed assignments the new sums agree with the
+old ones by independent summation over fixed upper
+states. Apply the simultaneous splitting of the
+forward proof of Theorem~\ref{pfl:main}, now with
+equivariant tests at all the sorts. This leaves
+the sums unchanged and gives the asserted system.
+\end{proof}
+
+\subsection{The equivariant multiplicities}\label{pge:marks}
+
+Take a discrepancy on the new system, with normalized
+state coefficients. At a replacement write $Q_{T,R}$
+for the indicators and $B$ for the state coefficient
+at the greatest index. Omit the side from the notation.
+As in \S\ref{pge:arrays} write $H=H_i$.
+
+First we may require $B$ to vanish outside the
+$\rho(H)$-fixed tuples. Indeed its multiplier support
+is fixed by $\rho(H)$ by \eqref{pge:weight}, so this
+restriction preserves the product comparison by
+equivariance. At $(T,R)$ likewise restrict $Q_{T,R}$
+to the $\rho(T)$-fixed tuples. The inclusions are
+unchanged in force. Then replace the indicators by
+\[
+          \prod_{g\in H}Q_{gTg^{-1},gR}\big(\rho(g)\mathbf z\big).
+\]
+Each factor gives the same comparison rule for
+$(T,R)$ since the multiplier counts transform by
+reindexing the labels, using $c\mapsto gc$. The
+product thus still satisfies the rule. The
+inclusions persist and the support of the restricted
+$B$ is still contained in all of them. These changes
+do not affect the sums at fixed assignments. In
+particular we have
+\begin{equation}\label{pge:covariance}
+      Q_{gTg^{-1},gR}(\rho(g)\mathbf z)=Q_{T,R}(\mathbf z).
+\end{equation}
+
+Choose actual multiplicities at the upper variable
+as prescribed by the refined profile, with $e$ indexing
+its actual occurrences. On either side use upper
+state data of the form
+\[
+          (\mathbf z,S,v),\qquad S\in\mathcal I,\qquad
+                 v=(v_{e,\xi})_{e,\ \xi\in H},\quad
+                                      v_{e,\xi}\in\mu_m.
+\]
+The tuple $\mathbf z$ has one state of the new variable
+at each $q$, independently at its occurrences. The
+group $H$ acts by $\rho$ on $\mathbf z$, by the action
+of \S\ref{pge:arrays} on $S$ and by
+$(gv)_{e,\xi}=v_{e,\xi g}$.
+
+For each $T\le H$, on $\mathcal I^T$ form integers
+\begin{equation}\label{pge:inversion}
+           m_{T,R}(\mathbf z)
+                =K_{T,R}Q_{T,R}(\mathbf z)
+                     -\sum_{\substack{U\in\mathcal I^T\\U\supsetneq R}}
+                                             m_{T,U}(\mathbf z).
+\end{equation}
+At a datum fixed by $T$ prescribe for the number
+of $T$-fixed copies, up to one common positive
+integer multiple, the value
+\begin{equation}\label{pge:marksformula}
+        M_T(\mathbf z,S,v)=
+                 m_{T,S}(\mathbf z)+
+          \mathbf 1_{\{T=H,\ S=\mathcal D\}}
+            \operatorname{Tr}_{F/\Q}
+                 \left(B(\mathbf z)\prod_e v_{e,1}^{-1}\right).
+\end{equation}
+
+\begin{lem}\label{pge:realize}
+The positive integers $K_{T,R}$ can be chosen
+simultaneously on both sides so that these numbers,
+scaled by one common positive integer, are realized
+by finite $H$-sets over the state data.
+\end{lem}
+\begin{proof}
+Choose the constants in order of decreasing $|T|$,
+and for a fixed order in decreasing $|R|$, using
+one constant for a conjugacy orbit of $(T,R)$.
+By \eqref{pge:covariance} the numbers are covariant
+under conjugation and translation of the data.
+As in \S\ref{pfl:chapter} choose the constants
+large enough to have nonnegative $m_{T,R}$, zero
+exactly off the corresponding indicator. Allow
+also for the bounded trace term. More precisely,
+at each datum fixed by $T$, with $S=R$, demand
+that $M_T$ if the indicator is one be positive
+and larger than the sum of the already prescribed
+$M_U$ over all strictly larger subgroups fixing
+this datum. This is possible because those numbers
+are fixed, as are the subtractions in
+\eqref{pge:inversion}. When the indicator is zero
+the corresponding $M_T$ and all those $M_U$ are
+zero by the inclusions.
+
+At a representative datum let $L$ be its stabilizer.
+Construct a rational nonnegative combination of
+transitive $L$-sets with the prescribed marks, in
+decreasing order of the subgroups up to conjugacy
+in $L$. When filling the mark at $T\le L$, every
+previously included point fixed by $T$ has stabilizer
+strictly larger than $T$. Thus its current mark is
+at most the sum of the prescribed marks at those
+larger subgroups. Add the remaining difference
+divided by $|N_L(T)/T|$ copies of $L/T$. This
+fills the mark without changing the preceding ones.
+Clear denominators simultaneously for all data on
+both sides by a common multiple $D_0$ and extend
+over each orbit by induction from its stabilizer.
+This proves the lemma.
+\end{proof}
+
+\subsection{Matching all the fixed counts}\label{pge:reverse}
+
+\begin{proof}[Reverse implication of Theorem~\ref{pge:main}]
+At each new variable use one old variable per role
+$r=(t,b)$, with the new states, $H_t$ acting via
+$h\mapsto b^{-1}hb$ and transition on the letters
+renamed by $b$. Use these variables at all the
+prescribed old lower places. The old profiles are
+allowed by the expansion condition. The unchanged
+lower relations use their given state arrays.
+
+At an upper variable take the states of
+Lemma~\ref{pge:realize}. They are nonempty on
+both sides. Indeed the least indicator is nonempty
+on both sides, by a contributing assignment on
+one side and the least product comparison, and
+one can use $T=1$ in the marks. For a letter and
+upper state over $(\mathbf z,S,v)$ use the record
+\[
+ \begin{gathered}
+    p=p(c),\qquad \mathbf z,\qquad
+    R=S\cap D(c),\qquad j=j_R(c),\\
+    w_{e,\xi}=a_{\sigma(e)}(\xi c)\,v_{e,\xi}
+               \qquad\big((\xi,\sigma(e),*)\in R\big).
+ \end{gathered}
+\]
+We want a bijection taking $(p,\mathbf z)$ by
+the new lower transitions at the places $q$,
+and keeping $R,j,w$. The desired correspondence
+on records is equivariant, with the natural
+reindexing on $j,w$. The lower transitions on
+the entire sets of pairs are bijective. We check
+that at every record the marks of its fibers
+agree under its stabilizer, which will give an
+equivariant bijection on these fibers. One may
+use all formally possible records, with empty
+fibers permitted.
+
+Fix $T$ stabilizing the record. We count pairs of
+a letter and a state fixed by $T$. In particular
+$c\in Y_i^T$, $S\in\mathcal I^T$, and the tags are
+constant on the $T$-orbits of their indices under
+right translation. The prescribed tags have
+consistent values on these orbits since $w$ is
+fixed. Let $b_T$ be the number of free tag orbits.
+Write $\mu_T$ for the M\"obius function of
+$\mathcal I^T$. After division by $D_0$, the first
+term of \eqref{pge:marksformula} gives
+\begin{equation}\label{pge:total}
+    m^{b_T}\!
+    \sum_{\substack{U\in\mathcal I^T\\U\supseteq R}}
+          \mu_T(R,U)\,K_{T,U} Q_{T,U}(\mathbf z)
+                            \sum_{j':\,j'|_R=j}N_{T,U,j'}(p).
+\end{equation}
+This is precisely the inversion of \eqref{pfl:count}
+on invariant subsets. To require the intersection
+to contain $U$, use \eqref{pge:inversion} for the
+sum over $S$ containing $U$ and \eqref{pge:counts}
+for the letters with the restricted label. The
+tag prescriptions are only those of $R$ throughout
+this inversion. The positive comparisons at each
+$(T,U)$ give equality of \eqref{pge:total}.
+
+The trace part is present only if $T=H$. If
+$R\ne\mathcal D$ then some original greatest
+index is absent throughout the copies at $\xi$,
+since $R$ is $H$-invariant. A free tag orbit
+therefore kills the trace sum. For $T=H$ and
+$R=\mathcal D$ the trace part after the same
+division gives
+\[
+             \operatorname{Tr}_{F/\Q}
+                 \left(B(\mathbf z)A_j(p)
+                            \prod_e w_{e,1}^{-1}\right).
+\]
+This agrees by \eqref{pge:weight} and the weighted
+comparison at the new greatest index. Thus every
+fixed count agrees. The marks determine the finite
+sets of the record stabilizer by the same descending
+calculation as in Lemma~\ref{pge:realize}. Match
+the fibers at representatives of record orbits
+under their stabilizers and transport the matchings.
+This gives the upper equivariant bijection. The
+record at $\xi=1$ gives the required unary label.
+
+At an old occurrence $e$ with a lower place $l$
+use the match of its lower state with
+$\gamma_l z_q$ at that place. Require all these
+matches and $(1,\sigma(e),d)\in S$ for the state
+indicator at $d$, and at the greatest index use
+coefficient $v_{e,1}$ there. This gives nested
+indicators. The matching pair of old lower letter
+and state is
+\[
+                      (b\gamma_l q(c),\ \gamma_l z_q).
+\]
+It is carried to the corresponding new pair by the
+definition of the upper transition and equivariance
+of the lower transition under $\gamma_l\in\Pi$.
+Matching is therefore preserved in both directions.
+At a match the product indicators are the
+memberships at $\xi=1$ in $R$. The labels and
+weighted equation follow from the same record.
+This verifies every old comparison, with no
+restriction to fixed variables in these equations.
+
+Finally at an old contributing assignment the
+state $z_r$ at each role is fixed by $H_r$.
+At the upper variable, fixedness of the state
+makes $z_q$ fixed by $\rho_q(H)$ and the tags
+constant in $\xi$ at each occurrence. All the
+greatest indices at $\xi=1$ must be present,
+so $S=\mathcal D$ by fixedness. The matches
+$z_{r_l}=\gamma_l z_q$ imply that the value
+$\eta^{-1}z_r$ at $(r,\eta)$ in the role graph
+is constant on each clique. Indeed it has value
+$\eta^{-1}z_q$ on the clique based at $\eta$.
+It is also constant along the links from $H_r$.
+Connectedness gives one common $\Pi$-fixed state
+at all roles. Conversely a choice of such states
+satisfies all matches with the uniquely determined
+tuples $\mathbf z$.
+
+At this tuple use \eqref{pge:marksformula} with
+$T=H$, $S=\mathcal D$. There is one free tag per
+old occurrence when summing the product of the
+tags. The constant term gives zero and the trace
+gives $D_0 m^{\#\{e\}}B(\mathbf z)$ as in the
+previous lifts. Hence both sums scale by the
+same positive constant. This completes the proof.
+\end{proof}
+
+\subsection{Chains with permutations}\label{pge:chains}
+
+Fix a finite chain of finite nonempty alphabets
+$Y_r$ of strictly increasing cardinalities with
+surjections $q_{r,s}:Y_r\to Y_s$ for $r>s$ composing
+along the chain. Use groups
+$\Gamma_r\le\operatorname{Sym}(Y_r)$ such that for
+each $g\in\Gamma_r$ and $s<r$ there is a
+$g'\in\Gamma_s$ with
+\begin{equation}\label{pge:tower}
+                        q_{r,s}g=g'q_{r,s}.
+\end{equation}
+For instance one can use the groups preserving
+the partitions into the fibers at every earlier
+level, with their induced actions on those earlier
+levels.
+
+\begin{thm}\label{pge:chain}
+Use the hypotheses of Theorem~\ref{ig:main} or
+Corollary~\ref{iin:rigidtest}. Suppose the readings
+can be named in these sets as follows.
+\begin{enumerate}
+\item At each facet there is at most one reading
+per level. Whenever readings at $r>s$ occur, the
+second is the first followed by $g q_{r,s}$ for
+some $g\in\Gamma_s$.
+\item Every edge identifies two readings at the
+same level $r$ by some element of $\Gamma_r$.
+\end{enumerate}
+Then cancellation is decidable. No coincidence
+of the two supports in \eqref{ti:arrays} is required.
+\end{thm}
+\begin{proof}
+Use the opening tests of \S\ref{ig:chapter}.
+In the constructions there use only the given
+namings followed by permutations in $\Gamma_r$,
+and only subgroups of $\Gamma_r$. These suffice
+in the forward direction since every identification
+along a tree and every closed walk uses such
+permutations. The reverse construction still
+works for the restricted list of types. This
+gives exactly systems of \S\ref{pge:systems} by
+the same choice of relation types and profiles
+as in \S\ref{ppe:systems}. In the original variables
+of that description there is a fixed color at
+every type, so existence of fixed states on both
+sides in a discrepancy is automatic.
+
+At any relation the greatest level present
+determines all others on the least support, by
+the maps $q_{r,s}$ followed by elements of
+$\Gamma_s$, using \eqref{pge:tower} to account
+for any changed naming at the greatest level.
+Apply Theorem~\ref{pge:main} to all variable types
+on the greatest level. Each lower level gives
+at most one place per new relation since all its
+maps differ by postcomposition in $\Gamma_s$.
+The least support is again given by the same rule,
+using composition of the maps, surjectivity and
+\eqref{pge:tower}. This holds for the unchanged
+relations too, after their changes of names.
+Thus the elimination continues to the last level.
+The final arity zero comparisons are decided as
+in Corollary~\ref{pfl:chain}.
+\end{proof}
+
+All the conditions here are finite. For an existence
+test one may discard any unused levels, since the
+transport property persists under their removal.
+For an example the sets can be prefixes of tuples
+with a fixed finite alphabet at each place. Every
+edge may use its own permutation of prefixes induced
+by a rooted tree automorphism. The restrictions on
+the internal component matrices remain those in the
+theorem.

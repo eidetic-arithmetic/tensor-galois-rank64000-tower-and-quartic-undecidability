@@ -1,0 +1,343 @@
+\section{All Hasse failures with a five-dimensional site}
+\label{sec:quartic-hasse}
+The dimension five in the rectangle has a further consequence.
+It determines the type of the obstruction even if the other
+two dimensions grow without bound. Throughout this section
+use jointly concise lists over a number field $k$, and write
+$\mathrm{Sha}^1(H)$ for the kernel of localization in $H^1(k,H)$.
+Here and below $\mathrm{Sha}^1$ denotes a pointed set for a general
+group.
+
+\begin{thm}[The quartic alternative]\label{thm:quartic-hasse}
+Let $H$ be the identity component of a simultaneous stabilizer
+with a site of dimension five. Then $\mathrm{Sha}^1(H)$ is trivial
+except in precisely the following case.
+\begin{enumerate}
+\item At that site the projected Levi is the product of
+the scalar group and the norm-one torus of a quartic field
+$K/k$. It acts on $k\oplus K$ by
+\[
+                   (s,x):(a,b)\longmapsto (sa,sxb).
+\]
+\item The normal closure has group $V_4$ or $A_4$ and
+every decomposition group is cyclic.
+\end{enumerate}
+In this case the kernel has order two. Over every extension
+$D/k$ projection embeds $H^1(D,H)$ into
+$D^\times/N_{K_D/D}K_D^\times$, where $K_D=K\otimes_k D$.
+Over $k$ it identifies the two localization kernels.
+
+For $V_4$ the least sorted format is $(5,6,6)$.
+For $A_4$ it is $(5,15,15)$. Both bounds hold for arbitrary
+lists and are attained by single tensors with connected
+stabilizer over $\Q$.
+\end{thm}
+
+\subsection{Why the quartic field is forced}
+By Lemmas~\ref{lem:projection} and \ref{lem:fiveactions}
+a failure requires five distinct weights with the relation
+\eqref{eq:fourmean}, in the action on a quasi-split Borel
+pair. The full Galois image fixes the distinguished fifth
+weight by the relation and acts transitively on the other
+four. The projected Levi has no roots. In fact its Weyl
+group also fixes the distinguished weight, by the same
+relation. A root acting nontrivially would connect two
+of the four weights. Among those four there would be both
+a weight and a strictly higher weight for the chosen
+positive system. The nonempty proper subset of maximal
+ones would be Galois invariant, impossible. Faithfulness
+rules out any other root. Dividing the four coordinates
+by the distinguished one now gives exactly the torus
+$T=\Gm\times R^1_{K/k}\Gm$ stated in the theorem.
+
+For the projection to its image, the injectivity at the
+neutral class in Lemma~\ref{lem:projection} holds after
+twisting by any cocycle of $H$. Indeed conjugation acts by
+algebra automorphisms on the algebra of pairs in that proof,
+so its twist still has Hilbert 90. This proves injectivity
+on all classes. Passing to the reductive quotient of the
+image preserves first cohomology over every extension by
+split unipotence in characteristic zero. Thus we obtain
+the asserted injection by Hilbert 90 for the quartic algebra.
+
+For surjectivity on localization kernels take a maximal
+$k$-torus $S$ in $H$ and project to $T$. Its kernel is
+a permutation torus. Indeed, on the bipartite graph of
+the other two sites the kernel scales within each component
+by one scalar and its inverse in the trilinear convention.
+All such scalings belong to $S$ by \eqref{eq:edges}, and
+every element in the kernel acts in this way by the tensor
+equations. The components are permuted by Galois.
+The second cohomology of this kernel injects into its
+localizations by Brauer--Hasse--Noether and Shapiro.
+Thus every locally neutral $T$-class lifts to $S$, and
+the lift is locally neutral by Hilbert 90. Its image in
+$H$ proves surjectivity.
+
+\subsection{Which quartics actually fail?}
+Here are details of the classical quartic norm calculation
+in the notation of the projection. See also
+\cite[Corollary 1.10]{MacedoNewton} for the reduction of
+the $A_4$ case to a biquadratic extension.
+Write $G$ for the Galois group of the normal closure on
+the four embeddings. The character lattice of the norm-one
+torus is
+\[
+                 J=\Z^4/\Z(1,1,1,1).
+\]
+By the same duality and inflation argument as for
+\eqref{eq:restrict}, the dual of the localization kernel
+is precisely the kernel of restriction of $H^2(G,J)$ to
+all decomposition groups. A noncyclic transitive Sylow
+two-group leaves $V_4,A_4,D_8,S_4$, with $D_8$ of order eight.
+
+On the regular $V_4$, dimension shifting with the defining
+sequence for $J$ gives $H^2(V_4,J)=H^2(V_4,\Q/\Z)$ of
+order two, zero on cyclic subgroups. Indeed central extensions
+by $\Q/\Z$ are measured by the commutator of two generating
+lifts. Its order divides two, commuting lifts can be adjusted
+to involutions by divisibility, and the nontrivial commutator
+occurs by pushing out the quaternion extension.
+For $A_4$ the odd parts are detected on cyclic groups by
+restriction to Sylow subgroups. The class on $V_4$ extends
+by corestriction, since restriction back gives its three
+conjugates added together, hence the original class. On the
+two-primary part restriction to $V_4$ is injective. Thus
+exactly one nonzero class is invisible on all cyclic groups,
+and it is detected on every noncyclic subgroup.
+
+For $D_8=\langle r,s\rangle$, use a quarter turn and a
+reflection fixing two vertices. Write a class as a 1-cocycle
+with values in $(\Q/\Z)^4/\mathrm{diag}$ by averaging.
+The connecting map to $H^2(D_8,\Q/\Z)$ is injective since
+every character of the stabilizer $\langle s\rangle$
+extends to $D_8$, by Shapiro. If the class vanishes on
+$\langle s\rangle$, change by a coboundary so its value
+at $s$ is zero. Lift the cocycle to a cochain $b$ with
+$b(s)=0$. In the associated central extension, the commutator
+of lifts of $s,r^2$ is given up to sign by the constant vector
+$(s-1)b(r^2)$. A fixed coordinate shows this is zero.
+
+Choose lifts $R,S$ of orders four and two. If
+$SRS^{-1}=\lambda R^{-1}$ with $\lambda$ central, commutation
+with $R^2$ gives $\lambda^2=1$. Replacing $R$ by $\mu R$
+with $\mu^2=\lambda^{-1}$ then gives a splitting. This
+excludes $D_8$. It also excludes $S_4$ by its Sylow
+subgroups. Chebotarev supplies all cyclic subgroups, proving
+the assertion on the kernel.
+
+\subsection{A grading by the four embeddings}\label{sec:quartic-graph}
+Use the tensor convention $A\times B\to C$, where $A$
+is the five-site. Write the five weights as $a_0,a_0+e_i$,
+where $e_1,\ldots,e_4$ are the coordinate images in $J$.
+In the bipartite graph on the weights of $B,C$ label the
+edges by $0,1,\ldots,4$ according to the first weight.
+An edge joins an input weight $x$ to an output weight
+$y+a_0$ with
+\[
+                 y=x\quad\text{or}\quad y=x+e_i .
+\]
+Both $x,y$ are characters of the common torus $S$. In a
+connected component subtract any one vertex coordinate.
+All positions now lie in $J$. On each side they are distinct,
+and the zero edges form a matching.
+
+Traverse a closed walk, counting each color $i>0$ with
+sign according to orientation from $B$ to $C$. The four
+signed counts are equal, since that is the only relation
+on the $e_i$. Call a component essential if some walk has
+nonzero common count. At least one component is essential.
+Otherwise the positions could be assigned using four
+independent formal coordinates, by propagating along paths.
+This would give solutions of \eqref{eq:edges} violating
+\eqref{eq:fourmean}.
+
+Give a position in $J$ the grade
+\[
+                 \deg z=\sum z_i\bmod4 .
+\]
+In an essential component every grade contains a zero
+edge. Indeed the signed flow of a witnessing walk out of
+grade $d$ on nonzero colors goes to grade $d+1$.
+Conservation at both sides forces this flow to be the
+same at every grade, and the opposite flow on the zero
+edges there. The sum of the first four flows is four times
+the nonzero common count.
+
+The subgroup preserving the component acts by affine
+permutations of $J$, with linear part the permutation of
+the embeddings. A translation of finite order is zero,
+so the action factors through a subgroup $G'$ of $G$.
+Its translations on grades define a homomorphism
+\begin{equation}\label{eq:grade-shift}
+                    \gamma:G'\longrightarrow\Z/4 .
+\end{equation}
+If this is zero one can take an invariant origin in $J$.
+Indeed the translation cocycle then lifts uniquely to vectors
+of sum zero in $\Z^4$. As a cocycle in the permutation
+lattice it is a coboundary by Shapiro. Project the correcting
+vector to $J$. With this choice the only possible fixed point
+for a transitive $G'$ is zero.
+
+\subsection{Sharp sizes and the supports at equality}
+\label{sec:quartic-sizes}
+First suppose $G'=V_4$. For zero grade shift the two odd
+grades each require at least four zero edges. A point fixed
+by any nontrivial double transposition is represented by
+two equal pairs of integers, hence has even grade. Indeed
+the representing vector can only change by a constant vector,
+which must vanish by its sum. The even grades require at
+least one and two edges since only one grade can contain
+a fixed point. This gives at least eleven matches.
+
+For nonzero shift, the kernel of $\gamma$ is generated by
+a double transposition $\sigma$. Two points fixed by
+$\sigma$ have difference of even grade by the same calculation.
+Thus in at least two grades the matches must occur in pairs,
+giving at least six altogether. At six vertices on both
+sides all vertices are matched and all weight spaces are
+lines. Two opposite grades have a singleton each and the
+other grades a pair each. At a singleton the nonzero arrows
+to the next pair occur together by $\sigma$, and similarly
+for arrows from a pair to the next singleton. Every transition
+occurs by the signed flow. A path around the grades uses
+each of the four colors once, by the relation on $J$.
+Thus if a color $i$ goes from one singleton to a member of
+the next pair, the other possible first color is $\sigma i$
+and the second step uses $\sigma i$. In fact the sum of
+these two steps is $\sigma$-fixed, and the two colors are
+distinct. This forces precisely the six identity positions
+and eight other positions in \S\ref{sec:hasse-rectangle}.
+A symmetry moving the chosen singleton to the other
+identifies the second pair of colors.
+
+For $G=V_4$ an orbit of two or more essential components
+already requires eight vertices on each side. Thus the
+minimum and the support at equality follow for $V_4$.
+
+Now let $G=A_4$. If the orbit of the component has at
+least four members, the four matched grades in each require
+at least sixteen vertices per side. In an orbit of size two
+or three the index of $G'$ in $A_4$ divides that size.
+A proper subgroup of such index can only be $V_4$ of
+index three, already requiring eighteen vertices in total
+on each side. We may therefore analyze $G'=A_4$.
+
+The shift is zero since $A_4$ has abelianization of order
+three. Take the invariant origin. The possible orbit sizes
+are $1,4,6,12$, according to multiplicities of the four
+integer coordinates modulo a common shift. An orbit of size
+four consists of $t e_i$ for a common nonzero integer $t$.
+An orbit of size six has even grade. If either side in the
+component has fewer than fifteen vertices, that side must
+have exactly the thirteen matched vertices in orbits of
+sizes $1,4,4,4$. Indeed every grade needs a match, only
+the origin can be fixed, and no further orbit fits.
+Hence there is an arrow between matched positions at
+each transition of grades. If the smaller side is $B$,
+consider the net incoming flow at the matched vertices
+of $C$. Its nonzero-color part is nonzero in each grade
+and every source is matched. Use outgoing flow at $B$
+if $C$ is the smaller side.
+
+The arrows out of and into the origin force positions
+$e_i$ at grade one and $-e_i$ at grade three. The orbit
+of size four at grade two must now consist of $2e_i$ by
+the incoming arrows, and of $-2e_i$ by the outgoing arrows.
+Indeed a sum of two distinct $e_i$ has orbit size six.
+This contradiction proves the lower bound.
+
+At fifteen on both sides, thirteen matches would leave
+room for no additional orbit within the component and
+give the same contradiction. Thus all vertices are matched,
+of multiplicity one, and the sizes by grade are $1,4,6,4$.
+The middle six positions must be the pair sums. The
+nonzero arrows add one new element to a subset of the four
+letters, with the full set identified with the empty set.
+Every possible such arrow occurs, by transitivity on ordered
+pairs and the signed flow. This also classifies the support
+at the second minimum.
+
+\subsection{Pencils realizing the entire norm quotient}
+\label{sec:subset-pencil}
+Use the empty set, singletons, pairs and triples of the four
+embeddings as basis labels on each of $B,C$. Identify the
+full set with the empty set. Use all fifteen labels for $A_4$.
+For $V_4$ we can also keep just two complementary pairs in
+the middle grade, choosing a $V_4$-invariant partition,
+and all other grades. This gives eleven labels. Put $b$ equal
+to the number of labels. Over the normal closure let
+$q_i$ be the four conjugates of a primitive element of $K$
+of nonzero trace. For $t\in k^\times$ use the matrix pencil
+\begin{equation}\label{eq:quartic-pencil}
+            X_t=x_0 I+\sum_i x_i M_i(t),\qquad
+ M_i(t)v_S =
+ \begin{cases}
+    w_S v_{S\cup\{i\}}&i\notin S,\ S\cup\{i\}\text{ retained},\\
+    0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here $w_\varnothing=t$, $w_{\{j\}}=q_j$, and the other
+$w_S$ are one. The arrows descend by equivariance, and
+independence of the slices and the identity slice give
+conciseness.
+
+Every directed cycle passes through the empty set and has
+length four. Its ordered colors are a permutation of the
+four letters, admissible when the first two form a retained
+pair. Thus
+\[
+          \det X_t=x_0^{b-4}
+              \left(x_0^4-t c\prod_i x_i\right),\qquad
+        c=\begin{cases}6\sum q_i&b=15,\\2\sum q_i&b=11.\end{cases}
+\]
+The second factor is absolutely irreducible by primitivity
+and linearity in any $x_i$. As in \S\ref{sec:hasse-rectangle}
+we recover the hyperplane $x_0=0$, then the four coordinates
+there up to permutation and scaling. The absence of terms
+$x_0x_ix_jx_k$ for distinct $i,j,k$ kills the translations.
+The identity slice leaves a common similarity after division
+by the leading scalar. Comparison to $X_1$ therefore needs
+\[
+              D M_i(t)D^{-1}=h_i M_{\pi i}(1),
+                          \qquad\prod h_i=t .
+\]
+The empty line is intrinsic. Take the fourfold compositions
+using the colors in the $24$ possible orders. These matrices
+are diagonal. A nonzero path from $S$ must end at $S$ and
+have $S$ as the set of the last $|S|$ letters, since one
+must first complete the set. Thus each nonempty label occurs
+in at most $|S|!(4-|S|)!\le6$ images. The empty label occurs
+in eight or twenty-four. The vectors contained in at least
+eight of the images are therefore exactly the empty line.
+
+On that line an admissible word starting with $i$ has
+eigenvalue $t q_i$. Thus $\pi$ preserves admissibility
+and $tq_i=(\prod h_j)q_{\pi i}$ for every $i$. The distinct
+$q_i$ force $\pi=1$. All labels are reached from the empty
+set by paths, so $D$ is diagonal, and up to scalar its entries
+are forced to be
+\[
+             D_\varnothing=1,\qquad
+             D_S=t^{-1}\prod_{i\in S}h_i\quad(S\ne\varnothing).
+\]
+These work, including at the closing arrows. In particular
+the full geometric stabilizer is a torus, with the two site
+scalars and the product-one parameters. The formula descends
+over every extension for every tuple of embedding coordinates
+of an element of the quartic algebra. Thus the comparison
+is exactly $t\in N_{K/k}K^\times$ and realizes every class.
+
+For an explicit locally cyclic $A_4$ example over $\Q$ take
+\[
+                     X^4-X^3-7X^2+2X+9 .
+\]
+Its discriminant is $163^2$. The factor degrees $1,3$ at
+two and $2,2$ at five prove irreducibility together and
+force group $A_4$. At $163$ the reduction is
+$(X-56)(X-36)^3$. The simple root lifts, so the decomposition
+group lies in a point stabilizer and is cyclic. All other
+places are unramified or archimedean. This example and
+\S\ref{sec:hasse-rectangle} complete the proof of
+Theorem~\ref{thm:quartic-hasse}.
+\hfill$\square$

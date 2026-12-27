@@ -1,0 +1,113 @@
+\section{Closure along a chain of readings}\label{ch:section}
+
+Return to the setting of Theorem~\ref{jm:main}.  Suppose
+now that every level has trivial return permutations, so
+the colors can be named consistently in each connected
+component.  There is still no section hypothesis.  Use
+finite nilpotent tests in the ambient $F(X_i)$ as in
+\S\ref{lm:cosets}.  For a prime $\ell$ take the closure
+of $H$ in the product of the free pro-$\ell$ groups.
+A solution there is required to satisfy
+\eqref{jm:req} with each lower central subgroup replaced
+by its closure in the corresponding free pro-$\ell$
+group.
+
+\begin{thm}\label{ch:main}
+If every finite nilpotent test succeeds then all the
+requirements are simultaneously solvable in $H$.
+More precisely, choose a solution in the indicated
+closure for each prime.  One can realize any finite
+list of their finite $\ell$-group readings, at any
+finite list of primes, by a single ordinary solution.
+\end{thm}
+
+\begin{proof}
+Success in all finite tests gives the stated solutions
+by compactness.  We impose the levels in descending
+order.  As induction hypothesis the ordinary tuples in
+$H$ satisfying the levels already imposed form a nonempty
+left coset $S$, and for every prime $\ell$ the chosen
+solution $w^{(\ell)}$ belongs to its closure in the
+product of the free pro-$\ell$ groups.  Initially
+$S=H$.  Imposing further conditions still gives a left
+coset if nonempty.
+
+At the current level $j$ write $K_i=K_{ij}$.  The
+subgroup containing $S$ used below is $\prod_i K_i$.
+Take a finite list of additional finite $\ell$-group
+readings to match, combining the readings at each
+prime in one finite $\ell$-group.  In each component
+choose a finite rooted subtree of the common level-$j$
+tree containing the projected paths of all prescribed
+words from levels $k\ge j$.  For each prime in the list,
+apply Theorem~\ref{di:tests-main} to $w^{(\ell)}$
+to choose a fold fixing this tree and preserving its
+specified readings.  Enlarge the tree to a finite
+rooted tree $T$ containing all the ranges of these
+finitely many folds.  Use one such tree in each
+component.  For every other prime take a fold to $T$
+fixing $T$ by Proposition~\ref{fm:tree}.
+
+All these operations send $S$ into
+\[
+                      S_T=S\cap\prod_i K_i(T).
+\]
+Indeed they are homomorphisms on the current kernels
+and preserve the finer kernels and their lower central
+subgroups.  They commute with the arrows and fix every
+prescribed word needed so far.  Here the arguments of
+Theorem~\ref{fm:main} apply to an arbitrary fold with
+range in $T$, whether or not it fixes all of $T$.
+In particular $S_T$ is a nonempty left coset.
+
+At every vertex the folded images of $w^{(\ell)}$
+are defined on all finite $\ell$-group tests of $K_i(T)$
+and lie jointly in the closure of $S_T$ for these tests,
+by the finite-state calculation in
+Theorem~\ref{fm:main} and the induction hypothesis.
+They satisfy the current comparisons and prescriptions
+modulo the closures of $\gamma_d K_i(T)$ at their
+respective depths.  In detail, the difference of two
+compared words before folding lies in the ambient
+closure of $\gamma_d K_i$.  The folding homomorphism
+on $K_i$ carries that subgroup into $\gamma_d K_i(T)$
+and extends continuously from the ambient closure of
+$K_i$ to the pro-$\ell$ completion of $K_i(T)$, since
+each finite output test is controlled by an ambient
+finite $\ell$-group test.  Applying it to the difference
+gives the assertion.  At primes in the list the finite
+additional readings are preserved as well.
+
+It remains to intersect two cosets in a finitely
+generated nilpotent group.  Use the images of $S_T$
+in all the target quotients
+$K_i(T)/\gamma_d K_i(T)$ at the current level,
+taking two coordinates for each comparison.  Include
+also the additional finite readings.  The required
+conditions form a coset using diagonals and prescribed
+points.  The preceding paragraph gives an intersection
+in every finite $\ell$-group quotient for each prime.
+For the extra finite readings at different primes,
+only the readings at $\ell$ can contribute to such
+a quotient.  All finite quotients are nilpotent,
+so the primewise intersections combine. The image
+of each subgroup in a finite nilpotent group is the
+product of its Sylow projections, and the corresponding
+cosets have the same product property.  The coset
+criterion of \cite[Theorem~3.1]{Cancellation} gives
+an ordinary intersection.  This yields an ordinary
+tuple in $S_T$ satisfying the current and earlier
+requirements and matching the additional readings.
+Since these readings were arbitrary, this proves
+the induction step and the theorem.
+\end{proof}
+
+In particular when the exact equations defining $H$
+can already be handled in finite nilpotent tests, the
+two searches for an ordinary solution and a finite
+obstruction decide this chain problem.  The ordinary
+bound in Theorem~\ref{jm:main} and the closure argument
+here use different operations.  The latter uses
+finiteness of a tree that can depend on the extra
+readings, and imposes each coarser level by maps
+preserving all the finer conditions already imposed.

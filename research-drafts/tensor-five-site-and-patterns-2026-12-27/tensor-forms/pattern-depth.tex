@@ -1,0 +1,129 @@
+\section{Relative depth on the formal words}
+\label{fdeg:section}
+
+The equations \eqref{fpat:eq} depend only on the
+input patterns. This allows us to change the
+output presentation while using exactly the same
+retraction. In particular the degree of a comparison
+implies an ordinary lower central bound on the
+formal words.
+
+\begin{thm}\label{fdeg:degree}
+Use $H,e$ for the identity presentation in
+\S\ref{fpat:section}, with any fixed inputs.
+Suppose $N\triangleleft V$ has degree at most $b$
+at a partition $p$ of $Y$ in the sense of
+\S\ref{sm:degree}. Then
+\[
+          e\left(H\cap\prod_\alpha
+                         \gamma_{b+1}K_{p,\alpha}\right)
+               \ \subseteq\ N,\qquad
+        K_{p,\alpha}=\ker\big(F(X_\alpha)\to F(Y/p)\big).
+\]
+No initial ambient depth assumption on $N$ is
+required.
+\end{thm}
+
+\begin{proof}
+Write $n=b+1$ and take a tuple $w$ in the indicated
+intersection. At each $\alpha$ write $w_\alpha$
+as a product of simple commutators of length $n$
+in elements of $K_{p,\alpha}$ and their inverses,
+allowing the elements themselves when $n=1$.
+These generate the lower central subgroup, by
+the commutator identities and conjugation of all
+entries simultaneously. Use signed expressions
+for the entries. Patterns with empty alphabets
+just give the identity.
+
+At this pattern choose a representative letter
+for every occurring $p$-color. Give the $j$th
+entry of every commutator the same bit $j$,
+using the same bits at all patterns. At one
+retain its expression. At zero replace each
+letter by the chosen representative of its
+$p$-color, retaining signs. The latter word
+represents one since the entry belongs to
+$K_{p,\alpha}$. Thus the resulting words
+$u_\alpha(\epsilon)$ give $w_\alpha$ at the
+opposite corner and one whenever any bit is
+zero.
+
+We now make one formal loop before the bit choices.
+In the expression at $\alpha$, give every letter
+occurrence its own formal output color $a$,
+distinct over the entire list of patterns.
+Its two entries are the letters of the one
+and zero choices, of colors $y_a,y'_a\in Y$
+respectively, with the same $p$-reading. This
+uses the presentation
+\[
+                  E'(X)=\coprod_a\{a\}\times
+                                      X_{y_a}\times X_{y'_a}.
+\]
+In this expression retain the indicated signs.
+Append the inverse of a copy using the same
+formal colors, now replacing each of the two
+entries by a representative of its own $Y$-color
+at this pattern. These representatives are chosen
+once at $\alpha$, one per occurring $Y$-color,
+giving an endomorphism $s_\alpha$ of its free
+group. The enlarged expression is a loop on the
+formal colors. The unused formal colors at any
+pattern need no entries. Upon selecting the
+indicated coordinates by the bits, it gives
+\[
+                u_\alpha(\epsilon)
+                      s_\alpha(u_\alpha(\epsilon))^{-1}.
+\]
+This is $w_\alpha$ at the opposite corner because
+$w_\alpha$ is a loop on $Y$, and one on all zero
+faces.
+
+Apply $R_{E'}$ to this tuple of formal loops.
+It lies now in $H_{E'}(\mathcal P)$ and therefore
+evaluates by \eqref{fpat:eval} to a single element
+of $V[E']$. Each bit assignment selects one
+coordinate per formal color by a natural letter
+map. By Theorem~\ref{fpat:retract} the retraction
+commutes with this selection, and so does the
+evaluation. The selected tuples before evaluation
+are still $w$ at the opposite corner and one on
+the zero faces, since both are already compatible.
+The degree assumption gives $e(w)\in N$.
+\end{proof}
+
+\begin{cor}\label{fdeg:tagged}
+Take instead the fully tagged presentation $E_S$
+of \S\ref{pt:section}. For a letter partition $q$
+on $S$ and any $n\ge1$ one has
+\[
+       e_{E_S}\left(H_{E_S}(\mathcal P)
+                  \cap\prod_\alpha\gamma_n K_{q,\alpha}\right)
+                              \ \subseteq\ I_q(n),
+\]
+where the kernels read the tagged alphabets at
+the formal patterns by $q$ on the first letter.
+\end{cor}
+\begin{proof}
+In the proof of Theorem~\ref{fdeg:degree} use
+the $S$-colors in place of $Y$ for the output,
+with letters $(s,z)$, and a pair of full tags
+at each new formal color. The two selections at
+that color each choose an $S$-letter and the
+corresponding full tag. They have equal $q$-reading
+and give paths of length one in
+\S\ref{pt:section}. The inverse copy uses one
+representative tagged letter per occurring
+$S$-color, still keeping the same two $S$-letters
+for the choices. The same retraction argument
+gives a defining choice for $I_q(n)$.
+\end{proof}
+
+The appended inverse copy is useful here. The
+individual representatives used to construct
+it and the off settings of the commutators need
+not be compatible with any of the omission maps.
+Only the two resulting values, the original
+tuple and the identity, have to satisfy the
+equations before the retraction.

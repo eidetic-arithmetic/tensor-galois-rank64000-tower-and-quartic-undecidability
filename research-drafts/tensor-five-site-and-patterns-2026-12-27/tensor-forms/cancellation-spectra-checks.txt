@@ -1,0 +1,8 @@
+Color marks: 5224 center embeddings reconstructed, 1172 exact cyclotomic character sums
+Independent branch characters kill the sum jointly; an active color-zero trace prevents cancellation failure
+Primitive trace leakage: 119 subgroup tests, exactly 1 quadratic twist
+Two cubic twists appear if the shared closure has a simple cubic quotient
+At 59 the two explicit S3 cubics have Frobenius types 1+2 and 1+1+1
+Brauer inventories balance; 59676 local partitions test the cg divisibility bound
+Shared delay places: one character kills both coincident early classes; private degree places work late
+Delayed and fixed field types realize 240 degree rows in three joint spectra

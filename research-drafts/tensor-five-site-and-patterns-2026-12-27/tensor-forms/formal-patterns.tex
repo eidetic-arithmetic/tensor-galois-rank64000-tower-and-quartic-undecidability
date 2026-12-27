@@ -1,0 +1,222 @@
+\section{A finite system of words for natural operations}
+\label{fpat:section}
+
+The use of lifts allows a different approach to the
+comparison problem of \S\ref{rt:section}. We will
+treat any number of readings, using ordinary relative
+lower central depths for the pair tests on the new
+variables. This time we use formal slots of the
+\emph{inputs} to natural operations. The compatibility
+required on these slots has an explicit retraction.
+
+Use a finite set $Y$ and the loop group
+$\mathcal K(X)=\ker(F(X)\to F(Y))$ on a finite alphabet
+colored by $Y$. Fix a number $k$ of inputs. For
+output use a presentation
+\[
+                E(X)=\coprod_{a\in A}\{a\}\times
+                           \prod_{j=1}^{s_a}X_{y(a,j)}
+\]
+as in \S\ref{ps:tagged}, with repeated coordinates
+allowed, $s_a\ge1$. Use the loop group
+$\mathcal K_E(X)$ on this alphabet over $A$.
+This includes the identity presentation $E(X)=X$.
+We allow empty fibers. If naturality is originally
+required only for alphabets with all colors present,
+use the restriction by disjoint choices of the
+missing letters as in \S\ref{sm:subsets}. Indeed the
+output on inputs using none of an added fiber cannot
+use any letter involving that fiber, by using two
+disjoint choices of it. This also gives naturality
+on the smaller alphabets by extension of their maps.
+
+\subsection{The cancellation equations}
+
+A pattern $\alpha$ consists of $k$ signed strings
+on $Y$, each giving the identity in $F(Y)$.
+Give every slot its own letter of the indicated
+color, making the alphabet $X_\alpha$. This also
+gives $k$ input loops, denoted together by
+$\xi_\alpha$. Put
+\[
+              G_\alpha=F(E(X_\alpha)),\qquad
+              L_\alpha=\mathcal K_E(X_\alpha).
+\]
+For any adjacent pair $e$ in one string with equal
+colors and opposite signs, let $\alpha/e$ be the
+pattern omitting the pair. Use the maps
+\[
+    d_e:X_\alpha\to X_\alpha,\qquad
+    j_e:X_{\alpha/e}\longrightarrow X_\alpha
+\]
+which respectively send the right slot to the left
+one, fixing the rest, and include the remaining slots
+in their order. We also use the maps induced on the
+output groups.
+
+Let $\mathcal P$ be any finite set of patterns
+closed under these omissions. In the product of
+the $L_\alpha$ for $\alpha\in\mathcal P$ use the
+subgroup
+\begin{equation}\label{fpat:eq}
+        H_E(\mathcal P)=
+             \{w:d_e w_\alpha=j_e w_{\alpha/e}
+                            \text{ for every }\alpha,e\}.
+\end{equation}
+A natural operation $T:\mathcal K(X)^k\to\mathcal K_E(X)$
+gives such a tuple by $w_\alpha=T(\xi_\alpha)$,
+since identifying two adjacent inverse letters
+allows them to be omitted.
+
+\begin{thm}\label{fpat:retract}
+Every element of $H_E(\mathcal P)$ arises from
+a natural operation. There is a retraction, as
+a map of sets,
+\[
+            R_E:\prod_{\alpha\in\mathcal P}L_\alpha
+                                      \longrightarrow H_E(\mathcal P)
+\]
+given by products, inverses and the maps $d_e,j_e$.
+The same formulas work on the full free groups
+for the equations in \eqref{fpat:eq} alone. In
+particular the following hold.
+\begin{enumerate}
+\item The retraction commutes with any change of
+output presentation given by natural letter maps
+sending each output color to a fixed output color.
+This includes choosing, at each formal color, one
+of its coordinates.
+\item At every fixed partition $p$ of $A$, let
+$K_{p,\alpha}$ be the kernel of the reading on
+$G_\alpha$ given by $p$ on the output colors.
+Coordinatewise congruence modulo
+$\gamma_n K_{p,\alpha}$ is preserved by $R_E$
+for every $n$.
+\item Every finite group reading on the ambient
+product after $R_E$ is controlled by a finite
+group reading of the ambient product.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Process the patterns by increasing total length.
+At $\alpha$ the shorter values $w_{\alpha/e}$
+have already been chosen. Starting with the input
+value $v$ at $\alpha$, process the adjacent pairs
+in each string from left to right, in any order
+of the strings. At $e$ replace
+\begin{equation}\label{fpat:replace}
+                   v\longleftarrow
+                        (j_e w_{\alpha/e})(d_e v)^{-1}v.
+\end{equation}
+Since $d_e$ is idempotent and fixes the image of
+$j_e$, the result has the desired $d_e$ value.
+
+Suppose $f$ was processed before $e$. If the pairs
+are disjoint the endomorphisms commute, and
+$d_f j_e w_{\alpha/e}=d_e j_f w_{\alpha/f}$ by
+the equations on the two shorter patterns.
+Both are given by including the word with both
+pairs omitted. Thus $d_f j_e w_{\alpha/e}=d_f d_e v$.
+If the pairs overlap, they are respectively the
+first and last pair of three consecutive slots,
+of the same color with alternating signs.
+Now $d_f d_e$ collapses all three to the first
+and factors through $d_f$. The patterns
+$\alpha/f,\alpha/e$ are identical. Their surviving
+slot among the three maps to the same first slot
+under $d_f d_e j_f$ and $d_f j_e$, and these
+maps agree on every other slot as well. It follows
+again that
+\[
+    d_f d_e v=d_f d_e d_f v
+              =d_f d_e j_f w_{\alpha/f}
+              =d_f j_e w_{\alpha/e}.
+\]
+Thus the update preserves the earlier equation.
+Take the final value for $w_\alpha$. The resulting
+tuple is fixed if it already satisfies all the
+equations. No choice of tag or representative occurs
+in the construction. This proves the retraction,
+including the version on the full groups.
+The first assertion follows by commutation with
+the two kinds of slot maps. They preserve the
+readings on $A$ and hence all the indicated
+lower central subgroups at $p$, proving the
+second assertion by normality. The third follows
+from the finite formulas using homomorphisms
+and group operations.
+
+To realize a given compatible tuple, extend it
+to all patterns by the same procedure, starting
+from the identity at each new pattern, retaining
+the given values on $\mathcal P$. There is no
+conflict since $\mathcal P$ is closed under
+omissions. At any actual list of $k$ loops,
+take a signed expression for each. Use its
+pattern to evaluate the corresponding word
+$w_\alpha$ by the actual letters at the slots.
+Whenever adjacent inverse letters cancel, the
+slot assignment factors through $d_e$. Equation
+\eqref{fpat:eq} gives exactly the same value on
+the shorter list. Thus the rule is independent
+of expression. Applying a letter map before
+reduction proves naturality, and evaluating
+at $\xi_\alpha$ gives the required value.
+\end{proof}
+
+\subsection{The finite choice of inputs}
+
+Let $V\le\prod_{j=1}^l\mathcal K(X_j)$ be stable
+under all natural loop operations over $Y$. Choose
+$k$ elements of $V$ as inputs. At each $X_j$ take
+their signed expressions, giving a pattern
+$\alpha_j$ and a slot assignment $X_{\alpha_j}\to X_j$.
+Take $\mathcal P$ containing these patterns and
+closed under omissions. The coordinate projections
+and the slot assignments give a homomorphism
+\begin{equation}\label{fpat:eval}
+             e_E:H_E(\mathcal P)\longrightarrow V[E].
+\end{equation}
+By Theorem~\ref{fpat:retract} the image consists
+exactly of evaluations of natural operations on
+the chosen inputs. The same map of ambient words
+is defined on $\prod_\alpha G_\alpha$. For the
+identity presentation write $H$ and $e$.
+
+\begin{prop}\label{fpat:list}
+For any $t\ge2$ and any given homomorphism
+$\chi$ from the ambient product of actual free
+groups to a finite group one can choose the
+finite list of inputs so that
+\[
+      V=e(H)\cdot\bigg(V\cap\ker\chi\cap
+                           \prod_j\gamma_t\mathcal K(X_j)\bigg).
+\]
+\end{prop}
+\begin{proof}
+By Theorem~\ref{sm:extend} the $V_S$ generate $V$.
+On each nonempty $S\subseteq Y$ take the finite
+list of endpoint families of Theorem~\ref{ew:finite}.
+Each family uses one fixed tagged tuple from
+$V[E_S]$, hence arises from finitely many inputs
+of $V$ by a natural operation. All its parameter
+values use that same list of inputs, since the
+pointed substitutions and the final letter
+selection are natural. Thus a single finite list,
+taking the union over all the families, suffices
+for generation modulo the indicated depth.
+The image of \eqref{fpat:eval} is a subgroup and
+therefore contains the products too. Adjoin
+finitely many elements of $V\cap\prod_j\gamma_t
+\mathcal K(X_j)$ generating its image under $\chi$.
+They belong to the new evaluation image by taking
+projections. This gives the formula.
+\end{proof}
+
+In particular every point of the ambient profinite
+closure of $V$ agrees, modulo the closure of the
+second factor in the proposition, with the image
+of a point of the ambient closure of $H$. Indeed
+the two closures in question are compact and the
+word map $e$ is continuous. The pattern list
+may depend on the finite readings requested.

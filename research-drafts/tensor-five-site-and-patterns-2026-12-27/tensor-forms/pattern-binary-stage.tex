@@ -1,0 +1,258 @@
+\section{Solving the system over the binary patterns}
+\label{pbst:section}
+
+We prove Proposition~\ref{plin:stage-thm}. Fix
+a profinite solution and finite readings to retain.
+
+\subsection{Separating the two colors when needed}
+
+For each $a_{i,\lambda}$ first use a finite cover
+of $X_i$ to record its tests as endpoints. Continue
+to map to the original targets in
+\eqref{plin:stage}. Write $X$ for this covered
+source and $V=Y_\lambda$ for its binary base.
+A ternary map in this paragraph means one of
+the maps to $Y_p$ for ternary $p$ in
+\eqref{plin:stage}. Each is onto on local letters.
+Call the color of $V$ with two letters over it
+in $Y_p$ its doubled color.
+
+If there are no ternary maps at this $X$, use
+just the projection to $V$, taking as variable
+the path in the image pattern of
+\S\ref{pker:section}, a finite cover of $V$.
+Every such path between the designated endpoints
+lifts to a path of $X$ with the required endpoints,
+by surjectivity on loops.
+
+If some edge of $V$ has different labels at its
+ends and there is a ternary map, keep $X$.
+We will use all such edges as cuts. Suppose
+instead that every edge has identical labels
+at its ends and that there are ternary maps.
+Group them by doubled color. For a nonempty
+group with doubled color $b$, take the joint
+projection of $X$ to the patterns $Y_p$ in this
+group. Its image is a pattern with local alphabet
+the image of the tuple of letter maps. Indeed
+at a state in the image and a participating
+tuple of labels there is a transition by lifting
+from any preimage state, using a letter giving
+that tuple. Its image is uniquely determined
+in the product of the targets. The same argument
+in reverse gives the bijection. The other color
+of $V$ has exactly one letter in this alphabet.
+
+With only one group, use its image pattern with
+the further cover making the projection onto
+on loop groups, as in \S\ref{pker:section}.
+Again we can lift the resulting ordinary paths.
+With two groups, apply Theorem~\ref{pelim:pair}
+to their joint projections separately as the
+two maps out of $X$. This leaves a path variable
+in the image cover for each group, a finite
+condition on these two paths and an exact
+comparison in the join pattern. This join has
+two local letters. Indeed one projection collapses
+the whole fiber of the first color and the other
+collapses the whole fiber of the second color,
+with no mixing between colors. The join pattern maps to $V$
+by a covering. To see the factorization directly,
+the two image covers map to $V$ by projection
+and give the same map from $X$. Thus the
+incidence components used for the join in
+\S\ref{pker:section} have a single image state
+in $V$ and their transitions map to the specified
+transitions of $V$. The two labels give both
+colors. In particular the extra equality can
+be tested by displacement on the binary line
+and the already specified endpoints.
+
+The original exact projection to $V$, if used
+in \eqref{plin:stage}, can now be read from
+either group, since the join comparison ensures
+agreement. At every replacement use the actual
+images of the given profinite solution. The
+procedures ensure that an ordinary solution
+after the replacements restores all the paths
+$a_{i,\lambda}$ with the desired finite readings.
+At the new sources with ternary maps in this
+last case use as cuts all edges of the doubled
+color. They occur periodically since the two
+colors alternate along the line. The missing
+color at every cut has just one letter at
+the source and all its ternary targets.
+
+\subsection{Which folds have to agree?}
+
+Use one copy of each ternary target for the
+individual comparison \eqref{plin:stage}. Give
+it the map $h$ to the binary base there. Use
+the source on the first side after the preceding
+replacements, with the corresponding map to
+the same base. Put the arrow from this source
+to the target into the diagram for
+Lemma~\ref{pturn:fold}.
+
+For the second side, whenever the block uses
+three letters and $d$ has two classes, give
+$W_B$ the binary base for the partition $d$
+from \S\ref{pblk:section}. Its maps to the
+various binary bases in use factor through
+this one by coverings, since their partitions
+are $d$. Include the arrows $r_{i,p}$ from
+this variable into the diagram for the lemma.
+Each of these maps to a ternary target is
+bijective on letters. The choices of cuts
+specified above agree along the entire diagram.
+Indeed the property that an edge has unequal
+labels transports along all the base coverings.
+When all the edges have equal labels at the
+two ends, a bijection of the three letters
+respecting the two colors transports the
+doubled color. At a source obtained by the
+preceding separation of colors, all its ternary
+arrows use the same doubled color. Each connected
+component of the resulting diagram contains a
+ternary object, so the period count of
+\S\ref{pturn:section} holds.
+
+For the other variables we need the following
+observations.
+\begin{enumerate}
+\item A block with a one-class $d$ projects to
+a single edge of each binary base in use. In
+fact all steps start and finish with the same
+one color, hence follow that edge or its inverse.
+Every walk in this block projects into the
+central interval $[-1,1]$ of the line. Keep
+this variable in its original finite graph.
+\item A block with two letters and a two-class
+$d$ maps to each of its binary bases by a
+covering. Its path is determined by displacement,
+as is a variable on any finite cover of a binary
+base used in the no-ternary case above.
+\end{enumerate}
+Empty blocks give only constants. The first
+observation also applies when a map to a ternary
+target uses only the two letters above one
+color. In the second observation, for a map to
+a ternary target, exactly one letter over each
+color is in the image on letters. At every state
+in the image there is exactly one incident edge
+of each color within the image, with output
+again in those letters. Thus this image subpattern
+covers the binary base.
+
+\subsection{A common choice of endpoints}
+
+For every connected component using
+Lemma~\ref{pturn:fold} take the integer $N$
+there, with all finite tests in use, including
+those introduced by Theorem~\ref{pelim:pair}.
+Use a common multiple over all components.
+Include the periods of every binary variable
+from the second observation, also in finite
+covers recording its tests. Use a central
+interval containing $[-1,1]$ and all projections
+of the fixed ordinary paths needed in the
+comparisons.
+
+At the given profinite solution take the
+displacements in all lines. Each equality
+between two binary projections identifies
+these numbers up to sign. This includes the
+equalities implied by the relative conditions
+and those introduced for the joins. A change
+of rooted orientation in a covering also
+introduces only a sign. For one-class and
+constant sides the projected displacements
+are fixed integers. Choose ordinary integers
+in place of all the displacements, congruent
+modulo the common multiple, keeping all integral
+values and respecting all these identifications.
+Indeed each component of identifications is
+given by one value up to sign. If it equals
+its own negative it is zero in $\widehat{\Z}$.
+Thus a representative can be chosen once per
+component. Within each diagram for
+Lemma~\ref{pturn:fold} there is at most one
+nonintegral input up to sign, since every arrow
+of that diagram comes from a comparison with
+the indicated projected displacement.
+
+Apply the folds using these choices. On binary
+variables determined by displacement use the
+unique ordinary paths of the new displacement.
+The congruences preserve their endpoints and
+tests. On one-class variables do nothing. All
+prescribed paths are retained.
+
+We verify that after these operations we have
+profinite solutions in bounded graphs, with the
+relative conditions now taken in their bounded
+loop groups. In the comparisons with ternary
+targets the first side uses the target fold
+by naturality. This also holds for the second
+side when its arrow was included in the diagram.
+For a one-class block the target fold fixes
+the entire image, by the central interval.
+For a binary variable mapping with one letter
+of each color into a ternary target, the fold
+preserves the image subpattern just described.
+Both letters supplied at a cut lie there, either
+because each is read at an end of the cut or
+because the other color has its unique letter.
+The turn construction therefore uses only edges
+of that subpattern. Its line pullback from
+the starting state is a line. Consequently
+the resulting bounded path in this image is
+determined by its final level, which agrees
+with the new displacement of the binary variable.
+The same conclusion holds on completion by
+continuity into the bounded graphs. Fixed paths
+at empty blocks require only the central interval.
+
+Enlarge the bounded intervals to contain all
+the indicated images of bounded source graphs,
+and take components at the starting states.
+For a target with a one-class block as source
+the lift of the image from that finite graph
+is well defined since its projection is in
+one edge. For all other sources the line maps
+are the indicated identifications of levels.
+Part 3 of Lemma~\ref{pturn:fold}, applied in
+each ternary target, gives precisely the
+required comparisons modulo the closed lower
+central subgroups of its bounded loop group.
+In binary targets all comparisons follow just
+from agreement of the new displacements. The
+additional finite readings, including the
+tests needed for the two groups of doubled
+colors, have also been retained.
+
+\subsection{Solving on the bounded graphs}
+
+Choose reference paths in all these finite
+graphs between the new endpoints, taking the
+actual prescribed paths at fixed variables.
+One is left with a coset problem in finitely
+generated nilpotent groups. More explicitly,
+fix the finite readings and the prescriptions
+at the variables. They give a coset at the
+source loop groups containing the profinite
+point in its closure. Each comparison at a
+ternary target, with separate coordinates for
+its two sides, uses the bounded loop group
+modulo its $n$th lower central subgroup. After
+division by the references it asks for membership
+in a coset of the diagonal there. Each varying
+side is a homomorphism. All finite tests of
+this intersection succeed by the bounded
+profinite solutions. The nilpotent coset
+criterion as in Theorem~\ref{oa:stages} gives
+ordinary solutions in the bounded graphs.
+Under projection, the lower central subgroups
+of their loop groups go into the required
+$\gamma_n K_h$. Restoring the original sources
+as above proves Proposition~\ref{plin:stage-thm}.
