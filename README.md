@@ -122,3 +122,7 @@ Part of the `eidetic-arithmetic` release series.
 ## Unmarked tensor cancellation and enriched algebra comparison — 28 December 2026 UTC
 
 [Research-draft guide, exact source and verification scope](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/unmarked-cancellation-2026-12-28/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.
+
+## Research draft updates — December 28, 2026
+
+- [Deletion covers and mixed differences](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/README.md)

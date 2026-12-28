@@ -1,0 +1,7 @@
+public_path	private_source_path	private_source_commit	git_blob_sha
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/Deletion-Covers.md	research/tensor-galois/tensor-forms/Deletion-Covers.md	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	b3ccdd8f6a68e87f804a6b9c6ddfb3604ac469e4
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/Deletion-Covers.pdf	research/tensor-galois/tensor-forms/Deletion-Covers.pdf	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	0e02357cb739dc5cc1b2c12653d1ebac7b453764
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/check_mixed_differences.py	research/tensor-galois/tensor-forms/check_mixed_differences.py	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	e6a8eeab9c867527dbd683d53d979979de22d642
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/Mixed-Differences.md	research/tensor-galois/tensor-forms/Mixed-Differences.md	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	6fc94bcfb73e74cdb7704b7692f876f356adb199
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/Mixed-Differences.pdf	research/tensor-galois/tensor-forms/Mixed-Differences.pdf	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	67df1f3a36d049b88d00fb07e638b8a7afa51d08
+research-drafts/tensor-orbit-and-arithmetic-2026-12-27/deletion-covers-2026-12-28/check_deletion_covers.py	research/tensor-galois/tensor-forms/check_deletion_covers.py	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	078ae156f2314ce8acaab1c1af6732f35a1a58fc
