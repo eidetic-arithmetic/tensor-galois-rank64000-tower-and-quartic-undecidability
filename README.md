@@ -113,3 +113,4 @@ Part of the `eidetic-arithmetic` release series.
 
 - [Sharp side-seven swaps and the one-six-site Hasse test](research-drafts/tensor-five-site-and-patterns-2026-12-27/side-seven-and-six-site/README.md): distinct sharp maxima for swaps and dihedral kernels; exact authored draft and fresh finite replays.
 - [Cancellation kernels and profiles](research-drafts/tensor-five-site-and-patterns-2026-12-27/cancellation-kernels-and-profiles/README.md): conditional decision criteria, exact source and credit provenance.
+- [Exact minimal and jointly concise local-global tensor-swap formats (27 December manuscripts)](research-drafts/tensor-five-site-and-patterns-2026-12-27/minimal-swap-formats-2026-12-28/README.md): claimed exact ambient and jointly concise classification with connected joint stabilizer, rational witnesses and fresh finite coverage/rank checks; individual and distinct-entry action boundaries stated.

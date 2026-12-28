@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.04in,textheight=8.96in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{22,72,87}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Jason Gray and Nick Etz},
+ pdftitle={Jointly concise tensor swaps in every format}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/faf4b24a4fd3df95d184fc07ed0dabf9e405a0c9/research/tensor-galois/tensor-origin/#1}{#2}}
+\newcommand{\V}{V_4}
+\newcommand{\hyp}{\Z_{(2)}}
+\pagestyle{myheadings}
+\markright{\footnotesize\normalfont\textsc{Gray and Etz}\hfill Jointly concise swaps\hfill}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\LL}{L}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\xx}{\otimes}
+\newcommand{\Nm}{\mathrm{N}}
+\title{\color{ink}Jointly concise tensor swaps in every format}
+\author{Jason Gray \qquad Nick Etz\\[3pt]\small Eidetic Arithmetic}
+\date{\small 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For pairs of rational three-site tensors with connected joint
+stabilizer we determine all formats in which a swap exists at every
+completion and fails globally, with every site fully used. Taking
+the annihilator at the largest site gives an upper cutoff dual to
+the two ambient minima. Inside the resulting intervals there are
+just three congruence restrictions. The additional obstruction in
+five by eight is measured by determinants of whole grades. A
+six by eight by ten swap using a repeated plane and the square
+of a non-norm supplies the missing even progression.
+\end{abstract}
+
+\section{Classification}
+A swap of $(X,Y)$ is one triple of invertible linear maps carrying
+$X$ to $Y$ and $Y$ to $X$. The triple itself need not square to the
+identity. The joint stabilizer fixes both tensors. Joint conciseness
+means the sum of the two supports at each site is the whole site.
+Equivalently each flattening into the other two spaces with a
+two-dimensional list factor is injective on the dual site.
+
+\begin{theorem}\label{main}
+For $a\le b\le c$ the following is the complete list of jointly
+concise formats over $\Q$ with a locally soluble, globally impossible
+swap and geometrically connected joint stabilizer. Each row requires
+\[
+                         b\le c\le 2ab-r.
+\]
+\[
+\renewcommand{\arraystretch}{1.24}
+\begin{array}{cccl}
+a&b&r&\text{additional condition}\\\hline
+5&8&8& c\equiv0\pmod4\\
+5&9&8& c\not\equiv3\pmod4\\
+5&\ge10&8&\text{none}\\
+6&8&8& c\equiv0\pmod2\\
+6&\ge9&8&\text{none}\\
+7&\ge7&7&\text{none}\\
+\ge8&\ge a&5&\text{none}
+\end{array}
+\]
+The exclusions hold over every number field. The constructions
+below are rational and use two entries throughout.
+\end{theorem}
+
+Thus for $5\times8$ the dimensions are $8,12,\ldots,72$.
+Increasing the first site to six adds the intervening even values
+and extends the range to 88. For $5\times9$ the first hole is 11.
+For $7\times7$ every value from 7 through 91 occurs. We impose
+connectedness only on the joint stabilizer.
+
+\section{Annihilators and the upper bound}\label{dual}
+Use $L=k^2$ with interchange $\iota$ of the two standard vectors,
+and write $+$ and $-$ for $(1,1)$ and $(1,-1)$. For a pair concise
+at the last site record the image of its flattening
+\[
+                 W\subset A\xx B\xx L,\qquad \dim W=c .
+\]
+Conversely a basis of $W$ gives the slices of a pair. Its joint
+stabilizer is isomorphic to the stabilizer of $W$ in
+$\GL(A)\times\GL(B)$, since the last map is determined uniquely.
+A swap exists precisely when $(g,h,\iota)W=W$ for some $g,h$.
+Taking the annihilator replaces $c$ by $d=2ab-c$ and the input
+maps by their contragredients, with $\iota$ unchanged. This preserves
+the group and both local and global swap tests. We may have lost
+conciseness at an input.
+
+The ambient theorem \cite{formats} therefore applies to both
+$(a,b,c)$ and $(a,b,d)$ after sorting. For $d=0$ the whole space is
+invariant under interchange, and $d<0$ is impossible. Dominating
+$(5,8,8)$ or $(7,7,7)$ at both ends gives exactly the rows and
+intervals of Theorem~\ref{main} before the congruence tests.
+In the reverse direction $W^\perp$ is concise on both inputs
+exactly when $W$ contains no complete fiber
+\[
+              v\xx B\xx L\quad\text{or}\quad A\xx w\xx L
+                      \qquad (v,w\ne0).                    \tag{1}
+\]
+This follows by duality against a missing support direction.
+We will ensure (1) is absent even in constructions with deliberately
+unused input dimensions before dualization.
+
+\section{Divisibility from the small input}\label{obstructions}
+We give the details that are needed beyond the two-small-site
+theorem of \cite{formats}. Assume $a=5,\ b\le9$ or $a=6,\ b=8$.
+Use the convention $A\times B\to C$ in this section.
+Suppose a counterexample exists. Pass as in \cite[Section 2]{formats}
+to the odd extension reducing the Galois action on the projected
+Levi torus at $A$ to its Sylow two-group. The projected class
+remains nonneutral. The equal-norm case has no involutive failure.
+We recall the remaining inputs explicitly.
+
+\paragraph{The graph.}
+Take a rational maximal torus $S$ of the joint stabilizer $H$.
+Write $T_A$ for its image at $A$. There are four colors $x_i$
+permuted regularly by $\V$, or as a dihedral square, and one or
+two remaining colors. The character differences project into
+$J=\hyp^4/\hyp\mathbf1$ by sending $x_i$ to $e_i$ and the other
+colors to zero, except for a tied pair whose images are
+$t\sum_{i\in I_\pm} e_i$ with $t\in\hyp$ and $I_\pm$ opposite
+pairs. On the graph of $B,C$ weights an edge of color $\alpha$
+has $C$ weight equal to the $B$ weight plus $\alpha$. Subtract
+one base vertex per component to define projected positions in $J$.
+The grade is coordinate sum modulo four, subtracting on $C$ the
+common even grade of the small colors. A quartet edge advances
+by a fixed odd step, other edges preserve grade.
+
+An essential component has a closed walk with nonzero signed
+quartet count. Such a component must occur, since otherwise
+propagating an increment of one on the quartet would contradict a
+weight relation. Conservation of signed flow makes all four grades
+occur on each side of every essential component. The component
+stabilizer acts affinely on positions, factoring through its action
+on the quartet, because translation of a finite set is trivial.
+These facts and the list of possible tori are the graph and
+six-site results of \cite{formats,origin}.
+
+\begin{lemma}\label{small}
+In the stated range, the essential components use exactly eight
+input dimensions. For $a=5$ they use a multiple of four output
+dimensions. For $a=6$ they use an even number of output dimensions.
+\end{lemma}
+\begin{proof}
+There are at most two essential components. For an invariant one
+restrict to the regular $\V$ in the quartet group. Its grade shift
+cannot vanish. Indeed for zero shift the translation cocycle lifts
+to vectors of sum zero and hence is a coboundary in the permutation
+module. At an invariant origin each odd grade would require four
+positions, besides two in the even grades. Thus the shift has
+image $\{0,2\}$. Opposite grades have equal dimensions. For the
+kernel involution $\sigma$, two fixed positions differ by an
+even grade, so at least two grades require paired positions. This
+costs at least six input dimensions. Two essential components
+must consequently be exchanged by Galois, with four input
+dimensions apiece. In the five-site case their component stabilizer
+has image of index at most two on the quartet. It cannot have
+full image. An order-two image with zero shift also needs at least
+six positions, since each odd grade would cost two. Hence the
+output dimension of each component is even, and the total is a
+multiple of four. In the six-site case exchange alone gives an
+even total.
+
+Consider a unique essential component. All statements about its
+weights below are unaffected by the other components. To justify
+this, correct a geometric swap to normalize $S$. Its ambiguity is
+$N_H(S)$. A Weyl element fixes every color and acts by translation
+on the \emph{actual} positions of this component, so fixes its
+weights. On the essential weight spaces the determinants of
+elements of $N_H(S)$ are therefore those of a common element of
+$S$, also giving the torus part on $A$. Indeed a
+normalizer element preserves the sum of all essential spaces and
+is block diagonal there. Its semisimple part has the same
+determinants, and acts at $A$ through $T_A$ (a normalizing
+element centralizes $T_A$, and the remaining commuting radical
+is unipotent). Divide this semisimple part by a lift in $S$ of
+its action on $A$. On essential spaces the two actions commute,
+so their quotient remains semisimple there. It fixes $A$, and its
+restriction to the essential component, extended by identities
+elsewhere, is an intertwiner centralizing $S$. This extension
+belongs to $H$ because the component restrictions separately
+preserve the list. A semisimple element centralizing a maximal
+torus of a connected linear group belongs to that torus: the
+centralizer is the torus times commuting unipotents. Hence the
+remaining action on the component is a common scalar.
+\paragraph{The determinant argument at five.}
+Here $x_1+\cdots+x_4=4z$ with $z$ the remaining color.
+Normalize the arrow at $z$ to one, and write $h_i$ for its color
+coefficients in Galois-permuted bases. Then $T=\prod h_i=-1$:
+the product is killed by squaring and the value one lifts.
+On either side of the essential component let $P,Q$ be the entire
+spaces of opposite grades of common dimension $m$. If $m$ is odd,
+the difference of their determinant weights, $Q-P$ in additive
+notation, lifts in the generators $x_i-z$ to a unique integral
+vector $\Delta$ of sum two. Indeed its grade is $2m\bmod4$ and
+the only relation is $\mathbf1$. Galois and the arrow act on
+these grades by fixing or interchanging them, since the arrow
+permutation centralizes the regular quartet and hence acts on
+positions as a group element. Accordingly they send $\Delta$
+to itself or to $\mathbf1-\Delta$.
+
+Use Galois-permuted bases of the two determinant lines, with
+arrow coefficients $d_P,d_Q$. The scalar
+$s=(d_Q/d_P)h^{-\Delta}$ is independent of the normalizing
+correction by the preceding paragraph. A Galois interchange sends
+it to $T^{-1}/s$. If the arrow interchanges the grades, its square
+has determinant ratio one and color monomial $T$, so $T=1$.
+If it fixes them, $s^2=1$ and the Galois interchange again forces
+$T=1$. Both are impossible. All grades thus have even dimension.
+This proves the assertion on both sides for $a=5$.
+
+\paragraph{Excluding six essential input lines at six.}
+For $a=6$ a single essential component already has even dimension
+on both sides. We need to rule out six input dimensions with two
+dimensions left outside it. At six, the input grades have sizes
+$1,2,1,2$ cyclically, with distinct positions and simple lines.
+The dihedral case is excluded exactly as in
+\cite[Lemma 4]{formats}: the kernel of the full shift contains
+a reflection fixing each singleton and a reflection fixing each
+given member of a two-point grade. A second position coordinate
+with increments zero on the quartet and $\pm1$ on the moving
+pair is therefore constant on this input, contradicting a change
+of edge type at an output on the witnessing walk.
+
+For six simple colors with a single relation $R$ of quartet sum
+$4u$ ($u$ odd), use the two singleton weights $P,Q$.
+The lift of $u(Q-P)$ with quartet sum $2u$ is unique, since
+the other colors have zero projected grade in these cases.
+Interchange sends that lift to $R$ minus itself. The same
+calculation with $(d_Q/d_P)^u$ forces the multiplier $h^R=1$,
+contradicting nonneutrality.
+
+For a tied pair or repeated weight use the six essential lines
+alone. By \cite[Section 4.2]{formats} their image torus is
+odd-isogenous to the equal-norm torus by monomials commuting
+with the arrow. Briefly, with origin $P$ the other singleton
+has position $m(e_1+e_2)$, and the sum of the next two positions
+is $n(e_1+e_2)$ for odd units $m,n$ at two. Multiply all weights
+by an odd $M$ clearing denominators and subtract
+$M(n/m-1)(Q-P)/2$ from each member of this pair, adding it on
+the opposite pair. All three sums become equal. The six-line
+coefficient coset therefore lifts by the equal-norm lemma of
+\cite{formats}, using the normalizer observation above.
+
+For precision, this last lift detects the original class even
+with other components present. Modulo scalars the map from $T_A$
+to the six-line image modulo scalars is defined by differences
+of the input weights, which are sums of color differences along
+paths. It is an odd isogeny. The color differences generate $J$
+at two in both cases, and the input differences contain the
+linear orbit of an odd-grade vector. Modulo two its representative
+has odd support, hence is a singleton or its complement. Its
+translates span $\mathbb F_2^4/\mathbb F_2\mathbf1$, proving
+the claim by reduction modulo two. The cocycle of the corrected
+arrow on the six lines modulo scalars is exactly the image of
+the projected cocycle by this map, by the common torus observation.
+The odd isogeny detects two-primary classes and quotient by a
+split scalar is injective on $H^1$. This contradiction finishes
+the proof.
+\end{proof}
+
+In $5\times9$ the one remaining input line is a separate component.
+Its outputs are generated by the two lists of five images on that
+line. Distinct colors give distinct weights, with multiplicities
+at most two. The quartet contributes a multiple of four and the
+fixed color contributes at most two. This proves the missing
+residue three. In $5\times8$ and $6\times8$ no other component
+remains. This completes necessity.
+
+\section{Verifying the constructions}\label{method}
+Return to $W\subset A\xx B\xx L$. We write $uv[\ell]$ for
+$u\xx v\xx\ell$ and use $[+]$ if the bracket is omitted. A cell
+is the product of one indicated weight space from each input,
+with the list factor. A whole sign in a cell means the full
+product of those spaces tensored with the specified sign line.
+All tables are given over the splitting field with the displayed
+Galois action. They define rational subspaces by descent. To
+produce rational slices one can take the sums of Galois translates
+of generators multiplied by members of a rational basis of the
+splitting field and retain an independent subset. These span
+by nondegeneracy of the trace pairing.
+
+\begin{lemma}\label{normal}
+Let $H$ stabilize $W$ in the two input groups. Suppose a rational
+torus $S\subset H$ is its own centralizer in $H$ and
+$N_H(S)\subset H^\circ$ geometrically. Then $H$ is connected.
+Suppose further that four characters of $S$ forming a regular
+Galois orbit have product one and are fixed individually by
+$N_H(S)$. They define a homomorphism
+$H\to R^1_{K/\Q}\G$ for the quartet field $K$.
+If a geometric swap $g$ has $g^{-1}\rho(g)\in S$ for Galois
+$\rho$, and these four characters there give the cocycle of a
+tuple of product $t\notin\Nm_{K/\Q}K^\times$, no rational swap
+exists.
+\end{lemma}
+\begin{proof}
+The centralizer hypothesis gives maximality. By conjugacy of
+maximal tori in $H^\circ$ every component meets the normalizer.
+Weyl-invariant characters extend uniquely to the connected group:
+on a Levi they vanish on the coroots and hence on the derived
+torus, and one kills the unipotent radical. The extensions descend
+as a quartet. The last assertion follows by applying this map to
+the swap torsor and using the norm exact sequence.
+\end{proof}
+
+We always include all independent diagonal scalars in $S$.
+The following observation simplifies the normalizer checks. From $W$
+and the weight blocks recover
+\[
+          U=\bigoplus_{\text{cells }F} (W\cap F).
+\]
+A normalizing map permutes cells, so preserves $U$. In the quotient
+by $U$ only the specified relations tying several cells together
+remain. Their occupied cells and their grouping are intrinsic:
+in our tables the relations have disjoint sets of cells and project
+injectively to each of their constituent cells. Thus their groups
+are precisely the minimal nonempty cell supports in the quotient.
+Whole signs added in previously unused cells do not affect these
+groups. In particular, an input direction in a simple weight line
+belongs to the support as soon as a generator uses it: the support
+is torus-stable. All additions below are invariant under our
+exhibited swap with its list interchange.
+
+We use two arithmetic facts. In $K=\Q(\sqrt5,\sqrt{41})$ the
+number $-1$ is everywhere locally a norm and is not a rational
+norm \cite[Section 6.1]{formats}. For $K'=\Q(\sqrt5,\sqrt{29})$
+the same is true of $4$. Indeed every decomposition group is
+cyclic (at 2 use the square 145 and at 5 and 29 use mutual
+splitting), so all squares are local norms. Put $F=\Q(\sqrt{145})$.
+If $4$ were a norm, its intermediate norm to $F$ would be
+$2z/\bar z$ by Hilbert 90. Taking Hilbert symbols with 5 at
+places of $F$ and multiplying gives
+$\prod_{v\ {\rm split\ in}\ F}(2,5)_v=1$ by reciprocity, since
+5 is square upstairs at nonsplit places. But the only negative
+symbols over $\Q$ are at 2 and 5, and just 2 splits in $F$.
+See also \src{norm-character.tex}{the square criterion}.
+
+\section{Two oriented cycles}\label{cycles}
+We start with the oriented-cycle pair of
+\src{permutation-groups.tex}{the order and format theorem} in \cite{origin}, written in subspace coordinates.
+Use $K$ above, indexing embeddings so
+$\sigma=(13)(24)$ changes $\sqrt{41}$ and
+$\theta=(12)(34)$ changes $\sqrt5$. Put
+\[
+ w=11+5\sqrt5+(1+\sqrt5)\sqrt{41},\qquad u=w/\theta w.
+\]
+Then $w\sigma w=28\sqrt5$, $u\theta u=1$, $u\sigma u=-1$.
+Let $\nu$ range over the cycles $(1234),(1432)$ in that order;
+Galois acts by conjugation. Set
+\[
+ (r_{\nu i})=\begin{pmatrix}
+ u&1&-u^{-1}&1\\
+ 1&u^{-1}&1&-u
+ \end{pmatrix}.
+\]
+Use inputs with bases $z,x_i$ and $b_{\nu i}$. The eight independent
+generators of the core are
+\[
+                z b_{\nu,\nu i}[+]+x_i b_{\nu i}[(1,r_{\nu i})].
+                                                               \tag{2}
+\]
+Each row product is $-1$. To swap, fix $z$, take $x_i$ to
+$h_i x_{\theta i}$ with $\prod h_i=-1$, and take $b_{\nu i}$
+to $d_{\nu i} b_{\theta\nu\theta^{-1},\theta i}$ where
+\[
+                 d_{\nu,\nu i}/d_{\nu i}=h_i r_{\nu i}.
+\]
+These equations close. The new ratio is reciprocal, as required
+by interchange. For a tuple $h$ defined over a completion the
+equations for $d$ descend and admit an invertible solution by
+density in their solution space.
+
+The diagonal group $S$ preserves the span of (2) when, after
+normalization on $z$, the ratios along the cycles are $h_i$
+and $\prod h_i=1$. There is one free initial scalar per cycle,
+so this is a torus. All input weights are distinct at each site,
+since nonempty proper consecutive products on one cycle are nontrivial.
+In the first site the sole relation singles out $z$.
+In the quotient of Section~\ref{method}, the remaining two-cell
+generators recover the directed cycles with colors and ratios.
+The four ratios different from one are distinct (the field is real and
+$u\ne\pm1$). Their cells fix every color, and propagation fixes
+the two cycles pointwise. Thus the normalizer is diagonal on
+the core. The Galois cocycle of our swap lies in $S$ and its
+four normalized color coefficients give the norm obstruction of
+$-1$. Lemma~\ref{normal} applies.
+
+\paragraph{An independent sixth direction at dimension eight.}
+For $(6,8,8)$ replace $z$ in (2) by a line depending on the
+\emph{target} label. The eight labels have two regular Galois
+orbits. Use $z$ on one, and $z+f_j z'$ at $(\nu,j)$ on the other,
+where $f_j$ is the embedding value of $\sqrt{41}$. The swap fixes
+the plane pointwise because $\theta$ fixes $\sqrt{41}$. The same
+torus acts with a repeated plane weight. A normalizing element
+preserves this plane by multiplicity, and the ratio argument
+still fixes the colors and all eight labels. It now fixes three
+different lines in the plane, hence is scalar there. This proves
+the centralizer and normalizer assertions as well as conciseness.
+
+\subsection{Filling the unused cells}\label{cyclefill}
+We specify all dimensions up to the midpoint $ab$. In (2) the
+unused quartet cells $x_i b_{\nu j}$ with $i\ne j$ are six free
+Galois orbits of size four. Either sign can be added independently
+on an entire orbit, giving any increment $4j$, $0\le j\le12$.
+For $(6,8,c)$ with $4\mid c$ and $12\le c\le48$, use (2)
+with one new independent input $z'$ and take the plus sign on
+one four-orbit of $z'b_{\nu i}$, then fill as just described.
+
+For $b=8+n$ with $n>0$ add $n$ fixed basis lines on $B$.
+On each new line $b'$ use any selection of the two signs of
+$zb'$ and optionally one sign on the entire quartet $x_i b'$.
+At $a=5$ this allows each increment in $\{1,2,4,5,6\}$.
+For $n=1$ this covers exactly the required residues up to the
+midpoint. For $n\ge2$ the sums fill $[n,6n]$, since two summands
+fill $[2,12]$ and adding one more preserves contiguity. With
+the core increments this covers $[b,5b]$.
+At $a=6$ include $z'$ on the first input and use the four sign
+slots on $zb',z'b'$, requiring at least one, with the optional
+quartet as before. This gives every increment from one to eight
+per new line. Always use a $z'$ slot on the first new line.
+This covers $[b,6b]$ with the core increments.
+
+The torus includes a separate scalar per new line. All core
+labels are recognized by the tied cells of (2). A normalizer
+can only permute new lines with identical sign selections, and
+these permutations are in connected general linear groups on
+the respective sets of lines. Diagonal scalars give exactly $S$.
+For the swap take identity on new lines. This verifies
+Lemma~\ref{normal} and both input supports. No complete fiber is
+present: for the core every label occurs in a tied cell with no
+whole cell included, and each extra label misses at least one
+sign against a core label. In the plane variant the tied cells
+have zero intersection with $W$. This reasoning tests arbitrary
+vectors, since the space of vectors giving full fibers is
+$S$-stable and therefore decomposes into its weight spaces.
+
+\section{A square obstruction on six by eight by ten}\label{square}
+For the other even progression we use $K'$ and $4$ instead of $K$
+and $-1$. All four embeddings $i$ have first sign $a=\pm1$ on
+$\sqrt5$ and second sign on $\sqrt{29}$, with $\bar i$ reversing
+just the latter. Write $s_i$ for the embedding values of
+$1+\sqrt5+\sqrt{29}$. On a rational plane with basis $e_0,e_1$ put
+\[
+ J=\begin{pmatrix}0&2\\1&0\end{pmatrix},\qquad
+ R=\operatorname{diag}(1,-1),\qquad M_i=(I+s_iJ)R .
+\]
+Thus $J^2=2I$, $JM_i=-M_iJ$ and
+$M_i^2=(1-2s_i^2)I$ with four distinct nonzero scalars.
+Use three copies $Z,P_+,P_-$ of the plane, denoting their
+inclusions by $Z(v),P_a(v)$. The inputs are
+\[
+       A=Z\oplus\bigoplus_i kx_i,\qquad
+       B=P_+\oplus P_-\oplus\bigoplus_i k d_i
+\]
+in split coordinates, with Galois permuting the indicated labels.
+Let $W$ be generated by the following two lines and four planes:
+\begin{align*}
+ U_a={}&2Z(e_0)P_a(e_0)+Z(e_1)P_a(e_1)
+                     +\sum_{i:\,a(i)=-a} x_i d_{\bar i},\\
+ V_i(v)={}& Z(v)d_i+x_i P_{a(i)}(v)
+                          +x_i P_{a(i)}(M_i v)[-].
+\end{align*}
+As before omitted signs are plus. The disjoint groups of cells
+give dimension ten and all input directions occur independently.
+
+\paragraph{The swap.}
+Take $h_i$ of product four and $H_a=h_i h_{\bar i}$ for $a(i)=a$.
+Choose $\lambda_{-a}/\lambda_a=H_a/2$. Act by
+\[
+ Z:J,\qquad x_i:h_i,\qquad
+ P_a:\lambda_a J,\qquad d_i:h_i\lambda_{a(i)} .
+\]
+Together with interchange this sends $U_a$ to $2\lambda_a U_a$
+and $V_i(v)$ to $h_i\lambda_{a(i)} V_i(Jv)$.
+The two ratio equations are consistent. For a local norm solution
+the line of choices of $\lambda$ descends, hence the swap exists
+at every completion.
+
+\paragraph{The full normalizer.}
+A stabilizing torus $S$, normalized to act trivially on $Z$, acts by
+$x_i:h_i$, $P_a:p_a I$, $d_i:h_i p_{a(i)}$ where
+$p_{-a}/p_a=H_a$ and $\prod h_i=1$. Restore the scalar on
+$A$. The weights at each site are distinct between the displayed
+blocks: the two plane scalars differ by a two-color product,
+and the four $d_i$ differ from them and from each other by
+nonconstant monomials. For example relative to $p_+$ the four
+weights on the lines are the two first-sign-positive characters
+and the inverses of the two first-sign-negative characters in
+mate order.
+
+Any element normalizing $S$ preserves the types of blocks by
+dimension. The $V_i$ supports force a common permutation $\pi$
+of the $x_i,d_i$ and its induced action on the pair of planes.
+Write $G$ for its matrix on $Z$, $F_a$ for its plane maps,
+and $\alpha_i,\beta_i$ for its line coefficients on $x_i,d_i$.
+Comparison of the two plus terms and then the minus term gives
+\[
+       \alpha_i F_{a(i)}=\beta_i G,\qquad
+                  G M_i G^{-1}=M_{\pi i}.
+\]
+The squares force $\pi=1$. Two of the $M_i$ span $R,JR$,
+whose common centralizer is scalar. Hence $G$ and $F_a$ are
+scalar and the $U_a$ equations give exactly $S$. The cocycle
+of the displayed swap belongs to $S$ with normalized quartet
+class four. Lemma~\ref{normal} proves the failure over $\Q$.
+
+\paragraph{All dimensions $10\bmod4$.}
+The twelve cells $x_i d_j$ with $j\ne\bar i$ give three free
+orbits, each allowing either or both signs. Add also either or
+both signs on the orbit of the four blocks $x_i P_{-a(i)}$,
+each block of dimension two. These are preserved by the swap
+and permit every increment $4j$ with $0\le j\le10$.
+The normalizer proof is unchanged after quotienting by whole
+cells. Every weight block participates in a tied group of cells,
+so no full fiber occurs. This covers the required progression
+through the midpoint. The dihedral comparison in
+\src{dihedral.tex}{the companion} has the same dimensions as the
+first example here but uses a different field and a different
+transporter.
+
+\section{The seven-site construction and arbitrary extensions}\label{seven}
+Use $K$ again with $i=(a,b)$, $a$ the sign on $\sqrt5$,
+$\bar i=(a,-b)$ and $q_i=1+a\sqrt5+b\sqrt{41}$.
+Both inputs have the seven labels $z,y_\pm,x_i$. In the following
+products the first label belongs to $A$, the second to $B$.
+Use the seven-cube of \cite{formats} in the following form:
+\begin{align*}
+ W_z&=zz[-]+y_+y_-+y_-y_+,\\
+ W_{y_{-a}}&=z y_a+y_a z+\sum_{i:\,a(i)=a}x_i x_{\bar i},\\
+ W_{x_{\bar i}}&=q_i y_{-a}x_i+x_i y_{-a}\qquad (a=a(i)).
+\end{align*}
+These are its seven slices. With $h_i$ of product $-1$, multiply
+the two copies of $x_i$ by $h_i$, the $y_a$ by
+$H_a=h_i h_{\bar i}$, and the $z$ by one. Interchange makes this
+a swap. The stabilizing diagonal torus uses product one and
+two free input scalars. Indeed after normalizing both $z$'s
+the $y$ rows make the two sets of $y$ coefficients agree, the
+$x$ rows then identify the two sets of $x$ coefficients and
+the $z$ row enforces product one.
+
+The weights are simple on both sites. A monomial stabilizer of
+the core recovers $z$ on both sides from the unique tied group
+involving minus. It recovers the $y$'s there as well. The $y$
+rows force a common permutation on the two $y$ pairs. For
+clarity about the two quartet permutations, the $x$ rows imply
+that each maps $i$ to the same index in the prescribed first-sign
+class, since the same $x_i$ occurs on both sides in one group.
+The within-pair maps thus preserve mates. In the $y$ rows
+the coefficient ratios force
+$\alpha_i\beta_{\bar i}=\alpha_{\bar i}\beta_i$ for the two
+sets of quartet scalars. Comparing the $x$ rows for $i,\bar i$
+now preserves $q_i/q_{\bar i}$. These four ratios are distinct,
+so every core label is fixed. This proves the normalizer assertion
+directly for the subspace description.
+
+There are $49-19=30$ unused cells, in seven orbits of size four
+and one of size two (the two diagonal $yy$ cells). On each orbit
+add either or both whole signs. This gives every even increment
+through 60. For an extra one use $zz[+]$, independent of $W_z$.
+Modulo this pure line the minus term in $W_z$ survives, so the
+same stabilizer argument applies. In particular every increment
+from 0 through 42 is available.
+
+\subsection{Adding inputs without introducing components}
+Write $a=7+m$, $b=7+n$ with $0\le m\le n$, and give the extra
+inputs rational labels $u_1,\dots,u_m$ and $v_1,\dots,v_n$.
+The swap fixes them. We realize $c=7+s$ for
+$n\le s\le42+7(m+n)+mn$.
+For $s\ge m+n$, take the plus cells $u_i z,z v_j$. At each
+new label one may further take the plus cells against the old
+$y$ pair and the old quartet, adding $0,2,4$ or $6$ independently.
+In the new $m$ by $n$ rectangle fill any initial segment in
+row-major order with plus cells. These choices and the interval
+$[0,42]$ on the old core give every required $s$.
+Use independent diagonal scalars on all extra labels. Any
+normalizer permutation on those labels preserves the rectangle.
+The rows of equal length there are identical and the same holds
+for columns of equal height. Permutations within them must also
+respect the attachments to the old labels. They act only among
+identical rows or identical columns of the full attachment
+pattern, and hence belong to connected general linear groups.
+
+For $n\le s<m+n$ we have $m>0$. Take the one plus vector
+\[
+                     \sum_{i=1}^m u_i v_i
+\]
+and the $n-1$ plus cells $z v_j$, $2\le j\le n$.
+Take also $s-n$ minus cells among these last $n-1$ positions.
+The torus on the extras has independent diagonal entries subject
+only to the products on $u_i,v_i$ being constant for $i\le m$.
+It is connected with simple, new weights at each site. For $m>1$
+the additional tied group is disjoint from the old inputs and
+has only plus entries. The old groups are the connected component
+of the tied incidence pattern containing the minus term of $W_z$:
+the $y$ rows touch $z$ and the quartet, and the $x$ rows touch
+the $y$ pair. For $m=1$ the added vector is a pure cell. In all
+cases the original core is intrinsically preserved. The matched
+new labels can be simultaneously permuted only within identical
+attachment types, where a general linear group acting on the two
+sets by inverse transposes supplies these permutations. Unmatched
+labels of the same type again permit the whole general linear
+group. This proves that all normalizer elements lie in the identity
+component. It is important here that the matched terms form one
+vector; separate diagonal cells could leave a disconnected
+permutation group.
+
+In either construction the diagonal group just described is the
+full centralizer of the torus. Lemma~\ref{normal} applies to the
+old normalized quartet with multiplier $-1$. The new labels are
+all used, including when they occur in the single matrix of rank
+$m$. No complete fiber is present. On the original labels at
+least one tied cell prevents it, and the extra labels miss a
+sign against the old quartet.
+
+\section{Completing the range}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The exclusions were proved in Sections~\ref{dual}
+and~\ref{obstructions}. Sections~\ref{cycles}--\ref{seven}
+supply all admissible values through $ab$ with no complete input
+fiber. Above $ab$ take $d=2ab-c$. The three residue conditions
+are invariant under this operation: $2ab$ is respectively
+$0,2,0$ modulo $4,4,2$. When $d\ge b$ use the construction at
+$d$ and take its annihilator.
+
+When $r\le d<b$ it is permissible to start with smaller input
+supports. For $a=5,6$ use $(a,d,d)$, where $d\ge8$. The only
+small special cases are $d=8,9$, both available at equality.
+For $a\ge7$ and $d\ge7$ use $(7,d,d)$. For $d=5$ or 6 we must
+have $a,b\ge8$; use $(d,8,8)$ with the $d$-site as output.
+In this last orientation the dimension alone excludes a complete
+fiber. Embed the resulting subspace in the larger inputs.
+Projection to its intrinsic supports preserves the obstruction
+and adds only connected complementary general linear and vector
+groups to the stabilizer. No complete fiber can be gained by
+enlarging an input. Thus its annihilator is jointly concise by
+(1), with the required connectedness and swap tests.
+\end{proof}
+
+\paragraph{Reproducing the square example.}
+The file \texttt{Square-Swap.csv} contains all 152 nonzero integer
+coefficients of Section~\ref{square}. The first column is the member
+(1 or 2), followed by the three zero-based indices and the coefficient.
+Use trilinear coordinates and the ordered bases $1,\sqrt5$ on
+$E'=\Q(\sqrt5)$ and $1,\sqrt5,\sqrt{29},\sqrt{145}$ on $K'$.
+The arguments are
+\[
+   \Q^2\oplus K',\qquad E'\oplus E'\oplus K',\qquad
+                     E'\oplus K'\oplus K'.
+\]
+The two $E'$ blocks on the middle argument give the two plane
+coordinates in embedding order. The last argument indexes $U_a$,
+then $V_i(e_0)$ and $V_i(e_1)$. Evaluate each block at its
+embeddings and pull back the split table on all three arguments.
+The resulting joint flattening ranks modulo 59 are $6,8,10$.
+The infinitesimal stabilizer equations have rank 195 of 200,
+consistent with the five-dimensional torus proved above.
+The script checks the reverse change of basis at all four choices
+of roots $\pm8,\pm18$ modulo 59 and both directions of the
+exchange on all coefficients for 64 choices of the multipliers.
+
+\paragraph{Scope and checks.}
+The theorem concerns precisely two entries, with arbitrary
+independent changes at the three sites. It does not require that
+either tensor alone be concise or have connected stabilizer.
+The accompanying \texttt{concise\_swaps.py} implements the format
+test and the finite dimension checks, and reconstructs the new
+square example in rational coordinates. The coverage check compares
+the construction ranges with the theorem for 279,840 sorted triples
+with $b\le32$ and $c\le 2ab+1$. The normalizer arguments
+and the exclusions in unbounded dimensions are theoretical.
+OpenAI Astra assisted with the proof, computations and manuscript.
+OpenAI Luna helped trace the earlier graph and realization results.
+
+\begin{thebibliography}{9}
+\bibitem{formats} J. Gray and N. Etz,
+\src{Swap-Formats.tex}{\emph{The two minimal formats for a local-global
+tensor swap}}, revision \texttt{faf4b24a4fd3}, 27 December 2026.
+See especially the two-small-site theorem, the grade argument
+and the six-site coset tests.
+\bibitem{origin} J. Gray and N. Etz,
+\src{Tensor-Origin.tex}{\emph{The tensor origin of arithmetic}},
+same revision. See \src{six-site.tex}{six-site classification},
+\src{permutation-groups.tex}{the two oriented cycles},
+\src{seven-swap.tex}{the seven-cube} and
+\src{norm-character.tex}{the biquadratic character}.
+\end{thebibliography}
+\end{document}

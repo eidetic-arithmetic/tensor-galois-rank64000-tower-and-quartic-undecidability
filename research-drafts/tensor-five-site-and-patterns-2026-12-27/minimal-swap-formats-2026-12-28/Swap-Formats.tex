@@ -1,0 +1,822 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.04in,textheight=8.96in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{22,72,87}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Jason Gray and Nick Etz},
+ pdftitle={The two minimal formats for a local-global tensor swap}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/52a29c14fca93c0aeaef5ff135ef8358aecc6e00/research/tensor-galois/tensor-origin/#1}{#2}}
+\newcommand{\V}{V_4}
+\newcommand{\hyp}{\Z_{(2)}}
+\pagestyle{myheadings}
+\markright{\footnotesize\normalfont\textsc{Gray and Etz}\hfill Local-global tensor swaps\hfill}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\title{\color{ink}The two minimal formats for a\\ local-global tensor swap}
+\author{Jason Gray \qquad Nick Etz\\[3pt]\small Eidetic Arithmetic}
+\date{\small 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected joint stabilizer, we prove the Hasse principle for
+list permutations of order not divisible by four whenever two sites
+have dimensions at most six and seven, respectively. The third dimension is unrestricted.
+The key is to grade the small input at the prime two, even when the
+two non-quartic colors move. Two singleton grades then either force
+the permutation multiplier to be one or turn the small input into an
+equal-norm representation up to odd isogeny. The minimal rational swap
+formats are $(5,8,8)$ and $(7,7,7)$. We give both rational arrays,
+the sharp order-four contrast and arithmetic tests for the
+exceptional six-site cosets with unrestricted other dimensions.
+\end{abstract}
+
+\section{Statement and scope}
+A list consists of three-site tensors over a number field $k$, all
+on the same spaces. A single triple of invertible site maps must
+send entry $j$ to entry $\tau(j)$ for every $j$. We call this an
+arrow for $\tau$. The joint stabilizer $H$ fixes every entry.
+A swap is the transposition of a pair of entries. Dimensions are
+sorted and ordered componentwise. We allow unused dimensions unless
+joint conciseness is specified.
+
+\begin{theorem}\label{main}
+Let $H$ be geometrically connected. Suppose that an arrow exists
+over every completion of $k$. If the sorted format $(a,b,c)$ satisfies
+\[
+             a\le 6,\qquad b\le 7,\qquad 4\nmid\operatorname{ord}(\tau),
+\]
+then an arrow exists over $k$. In fact the conclusion holds when the
+order of the induced coset modulo $H$ is not divisible by four.
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+Over $\Q$ a locally soluble, globally impossible swap with connected
+joint stabilizer exists in precisely the formats dominating
+\[
+                 \boxed{(5,8,8)}\qquad\text{or}\qquad\boxed{(7,7,7)}.
+\]
+Both minima are jointly concise. Both persist if the two individual
+stabilizers must coincide with the connected joint stabilizer, and
+every forward equivalence must exchange the two tensors.
+\end{corollary}
+
+\begin{proof}
+One site of size at most four precludes any connected Hasse failure
+by \src{descent.tex}{the small-site theorem} of \cite{origin}.
+If $a=5$ or $6$, Theorem~\ref{main} requires $b\ge8$. Otherwise
+$a\ge7$. Section~\ref{examples} gives the examples. Extending by
+unused dimensions preserves the tests, since maps restrict to the
+intrinsic supports and extend from them. The stabilizer acquires a
+connected kernel of complementary general linear groups and
+off-diagonal vector groups. This also preserves equality of stabilizers
+when the individual supports agree, as they do here.
+\end{proof}
+
+The earlier five-site and largest-side bounds alone leave $(6,6,c)$
+and $(6,7,c)$ with $c\ge7$. The dihedral minimum $(6,8,10)$ concerns
+a Hasse failure for comparison. It cannot decide either family.
+We prove the two-small-site theorem directly, including the part of
+the dihedral bound needed here. For unrestricted permutations the
+minimum is $(5,6,6)$ and a four-cycle suffices. Thus the distinction
+between a swap and a four-cycle persists for arbitrarily large $c$.
+
+\section{Reduction to a four-orbit}
+Write the tensors as maps $A\times B\to C$, dualizing spaces as
+necessary. Restrict to joint supports, which may only decrease the
+two small dimensions. The restricted stabilizer is connected as
+a surjective image. Arrows over the algebraic closure form a coset
+$gH$ in the normalizer of $H$. It is defined over $k$ and its order
+modulo $H$ divides the permutation order. Its obstruction belongs to
+the kernel $\Sh^1(k,H)$ of localization.
+
+\paragraph{Inputs from the companion.}
+We use the following precise consequences of \cite{origin}.
+Projection to the image at any site detects neutrality in $H^1$.
+Indeed the kernel consists of units in the algebra of intertwining pairs
+on the other two sites, given by $UM_j=M_jV$ on every matrix slice.
+The open set of units is connected and has trivial first cohomology
+by descent of the regular module. Equivalently, for a rational map
+in the projected arrow coset, the other two maps satisfy linear
+equations with a nonempty open invertibility condition. The projected
+unipotent radical can be removed in first cohomology in characteristic
+zero.
+
+Suppose a locally trivial class is nonneutral. We can assume
+$\dim A=5$ or $6$. By the \src{quartic-hasse.tex}{quartic alternative}
+and the \src{six-site.tex}{six-site theorem}, the projected Levi at $A$
+is a torus $T_A$ and its localization kernel has order two.
+Pass to the fixed field of a Sylow two-subgroup in its splitting
+field, retaining the notation $k$. This extension has odd degree,
+so restriction cannot kill our projected class, by corestriction.
+The weights below are those of $T_A$. They also denote their pullbacks
+to a maximal $k$-torus $S$ of $H$ mapping onto $T_A$, conjugating
+the projected torus if necessary. Since the projected Levi is a torus,
+the actual Galois action here is the Borel-pair action.
+
+Here is the full list of remaining inputs from
+\src{six-bound.tex}{the six-letter calculation} and
+\src{six-site.tex}{its extension}. Put $X=\sum_{i=1}^4 x_i$ on the
+four-orbit. Except where specified the group is the regular $\V$ on
+the four letters. All relations concern distinct weights.
+\begin{enumerate}
+\item \emph{Equal norms.} Six simple weights give, up to an
+odd isogeny, the torus of Lemma~\ref{equal} below. The isogeny
+extends by monomials to all six diagonal entries and intertwines
+Galois-centralizing permutations preserving the relations, with
+their induced permutations of the two pair products.
+\item \emph{Fixed letters.} The sole primitive relation is
+$R=uX-4\sum_j a_j z_j=0$, with $u>0$ odd and $\sum_j a_j=u$.
+There are one or two fixed weights. A single fixed weight can
+occur twice. This case includes dimension five.
+\item \emph{Free moving pair.} The sole relation is
+$R=X-2(y_++y_-)=0$. The pair is transitive. Here also the
+dihedral group $D_8$ can occur on the square, with rotations
+fixing the two $y$'s and reflections interchanging them.
+\item \emph{Tied pair.} In the lattice localized at two, put
+$w=X/4$. The four $x_i-w$ generate
+$J_{(2)}=\hyp^4/\hyp\mathbf1$ with just the sum relation,
+independently of $w$. For a partition into pairs $I_+,I_-$,
+\[
+ y_a=w+t\sum_{i\in I_a}(x_i-w),\qquad
+               0\ne t\in\hyp,\quad a\in\{+,-\}.
+\]
+The pair labels move as the two parts of the partition.
+\end{enumerate}
+In item 1 the monomial property can also be read directly from the
+calculation. In its notation the two opposite sums are
+$L_i=vW+bZ_i$ with $b$ even. Subtract $(b/2)Z_i$ from both
+members, then multiply these four adjusted weights and the two
+$Z_i$ by the respective odd integers $n,m$ where
+$vW=m w_0,\ Z_1+Z_2=n w_0$. This makes all three sums equal.
+The substitutions generate after localization at two. If $b\ne0$
+the pair permutations agree by the tied difference relation.
+For $b=0$ take $Z_i=y_i$, so the two permutations can be independent.
+Only the action on the quartet products affects the target quotient.
+
+\paragraph{Normalizer convention.}
+On a site with projected Levi torus $T$ and simple weight lines,
+correct a geometric arrow by the stabilizer to normalize $T$,
+using conjugacy of maximal tori. The intersection with the
+normalizer is a single coset of $T$. Indeed a connected solvable
+group has torus normalizer equal to its centralizer, and here a
+commuting unipotent is diagonal and hence trivial. Choose bases
+permuted by Galois, by descent on each orbit. The resulting
+monomial permutation $\pi$ commutes with Galois. Its coefficients
+give a rational point of $D/T$, for $D$ the full diagonal torus.
+The boundary of this point is the projected obstruction, using
+the rational permutation matrix to remove $\pi$. If the coset
+squares to the identity, its diagonal class $d$ satisfies
+$d\,\pi(d)=1$. For coefficients indexed by the source, the
+coefficient of the square at $i$ is $h_i h_{\pi i}$.
+
+\begin{lemma}\label{equal}
+Let $K/k$ be biquadratic and $E$ a quadratic subfield. In the
+six embedding coordinates on $K\oplus E$ put
+\[
+ T_0=\{(h,y):N_{K/E}h=N_{E/k}y\},\qquad
+ D=R_{K/k}\G\times R_{E/k}\G.
+\]
+A rational monomial coset of order dividing two lifts if the
+projected torus maps to $T_0$ by an odd isogeny extending to
+$D$ as above, with quotient action trivial or conjugation on $E$.
+Here the source torus splits over $K$. A separate independent
+split scalar is harmless.
+\end{lemma}
+\begin{proof}
+The quotient by $T_0$ is $R_{E/k}\G$ via the ratio of the two
+norms. The image $r\in E^\times$ satisfies $r\pi(r)=1$. Under
+conjugation write $r=z/\bar z=z^2/N_{E/k}z$ by Hilbert 90,
+which lifts by $(z,z)$. With trivial action only $-1$ needs
+attention. For $E=k(\sqrt a), K=E(\sqrt b)$ the three quadratic
+norms of $\sqrt a,\sqrt b,1/\sqrt{ab}$ multiply to $-1$.
+The latter two norms are relative norms from $K/E$ and the
+first can be put in the denominator by inversion. Thus the
+boundary dies under the isogeny. It is killed by four by
+restriction to $K$ and corestriction, and the isogeny kernel
+has odd order. This proves neutrality.
+\end{proof}
+
+\section{Four grades on just one small input}\label{grades}
+Leave aside the equal-norm case. Use the graph on distinct
+$S$-weights of $B,C$. A nonzero block in some list entry joins
+$b$ to $c$ with color $\alpha$ from $A$ and $c=b+\alpha$.
+Every vertex occurs. Every rational assignment of values satisfying
+these edge equations is a rational cocharacter of $S$. Indeed,
+after clearing denominators it scales the weight spaces preserving
+the list and commuting with $S$, so belongs to $S$ by maximality.
+
+Call a component essential if some closed walk has nonzero signed
+total of quartet edges, counting $B$ to $C$ positively. Such a
+component exists. Otherwise one could add one to all four $x_i$
+and zero to the other colors, propagating the changes consistently
+from a base vertex of each component. This violates the indicated
+relation with nonzero quartet sum, including $X=2(y_++y_-)$
+in the tied case.
+
+Write $e_i$ for the coordinate classes of $J_{(2)}$. On the
+lattice of $A$ take the map $p$ given by
+\[
+ p(x_i)=e_i,\qquad p(z_j)=0,\qquad
+ p(y_a)=
+ \begin{cases}
+ 0&\text{for a free pair},\\
+ t\sum_{i\in I_a}e_i&\text{for a tied pair}.
+ \end{cases}
+\]
+These formulas respect the relations. They are equivariant also
+for any weight permutation commuting with Galois and preserving
+the relations. In the tied case the permutation on the quartet
+is a translation in $\V$, and the pair action is forced by
+$t\ne0$. In the other cases only the four letters matter.
+
+In each component take positions by subtracting a base vertex
+and applying $p$. Differences belong to the lattice of $A$
+by propagation. Give $J_{(2)}$ the grade
+$\gr(v)=\sum v_i\bmod4$, reducing odd denominators by inversion.
+All non-quartet colors have the same even grade $e$, either
+zero or $2t\bmod4$. On the $C$ side subtract $e$ from the grade.
+Then non-quartet edges preserve grade and quartet edges advance
+by the unit $1-e$ of $\Z/4$. This is the reason to keep odd
+denominators in the grading.
+
+\begin{lemma}\label{positions}
+If $\dim B\le7$, the essential component is unique. For the regular
+$\V$ on the quartet its $B$ side consists of six distinct projected
+positions, each on one line. Two positions $P,Q$ occupy opposite
+singleton grades, and the other two grades have two positions each.
+The pair $P,Q$ is transitive and the other four positions are regular.
+There is no dihedral case.
+\end{lemma}
+\begin{proof}
+On a witnessing walk let $f_j$ be the signed quartet flow out of
+$B$ in grade $j$. Conservation on the two sides gives
+$f_j=f_{j-(1-e)}$, since the other colors stay in their grade.
+All four values are equal and nonzero. Thus all four grades occur
+on $B$ and there is room for just one essential component. It is
+preserved by Galois and any arrow normalizing $S$ that preserves
+the quartet.
+
+On its positions Galois acts affinely, with linear part the
+permutation of $e_i$. The translation is determined uniquely by
+the linear part, since translation of a finite nonempty set in a
+torsion-free group into itself must be zero. Thus this action
+factors through the quartet group. In the dihedral case first
+restrict to its regular four-subgroup. The induced grade shift is
+a homomorphism $\gamma:\V\to\Z/4$.
+
+If $\gamma=0$, there is an invariant origin in $J_{(2)}$.
+The translation cocycle lifts uniquely to vectors of sum zero in
+$\hyp^4$, by subtracting a constant. It is a coboundary in the
+permutation module by Shapiro, giving the required origin on
+projection. Relative to it a point fixed by a nonidentity element
+has even grade, since a representing vector is constant on the
+two transposed pairs. Indeed its change is constant and has sum
+zero. Each odd grade therefore costs at least four positions,
+impossible.
+
+Otherwise $\ker\gamma=\langle\sigma\rangle$ has order two.
+Two $\sigma$-fixed positions differ by a vector of even grade.
+In at least two grades of the same parity all positions are
+therefore paired. With shifts by two the grade counts are equal
+in opposite grades. This forces $1,2,1,2$ up to rotation. All
+orbits have even size and dimensions are constant on orbits.
+Thus even a single extra dimension inside the component is
+impossible. This proves the orbit assertions, including simplicity
+of the lines, without counting any output multiplicity.
+
+For $D_8$ the full shift has image of order two. Its kernel has
+order four and meets the regular subgroup in the half-turn,
+since every map to $\Z/4$ kills the commutator. The kernel cannot
+be the rotations, for a quarter turn on a two-point grade would
+have its square acting trivially there. Hence it contains
+reflections. At a two-point grade the half-turn interchanges the
+points, so a reflection fixes each point. Singleton grades also
+have a fixing reflection. Now propagate a second coordinate, with
+increments $0$ on the quartet and $+1,-1$ on the pair.
+The relation permits it. The action is affine with rotations
+preserving and reflections reversing this coordinate, and we
+center it at a common fixed origin by averaging. All six input
+heights must be zero. On the witnessing walk some $C$ vertex
+has consecutive edges of different types, since otherwise the
+quartet count cancels there and at every other output. Its two
+input neighbors differ in height by one. This is a contradiction.
+\end{proof}
+
+We record two normalizer details useful in both remaining cases.
+Any Weyl element of $H$ acts trivially on $A$-weights because the
+projected Levi is a torus. Hence on essential positions it is a
+translation and is trivial. The one possible extra $B$ line lies in
+a different component. All $B$ weights are therefore simple and
+the Weyl action on them is trivial. On $C$ it is trivial by the
+edge equations. Since the three sites together are faithful,
+$H$ is solvable. The image of $N_H(S)$ on $B$ is exactly the
+image torus $T_B$, by simplicity, and the same is true on $A$
+whenever its weights are simple. A repeated $A$ weight will
+require no such assertion.
+
+Correct the arrow to normalize $S$. All corrected arrows form
+one Galois-stable coset of $N_H(S)$. Their permutations on the
+weights are the same, commute with Galois and preserve the graph.
+On essential $B$ positions their action is the unique affine
+action with the given quartet permutation. For $\V$ this is
+the action of a group element, as the centralizer of the regular
+four-group is itself. In particular $P,Q$ are preserved as a set.
+On a site with simple weights, its coefficient coset is the
+projected torus coset used in Lemma~\ref{equal}.
+
+\section{The two ways the obstruction disappears}
+\subsection{One relation on six simple weights}\label{ratio}
+This treats two fixed weights and the free moving pair. Let $R$
+be the primitive relation above, putting $u=1$ for the moving pair.
+The coset permutation fixes $R$ since it preserves the quartet.
+For the fixed weights the two coefficients are unequal because
+their sum before multiplication by four is odd. Write $h$ for
+all six source coefficients of a corrected arrow at $A$ and $d_P,d_Q$
+for its coefficients on the two singleton lines. Put
+\[
+                            T=h^R .
+\]
+We show $T=1$ when the coset squares to the identity. This suffices:
+the full relation lattice is $\Z R$, so then $h\in T_A$ and the
+rational permutation matrix lies in the projected coset.
+
+Regard $P,Q$ also as actual input characters. The difference
+$Q-P$ is a sum of signed colors. In any integral lift to the free
+color lattice its quartet coefficient sum is $2\bmod4$ by the
+grades. Thus there is a unique lift $\Delta$ of $u(Q-P)$ with
+quartet sum exactly $2u$. Multiply a lift by $u$ and adjust by
+$R$, whose quartet sum is $4u$. For either Galois or the corrected
+arrow, with action $\rho$, uniqueness gives
+\[
+ \rho\Delta=
+ \begin{cases}
+ \Delta &\text{if the singleton lines are fixed},\\
+ R-\Delta &\text{if they are exchanged}.
+ \end{cases}                                                     \tag{1}
+\]
+Here the identity in actual characters follows from the action
+on the common torus. No choice of matching edges at $C$ is involved.
+
+Choose Galois-permuted bases and form
+\[
+                       s=(d_Q/d_P)^u h^{-\Delta}.
+\]
+It is independent of the correction on the right by $N_H(S)$,
+since on the simple lines such a correction acts as one element of
+$S$ up to commuting unipotents acting trivially. A Galois element
+interchanging $P,Q$ therefore sends $s$ to $T^{-1}/s$ by (1).
+If the arrow interchanges them, its square has coefficient ratio
+one and color monomial $h^{\Delta+\pi\Delta}=T$.
+The square lies in $N_H(S)$, so $T=1$. If the arrow fixes them
+the same square identity gives $s^2=1$. Then $s$ is rational
+over $k$, and applying a Galois interchange again gives $T=1$.
+In particular an independent flip on a free moving pair cannot
+supply an extra sign.
+
+\subsection{The tied pair and the repeated weight}\label{transfer}
+Here we include the five-site case. The difference space on $A$
+has rational dimension three and $p$ identifies it with $J_\Q$
+after tensoring with $\Q$. Thus projected differences determine
+\emph{actual} differences in the essential component. This avoids
+choosing a scalar on a repeated two-dimensional weight space.
+
+Take $P$ for origin. Index the quartet so that
+$\sigma=(12)(34)$ and put $v=e_1+e_2$. The fixed lattice of
+$\sigma$ in $J_{(2)}$ is $\hyp v$. Let $D$ be a position in a
+two-point grade, $D'=\sigma D$, and $d=p(D-P)$. We have
+\[
+                p(Q-P)=m v,\qquad d+\sigma d=n v
+\]
+for odd units $m,n\in\hyp^\times$. Indeed $Q-P$ has grade two,
+and if $d$ is represented by $(d_i)$ then
+$n=d_1+d_2-d_3-d_4$ is odd because $d$ has odd grade.
+Let $F,F'$ be the translates of $D,D'$ under an element
+interchanging $P,Q$. In the actual weight lattice over $\Q$,
+\[
+ \begin{split}
+ D+D'-P-Q&=(n/m-1)(Q-P),\\
+ F+F'-P-Q&=(n/m-1)(P-Q).
+ \end{split}                                                     \tag{2}
+\]
+In particular the coefficient on the right is even at two.
+Choose an odd positive $M$ so $l=M(n/m-1)/2$ is integral.
+Replace the six weights by
+\[
+ \begin{array}{c|c}
+ D,D' & M D-l(Q-P),\quad M D'-l(Q-P)\\
+ F,F' & M F-l(P-Q),\quad M F'-l(P-Q)\\
+ P,Q & M P,\quad M Q .
+ \end{array}                                                     \tag{3}
+\]
+All three pair sums are now $M(P+Q)$. These monomials commute
+with Galois and the arrow, since the affine action on the six
+positions is exactly the regular group action on the quartet
+together with its action on the singleton pair.
+
+The original six weights have rank exactly four. Their differences
+have rank at most three by propagation. They include $Q-P$, and
+their projected span contains the entire linear orbit of $d$.
+Each of the three nontrivial sign projections of $d$ is nonzero:
+the corresponding signed sum of its coordinates is odd. Hence
+the differences have rank three. The input scalar gives the
+fourth dimension. The six-by-six substitution (3) has determinant
+$M^6$, so on the image torus it induces an odd isogeny onto the
+equal-norm torus. Indeed the target defined by equality of the
+three sums is connected of rank four, as one can freely prescribe
+one coordinate per pair and the common product. The kernel is
+contained in the odd kernel on the full diagonal group.
+If a seventh $B$ line occurs it gives an independent split scalar:
+scale the entire other component on $B,C$ together. Thus
+Lemma~\ref{equal} kills the projected class at $B$, and projection
+gives the arrow. This also explains why replacing a repeated
+weight by the square root of a determinant would be unnecessary.
+
+\subsection{Completing the order argument}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding arguments handle cosets squaring to the identity,
+including item 1 by Lemma~\ref{equal}. For odd order, in item 1
+use the six simple lines at $A$, in Section~\ref{ratio} use $A$,
+and in Section~\ref{transfer} use $B$. On each selected site the
+permutation has exponent dividing two, by the regular quartet,
+the pair and any fixed letters. Hence it is trivial. The rational
+diagonal quotient point has odd order while its boundary is
+killed by four, since the torus splits over the biquadratic
+field. Thus the projected obstruction is zero. This contradicts
+survival over the odd extension in every case.
+
+For order $2r$ with $r$ odd, the square and the $r$th power of
+the given coset are locally soluble cosets of odd order and of
+order two. The result just proved over the original field gives
+a rational representative of each. Combine them using
+$2i+rj=1$ in the quotient by $H$. No commutation of the
+representatives themselves is needed.
+\end{proof}
+
+\section{The six-site coset test without a second bound}\label{general}
+
+There is also an arithmetic classification for a specified locally
+soluble permutation with one concise six-site and arbitrarily large
+other sites. Work after the same odd extension as in Section 2.
+Thus $K$ denotes the quartic field of the four letters there, and
+$E$ denotes the field of the moving pair when present. In the
+dihedral case $E$ is outside $K$. Write $N_F$ for the image
+of the norm from $F$ to $k$. For a corrected projected arrow let
+$h_i$ be its quartet coefficients. The following tests decide
+neutrality in the exceptional cases. Outside those cases local
+solubility already suffices.
+
+\begin{theorem}\label{tests}
+For the four types in Section 2 the tests are as follows.
+\begin{enumerate}
+\item In the equal-norm case apply the monomials there, and
+form $r\in E^\times$ by the ratio in Lemma~\ref{equal}. The test is
+$r\in N_{K/E}(K^\times)N_E$. It always passes for involutions.
+\item For simple fixed letters, write $z'_j$ for their coefficients.
+The test is
+$(\prod h_i)^u/\prod (z'_j)^{4a_j}\in N_K$.
+\item For a free moving pair with coefficients $k_+,k_-$ the test is
+\[
+                 T=\frac{\prod h_i}{(k_+k_-)^2}
+                             \ \in\ N_K N_E^2.
+\]
+For a tied pair the same $T$ is tested in $N_K$.
+In the regular free case also $N_K N_E^2=N_K$.
+\item For one repeated fixed weight, correct the arrow further
+so its matrix $W$ on that plane is rational. The test is
+$\prod h_i\in N_K$. In the involutive case this is equivalently
+$(\det W)^2\in N_K$.
+\end{enumerate}
+All scalar tests in items 2 and 3 have left side $\pm1$ for an
+involution. Every odd-order coset passes in all cases.
+\end{theorem}
+
+\begin{proof}
+Passing to the odd extension is reversible for the given locally
+trivial class. The simple-line normalizer convention identifies the
+obstruction with a diagonal quotient boundary. In item 1 the odd
+isogeny detects this boundary as in Lemma~\ref{equal}. The image
+of the rational diagonal group under the quotient map is exactly
+the product in the test.
+
+For either single relation on simple letters the quotient map is
+the primitive relation itself. In item 2 its image is
+$N_K^u\prod_j(k^\times)^{4a_j}=N_K$, since fourth powers are
+norms and $\gcd(u,4a_1,\ldots)=1$. For the free pair it gives the
+displayed product. When $E\subset K$, $N_{K/k}(z)=N_{E/k}(z)^2$
+for $z\in E^\times$.
+
+For the tied pair consider the map to the norm-one torus given by
+the four coordinates $h_i/k_a$ for $i\in I_a$. This formula on
+the full diagonal group has product $T$. On the projected torus,
+adjoin a character of odd scalar weight defined over $k$:
+one can take $b w$ for an odd integer $b$ clearing denominators in
+the integral lattice. The resulting map to
+$\G\times R^1_{K/k}\G$ is an odd isogeny. Indeed on $J_{(2)}$
+the substitution is
+$e_i\mapsto e_i-t\sum_{j\in I_a}e_j$.
+Before quotienting by constants it has determinant $(1-2t)^2$
+and on constants acts by $1-2t$, a unit at two. The split scalar
+contributes no obstruction. Naturality of the boundary for the
+four ratios gives exactly the asserted norm class. In all these
+cases the multiplier is permutation invariant, so is killed by
+the order of the coset.
+
+For the repeated weight let $P_A$ be the projected group.
+Inside $P_A$ the torus normalizer consists of the torus times
+its commuting unipotents. These unipotents are supported on the
+plane, since the other weights are simple. The image on the plane
+is the scalar group times a unipotent group $U$. This group has
+trivial first cohomology. Hence the plane coset has a rational
+point $W$ and we may choose a corrected geometric arrow over it.
+The remaining freedom is precisely the quartet norm-one torus.
+Its boundary is tested by $\prod h_i$, which is therefore rational.
+Equivalently, inclusion of this norm-one torus into the projected
+Levi induces an isomorphism on first cohomology since the fixed
+scalar splits off. For coset order $m$ we have $W^m=qV$ with
+$q\in k^\times$, $V\in U(k)$, and $(\prod h_i)^m=q^4$.
+For $m=2$ this gives $\prod h_i=q^2=(\det W)^2$.
+
+Finally in the simple cases for odd order, the permutation is
+trivial: even the centralizer of the dihedral action on the four
+letters has exponent two. The boundary is killed both by the
+order and by the two-power splitting degree. In the repeated
+case use the equation with $q^4$ and the exponent-four norm
+quotient. This proves the last assertion.
+\end{proof}
+
+\section{Rational witnesses and the order-four boundary}\label{examples}
+For completeness we give the sharp constructions of
+\src{connected-permutation.tex}{the doubled planes},
+\src{seven-swap.tex}{the seven-cube} and
+\src{permutation-groups.tex}{the four-cycle} from \cite{origin}.
+We spell out the tests, since an equivalence in one direction need
+not be a swap. All coordinate tables are in embedding bases.
+For literal rational coordinates on a four-orbit take the basis
+$1,\sqrt5,\sqrt{41},\sqrt{205}$ and on a two-orbit take
+$1,\sqrt5$. Thus the change to embedding coordinates has rows
+$(1,e_i,f_i,e_i f_i)$ or $(1,e_i)$ respectively, where
+\[
+  E=\Q(\sqrt5),\qquad K=E(\sqrt{41}),\qquad
+  i=(a,b),\quad e_i=a\sqrt5,\quad f_i=b\sqrt{41},\quad a,b=\pm1 .
+\]
+Write $\bar i=(a,-b)$ and $\theta i=(-a,b)$.
+For a bilinear map apply the inverse embedding matrix at the output.
+Equivariance makes every resulting coefficient rational.
+
+\subsection{The common sign}
+Put $u=(1+\sqrt5)/2$ and $u_a=(1+a\sqrt5)/2$.
+At every completion $-1$ is a norm from $K$. At unramified
+finite primes use unit norms. At 5 and 41 the algebra is a product
+of quadratic fields and $-1$ is a square in the ground completion.
+The real algebra is split. Here 41 is square at 2 and 5, and 5 is
+square at 41, so all decomposition groups are cyclic.
+
+For the global failure, $N_{E/\Q}u=-1$. The symbols $(u,41)_w$
+over $E$ are negative exactly at the two places over 41. Indeed
+the residues $7,-6$ there are nonsquares modulo 41, and away from
+these places use unit norms or splitting. If $N_{K/\Q}h=-1$,
+Hilbert 90 gives $N_{K/E}h=u z/\bar z$ for some $z\in E^\times$,
+where the bar on $E$ denotes conjugation. At each split place of
+$E/\Q$ the product of the two symbols of $(z,41)$ must then equal
+one of the two equal signs of $(u,41)$. At every nonsplit place
+41 is square upstairs, by local cyclicity. The product of all
+symbols of $(z,41)$ would be $-1$, violating quadratic reciprocity
+in its Hilbert symbol form \cite{milne}.
+
+\subsection{Seven on each site}
+Use a trilinear form on three copies of $K\oplus E\oplus\Q$
+with labels $x_i,y_a,z$. Let $q_i=1+e_i+f_i$. For $t=1,-1$
+the complete table, with all unlisted entries zero, is
+\[
+\begin{array}{c|c}
+ \text{position}&\text{coefficient}\\ \hline
+ (z,z,z)&t\\
+ (z,y_a,y_{-a})\ \text{and cyclic rotations}&1\\
+ (y_{-a},x_i,x_{\bar i})&q_i\\
+ (x_i,x_{\bar i},y_{-a}),\ (x_{\bar i},y_{-a},x_i)&1
+\end{array}
+\]
+In a diagonal pullback from parameter $t'$ to $t$, the three
+$z$ scalars have product $t/t'$. After dividing each site's
+multipliers by its $z$ scalar, the $y$ entries are common across
+sites, say $r_a$, with $r_+r_-=t'/t$. Indeed for a fixed site
+of $y_a$ compare the two possible other sites of $y_{-a}$.
+The last rows similarly make the $x_i$ entries common, say $h_i$,
+and give $h_i h_{\bar i}=r_a$. Thus $\prod h_i=t'/t$ is the
+whole condition. The diagonal stabilizer is a five-dimensional
+torus with distinct weights at each site.
+
+Here is a reproducible certificate for the full group. At $t=1$
+reduce modulo 59 with roots $8,10$. For every table entry $T_e$,
+site $j$ and new label $b$, add $T_e$ in row $e$ with coordinate
+$j$ replaced by $b$, column $(j,e_j,b)$, in a $343$ by $147$
+zero matrix. Row reduction gives rank $142$, so the stabilizer
+Lie algebra has dimension at most five in characteristic zero.
+It follows that the identity component is the displayed torus.
+Every other stabilizer element is monomial. The support degrees
+of $z,y,x$ are $3,4,2$. The rows containing one $z$ force the
+same permutation of the $y$'s at all sites. In the last rows,
+the permutation at any one $x$ site determines that at either
+other by conjugation with the mate involution. Using all three
+pairs of sites forces a common permutation preserving mates and
+the induced $y$ action. The product of the three cyclic
+coefficients for $i$ divided by that for $\bar i$ is invariant
+under diagonal changes, since the same labels occur at each site.
+These four ratios reduce to $40,31,38,14$, so the permutation is
+trivial. The same holds at $t=-1$ by diagonal equivalence.
+
+The two stabilizers coincide, and reversing $t,t'$ leaves the
+diagonal equations unchanged for opposite signs. Over any extension
+the condition is precisely $-1\in N_K K^\times$ with scalars
+extended. In particular every forward arrow is a swap. The supports
+are full, since each label occurs and each pair of labels determines
+the third. One can even arrange a common unit. Contract the first
+or second argument with the vector having all $x,y$ entries one
+and $z$ entry zero. The resulting maps to the dual third space
+are independent of $t$ and have determinants $56,4$ modulo 59
+in the order $++,+-,-+,--$ followed by $y_+,y_-,z$.
+Use the maps to identify the inputs with the output. The joint
+value at these two vectors is a two-sided unit.
+
+\subsection{Five by eight by eight}
+Use $A=\Q\oplus K$ and the same eight-space on input and output.
+It consists of four lines $v_i$ and two planes $U_a$, with
+$w_i,w_{\bar i}$ a basis of $U_{-a}$ for $i=(a,b)$.
+The $w$'s form a second copy of the regular four-orbit.
+Take $X=x_0 I+\sum x_i M_i$ with only the following blocks:
+\[
+ M_i|_{U_a}=v_i\ell_i,\qquad M_i v_{\bar i}=w_i,\qquad
+ \ell_i(w_{\theta i})=1+e_i+f_i,\quad
+ \ell_i(w_{\overline{\theta i}})=1+f_i .
+\]
+The identity and the independent slices give conciseness.
+Put $P=\prod x_i$ and $b_{ij}=\ell_i(w_j)$ when defined.
+Eliminating the $v$ block, or squaring the off-diagonal part,
+gives
+\[
+                 \det X=(x_0^4+P)(x_0^4+5P).
+\]
+Indeed the two plane maps after removing the factors
+$x_i x_{\bar i}$ are $B_a=w_{\bar i}\ell_i+w_i\ell_{\bar i}$,
+and $B_-B_+$ has trace $-6$ and determinant $5$.
+
+The irreducible quartic factors span the pencil of $x_0^4,P$.
+It contains a unique fourth power up to scale and a unique product
+of four distinct linear factors, since a member involving both
+terms is primitive linear in $x_1$ and irreducible. Hence a
+stabilizing first map preserves the leading line and is monomial
+on the colors. Normalize $x_0$ to coefficient one. The other maps
+are then a common similarity and the product of the color
+coefficients is one, since scaling preserves the set $\{1,5\}$.
+For fixed $j$, the images of $M_j M_i$ for $i\ne j$ are the line
+$w_j$ once, at $i=\bar j$, and $v_j$ twice. This recovers the
+pairing. The four unordered cross pairs give the four different
+traces
+\[
+ \operatorname{tr}(M_{\bar j}M_j M_{\bar i}M_i)
+ =b_{j,\bar i} b_{i,\bar j}
+ \ \in\ \{42\pm2\sqrt{41},-45\pm2\sqrt{205}\}.
+\]
+Each uses all colors, so scalings cancel and each cross pair is
+fixed. Their intersections fix every color. The recovered eight
+lines make the similarity diagonal. The nonzero coefficients of
+$\ell_i$ force a common scalar $z_a$ on $U_a$. For color coefficients
+$h_i$ put $H_a=h_i h_{\bar i}$. The similarity on $v_i$ is
+$h_i z_a$ and $z_{-a}/z_a=H_a$. These conditions suffice. Restoring
+the leading scalar yields a connected torus.
+
+For the second tensor define
+\[
+ \alpha_a=5-a\sqrt5,\qquad
+ c_i=\frac{-12+7e_i+(2-e_i)f_i}{2}.
+\]
+Then $c_i c_{\bar i}=\alpha_a$, $\alpha_{-a}/\alpha_a=u_a^2$
+and $u_+u_-=-1$. On $U_a$ take $G_a$ with matrix
+$\left(\begin{smallmatrix}0&\alpha_a\\1&0\end{smallmatrix}\right)$
+in the basis $w_j+w_{\bar j},(w_j-w_{\bar j})/f_j$ for $j$
+of first sign $-a$. The basis is independent of the choice of $j$.
+Set $Y=x_0 I+\sum x_i M'_i$ with only the blocks
+\[
+ M'_{\bar i}|_{U_a}=c_i v_{\bar i}\ell_i G_a^{-1},
+ \qquad M'_{\bar i}v_i=\frac{G_{-a}w_i}{u_a c_{\bar i}} .
+\]
+Both tables descend. Geometrically take $x_i$ to $h_i$ times
+the mate basis vector, with $\prod h_i=-1$, and fix the leading
+vector. On the other two spaces take the same $D$, defined by
+\[
+ D|_{U_a}=\lambda_a G_a,\qquad
+ Dv_i=\lambda_a h_i c_i v_{\bar i},\qquad
+ \lambda_{-a}/\lambda_a=H_a/u_a .
+\]
+The ratio equations are consistent. Substitution gives
+$DM_iD^{-1}=h_i M'_{\bar i}$. The square on the planes has scalars
+$z_a=\lambda_a^2\alpha_a$ with ratio $H_a^2$, and its coefficients
+on $v_i$ are $H_a z_a$. Thus the square belongs to the stabilizer.
+The triple normalizes that stabilizer by its scalar description,
+so the two stabilizers coincide and all forward arrows are swaps.
+The entire projected coset consists, after normalization, of the
+mate permutation with product $-1$. Descent of the remaining linear
+equations gives precisely the same norm test as before.
+
+\subsection{A four-cycle on five by six by six}
+For comparison, let $A=\Q\oplus K$ and take $E\oplus K$ on each
+other site, with labels $p_a,v_i$. Set
+\[
+ X(q)=x_0 I+\sum_i x_i M_i,\qquad
+ M_i p_a=v_i,\quad M_i v_{\bar i}=q_i p_{-a}
+\]
+with omitted blocks zero. Starting at $q_i=1+e_i+f_i$ iterate
+$(Uq)_{\theta i}=q_i/u_a$. Then $U^2q=-q$. Take the four distinct
+entries $X(U^j q)$, $0\le j<4$, in that order.
+
+The determinant is $x_0^2(x_0^4-cP)$, with $c$
+the product of the two within-pair sums of $q$ and $P=\prod x_i$.
+It follows by eliminating the four $v$ coordinates. The sums
+are nonzero throughout. The linear factor and the quartic recover
+the monomial colors modulo $x_0$, and the terms of degree one
+in $x_0$ and three in distinct colors kill all shears. Normalize
+the leading scalar as before. The products in the two orders for
+distinct colors are proportional precisely for mates, with
+$M_{\bar i}M_i=(q_{\bar i}/q_i)M_iM_{\bar i}$.
+The four ratios are distinct throughout. They force the identity
+for stabilizers and $\theta$ for the forward cycle.
+Products for the two mate pairs give the two matrix units between
+the $p$ lines up to scale. These give their projectors, which
+isolate all arrows on multiplication by the slices. The directed
+graph is strongly connected, so the centralizer is scalar.
+
+Consequently for the stabilizer one has precisely the diagonal
+solutions with coefficients $d_{v_i}=h_i d_{p_a}$ and
+$d_{p_{-a}}/d_{p_a}=H_a$, restoring the free leading scalar.
+They form the same connected torus throughout. For the forward
+cycle use permutation $\theta$ on all labels, with
+$d_{v_i}=h_i d_{p_a}$ and $d_{p_{-a}}/d_{p_a}=H_a/u_a$.
+Direct substitution proves the four arrows simultaneously.
+The product must be $-1$ by consistency and the stabilizer
+description. Again the only test is whether $-1$ is a quartic norm.
+The small-site theorem excludes all formats with a site below
+five or two sites below six.
+
+\paragraph{Prescribing the permutation.}
+For lists allowing repetitions, these bounds give an exact
+existence test for each prescribed even-order permutation.
+If the order is divisible by four, some cycle has length divisible
+by four. Repeat the four entries around it and put zero on all
+other cycles. Otherwise alternate the swap pair on an even cycle
+and put zero elsewhere. The joint stabilizer and transporter are
+unchanged. The sharp minima are consequently $(5,6,6)$ in the
+first case and the two formats of Corollary~\ref{sharp} in the
+second. This last argument concerns permutations of list indices.
+It does not assert faithfulness on distinct entries for longer
+cycles.
+
+\paragraph{Coefficient file.}
+The accompanying \texttt{Swap-Arrays.csv} contains all 286 nonzero
+rational coefficients. The columns give the format, member (1 or 2),
+three zero-based indices and the exact coefficient. For 588 use
+$\Q\oplus K$ and two copies of $K\oplus K$ in the order $w,v$,
+with the last index an output. For 777 use $K\oplus E\oplus\Q$
+three times and contract all indices. Member 1 is $X$ or $t=1$.
+Running \texttt{python3 swap\_arrays.py} with SymPy independently
+rebuilds the file in memory, reverses all four basis changes and
+checks full support and Lie ranks modulo 59. The ranks are
+$148,148,142,142$ respectively. The option \texttt{--write}
+regenerates the file.
+
+\paragraph{Verification and provenance.}
+The new lower bound is the argument of Sections~\ref{grades}--4,
+using the companion's classification of projected tori. Section~\ref{general} treats the projected cosets separately. The
+examples are included from the same source. The exact checks
+\src{check_connected_permutation.py}{for the planes},
+\src{check_seven_swap.py}{for the seven-cube} and
+\src{check_permutation_groups.py}{for the order-four example}
+verify the displayed computations. No search over supports or
+bound on the output dimension is part of the lower bound.
+OpenAI Astra assisted with the proof, verification and drafting,
+and OpenAI Luna with dependency checks.
+
+\begin{thebibliography}{9}
+\bibitem{origin} J. Gray and N. Etz, \emph{The tensor origin of
+arithmetic}, \src{Tensor-Origin.tex}{companion manuscript},
+revision \href{https://github.com/Jason1649/Math/commit/52a29c14fca93c0aeaef5ff135ef8358aecc6e00}{52a29c14fca9},
+27 December 2026. See especially
+\src{descent.tex}{Descent through one site},
+\src{projected-forms.tex}{Projection of forms},
+\src{six-bound.tex}{Why side six cannot hide a swap},
+\src{six-site.tex}{All Hasse kernels with one six-dimensional site}
+and \src{dihedral.tex}{The least dihedral format}.
+\bibitem{milne} J. S. Milne, \emph{Class Field Theory},
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes},
+chapters on local class field theory and reciprocity.
+\end{thebibliography}
+\end{document}
