@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Cancellation before reduction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Cancellation before reduction}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Cen}{\operatorname{Cent}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\marka}{\operatorname{M}}
+\newcommand{\boxop}{\mathbin{\boxtimes}}
+\newcommand{\tri}[1]{\mathcal T(#1)}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\bvec}{\mathbf b}
+\newcommand{\avec}{\mathbf a}
+\newcommand{\wtm}{\mathfrak m}
+\newcommand{\ivec}{\mathrm i}
+\newcommand{\A}{\mathcal A}
+\newcommand{\rkf}{\operatorname{rank}}
+\title{Cancellation before reduction\\[4pt]\large Rectangular products, inseparable centers and arbitrary other tensors}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We decide whether the multiplication tensor of a finite-dimensional semisimple algebra cancels against all concise tensors over an arbitrary field. Use only the simple factors with separable centers. At a finite list of fields, form polynomials in matrix degrees weighted by characters of the restricted Brauer classes. Every polynomial must be nonzero. This differs from cancellation after killing radicals. The proof grades arbitrary absolute tensor blocks by the dimension of their centroid. In the reverse direction a single pair of split-residue local algebras becomes isomorphic over every member of any prescribed finite family of local algebras with inseparable residue fields. We extend the test to sums of rectangular matrix tensors with unrelated sizes and to arbitrary extra blocks with inseparable residue in the centroid.
+\end{abstract}
+
+\section{The test}\label{sec:main}
+A tensor is concise if all site flattenings are injective on the site duals. Isomorphisms allow independent invertible site maps in a fixed order. A multiplier $A$ on three sites cancels if
+\[
+                 A\otimes X\simeq A\otimes Y
+                       \ \Longrightarrow\ X\simeq Y
+\]
+for all nonzero concise $X,Y$. Products group matching sites. We even allow any number of exterior sites on which $A$ has dimension one. The two unknowns carry no algebra promise. Write $P_B$ for the bilinear multiplication tensor of an algebra $B$. All fields in this paper are arbitrary unless specified.
+
+Let $B=\prod_i S_i$ be nonzero semisimple over $k$. The simple factor $S_i$ has center $E_i$, degree $d_i$ over it, and class $\alpha_i\in\Br(E_i)$. Let $B_{\sep}$ be the product just over the $E_i/k$ separable. Fix a separable closure. Take the finite system of all composita $F$ of any subfamily of all images of the separable centers, including $k$ for the empty subfamily. For each $F$, let $\Lambda_F$ be the subgroup of $\Br(F)$ generated by the $\sigma_*\alpha_i$ over all embeddings $\sigma:E_i\hookrightarrow_k F$. It is finite since Brauer groups are torsion. For each complex character of this group form
+\begin{equation}\label{eq:criterion}
+             f_{F,\chi}
+                =\sum_{i}\sum_{\sigma:E_i\hookrightarrow_k F}
+                                      \chi(\sigma_*\alpha_i)\xx^{d_i},
+          \qquad \xx^d=\prod_{\ell\ {\rm prime}}x_\ell^{v_\ell(d)}.
+\end{equation}
+Thus $\xx^1=1$ and $\xx^{ab}=\xx^a\xx^b$. An empty sum is zero.
+
+\begin{thm}[Universal cancellation]\label{thm:main}
+For every finite-dimensional nonzero semisimple $B$ over any field, the following are equivalent.
+\begin{enumerate}
+\item $P_B$ cancels against all concise tensors, allowing exterior sites.
+\item $P_B$ cancels against multiplication tensors of finite-dimensional unital associative algebras.
+\item All the polynomials \eqref{eq:criterion} are nonzero.
+\end{enumerate}
+The last condition depends only on $B_{\sep}$. Given the incidence data of the fields and their class maps, it is a finite test. It can also be performed by rational linear equations.
+\end{thm}
+
+For context, \cite[Theorem 4.1]{Powers} gives a cancellation criterion over number fields for forms built geometrically from shared pairs and triples. Its elementary triple has a common edge degree and its group-ring inverse uses equality of period and index. We keep three potentially different degrees on each summand and work over all fields. The marks of \cite{Marks} concern multiplication followed by the semisimple quotient. No such quotient is taken in Theorem \ref{thm:main}. This distinction can change the answer even for a multiplier with only two simple factors.
+
+\subsection{A comparison where the answers differ}\label{sec:diff}
+Let $k=\F_3((t))$, $E=k(t^{1/3})$, and take the quaternion division algebra $H$ of invariant $1/2$ over $k$. It remains division over the degree-three extension $E$ by restriction and corestriction (or the local invariant formula). Put
+\[
+                B=\Mat_2(k)\times H_E,\qquad
+                X=\Mat_2(E),\quad Y=H_E
+\]
+as $k$-algebras. Only the split summand of $B$ occurs in \eqref{eq:criterion}, so $P_B$ cancels. Yet $X\not\simeq Y$ and the two products with $B$ have isomorphic semisimple quotients. Indeed $E\otimes_k E\simeq E[u]/(u^3)$ and $H_E\otimes_E H_E\simeq\Mat_4(E)$. The products in order are
+\begin{align*}
+      B\otimes_k X&=\Mat_4(E)\times\Mat_2(H_E)[u]/(u^3),\\
+      B\otimes_k Y&=\Mat_2(H_E)\times\Mat_4(E)[u]/(u^3)
+\end{align*}
+up to isomorphism. Here $H_E$ is obtained from $k$, so the two actions of $E$ in the thickened product pose no identification issue. Passing to the semisimple quotient forgets which summand has been thickened.
+
+\section{Rectangles and other blocks}\label{sec:rect}
+For a finite extension $E/k$ and $\alpha\in\Br(E)$, let $\D$ be its central division algebra of degree $h$. For $\avec=(a,b,c)$ positive and divisible componentwise by $h$, write $\tri{E,\avec,\alpha}$ for the following bilinear map over $k$, using restriction of the spaces:
+\[
+   \Mat_{a/h,b/h}(\D)\ \times\ \Mat_{b/h,c/h}(\D)
+                 \ \longrightarrow\ \Mat_{a/h,c/h}(\D),\qquad
+                              (X,Y)\longmapsto XY .
+\]
+Its dimensions over $E$ are $ab,bc,ac$. For $a=b=c$ this is multiplication in a simple algebra. For $T:U\times V\to W$ concise define its centroid by the triples of endomorphisms satisfying
+\[
+             T(rx,y)=T(x,sy)=uT(x,y)
+             \quad (r,s,u)\in\End U\times\End V\times\End W.
+\]
+The centroid is commutative, acting on all three spaces. This also makes $T$ bilinear over the centroid.
+
+\begin{thm}[Rectangular test]\label{thm:rect}
+Let $A=A_0\oplus A_1$ be a nonzero direct sum on the three sites.
+\begin{itemize}
+\item $A_0$ is a sum of tensors $\tri{E_i,\avec_i,\alpha_i}$ with $E_i/k$ separable.
+\item $A_1$ is a sum of any concise blocks, each with local centroid having residue field inseparable over $k$.
+\end{itemize}
+Either sum may be empty. Use the same field and character system for $A_0$ alone. Replace $\xx^{d_i}$ in \eqref{eq:criterion} by $\xx^{a_i}\mathbf y^{b_i}\mathbf z^{c_i}$ using disjoint variables for the three degrees. Then all three conditions of Theorem \ref{thm:main}, with $A$ as multiplier, are equivalent. Sufficiency still holds if the hypothesis on $A_1$ is weakened to the condition that every geometric centroid block of $A_1$ has dimension greater than one as a centroid algebra.
+\end{thm}
+
+We recall three facts which locate the hypotheses.
+\begin{enumerate}
+\item A rectangle has centroid $E$. For the first and output sites, a pair of $k$-linear maps with $(rX)Y=u(XY)$ is common left multiplication by a matrix over $\D$. To check this, take $Y$ with a single $1$ in position $(j,l)$. The $j$-th column of $rX$ is determined just by the $j$-th column of $X$. Its rule agrees with that of $u$ on the $l$-th column, for all $j,l$. Vary the entry of $Y$ in $\D$ to see that this common column map is right $\D$-linear. The centroid is central in this pair algebra by transporting its action to the second input. Conversely $E$ acts throughout.
+\item For two rectangles over the same center, the tensor product over it multiplies the three degrees and adds the classes. Tensor the matrix entries, write the tensor product of the division algebras as a matrix algebra over the new division algebra, and group the matrix indices. Over $k$ for separable centers, first separate the field factors of the tensor product of the centers. Bilinearity over that product makes the cross terms zero. The result is the sum of the corresponding rectangles after extension to each field factor.
+\item For $E=k$ each rectangle cancels even with exterior coefficients fixed. Multiply it by the rectangle with the same degrees and opposite class. By the product rule it suffices to cancel a split rectangle. The entries of ordinary rectangular multiplication identify it with the product of three pair diagonals of dimensions $a^2,b^2,c^2$ for the combined rectangle. A pair diagonal repeats a tuple of matrices in simultaneous direct sum, with every other index treated as a coefficient. Krull--Schmidt for this finite quiver representation cancels the multiplicity, exactly as in \cite[Theorem 5.1]{Div}. If changes at the remaining sites are allowed, first absorb them in one input, then restore them.
+\end{enumerate}
+In particular Theorem \ref{thm:rect} implies Theorem \ref{thm:main}.
+
+\section{Dividing a list of arbitrary blocks}\label{sec:division}
+Fix a field $F$ and a finite subgroup $\Lambda\le\Br(F)$. Retain an arbitrary fixed coefficient space for all the exterior indices, with no changes on that space. Call a concise block \emph{absolute} if its three-site centroid, computed with these coefficients, has no nontrivial idempotents over an algebraic closure. Consider the free rational vector space $V$ on their isomorphism classes. For $\alpha\in\Lambda$ and an admissible degree triple $\avec$, let $L_{\avec,\alpha}$ adjoin $\tri{F,\avec,\alpha}$ to a block. Products are coordinatewise in the degree triple:
+\[
+                    L_{\avec,\alpha} L_{\bvec,\beta}
+                                  =L_{\avec\bvec,\alpha+\beta}.
+\]
+Indeed Section \ref{sec:rect} gives the tensor rule. An absolute block remains absolute. The centroid multiplies, and that of an attached rectangle is just the ground field. For the multiplication assertion write $L_i(T)$ for the image of all endomorphisms acting at site $i$. The centroid with the given coefficient space is their intersection for the three sites. After regrouping each image is a tensor product of images, and intersections of these paired subspaces multiply by ordinary linear algebra \cite[Lemma 2.1]{Div}. Transport between distinct sites reverses multiplication when all three are treated as tensor factors, which also proves commutativity.
+
+\begin{lem}[Division with mixed degrees]\label{lem:division}
+An operator $\sum_{\avec,\alpha}m_{\avec,\alpha} L_{\avec,\alpha}$ with finite rational coefficients is injective on $V$ if every character polynomial of its coefficients is nonzero.
+\end{lem}
+\begin{proof}
+Let $D$ be the rational polynomial ring on the three families of prime variables, acting by all split operators $L_{\avec,0}$. Every nonzero polynomial acts injectively. In fact a split operator induces an injection of block classes by pair cancellation. It multiplies the ordered triple of site dimensions by
+\[
+                        \delta(a,b,c)=(ab,bc,ac),
+\]
+which uniquely determines the positive triple. Take the lexicographically largest dimension triple with nonzero component in a given vector, and the largest $\delta$ among polynomial terms. If $u\le u_0$ is a block dimension and $v\le v_0$ a split dimension in these two independent lists, then $uv\le u_0v\le u_0v_0$, strictly if either comparison is strict. Each step multiplies by a \emph{fixed} positive triple in lexicographic order. The term $u_0v_0$ occurs because the expansion uses the full Cartesian product of the lists. It therefore receives only the largest block component acted on by the single largest split operator, and the split operator preserves linear independence of its images. This proves the assertion.
+
+Consequently $V$ injects into $K\otimes_D V$ for $K=\operatorname{Frac}D$. Choose a common admissible triple $\bvec$ for all elements of $\Lambda$ by taking a common multiple of their indices. On this localized vector space put
+\[
+                         U_\alpha=L_{\bvec,0}^{-1}L_{\bvec,\alpha}.
+\]
+These operators represent $\Lambda$ by the product rule. Every $L_{\avec,\alpha}$ equals $L_{\avec,0}U_\alpha$ there, by multiplying through by $L_{\bvec,0}$. Thus our sum acts by an element of $K[\Lambda]$. This element is invertible, since after adjoining the character values every Fourier coordinate is nonzero. Invertibility descends by the determinant of its regular action. Injectivity follows on $V$.
+\end{proof}
+
+\section{Why thicker centroids do not spoil sufficiency}\label{sec:thick}
+Absorb any exterior changes in one unknown and fix the combined exterior space. For a tensor $T$ take the primitive idempotents of its three-site centroid over a separable closure. They already give the geometric decomposition. Indeed the residue fields of finite local algebras over a separably closed field are purely inseparable, and a purely inseparable field tensored with the algebraic closure is local. Quotienting by a nilpotent ideal does not affect idempotents in a commutative Artin algebra. The idempotents therefore form a finite Galois set, even for imperfect $k$. They decompose the tensor as a direct sum on the three sites, because unequal idempotents at different sites annihilate the same component.
+
+For every finite separable $F/k$ inside the chosen separable closure form a record $v_F(T)$, the sum of the $F$-isomorphism classes of its absolute blocks whose idempotents are fixed over $F$. Use the actual blocks over $F$ and retain the exterior coefficients. These records determine $T$ by the argument of \cite[Lemma on absolute blocks]{Powers}. For clarity, take a finite Galois extension splitting the two finite idempotent sets being compared. Visit its subgroups from largest order to smallest and take $F$ to be their fixed fields. At each subgroup the orbits already identified account for all points fixed by a larger subgroup. Of the remaining points fixed here each has stabilizer exactly the current subgroup. Match one such point with a point carrying the same block over $F$. Transport that isomorphism to its orbit, which is well defined since the source point, target point and map are defined over $F$. Remove this whole matched orbit from all subsequent comparisons. Repetition and descent give the conclusion.
+
+Grade each record by the positive integer $r$ equal to the dimension of the centroid of its block over $F$. Ranks of the linear equations defining the centroid do not change on extension. Geometrically the centroid algebras of absolute blocks are local with residue the algebraically closed field. Their tensor product is local (the sum of the two maximal ideals is nilpotent with quotient the field). Hence primitive geometric idempotents in a tensor product correspond to pairs, the Galois action is diagonal, and
+\begin{equation}\label{eq:grade}
+                      r(T_i\otimes T'_j)=r(T_i)\,r(T'_j).
+\end{equation}
+In particular a pair is fixed if and only if both entries are. A block with local centroid and inseparable residue over $k$ gives only grades greater than one. After geometric extension even its residue field has dimension equal to the inseparable degree on each geometric component.
+
+\begin{proof}[Sufficiency in Theorem \ref{thm:rect}]
+The character test for $A_0$ persists at every finite separable $F/k$. Take the compositum in $F$ of the listed center images that it contains. All embeddings occur there, and characters pull back along restriction \cite[Section 3]{Marks}. At this $F$ the grade-one part of $A$ therefore acts injectively on the record of an unknown by Lemma \ref{lem:division}. Its fixed blocks are exactly the rectangles in the mark. If $v_F(X)-v_F(Y)$ is nonzero, take its lowest nonzero grade. Only this grade acted on by $A_0$ contributes to the corresponding grade of the product difference, by \eqref{eq:grade}. It cannot vanish. Thus an isomorphism of products implies equality of every record, which proves the desired isomorphism.
+\end{proof}
+
+The argument with the lowest grade applies to any additional blocks of geometric centroid dimension greater than one. To prove necessity one needs a way to make their contributions disappear. We now give such an operation for inseparable residue fields.
+
+\section{One pair for a whole family of inseparable residues}\label{sec:pair}
+
+\begin{thm}[Simultaneous local witnesses]\label{thm:local}
+Let $C_1,\ldots,C_m$ be a nonempty finite family of finite-dimensional commutative local $k$-algebras with residue fields $K_j$ inseparable over $k$. There are commutative local $k$-algebras $P,Q$ of equal dimension, both with residue $k$, such that
+\begin{enumerate}
+\item $P\otimes C_j\simeq Q\otimes C_j$ as $C_j$-algebras for every $j$,
+\item $P$ and $Q$ remain nonisomorphic after \emph{every separable algebraic extension} of $k$.
+\end{enumerate}
+In particular no common nontrivial subextension in the $K_j$ is required, and no coefficient field inside $C_j$ needs to be given.
+\end{thm}
+
+\begin{proof}
+Write $p=\operatorname{char}k>0$. Separability is exactly the condition that adjoining purely inseparable scalars does not create a dependence, as used in the scalar step of \cite{Lech}. Here we exploit a dependence at the very first Frobenius power. For an inseparable finite $K/k$ the multiplication map
+\[
+                 k\otimes_{k^p}K^p\ \longrightarrow\ K
+\]
+has nonzero kernel. Indeed the source has $k$-dimension $[K:k]$ and the image $kK^p$ is proper. If $K=kK^p$ then $K=kK^{p^h}$ for every $h$, while sufficiently large powers of all the generators are separable over $k$. This would make $K/k$ separable.
+
+For each $j$ we thus have a finite $k^p$-independent list of elements of $k$ becoming dependent over $K_j^p$. Take the sum $V$ of the $k^p$-spans of these lists inside $k$ and let $r=\dim_{k^p}V$. For each $j$ the natural map $V\otimes_{k^p}K_j^p\to K_j$ has a nonzero kernel. There is one hyperplane $H\subset V$ over $k^p$ whose image spans the full image for every $j$. In fact choose a nonzero vector from each kernel. A defining functional for $H$ must avoid vanishing on these finitely many vectors after scalar extension. Each bad set is a proper $k^p$-linear subspace of the dual since a coordinate functional can detect its vector. The field $k^p$ is infinite, as $k$ is imperfect.
+
+Take a basis $\avec=(a_1,\ldots,a_r)$ of $V$ and a basis of $H$ padded by a last zero $\bvec=(b_1,\ldots,b_{r-1},0)$. They have the same $K_j^p$-span. Thus, viewing them as rows, there is an invertible matrix $M_j$ over $K_j$ such that
+\begin{equation}\label{eq:row}
+                      \avec M_j^{[p]}=\bvec
+\end{equation}
+where brackets mean entrywise powers. Indeed the two surjections from $(K_j^p)^r$ onto the common image differ by an invertible change of variables over $K_j^p$. Lift $M_j$ arbitrarily to $\widetilde M_j$ over $C_j$ (unit determinant). Take $s\ge0$ so that $p^s$-th powers kill all their maximal ideals, and put $q=p^{s+1}$. Then, setting $\avec'=\avec^{[p^s]}$, $\bvec'=\bvec^{[p^s]}$, one has
+\begin{equation}\label{eq:lift}
+                       \avec'\widetilde M_j^{[q]}=\bvec'
+                            \quad\text{over }C_j.
+\end{equation}
+Indeed the error in a lift of \eqref{eq:row} belongs to the maximal ideal. The higher Frobenius removes it.
+
+For a nonzero row $\mathbf c\in k^r$ define the local algebra
+\begin{equation}\label{eq:algebra}
+ \A_q(\mathbf c)= k[X_1,\ldots,X_r]\Big/
+     \left((X_1,\ldots,X_r)^{q+1},\
+                \sum_i u_i X_i^q\ \text{for all }\mathbf c\,u=0\right),
+                 \qquad u\in k^r.
+\end{equation}
+It has dimension $\binom{q+r}{r}-r+1$, residue $k$, and the pure powers are $X_i^q=c_i z$ for a common nonzero $z$ of degree $q$. Mixed monomials through that degree remain free. Set $P=\A_q(\avec')$ and $Q=\A_q(\bvec')$. Substitution of the columns of $\widetilde M_j$ as linear forms in $P\otimes C_j$ gives a map from $Q\otimes C_j$ by \eqref{eq:lift}. Invertibility of the matrix and equality of the two free ranks give an isomorphism.
+
+Finally the entries of $\avec'$ remain independent over $k^q$ by injectivity of Frobenius and the original independence. For any separable algebraic $F/k$ they stay independent over $F^q$, since $F^q/k^q$ is separable and $k/k^q$ purely inseparable. Thus over $F$ every element of the maximal ideal of $P_F$ with nonzero linear part has nonzero $q$-th power. In $Q_F$ the last generator has $q$-th power zero. The linear part is intrinsic as reduction modulo the square of the maximal ideal. This distinguishes the algebras.
+\end{proof}
+
+\begin{cor}\label{cor:kill}
+If $T$ is a concise three-site tensor with centroid $C_j$, then
+\[
+                            T\otimes P_P\simeq T\otimes P_Q .
+\]
+\end{cor}
+\begin{proof}
+Write $T$ as a $C_j$-bilinear map. Its product with the multiplication tensor of $P$ is the extension of this map to $C_j\otimes P$, since $U\otimes_{C_j}(C_j\otimes P)\simeq U\otimes_k P$ on each space, with the analogous formula for $Q$. The algebra isomorphism induces the required three site maps.
+\end{proof}
+
+\paragraph{Explicit simultaneous witnesses.}
+Take $k=\F_2(u,v)$, $K_1=k(\sqrt u)$, $K_2=k(\sqrt v)$ and the rows $(1,u,v)$, $(1,u+v,0)$. For the first field take columns $e_1,e_2+e_3,\sqrt u\,e_1+e_2$ and for the second take $e_1,e_2+e_3,\sqrt v\,e_1+e_3$. These satisfy \eqref{eq:row}. With $q=2$ we obtain two eight-dimensional algebras. Replace the fields by $C_1=k[t]/((t^2-u)^2)$ and $C_2=k[t]/((t^2-v)^2)$. The lifted columns using $t$ and the squared rows satisfy \eqref{eq:lift} with $q=4$. The two $k$-algebras now have dimension $33$.
+
+\section{Combining the two failures}\label{sec:necessary}
+Suppose the test in Theorem \ref{thm:rect} fails. First assume $A_0\ne0$.
+
+\begin{lem}\label{lem:rectw}
+There exist nonisomorphic nonzero separable $k$-algebras $U,V$ such that
+\[
+                   A_0\otimes P_U\simeq A_0\otimes P_V .
+\]
+\end{lem}
+\begin{proof}
+We spell out the adaptation of the integral mark argument \cite[Theorem 4.1]{Marks}. For formal sums of the listed separable rectangles take the mark at a field $F$ to be the sum, over embeddings of their centers into $F$, of the degree monomial times the class in the group ring of $\Lambda_F$. These marks multiply by Section \ref{sec:rect}. They separate the formal sums by induction on center degree. Subtract the contributions of smaller centers. The coefficient for a degree triple and class now gives the multiplicity of the corresponding $k$-type times the order of the class stabilizer in $\Aut_k(F)$. We need only that equality of the formal types gives isomorphic direct sums, which follows by construction.
+
+At a failing $F$ let $Z$ be the nonempty set of characters with zero polynomial, and put
+\[
+          w=\sum_{\beta\in\Lambda_F}
+                           \bigg(\sum_{\chi\in Z}\chi(-\beta)\bigg)[\beta].
+\]
+It is integral and invariant under $\Aut_k(F)$ by cyclotomic and field conjugation. Its Fourier transform is $|\Lambda_F|$ on $Z$ and zero elsewhere. Choose $d$ divisible by the indices in $\Lambda_F$. Prescribe the square mark $[d]w$ here and at the conjugate positions and zero at all other fields in the finite system. Some positive integer multiple is the mark of a nonzero formal difference of separable algebras $U-V$ by the integral image theorem \cite[Theorem 3.1]{Marks}. Indeed that theorem clears the finite stabilizer divisibilities after subtraction, and only the degree $d$ is used.
+
+Upon replacing $[d]$ by $\xx^d\mathbf y^d\mathbf z^d$, this table kills the rectangular marks of $A_0$. By separation of the formal sums the positive and negative parts yield the asserted isomorphism. Both parts occur because $A_0$ is nonzero, and the two algebras differ since the table is nonzero.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem \ref{thm:rect}]
+If $A_1=0$ use Lemma \ref{lem:rectw} directly. If $A_0=0$ take $P,Q$ of Theorem \ref{thm:local} for the centroids of the blocks of $A_1$. Corollary \ref{cor:kill} yields the failure. Otherwise use both constructions. Take the two algebras
+\begin{equation}\label{eq:combine}
+     X=(U\otimes P)\times(V\otimes Q),\qquad
+     Y=(U\otimes Q)\times(V\otimes P).
+\end{equation}
+For $A_0$ the products match by permuting $U,V$ with the other factor fixed. For $A_1$ they match by permuting $P,Q$ with the other factor fixed. Hence the full products of tensors are isomorphic.
+
+To see $X\not\simeq Y$, take a simple factor $S$ of $U$ or $V$ with center $E$. The center of $S\otimes P$ is $E\otimes P$, local with residue $E$. Indeed commuting with $S$ is a linear system over $k$ and $P$ is commutative. The analogous facts hold for $Q$. The primitive central factors of \eqref{eq:combine} from $P$ and those from $Q$ are distinguished by the $q$-power property on the maximal ideal of the center, since $E/k$ is separable. Keeping the $P$-factors and reducing modulo their radicals recovers $U$ on the first side and $V$ on the second. They are nonisomorphic. Finally an isomorphism of unital associative multiplication tensors gives an algebra isomorphism by the unit argument of \cite[\S1]{Corners}. Thus the displayed failure already occurs among such tensors. This proves necessity and finishes both cancellation theorems.
+\end{proof}
+
+The residue requirement in Theorem \ref{thm:local} has two separate roles. It makes \eqref{eq:lift} possible, and it lets the $P$-part of \eqref{eq:combine} retain all original division algebras on reduction. Merely making two fields isomorphic over the given extensions need not preserve those division algebras.
+
+\section{Exact checks and a boundary of the argument}\label{sec:checks}
+The two examples of Section \ref{sec:pair} are implemented in \texttt{inseparable\_witnesses.py}. The code works in the polynomial quotient over $\F_2$ with $u,v$ formal and $t^q=u^{q/2}$ or $v^{q/2}$. Testing only by evaluating $u,v$ in finite fields would lose their independence modulo squares. The formulas require no denominators. The verifier \texttt{check\_inseparable.py} tests the maps both ways on every basis vector and every ordered pair, giving $4\,612$ product checks. It also verifies that the quadratic error $t^2-u$ or $t^2-v$ remains nonzero in the thicker example and has square zero.
+
+For two rational rectangular blocks take all degrees in $\{1,2,3,4\}$ and either a split label or a fixed quaternion label wherever admissible. Among $2\,628$ unordered pairs with repetitions, the sign test fails for eight. For each pair the program compares the actual lists after multiplication by each of the two square degree-two labels. Precisely the eight predicted pairs give equality. These are checks of the block arithmetic, independent of the proof for arbitrary unknown tensors.
+
+The lowest-grade proof leaves open multipliers whose centroid has only thick geometric blocks with \emph{separable} residue. Even for the dual numbers a different proof is needed. There is a concrete reason the reverse proof stops here. An isomorphism $P\otimes C\simeq Q\otimes C$ over a local $C$ with residue $k$ already gives $P\simeq Q$ by reduction. An unmarked isomorphism of tensor products would allow the distinguished copy of $C$ to move.
+
+\begin{thebibliography}{99}
+\bibitem{Div} \href{https://github.com/Jason1649/Math/blob/4c67d3d9c0154676af9d716942274fffc4d44674/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex\#L65}{Divisors of shared tensors}, Lemma 2.1 and \href{https://github.com/Jason1649/Math/blob/4c67d3d9c0154676af9d716942274fffc4d44674/research/tensor-galois/tensor-divisors/Tensor-Divisors.tex\#L135}{Theorem 5.1}.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex\#L114}{Cancellation and equal powers}, Sections 4--6.
+\bibitem{Marks} \href{https://github.com/Jason1649/Math/blob/42b3d52a7825f67bf5c0107739195bda51d0c67e/research/tensor-galois/tensor-forms/Tensor-Marks.tex\#L162}{Integral coordinates for tensor products}, Theorems 3.1 and 4.1.
+\bibitem{Corners} \href{https://github.com/Jason1649/Math/blob/ff7b1a48969f4dc24a23bf1629bfc17fac68b6cb/research/tensor-galois/tensor-forms/Tensor-Corners.tex\#L76}{Recognizing a semisimple quotient}, Section 1.
+\bibitem{Lech} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Lechs-multiplicity-conjecture-September-23-2026/build/sections/lengths.tex\#L180}{Lech's multiplicity conjecture}, 23 September 2026, linear disjointness at a root extension.
+\end{thebibliography}
+\end{document}

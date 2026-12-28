@@ -118,3 +118,7 @@ Part of the `eidetic-arithmetic` release series.
 
 
 - [Common algebra quotients by three simultaneous ranks (28 December 2026)](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/COMMON-QUOTIENTS-2026-12-28.md): exact common-quotient characterization for ordered unital tensors with a common output subspace and retained axes; maximal accepted rank detects algebra isomorphism, and finite-field counts compare nonsemisimple quotients. Includes proof and independently reproduced finite binary diagnostics; no arbitrary-field search algorithm claimed.
+
+## Unmarked tensor cancellation and enriched algebra comparison — 28 December 2026 UTC
+
+[Research-draft guide, exact source and verification scope](research-drafts/tensor-orbit-and-arithmetic-2026-12-27/unmarked-cancellation-2026-12-28/README.md). Earlier editions are preserved; no external referee or new kernel certification is implied.

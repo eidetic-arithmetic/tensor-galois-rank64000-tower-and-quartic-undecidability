@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Recognizing semisimple quotients}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Recognizing semisimple quotients}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ssq}[1]{\overline{#1}}
+\newcommand{\pack}{\mathsf C}
+\newcommand{\ratepack}{\mathsf Z}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\wtm}{\mathfrak m}
+\newcommand{\newC}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\boxop}{\mathbin{\boxtimes}}
+\newcommand{\dimk}{\dim_k}
+\newcommand{\Isoa}{\operatorname{Aut}_k}
+\newcommand{\om}{\omega}
+\title{Recognizing a semisimple quotient\\[4pt]\large A positive pairing from unlabelled cuts of three tensors}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two multiplication tensors, take each times its opposite and one times the other's opposite. A list of fewer than $1.645D$ pairs of integer thresholds, with $D$ a dimension bound, detects whether the two semisimple quotients are isomorphic over the ground field. Each reading counts how many disjoint flags of corners can pass two minimum matrix-rank tests. No basis of the center, simple factor, extension of scalars or external comparison algebra is needed. The first discrepancy is a positive weighted sum of squares. The argument includes inseparable centers and gives a positive trace on a ring of tensor products. We give linear lower bounds on the number of threshold settings, even with adaptive observations, and an independent construction with the asymptotic prices of symmetric subset convolution.
+\end{abstract}
+
+\section{The comparison}\label{sec:comparison}
+Take a field $k$, and finite-dimensional unital associative $k$-algebras $A,B$. A site is one of the spaces of a bilinear map $U\times V\to W$. The input tensors are their multiplications, allowing independent changes on all three sites with the order fixed. The comparison in this paper uses only the tensors
+\begin{equation}\label{eq:three}
+                 A\otimes A^\op,\qquad B\otimes B^\op,\qquad
+                                 A\otimes B^\op .
+\end{equation}
+Here the display names the corresponding products. The opposite interchanges the input sites and the tensor product groups corresponding sites.
+
+\paragraph{Which information is free?}
+One may normalize by two invertible slices. For a tensor $T$ as above, take $u\in U$ and $v\in V$ such that $L_u=T(u,-)$ and $R_v=T(-,v)$ are invertible. On $W$ use
+\[
+               x\cdot y=T(R_v^{-1}x,L_u^{-1}y).
+\]
+Such choices exist by the unit promise. In algebra coordinates $u,v$ are units since the one-sided multiplications are bijective. The new law is $x(uv)^{-1}y$ and left multiplication by $(uv)^{-1}$ identifies it with the original law. This is the ordered unit argument of \cite{Spectra,Questions}. No choice is recorded.
+
+Within such a normalized tensor $R$, allow an idempotent $f$ and restrict both inputs and the output to the image of $x\mapsto fxf$. This is the corner $fRf$. For $f\ne0$ put
+\begin{equation}\label{eq:q}
+ q_R(f)=\min_{0\ne\lambda\in(fRf)^\vee}
+             \rk_k\big[(x,y)\mapsto\lambda(xy)\big]_{x,y\in fRf}.
+\end{equation}
+Write $g\le f$ if $gf=fg=g$. Two idempotents are orthogonal if both products are zero. For positive integers $v,t$ the single returned integer $\pack_{v,t}(R)$ is the maximum number of flags $0\ne g_i\le f_i$ of idempotents with the $f_i$ pairwise orthogonal and
+\begin{equation}\label{eq:flag}
+                         q_R(g_i)\le v,\qquad q_R(f_i)\ge tv .
+\end{equation}
+Zero flags are always admissible. All witnesses are forgotten. The settings, locations of the three input tensors, and size bound are public. Searching, testing orthogonality, restricting, and taking extrema are free. A setting returns the three counts for \eqref{eq:three}. These costs measure information. For example, the second inequality in \eqref{eq:flag} quantifies over \emph{every} nonzero output functional. No running-time bound for implementing the oracle over $k$ is implicit.
+
+Write $\ssq A=A/\rad A$ for the quotient by the Jacobson radical and, for a numerical function $F$, set
+\begin{equation}\label{eq:comparison}
+      \partial_{A,B} F =
+        F(A\otimes A^\op)+F(B\otimes B^\op)-2F(A\otimes B^\op).
+\end{equation}
+\begin{thm}[Ground-field comparison]\label{thm:main}
+Over every field, for $D\ge\max(\dimk A,\dimk B,1)$, take
+\begin{equation}\label{eq:settings}
+               (v,t)=(e,d^2),\qquad e,d\ge1,\quad ed^2\le D .
+\end{equation}
+Order first by increasing $e$, then by decreasing $d$. The following hold.
+\begin{enumerate}
+\item $\ssq A\simeq\ssq B$ if and only if $\partial_{A,B}\pack_{e,d^2}=0$ at every setting. In that case the three counts agree at \emph{every} positive integer setting.
+\item If the quotients differ, the first nonzero discrepancy is positive. Its two indices and value are given explicitly by \eqref{eq:norm} below.
+\item Fewer than $\pi^2D/6$ settings suffice. A deterministic procedure using these flag counts at arbitrary positive integer settings, allowed to adapt each query, can require $D-O(\sqrt D)$ settings. For semisimple inputs alone it can require $D/2-O(\sqrt D)$, even with equal dimensions given.
+\end{enumerate}
+\end{thm}
+
+In the semisimple case this decides equivalence of the two input tensors. In general the equivalence detected is precisely isomorphism of the semisimple quotients. For example $k[x]/(x^4)$ and $k[x,y]/(x^2,y^2)$ are indistinguishable and have the same dimension, although their radical nilpotency indices are four and three respectively.
+
+Part I \cite{I} recovers finite \'etale algebras with marks after varying the field. The coloured marks in \cite{Powers} record fixed points and the Brauer classes attached to them. Here we ask for a comparison over a single field with neither the marks nor the Brauer classes supplied. The construction arose from a collision of two rates in \cite{Recovery}. Section \ref{sec:prices} gives the version using those rates directly.
+
+\section{The exact count for a flag}\label{sec:count}
+
+By Artin--Wedderburn write
+\[
+             \ssq R=\prod_i\Mat_{n_i}(\D_i),\qquad s_i=\dimk\D_i
+\]
+with $\D_i$ division algebras. For $f^2=f$ let $a_i(f)$ be the rank of its image in the $i$-th matrix factor over $\D_i$. The description is used for the proof only.
+
+\begin{lem}\label{lem:slice}
+For $f\ne0$ one has
+\begin{equation}\label{eq:min}
+           q_R(f)=\min_{i:a_i(f)>0} a_i(f)s_i .
+\end{equation}
+In particular the minimum rank need not be the dimension of the corner.
+\end{lem}
+\begin{proof}
+Let $S=fRf$. The image of $x\mapsto(y\mapsto\lambda(xy))$ in $S^\vee$ is a nonzero right $S$-module, with $(\phi\cdot z)(y)=\phi(zy)$. Its dimension is at least that of the smallest simple right module. The image of $S$ in $\ssq R$ is the corresponding corner, a product of matrix algebras of positive sides $a_i(f)$. The kernel is nilpotent, so this is the semisimple quotient of $S$. Its smallest simple dimension is the right hand side of \eqref{eq:min}.
+
+To attain that dimension, project to a minimizing factor, take entry $(1,1)$ and apply a nonzero $k$-linear functional on $\D_i$. The pairing of a row with a column has rank $a_i(f)s_i$, since the pairing $(x,y)\mapsto\lambda_0(xy)$ on a division algebra is nonsingular for every nonzero functional $\lambda_0$. This argument includes purely inseparable centers.
+\end{proof}
+
+\begin{prop}[Exact packing]\label{prop:packing}
+For all $v,t\in\pos$,
+\begin{equation}\label{eq:packing}
+              \pack_{v,t}(R)
+                   =\sum_{i:s_i\le v}
+                          \left\lfloor\frac{n_i}{\lceil tv/s_i\rceil}\right\rfloor .
+\end{equation}
+In particular these functions are additive on direct products, unchanged by passing to the opposite, and unchanged by factoring out a nilpotent ideal.
+\end{prop}
+\begin{proof}
+Choose an index attaining the minimum for $g$ in each flag. Then $s_i\le v$, $a_i(f)>0$, and \eqref{eq:min} forces $a_i(f)\ge\lceil tv/s_i\rceil$. Orthogonal idempotents have independent images. Charging the flag to that one index gives the upper bound, even if a flag meets several factors.
+
+For the converse take disjoint groups of $\lceil tv/s_i\rceil$ diagonal idempotents in each indicated factor, using one member for $g$ and their sum for $f$. The full orthogonal family lifts through the radical. To see this directly, if a lift $x$ is idempotent modulo $I$, then $3x^2-2x^3$ has the same image and is idempotent modulo $I^2$ by the polynomial identity for its defect. Iterate since the radical is nilpotent. Lift successive entries inside the complementary corner of the previously lifted sum. All the ranks in \eqref{eq:min} are preserved, proving attainability.
+\end{proof}
+
+A flag can thus expose a small constituent without specifying which other constituents there are. Both parts of the flag matter. The small one selects a factor, and the large one must allocate sufficient dimension \emph{in that very factor}. A lower bound merely on the total dimension of $fRf$ would allow spending the extra dimension somewhere else.
+
+\section{The first discrepancy}\label{sec:diag}
+A simple factor $S$ is central simple of degree $d_S$ over its center $E_S$. Set $e_S=[E_S:k]$, $\alpha_S=[S]\in\Br(E_S)$. Thus $\dimk S=e_S d_S^2$. Two factors are isomorphic over $k$ exactly when the degrees match and there is a $k$-isomorphism of centers transporting the Brauer classes. Define
+\[
+               w_S=\big|\{\sigma\in\Isoa(E_S):
+                                      \sigma_*\alpha_S=\alpha_S\}\big| .
+\]
+The weight counts field automorphisms only, and is always positive.
+
+We use direct product as addition and set
+\[
+                    S\boxop T=\ssq{S\otimes_k T}
+\]
+for semisimple classes. This product is associative and distributive. Indeed if $I,J$ are nilpotent ideals, then $I\otimes T+S\otimes J$ is nilpotent by expanding powers. Thus intermediate semisimple quotients leave the final quotient unchanged. The additive group completion $\RR_k$ is free abelian on the simple classes. The opposite is an involution $X\mapsto X^*$ on this commutative ring.
+
+\begin{lem}[Smallest possible center]\label{lem:center}
+For simple $S,T$ every constituent of $S\boxop T^\op$ has center $L$ with
+\[
+                   [L:k]\ge\max(e_S,e_T).
+\]
+The constituents have degree $d_Sd_T$ over $L$. When $e_S=e_T=e$, the constituents with $[L:k]=e$ correspond one to one to $k$-isomorphisms $\sigma:E_T\to E_S$. Their classes, in $E_S$ coordinates, are $\alpha_S-\sigma_*\alpha_T$.
+\end{lem}
+\begin{proof}
+The finite commutative algebra $E_S\otimes_k E_T$ modulo its nilradical is a product of residue fields. The nilradical extends to a nilpotent ideal. Reduction over each residue field is the tensor product of the two corresponding central simple algebras there, with the second reversed. It is central simple of the indicated degree. This also proves that the reduction is the whole semisimple quotient. Both centers embed into every such $L$. At equal degrees $e$ both embeddings are isomorphisms, and identifying $L$ by the first gives the second map $\sigma$. Conversely the map $x\otimes y\mapsto x\sigma(y)$ gives a residue field of that degree. Distinct $\sigma$ give distinct kernels since the first factor fixes the identification. Nilpotent thickness creates no multiplicity here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}, first two assertions]
+By Proposition \ref{prop:packing} each $\pack$ extends linearly to $\RR_k$. For $X=[\ssq A]-[\ssq B]=\sum_S x_S[S]$,
+\begin{equation}\label{eq:gram}
+             \partial_{A,B}\pack_{v,t}
+                        =\pack_{v,t}(X\boxop X^*).
+\end{equation}
+When $X=0$ the three semisimple products in \eqref{eq:three} are isomorphic, hence all counts agree. Otherwise take
+\[
+           e=\min_{x_S\ne0} e_S,\qquad
+           d=\max_{x_S\ne0,\ e_S=e} d_S .
+\]
+Then $ed^2\le D$. We claim the first nonzero value is
+\begin{equation}\label{eq:norm}
+         \boxed{\displaystyle
+         \partial_{A,B}\pack_{e,d^2}
+                  =\sum_{\substack{S:\ e_S=e\\d_S=d}}w_S x_S^2>0 .}
+\end{equation}
+
+In fact take a pair $S,T$ from the support of $X$. In the notation of \eqref{eq:packing}, each constituent of their mixed product has $s_i=[L:k]h_i^2$ and $n_i=d_Sd_T/h_i$, where $h_i$ is the index over $L$. For $v<e$ nothing can contribute. At $v=e$ we need $e_S=e_T=[L:k]=e$ and $h_i=1$. Thus the two classes must agree under the center identification. The contribution per such identification is
+\[
+                           \lfloor d_S d_T/t\rfloor .
+\]
+For $t>d^2$ this is zero. At $t=d^2$ it is one precisely when both degrees are $d$. Those classes are then isomorphic, and on the diagonal there are $w_S$ identifications. This proves \eqref{eq:norm}. In particular large common summands need not be recognized and removed by the observer. They have already cancelled in \eqref{eq:gram}.
+\end{proof}
+
+\paragraph{An inseparable example.}
+Let $k=\F_p(x,y)$ and compare $E=k(x^{1/p})$ and $F=k(y^{1/p})$. The tensor square of $E$ is a length-$p$ local algebra over $E$, while $E\otimes F$ is a field of degree $p^2$ over $k$. The first discrepancy, at $(p,1)$, is $1+1-0=2$. Counting the length of the nonreduced tensor square instead would give a different answer.
+
+\section{How many settings?}\label{sec:queries}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}, third assertion]
+The number in \eqref{eq:settings} is
+\[
+                 \sum_{d\le\sqrt D}\lfloor D/d^2\rfloor
+                    <D\sum_{d\ge1}d^{-2}=\pi^2D/6.
+\]
+For necessity allow the full three counts at \emph{any} positive integer setting, with all thresholds chosen adaptively. The hidden data are available only through these readings, with the dimensions known.
+
+Over the single field $k=\mathbb C(x,y,z)$ write $E_e=k(x^{1/e})$, $F_e=k(y^{1/e})$ and $H_h=k(z^{1/h})$. These are cyclic Galois of the indicated degrees and independent across the three letters. This follows by adjoining the roots in sequence, using Eisenstein in the next rational variable and the roots of unity in $k$. A tensor square of one such field is a product of as many copies of it as its degree. By \eqref{eq:packing} a field of degree $a$ contributes exactly one at $(a,1)$ and zero elsewhere.
+
+For $\sqrt D<e<D$ take $A_e=E_e\times k[u]/(u^{D-e})$. Compare the equal pair $(A_e,A_e)$ with $(A_e,B_e)$, where $B_e$ replaces $E_e$ by $F_e$. Outside $v=e,e^2$ the three replies are identical for all $e$ and both alternatives. They just count the common $k$-factor at $(1,1)$. The sets $\{e,e^2\}$ are disjoint. Follow the answer path giving only the common reply. Until each possible $e$ has been touched, some untouched $e$ allows both alternatives. Thus the worst case takes at least $D-1-\lfloor\sqrt D\rfloor$ settings.
+
+For semisimple inputs use $D/2<e<D-\sqrt D$, $h=D-e$, and common second factor $H_h$. Now only
+\[
+                         v\in\{h,e,eh,e^2\}
+\]
+can return anything. These sets for distinct $e$ are again disjoint for sufficiently large $D$. The two linear ranges are separated at $D/2$, the two quadratic ranges are above $D$ and separated at $D^2/4$, and $e(D-e)$ is strictly decreasing here. The all-zero path gives the claimed bound. All inputs have dimension $D$ in both arguments.
+\end{proof}
+
+The same order is necessary with randomization and bounded error. Pick $e$ uniformly in the corresponding range and give the two alternatives equal probability. For a fixed random tape the common path with at most $q$ settings can touch at most $q$ choices out of $M$. On untouched choices it is correct at most half the time. Hence success probability at least $2/3$ on every input forces $q\ge M/3$ as a worst-case query cap, by averaging.
+
+\paragraph{One integer score.}
+An observer receiving an aggregate may replace the list by a single score per tensor. Let $N$ be the size of the list and let $F_a$ be the count at position $a$ in its prescribed order. Set
+\[
+             K_D(R)=\sum_{a=1}^N (4D^2+2)^{N-a}F_a(R).
+\]
+On \eqref{eq:three} all counts are at most $D^2$ by linear independence of nonzero orthogonal idempotents. A first positive discrepancy dominates the full signed tail in this radix. Thus $\partial_{A,B} K_D\ge0$ with equality precisely for isomorphic semisimple quotients. This compression allows $O(D\log(2D))$ bits per score. It changes the observation model if aggregation is free.
+
+\section{A positive trace and a filtration}\label{sec:trace}
+Use the ordered field of real Puiseux series with a positive infinitesimal $z$. Define
+\begin{equation}\label{eq:trace}
+      \mathfrak t(R)=\sum_{e,d\ge1} z^{\,e+1/(d+1)}
+                                           \pack_{e,d^2}(R).
+\end{equation}
+This is a polynomial in fractional powers for each input. Indeed \eqref{eq:packing} requires $ed^2\le n_i s_i\le\dimk R$ somewhere. Extend $\mathfrak t$ by real linearity to $\R\otimes_{\Z}\RR_k$.
+\begin{cor}\label{cor:pos}
+The symmetric pairing
+\[
+                    \pair X Y=\mathfrak t(X\boxop Y^*)
+\]
+is positive definite on the real vector space of finite sums of simple classes, in the order of the target field. Multiplication by $X^*$ is adjoint to multiplication by $X$. The ring $\R\otimes_{\Z}\RR_k$ is reduced.
+\end{cor}
+\begin{proof}
+Apply the proof of \eqref{eq:norm} to real coefficients. The displayed power of $z$ implements exactly the same ordering. Commutativity, associativity and opposite invariance of the trace give symmetry and adjointness. If $X^2=0$, then $(XX^*)(XX^*)^*=0$, using juxtaposition for the ring product. Positivity forces $XX^*=0$ and then $X=0$. Any nonzero nilpotent would yield a nonzero square-zero power.
+\end{proof}
+
+The coarser integer $a(X)$, the least center degree in the support with $a(0)=+\infty$, satisfies
+\[
+ a(X+Y)\ge\min(a(X),a(Y)),\qquad
+ a(X\boxop Y)\ge\max(a(X),a(Y)).
+\]
+The latter follows from Lemma \ref{lem:center}. Thus $\exp(-a(X-Y))$ is an ultrametric, multiplication by every fixed element is nonexpanding, and the entire filtration by these ideals can be read from \eqref{eq:trace} on $XX^*$. Actions of nonisomorphic centers of a common degree on that degree layer have disjoint support. A center of larger degree acts by zero there. In the next paper we describe the coordinates of the multiplication itself.
+
+\section{Unlabelled cuts with symmetric prices}\label{sec:prices}
+We give a second realization of the comparison. It uses only the scalar price of a multiplication tensor and prices on orthogonal families and their sums. Take a separable algebra $R$ and all its corners over $k$. For such an algebra $C$ let $P_C$ be its multiplication tensor. Let $\RR_j(P)$ denote the minimum rank of $W^{\otimes j}\otimes P$, $W=e_{100}+e_{010}+e_{001}$, when simultaneous permutations of the $j$ binary positions preserve the multiset of summands. Define
+\[
+        \zeta(C)=\lim_{n\to\infty}
+                    \left(\frac{\RR_{j(n)}(P_C^{\otimes n})}
+                                     {j(n)2^{j(n)}}\right)^{1/n},
+                     \qquad j(n)\to\infty.
+\]
+By \cite[Theorems 1.1 and 6.1]{Recovery}, using OpenAI's matrix exponent \cite{Exponent}, the limit is independent of the sequence and equals the sum of $\om$-th powers of the geometric sides, $\om=9/4$. For $R=\prod_i\Mat_{n_i}(\D_i)$ with center degrees $e_i$ and division algebra degrees $h_i$, put $c_i=e_i h_i^\om$. The price on a cut $f$ is
+\begin{equation}\label{eq:price}
+                   p(f)=\zeta(fRf)=\sum_i c_i\, a_i(f)^\om .
+\end{equation}
+
+Let $\ratepack_{v,t}(R)$ count the maximum number of disjoint groups of $t$ nonzero idempotents, all idempotents pairwise orthogonal across the whole family. In each group require
+\begin{equation}\label{eq:equal}
+   p(f_l)\le v\quad(1\le l\le t),\qquad
+   p(f_1+\cdots+f_t)\ge t^{\om-1}\sum_{l=1}^t p(f_l).
+\end{equation}
+There are no tests on intermediate sums and no primitivity or center conditions.
+\begin{thm}[Comparison by scalar prices]\label{thm:rate}
+For separable algebras over any field,
+\begin{equation}\label{eq:z}
+                    \ratepack_{v,t}(R)=
+                         \sum_{i:c_i\le v}\lfloor n_i/t\rfloor .
+\end{equation}
+With $\ratepack$ in place of $\pack$, Theorem \ref{thm:main} parts 1 and 2 and the upper bound on the number of settings hold for separable inputs. In particular the first discrepancy has exactly the same location and value in the two experiments.
+\end{thm}
+\begin{proof}
+By strict convexity applied to the $t$ ranks in each coordinate, the reverse inequality in \eqref{eq:equal} always holds. Equality forces the ranks to be identical across the $t$ idempotents, at every component. Thus any group uses at least $t$ positions in some factor of weight at most $v$. Choosing one such factor per group proves the upper bound. Diagonal idempotents in that factor realize the groups. For \eqref{eq:norm} replace $[L:k]h_i^2$ by $[L:k]h_i^\om$. The least possible weight and its equality condition are unchanged.
+\end{proof}
+
+The same proof works for any exponent $>1$ if \eqref{eq:price} is the available price. At exponent two this price is just the rank of $x\mapsto fxf$. For $\om=9/4$ the equality test on limits is idealized. The preceding finite minimum-rank experiment avoids comparisons of real limits and handles the radical as well.
+
+\paragraph{Reading a collision.}
+With $R=\Mat_{256}(k)\times k^{131072}$ and $S=\Mat_{16}(k)^{768}$ the whole rates and dimensions agree \cite{Recovery}. On the three products, the setting $(1,256^2)$ returns $(1,0,0)$ in either experiment. In a different direction let $H$ be the Hamilton quaternions over $\R$ and $M=\Mat_2(\R)$. The two self-products split as $\Mat_4(\R)$ and the mixed product is $\Mat_2(H)$. Both experiments at $(1,4)$ return $(1,1,0)$. Thus a genuine division algebra and a split algebra of the same dimension and rate can be distinguished without a supplied splitting field.
+
+\paragraph{What the mixed product adds.}
+For an algebra $A$ and its opposite, the two self-products are isomorphic by the factor swap. The counts on the individual algebras agree as well. There are central simple algebras $A\not\simeq A^\op$ even over $\Q$. Take the cyclic cubic extension $\Q(\zeta_7+\zeta_7^{-1})/\Q$, a generator of its group and parameter $2$. The prime $2$ is unramified and inert since its class has order three modulo signs modulo seven. Every norm has valuation divisible by three at two. Thus the cyclic algebra is nonsplit by the norm criterion \cite{Brauer}, and has period three since the degree is three. Its negative class differs. Here the two self-products count one each at $(1,9)$ and the mixed product counts zero. More generally arbitrary base changes of the individual algebras leave them opposite to each other, so these individual observations can never separate this pair.
+
+\section{Checks and questions}\label{sec:checks}
+The file \texttt{corner\_counts.py} implements both formulas and also a direct experiment on structure tensors over $\F_2$. The latter takes no decomposition as input. It enumerates the nonzero idempotents, constructs each corner as an image, enumerates all nonzero output functionals in a basis of that image, and computes actual matrix ranks. It forms the eligible flags by testing the two products for containment. An exact clique computation on the orthogonality graph gives the packing number. The test in \texttt{check\_corners.py} covers thirteen algebras, $1\,315$ nonzero idempotents, $150\,315$ output functionals and $230$ settings. Examples include upper triangular matrices, a block triangular algebra, matrices over dual numbers and the full algebra of side four.
+
+A separate exact test uses unramified centers over a nonarchimedean local field. Here a simple type is $(e,d,\alpha)$ with $\alpha\in\Q/\Z$ of denominator dividing $d$. For center degrees $e,f$ their tensor product has $\gcd(e,f)$ center factors of degree $l=\lcm(e,f)$. By the local invariant theorem \cite{Local} all have the same class $(l/e)\alpha-(l/f)\beta$ in the mixed case. Its denominator gives the new index. These are input data for a symbolic test of the comparison, independent of the binary tensor experiment. At dimension at most twelve there are $496$ nonempty lists. Both observations give the predicted first discrepancy on all $123\,256$ unordered pairs including ties. Even with the same first discrepancy, the full signed lists differed between observations for all $122\,760$ unequal pairs. The implementation packs digits with enough headroom for the entire signed tail.
+
+How close to $D$ is the optimal number of settings in Theorem \ref{thm:main}? Does the price version admit a substantially smaller adaptive search? Can one attach further rank tests to this comparison which detect all radical layers and their products? The last question starts with algebras whose radical has square zero.
+
+\begin{thebibliography}{99}
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/6390ca852ce14ed6962119ef8b9420e82cbf8c6f/research/tensor-galois/Tensor-Galois.tex\#L2424}{Galois theory for tensor extensions}, Part I, finite \'etale algebras by marks.
+\bibitem{Questions} \href{https://github.com/Jason1649/Math/blob/85cb8bff6ba3fa9eda3831c87a46317716d721d7/research/tensor-galois/stupid-questions/Stupid-Questions.tex\#L59}{Stupid Questions}, Section 1, the unit argument.
+\bibitem{Spectra} \href{https://github.com/Jason1649/Math/blob/0e0b5025b6158edd7c37a6af2540c15f4aac7851/research/tensor-galois/tensor-forms/Tensor-Spectra.tex\#L117}{Which degrees can occur?}, ordered products and independent changes.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex\#L44}{Cancellation and equal powers}, marks with Brauer classes.
+\bibitem{Recovery} \href{https://github.com/Jason1649/Math/blob/1dcc24a1a9bb557f190b442591730e1ff5c8e87c/research/tensor-galois/tensor-forms/Tensor-Recovery.tex\#L391}{Reading asymptotic tensor rank}, Theorems 1.1 and 6.1.
+\bibitem{Exponent} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex\#L55}{The matrix multiplication exponent is nine fourths}, 24 November 2026.
+\bibitem{Brauer} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, 2nd ed., Cambridge University Press, 2017. Central simple algebras and cyclic norms.
+\bibitem{Local} J.-P. Serre, \emph{Local Fields}, Springer, 1979. Brauer groups and the local invariant.
+\end{thebibliography}
+\end{document}

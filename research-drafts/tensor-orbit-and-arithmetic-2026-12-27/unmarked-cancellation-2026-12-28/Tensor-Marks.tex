@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,pdftitle={Integral coordinates for tensor products}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Tensor Galois}\fancyhead[R]{\small Integral coordinates for tensor products}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\op}{\mathrm{op}}
+\newcommand{\D}{\mathcal D}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TG}[1]{\href{https://github.com/Jason1649/Math/blob/5376fd8795a8425f412bef85084ec48493231e72/research/tensor-galois/Tensor-Galois-#1.tex}{Galois Theory for Tensor Extensions #1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\lat}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\SpecD}{\mathcal E}
+\newcommand{\resd}{\operatorname{res}}
+\newcommand{\Iso}{\operatorname{Isom}}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\DivD}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\tv}{\operatorname{tv}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ssq}[1]{\overline{#1}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\boxop}{\mathbin{\boxtimes}}
+\newcommand{\pack}{\mathsf C}
+\newcommand{\indc}{\operatorname{ind}}
+\newcommand{\fields}{\mathcal L}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\marka}{\operatorname{M}}
+\newcommand{\col}{\operatorname{C}}
+\newcommand{\aug}{\operatorname{aug}}
+\title{Integral coordinates for tensor products\\[4pt]\large Recovering the table, its image and its zero divisors}
+\author{Tensor Galois research notes}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For semisimple multiplication tensors over an arbitrary field, take tensor products followed by quotienting out the radical. We recover integer coordinates for this operation by minimum-rank measurements after calibrated comparisons. We characterize all tables of readings, including positivity and exact divisibility, and compute the additive cokernel. The indexing lattice can be finite even when the base has infinitely many subfields of a given finite extension. The coordinates give a finite cancellation test and an exact procedure for the least common matrix degree of witnesses in any prescribed finite system of centers and classes.
+\end{abstract}
+
+\section{Two ways to multiply}\label{sec:setup}
+The tensor product of two semisimple algebras over $k$ may have a radical. This paper works with
+\[
+                  A\boxop B=\ssq{A\otimes_k B}
+\]
+where the bar denotes quotient by the Jacobson radical. This is exactly the comparison seen by the finite flag counts in \cite{Corners}. For separable algebras it is ordinary tensor product. In positive characteristic one must distinguish this arithmetic from equality of the unreduced multiplication tensors.
+
+Let $\rr_k^+$ be the semiring of finite-dimensional semisimple algebras up to $k$-isomorphism, with direct product as addition, zero included, and multiplication $\boxop$. The ring $\rr_k$ of differences has the simple classes as an additive basis. A simple class is given by
+\[
+                    (E,d,\alpha),\qquad
+          E/k\ \text{finite},\quad \alpha\in\Br(E),\quad
+                            \ind\alpha\mid d\in\pos ,
+\]
+up to $k$-isomorphism transporting the data. Here $d$ is the degree over the center, so the $k$-dimension is $[E:k]d^2$. We allow inseparability. This description and the following product rule are recalled in \cite[\S3]{Corners}. For centers $E,E'$ use the residue fields of $E\otimes_k E'$, one copy per maximal ideal. In each, multiply degrees and add the two transported classes.
+
+For a finite extension $F/k$ use the monoid ring
+\[
+    \BB_F=\Z[\{(d,\beta):\beta\in\Br(F),\ \ind\beta\mid d\}],
+    \quad [d,\beta][a,\gamma]=[da,\beta+\gamma].
+\]
+The index divides the degree of every representative and the division algebra represents the index, so this is indeed a monoid. Define the mark by
+\begin{equation}\label{eq:mark}
+          \marka_F(E,d,\alpha)=\sum_{\sigma:E\hookrightarrow_k F}
+                                        [d,\sigma_*\alpha].
+\end{equation}
+Here $\sigma_*$ extends scalars along the embedding. Extend the definition additively. It is a ring homomorphism. A pair of embeddings into $F$ gives a map out of the tensor product of the centers which factors uniquely through one residue field. This argument counts embeddings without separability assumptions.
+
+The predecessor \cite{Powers} uses fixed points with Brauer classes for three-site labels of a common edge size over number fields. For a rational prototype, compare the primitive mark calculation in OpenAI \cite{OpenAI}. A single field position has an automorphism factor. We will keep its stabilizer on each individual Brauer class \emph{before} inverting any integers. Matrix degrees will remain separate as in the positive degree tests of \cite{Kernel}.
+
+\section{What an observer measures}\label{sec:observe}
+Use the flags of \cite[\S1]{Corners}. For a nonzero idempotent $f$ of a law $R$ put
+\[
+ q_R(f)=\min_{0\ne\lambda\in(fRf)^\vee}
+                    \rk_k(\lambda(xy))_{x,y\in fRf}.
+\]
+Then $\pack_{v,t}$ counts the largest number of flags $0\ne g_i\le f_i$ of idempotents with pairwise orthogonal $f_i$, $q_R(g_i)\le v$ and $q_R(f_i)\ge vt$. All operations are over the current field. For a quotient with simple pieces $\Mat_{n_i}(D_i)$, division dimensions $s_i$, the count is
+\begin{equation}\label{eq:count}
+       \pack_{v,t}(R)=\sum_{s_i\le v}
+                         \left\lfloor\frac{n_i}{\lceil tv/s_i\rceil}\right\rfloor .
+\end{equation}
+Thus over $k$ alone the individual counts recover exactly the multiset of pairs $(s_i,n_i)$. Indeed proceed by increasing $v$, subtracting terms with $s_i<v$. The remainder is $\sum_{s_i=v}\lfloor n_i/t\rfloor$, which recovers multiplicities by descending $t$ from an upper bound for the sides. This leaves the particular division algebras hidden.
+
+Now allow two external inputs, a finite extension $F/k$ and a known central simple $F$-algebra $B$ of class $\beta$ and degree $b$. The unknown is an arbitrary finite-dimensional unital associative law $A$ over $k$. Form
+\[
+           R=(A\otimes_k F)\otimes_F B^\op,\qquad
+           P_t(F,B)=\pack_{1,bt}(R).
+\]
+The only returned value is the count. This calibrated experiment uses more external structure than the two-unknown comparison in \cite{Corners}.
+\begin{prop}[Integer readings]\label{prop:read}
+If $m_{d,\beta}$ is the coefficient of $[d,\beta]$ in $\marka_F(\ssq A)$, then
+\begin{equation}\label{eq:reading}
+                  P_t(F,B)=\sum_d\lfloor d/t\rfloor m_{d,\beta}.
+\end{equation}
+\end{prop}
+\begin{proof}
+At $v=1$ only matrix factors over $F$ with trivial division part can contribute to \eqref{eq:count}. A simple summand with center $E$ gives a center factor equal to $F$ for each $k$-embedding $E\to F$, using the factor map from $E\otimes_k F$ fixing $F$. Other residue fields have larger dimension over $F$. The division part disappears exactly for transported class $\beta$, and the side then is $db$. Nilpotent ideals can be discarded at either step. This proves the formula.
+\end{proof}
+
+The triangular matrix $\lfloor d/t\rfloor$ has diagonal one. In particular, any finite range of possible degrees can be decoded by integer subtraction. Equivalently for finite support,
+\[
+                   \sum_{d\ge t}m_{d,\beta}
+                         =\sum_{r\ge1}\mu(r)P_{rt}(F,B)
+\]
+by ordinary M\"obius inversion after writing $\lfloor d/t\rfloor$ as the count of multiples of $t$ up to $d$.
+
+\begin{cor}[Bound on the comparison object]\label{cor:bounded}
+If $\dim_k A\le D$, the readings with $[F:k]b^2\le D$ and $[F:k]t^2\le D$ already determine $\ssq A$. Any two distinct quotients have a single separating reading in this range.
+\end{cor}
+\begin{proof}
+Proceed by increasing $e=[F:k]$ through $D$. Subtract the known contributions of all factors with centers of smaller degree \emph{before} inverting \eqref{eq:reading}. All remaining embeddings have source of degree $e$ and hence are isomorphisms. Their degrees $d$ satisfy $ed^2\le D$. For the class $\beta$ one can take its division algebra, of degree $b=\ind\beta\mid d$. For each $d,\beta$ the residual mark is the multiplicity of $(F,d,\beta)$ times $|\Aut_k(F,\beta)|$, the size of the stabilizer of $\beta$ in $\Aut_k F$. This recovers the factors and proves the separation assertion.
+\end{proof}
+The size bound does not make the list uniformly finite when there are infinitely many fields or classes in range. With a finite list of candidates provided, only their centers, classes and possible degrees are needed in the preceding induction.
+
+\section{Which tables occur?}\label{sec:tables}
+Work in a fixed algebraic closure of $k$. Let $\fields$ be a finite collection of finite extensions, containing $k$ and closed under conjugation and compositum. Given any finite set of centers, take their finitely many conjugates and all subfamily composita, including the empty one. No closure under arbitrary subfields is needed. In characteristic $p$ even a degree $p^2$ extension can have infinitely many intermediate fields, as for two independent $p$-th roots over an infinite field.
+
+For each $F\in\fields$ choose a finite subgroup $\Lambda_F\le\Br(F)$. Require the groups to be preserved by conjugation and to map into each other by extension for inclusions. One can start with any finite list of classes, include their transports to larger fields and take the groups generated. This is finite since Brauer groups are torsion. We may also restrict degrees to a monoid $D_{\mathcal P}$ generated by any set $\mathcal P$ of rational primes. By default all primes are allowed. Require every $\ind\beta$ for $\beta\in\Lambda_F$ to belong to $D_{\mathcal P}$, as can be arranged by including their finitely many prime factors. Write
+\[
+     B_F=\Z[\{(d,\beta)\in D_{\mathcal P}\times\Lambda_F:
+                    \ind\beta\mid d\}],\qquad G_F=\Aut_k F .
+\]
+Write $R$ for the subring of $\rr_k$ spanned by the corresponding simple classes. The residue fields in the product rule are isomorphic to composita of conjugates. Thus these classes do span a ring. Denote by $R^+$ its positive semiring (including zero). Working with such rings entails no restriction on a calculation with finitely many algebras.
+
+Consider tables $(M_F)_{F\in\fields}$ with $M_F\in B_F$, conjugate entries transported into one another. Equivalently the table ring is
+\[
+                  B=\prod_{F\ \text{up to conjugacy}} B_F^{G_F}.
+\]
+In particular there is finite support in degrees. The following criterion uses the incidence M\"obius function $\mu_{\fields}$ of this actual finite poset, with conjugate \emph{positions} kept distinct.
+\begin{thm}[Integral image]\label{thm:image}
+For a table $M\in B$ calculate
+\begin{equation}\label{eq:mobius}
+        C_F=\sum_{\substack{E\in\fields\\E\subseteq F}}
+                  \mu_{\fields}(E,F)\res_{F/E} M_E.
+\end{equation}
+Then $\marka:R\to B$ is injective. Its image consists exactly of the tables for which
+\begin{equation}\label{eq:int}
+            [d,\beta]\text{ has coefficient in }
+                     |G_{F,\beta}|\,\Z\quad\text{in }C_F
+\end{equation}
+for every $F,d,\beta$, where $G_{F,\beta}$ stabilizes $\beta$. For $R^+$ the coefficients must also be nonnegative. The quotient by $|G_{F,\beta}|$ gives the number of copies of $(F,d,\beta)$ per isomorphism class.
+\end{thm}
+
+\begin{proof}
+Split the embeddings in \eqref{eq:mark} according to their exact image. Every such image occurs in $\fields$. For a single simple object the part at exact image $E$, written in $E$ coordinates, is zero unless its center is isomorphic to $E$, in which case the sum runs over all these isomorphisms. Transported to $F$, the parts sum to $M_F$. Inverting this triangular sum gives \eqref{eq:mobius}, since restrictions compose, even if they identify distinct classes. For one object of type $(F,d,\beta)$ the exact part at $F$ is the sum over the $G_F$-orbit with each term repeated $|G_{F,\beta}|$ times. Conversely $C$ is conjugation compatible. Divide the coefficient of one representative of each orbit by that stabilizer size and take the resulting formal sum of simple objects. Its exact parts are $C$, so its marks are the given table. This proves all assertions.
+\end{proof}
+
+\begin{cor}[The defect over the integers]\label{cor:defect}
+As additive groups,
+\begin{equation}\label{eq:defect}
+        B/\marka(R)\ \simeq\
+             \bigoplus_{(F,d,\beta)\text{ up to isomorphism}}
+                                  \Z/|G_{F,\beta}|\Z .
+\end{equation}
+Its exponent is $\lcm_F |G_F|$. In particular rationally \eqref{eq:mark} is a product decomposition into invariant rings.
+\end{cor}
+\begin{proof}
+The change $M\mapsto C$ is an integral additive automorphism of the table group. In the orbit-sum bases the remaining map is diagonal. The entries at the zero classes give all the full group orders.
+\end{proof}
+
+\paragraph{Why a stabilizer is necessary.}
+For a quadratic Galois field $F$ the exact coefficient of a fixed class must be even. A pair of classes interchanged by the automorphism occurs with coefficient one on each. For example take a quadratic number field with a split rational prime. A Brauer class with invariants $1/3,-1/3$ at the two places and zero elsewhere has index three and is interchanged with its negative \cite{Brauer}. Requiring divisibility by two on all the coefficients would delete this actual degree-three object.
+
+\paragraph{Why the positions suffice.}
+For any finite $K/k$ inside the chosen closure, let $F$ be the compositum of the members of $\fields$ contained in $K$. Then
+\begin{equation}\label{eq:des}
+                 \marka_K(X)=\res_{K/F}\marka_F(X),\qquad X\in R .
+\end{equation}
+Indeed every embedding into $K$ has image among those members. This remains true when $K/k$ is inseparable. All comparisons outside the list use induced maps on the coefficients.
+
+\section{Cancellation with arbitrary matrix sizes}\label{sec:cancel}
+Let $\mathbf X^d$ denote $\prod_{\ell}\! X_\ell^{v_\ell(d)}$, using a variable per prime. Thus $\mathbf X^d\mathbf X^a=\mathbf X^{da}$ and $\mathbf X^1=1$. For each complex character $\chi$ of $\Lambda_F$ put
+\begin{equation}\label{eq:transform}
+         f_{F,\chi}(X)=\sum_{d,\beta}\marka_F(X)_{d,\beta}\,
+                                        \chi(\beta)\mathbf X^d .
+\end{equation}
+Here $X$ without a subscript is a formal sum of simple classes. Each expression is a polynomial in finitely many prime variables. The collection separates elements by Fourier inversion and Theorem \ref{thm:image}. Call a mark regular when every one of its character polynomials is nonzero. Cancellation of an algebra means that multiplying by it is injective on isomorphism classes, using $\boxop$ throughout this section.
+
+\begin{thm}[A finite cancellation test]\label{thm:cancel}
+For a nonzero $A\in R^+$, the following are equivalent.
+\begin{enumerate}
+\item $A$ cancels on the full semiring $\rr_k^+$.
+\item $A$ cancels on $R^+$.
+\item At every $F\in\fields$ the mark $\marka_F(A)$ is regular.
+\end{enumerate}
+If the test fails, there are distinct nonzero witnesses in $R^+$ with \emph{one common degree} on all their simple factors, whose products with $A$ agree. One possible degree is $\lcm_{\beta\in\Lambda_F}\ind\beta$ at a failing field $F$.
+\end{thm}
+\begin{proof}
+The first condition implies the second. To see that the last implies the first, include any two other objects of interest in a larger finite system. By \eqref{eq:des}, evaluating the new mark of $A$ at a character gives an old polynomial evaluated at the character pulled back along restriction, with the prime variables unchanged. It remains nonzero. Equality after multiplication therefore gives equality of all character polynomials of the two objects, by cancellation in a polynomial ring. The table separates them.
+
+If a polynomial vanishes at $F$, let $Z$ be the nonempty set of characters there for which the polynomial is identically zero. It is invariant under $G_F$ and conjugation of cyclotomic numbers. Form the group algebra element
+\[
+           q=\sum_{\beta\in\Lambda_F}
+                    \bigg(\sum_{\chi\in Z}\chi(-\beta)\bigg)[\beta].
+\]
+The coefficients are rational algebraic integers, hence integers. The element is $G_F$-invariant and its transform is $|\Lambda_F|$ on $Z$, zero off $Z$. Thus it kills the mark of $A$ in the enlarged polynomial group algebra. Choose $a=\lcm_{\beta\in\Lambda_F}\ind\beta$. Take the table with $\mathbf X^a q$ at $F$ and its conjugates, zero elsewhere. It belongs to $B$ and is nonzero. By Corollary \ref{cor:defect} a positive integer multiple is $\marka(Y)$ for $Y\ne0$ in $R$. Then $A\boxop Y=0$. The inversion in \eqref{eq:mobius} does not mix degrees, so all terms of $Y$ have degree $a$. Separate its positive and negative terms. Both parts must occur since the product of two nonzero positive classes is nonzero. They contradict the second condition.
+\end{proof}
+
+This proof avoids any period--index equality. A class on an individual block can have index much smaller than the index of a sum of such classes. The finite test includes every character of the group they generate but keeps the degree monomials throughout.
+For example over $\R$, $\Mat_2(\R)\times\mathbb H$ has singular mark at the sign of $\Br(\R)$, while $\Mat_3(\R)\times\mathbb H$ has mark $\mathbf X^3-\mathbf X^2$ at that character and cancels. Ignoring matrix degrees loses the distinction. Even the split case can require several center positions. For any nontrivial finite field extension $E/k$, the $k$-mark of $E$ is empty, so $E$ fails cancellation on the full system.
+
+\section{How small can a failure be?}\label{sec:minimum}
+For a finite system consider witnesses whose simple factors have one common degree $a$. There is no bound here on the number of simple factors. Define the following rational subspace for each $F,a$. Let
+\[
+       L_{F,a}=\left\{q\in\Q[\Lambda_F]^{G_F}:
+       \begin{array}{l}
+       q_\beta=0\ \text{if }\ind\beta\nmid a,\\
+       q\,m_{F,d}=0\ \text{for every }d
+       \end{array}\right\},
+       \quad m_{F,d}=\sum_\beta\marka_F(A)_{d,\beta}[\beta].
+\]
+These are finite rational linear equations using ordinary convolutions. The admissible set of classes at degree $a$ need not be closed under addition.
+
+\begin{thm}[Annihilator in each degree]\label{thm:ann}
+In $R\otimes\Q$ the marks identify the annihilator of $A$ with
+\begin{equation}\label{eq:ann}
+               \prod_{[F]}\bigoplus_{a\in D_{\mathcal P}}
+                                         \mathbf X^a L_{F,a}.
+\end{equation}
+The integral annihilator is obtained by requiring integral entries and \eqref{eq:int}. In particular the set of common degrees of distinct witnesses in $R^+$ is precisely the union, over $F$, of the multiples in $D_{\mathcal P}$ of
+\[
+         \{a:a\mid b_F,\ L_{F,a}\ne0\},\qquad
+                          b_F=\lcm_{\beta\in\Lambda_F}\ind\beta .
+\]
+This determines the least such degree by a finite calculation and is empty exactly in the cancellative case.
+\end{thm}
+\begin{proof}
+At each character the product is a product of two polynomials in a domain. If the first one is nonzero, the second must vanish coefficient by coefficient. If the first is zero, every one of its coefficients vanishes. Thus every degree part of the second group algebra polynomial kills every degree part of the first, even though products of different degrees can coincide. This proves \eqref{eq:ann} by Fourier inversion and Corollary \ref{cor:defect}. A nonzero solution at a single field position gives a witness after clearing denominators, extending by conjugacy and clearing the cokernel as in Theorem \ref{thm:cancel}. Finally $L_{F,a}=L_{F,\gcd(a,b_F)}$ by the support condition.
+\end{proof}
+
+\paragraph{The product of the indices can really enter.}
+Consider a system with one field and two independent quaternion classes $u,v$ whose sum has index four, using the subgroup they generate. Such a system exists over $k=\mathbb C((x_1))((x_2))((x_3))((x_4))$. Use the symbols $(x_1,x_2)$ and $(x_3,x_4)$. In their tensor product assign to the four standard generators half the respective variable values for the composed Laurent valuation. The sixteen ordered monomials with exponents zero or one have distinct value cosets modulo the ground value group. Thus every nonzero element has a unique least term and products of least terms give the unique least term in a product, since reordering only changes a sign and squares are the corresponding variables. This proves there are no zero divisors, hence the algebra is division by finite dimension. The same argument applies to each quaternion.
+Use the multiplier
+\[
+                     \mathbf X^2(2[0]+[u]+[v]).
+\]
+The unique vanishing character takes $u,v$ to $-1$. Its line has full support on the four classes. The least witness degree within this system is four, although every factor of the multiplier has degree two. In this example the two witnesses have class lists $(0,u+v)$ and $(u,v)$, all at degree four. The qualification on the system matters. Enlarging the range of centers or admissible classes is a separate optimization.
+
+Indeed put $K=k(\sqrt{x_1 x_3})$. The two classes over $K$ share a first slot and their sum is the quaternion $(x_1,x_2 x_4)$. Both restrictions are nonzero. For instance the value group has been enlarged by half the sum of the first and third standard values, so the two generator values in either individual quaternion remain independent modulo the enlarged group as elements of order two. The same least-term proof works, since adjoining this square root gives precisely that value group by the two distinct value cosets. There is a character sending both nonzero classes to $-1$, whether they coincide or remain independent. The classes are fixed by the field automorphisms over $k$. Thus $L_{K,2}\ne0$ in the enlarged system. Here degree two is optimal even with unrestricted centers. In degree one only the zero class is available, and the mark of this multiplier at any field has positive augmentation.
+
+\section{Two equivalence relations on products}\label{sec:powers}
+Allowing an arbitrary multiplier or requiring the same power at both inputs gives quite different answers.
+
+\begin{prop}[Losing a distinction by some multiplication]\label{prop:collapse}
+For nonzero $A,B$, equality $A\boxop C\simeq B\boxop C$ for some nonzero $C$ holds exactly when
+\begin{equation}\label{eq:geom}
+            g(A)=g(B),\qquad
+         g(E,d,\alpha)=[E:k]_{\mathrm{sep}}\,\mathbf X^d
+\end{equation}
+extended additively. One can always take $C$ to be a field. The multiplicative monoid of nonzero polynomials with nonnegative integer coefficients in the prime variables is the largest cancellative quotient.
+\end{prop}
+\begin{proof}
+Compute the mark over an algebraic closure. Brauer classes vanish and the number of embeddings is the separable degree. The resulting polynomials multiply in a domain. Conversely take a finite extension of $k$ containing all conjugate centers and splitting their classes at every embedding. Tensoring with this field and passing to the semisimple quotient produces precisely the lists of matrix algebras over the field specified by $g$. Every polynomial in question is realized by split matrices. Any map into a cancellative monoid must identify two objects that become equal after common multiplication. This proves the universal property.
+\end{proof}
+
+\begin{prop}[Equality at a power]\label{prop:pow}
+Take $X,Y$ in $R^+$ and let $s$ be a common multiple of their Brauer periods. Put $b(1)=1$, $b(s)=\lcm(2,s)$ for $s>1$. The positive integers $n$ giving $X^{\boxop n}\simeq Y^{\boxop n}$ are empty or the multiples of one divisor of $b(s)$. In the latter case the original lists of centers \emph{with their degrees} agree up to isomorphism after forgetting the classes.
+\end{prop}
+\begin{proof}
+Use the character argument of \cite[Theorem 3.1]{Powers} with polynomials. Both character polynomials are zero or their ratio is a constant root of unity. Indeed in the complex polynomial domain, factor a difference of $n$-th powers. Comparing one nonzero coefficient shows that the ratio belongs to $\Q(\zeta_s)$, so its order divides $\lcm(2,s)$. For $s=1$ use nonnegativity. Conversely these conditions at every character suffice, and the least successful exponent is the lcm of the orders, with empty lcm one. At the trivial characters nonnegative coefficients force equality before powering. Apply Theorem \ref{thm:image} with zero classes to these polynomials.
+\end{proof}
+
+For example $\Mat_3(\R)\times\mathbb H$ and $\Mat_3(\R)\times\Mat_2(\R)$ agree after multiplication by $\mathbb C$ but at no power. At the nontrivial character their polynomials are $\mathbf X^3-\mathbf X^2$ and $\mathbf X^3+\mathbf X^2$. Equality after a power is possible for two degree-two factors with quaternion and trivial classes respectively. Their first equality is at two.
+
+
+\section{Exact computations}\label{sec:checks}
+The program \texttt{algebra\_marks.py} uses one field per isomorphism class and retains \emph{all} embeddings, including those giving identical class maps. It performs the subtraction in Theorem \ref{thm:image} in increasing field degree. It uses the convolution matrices from \texttt{powers.py} to find the spaces in Theorem \ref{thm:ann}, and returns the two actual positive lists after clearing the rational inverse table.
+
+The verifier \texttt{check\_algebra\_marks.py} rejects four bad tables independently for divisibility, conjugacy, index and positivity. It verifies Smith forms of tables of sizes $10,8,17,80$, including the quadratic conjugate example. For the biquaternion example the two witnesses have degree four at $k$ and degree two at $K$. In the enlarged system the three nonzero restrictions indeed have index two. For the sum use the independent value cosets of the generators corresponding to $x_1$ and $x_2x_4$.
+
+For unramified center degrees $1,2,3,6$ over a nonarchimedean local field and invariants in $\frac16\Z/\Z$, the $80$-entry system uses degrees $1,2,3,4,6,12$. Its integral table has forty Smith entries $1$ and forty $6$. We compare all $6\,400$ products to the direct local-invariant computation in \texttt{corner\_counts.py} and decode $288$ calibrated thresholds. Restricting degrees to $1,2,3,6$ for the \emph{inputs}, we test $1\,176$ two-block multipliers. An independent character check uses the fact that two terms of equal size can cancel only at opposite phases of the same degree. The test gives $500$ regular multipliers. The program constructs and multiplies witnesses of least degree one in $666$ cases and two in ten. The arithmetic checks take the finite lists, indices and restriction maps as given.
+
+Two questions lead to different continuations. How do the field and character coordinates meet over the integers when degrees specialize to zero? When do the same multipliers cancel on the larger category of all tensors, where nilpotents in a product are retained?
+
+\begin{thebibliography}{99}
+\bibitem{Corners} \href{https://github.com/Jason1649/Math/blob/ff7b1a48969f4dc24a23bf1629bfc17fac68b6cb/research/tensor-galois/tensor-forms/Tensor-Corners.tex\#L142}{Recognizing a semisimple quotient}, Proposition 2.2 and Section 3.
+\bibitem{Powers} \href{https://github.com/Jason1649/Math/blob/17dc37c10544894abf3af40fafac09a4a3dceead/research/tensor-galois/tensor-forms/Tensor-Powers.tex\#L68}{Cancellation and equal powers}, Sections 3--6.
+\bibitem{Kernel} \href{https://github.com/Jason1649/Math/blob/96fd739c761dc5883ba7c4fc79fec0cd85f08dec/research/tensor-galois/tensor-forms/kernel-marks.tex\#L96}{Positive degrees and unitary colors}, Lemma 2.1 and proof.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Cyclic-Length-and-Chromatic-Fixed-Point-Loss-September-24-2026/build/sections/03-characters.tex\#L43}{Cyclic length and chromatic fixed point loss}, 24 September 2026, rational marks and \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Cyclic-Length-and-Chromatic-Fixed-Point-Loss-September-24-2026/build/sections/03-characters.tex\#L97}{the normalizer factor at the top position}.
+\bibitem{Brauer} J. Neukirch, A. Schmidt and K. Wingberg, \emph{Cohomology of Number Fields}, second edition, Springer, 2008. Local invariants and the global Brauer sequence.
+\end{thebibliography}
+\end{document}
