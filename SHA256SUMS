@@ -76,7 +76,7 @@ a607a00688487dbab0e8264b0d28c1240c79c842b222aba6d29c0b6931f83082  ./Lean/TensorG
 ad207d5ad1502a73395371e2bfbfccbd0a277c4b1ee271d4f4fc24a66d51e104  ./Lean/lake-manifest.json
 e584a2bee34f26d47e24a704eacef765b77ef5edfdacf14b9cd07f8db955e442  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-413c89c355b75c4df21258e873f787d87d5a7c58d2efed69705c3b1025c2c6c6  ./README.md
+71dc77746009a8b2736f9d2d21941f2168b4d78cc18b6935ced38957ce9e2a0e  ./README.md
 186bb3486440eab17734b4ba79fd4f195bfb2243aeb4501d66f2185d3b9f74b5  ./errata/pub33_quartic.py
 2dd06ac4b19088b270f704521428a8f96427e44b0a9819cc0ac96cfc4ff38f49  ./errata/pub33_quartic.txt
 8a003ac177853485a4d25f7c322b8474d411439ea635c7225cc7c43215a73974  ./papers/tensor-galois-rank64000-tower-and-quartic-undecidability/PROOF-AUDIT.md
@@ -420,6 +420,15 @@ f0dd1e2b8f061c830b52b7e4046a9c63b38bd87be68adeaa0087b83d87b3e4ce  ./research-dra
 40645fcba3adbf45bfd55290d51628eb4c7def22e85c55b4043b615d53d79afd  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/cancellation-kernels-and-profiles/two-missing-words.tex
 fe09412b4bfef09f1ef0ab52b576db199ca7cc70f06edf615cce331d4138334e  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/cancellation-kernels-and-profiles/weighted-profiles.tex
 de5356eb5e3c5e756b223d582be92310a8dc476801f2828df4318f01d02df10e  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/cancellation-kernels-and-profiles/word-arithmetic.tex
+7de4e33c35f831c3eae8a69d7e58218ad3f219d931d1beefb4c6d342bf957285  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/FRESH-CHECK.md
+51af52d61ffcf136ab0ba38543ebfcd137c02831314d11d8ac0a9cdaa6614556  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/Individual-6810.csv
+e5d1c0cd5293112aee6047ffc5c807cb58317232eb9fac91e5277a53db6166a4  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/Individual-Swaps.pdf
+09e025272ca41ff584bab444d3b3f9e33edaf98fd6d9621f32860ed8e321db66  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/Individual-Swaps.tex
+64458adeac8a0b63bad14ffb33bb90ba9489d20960497160f162c59d7f3a6445  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/README.md
+21a445e92b7164d504242b1abb778f435320276311f1b40947a09bf40247984b  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/SHA256SUMS
+fea6c3d1cfab888ce7b29e01ca86e38d78671472ddaf10fe06f293bd8c3e9d58  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/SOURCE-BLOBS.tsv
+7c1e508cac4bbe7a804e1600258ba880c3e367fbdb7b55a185f7f6abdc96a5e8  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/individual_6810.py
+e49972953f95391659b5d8037dc94c5d7519a01aa6238dd77f716b879f32fcca  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/individual-swaps-castling-2026-12-28/strong_swaps.py
 b944fa603ac05db2fe1e878b4d2701a700314224c11ae70e5b9c9aabf8a555cc  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/minimal-swap-formats-2026-12-28/Concise-Swaps.pdf
 1270df1a6769ba35ca9da806d2dfa107a9e519ec4c06b4fe509d9be39d61fc59  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/minimal-swap-formats-2026-12-28/Concise-Swaps.tex
 4d36bedd0f09e1dcc0e86b777d48dd92b9c0b3cdf552a3dc76dda87bb1fcc218  ./research-drafts/tensor-five-site-and-patterns-2026-12-27/minimal-swap-formats-2026-12-28/FRESH-CHECK.md

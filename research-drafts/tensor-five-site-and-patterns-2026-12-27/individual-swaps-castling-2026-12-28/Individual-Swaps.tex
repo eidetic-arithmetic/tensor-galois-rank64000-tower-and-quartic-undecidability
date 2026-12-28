@@ -1,0 +1,1182 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.04in,textheight=8.96in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{22,72,87}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Jason Gray and Nick Etz},
+ pdftitle={Individual tensor swaps and castling}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/8631cf5574a75baeca1396a3c36f9975d9ccf8d5/research/tensor-galois/tensor-origin/#1}{#2}}
+\newcommand{\V}{V_4}
+\newcommand{\hyp}{\Z_{(2)}}
+\pagestyle{myheadings}
+\markright{\footnotesize\normalfont\textsc{Gray and Etz}\hfill Individual swaps and castling\hfill}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\LL}{L}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\xx}{\otimes}
+\newcommand{\Nm}{\mathrm{N}}
+\title{\color{ink}Individual tensor swaps and castling}
+\author{Jason Gray \qquad Nick Etz\\[3pt]\small Eidetic Arithmetic}
+\date{\small 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We require two rational tensors to use all three spaces individually
+and to have identical geometrically connected full stabilizers.
+We classify local-global failures of exchange in every reduced format.
+There are five exceptional pairs of small inputs. We give rational
+realizations, an iteration rule producing unbounded further families,
+and a converse along any reduction that keeps full support.
+The test is exact through largest side $5806$. For larger
+formats the remaining issue is loss of support after several
+steps with a nonreductive stabilizer.
+\end{abstract}
+
+\section{The format test}
+Write $X,Y\in A\otimes B\otimes C$ over $\Q$. Each flattening
+of each tensor from a dual site must be injective. Require
+$H=\operatorname{Stab}(X)=\operatorname{Stab}(Y)$ geometrically
+connected in the product of the three general linear groups.
+Call a format successful if such tensors have a simultaneous
+exchange over every completion and none over $\Q$.
+Once an exchange $g$ exists geometrically all arrows $X\to Y$
+are exchanges, since they form $gH$, and $g^2\in H$.
+
+Sort $a\le b\le c$ at every step. The following table is a test
+$D$ on the current dimensions. Missing rows fail.
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{ccl}
+ a& b& c\bmod4\\\hline
+5&8&0\\
+5&9&0,1\\
+5&10&0,1,2\\
+5&\ge11&\text{all}\\
+6&8&0,2\\
+6&9&0,1,2\\
+6&\ge10&\text{all}\\
+\ge7&\ge a&\text{all}
+\end{array}
+\]
+Reject if $D$ fails or $c\ge ab$. Accept if $2c\le ab$ after
+those checks. Otherwise replace $c$ by $ab-c$ and repeat.
+The sum of dimensions decreases.
+\begin{theorem}\label{test}
+Every acceptance is successful. Every rejection within the first
+two replacements (including the initial test) is impossible. A later rejection
+excludes all examples for which the successive annihilators of
+$X$ remain concise through that test. In particular it excludes
+every example with reductive $H$. Corollary~\ref{possible} and
+Theorem~\ref{thin} give additional exclusions at greater depth.
+The test is exact for $c\le5806$ (Corollary~\ref{finite}).
+\end{theorem}
+In reduced formats ($2c\le ab$) the answer is exactly $D$.
+For example at $(5,9)$ the extra input line can supply at most
+one copy of the fixed color. The value $c=10$ allowed for a
+jointly concise pair in \cite{joint} disappears. For $(5,8)$
+the entire answer is $8,12,\ldots,32$, and for $(7,7)$ it is
+$7,8,\ldots,42$. The first replacement also settles every
+$c$ with $ab/2<c\le ab-b$.
+
+\section{What passes through the annihilator}\label{cast}
+Write $W=X(C^*)\subset A\otimes B$. The stabilizer is the graph
+over the two input maps preserving $W$, with action on $C^*$
+induced on $W$. Conversely any basis of $W$ gives the slices.
+Castling at $C$ means using
+$W^\perp\subset A^*\otimes B^*$ instead. This preserves the
+abstract group, by contragredience on both inputs, and gives
+the replacement site $(A\otimes B)/W$. Full dimension $c=ab$
+would give the product of the two general linear groups with
+trivial first cohomology.
+
+Record the exchange by a rational algebraic group $G=H\sqcup gH$.
+Its second component is a locally trivial nonneutral $H$-torsor.
+Conversely, given this extension and representations on all three
+sites extending those of $H$, the tensor $gX$ descends, has
+stabilizer $H$, and $g^2$ fixes $X$. The image of the second
+component cannot meet $H$ in the site product. Otherwise a
+kernel point on that component would be unique, hence rational.
+So the torsor gives exactly the requested failure.
+
+\begin{lemma}\label{semi}
+At every stage of castling, as long as the flattened site has
+full support, the three modules on semisimplification extend
+from $H/R_uH$ to $G/R_uH$. For reductive $H$ one can perform
+the operation on exchanges themselves.
+\end{lemma}
+\begin{proof}
+The unipotent radical is characteristic and the quotient groups
+are linearly reductive. Use a rational Levi, or equivalently
+composition factors, on restricting to the identity component.
+Restriction of rational representations of the quotient to its
+identity component is closed under effective differences.
+Indeed if two irreducibles share a constituent on restriction,
+the nonzero space of intertwiners for the identity component
+carries an action of the group of order two. A nonzero eigenvector
+identifies one irreducible with the other up to sign twist. Thus
+the distinct restriction types have disjoint supports and one
+cancels whole copies. The new site class is the product of the
+input classes less the dual old site. Dualizing the inputs also
+preserves extendibility. This proves the assertion by induction.
+A lost support at a retained input would supply a nontrivial
+normal vector subgroup of shears from its unused complement into
+the support. This is impossible for reductive $H$.
+\end{proof}
+
+\begin{lemma}\label{first}
+The first replacement of a successful pair cannot lose support.
+\end{lemma}
+\begin{proof}
+If a direction is lost at $B^*$, write $B=E\oplus D$ rationally
+with $D\ne0$ and
+$W=W_0\oplus (A\otimes D)$, $W_0\subset A\otimes E$.
+The two flattenings give an $H$-linear injection
+$f=Y X^{-1}:W\to A\otimes B$. The input stabilizer contains
+$\GL(D)$ and every shear $E\to D$. Hence $f$ acts on $A\otimes D$
+by $R\otimes 1$ with $R$ rational invertible, and carries $W_0$
+into $A\otimes E$. Commuting with every shear forces the same
+formula on $W_0$, by testing all contractions on $E$. This gives
+a rational forward arrow. The other input is symmetric.
+\end{proof}
+
+\begin{lemma}\label{second}
+Support cannot first be lost at the second replacement either.
+More generally, at any first loss the site created by reversing
+that last step cannot have the same actual $H$-module for the
+two descended tensors.
+\end{lemma}
+\begin{proof}
+Cast both tensors in parallel over $\Q$, identifying all stabilizers
+with the original $H$ by their graph descriptions. The two site
+modules at each index agree on semisimplification by the same
+difference formula as in Lemma~\ref{semi}. The tensors at each
+stage remain geometrically equivalent, so the support ranks
+agree. Rational equivalence at any stage would give rational
+equivalence at the start by reversing the annihilators.
+
+At the first loss write the new triple for the first tensor as
+$A,B,C$ with $C$ the newly created site. Suppose support is
+missing at $B$. Choose a rational decomposition $B=D\oplus E$
+with $D$ a line and $X(C^*)=W\subset A\otimes E$, using $X$
+here for the tensor at this stage. The abstract group $H$
+contains a split torus scaling $D$ and the commuting family of
+shears $N=\operatorname{Hom}(D,E)$, of weight $-1$ under that
+torus. The choice of $E$ can include further unused directions.
+
+For the other tensor the split torus gives the same weights
+with the same multiplicities. Thus its spaces are $A',D'\oplus E',C'$
+with only $D'$ of weight one and all else of weight zero.
+Its image $W'$ lies in $A'\otimes E'$. The Lie algebra of $N$
+acts only by maps $D'\to E'$. This action is faithful since
+the whole triple is faithful, and hence identifies the Lie
+algebra with all such maps. Choose rational generators of $D,D'$.
+Evaluation identifies $E,E'$ with the same rational space
+$\operatorname{Lie}N$.
+
+Now the site created on reversing the last operation is
+$M=(A\otimes B)/W$. Its weight-one space is $A\otimes D$,
+identified with $A$. The kernel of the action map
+\[
+             \operatorname{Lie}N\otimes M_1\longrightarrow M_0
+\]
+is precisely $W$ with factors reversed. The same holds for
+$M'$ and $W'$. A rational isomorphism of these modules would
+therefore carry $W$ to $W'$ by an input transformation, giving
+the forbidden rational equivalence. At loss on the second
+replacement, $M$ is the site just \emph{removed} in the second
+operation, recovered by double annihilation. This is a different
+site from the first removed one, since the first new dimension
+is strictly below half the product of its partners. Hence $M$
+is, up to duality, an untouched original site and is common
+to both tensors.
+\end{proof}
+
+\section{Necessity on fully supported stages}\label{lower}
+We explain how the small-site proofs in \cite{formats,joint}
+apply even when only Lemma~\ref{semi} is available. Use the
+convention $A\otimes B\to C$ by dualizing the output.
+The $H$-torsor still projects nontrivially at every current site.
+Indeed the kernel of projection consists of the units of the
+algebra of intertwining pairs on the other sites and has trivial
+first cohomology, as in \cite[Section 2]{formats}. Removing
+unipotent radicals does not change this test. The projected
+reductive quotient acts faithfully on the semisimplified site
+(a Levi acts on the same underlying module). The extended action
+normalizes this image, has square in it and realizes its projected
+class.
+
+Consequently sizes below five are impossible. At size five or six
+use the projected classification and odd Sylow reduction of
+\cite[Sections 2 and 5]{formats}. The equal-norm alternative
+lifts for an involution. For the others we recall the details
+needed here. The projected Levi is a torus. For a common maximal
+torus $S$ the quartet $x_i$ is regular under $V_4$ or a dihedral
+square. With simple weights and one relation this is
+\[
+ R=u\sum x_i-4\sum a_j z_j,\quad \sum a_j=u\text{ odd},
+ \qquad\text{or}\qquad R=\sum x_i-2(y_++y_-)
+\]
+with fixed letters or a free moving pair respectively ($u=1$
+for the latter). A single fixed letter may instead occur on a
+plane. For the tied pair, writing $w=\sum x_i/4$,
+$y_a=w+t\sum_{i\in I_a}(x_i-w)$ for a partition into two pairs
+and $t\in\hyp$. The difference lattice then has generators
+$x_i-w$ at two with sole relation the sum.
+
+\paragraph{Why the weight argument survives.}
+Use the graph on $B,C$ weights with \emph{all} equalities
+$\gamma=\beta+\alpha$ for an $A$ color $\alpha$.
+It contains the actual nonzero incidences and has the same
+components. Indeed separate component scalars on $B,C$ preserve
+the tensor and commute with $S$, hence belong to $S$. They
+preclude new incidences between components. The saturated graph
+is preserved by every normalizing action of the extension on
+semisimplifications. All its edge equalities are actual character
+identities. In particular the propagation argument in
+\cite[Section 3]{formats} still applies. Some component has a
+closed walk with nonzero signed quartet count, since otherwise
+one could increment all quartet colors by one and propagate
+to obtain a cocharacter violating a relation. Call such a
+component essential.
+
+Project differences from a base vertex into
+$J=\hyp^4/\hyp\mathbf1$ by $x_i\mapsto e_i$, other letters
+to zero except $y_a\mapsto t\sum_{i\in I_a}e_i$ in the tied case.
+Grade by sum modulo four, subtracting the common even small-color
+grade on $C$. Quartet edges advance by an odd unit. Conservation
+of signed flow gives equal nonzero quartet flows from all four
+grades, so all occur on both sides. Affine actions on the finite
+position set are uniquely determined by their linear parts.
+
+Consider $a=5,b\le10$ or $a=6,b\le9$. An invariant essential
+component has nonzero grade shift on the regular four-group.
+Otherwise one can lift the translation cocycle to sum-zero
+vectors, then trivialize it in the permutation module. At an
+invariant origin each odd grade costs four positions, and the
+two even grades cost at least three together since $J^{V_4}=0$.
+The shift thus has image $\{0,2\}$. Two positions fixed by its
+kernel involution differ by even grade, so at least two grades
+require pairs. The minimum is six, with even total on either
+side. If two essential components occur they must be exchanged.
+Their stabilizer has index at most two on the quartet and contains
+a double transposition. Zero shift on that involution would
+require at least six positions by the same origin argument
+(two per odd grade). Thus each component has even size on both
+sides, and they use eight inputs in all and a multiple of four
+outputs.
+
+\paragraph{One essential component.}
+Correct the geometric representative to normalize $S$ in the
+reductive quotient. Weyl elements fix the colors, hence act by
+translation on actual essential weights, necessarily trivially.
+In fact normalizer corrections on all these spaces act as one
+torus element. To see this lift to the Levi in $H$ and use the
+original tensor. Divide by a torus element matching the action
+on $A$. The action remaining on the essential component, extended
+by identities on the others, stabilizes the tensor and centralizes
+$S$. Its semisimple part belongs to $S$, and the action of that
+part is a common scalar there by propagation. This proves the
+determinant assertion needed below, even if unipotents remain.
+On each weight space the Levi model identifies the original
+action with the semisimplification.
+
+For the one-relation simple cases every grade on either side has
+even dimension. Indeed let $P,Q$ be determinant lines of opposite
+grades of equal odd dimension. The difference of their characters
+has quartet sum two modulo four in any lift to the free colors.
+Lift $u(Q-P)$ uniquely to $\Delta$ of quartet sum $2u$.
+Interchanging the grades sends $\Delta$ to $R-\Delta$ and fixing
+them fixes it. The corrected arrow acts either way, since its
+quartet permutation centralizes the Galois action and belongs
+to the quartet group, so induces its affine action.
+In Galois-permuted bases let $d_P,d_Q$ be the arrow coefficients
+and $h$ the color coefficients. Put
+\[
+ s=(d_Q/d_P)^u h^{-\Delta},\qquad T=h^R .
+\]
+Corrections cancel. A Galois interchange sends $s$ to $T^{-1}/s$.
+If the arrow interchanges, squaring gives $T=1$ from the determinant
+ratio. If it fixes, squaring gives $s^2=1$, again forcing $T=1$.
+This contradicts the projected test in \cite[Theorem 5]{formats}.
+For a tied pair use $x_i-y_{a(i)}$ as generators instead. This
+substitution is invertible on $J$ at two, with determinant a
+unit since $1-2t$ is odd. Each generator has odd grade, the
+relation is the sum, and one clears odd denominators by taking
+an odd power of the determinant ratio before lifting to sum two.
+The same proof gives $\prod_i h_i/(k_+k_-)^2=1$ with $k_a$
+the pair coefficients, also impossible.
+
+It follows that the input total is eight and the output total
+divisible by four in these cases. For a repeated plane the
+essential input could still have size six. The six-line transfer
+of \cite[Section 3]{joint} rules this out. In detail the sizes
+would be $1,2,1,2$ with six distinct positions. Relative to the
+first singleton $P$ the second $Q$ has position $m(e_1+e_2)$
+and the next pair sums to $n(e_1+e_2)$, $m,n$ odd units, indexing
+the kernel as $(12)(34)$. Raise all characters to a common odd
+power $M$ and subtract $M(n/m-1)(Q-P)/2$ on the first double
+grade, adding it on the opposite. The three pair sums agree.
+These monomials commute with the affine action and carry the
+corrected coefficients to the equal-norm test, which lifts.
+Modulo scalars the six-line map detects the class since the
+translates of an odd position span $J/2J$ (a singleton or its
+complement), giving an odd isogeny. This uses only the saturated
+graph and the preceding correction assertion. Thus the repeated
+case also uses eight inputs and an even output total.
+
+\paragraph{What one tensor can supply outside.}
+At $b=9$ the last line is invariant, and its outputs are a quotient
+of the colors on that line, each with multiplicity at most the
+color dimension. The quartet contributes zero or four. This gives
+the claimed residues for five and for six simple colors. In the
+repeated case a one-dimensional output of the repeated color
+is impossible. Indeed the extra input line and this output line
+are distinguished for the corrected action. Their coefficient
+ratio transforms under corrections exactly as the plane scalar.
+Normalize this ratio to one by a torus correction. The plane
+matrix is then rational and squares to the identity, so its
+determinant squared is one, contradicting the repeated-plane
+test of \cite[Section 5]{formats}. The contribution is even.
+
+For $a=5,b=10$ two remaining lines in exchanged components give
+an even total. Separate invariant components each contribute
+zero or one modulo four. In one invariant component the two
+lines must have the same weight. Indeed inessentiality gives
+an integer grading by quartet count with invariant levels
+(a finite translation on integers is zero). If two distinct
+input weights occur, they must share an output. Their difference
+is a color difference. Different levels force both weights fixed,
+impossible for a nonzero difference of colors. Within a level
+a nonzero difference $e_i-e_j$ has an orbit of size four, whereas
+two weights permit at most two differences. A double input weight
+contributes at most two fixed outputs and a multiple of four
+quartet outputs. This completes the exclusions.
+
+\section{Rational construction conventions}\label{build}
+Use $W\subset A\otimes B$ and suppress tensor signs. The
+third module described in the tables is $C^*=W$, so one uses
+inverse transpose there on the tensor. We specify a representative
+$g$ on the three modules. It need not carry the embedded $W$ to
+itself. It must normalize the full stabilizer, square into it and
+satisfy $g^{-1}\rho(g)\in H$ for each Galois element $\rho$.
+These conditions give $Y=gX$ rational. The split bases are
+permuted by Galois as indicated. For explicit rational coordinates
+multiply generators by the four basis elements
+$1,\sqrt5,\sqrt d,\sqrt{5d}$ of the indicated field, sum conjugates,
+and take independent columns in order. Trace duality gives bases.
+One may take the quartet multipliers $(T,1,1,1)$ in all formulas.
+
+Use $K_d=\Q(\sqrt5,\sqrt d)$, $d=41,29$ and respectively
+$T=-1,4$. These are everywhere local norms and global non-norms
+by \cite[Section 6]{formats} and \cite[Section 4]{joint}.
+Use indices $i=(a,b)$ ordered $++,+-,-+,--$, temporary signs
+$a,b$ unrelated to the dimensions. Put
+\[
+ e_i=a\sqrt5,\quad f_i=b\sqrt d,\quad q_i=1+e_i+f_i,\quad
+ \bar i=(a,-b),\quad \theta i=(-a,b).
+\]
+Use $i\oplus j$ for bitwise addition of the zero-based indices.
+Write $h_i$ for coefficients of product $T$, $H_a=h_i h_{\bar i}$
+for first sign $a$. Replacing by a tuple of local conjugates
+of the same product gives a local representative. Nonneutrality
+will be detected by the four normalized characters on the first
+input, mapping the cocycle to the norm-one torus with boundary $T$.
+
+\paragraph{Finite exact calculation.}
+We give reproducible finite rank certificates in
+\texttt{strong\_swaps.py}. In each small core the displayed
+torus has dimension five. To bound the Lie dimension above form
+the linear map
+\[
+ (P,Q)\longmapsto ((P\otimes1+1\otimes Q)w\bmod W)_{w\text{ in the table}} .
+\]
+Reduce modulo 59 at $(\sqrt5,\sqrt{41},\sqrt{29})=(8,10,18)$,
+using only the roots in each table. Eliminate the generators
+successively by their first available cell, then row reduce the
+displayed map. The nullities are
+\[
+\begin{array}{ccc}
+\text{inputs}&\dim W&\text{nullity on every row}\\\hline
+5,8&8+4j,\ 0\le j\le4&5\\
+6,8&8+4j,\ 0\le j\le5&5\\
+6,8&10+4j,\ 0\le j\le3&5\\
+7,7&7,\ldots,24&5
+\end{array}
+\]
+All generator pivots exist, so rank can only increase in
+characteristic zero. Thus every geometric symmetry normalizes
+the torus. A cell means the product of two input weight spaces.
+Modulo the sum of the intersections of $W$ with individual
+cells, the cells tied together by the core may be read off
+intrinsically. Here rows with a common plane cell in the doubled
+construction are grouped together. Different groups have
+disjoint cell sets.
+For a plane supported on three or four simple cells, every
+projection to two of them is invertible, so its minimal supports
+overlap and recover that set as well. The pure additions occupy
+other cells.
+
+\section{The five- and six-dimensional inputs}\label{small}
+\subsection{Doubled planes}
+Take $d=41$. Use $A=Z\oplus\bigoplus k x_i$ with $Z$ spanned
+by $z$, or by $z,z'$ in dimension six. Set $z'=0$ in dimension
+five. Use $B=U_+\oplus U_-\oplus\bigoplus k v_i$, where
+$w_i,w_{\bar i}$ span $U_{-a}$. The first eight generators are
+\begin{align*}
+ W_i&=(z+e_i z')w_i+x_i v_{\bar i},\\
+ V_i&=(z+q_i z')v_i+x_i(q_i w_{\theta i}+(1+f_i)w_{\theta\bar i}).
+\end{align*}
+To add $4j$ dimensions use respectively the masks
+$0,1,9,14,27,31$ for $j=0,\ldots,5$, omitting the last in
+dimension five. Each set bit selects one row of four, starting
+at bit zero. The first three rows are $x_i v_{i\oplus r}$ for
+$r=0,2,3$, then $x_i(w_i+q_i w_{\bar i})$, then $x_i w_i$.
+
+Normalize the scalar on $Z$ to one. The stabilizing torus acts
+by $x_i:h_i$, $U_a:p_a$, $v_i:h_i p_a$ where now
+$\prod h_i=1$ and $p_{-a}/p_a=H_a$. Restore the input scalar.
+The displayed blocks are its distinct weight spaces. The tied
+cells recover the eight original generators as a subspace,
+since none of the added cells meets these groups.
+In dimension five this is exactly the slice description of
+\src{connected-permutation.tex}{the connected pencil} in
+\cite{origin}, whose full stabilizer is this torus.
+In dimension six a normalizer must preserve the sets of lines
+of $Z$ marked by the two slopes $\pm\sqrt5$ and the four $q_i$,
+separately, by the dimensions of the opposite blocks. Only the
+identity projectivity does so. One can test all $2!4!$ assignments
+by comparing cross ratios with the first three points, using
+$8,-8,19,-1,3,-17$ modulo 59. Thus the plane map is scalar.
+Projection to $z$ reduces to dimension five. This proves full
+stabilizer equality in both cases.
+
+For the second component take $\prod h_i=-1$. Put
+\[
+ u_a=(1+e_i)/2,\quad \alpha_a=5-e_i,\quad
+ c_i=(-12+7e_i+(2-e_i)f_i)/2 .
+\]
+Then $c_i c_{\bar i}=\alpha_a$,
+$\alpha_{-a}/\alpha_a=u_a^2$, $u_a u_{-a}=-1$.
+Choose $\lambda_{-a}/\lambda_a=H_a/u_a$.
+Let $G_a$ have matrix $\left(\begin{smallmatrix}0&\alpha_a\\1&0
+\end{smallmatrix}\right)$ in the basis
+$w_j+w_{\bar j},(w_j-w_{\bar j})/f_j$ of $U_a$.
+Use identity on $Z$ and
+\[
+ x_i\mapsto h_i x_{\bar i},\qquad
+ U_a:\lambda_a G_a,\qquad
+ v_i\mapsto h_i\lambda_a c_i v_{\bar i}.
+\]
+On the abstract eight generators use the same actions as on
+$w_i,v_i$, respectively. On a whole added block use the tensor
+product action (bits three and four together give whole blocks).
+When bit three occurs alone among those two, send its generator
+$i$ to the mate with coefficient $h_i\lambda_{-a} c_{\theta i}$.
+All of these maps normalize by the mate permutation. On squaring,
+the new plane scalars $p_a=\lambda_a^2\alpha_a$ have ratio $H_a^2$,
+and the quartet coefficients become $H_a$. This is exactly the
+torus action on every generator. Changing the choices of
+$h,\lambda$ changes the triple by the torus, proving the cocycle
+assertion. At a local norm solution the line of choices of
+$\lambda$ descends. The normalized quartet detects $-1$.
+
+\subsection{The progression starting at ten}
+Use $d=29$, dimension six and a plane $Z$ with basis indexed
+by $0,1$. Now let $B$ consist of planes $P_a$ and lines $d_i$.
+With $Z(v),P_a(v)$ denoting inclusion, take the generators
+\begin{align*}
+ U_a&=\sum_{r=0,1} Z(e_r^{\rm std})P_a(e_r^{\rm std})
+       +\sum_{i:\,a(i)=-a}x_i d_{\bar i},\\
+ V_i(v)&=Z(v)d_i+x_i P_{a(i)}(L_i v),\qquad
+ L_i=\begin{pmatrix}q_i&1\\e_i&f_i\end{pmatrix}.
+\end{align*}
+Add the first $j$ rows $x_i d_{i\oplus r}$, $r=0,2,3$.
+The same torus works with $P_a,d_i$ replacing $U_a,v_i$
+in the input. A normalizer induces a common permutation $\pi$
+on $x_i,d_i$ from the $V_i$ and the corresponding plane
+permutation. For maps $G,F_a$ on $Z,P_a$ the two types of
+generators imply
+$G F_a^t\sim I$, $F_a L_i\sim L_{\pi i}G$, with $\sim$
+denoting proportionality. Thus for $D_i=L_i^{-t}$,
+$G D_iG^t\sim D_{\pi i}$. The traces of $D_i^{-1}D_i^t$
+reduce to $43,58,46,12$, respectively, so $\pi=1$.
+The nonzero skew parts give proportionality factor $\det G$.
+Multiplying the symmetric parts on the right by the inverse
+standard alternating matrix gives traceless matrices commuting
+with $G$. Two are independent by reduction modulo 59. A nonscalar
+two by two matrix has only a one-dimensional traceless centralizer.
+Thus $G$ is scalar, and comparison yields exactly the torus.
+
+Take $J=\left(\begin{smallmatrix}0&2\\1&0\end{smallmatrix}\right)$,
+$\prod h_i=4$, $\lambda_{-a}/\lambda_a=H_a/2$. Use
+\[
+ Z:J,\quad x_i:h_i,\quad P_a:\lambda_a J,\quad
+ d_i:h_i\lambda_a,\quad U_a:2\lambda_a,\quad
+ V_i:h_i\lambda_a J .
+\]
+Use the product action on added cells. Squaring gives scalar
+$2$ on $Z$, normalized quartet $h_i^2/2$ and plane scalars
+$2\lambda_a^2$, with the required ratio. All actions commute
+with the torus and varying the choices again gives its coset.
+This realizes the class of four.
+
+\paragraph{An integer pair.}
+The file \texttt{Individual-6810.csv} gives 68 nonzero entries
+per member at $j=0$. Multiply both tensors by two. Before this
+scaling the second has $J J^t/2$ in the $ZP_a$ block of $U_a$
+and $J L_iJ^{-1}$ in place of $L_i$, with all other terms
+unchanged. Indeed the new flattening is the old one composed
+on the left by the two input actions and on the right by the
+inverse of the displayed abstract action on $C^*$.
+Use trilinear coordinates with arguments
+\[
+ \Q^2\oplus K_{29},\qquad F\oplus F\oplus K_{29},\qquad
+ F\oplus K_{29}\oplus K_{29},\qquad F=\Q(\sqrt5).
+\]
+The two middle $F$ blocks are the two plane coordinates,
+and the last two quartet blocks index $V_i$ by coordinate.
+Evaluate at the indicated embeddings using the field bases
+of Section~\ref{build} and their first two elements for $F$.
+The member index starts at one and each argument index at zero.
+The checker \texttt{individual\_6810.py} reconstructs the
+integer arrays and checks all four split reductions modulo 59.
+The two individual flattening rank triples are both $(6,8,10)$
+and the individual and joint Lie ranks are all 195 out of 200.
+It checks both directions of exchange on 61,440 coefficients
+over the residue field. The arithmetic and component claims
+follow from the proof above.
+
+\subsection{Additional labels on the second site}
+For $b=8+n>8$ use the doubled-plane core of size $8+4j$.
+Take $k$ new labels against the whole quartet, $n-k$ against
+$z$, giving
+\[
+                   c=8+4j+n+3k,\qquad 0\le k\le n.
+\]
+Alternatively on $p=2,3$ new labels $t_r$ use the four vectors
+$x_i\sum_{r=0}^{p-1}q_i^r t_r$, and attach the others to $z$.
+This gives $c=8+4j+n+4-p$, using $j\le4,2$ respectively.
+For six and $n=1$ one may attach the entire plane $Z$.
+For six and $n=2$ take either one entire plane and one quartet,
+or the hyperplane on two labels spanned by
+$z t_0+z't_1,z t_1,z't_0$.
+
+Here are details ensuring that these additions do not alter
+the obstruction. Each attachment type has an independent scalar.
+Within a whole set of identical labels the stabilizer contains
+the full general linear group. On the $p$-block it is scalar
+by the projective frame of Vandermonde lines, and on the hyperplane
+it is scalar because its annihilating form has rank two.
+There are no infinitesimal off-diagonal maps between the old
+and new parts. The calculation of Section~\ref{build} gives
+nullity six on adjoining one $z$ or quartet label, or one of
+the indicated special blocks, for every allowed $j$. Independent
+block scalars separate the two directions and each additional
+label, so the tests suffice for arbitrary repetitions. Different
+types used together occupy disjoint first-site supports and
+hence have no cross maps. The old projection of a block diagonal
+infinitesimal stabilizer must still preserve the old subspace.
+Thus the identity component is precisely the product just given.
+A full symmetry normalizes its maximal torus after correction
+in that component. Old labels are recognized by the tied cells
+(the Vandermonde lines are each within one weight cell).
+The hyperplane is within one cell as well. On the first site
+the core marks all labels. The component calculation on the
+old part now applies, and preservation of the attachments gives
+exactly the connected factors already described.
+
+Act trivially on extra input labels, using product actions on
+whole cells, and $h_i$ times the mate permutation on the abstract
+Vandermonde generators. This squares correctly and gives the
+same cocycle. All inputs have full support, by the displayed
+spanning lines and the nondegenerate hyperplane.
+For coverage put $s=c-b$. If $n\ge6$, the intervals of
+$3k+4j$ in each residue modulo four overlap or abut as $k$
+increases by four. Their starts are $0,3,6,9$ and each reaches
+at least $3(n-3)+16$, enough through the midpoint for five.
+For six replace 16 by 20. The missing $1,2,5$ are supplied by
+the two special blocks. For $0\le n\le5$ direct substitution
+gives exactly the table through the midpoint, also checked by
+the script.
+
+\section{Two inputs of size at least seven}\label{seven}
+Use $d=41$. Each input has labels $z,y_+,y_-,x_i$.
+Begin with the seven generators from \cite{origin}
+\begin{align*}
+ W_z&=zz+y_+y_-+y_-y_+,\\
+ W_{y_{-a}}&=zy_a+y_a z+\sum_{i:\,a(i)=a} x_i x_{\bar i},\\
+ W_{x_{\bar i}}&=q_i y_{-a}x_i+x_i y_{-a}.
+\end{align*}
+For core dimension $l=7,\ldots,24$, add
+$(1+\sqrt5)y_+y_-+(1-\sqrt5)y_-y_+$ if $l$ is even.
+For $l=9,10$ add a second vector on each $y$ row, in the
+order displayed with positive second sign first, with coefficients
+\[
+                   1,\quad 3+a\sqrt5,\quad 4+\sqrt{41},
+                     \quad 4-\sqrt{41}.
+\]
+For $l\ge11$ use masks $128,129,192,193,200,201,204$ indexed by
+$\lfloor(l-11)/2\rfloor$ starting at zero, except use $137$ at
+$l=18$. Bit zero selects both $y_a y_a$. Bits one through three
+select $x_i x_{i\oplus r}$ for $r=0,2,3$. Bits six and seven
+select $x_i y_{a(i)}$ and $y_{a(i)}x_i$, respectively.
+
+\paragraph{Rigidity of the core.}
+After removing both $z$ scalars the torus acts identically on
+the inputs by $x_i:h_i$, $y_a:H_a$, $\prod h_i=1$.
+It has simple weights. The average of the seven weights is the
+$z$ weight, and only the two $y$ weights are opposite relative
+to it. The tied groups force the same permutations on both inputs,
+respecting first signs up to the permutation on $y$. Indeed the
+$y$ groups identify the two $y$ permutations, and each $x$ group
+identifies a single index across the two inputs. If the $y$
+groups are lines, the two sets of $x$ coefficients $\alpha,\beta$
+satisfy $\alpha_i\beta_{\bar i}=\alpha_{\bar i}\beta_i$.
+The $x$ groups then preserve $q_i/q_{\bar i}$, four distinct
+values. For the $y$ planes the ordered cross ratios of the four
+coordinate projections are $33,52$ modulo 59. They are distinct,
+neither is its own inverse, and neither is the inverse of the
+other. Interchanging mates would invert the ratio. This fixes
+every label in this case too.
+
+Once the labels are fixed, a diagonal action preserving each
+tied plane is scalar on its support since at least three distinct
+points of the projective line are fixed. The $y$ groups equate
+the two sets of $y$ coefficients, the $x$ groups equate the
+quartet coefficients, the $y$ groups now give $H_a$, and the
+$z$ group gives product one. This proves the full torus assertion.
+
+\paragraph{Adding inputs.}
+Write $a=7+m$, $b=7+n$, $0\le m\le n$ and $c=7+s$.
+Use new rational labels $u_i,v_j$ respectively. For $s\ge m+n$
+use a core of dimension $l$ and attach each new label against
+either $z$ or the whole old quartet on the other input.
+Fill an initial segment of the new rectangle in row-major order
+with separate cells. The resulting values of $s$ are
+\[
+ (l-7)+m+n+3k+t,\qquad 0\le k\le m+n,\quad 0\le t\le mn .
+\]
+These cover the required interval through $\lfloor ab/2\rfloor-7$.
+For $n\le s<m+n$ use the original seven with
+\[
+ \sum_{i=1}^m u_i v_i,\qquad z v_j\ (2\le j\le n),\qquad
+ u_1 v_j\ (2\le j\le 1+s-n).
+\]
+Here $s-n\le m-1$. In both formulas the supports are full.
+
+Use independent extra diagonal scalars, with only the products
+on the matched pairs required equal in the second formula.
+This is a torus with simple weights and is the full diagonal
+stabilizer by the core calculation. Its centralizer in the
+stabilizer is therefore itself. For a normalizing element the
+old inputs are distinguished by the connected incidence of the
+old tied groups. In the second formula the extra matching, if
+tied, is a separate group of disjoint edges, each of whose
+labels occurs in no other tied group. The old core has overlapping
+groups. Thus the old normalizer calculation applies. In the
+first formula a permutation of the extras preserves rectangle
+row lengths and column heights, hence permutes identical rows
+and columns subject to identical attachments. Such permutations
+belong to connected general linear groups. In the second formula
+matched labels are permuted simultaneously, respecting the
+distinguished first column and the set of extra cells in the
+first row. Within each remaining type a general linear group
+acting by inverse transposes on the matched spaces gives all
+these permutations. Unmatched columns are interchangeable
+by a general linear group. For $m=1$ the unique new row marks
+its matched column. By conjugacy of maximal tori the full
+stabilizer is connected.
+
+\paragraph{A central torus.}
+The norm-one torus $R$ acting by the normalized core characters
+and trivially on the extras is central in this connected group.
+For the first formula independent extra scalars separate
+infinitesimal core-to-extra and extra-to-core maps. Each is
+already zero by the one-label nullity test of Section~\ref{build}
+(nullity six for either input and either attachment, for each
+$l$). In detail, on old generators the test for a map to a new
+label uses only its old attachment, and on its attachment the
+test for a map back uses only the old core. The rectangle can
+only add constraints. Within the extra spaces $R$ is trivial.
+For the second formula, on old generators an old first-input
+map to the extras must vanish, since there are no new rows against
+old columns. An old second-input map to a new column would have
+to contract every old generator into the line $z$. The seven
+displayed generators rule out any such nonzero functional by
+inspection of the $y$ and $x$ rows. On the matching, maps back
+from the new rows can have image only in $z$, and those back
+from matched columns must vanish. Unmatched columns cannot map
+back since the core contains no $z$ times a nonzero vector.
+These conditions suffice to prove Lie centrality, hence centrality.
+
+\paragraph{Exchange at every subsequent dimension.}
+Take $h=(-1,1,1,1)$. Every character of $R$ belongs to
+$\Z^4/\Z\mathbf1$ and has a unique lift of total in
+$\{0,1,2,3\}$. On each site, including the third, let $g$ act
+on each $R$ weight space by the corresponding monomial in $h$.
+This prescription commutes with $H$ and squares to one. The
+lifts are Galois equivariant, hence $g^{-1}\rho(g)$ is the
+action of $h^{-1}\rho(h)\in R$. The class is locally trivial
+and remains nonneutral in $H$. Indeed the four normalized core
+characters of the maximal torus are fixed by its normalizer
+and have product one. They extend to $H$ by killing the
+unipotent radical and the derived Levi, since Weyl invariance
+implies vanishing on coroots. They give a retraction to $R$.
+
+After any castling the same abstract group, central torus and
+retraction remain. There can be no loss at a retained site.
+Otherwise $H$ contains the full complement group and the
+shears there, forcing the central torus to act by scalars on
+that site. It has no nontrivial rational character, whereas the
+class is detected at the site by the projection argument of
+Section~\ref{lower} before the step. The new site is concise
+by construction. Thus the monomial prescription works at
+every stage without a reductivity hypothesis on these examples.
+
+\section{Detecting a first loss at greater depth}\label{deep}
+There are two further ways to exclude apparent exceptions.
+
+\begin{corollary}\label{possible}
+At a first loss the site being replaced must have been replaced
+previously. The triple of true support dimensions after the
+loss must satisfy $D$ and the strict largest-side product bound.
+In particular, if that step is a rejection because of a missing
+row, or a failed residue with the new site largest, the loss
+is impossible.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Lemma~\ref{second}, since
+dualization preserves equality of actual modules. For the second,
+restrict the tensor to its supports. Its stabilizer is the
+quotient of $H$ by shears and unused general linear groups,
+with trivial first cohomology of the kernel. Its reductive
+quotient acts on the three active modules. These modules are
+distinguished inside the semisimplifications by participation
+in some triple of weights with sum zero. Every active weight
+participates by definition of support, and a scalar on an unused
+complement excludes all its weights. Thus after normalizing a
+maximal torus the extended action preserves the active modules.
+The projected cosets and squares used in Section~\ref{lower}
+are consequently available there and the class is still
+nonneutral. The strict bound follows by flattening and trivial
+cohomology in the full rectangle. Missing rows remain missing
+on shrinking. At fixed largest dimension each failed residue
+remains forbidden on decreasing the other two dimensions, as
+is immediate from the table. The new dimension is fully used.
+\end{proof}
+
+\subsection{Arbitrarily long alternation}
+Keep the notation at first loss of Lemma~\ref{second}. Suppose
+the entire reverse path alternates replacements at $C,B,C,B,\ldots$
+leaving $A$ untouched up to duality. Let $U=C^*$ and contract
+the embedding $U\simeq W\subset A\otimes E$ to get
+$m:E^*\otimes U\to A$. Put $R_0=\ker m$.
+\begin{theorem}\label{thin}
+Such a first loss is impossible if
+\[
+ R_0=\sum_{L\subset E^*:\ m(L\otimes U)\ne A}
+                    R_0\cap(L\otimes U).                  \tag{1}
+\]
+The condition can also be tested geometrically. In particular
+it holds when $A$ itself has lost support. When $A$ is fully
+used, it suffices to take the kernels in $E^*$ of the contractions
+$E^*\to U^*$ with nonzero elements of $A^*$ for the spaces $L$.
+\end{theorem}
+\begin{proof}
+All modules below are considered only for the split scaling of
+$D$ and the shears $N$. Let $F_0=A,F_1=A^*,F_2=A,\ldots$.
+Write $P_j$ for $F_{j-1}\otimes\cdots\otimes F_0$ modulo
+the subspaces with a coevaluation in any adjacent pair,
+and $P_0=k$. Denote its dimension by $p_j$, with $p_{-1}=0$
+and $a=\dim A$ in this proof. There are exact sequences
+\[
+ 0\longrightarrow P_{j-2}\longrightarrow P_{j-1}\otimes A
+       \longrightarrow P_j\longrightarrow0\qquad (j\ge2)
+\]
+where in the first two terms involving a shifted word we use
+the corresponding shifted $P$ (the $j-1$ factors start at $F_1$).
+The injection adjoins coevaluation at the right end. Its image
+meets $P_{j-1}\otimes A_0$ trivially for any proper $A_0\subset A$.
+Indeed tensoring at the end by a fixed nonzero letter is injective
+modulo the relations. Prove both statements by induction on
+word length. Before imposing the last relation the source is
+the shorter quotient times the last letter space. Contracting
+the new coevaluation with any nonzero functional on the last
+letter tensors the still shorter word by a fixed nonzero letter,
+injectively by induction. This gives the image assertion and
+injectivity for the next length, since a single letter spans a
+proper subspace. Thus $p_j=a p_{j-1}-p_{j-2}$ with $p_0=1$,
+and $p_j>(a-1)p_{j-1}$.
+
+Orient the successive new modules as $M_0=B$,
+$M_1=(A\otimes B)/W$ and
+$M_{j+1}=(F_j\otimes M_j)/M_{j-1}$.
+Here the map of $M_{j-1}$ is coevaluation followed by the
+preceding quotient. This is the transpose flattening in the
+next castling. Consequently
+\[
+       M_j=(P_j\otimes B)/(P_{j-1}\otimes W),
+\]
+using the shifted shorter word and mapping the last $A$ into
+the word quotient. Indeed the successive presentations impose
+precisely the adjacent relations and the original $W$ at the
+right end. The indicated denominator maps injectively, since
+the dimensions from the concise reverse steps are
+$p_j\dim B-p_{j-1}\dim W$ by the same recurrence.
+
+At the original end $M_j$ is common to the two tensors (with
+the same orientation). Read the kernel of the shear action
+from weight one to zero. It is the embedded space
+$K_j=P_{j-1}\otimes W\subset P_j\otimes E$.
+For $L\subset E^*$ the contraction $L\otimes K_j\to P_j$
+is the amplification of $m|_{L\otimes U}$ by $P_{j-1}$
+followed by the word quotient. It is surjective exactly when
+$m|_{L\otimes U}$ is, by the image assertion above. In the
+other case its kernel is precisely
+$P_{j-1}\otimes(R_0\cap(L\otimes U))$, with factors reordered.
+This also holds directly for $j=1$.
+
+Thus (1) recovers, intrinsically in $E^*\otimes K_j$, the
+amplified relation space $P_{j-1}\otimes R_0$. Condition (1)
+is invariant under the geometric equivalence of the terminal
+tensors, since an equivalence on their true second supports
+extends to their equal-dimensional $E$ spaces. The same
+recovery applies on both sides. Taking the quotient by these
+relations identifies $p_{j-1}$ copies of the two contraction
+representations, with arrow space $E^*$ fixed (use $\im m$
+as target). Krull--Schmidt for finite-dimensional quiver
+representations cancels the copies. This gives equivalence
+of the single contractions, hence of the terminal tensors,
+extending by complements if necessary. For the geometric
+version, the amplified intertwining equations are rational and
+the nonempty invertible open has a rational point, so cancellation
+still applies over $\Q$. The last assertion follows by taking
+a functional annihilating $m(L\otimes U)$.
+\end{proof}
+
+\subsection{When the missing site stays fixed}
+There is a different reconstruction if the first three steps
+back from the loss replace $C,A,C$ and then stop.
+With $Q=(A\otimes E)/W$ let $m_r(a)=[a\otimes r]\in Q$
+for $r\in E$. Suppose
+\[
+        W\cap (A\otimes\langle r,s\rangle)=0
+                \quad\text{for a general pair } r,s\in E.       \tag{2}
+\]
+Then this path too is impossible. In fact the second module
+$M_2=(B^*\otimes M_1)/A$ is common at the original end
+up to duality. The copy of $A$ is given by coevaluation followed
+by the quotient and has weight zero. The weight-one and
+weight-minus-one spaces are $E^*\otimes A$ and $D^*\otimes Q$.
+Acting twice by the shear $r$ from the former to the latter
+sends $f\otimes a$ to $-2 f(r)m_r(a)$ after trivializing $D$.
+This follows by differentiating on both factors, each having
+square zero. Thus the subspaces $m_r(A)\subset Q$ are known
+for every nonzero $r$.
+
+Recover the space of linear maps $z:E\to Q$ satisfying
+$z(r)\in m_r(A)$ for general $r$. These are precisely
+$r\mapsto m_r(a)$ for constant $a$. Indeed write
+$z(r)=m_r(a_r)$ uniquely for general $r$. Comparing $r,s,r+s$
+and using (2) gives $a_r=a_s=a_{r+s}$ for general pairs.
+This recovers the embedding of $A$ and then $W$ as the
+evaluation kernel, again giving rational equivalence.
+
+\begin{lemma}\label{boxes}
+In (1) one may also use sums of rectangles
+$L_i\otimes V_i$, where $V_i$ is the common kernel on $U$ of
+the contractions by some subspace of $E^*$, with the defining subspace spanned by nonsurjective
+contractions, provided the image
+of the whole sum is proper in $A$.
+\end{lemma}
+\begin{proof}
+For a single $r\in E^*$ with nonsurjective contraction,
+the kernel on $K_j$ is $P_{j-1}$ times the original kernel.
+For surjective contractions this need not hold. Thus in the
+stated use of common kernels require that the defining subspace
+be spanned by nonsurjective contractions. This qualification
+is automatic in the applications below. Intersect the recovered
+kernels, take the sum of the amplified rectangles, and use
+the same word-quotient injection on the common proper image.
+The proof of Theorem~\ref{thin} now applies verbatim.
+\end{proof}
+
+\begin{theorem}\label{examples}
+On an alternating path with first loss at the varying site $B$,
+each of the following conditions excludes loss at every depth.
+\begin{enumerate}
+\item The fixed dimension is five and the new dimension is at
+most ten, or the fixed dimension is six and the new dimension
+is at most nine.
+\item The new dimension is five or six.
+\end{enumerate}
+Moreover every rejection on the third replacement due to
+failure of $D$ is impossible, in any order of sites.
+\end{theorem}
+\begin{proof}
+For the first assertion we may assume the fixed dimension
+is fully used by (1). Apply the graph with that dimension
+as color site and the newly created site $U$ as the small
+other side. The essential
+part on $U$ has dimension eight by Section~\ref{lower}.
+In the invariant case both pairs of opposite grades have
+common sizes adding to four. At least one pair has even sizes
+by the kernel involution, hence both sizes are two. In the
+exchanged case there is one per grade per component. At most
+two dimensions remain outside. Consequently a weight vector
+on the $E^*$ side sees at most two quartet colors, since
+distinct quartet colors lead to distinct neighbors at the
+same grade. Extra unused directions see none.
+
+Work geometrically in weight bases of $E^*,U$. Relations of
+$m$ are generated by zero columns and minimal dependencies
+into a single color weight. A zero column needs only one
+$E^*$ label. For a quartet color a dependence uses two labels
+which together see at most three quartet colors, since they
+share one. For a small color the dependence can involve up
+to three labels since the weight dimension is at most two.
+For each label seeing two quartet colors we will restrict
+its domain in $U$ so it sees none, retaining the particular
+small-color column. This proves the assertion by
+Lemma~\ref{boxes}, since the three restricted images together
+then miss at least one quartet color.
+
+Indeed outside the essential part a label with a small-color
+edge sees at most one quartet color by dimension. The same is
+true for exchanged components by the grade counts. In the
+invariant case let $r$ be a label with two quartet neighbors.
+These exhaust the target grade and are distinct simple weights.
+The kernel involution must fix the projected position of $r$.
+Otherwise its distinct translate sees the same two neighbors.
+Their ordered difference determines the two quartet colors
+uniquely in $J$, forcing the original positions to coincide.
+The two neighbors are therefore interchanged, since the
+involution moves every quartet color. Both have small-color
+edges by the witnessing flow and Galois symmetry. Use the
+actual graph for the walk, which exists by propagation, and
+the saturated graph for the position count.
+
+Write $g$ for the source grade and $g+d$ for the quartet
+target grade, $d$ odd. Take in $U$ the common kernel of all
+$E^*$ weight vectors of grade $g+d$ in this component. It
+contains the grade $g$ target of the small-color column,
+since the only target grades from $g+d$ are $g+d,g+2d$.
+It misses both quartet neighbors, each being simple and
+incident to a small edge from grade $g+d$. The common kernel
+is torus-stable, so no linear combination of those lines
+survives either. Its defining contractions are nonsurjective
+by the two-color bound. This is the required restriction.
+
+For the second assertion take $U$ as color site. Again assume
+$A$ has full support. All source weight labels contributing to
+a given $A$ weight lie in one component and in at most two
+grades, namely the target grade and its predecessor for the
+quartet step. Their combined images lie in at most three grades
+of that component. This is a proper subspace of $A$, since
+some essential component has four grades. Zero columns are
+handled one source at a time. The same argument works with
+arbitrary weight multiplicities and gives (1).
+
+Finally suppose the third replacement fails $D$. Missing rows
+are already excluded by Corollary~\ref{possible}. At a residue
+failure the largest site must have lost support since decreasing
+only the smaller dimensions cannot repair the residue. The
+new site is fully used and the reverse path has order $C,B,C$
+or $C,A,C$ with $B$ the site losing support. In the former
+order the preceding assertions apply. In the latter order the
+lost site stays fixed. Put $e=\dim E$, $u=\dim W$.
+Then $e\ge8$, $e\ge u$, and $u$ is either at most six or
+one of $8,9,10$. We verify (2).
+
+In the Grassmannian of planes of dimension $2(e-2)$,
+rank-two tensors of $\mathbb P W$ exclude a family of dimension
+at most $u-1$ since their support plane is determined.
+Rank-one tensors each exclude a family of dimension $e-2$.
+This suffices if $u<e-1$. Otherwise $u\ge 8$ in the residue
+cases under consideration (the possible new dimensions are
+the two smaller sites). The rank-one locus has dimension at
+most $u-3$. Indeed identical vanishing of all two by two
+minors would force a common factor line, contrary to the true
+support bounds. If the minors have a common irreducible
+quadratic factor, every exterior square is proportional to a
+fixed matrix. The general matrix then has rank two with both
+support planes fixed, or rank at least three and is determined
+projectively by its exterior square (recover the images of
+lines by intersecting image planes). Both are impossible.
+A common linear factor gives a rank-one hyperplane in $W$.
+Its common line must be in $A$ since $\dim A\le6<u-1$,
+say $W=z\otimes E_0+\langle M\rangle$.
+Write $M=z\otimes b+\sum_{i=1}^r a_i\otimes b_i$ in rank
+form off $z$, so $r\ge4$ by the true support bound.
+The space $F=\langle b_i\rangle$ meets $E_0$ in dimension
+at least $r-(e-u+1)\ge2$. Choose a basis adapted to
+$F,E_0$ and act on $F\cap E_0$ by its special linear group,
+fixing the other basis vectors. This preserves $E_0$, fixes
+$b$ modulo $E_0$, and can be paired with the contragredient
+action on $\langle a_i\rangle$, fixing $z$. It preserves
+$W$ and gives a nontrivial semisimple subgroup in the
+projected group on the active small site. This contradicts
+the projected Levi torus. Thus (2) holds and proves the
+last assertion.
+\end{proof}
+
+\paragraph{An eleventh direction at five.}
+With fixed dimension five the alternating exclusion extends
+to new dimension eleven. Assume full support on the five-site.
+If the essential part still has dimension eight on $U$, the
+preceding proof needs only a small change. A source outside
+can now see three quartet colors, but at most two if it sees
+the fixed color too. Compare each quartet column through a
+reference column of the same color from the essential part
+seeing just one quartet color. Such a reference exists for
+each color. For exchanged components use any quartet edge
+and its Galois translates. In the invariant case choose a
+source grade with no position fixed by the shift kernel.
+As shown above each source there sees at most one quartet
+color and the walk uses the grade. Two labels compared through
+this reference see at most three quartet colors in total.
+Small-color comparisons work as before.
+
+The only other possibility is an invariant essential component
+of shift zero. Indeed the exchanged case still costs eight
+(the stabilizer argument forces even size per component),
+and nonzero shift gives divisibility by four. At an invariant
+origin the minimum eleven now forces the four grades to have
+sizes $1,4,2,4$ on $U$, the singleton at zero. Each is one
+orbit of distinct positions, since the nonzero even grade
+has no fixed point and odd points have trivial stabilizer.
+The actual flow and transitivity imply every target has an
+incoming fixed-color edge and an incoming quartet edge.
+Source labels of odd grade see at most two quartet colors,
+and at most one fixed color, so are nonsurjective.
+
+For a source label of even grade $g$ and a chosen quartet
+column at grade $g+1$, restrict $U$ by the common kernel
+of the following odd source labels. Use all those in grade
+$g-1$ and one incident by the fixed color to each of the
+three \emph{other} positions at $g+1$. This keeps the chosen
+column, kills the whole grade $g$ by incoming quartet edges,
+and kills the three unwanted positions. Indeed those three
+fixed-color edges have distinct source weights and the
+target lines are simple. The defining sources may be taken
+as full weight spaces. Thus the restricted image uses just
+the chosen quartet color. To keep a fixed-color column at
+grade $g$ instead, kill all sources at $g+1$ by taking their
+common kernel, which removes the entire quartet target grade.
+For zero columns in the other grades the same restrictions
+are available. Explicitly a target of grade $g+2$ survives
+all sources of grade $g-1$, and one of grade $g-1$ survives
+all sources of grade $g+1$. Zero columns within $g+1$ use
+the chosen-position restriction. For a pairwise cancellation
+into the fixed color from two odd sources, compare through
+an even fixed-color column with the restriction just given.
+For a cancellation into a quartet color from two odd sources
+the shared color already bounds the union by three. All
+remaining comparisons now use proper images. This proves
+the assertion by Lemma~\ref{boxes}.
+
+For example $(6,267,1556)$ reduces successively to
+$(6,46,267)$, $(6,9,46)$ and $(6,8,9)$. The terminal residue
+fails. Padding the last site of a $(6,8,8)$ tensor would pass
+the support test alone. Theorem~\ref{examples} rules it out.
+
+\section{Conclusion and extent of the converse}
+\begin{proof}[Proof of Theorem~\ref{test}]
+The exclusions follow from Sections~\ref{cast} and~\ref{lower}.
+At acceptance the last triple has a construction in
+Sections~\ref{small} or~\ref{seven}. Reverse every replacement,
+permuting sites as needed. In Section~\ref{small} the groups are
+reductive, so Lemma~\ref{semi} applies. Section~\ref{seven}
+supplies its own central torus argument. All steps are rational.
+For an explicit implementation of the reductive step, decompose
+the old input product and dual old site as modules for the
+two-component group. Cancel copies with identical restrictions
+as in Lemma~\ref{semi}, then identify the remaining restriction
+with the quotient by solving the linear intertwining equations
+and taking an invertible solution. Alternatively enumerate
+rational matrices for the action of a split-field representative
+over the splitting field in rational field coordinates, checking
+the square, Galois defects and intertwining on the connected
+group's Lie algebra. The representation proof guarantees
+termination.
+\end{proof}
+
+\begin{corollary}\label{finite}
+For largest dimension at most $5806$ the test is exact.
+\end{corollary}
+\begin{proof}
+After the initial and first tests, an undecided case must
+have $c>(a-1)b$, since otherwise after one replacement the
+new triple is reduced. The following finite loop checks the
+remaining depth conditions. For $5\le a$ with $(a-1)a<5806$
+and $a\le b\le\lfloor5805/(a-1)\rfloor$, take
+$(a-1)b<c\le\min(5806,ab-1)$.
+Track actual site indices under sorting. At each step mark
+a possible loss only if the removed site has occurred earlier
+and the missing-row and largest-site tests of
+Corollary~\ref{possible} allow it. Suppress a mark on a third-step residue failure by
+Theorem~\ref{examples}. In alternation with fixed side five
+and new dimension at most eleven, loss can only affect the
+varying site and is excluded. With fixed side six and new
+dimension at most nine apply the same exclusion if shrinking
+six to five alone still fails $D$. With new dimension five or
+six and a residue failure, also suppress the mark if the
+varying retained site is largest and the fixed site smaller. Count rejections with any surviving mark.
+The count is zero, reproduced in \texttt{strong\_swaps.py}.
+\end{proof}
+
+The outstanding case is a rejection after three or more replacements
+where an intermediate tensor loses support. Lemma~\ref{second}
+uses a common identification of the actual modules. Equality
+of semisimplifications alone does not provide this identification.
+In particular the proof does not assert that a castled quotient
+of a nonsemisimple module always extends to the second component.
+For instance the test leaves open
+\[
+ (5,1212,5807)\to(5,253,1212)\to(5,53,253)
+ \to(5,12,53)\to(5,7,12).
+\]
+Only loss at the $53$-site in the penultimate triple can
+intervene. The final missing row by itself cannot decide
+the original format. The two common modules from the reverse
+construction are $M_2,M_3$. A way to settle this example is
+to recover $W$ up to rational equivalence from their two shear
+actions, or to find a pair escaping that recovery and admitting
+the required extension.
+
+\paragraph{Reproduction and credits.}
+Run \texttt{python3 strong\_swaps.py} for the 33 core ranks,
+attachment tests, finite projectivity tests and a comparison of
+20,300 small-input formats with the construction ranges. It also
+checks the 3,905,226 candidates of Corollary~\ref{finite}. Three
+integer arguments run the decision rules of Theorem~\ref{test},
+with a question mark where the general converse is outstanding.
+The finite calculations supplement the proofs for unbounded
+dimensions. OpenAI Astra assisted with the mathematics, code
+and manuscript. OpenAI Luna assisted with tracing related work.
+
+\begin{thebibliography}{9}
+\bibitem{formats} J. Gray and N. Etz,
+\src{Swap-Formats.tex}{\emph{The two minimal formats for a local-global
+tensor swap}}, especially Sections 2--5.
+\bibitem{joint} J. Gray and N. Etz,
+\src{Concise-Swaps.tex}{\emph{Jointly concise tensor swaps in every
+format}}, especially Sections 3 and 4.
+\bibitem{origin} J. Gray and N. Etz,
+\src{Tensor-Origin.tex}{\emph{The tensor origin of arithmetic}},
+including the \src{connected-permutation.tex}{doubled planes}
+and the \src{seven-swap.tex}{seven-cube}.
+All links use revision \texttt{8631cf5574a7}.
+\end{thebibliography}
+\end{document}
